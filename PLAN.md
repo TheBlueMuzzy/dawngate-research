@@ -21,4 +21,4 @@ Muzzy, 2026-12-19: "I want to start with Basko, as a test." Stone data confirmed
 ## Decisions (2026-12-19)
 - Muzzy: "I need Build and loadout" (both items and loadout page) and "I don't want you to use the internet to find suggestions or ideas. I want you to analyze everything and determine it yourself." So: no web, only our data plus our own solver and sim.
 - "Best": he didn't pick, so Claude's pick stands: a balance of clear speed, Health left after a full clear, and gank burst. Each metric's own winner is also shown.
-- Assumed until Muzzy checks in game: at most one passive per page, and no limit on sparks per page.
+- Muzzy checked in game (2026-12-19): "yes, if they can fit" (several passives on one page are allowed if they fit). "every socket MUST have a spark. if a shape doesn't have all the spark slots filled, it doesn't turn on the stone." There is no other spark limit.
