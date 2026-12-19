@@ -827,12 +827,89 @@
       "stats": null,
       "shape": {
         "label": null,
-        "area_cells": null,
-        "box": null,
-        "outline": null,
-        "description": "Collection card (2014-09): about 4 wide and 2 tall, a bottom bar with a raised part on the right whose left side rises on a diagonal (a ramp). About 5 sockets, mostly green. Not measured.",
-        "sockets": null,
-        "outline_confidence": null
+        "area_cells": 4.5,
+        "box": [
+          3,
+          2
+        ],
+        "outline": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "sockets": [
+          {
+            "colour": "any",
+            "x": 2.5,
+            "y": 0.5
+          },
+          {
+            "colour": "green",
+            "x": 0.5,
+            "y": 1.5
+          },
+          {
+            "colour": "green",
+            "x": 1.5,
+            "y": 1.5
+          },
+          {
+            "colour": "green",
+            "x": 2.5,
+            "y": 1.5
+          }
+        ],
+        "outline_confidence": "high",
+        "outline_note": "A bar of 3 along the bottom, a full cell above its right end, and a half cell (bottom-right half) above the middle: a ramp rising to the right.",
+        "cells": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "half_cells": [
+          {
+            "cell": [
+              1,
+              0
+            ],
+            "keeps": "bottom-right"
+          }
+        ],
+        "shape_source": "Muzzy's in-game screenshot, OpenDawngate client, 2026-12-19 (images/loadout/muzzy/stats_list_1.png)"
       },
       "cost_destiny": {
         "2014-09": 900
@@ -919,8 +996,9 @@
             "y": 2.45
           }
         ],
-        "outline_confidence": "medium",
-        "shape_source": "lanepushinggames Dawngate_15.jpg thumbnail; the Collection card (2014-09) agrees"
+        "outline_confidence": "high",
+        "shape_source": "lanepushinggames Dawngate_15.jpg thumbnail; the Collection card (2014-09) agrees",
+        "confirmed_by": "Muzzy's in-game screenshot, OpenDawngate client, 2026-12-19 (images/loadout/muzzy/stats_list_1.png)"
       },
       "cost_destiny": {
         "2014-09": 900

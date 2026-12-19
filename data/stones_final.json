@@ -1,0 +1,2041 @@
+{
+  "meta": {
+    "what": "Every stat Spiritstone in the final game, read from Muzzy's screenshots of the OpenDawngate client (final build), 2026-12-19. This is the file to build loadouts from; spirit_stones.json keeps history, prices and passives.",
+    "grid": "Board is 4 x 4 cells. Shapes are in cell units, x to the right, y down, as drawn in the game list. Stones may turn in quarter-turns but never flip.",
+    "socket_colours": "green = offense, red = defense, blue = utility, any = tri-colour (takes any spark). A stone counts only when every socket holds a matching spark.",
+    "owned_in_screenshot": "The number on each row in Muzzy's collection. It matches how many of that stone fit on one page for most stones (16 / area, rounded down).",
+    "name_null": "The list shows stats, not names; null where no source gives the name. Hover a stone in the game to see it.",
+    "images": "images/loadout/muzzy/"
+  },
+  "shapes": {
+    "square": {
+      "area": 1,
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "square2": {
+      "area": 4,
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "rect2x4": {
+      "area": 8,
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    "domino": {
+      "area": 2,
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "tri_small": {
+      "area": 1,
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "little triangle: long side 2 cells, point 1 cell deep"
+    },
+    "tri_big": {
+      "area": 2,
+      "outline": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "note": "big triangle: half of a 2 x 2 square"
+    },
+    "wedge_a": {
+      "area": 1.5,
+      "outline": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "note": "one cell plus a half cell; slope on the left rising to the top"
+    },
+    "wedge_b": {
+      "area": 1.5,
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "mirror image of wedge_a (slope on the left falling to the bottom). Stones turn but never flip, so the two are different pieces"
+    },
+    "L3": {
+      "area": 3,
+      "outline": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "bar4": {
+      "area": 4,
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "L4": {
+      "area": 4,
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "note": "bar of 3, extra cell under the RIGHT end"
+    },
+    "J4": {
+      "area": 4,
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "note": "bar of 3, extra cell under the LEFT end (mirror of L4)"
+    },
+    "S4": {
+      "area": 4,
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "note": "upright zigzag, top on the left"
+    },
+    "Z4": {
+      "area": 4,
+      "outline": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "note": "upright zigzag, top on the right (mirror of S4)"
+    },
+    "arch": {
+      "area": 5,
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "note": "bar of 3 with a leg under each end"
+    }
+  },
+  "stones": [
+    {
+      "id": "power_square",
+      "name": "Spiritstone of Power (Square)",
+      "group": "Offense",
+      "shape": "square",
+      "owned_in_screenshot": 16,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Power": 0.7
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Power": 0.8
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Power": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "piercing",
+      "name": "Spiritstone of Piercing",
+      "group": "Offense",
+      "shape": "wedge_a",
+      "owned_in_screenshot": 10,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Penetration": 1
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Penetration": 1.2
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Penetration": 1.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "mastery_wedge",
+      "name": "Spiritstone of Mastery (Wedge)",
+      "group": "Offense",
+      "shape": "wedge_b",
+      "owned_in_screenshot": 10,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Mastery": 0.8
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Mastery": 0.9
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Mastery": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "power_triangle",
+      "name": "Spiritstone of Power (Triangle)",
+      "group": "Offense",
+      "shape": "tri_big",
+      "owned_in_screenshot": 8,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 1.6,
+              "y": 1
+            },
+            {
+              "colour": "green",
+              "x": 1,
+              "y": 1.6
+            }
+          ],
+          "stats": {
+            "Power": 1.7
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1.6,
+              "y": 1
+            },
+            {
+              "colour": "red",
+              "x": 1,
+              "y": 1.6
+            }
+          ],
+          "stats": {
+            "Power": 2
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1.6,
+              "y": 1
+            },
+            {
+              "colour": "blue",
+              "x": 1,
+              "y": 1.6
+            }
+          ],
+          "stats": {
+            "Power": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "fervor",
+      "name": "Spiritstone of Fervor",
+      "group": "Offense + Utility",
+      "shape": "tri_big",
+      "owned_in_screenshot": 2,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1.4,
+              "y": 1.4
+            }
+          ],
+          "stats": {
+            "Haste": 1.2,
+            "Power": 1.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3_power_pen",
+      "name": null,
+      "group": "Offense",
+      "shape": "L3",
+      "owned_in_screenshot": 5,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "any",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            },
+            {
+              "colour": "blue",
+              "x": 1.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Power": 1.3,
+            "Penetration": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3_health_power",
+      "name": null,
+      "group": "Offense + Health",
+      "shape": "L3",
+      "owned_in_screenshot": 5,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "any",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            },
+            {
+              "colour": "blue",
+              "x": 1.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Health": 19.3,
+            "Power": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "bar4_mastery",
+      "name": null,
+      "group": "Offense",
+      "shape": "bar4",
+      "owned_in_screenshot": 4,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "green",
+              "x": 3.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Mastery": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "draining",
+      "name": "Spiritstone of Draining",
+      "group": "Offense",
+      "shape": "L4",
+      "owned_in_screenshot": 4,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "green",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "green",
+              "x": 2.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Lifedrain_pct": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4_power_mastery",
+      "name": null,
+      "group": "Offense",
+      "shape": "L4",
+      "owned_in_screenshot": 4,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "green",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "green",
+              "x": 2.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Power": 2.3,
+            "Mastery": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4_power_haste",
+      "name": null,
+      "group": "Offense + Utility",
+      "shape": "S4",
+      "owned_in_screenshot": 2,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            },
+            {
+              "colour": "any",
+              "x": 1.5,
+              "y": 1.5
+            },
+            {
+              "colour": "blue",
+              "x": 1.5,
+              "y": 2.5
+            }
+          ],
+          "stats": {
+            "Power": 2.5,
+            "Haste": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "power_growth",
+      "name": "Spiritstone of Power Growth",
+      "group": "Offense",
+      "shape": "arch",
+      "owned_in_screenshot": 2,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "green",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "green",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Power_pct": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "vigor",
+      "name": "Spiritstone of Vigor",
+      "group": "Offense + Health",
+      "shape": "rect2x4",
+      "owned_in_screenshot": 1,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1.4,
+              "y": 0.45
+            },
+            {
+              "colour": "blue",
+              "x": 0.6,
+              "y": 1.5
+            },
+            {
+              "colour": "blue",
+              "x": 1.4,
+              "y": 2.5
+            },
+            {
+              "colour": "blue",
+              "x": 0.6,
+              "y": 3.5
+            }
+          ],
+          "stats": {
+            "Health": 70.9,
+            "Power": 5.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "health_square",
+      "name": "Spiritstone of Health (Square)",
+      "group": "Health",
+      "shape": "square",
+      "owned_in_screenshot": 16,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Health": 11
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Health": 9.2
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Health": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "health_triangle",
+      "name": "Spiritstone of Health (Triangle)",
+      "group": "Health",
+      "shape": "tri_small",
+      "owned_in_screenshot": 16,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 1,
+              "y": 0.4
+            }
+          ],
+          "stats": {
+            "Health": 12.4
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1,
+              "y": 0.4
+            }
+          ],
+          "stats": {
+            "Health": 10.6
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1,
+              "y": 0.4
+            }
+          ],
+          "stats": {
+            "Health": 12.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "regeneration",
+      "name": "Spiritstone of Regeneration",
+      "group": "Health",
+      "shape": "wedge_b",
+      "owned_in_screenshot": 10,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "HealthRegen_per5": 1.4
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "HealthRegen_per5": 1.2
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "HealthRegen_per5": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "stamina",
+      "name": "Spiritstone of Stamina",
+      "group": "Health",
+      "shape": "tri_big",
+      "owned_in_screenshot": 8,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 1.6,
+              "y": 1
+            },
+            {
+              "colour": "green",
+              "x": 1,
+              "y": 1.6
+            }
+          ],
+          "stats": {
+            "Health": 12.4,
+            "HealthRegen_per5": 1
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1.6,
+              "y": 1
+            },
+            {
+              "colour": "red",
+              "x": 1,
+              "y": 1.6
+            }
+          ],
+          "stats": {
+            "Health": 11,
+            "HealthRegen_per5": 0.8
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1.6,
+              "y": 1
+            },
+            {
+              "colour": "blue",
+              "x": 1,
+              "y": 1.6
+            }
+          ],
+          "stats": {
+            "Health": 12.4,
+            "HealthRegen_per5": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bravery",
+      "name": "Spiritstone of Bravery",
+      "group": "Health + Mitigation",
+      "shape": "square2",
+      "owned_in_screenshot": 1,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.6,
+              "y": 0.6
+            },
+            {
+              "colour": "green",
+              "x": 1.4,
+              "y": 1.4
+            }
+          ],
+          "stats": {
+            "Armor": 4,
+            "Health": 27.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4_health_mr",
+      "name": null,
+      "group": "Health + Mitigation",
+      "shape": "L4",
+      "owned_in_screenshot": 4,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "red",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "red",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Health": 22.2,
+            "MagicResist": 3.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "j4_health_armor",
+      "name": null,
+      "group": "Health + Mitigation",
+      "shape": "J4",
+      "owned_in_screenshot": 4,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "red",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Health": 22.2,
+            "Armor": 3.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "z4_health_cdr",
+      "name": null,
+      "group": "Health + Utility",
+      "shape": "Z4",
+      "owned_in_screenshot": 2,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            },
+            {
+              "colour": "any",
+              "x": 1.5,
+              "y": 1.5
+            },
+            {
+              "colour": "blue",
+              "x": 0.5,
+              "y": 2.5
+            }
+          ],
+          "stats": {
+            "Health": 30.3,
+            "CDR_pct": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "health_growth",
+      "name": "Spiritstone of Health Growth",
+      "group": "Health",
+      "shape": "arch",
+      "owned_in_screenshot": 2,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "red",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "red",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Health_pct": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "magic_resistance_square",
+      "name": "Spiritstone of Resistance (Square)",
+      "group": "Mitigation",
+      "shape": "square",
+      "owned_in_screenshot": 16,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "MagicResist": 1.6
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "MagicResist": 1.3
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "MagicResist": 1.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "armor_square",
+      "name": "Spiritstone of Armor (Square)",
+      "group": "Mitigation",
+      "shape": "square",
+      "owned_in_screenshot": 16,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Armor": 1.6
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Armor": 1.3
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Armor": 1.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "mr_wedge",
+      "name": null,
+      "group": "Mitigation",
+      "shape": "wedge_b",
+      "owned_in_screenshot": 10,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "MagicResist": 2.8
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "MagicResist": 2.4
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "MagicResist": 2.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "armor_wedge",
+      "name": null,
+      "group": "Mitigation",
+      "shape": "wedge_a",
+      "owned_in_screenshot": 10,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Armor": 2.8
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Armor": 2.4
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Armor": 2.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "name": "Spiritstone of Defense",
+      "group": "Mitigation",
+      "shape": "domino",
+      "owned_in_screenshot": 8,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "green",
+              "x": 1.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Armor": 1.8,
+            "MagicResist": 1.8
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "red",
+              "x": 1.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Armor": 1.6,
+            "MagicResist": 1.6
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "blue",
+              "x": 1.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Armor": 1.8,
+            "MagicResist": 1.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "j4_armor_haste",
+      "name": null,
+      "group": "Mitigation + Utility",
+      "shape": "J4",
+      "owned_in_screenshot": 4,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "red",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Armor": 4.3,
+            "Haste": 2.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "resist_growth",
+      "name": "Spiritstone of Resist Growth",
+      "group": "Mitigation",
+      "shape": "arch",
+      "owned_in_screenshot": 2,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "red",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "red",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "MagicResist_pct": 6.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "armor_growth",
+      "name": "Spiritstone of Armor Growth",
+      "group": "Mitigation",
+      "shape": "arch",
+      "owned_in_screenshot": 2,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "red",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "red",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Armor_pct": 6.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "haste_square",
+      "name": "Spiritstone of Haste (Square)",
+      "group": "Utility",
+      "shape": "square",
+      "owned_in_screenshot": 16,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Haste": 0.8
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Haste": 0.8
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Haste": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "celerity",
+      "name": "Spiritstone of Celerity",
+      "group": "Utility",
+      "shape": "wedge_a",
+      "owned_in_screenshot": 10,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "CDR_pct": 1.4
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "CDR_pct": 1.4
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1.3,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "CDR_pct": 1.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "haste_triangle",
+      "name": "Spiritstone of Haste (Triangle)",
+      "group": "Utility",
+      "shape": "tri_big",
+      "owned_in_screenshot": 8,
+      "variants": [
+        {
+          "socket_colour": "green",
+          "sockets": [
+            {
+              "colour": "green",
+              "x": 1.6,
+              "y": 1
+            },
+            {
+              "colour": "green",
+              "x": 1,
+              "y": 1.6
+            }
+          ],
+          "stats": {
+            "Haste": 2
+          }
+        },
+        {
+          "socket_colour": "red",
+          "sockets": [
+            {
+              "colour": "red",
+              "x": 1.6,
+              "y": 1
+            },
+            {
+              "colour": "red",
+              "x": 1,
+              "y": 1.6
+            }
+          ],
+          "stats": {
+            "Haste": 2
+          }
+        },
+        {
+          "socket_colour": "blue",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1.6,
+              "y": 1
+            },
+            {
+              "colour": "blue",
+              "x": 1,
+              "y": 1.6
+            }
+          ],
+          "stats": {
+            "Haste": 1.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "fortune",
+      "name": "Spiritstone of Fortune",
+      "group": "Utility",
+      "shape": "L3",
+      "owned_in_screenshot": 5,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "blue",
+              "x": 0.5,
+              "y": 1.5
+            },
+            {
+              "colour": "any",
+              "x": 1.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Vim_per5": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "wisdom",
+      "name": "Spiritstone of Wisdom",
+      "group": "Utility",
+      "shape": "L3",
+      "owned_in_screenshot": 5,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "any",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            },
+            {
+              "colour": "blue",
+              "x": 1.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Experience_pct": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "bar4_haste",
+      "name": null,
+      "group": "Utility",
+      "shape": "bar4",
+      "owned_in_screenshot": 4,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "blue",
+              "x": 3.5,
+              "y": 0.5
+            }
+          ],
+          "stats": {
+            "Haste": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "name": "Spiritstone of Speed",
+      "group": "Utility",
+      "shape": "J4",
+      "owned_in_screenshot": 4,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "blue",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "blue",
+              "x": 0.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "MoveSpeed_pct": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "haste_growth",
+      "name": "Spiritstone of Haste Growth",
+      "group": "Utility",
+      "shape": "arch",
+      "owned_in_screenshot": 2,
+      "variants": [
+        {
+          "socket_colour": "fixed",
+          "sockets": [
+            {
+              "colour": "blue",
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "colour": "blue",
+              "x": 1.5,
+              "y": 0.5
+            },
+            {
+              "colour": "blue",
+              "x": 2.5,
+              "y": 0.5
+            },
+            {
+              "colour": "any",
+              "x": 0.5,
+              "y": 1.5
+            },
+            {
+              "colour": "any",
+              "x": 2.5,
+              "y": 1.5
+            }
+          ],
+          "stats": {
+            "Haste_pct": 9
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -317,3 +317,32 @@ Notes:
 - **Unverified finals:** Defense and Celerity values after 2014-01 were not re-checked.
 - **Asset names:** the internal names of the colour versions.
 - **No tiers or rarities:** none were found. The game shows none. Fields are left null.
+
+---
+
+## Final stone list from the game itself (2026-12-19)
+
+`stones_final.json` has every stat stone in the final game: 38 stones, shapes, socket colours and stats per colour. It's read from Muzzy's screenshots of the OpenDawngate client (final build). **Build loadouts from that file.** `spirit_stones.json` keeps the history, prices and passive text.
+
+Shape families (cell units; a page is 4 × 4 = 16 cells):
+
+| Shape | Area | Stones |
+|---|---|---|
+| square (1 × 1) | 1 | Power, Health, Armor, Magic Resistance, Haste squares |
+| little triangle (long side 2, point 1 deep) | 1 | Health triangle, 1 socket |
+| wedge A (one cell + a half cell, slope rising) | 1.5 | Piercing, Armor wedge, Celerity (CDR) |
+| wedge B (mirror of A) | 1.5 | Mastery wedge, Magic Resistance wedge, Regeneration |
+| big triangle (half of 2 × 2) | 2 | Power, Haste and Stamina triangles (2 sockets); Fervor (1 socket) |
+| domino (2 × 1) | 2 | Defense |
+| L of 3 | 3 | Power+Pen, Health+Power, Fortune (Vim), Wisdom (XP) |
+| bar of 4 | 4 | Mastery bar, Haste bar |
+| L of 4 / J of 4 (mirrors) | 4 | L: Draining, Power+Mastery, Health+MR · J: Health+Armor, Armor+Haste, Speed |
+| S of 4 / Z of 4 (mirrors) | 4 | S: Power+Haste · Z: Health+CDR |
+| 2 × 2 square | 4 | Bravery |
+| arch (bar of 3 with a leg under each end) | 5 | the five Growth stones (+% Power / Health / Armor / MR / Haste) |
+| 2 × 4 | 8 | Vigor |
+
+- Stones turn but never flip, so mirror pairs (wedge A/B, L/J, S/Z) are different pieces.
+- Little triangles fill whole-cell quarters: three of them plus two big triangles tile the top half of the page (checked against Muzzy's board screenshot, `images/loadout/check_triangles_rebuilt.png`).
+- The number on each row of the list matches 16 ÷ area, rounded down, for most stones: 16 squares and little triangles, 10 wedges, 8 big triangles and dominoes, 5 L-of-3s, 4 four-cell pieces. Arches, zigzags, Fervor, Bravery and Vigor show lower numbers (2 or 1).
+- Names: the list shows stats, not names, so 12 multi-stat stones have `name: null` (Force and Fortitude are probably two of them).

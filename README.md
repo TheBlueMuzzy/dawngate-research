@@ -11,7 +11,8 @@ Gathered 2026-12-19 from archived wikis, the official site, and patch notes (mos
 | `data/jungle.json` | Jungle camps and creatures, buffs, timers, rewards |
 | `data/map_and_objectives.json` | Minions, structures, spirit wells, roles, timers |
 | `data/loadout_system.md` | How the Loadout works: Spirit Stone shapes, sockets, Sparks, rules |
-| `data/spirit_stones.json`, `data/sparks.json` | Every Spirit Stone and Spark |
+| `data/stones_final.json` | **Every stat stone in the final game: shapes, sockets, stats (build loadouts from this)** |
+| `data/spirit_stones.json`, `data/sparks.json` | Passives, history and prices; every Spark |
 | `sources/*.md` | Where each fact came from, which patch, conflicts, gaps |
 | `images/` | Archived screenshots (map, loadout screen, stone shapes) |
 
