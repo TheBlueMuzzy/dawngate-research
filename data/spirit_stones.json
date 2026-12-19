@@ -1,0 +1,805 @@
+{
+  "meta": {
+    "what": "Dawngate Spiritstones (the shaped pieces placed on the 4 x 4 Loadout grid). Internal asset class: PerkShape, with its outline in a Shape asset.",
+    "coordinate_convention": "Same as the game data (OpenDawngate server, content/board.go): units are grid cells; x = column, y = row; (0,0) = top-left corner of the stone's own unrotated bounding box; y points down. 'outline' = polygon corners in order. 'sockets' = socket centres. The board is 4 x 4 cells. Placement = anchor cell 0..15 (row*4+column) + rotation 0..3 quarter turns clockwise.",
+    "how_shapes_were_obtained": "No per-stone outline table was publicly downloadable (the OpenDawngate content file serves outlines only to logged-in accounts). Outlines below were measured by hand from screenshots: lanepushinggames.com thumbnails (100 px for the whole 4 x 4 board, so 25 px per cell, enlarged 3x), 1080p frames of the official Waystone tutorial (2014-01), and one 1140 px article image (Vigor and Duelist). Corner points were snapped to whole cells, which the game data requires (board.go: 'every corner of build 854's outlines is a whole cell point'). Socket centres are approximate, to about 0.1 cell. outline_confidence: 'code' = stated in the OpenDawngate source; 'high' = measured from a clear image; 'medium' = measured from a small or low-resolution image; null outline = not determinable from what was found.",
+    "stat_rule": "Most stat stones come in three versions, one per socket colour: Green / Red / Blue Spiritstone of X. The stone's bonus is smaller when the socket colour matches the stone's own stat group (green = offense, red = defense/health, blue = utility). Example: Power (Square) +0.7 with a green socket, +0.8 with red or blue.",
+    "activation_rule": "A stone's stats and passive are 'Inactive' until every socket holds a Spark of its colour. A chromatic ('any') socket takes any colour (official tutorial 2014-01).",
+    "versions": {
+      "v2014_01": "Loadouts launch, patch 22 (accounts made before 2014-01-13 got 1,000 Destiny to test them). Source: official tutorial video zc7kbeQiT7s (1080p).",
+      "v2014_09": "Community beta, YouTube capture sk0cH3-6z3w uploaded 2014-09-06, after patch 32.1. This is the latest full list captured. Patch notes 33 to 37.1 change no Spiritstone numbers, so these are treated as final except where noted.",
+      "final_patch": "37.1 (2014-11-04)"
+    },
+    "naming": "Tooltip names: '<Colour> Spiritstone of <Name>' plus an optional shape tag: '(Square)', '(Triangle)', '(Wedge)'. Passive stones: 'Spiritstone of the <Name>'.",
+    "null_means": "not found in any source"
+  },
+  "spirit_stones": [
+    {
+      "id": "duelist",
+      "name": "Spiritstone of the Duelist",
+      "category": "Passive",
+      "passive": {
+        "label": "Unique Passive - Duelist",
+        "text_final": "Your basic attacks apply a stacking mark to the primary target, then deal 5-14 (+3%) bonus magic damage for each stack. Duelist stacks up to 3 times and lasts 4 seconds.",
+        "text_source": "in-client tooltip in the 2014-09 capture (read at 480p; the '(+3%)' Power ratio is small text). Gamepedia (2015 snapshot) writes the ratio as '(+0.03 Power)'.",
+        "history": [
+          { "patch": "27", "change": "Fixed: Duelist bonus damage was being counted as ability damage for the item Form." },
+          { "patch": "29", "change": "Fixed: Duelist's own bonus magic damage applied an extra stack." }
+        ]
+      },
+      "stats": null,
+      "shape": {
+        "label": null,
+        "area_cells": 10,
+        "box": [4, 4],
+        "outline": [[0, 0], [4, 0], [4, 4], [2, 4], [2, 2]],
+        "outline_note": "Not convex: the top-left 2 x 2 block is cut along its diagonal, leaving its upper-right triangle. The right half (2 x 4) is solid.",
+        "sockets": [
+          { "colour": "any", "x": 1.4, "y": 0.55 },
+          { "colour": "green", "x": 3.0, "y": 0.5 },
+          { "colour": "any", "x": 2.5, "y": 1.5 },
+          { "colour": "any", "x": 3.5, "y": 1.5 },
+          { "colour": "green", "x": 3.0, "y": 2.5 },
+          { "colour": "any", "x": 2.5, "y": 3.45 },
+          { "colour": "any", "x": 3.5, "y": 3.45 }
+        ],
+        "outline_confidence": "high",
+        "shape_source": "lanepushinggames Dawngate_12b.png (1140 px) and Dawngate_15.jpg; same shape in the Collection card (2014-09)"
+      },
+      "cost_destiny": { "2014-09": null, "note": "Owned in the 2014-09 capture ('Max'), so no price shown. Given free to new players in 2014-04 (Shapers Guild video)." },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "rogue",
+      "name": "Spiritstone of the Rogue",
+      "category": "Passive",
+      "passive": {
+        "label": "Unique Passive - Rogue",
+        "text_2014_01": "After 5 seconds without being visible to the enemy team, you will ready a Sneak Attack, causing your next basic attack against an enemy shaper to deal 30 to 110 (+15%) additional magical damage.",
+        "text_2014_09": "Whenever you aren't visible to the enemy team, you will ready a Sneak Attack, causing your next basic attack to deal 12-75 (+10%) additional magical damage to the primary target if it's a shaper.",
+        "text_final": "same as text_2014_09 (no later change found)",
+        "history": [
+          { "patch": "30", "change": "Passive recharge time reduced to 0 seconds, down from 5." },
+          { "patch": "33.1 hotfix", "change": "Fixed: Rogue passive procced on jungle minions and lane creeps; it is meant to work only on Shapers." }
+        ],
+        "conflict": "The damage dropped from 30-110 (+15%) to 12-75 (+10%) between 2014-01 and 2014-09; no patch note found for that change."
+      },
+      "stats": null,
+      "shape": {
+        "label": null,
+        "area_cells": 6,
+        "box": [3, 3],
+        "outline": [[0, 0], [2, 0], [2, 1], [3, 1], [3, 3], [2, 3], [2, 2], [0, 2]],
+        "cells": [[0, 0], [1, 0], [0, 1], [1, 1], [2, 1], [2, 2]],
+        "sockets": [
+          { "colour": "any", "x": 0.5, "y": 0.5 },
+          { "colour": "any", "x": 1.5, "y": 0.5 },
+          { "colour": "green", "x": 0.5, "y": 1.5 },
+          { "colour": "any", "x": 1.5, "y": 1.5 },
+          { "colour": "green", "x": 2.5, "y": 1.5 },
+          { "colour": "green", "x": 2.5, "y": 2.5 }
+        ],
+        "outline_confidence": "high",
+        "shape_source": "official tutorial 1080p frame (2014-01), placed at board cell 0, rotation 0. The 2014-09 Collection card looks the same at low resolution."
+      },
+      "cost_destiny": { "2014-09": 1080 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "berserker",
+      "name": "Spiritstone of the Berserker",
+      "category": "Passive",
+      "passive": {
+        "label": "Unique Passive - Berserker",
+        "text_final": "You gain 5% damage reduction for 2 seconds whenever you damage an enemy Shaper (does not trigger from Items and Spells).",
+        "text_source": "Gamepedia 'Berserker' page (Wayback 2014-08-03), paraphrased by the wiki; in-client wording not captured."
+      },
+      "stats": null,
+      "shape": {
+        "label": null,
+        "area_cells": null,
+        "box": null,
+        "outline": null,
+        "description": "Collection card (2014-09, low resolution): a tall piece about 2 cells wide and 3 tall, with its top-left cut on a diagonal (a slanted top edge). About 6 sockets, mostly red, some chromatic. Not measurable from the images found.",
+        "sockets": null,
+        "outline_confidence": null
+      },
+      "cost_destiny": { "2014-09": 1080 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "hoplite",
+      "name": "Spiritstone of the Hoplite",
+      "internal_asset_name": "Bulwark",
+      "category": "Passive",
+      "passive": {
+        "label": "Unique Passive - Hoplite",
+        "text_final": "You gain bonus Power equal to 10% of your Armor.",
+        "text_source": "OpenDawngate server test against the real build-854 game data (perktext_test.go: asset 'Bulwark')",
+        "history": [
+          { "when": "before patch 30", "value_pct_of_armor": 12 },
+          { "patch": "30", "value_pct_of_armor": 10, "change": "reduced to 10% of Armor, down from 12%" }
+        ],
+        "conflict": "lanepushinggames (review published 2015) shows 8%. The build-854 game data (final client) says 10%, so 10% is used as final."
+      },
+      "stats": null,
+      "shape": {
+        "label": null,
+        "area_cells": 5,
+        "box": [3, 2],
+        "outline": [[0, 0], [3, 0], [3, 1], [2, 2], [1, 2], [0, 1]],
+        "outline_note": "A 3 x 1 bar with a trapezoid hanging below it, like a shield: the bottom row is cut on both diagonals, so it covers half of the left cell, all of the middle cell and half of the right cell.",
+        "sockets": [
+          { "colour": "red", "x": 0.5, "y": 0.5 },
+          { "colour": "any", "x": 1.5, "y": 0.5 },
+          { "colour": "green", "x": 2.5, "y": 0.5 },
+          { "colour": "any", "x": 1.5, "y": 1.45 }
+        ],
+        "outline_confidence": "medium",
+        "shape_source": "lanepushinggames Dawngate_15.jpg thumbnail; matches the Collection card (2014-09) and the Reddit image 04i7Ca5 (2014-09)"
+      },
+      "cost_destiny": { "2014-09": 990 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "warden",
+      "name": "Spiritstone of the Warden",
+      "category": "Passive",
+      "passive": {
+        "label": "Unique Passive - Warden",
+        "text_final": "After 10 seconds without taking damage, you gain a shield equal to 7% of your maximum Health.",
+        "text_source": "in-client Collection tooltip (2014-09 capture); Gamepedia agrees",
+        "history": [
+          { "when": "2013-07 premade 'Force Bubble Loadout' (Fandom wiki)", "value_pct_max_health": 8, "note": "Earlier premade-loadout system; this is probably the same effect under an older name (inference)." }
+        ]
+      },
+      "stats": null,
+      "shape": {
+        "label": null,
+        "area_cells": null,
+        "box": null,
+        "outline": null,
+        "description": "Collection card (2014-09): about 3 wide and 3 tall, a C or reversed-C shape (top row of 3, middle row with one cell on the right, bottom row of 3), mostly red sockets. Not measured.",
+        "sockets": null,
+        "outline_confidence": null
+      },
+      "cost_destiny": { "2014-09": 1080 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "scavenger",
+      "name": "Spiritstone of the Scavenger",
+      "category": "Passive",
+      "passive": {
+        "label": "Unique Passive - Scavenger",
+        "text_final": "You gain 10% Movement Speed while a visible enemy Shaper nearby has less than 40% Health.",
+        "text_source": "Gamepedia (Wayback 2014-08-03), paraphrased by the wiki"
+      },
+      "stats": null,
+      "shape": {
+        "label": null,
+        "area_cells": null,
+        "box": null,
+        "outline": null,
+        "description": "Collection card (2014-09): about 4 wide, a horizontal bar with an arrow- or triangle-shaped end (diagonal edges on the right) and a block below on the left. About 6 sockets. Not measured.",
+        "sockets": null,
+        "outline_confidence": null
+      },
+      "cost_destiny": { "2014-09": 990 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "reaper",
+      "name": "Spiritstone of the Reaper",
+      "category": "Passive",
+      "passive": {
+        "label": "Unique Passive - Reaper",
+        "text_final": "You gain 30 Power for 10 seconds whenever you score a kill or assist.",
+        "history": [
+          { "when": "patch 22", "power": 25 },
+          { "patch": "23", "power": 30, "change": "increased to 30, up from 25" }
+        ]
+      },
+      "stats": null,
+      "shape": {
+        "label": null,
+        "area_cells": 5.5,
+        "box": [3, 3],
+        "outline": [[0, 0], [3, 0], [3, 1], [2, 2], [2, 1], [1, 1], [1, 3], [0, 3]],
+        "outline_note": "An upside-down L (a bar of 3 on top, a leg of 3 down the left) plus a half-cell triangle under the right end of the bar (corners (2,1), (3,1), (2,2)).",
+        "sockets": [
+          { "colour": "green", "x": 0.5, "y": 0.5 },
+          { "colour": "green", "x": 1.5, "y": 0.5 },
+          { "colour": "any", "x": 2.5, "y": 0.5 },
+          { "colour": "green", "x": 0.5, "y": 1.5 },
+          { "colour": "green", "x": 0.5, "y": 2.5 }
+        ],
+        "outline_confidence": "medium",
+        "shape_source": "lanepushinggames Dawngate_15.jpg thumbnail; the Collection card (2014-09) looks the same"
+      },
+      "cost_destiny": { "2014-09": 990 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "ravager",
+      "name": "Spiritstone of the Ravager",
+      "category": "Passive",
+      "passive": {
+        "label": "Unique Passive - Ravager",
+        "text_final": "While dealing damage you gain up to 7-26 Power (by level), stacking over time to the maximum after 10 seconds.",
+        "text_source": "Gamepedia (2014-08) plus patch 23",
+        "history": [
+          { "when": "patch 22", "power": "8 to 29", "stacked_on": "dealing and receiving damage", "deactivate_after_s": 5 },
+          { "patch": "23", "power": "7 to 26", "stacked_on": "dealing damage only", "deactivate_after_s": 3 }
+        ]
+      },
+      "stats": null,
+      "shape": {
+        "label": null,
+        "area_cells": null,
+        "box": null,
+        "outline": null,
+        "description": "Collection card (2014-09): about 4 wide and 2 tall, a bottom bar with a raised part on the right whose left side rises on a diagonal (a ramp). About 5 sockets, mostly green. Not measured.",
+        "sockets": null,
+        "outline_confidence": null
+      },
+      "cost_destiny": { "2014-09": 900 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "outrider",
+      "name": "Spiritstone of the Outrider",
+      "category": "Passive",
+      "passive": {
+        "label": "Unique Passive - Outrider",
+        "text_final": "You gain 10% Movement Speed until you enter combat. Outrider refreshes after 5 seconds without dealing or taking damage.",
+        "history": [
+          { "patch": "23", "change": "The buff now ends on entering combat, not only when the user deals damage." },
+          { "patch": "27", "change": "Fixed: self-inflicted damage (Fenmore, Viyana health costs) ended the buff." }
+        ]
+      },
+      "stats": null,
+      "shape": {
+        "label": null,
+        "area_cells": 4,
+        "box": [2, 3],
+        "outline": [[1, 0], [2, 1], [2, 2], [1, 2], [1, 3], [0, 3], [0, 1]],
+        "outline_note": "A 'house' shape: a triangular roof (corners (0,1), (1,0), (2,1)) on a 2 x 1 block, with one more cell below on the left.",
+        "sockets": [
+          { "colour": "any", "x": 0.9, "y": 0.6 },
+          { "colour": "green", "x": 0.5, "y": 1.5 },
+          { "colour": "green", "x": 1.4, "y": 1.5 },
+          { "colour": "any", "x": 0.5, "y": 2.45 }
+        ],
+        "outline_confidence": "medium",
+        "shape_source": "lanepushinggames Dawngate_15.jpg thumbnail; the Collection card (2014-09) agrees"
+      },
+      "cost_destiny": { "2014-09": 900 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "adventurer",
+      "name": "Spiritstone of the Adventurer",
+      "category": "Passive",
+      "passive": {
+        "label": "Unique Passive - Adventurer",
+        "text_final": "You gain 8% bonus Movement Speed in tall grass.",
+        "history": [
+          { "when": "2013-07 premade 'Adventurer Loadout' (Fandom wiki)", "text": "+6.9 Armor, +6 Power; passive: 8% bonus Movement Speed in tall grass" }
+        ]
+      },
+      "stats": null,
+      "shape": {
+        "label": null,
+        "area_cells": 6,
+        "box": [4, 2],
+        "outline": [[1, 0], [3, 0], [3, 1], [4, 1], [4, 2], [0, 2], [0, 1], [1, 1]],
+        "cells": [[1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [3, 1]],
+        "sockets": [
+          { "colour": "any", "x": 1.5, "y": 0.5 },
+          { "colour": "any", "x": 2.5, "y": 0.5 },
+          { "colour": "any", "x": 0.5, "y": 1.5 },
+          { "colour": "green", "x": 1.5, "y": 1.5 },
+          { "colour": "green", "x": 2.5, "y": 1.5 },
+          { "colour": "any", "x": 3.5, "y": 1.5 }
+        ],
+        "outline_confidence": "medium",
+        "shape_source": "lanepushinggames Dawngate_15.jpg thumbnail; the Collection card (2014-09) agrees"
+      },
+      "cost_destiny": { "2014-09": 1080 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "brawler",
+      "name": "Spiritstone of the Brawler",
+      "category": "Passive",
+      "passive": {
+        "label": "Unique Passive - Brawler",
+        "text_final": "You gain 3-6 (by level) Armor and Magic Resistance for each nearby enemy Shaper.",
+        "history": [
+          { "when": "2013-07 premade 'Brawler Loadout' (Fandom wiki)", "text": "+112 Health; passive 3 to 7 Armor and Magic Resist per nearby enemy Shaper" },
+          { "when": "patch 22 to 29", "value": "3-7" },
+          { "patch": "30", "value": "3-6", "change": "reduced to 3-6, down from 3-7" }
+        ]
+      },
+      "stats": null,
+      "shape": {
+        "label": null,
+        "area_cells": 5,
+        "box": [3, 3],
+        "outline": [[2, 0], [3, 0], [3, 3], [0, 3], [0, 2], [2, 2]],
+        "cells": [[2, 0], [2, 1], [0, 2], [1, 2], [2, 2]],
+        "sockets": [
+          { "colour": "any", "x": 2.5, "y": 0.5 },
+          { "colour": "any", "x": 2.5, "y": 1.5 },
+          { "colour": "any", "x": 0.5, "y": 2.5 },
+          { "colour": "any", "x": 1.5, "y": 2.5 },
+          { "colour": "red", "x": 2.5, "y": 2.5 }
+        ],
+        "outline_confidence": "medium",
+        "shape_source": "lanepushinggames Dawngate_15.jpg thumbnail; the Collection card (2014-09) agrees"
+      },
+      "cost_destiny": { "2014-09": 990 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "unreleased_passives",
+      "name": "Vanguard, Savant, Piledriver, Colossus, Spellweaver, Marauder",
+      "category": "Passive (never released)",
+      "passive": null,
+      "stats": null,
+      "shape": null,
+      "notes": "The OpenDawngate docs (docs/playing.md) say these six Spiritstones are in the game files but were never in the live game. Its tests count 18 perk shapes with passive modifiers in build 854 (the 11 live passives + these 6 = 17; the 18th was not identified).",
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "vigor",
+      "name": "Spiritstone of Vigor",
+      "internal_asset_name": "Starter_HealthPower_B2 (the starter-page copy)",
+      "category": "Offense (listed under Offense in 2014-01 and under Health in the 2014-01 owned list)",
+      "variants": [
+        { "socket_colour": "blue", "tooltip_name": "Blue Spiritstone of Vigor", "stats": { "Health": 70.9, "Power": 5.8 } }
+      ],
+      "shape": {
+        "label": "rectangle16",
+        "area_cells": 8,
+        "box": [2, 4],
+        "outline": [[0, 0], [2, 0], [2, 4], [0, 4]],
+        "sockets": [
+          { "colour": "blue", "x": 1.4, "y": 0.6 },
+          { "colour": "blue", "x": 0.6, "y": 1.5 },
+          { "colour": "blue", "x": 1.4, "y": 2.5 },
+          { "colour": "blue", "x": 0.6, "y": 3.4 }
+        ],
+        "outline_confidence": "code",
+        "shape_source": "OpenDawngate content/starter.go ('rectangle16: 2 wide, 4 high, four blue sockets'); socket positions measured from lanepushinggames Dawngate_12b.png"
+      },
+      "cost_destiny": { "2014-09": null, "note": "part of the free starter page (owned, 'Max')" },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "bravery",
+      "name": "Spiritstone of Bravery",
+      "internal_asset_name": "Starter_ArmorHealth_G2 (the starter-page copy)",
+      "category": "Health",
+      "variants": [
+        { "socket_colour": "green", "tooltip_name": "Green Spiritstone of Bravery", "stats": { "Health": 27.7, "Armor": 4 } }
+      ],
+      "shape": {
+        "label": "square8",
+        "area_cells": 4,
+        "box": [2, 2],
+        "outline": [[0, 0], [2, 0], [2, 2], [0, 2]],
+        "sockets": [
+          { "colour": "green", "x": 0.6, "y": 0.6 },
+          { "colour": "green", "x": 1.4, "y": 1.4 }
+        ],
+        "outline_confidence": "code",
+        "shape_source": "OpenDawngate content/starter.go and board_test.go; socket positions measured from the 2014-09 default page"
+      },
+      "notes": "The 2014-09 Collection shows a second card labelled 'Bravery' with a different shape (about 3 x 2, red sockets). It may be another colour version or a misreading at 480p.",
+      "cost_destiny": { "2014-09": null },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "fervor",
+      "name": "Spiritstone of Fervor",
+      "internal_asset_name": "Starter_HastePower_R1 (the starter-page copy)",
+      "category": "Offense",
+      "variants": [
+        { "socket_colour": "red", "tooltip_name": "Red Spiritstone of Fervor", "stats": { "Power": 1.2, "Haste": 1.2 } }
+      ],
+      "shape": {
+        "label": "triangle4_starter",
+        "area_cells": 2,
+        "box": [2, 2],
+        "outline": [[2, 0], [2, 2], [0, 2]],
+        "outline_note": "The bottom-right half of a 2 x 2 square, cut along the diagonal from its top-right to its bottom-left corner. Two Fervors fill one 2 x 2 square.",
+        "sockets": [
+          { "colour": "red", "x": 1.4, "y": 1.4 }
+        ],
+        "outline_confidence": "code",
+        "shape_source": "OpenDawngate content/board_test.go: Outline {{2,0},{2,2},{0,2}}, SocketAt {{1.4,1.4}}"
+      },
+      "cost_destiny": { "2014-09": null },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "draining",
+      "name": "Spiritstone of Draining",
+      "category": "Offense",
+      "variants": [
+        { "socket_colour": "green", "tooltip_name": "Green Spiritstone of Draining", "stats_2014_01": { "Lifedrain_pct": 1.6 }, "stats_final": { "Lifedrain_pct": 2 } }
+      ],
+      "history": [ { "patch": "27", "change": "Lifedrain increased to 2%, up from 1.6%." } ],
+      "shape": {
+        "label": null,
+        "area_cells": 4,
+        "box": null,
+        "outline": null,
+        "description": "An L of 4 cells (a row of 3 with 1 more below one end), 4 green sockets, from the list icon and the Collection card. On the 2014-01 tutorial page it filled column 3 rows 1-3 plus row 3 column 2. Exact orientation in its own box not confirmed.",
+        "sockets": null,
+        "outline_confidence": null
+      },
+      "cost_destiny": { "2014-01": 250, "2014-09": 700 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "wisdom",
+      "name": "Spiritstone of Wisdom",
+      "category": "Utility",
+      "variants": [
+        { "socket_colour": "blue + chromatic (two 'any', one blue)", "tooltip_name": null, "stats": { "Experience_received_pct": 2 } }
+      ],
+      "shape": {
+        "label": null,
+        "area_cells": 3,
+        "box": [2, 2],
+        "outline": [[1, 0], [2, 0], [2, 2], [0, 2], [0, 1], [1, 1]],
+        "sockets": [
+          { "colour": "any", "x": 1.5, "y": 0.5 },
+          { "colour": "any", "x": 0.5, "y": 1.5 },
+          { "colour": "blue", "x": 1.5, "y": 1.5 }
+        ],
+        "outline_confidence": "medium",
+        "shape_source": "lanepushinggames Dawngate_15.jpg thumbnail"
+      },
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "fortune",
+      "name": "Spiritstone of Fortune",
+      "category": "Utility",
+      "variants": [
+        { "socket_colour": "blue + chromatic (one 'any', two blue)", "tooltip_name": null, "stats": { "Vim_per_5s": 0.7 } }
+      ],
+      "shape": {
+        "label": null,
+        "area_cells": 3,
+        "box": [2, 2],
+        "outline": [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [0, 2]],
+        "sockets": [
+          { "colour": "blue", "x": 0.5, "y": 0.5 },
+          { "colour": "any", "x": 0.5, "y": 1.5 },
+          { "colour": "blue", "x": 1.5, "y": 1.5 }
+        ],
+        "outline_confidence": "medium",
+        "shape_source": "lanepushinggames Dawngate_15.jpg thumbnail; the 2014-09 Collection card agrees"
+      },
+      "notes": "The 2014-01 list shows a 'Vim Per 5 Seconds' stone, value hidden by the cursor.",
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "speed",
+      "name": "Spiritstone of Speed",
+      "category": "Utility",
+      "variants": [
+        { "socket_colour": "blue", "tooltip_name": "Blue Spiritstone of Speed", "stats_before_27": { "Movement_speed_pct": 2 }, "stats_final": { "Movement_speed_pct": 2.5 } }
+      ],
+      "history": [ { "patch": "27", "change": "Movement Speed increased to 2.5%, up from 2%." } ],
+      "shape": {
+        "label": null,
+        "area_cells": null,
+        "box": null,
+        "outline": null,
+        "description": "Collection card (2014-09): an L of about 4 cells (a row of 3 with 1 below the left end), blue sockets. Reddit (2014-10-17) says it has two required blue sockets. Not measured.",
+        "sockets": null,
+        "outline_confidence": null
+      },
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "force",
+      "name": "Spiritstone of Force",
+      "category": null,
+      "variants": null,
+      "shape": { "outline": null, "description": "Collection card (2014-09): a row of 3 with 1 more below the right end (about 4 cells), 4 sockets. Not measured.", "outline_confidence": null },
+      "notes": "Stats not captured. The 2014-09 Offense list has a 700-Destiny stone giving '+2.3 Power, +1.4 Mastery' whose name was not shown; it may be Force (unconfirmed).",
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "fortitude",
+      "name": "Spiritstone of Fortitude",
+      "category": null,
+      "variants": null,
+      "shape": { "outline": null, "description": "Collection card (2014-09): a row of 3 with 1 below the right end, red sockets. Not measured.", "outline_confidence": null },
+      "notes": "Stats not captured. The 2014-01 owned list has a red-socket stone of this L-like shape giving '+22.2 Health, +3.2 Magic Resistance' (name not shown); it may be Fortitude (unconfirmed).",
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "growth_stones",
+      "name": "Power Growth / Health Growth / Armor Growth / Resist Growth / Haste Growth",
+      "category": "Growth (percentage) stones",
+      "variants": [
+        { "name": "Power Growth", "stats_2014_09": { "Power_pct": 4 }, "cost_destiny_2014_09": 810 },
+        { "name": "Red Spiritstone of Armor Growth", "stats_patch_22": { "Armor_pct": 11 }, "stats_final": { "Armor_pct": 6.6 }, "note": "patch 23: reduced to 6.6%, down from 11%" },
+        { "name": "Red Spiritstone of Resist Growth", "stats_patch_22": { "MagicResist_pct": 11 }, "stats_final": { "MagicResist_pct": 6.6 }, "note": "patch 23" },
+        { "name": "Health Growth", "stats": null },
+        { "name": "Haste Growth", "stats": null }
+      ],
+      "shape": {
+        "outline": null,
+        "description": "All five Collection cards (2014-09) show the same 5-cell arch: a row of 3 on top with one cell under each end (an upside-down U), 5 sockets. Not measured.",
+        "outline_confidence": null
+      },
+      "cost_destiny": { "Power Growth 2014-09": 810 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "power_square",
+      "name": "Spiritstone of Power (Square)",
+      "category": "Offense",
+      "variants": [
+        { "socket_colour": "green", "tooltip_name": "Green Spiritstone of Power (Square)", "stats": { "Power": 0.7 } },
+        { "socket_colour": "red", "tooltip_name": "Red Spiritstone of Power (Square)", "stats": { "Power": 0.8 } },
+        { "socket_colour": "blue", "tooltip_name": "Blue Spiritstone of Power (Square)", "stats": { "Power": 0.8 } }
+      ],
+      "shape": { "label": "square", "area_cells": 1, "box": [1, 1], "outline": [[0, 0], [1, 0], [1, 1], [0, 1]], "sockets": [ { "colour": "(variant colour)", "x": 0.5, "y": 0.5 } ], "outline_confidence": "high", "shape_source": "list icons and Collection cards in both captures" },
+      "cost_destiny": { "2014-09": 160 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "piercing",
+      "name": "Spiritstone of Piercing",
+      "category": "Offense",
+      "variants": [
+        { "socket_colour": "green", "tooltip_name": "Green Spiritstone of Piercing", "stats": { "Defense_Penetration": 1.0 } },
+        { "socket_colour": "red", "tooltip_name": "Red Spiritstone of Piercing", "stats": { "Defense_Penetration": 1.2 } },
+        { "socket_colour": "blue", "tooltip_name": "Blue Spiritstone of Piercing", "stats": { "Defense_Penetration": 1.2 } }
+      ],
+      "shape": { "label": null, "area_cells": null, "outline": null, "description": "A small slanted quadrilateral (wedge or parallelogram), one socket, about 1.5 cells. Low-resolution icons only; same family as Mastery, Celerity and Regeneration.", "outline_confidence": null },
+      "cost_destiny": { "2014-09": 325 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "mastery_wedge",
+      "name": "Spiritstone of Mastery (Wedge)",
+      "category": "Offense",
+      "variants": [
+        { "socket_colour": "green", "tooltip_name": "Green Spiritstone of Mastery (Wedge)", "stats": { "Mastery": 0.8 } },
+        { "socket_colour": "red", "tooltip_name": "Red Spiritstone of Mastery (Wedge)", "stats": { "Mastery": 0.9 } },
+        { "socket_colour": "blue", "tooltip_name": "Blue Spiritstone of Mastery (Wedge)", "stats": { "Mastery": 0.9 } }
+      ],
+      "shape": { "label": "wedge", "area_cells": null, "outline": null, "description": "Collection card: a trapezoid with a long top edge and one slanted short side, one socket. Probably the mirror image of Celerity's 1.5-cell trapezoid (unconfirmed).", "outline_confidence": null },
+      "cost_destiny": { "2014-09": 325 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "power_triangle",
+      "name": "Spiritstone of Power (Triangle)",
+      "category": "Offense",
+      "variants": [
+        { "socket_colour": "green", "tooltip_name": "Green Spiritstone of Power (Triangle)", "stats": { "Power": 1.7 } },
+        { "socket_colour": "red", "tooltip_name": "Red Spiritstone of Power (Triangle)", "stats": { "Power": 2 } },
+        { "socket_colour": "blue", "tooltip_name": "Blue Spiritstone of Power (Triangle)", "stats": { "Power": 2 } }
+      ],
+      "shape": { "label": "triangle (half of 2 x 2)", "area_cells": 2, "box": [2, 2], "outline": null, "description": "Collection card: a right triangle the size of half a 2 x 2 square (same family as Stamina and Fervor) with 2 sockets of the variant colour. Exact corner set and socket points not measured.", "outline_confidence": null },
+      "cost_destiny": { "2014-09": 350 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "health_square",
+      "name": "Spiritstone of Health (Square)",
+      "category": "Health",
+      "variants": [
+        { "socket_colour": "green", "tooltip_name": "Green Spiritstone of Health (Square)", "stats": { "Health": 11 } },
+        { "socket_colour": "red", "tooltip_name": "Red Spiritstone of Health (Square)", "stats": { "Health": 9.2 } },
+        { "socket_colour": "blue", "tooltip_name": "Blue Spiritstone of Health (Square)", "stats": { "Health": 11 } }
+      ],
+      "shape": { "label": "square", "area_cells": 1, "box": [1, 1], "outline": [[0, 0], [1, 0], [1, 1], [0, 1]], "sockets": [ { "colour": "(variant colour)", "x": 0.5, "y": 0.5 } ], "outline_confidence": "high" },
+      "cost_destiny": { "2014-09": 160 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "health_triangle",
+      "name": "Spiritstone of Health (triangle shape; exact tag not captured)",
+      "category": "Health",
+      "variants": [
+        { "socket_colour": "green", "stats": { "Health": 12.4 } },
+        { "socket_colour": "red", "stats": { "Health": 10.6 } },
+        { "socket_colour": "blue", "stats": { "Health": 12.4 } }
+      ],
+      "shape": { "label": null, "area_cells": null, "outline": null, "description": "An upside-down triangle (wide top edge, point at the bottom), one socket. Low-resolution icons only.", "outline_confidence": null },
+      "cost_destiny": { "2014-09": 160 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "regeneration",
+      "name": "Spiritstone of Regeneration",
+      "category": "Health",
+      "variants": [
+        { "socket_colour": "green", "tooltip_name": "Green Spiritstone of Regeneration", "stats_2014_01": { "HealthRegen_per5": 2.3 }, "stats_final": { "HealthRegen_per5": 1.4 } },
+        { "socket_colour": "red", "tooltip_name": "Red Spiritstone of Regeneration", "stats_2014_01": { "HealthRegen_per5": 2 }, "stats_final": { "HealthRegen_per5": 1.2 } },
+        { "socket_colour": "blue", "tooltip_name": "Blue Spiritstone of Regeneration", "stats_2014_01": { "HealthRegen_per5": 2.3 }, "stats_final": { "HealthRegen_per5": 1.4 } }
+      ],
+      "history": [ { "patch": "32.1", "change": "G 2.3 -> 1.4, R 2 -> 1.2, B 2.3 -> 1.4" } ],
+      "shape": { "label": null, "area_cells": null, "outline": null, "description": "A slanted wedge (trapezoid) with one socket, same family as Mastery (Wedge). Not measured.", "outline_confidence": null },
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "stamina",
+      "name": "Spiritstone of Stamina",
+      "category": "Health",
+      "variants": [
+        { "socket_colour": "green", "tooltip_name": "Green Spiritstone of Stamina", "stats_2014_01": { "Health": 14.3, "HealthRegen_per5": 1.9 }, "stats_patch29": { "Health": 12.4, "HealthRegen_per5": 1.6 }, "stats_final": { "Health": 12.4, "HealthRegen_per5": 1 } },
+        { "socket_colour": "red", "tooltip_name": "Red Spiritstone of Stamina", "stats_2014_01": { "Health": 12.4, "HealthRegen_per5": 1.6 }, "stats_patch29": { "Health": 11, "HealthRegen_per5": 1.4 }, "stats_final": { "Health": 11, "HealthRegen_per5": 0.8 } },
+        { "socket_colour": "blue", "tooltip_name": "Blue Spiritstone of Stamina", "stats_2014_01": { "Health": 14.3, "HealthRegen_per5": 1.9 }, "stats_patch29": { "Health": 12.4, "HealthRegen_per5": 1.6 }, "stats_final": { "Health": 12.4, "HealthRegen_per5": 1 } }
+      ],
+      "history": [
+        { "patch": "29", "change": "G and B: Health 14.3 -> 12.4, regen 1.9 -> 1.6. R: Health 12.4 -> 11, regen 1.6 -> 1.4." },
+        { "patch": "32.1", "change": "Regen: B 1.6 -> 1, G 'down from 1.4' -> 1 (the note says 1.4, though patch 29 set it to 1.6), R 1.4 -> 0.8." }
+      ],
+      "shape": {
+        "label": "triangle (half of 2 x 2)",
+        "area_cells": 2,
+        "box": [2, 2],
+        "outline": [[2, 0], [2, 2], [0, 2]],
+        "sockets": [
+          { "colour": "green", "x": 1.55, "y": 0.9 },
+          { "colour": "green", "x": 1.0, "y": 1.5 }
+        ],
+        "outline_confidence": "medium",
+        "shape_source": "lanepushinggames Dawngate_15.jpg ('Stamina: +1 health regen per 5 seconds, +12.4 health' = Green Stamina after patch 32.1), with green sockets. Some 2014-09 Collection cards show one socket; not resolved."
+      },
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "magic_resistance_square",
+      "name": "Spiritstone of Resistance (Square)",
+      "category": "Mitigation",
+      "variants": [
+        { "socket_colour": "green", "stats": { "MagicResist": 1.6 } },
+        { "socket_colour": "red", "stats": { "MagicResist": 1.3 } },
+        { "socket_colour": "blue", "stats": { "MagicResist": 1.6 } }
+      ],
+      "shape": { "label": "square", "area_cells": 1, "box": [1, 1], "outline": [[0, 0], [1, 0], [1, 1], [0, 1]], "sockets": [ { "colour": "(variant colour)", "x": 0.5, "y": 0.5 } ], "outline_confidence": "high" },
+      "cost_destiny": { "2014-09": 160 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "armor_square",
+      "name": "Spiritstone of Armor (Square)",
+      "category": "Mitigation",
+      "variants": [
+        { "socket_colour": "green", "stats": { "Armor": 1.6 } },
+        { "socket_colour": "red", "stats": { "Armor": 1.3 } },
+        { "socket_colour": "blue", "stats": { "Armor": 1.6 } }
+      ],
+      "shape": { "label": "square", "area_cells": 1, "box": [1, 1], "outline": [[0, 0], [1, 0], [1, 1], [0, 1]], "sockets": [ { "colour": "(variant colour)", "x": 0.5, "y": 0.5 } ], "outline_confidence": "high" },
+      "cost_destiny": { "2014-09": 160 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "defense",
+      "name": "Spiritstone of Defense",
+      "category": "Mitigation",
+      "variants": [
+        { "socket_colour": "green", "stats_2014_01": { "Armor": 1.8, "MagicResist": 1.8 } },
+        { "socket_colour": "red", "stats_2014_01": { "Armor": 1.6, "MagicResist": 1.6 } },
+        { "socket_colour": "blue", "stats_2014_01": { "Armor": 1.8, "MagicResist": 1.8 } }
+      ],
+      "shape": {
+        "label": "domino",
+        "area_cells": 2,
+        "box": [2, 1],
+        "outline": [[0, 0], [2, 0], [2, 1], [0, 1]],
+        "sockets": [ { "colour": "(variant colour)", "x": 0.5, "y": 0.5 }, { "colour": "(variant colour)", "x": 1.5, "y": 0.5 } ],
+        "outline_confidence": "medium",
+        "shape_source": "Collection cards (2014-09): a 2 x 1 bar with 2 sockets in each colour; socket points assumed at cell centres as on the other stones"
+      },
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "haste_square",
+      "name": "Spiritstone of Haste (Square)",
+      "category": "Utility",
+      "variants": [
+        { "socket_colour": "green", "stats": { "Haste": 0.8 } },
+        { "socket_colour": "red", "stats": { "Haste": 0.8 } },
+        { "socket_colour": "blue", "stats": { "Haste": 0.7 } }
+      ],
+      "shape": { "label": "square", "area_cells": 1, "box": [1, 1], "outline": [[0, 0], [1, 0], [1, 1], [0, 1]], "sockets": [ { "colour": "(variant colour)", "x": 0.5, "y": 0.5 } ], "outline_confidence": "high" },
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "haste_triangle",
+      "name": "Spiritstone of Haste (Triangle)",
+      "category": "Utility",
+      "variants": [
+        { "socket_colour": "green", "tooltip_name": "Green Spiritstone of Haste (Triangle)", "stats": { "Haste": 2 } },
+        { "socket_colour": "red", "stats": { "Haste": 2 }, "note": "value partly hidden by a tooltip in the frame; '+2' visible" },
+        { "socket_colour": "blue", "stats": { "Haste": 1.7 } }
+      ],
+      "shape": { "label": "triangle (half of 2 x 2)", "area_cells": 2, "box": [2, 2], "outline": null, "description": "A right triangle the size of half a 2 x 2 square, 2 sockets (Collection cards). Not measured.", "outline_confidence": null },
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "celerity",
+      "name": "Spiritstone of Celerity",
+      "category": "Utility",
+      "variants": [
+        { "socket_colour": "green", "stats_2014_01": { "CDR_pct": 1.4 } },
+        { "socket_colour": "red", "stats_2014_01": { "CDR_pct": 1.4 } },
+        { "socket_colour": "blue", "stats_2014_01": { "CDR_pct": 1.2 } }
+      ],
+      "shape": {
+        "label": null,
+        "area_cells": 1.5,
+        "box": [2, 1],
+        "outline": [[0, 1], [1, 0], [2, 0], [2, 1]],
+        "sockets": [ { "colour": "(variant colour; red in the source image)", "x": 1.3, "y": 0.45 } ],
+        "outline_confidence": "medium",
+        "shape_source": "lanepushinggames Dawngate_15.jpg thumbnail ('Celerity +1.4% ability cooldown reduction', red socket)"
+      },
+      "cost_destiny": null,
+      "tier": null,
+      "rarity": null
+    }
+  ]
+}

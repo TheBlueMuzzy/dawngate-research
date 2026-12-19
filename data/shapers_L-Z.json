@@ -1,0 +1,5095 @@
+[
+ {
+  "name": "Lillin",
+  "title": "the Old Guard",
+  "roles": [
+   "Burst mage",
+   "Mage",
+   "Ranged",
+   "Magical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 450,
+    "per_level": 67
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.45
+   },
+   "Armor": {
+    "base": 15,
+    "per_level": 3.1
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 54,
+    "per_level": 2.8
+   },
+   "Basic attack Power ratio": {
+    "base": 0.2,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "1.6% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 380,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Chastise",
+    "description": "Lillin may cast her abilities freely. Whenever Lillin's abilities deal damage to an enemy Shaper, they deal additional magical damage based on the target's bonus Health. Fool's Fire: 3% ( +2% of Power % ) of the target's bonus Health per shade. Rebuke, Consecrate & Invocation: 6% ( +4% of Power % ) of the target's bonus Health.",
+    "ranks": {
+     "bonus_health_dmg_fools_fire_per_shade": [
+      "3% (+2% Power)"
+     ],
+     "bonus_health_dmg_other_abilities": [
+      "6% (+4% Power)"
+     ]
+    },
+    "notes": "Values since patch 37.1 (was 4%/8%, 5% per 100 Power).",
+    "summary": "Lillin may cast her abilities freely. Lillin's abilities deal bonus magical damage to enemy Shaper based on the target's bonus Health.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Fool's Fire",
+    "description": "Lillin summons shades, 2 + 1 per Hallowed target, and launches them at target enemy dealing 20/40/60/80/100 ( +25% of Power ) magical damage per shade. Casting Fool's Fire will remove Hallowed from all enemy Shapers.",
+    "ranks": {
+     "range": [
+      650
+     ],
+     "magic_damage_per_shade": [
+      20,
+      40,
+      60,
+      80,
+      100
+     ],
+     "power_ratio": [
+      "25%"
+     ],
+     "cooldown_s": [
+      10,
+      9,
+      8,
+      7,
+      6
+     ],
+     "cost": [
+      null
+     ]
+    },
+    "notes": "Range 650 since patch 37.1 (was 700). Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Lillin summons shades that seek out and damage target enemy. Creates more shades per enemy hit with Consecrate.",
+    "cooldown_cost_text_game_files": "Cooldown 10/9/8/7/6"
+   },
+   {
+    "slot": "W",
+    "name": "Rebuke",
+    "description": "Passive: Lillin's basic attacks and abilities passively penetrate 10/15/20/25/30% of her target's bonus defenses. Active: Lillin conjures a wave of cleansing energy in target direction, dealing between 65/110/155/200/245 ( +60% of Power ) to 30/60/90/120/150 ( +30% of Power ) magical damage. The damage dealt is decreased against targets that are further away from the cast point. Units hit that are close enough to Lillin are knocked back.",
+    "ranks": {
+     "range": [
+      1050
+     ],
+     "passive_bonus_defense_penetration_pct": [
+      10,
+      15,
+      20,
+      25,
+      30
+     ],
+     "magic_damage_min": [
+      30,
+      60,
+      90,
+      120,
+      150
+     ],
+     "power_ratio_min": [
+      "30%"
+     ],
+     "magic_damage_max": [
+      65,
+      110,
+      155,
+      200,
+      245
+     ],
+     "power_ratio_max": [
+      "60%"
+     ],
+     "cooldown_s": [
+      13,
+      11.5,
+      10,
+      8.5,
+      7
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Passive: Lillin gains percent bonus defense penetration. Active: Lillin releases a massive wave in target direction, damaging enemies. Closer enemies are knocked back.",
+    "cooldown_cost_text_game_files": "Cooldown 13/11.5/10/8.5/7"
+   },
+   {
+    "slot": "E",
+    "name": "Consecrate",
+    "description": "Lillin releases a blast of spirit flame in target direction, dealing 60/100/140/180/220 ( +60% of Power ) magical damage to each target passed through. When the projectile ends or hits a Shaper it detonates, dealing 60/100/140/180/220 ( +60% of Power ) magical damage to all enemies in an area around the target. Shapers hit by this ability become Hallowed for 4 seconds.",
+    "ranks": {
+     "range": [
+      1025
+     ],
+     "pass_through_magic_damage": [
+      60,
+      100,
+      140,
+      180,
+      220
+     ],
+     "pass_through_power_ratio": [
+      "60%"
+     ],
+     "detonation_magic_damage": [
+      60,
+      100,
+      140,
+      180,
+      220
+     ],
+     "detonation_power_ratio": [
+      "60%"
+     ],
+     "hallowed_duration_s": [
+      4
+     ],
+     "cooldown_s": [
+      12,
+      11,
+      10,
+      9,
+      8
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Lillin creates a massive plume of fire in target direction, damaging minions passed through. Detonates when hitting a Shaper or at max range, damaging and marking enemies for Fool's Fire.",
+    "cooldown_cost_text_game_files": "Cooldown 12/11/10/9/8"
+   },
+   {
+    "slot": "R",
+    "name": "Invocation",
+    "description": "Lillin summons the spirit of Divinity to destroy target enemy Shaper. The spirit strips the target of 30/50/70% of their maximum Magic Resistance over 2 seconds before firing a projectile in their direction that deals 220/390/560 ( +90% of Power ) magical damage to the first Shaper it hits.",
+    "ranks": {
+     "range": [
+      1050
+     ],
+     "magic_resist_strip_pct": [
+      30,
+      50,
+      70
+     ],
+     "strip_duration_s": [
+      2
+     ],
+     "magic_damage": [
+      220,
+      390,
+      560
+     ],
+     "power_ratio": [
+      "90%"
+     ],
+     "cooldown_s": [
+      140,
+      120,
+      100
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Lillin summons the spirit of Divinity to destroy target enemy Shaper. For a short time, the target has a large percent of their Magic Resistance shredded before the spirit fires a projectile at them, dealing massive damage. This projectile can be blocked.",
+    "cooldown_cost_text_game_files": "Cooldown 140/120/100"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/lillin (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150217234459/http://dawngate.gamepedia.com:80/Lillin (oldid 9700, page last modified 17 November 2014)",
+   "https://web.archive.org/web/2014/https://www.dawngate.com/news/detail/meet-the-shapers---lillin_31667 (official reveal, not read for numbers)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 0.2, CDR->Haste 0.6. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Marah",
+  "title": "the Awakened",
+  "roles": [
+   "Carry bruiser",
+   "Bruiser",
+   "Melee",
+   "Physical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 525,
+    "per_level": 78
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 8,
+    "per_level": 0.5
+   },
+   "Armor": {
+    "base": 21,
+    "per_level": 3
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 1
+   },
+   "Basic attack damage": {
+    "base": 63,
+    "per_level": 2.7
+   },
+   "Basic attack Power ratio": {
+    "base": 1,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "3% attack speed"
+   },
+   "Attack range": {
+    "base": 130,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 395,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Circle of Life",
+    "description": "Marah can use her abilities freely. Whenever a nearby enemy dies, they drop a Seed of Life that Marah can collect to permanently increase her maximum Health. The Health bonus per Seed starts at 3 Health and decreases by 1% for each additional Seed, to a minimum of 0.5.",
+    "ranks": {
+     "health_per_seed_start": [
+      3
+     ],
+     "health_per_seed_min": [
+      0.5
+     ]
+    },
+    "notes": "Detailed section heading on gamepedia reads 'Circle of Health'; summary and fandom read 'Circle of Life'.",
+    "summary": "Marah can use her abilities freely. Whenever a nearby enemy dies, they leave behind a Seed of Life that Marah can collect to permanently increase her maximum Health.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Snapdragon",
+    "description": "Marah sends out a vine, pulling herself to the first enemy or Tree of Life it grabs. If the target is an enemy, Marah roots them as she approaches and strikes them for 80/110/140/170/200 ( +75% of Power ) physical damage when she arrives; if the target is a Tree of Life , Snapdragon's cooldown is refreshed.",
+    "ranks": {
+     "range": [
+      775
+     ],
+     "physical_damage": [
+      80,
+      110,
+      140,
+      170,
+      200
+     ],
+     "power_ratio": [
+      "75%"
+     ],
+     "cooldown_s": [
+      8
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Marah throws a vine that pulls her to the first enemy or Tree of Life it grabs. If it hits an enemy, she roots and damages them; if it hits a Tree of Life, Snapdragon's cooldown is refreshed.",
+    "cooldown_cost_text_game_files": "Cooldown 8"
+   },
+   {
+    "slot": "W",
+    "name": "Tree of Life",
+    "description": "Marah summons a Tree of Life at a targeted location. She gains 6/8/10/12/14% Lifedrain and 20/25/30/35/40% increased Attack Speed while in its aura and for up to 4 seconds after she leaves it. Trees last 5 minutes, and Marah can't have more than 2/3/4/5/6 active Trees at a time.",
+    "ranks": {
+     "range": [
+      625
+     ],
+     "lifedrain_pct": [
+      6,
+      8,
+      10,
+      12,
+      14
+     ],
+     "attack_speed_pct": [
+      20,
+      25,
+      30,
+      35,
+      40
+     ],
+     "max_trees": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "tree_duration_s": [
+      300
+     ],
+     "linger_s": [
+      4
+     ],
+     "cooldown_s": [
+      20
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Marah plants a long-lasting tree that grants her Lifedrain and Attack Speed while she is near it.",
+    "cooldown_cost_text_game_files": "Cooldown 20"
+   },
+   {
+    "slot": "E",
+    "name": "Bramblecrush",
+    "description": "Marah unleashes a knot of brambles that grows into a wall at a targeted location, lasting 5 seconds. Enemies struck by the projectile or the spreading wall take 60/100/140/180/220 ( +50% of Power ) physical damage and their Movement Speed is reduced by 25/30/35/40/45% . Enemies struck by the projectile are slowed for 1 second while enemies in the wall are slowed until they escape it.",
+    "ranks": {
+     "range": [
+      700
+     ],
+     "physical_damage": [
+      60,
+      100,
+      140,
+      180,
+      220
+     ],
+     "power_ratio": [
+      "50%"
+     ],
+     "slow_pct": [
+      25,
+      30,
+      35,
+      40,
+      45
+     ],
+     "wall_duration_s": [
+      5
+     ],
+     "cooldown_s": [
+      12
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Create a wall of brambles, damaging enemies they grow over. The brambles linger, slowing enemies that pass through them.",
+    "cooldown_cost_text_game_files": "Cooldown 12"
+   },
+   {
+    "slot": "R",
+    "name": "Force of Nature",
+    "description": "Marah surges with lifeforce for 15 seconds, gaining 150/275/400 ( +-7.1 + 4.8% of maximum Health/-13.1 + 4.8% of maximum Health/-19 + 4.8% of maximum Health ) increased maximum Health and 50% increased basic attack range. In addition, basic attacks against Shapers will stun the target for 0.75 seconds, deal 15/40/65 ( +3% of maximum Health ) additional physical damage, and heal her for half that amount. This effect can't occur on the same target more than once every 4 seconds.",
+    "ranks": {
+     "duration_s": [
+      15
+     ],
+     "bonus_max_health": [
+      150,
+      275,
+      400
+     ],
+     "bonus_max_health_ratio": [
+      "-7.1 + 4.8% max Health",
+      "-13.1 + 4.8% max Health",
+      "-19 + 4.8% max Health"
+     ],
+     "attack_range_bonus_pct": [
+      50
+     ],
+     "stun_s": [
+      0.75
+     ],
+     "bonus_physical_damage": [
+      15,
+      40,
+      65
+     ],
+     "bonus_damage_ratio": [
+      "3% Maximum Health"
+     ],
+     "per_target_icd_s": [
+      4
+     ],
+     "cooldown_s": [
+      120,
+      105,
+      90
+     ]
+    },
+    "notes": "Gamepedia (stale) shows 150/300/450 (+5% Maximum Health). Patch 32 notes (2014-07-08) reduced it to 150/275/400, matching the game files.",
+    "summary": "Marah gains increased maximum Health and attack range for several seconds, and her attacks against Shapers periodically deal bonus damage, heal her and stun the target.",
+    "cooldown_cost_text_game_files": "Cooldown 120/105/90"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/marah (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150217114439/http://dawngate.gamepedia.com:80/Marah (oldid 9702, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 1, CDR->Haste 0.2. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Mikella",
+  "title": "the Merchant Princess",
+  "roles": [
+   "Carry",
+   "Ranged",
+   "Physical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 520,
+    "per_level": 77
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.6
+   },
+   "Armor": {
+    "base": 16,
+    "per_level": 3
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 58,
+    "per_level": 2.2
+   },
+   "Basic attack Power ratio": {
+    "base": 1,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.4,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.71,
+    "per_level": "2.4% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 370,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Compound Interest",
+    "description": "Mikella may cast her abilities freely. Mikella's attacks and abilities apply marks of Compound Interest for 2 seconds. The fourth consecutive attack or ability against the same target will consume the marks to deal 20 (+4 per level) ( +30% of Power ) bonus physical damage.",
+    "ranks": {
+     "bonus_physical_damage": [
+      "20 (+4 per level)"
+     ],
+     "power_ratio": [
+      "30%"
+     ],
+     "mark_duration_s": [
+      2
+     ]
+    },
+    "notes": "Gamepedia: '20 to 100 (based on level)'.",
+    "summary": "Mikella may cast her abilities freely. In addition, Mikella deals bonus damage whenever she damages an enemy with an attack or ability four times in quick succession.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Collateral",
+    "description": "Mikella tosses a charmed coin, dealing 50/80/110/140/170 ( +40% of Power ) physical damage to each enemy it passes through before returning to Mikella, striking enemies again. Collateral deals 15% less damage each time it hits an enemy after the first (minimum 40%, resets on the return) and reduces the Movement Speed of enemies it hits by 15/17.5/20/22.5/25% for each time it hits them, lasting 2 seconds.",
+    "ranks": {
+     "range": [
+      825
+     ],
+     "physical_damage": [
+      50,
+      80,
+      110,
+      140,
+      170
+     ],
+     "power_ratio": [
+      "40%"
+     ],
+     "slow_pct_per_hit": [
+      15,
+      17.5,
+      20,
+      22.5,
+      25
+     ],
+     "cooldown_s": [
+      10,
+      9.5,
+      9,
+      8.5,
+      8
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Toss a charmed coin that flies out and returns, damaging and slowing enemies it passes through each way.",
+    "cooldown_cost_text_game_files": "Cooldown 10/9.5/9/8.5/8"
+   },
+   {
+    "slot": "W",
+    "name": "Gold Standard",
+    "description": "Mikella uses rare coins for her next 3 basic attacks against her primary target within 5 seconds, causing them to deal 20%, 40%, and 60% increased damage, respectively. Mikella's basic attack becomes immediately usable after using Gold Standard.",
+    "ranks": {
+     "bonus_damage_pct_by_attack": [
+      "20/40/60 (attacks 1/2/3, all ranks)"
+     ],
+     "window_s": [
+      5
+     ],
+     "cooldown_s": [
+      16,
+      14.5,
+      13,
+      11.5,
+      10
+     ]
+    },
+    "notes": null,
+    "summary": "Activate to gain increasing bonus damage on your next three attacks.",
+    "cooldown_cost_text_game_files": "Cooldown 16/14.5/13/11.5/10"
+   },
+   {
+    "slot": "E",
+    "name": "Waltz",
+    "description": "Mikella twirls across the battlefield and flings 3 coins at nearby enemies, dealing 40/65/90/115/140 ( +25% of Power ) physical damage with each. Enemies take 50% less damage from coins after the first. Mikella will not dash through terrain with Waltz.",
+    "ranks": {
+     "range": [
+      400
+     ],
+     "physical_damage_per_coin": [
+      40,
+      65,
+      90,
+      115,
+      140
+     ],
+     "power_ratio": [
+      "25%"
+     ],
+     "coins": [
+      3
+     ],
+     "cooldown_s": [
+      14,
+      13,
+      12,
+      11,
+      10
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Twirl across the battlefield flinging coins at nearby enemies.",
+    "cooldown_cost_text_game_files": "Cooldown 14/13/12/11/10"
+   },
+   {
+    "slot": "R",
+    "name": "Final Payment",
+    "description": "Mikella focuses on a single enemy Shaper for a short period, then hurls a barrage of 6 coins at them, dealing a total of 270/480/690 ( +110% of Power ) physical damage split evenly amongst each coin. These coins can be blocked by other enemy Shapers crossing their path.",
+    "ranks": {
+     "range": [
+      1900
+     ],
+     "total_physical_damage": [
+      270,
+      480,
+      690
+     ],
+     "power_ratio": [
+      "110%"
+     ],
+     "coins": [
+      6
+     ],
+     "cooldown_s": [
+      140,
+      120,
+      100
+     ]
+    },
+    "notes": "Total damage is split evenly among the 6 coins (OpenDawngate text). Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Concentrate, then hurl a barrage of coins at a target, inflicting massive damage. Other enemy Shapers can block the barrage.",
+    "cooldown_cost_text_game_files": "Cooldown 140/120/100"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/mikella (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150217075001/http://dawngate.gamepedia.com:80/Mikella (oldid 9713, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 1, CDR->Haste 0.15. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Mina",
+  "title": "the Tyrant",
+  "roles": [
+   "Ranged support",
+   "Support",
+   "Ranged",
+   "Magical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 440,
+    "per_level": 65
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.5
+   },
+   "Armor": {
+    "base": 10,
+    "per_level": 2.9
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 53,
+    "per_level": 2.7
+   },
+   "Basic attack Power ratio": {
+    "base": 0.2,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "2% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 380,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Master/Servant",
+    "description": "Mina may cast her abilities freely. Mina forms a bond with the first ally Shaper that remains near her for more than 3 seconds, increasing both their Movement Speed by 24 as long as they remain close.",
+    "ranks": {
+     "movespeed_bonus": [
+      24
+     ],
+     "bond_delay_s": [
+      3
+     ]
+    },
+    "notes": "Gamepedia: 25.",
+    "summary": "Mina may cast her abilities freely. Mina forms a bond with the closest ally Shaper, increasing both their Movement Speed while they remain close.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Spite",
+    "description": "Mina fires a ghostly force in target direction, dealing 40/80/120/160/200 ( +45% of Power ) magical damage to the first target hit. If the target struck was a Shaper, Mina or her Host will become empowered for the next 4 seconds - differently depending on Mina or her Host's Archetype. Carry, Mage, Assassin: Next damage dealt to an enemy Shaper crushes their soul, dealing 40/75/110/145/180 ( +40% of Power ) bonus magical damage. Bruiser, Tank, Support: Next damage dealt to an enemy Shaper crushes their body, dealing 20/40/60/80/100 ( +20% of Power ) bonus magical damage and slowing them by 25/30/35/40/45% for 2 seconds.",
+    "ranks": {
+     "range": [
+      950
+     ],
+     "magic_damage": [
+      40,
+      80,
+      120,
+      160,
+      200
+     ],
+     "power_ratio": [
+      "45%"
+     ],
+     "empower_bonus_dmg_carry_mage_assassin": [
+      40,
+      75,
+      110,
+      145,
+      180
+     ],
+     "empower_ratio_carry_mage_assassin": [
+      "40%"
+     ],
+     "empower_bonus_dmg_bruiser_tank_support": [
+      20,
+      40,
+      60,
+      80,
+      100
+     ],
+     "empower_ratio_bruiser_tank_support": [
+      "20%"
+     ],
+     "empower_slow_pct": [
+      25,
+      30,
+      35,
+      40,
+      45
+     ],
+     "cooldown_s": [
+      11,
+      10,
+      9,
+      8,
+      7
+     ]
+    },
+    "notes": "Patch 34 notes print the new damage as 40/80/120/170/200 (likely a typo); game files and gamepedia both have 40/80/120/160/200. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Fires a ghostly force in target direction, damaging the first enemy hit. If the enemy was a Shaper, Mina or her Host gain a buff that causes their next attack to deal additional damage.",
+    "cooldown_cost_text_game_files": "Cooldown 11/10/9/8/7"
+   },
+   {
+    "slot": "W",
+    "name": "Key to the Heart",
+    "description": "First Cast: Mina leaves her body, becoming untargetable and attaching to target ally Shaper. Mina immediately grants her Host 30/47/65/82/100 ( +35% of Power ) shielding, and generates an additional 6/9/13/16/20 ( +7% of Power ) shielding every 1.5 seconds (up to a max of 60/95/130/165/200 ( +70% of Power )). Mina takes 40% of the damage her Host takes. Recast: Mina leaves her Host and rematerializes her body at target location, shielding herself for 60/95/130/165/200 ( +70% of Power ) before dealing 35/60/85/110/135 ( +40% of Power ) magical damage and fearing all enemies in an area for 0.5 seconds.",
+    "ranks": {
+     "range": [
+      600
+     ],
+     "initial_shield": [
+      30,
+      47,
+      65,
+      82,
+      100
+     ],
+     "initial_shield_ratio": [
+      "35%"
+     ],
+     "shield_per_1_5s": [
+      6,
+      9,
+      13,
+      16,
+      20
+     ],
+     "shield_tick_ratio": [
+      "7%"
+     ],
+     "max_shield": [
+      60,
+      95,
+      130,
+      165,
+      200
+     ],
+     "max_shield_ratio": [
+      "70%"
+     ],
+     "recast_self_shield": [
+      60,
+      95,
+      130,
+      165,
+      200
+     ],
+     "recast_self_shield_ratio": [
+      "70%"
+     ],
+     "recast_magic_damage": [
+      35,
+      60,
+      85,
+      110,
+      135
+     ],
+     "recast_power_ratio": [
+      "40%"
+     ],
+     "fear_s": [
+      0.5
+     ],
+     "cooldown_s": [
+      13
+     ]
+    },
+    "notes": "Gamepedia rounds differently: 30/48/65/83/100 and 6/10/13/17/20. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "First Cast: Mina jumps into target ally Shaper, shielding them. Recast: Mina jumps to target location, damaging and fearing all nearby enemies.",
+    "cooldown_cost_text_game_files": "Cooldown 13"
+   },
+   {
+    "slot": "E",
+    "name": "Siphon Soul",
+    "description": "Instantly depletes the soul of target enemy, dealing 50/85/120/155/190 ( +60% of Power ) magical damage and granting Mina or her Host 15% ( +4% of Power % ) Damage Reduction for 4 seconds.",
+    "ranks": {
+     "range": [
+      600
+     ],
+     "magic_damage": [
+      50,
+      85,
+      120,
+      155,
+      190
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "damage_reduction": [
+      "15% (+4% Power)"
+     ],
+     "duration_s": [
+      4
+     ],
+     "cooldown_s": [
+      14,
+      13,
+      12,
+      11,
+      10
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Mina instantly damages target enemy, granting her or her Host increased damage reduction.",
+    "cooldown_cost_text_game_files": "Cooldown 14/13/12/11/10"
+   },
+   {
+    "slot": "R",
+    "name": "Sever Ties",
+    "description": "Mina instantly exposes the soul of all enemy Shapers in an area, dealing 90/150/210 ( +40% of Power ) magical damage and causing them to take 10% ( +4% of Power % ) increased damage from Shapers for 5 seconds.",
+    "ranks": {
+     "range": [
+      550
+     ],
+     "magic_damage": [
+      90,
+      150,
+      210
+     ],
+     "power_ratio": [
+      "40%"
+     ],
+     "damage_amp": [
+      "10% (+4% Power)"
+     ],
+     "duration_s": [
+      5
+     ],
+     "cooldown_s": [
+      130,
+      115,
+      100
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Mina exposes the souls of all Shapers in an area, damaging them and causing them to take increased damage for a short time.",
+    "cooldown_cost_text_game_files": "Cooldown 130/115/100"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/mina (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150208120250/http://dawngate.gamepedia.com:80/Mina (oldid 9703, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 0.2, CDR->Haste 0.6. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Moya",
+  "title": "the Smuggler",
+  "roles": [
+   "Carry bruiser",
+   "Bruiser",
+   "Melee",
+   "Physical damage"
+  ],
+  "resource": "Energy",
+  "base_stats": {
+   "Health": {
+    "base": 525,
+    "per_level": 78
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 8,
+    "per_level": 0.5
+   },
+   "Armor": {
+    "base": 21,
+    "per_level": 3
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 1
+   },
+   "Basic attack damage": {
+    "base": 63,
+    "per_level": 2.7
+   },
+   "Basic attack Power ratio": {
+    "base": 1,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "3% attack speed"
+   },
+   "Attack range": {
+    "base": 130,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 395,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": 200,
+    "per_level": 0
+   },
+   "Resource regeneration": {
+    "base": "50 per 5 s",
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Celerity",
+    "description": "Moya uses Energy to cast her abilities. Moya gains 5 Energy on every basic attack against her primary target and gains up to 32 (+2 per level)% Attack Speed as her Energy depletes.",
+    "ranks": {
+     "energy_per_attack": [
+      5
+     ],
+     "max_attack_speed_pct": [
+      "32 (+2 per level)"
+     ]
+    },
+    "notes": "Gamepedia and patch 32.1 notes: 33-80% based on level.",
+    "summary": "Moya uses Energy to cast her abilities. She gains Energy on every basic attack, and gains Attack Speed as she loses Energy.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Bolt",
+    "description": "Moya dashes, dealing 55/95/135/175/215 ( +40% of Power ) physical damage to each enemy she passes through. Moya will not dash through terrain with Bolt.",
+    "ranks": {
+     "range": [
+      400
+     ],
+     "physical_damage": [
+      55,
+      95,
+      135,
+      175,
+      215
+     ],
+     "power_ratio": [
+      "40%"
+     ],
+     "cooldown_s": [
+      5.5,
+      5,
+      4.5,
+      4,
+      3.5
+     ],
+     "energy_cost": [
+      80,
+      75,
+      70,
+      65,
+      60
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Dash forward, damaging enemies you pass through.",
+    "cooldown_cost_text_game_files": "Cooldown 5.5/5/4.5/4/3.5 Cost 80/75/70/65/60"
+   },
+   {
+    "slot": "W",
+    "name": "Shock",
+    "description": "Moya coaxes her eel to overload. For the next 3 seconds, Moya's basic attacks deal 15/20/25/30/35 ( +10% of Power ) bonus physical damage and reduce the target's Movement Speed by 20/25/30/35/40% for 1.5 seconds. Shocking Bolt: While Shock is active, Moya's next Bolt consumes Shock to deal 35/50/65/80/95 ( +30% of Power ) bonus physical damage and stun each enemy struck for 1 second.",
+    "ranks": {
+     "bonus_physical_damage": [
+      15,
+      20,
+      25,
+      30,
+      35
+     ],
+     "power_ratio": [
+      "10%"
+     ],
+     "slow_pct": [
+      20,
+      25,
+      30,
+      35,
+      40
+     ],
+     "bolt_bonus_damage": [
+      35,
+      50,
+      65,
+      80,
+      95
+     ],
+     "bolt_power_ratio": [
+      "30%"
+     ],
+     "stun_s": [
+      1
+     ],
+     "cooldown_s": [
+      11,
+      10,
+      9,
+      8,
+      7
+     ],
+     "energy_cost": [
+      65,
+      60,
+      55,
+      50,
+      45
+     ]
+    },
+    "notes": "Gamepedia: 10/20/30/40/50.",
+    "summary": "Causes your attacks to deal bonus damage and slow the target and your first Bolt to deal bonus damage and stun.",
+    "cooldown_cost_text_game_files": "Cooldown 11/10/9/8/7 Cost 65/60/55/50/45"
+   },
+   {
+    "slot": "E",
+    "name": "Recharge",
+    "description": "Moya's eel drains its victim to reenergize Moya. For the next 3 seconds, Moya's basic attacks deal 15/20/25/30/35 ( +10% of Power ) bonus physical damage and heal her for 5/10/15/20/25 Health. Recharging Bolt: While Recharge is active, Moya's next Bolt consumes Recharge to deal 35/50/65/80/95 ( +30% of Power ) bonus physical damage and heal her for 5/10/15/20/25 (+ 4/8/12/16/20% of the damage dealt) for each enemy struck.",
+    "ranks": {
+     "bonus_physical_damage": [
+      15,
+      20,
+      25,
+      30,
+      35
+     ],
+     "power_ratio": [
+      "10%"
+     ],
+     "heal_per_attack": [
+      5,
+      10,
+      15,
+      20,
+      25
+     ],
+     "bolt_bonus_damage": [
+      35,
+      50,
+      65,
+      80,
+      95
+     ],
+     "bolt_power_ratio": [
+      "30%"
+     ],
+     "bolt_heal_per_enemy": [
+      5,
+      10,
+      15,
+      20,
+      25
+     ],
+     "bolt_heal_pct_of_damage": [
+      4,
+      8,
+      12,
+      16,
+      20
+     ],
+     "cooldown_s": [
+      6
+     ],
+     "energy_cost": [
+      55,
+      50,
+      45,
+      40,
+      35
+     ]
+    },
+    "notes": null,
+    "summary": "Causes your basic attacks and your first Bolt to deal bonus damage and heal you.",
+    "cooldown_cost_text_game_files": "Cooldown 6 Cost 55/50/45/40/35"
+   },
+   {
+    "slot": "R",
+    "name": "Landfall",
+    "description": "First Cast: Moya lunges forward, grabs and suppresses the first enemy Shaper she touches, pulls them into the sky, then brings them crashing straight down, dealing 150/225/300 ( +60% of Power ) physical damage. Recast: For 2 seconds while Moya and the target are airborne, Moya may recast Landfall to choose a different landing location.",
+    "ranks": {
+     "range": [
+      650
+     ],
+     "physical_damage": [
+      150,
+      225,
+      300
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "recast_window_s": [
+      2
+     ],
+     "cooldown_s": [
+      150,
+      140,
+      130
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Lunge forward, grabbing and suppressing the first enemy struck and leaping off the map, then slamming the enemy into the ground at a nearby location of your choice.",
+    "cooldown_cost_text_game_files": "Cooldown 150/140/130"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/moya (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150220192751/http://dawngate.gamepedia.com:80/Moya (oldid 9716, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 1, CDR->Haste 0.2. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Nissa",
+  "title": "High Huntress (Nissa of the Stonebloom)",
+  "roles": [
+   "Ranged carry",
+   "Carry",
+   "Ranged",
+   "Physical damage"
+  ],
+  "resource": "Focus",
+  "base_stats": {
+   "Health": {
+    "base": 520,
+    "per_level": 77
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.6
+   },
+   "Armor": {
+    "base": 16,
+    "per_level": 3
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 58,
+    "per_level": 2.2
+   },
+   "Basic attack Power ratio": {
+    "base": 1,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.4,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.71,
+    "per_level": "2.4% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 370,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": 100,
+    "per_level": 0
+   },
+   "Resource regeneration": {
+    "base": "15 per 5 s",
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Animal Companion",
+    "description": "Nissa uses Focus to cast her abilities. Nissa generates 5 Focus per basic attack against her primary target. When Nissa enters a bush, Tal'ah dismounts and hides in the bush, granting vision. After 120 seconds, Tal'ah gets lonely and returns to Nissa.",
+    "ranks": {
+     "focus_per_attack": [
+      5
+     ],
+     "tal_ah_duration_s": [
+      120
+     ]
+    },
+    "notes": null,
+    "summary": "Nissa uses Focus to cast her abilities. Her pet Tal'ah will jump off and hide in bushes Nissa passes through, granting vision of the area.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Branching Blade",
+    "description": "Nissa throws a specialty Birraga at her target, dealing 60/95/130/165/200 ( +60% of Power ) physical damage before splitting and hitting two other targets behind the first for 60/95/130/165/200 ( +60% of Power ) physical damage each.",
+    "ranks": {
+     "range": [
+      550
+     ],
+     "physical_damage": [
+      60,
+      95,
+      130,
+      165,
+      200
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "split_damage": [
+      60,
+      95,
+      130,
+      165,
+      200
+     ],
+     "cooldown_s": [
+      10,
+      9,
+      8,
+      7,
+      6
+     ],
+     "focus_cost": [
+      40
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Throw a specialty Birraga that deals damage, then splits and hits two more targets behind the first.",
+    "cooldown_cost_text_game_files": "Cooldown 10/9/8/7/6 Cost 40"
+   },
+   {
+    "slot": "W",
+    "name": "The Chase",
+    "description": "Passive: Nissa's agility increases, granting her 15/20/25/30/35 bonus Haste. Active: Nissa sprints, increasing her Movement Speed by 60%, decaying quickly over 3 seconds and reducing the effectiveness of slows by 35%. Basic attacks during The Chase recover 10 Focus and will refresh The Chase (maximum 3 refreshes.)",
+    "ranks": {
+     "passive_haste": [
+      15,
+      20,
+      25,
+      30,
+      35
+     ],
+     "movespeed_pct": [
+      60
+     ],
+     "duration_s": [
+      3
+     ],
+     "slow_reduction_pct": [
+      35
+     ],
+     "focus_refund_per_attack": [
+      10
+     ],
+     "max_refreshes": [
+      3
+     ],
+     "cooldown_s": [
+      12
+     ],
+     "focus_cost": [
+      20
+     ]
+    },
+    "notes": null,
+    "summary": "Passively increases Haste. Activate to massively increase Movement Speed for a short duration that can be extended by attacking enemies.",
+    "cooldown_cost_text_game_files": "Cooldown 12 Cost 20"
+   },
+   {
+    "slot": "E",
+    "name": "Wing Clip",
+    "description": "Nissa throws a modified Birraga that spins in place for 4 seconds, dealing 80/140/200/260/320 ( +120% of Power ) physical damage to enemies in the area over time and reducing their Movement Speeds by 30/35/40/45/50% .",
+    "ranks": {
+     "range": [
+      675
+     ],
+     "physical_damage_total": [
+      80,
+      140,
+      200,
+      260,
+      320
+     ],
+     "power_ratio": [
+      "120%"
+     ],
+     "slow_pct": [
+      30,
+      35,
+      40,
+      45,
+      50
+     ],
+     "duration_s": [
+      4
+     ],
+     "cooldown_s": [
+      14,
+      13,
+      12,
+      11,
+      10
+     ],
+     "focus_cost": [
+      30
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Throw a Birraga that spins in place, damaging and slowing enemies.",
+    "cooldown_cost_text_game_files": "Cooldown 14/13/12/11/10 Cost 30"
+   },
+   {
+    "slot": "R",
+    "name": "Final Flight",
+    "description": "First Cast: Nissa throws her relic Birraga, dealing 125/225/325 ( +65% of Power ) physical damage to the first enemy it passes through and 10% less damage to each subsequent enemy (minimum 50%) before returning to Nissa, striking enemies again. Recast: Nissa recalls Final Flight early.",
+    "ranks": {
+     "range": [
+      1900
+     ],
+     "physical_damage": [
+      125,
+      225,
+      325
+     ],
+     "power_ratio": [
+      "65%"
+     ],
+     "cooldown_s": [
+      100,
+      90,
+      80
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Nissa throws her relic Birraga, dealing massive physical damage to all enemies it passes through both as it flies out and as it returns.",
+    "cooldown_cost_text_game_files": "Cooldown 100/90/80"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/nissa (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150217022714/http://dawngate.gamepedia.com:80/Nissa (oldid 9718, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 1, CDR->Haste 0.15. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Petrus",
+  "title": "the Artificer",
+  "roles": [
+   "Ability bruiser",
+   "Bruiser",
+   "Melee",
+   "Physical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 515,
+    "per_level": 77
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 7.5,
+    "per_level": 0.65
+   },
+   "Armor": {
+    "base": 19,
+    "per_level": 3.4
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 1
+   },
+   "Basic attack damage": {
+    "base": 59,
+    "per_level": 2.4
+   },
+   "Basic attack Power ratio": {
+    "base": 1,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "3.1% attack speed"
+   },
+   "Attack range": {
+    "base": 130,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 390,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Pure Shaper",
+    "description": "Petrus may cast his abilities freely.",
+    "ranks": {},
+    "notes": null,
+    "summary": "Petrus may cast his abilities freely.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Reprimand",
+    "description": "Petrus delivers a crushing blow, dealing 75/100/125/150/175 ( +60% of Power ) plus 3/6/9/12/15% of the target's maximum Health as physical damage (maximum 100/200/300/400/500 against minions and creatures.)",
+    "ranks": {
+     "range": [
+      170
+     ],
+     "physical_damage": [
+      75,
+      100,
+      125,
+      150,
+      175
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "max_health_pct": [
+      3,
+      6,
+      9,
+      12,
+      15
+     ],
+     "cap_vs_minions_creatures": [
+      100,
+      200,
+      300,
+      400,
+      500
+     ],
+     "cooldown_s": [
+      9,
+      8,
+      7,
+      6,
+      5
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Crush an enemy, dealing damage based on their maximum Health.",
+    "cooldown_cost_text_game_files": "Cooldown 9/8/7/6/5"
+   },
+   {
+    "slot": "W",
+    "name": "Force Slam",
+    "description": "Petrus leaps and slams the ground, dealing 55/80/105/130/155 ( +45% of Power ) physical damage and stunning all nearby enemies for 0.75 seconds.",
+    "ranks": {
+     "range": [
+      450
+     ],
+     "physical_damage": [
+      55,
+      80,
+      105,
+      130,
+      155
+     ],
+     "power_ratio": [
+      "45%"
+     ],
+     "stun_s": [
+      0.75
+     ],
+     "cooldown_s": [
+      11,
+      10,
+      9,
+      8,
+      7
+     ]
+    },
+    "notes": "Gamepedia detailed section: 'Force Wave', 55/80/105/140/165. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Leap and slam the ground, damaging and stunning nearby enemies.",
+    "cooldown_cost_text_game_files": "Cooldown 11/10/9/8/7"
+   },
+   {
+    "slot": "E",
+    "name": "Unyielding Progress",
+    "description": "First Cast: Petrus begins spinning furiously, increasing his Movement Speed by 15%, reducing the effectiveness of slowing effects by 20/25/30/35/40% , moving through units and dealing 240/330/420/510/600 ( +180% of Power ) physical damage to all nearby enemies over 3 seconds. Unyielding Progress reduces the cooldowns of Petrus's other abilities by 0.33 seconds whenever it strikes an enemy Shaper. Recast: Petrus ends Unyielding Progress early. It can also be ended early by casting any other ability.",
+    "ranks": {
+     "range": [
+      275
+     ],
+     "physical_damage_total": [
+      240,
+      330,
+      420,
+      510,
+      600
+     ],
+     "power_ratio": [
+      "180%"
+     ],
+     "movespeed_pct": [
+      15
+     ],
+     "slow_reduction_pct": [
+      20,
+      25,
+      30,
+      35,
+      40
+     ],
+     "cdr_per_shaper_hit_s": [
+      0.33
+     ],
+     "duration_s": [
+      3
+     ],
+     "cooldown_s": [
+      14,
+      13,
+      12,
+      11,
+      10
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Spin furiously, damaging nearby enemies over a few seconds. Damaging Shapers while spinning reduces your other cooldowns.",
+    "cooldown_cost_text_game_files": "Cooldown 14/13/12/11/10"
+   },
+   {
+    "slot": "R",
+    "name": "Maridian Education",
+    "description": "Petrus focuses all his Force into a single strike against target enemy Shaper, dealing 200/375/550 ( +90% of Power ) physical damage and launching them away. The launched enemy will take an additional 175/300/425 ( +70% of Power ) physical damage if they strike a wall, and will deal the same amount and knock aside any enemies they collide with.",
+    "ranks": {
+     "range": [
+      275
+     ],
+     "physical_damage": [
+      200,
+      375,
+      550
+     ],
+     "power_ratio": [
+      "90%"
+     ],
+     "wall_bonus_damage": [
+      175,
+      300,
+      425
+     ],
+     "wall_power_ratio": [
+      "70%"
+     ],
+     "cooldown_s": [
+      100,
+      90,
+      80
+     ]
+    },
+    "notes": "Gamepedia detailed section calls it 'Hypersonic Punch'; patch 37 notes and game files use 'Maridian Education'. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Petrus slams an enemy Shaper, damaging and launching them backwards. The target takes extra damage if they hit a wall, and damages their allies as they fly through them.",
+    "cooldown_cost_text_game_files": "Cooldown 100/90/80"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/petrus (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150217165308/http://dawngate.gamepedia.com:80/Petrus (oldid 9705, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 0.6, CDR->Haste 0.6. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Raina",
+  "title": "the Archivist",
+  "roles": [
+   "Tank",
+   "Melee",
+   "Physical damage"
+  ],
+  "resource": "Discipline",
+  "base_stats": {
+   "Health": {
+    "base": 530,
+    "per_level": 78
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 8,
+    "per_level": 0.75
+   },
+   "Armor": {
+    "base": 20,
+    "per_level": 3.1
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 1
+   },
+   "Basic attack damage": {
+    "base": 61,
+    "per_level": 2.85
+   },
+   "Basic attack Power ratio": {
+    "base": 0.8,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "2.4% attack speed"
+   },
+   "Attack range": {
+    "base": 130,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 385,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": 100,
+    "per_level": 0
+   },
+   "Resource regeneration": {
+    "base": "25 per 5 s",
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Steadfast",
+    "description": "Raina uses Discipline to cast her abilities. Raina heals 11 (+1 per level) each time she successfully Basic Attacks. The amount healed is doubled against Shapers and has a 6 second cooldown.",
+    "ranks": {
+     "heal": [
+      "11 (+1 per level)"
+     ],
+     "cooldown_s": [
+      6
+     ]
+    },
+    "notes": "Gamepedia: '12 to 40 (based on level)'.",
+    "summary": "Raina uses Discipline to cast her abilities. In addition, she heals when she attacks enemies.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Repelling Strike",
+    "description": "Raina charges at target enemy and swings her shield, dealing 65/100/135/170/205 ( +50% of Power ) physical damage to all enemies in front of her and knocking them back. Generates 5 Discipline per target hit (max 20 ).",
+    "ranks": {
+     "range": [
+      275
+     ],
+     "physical_damage": [
+      65,
+      100,
+      135,
+      170,
+      205
+     ],
+     "power_ratio": [
+      "50%"
+     ],
+     "discipline_per_hit": [
+      5
+     ],
+     "discipline_max": [
+      20
+     ],
+     "cooldown_s": [
+      9,
+      8,
+      7,
+      6,
+      5
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Raina charges at an enemy and swings her shield, damaging and knocking back enemies.",
+    "cooldown_cost_text_game_files": "Cooldown 9/8/7/6/5"
+   },
+   {
+    "slot": "W",
+    "name": "Bastion of the North",
+    "description": "Passive: Raina's discipline gives her strength, increasing her Armor and Magic Resistance by 9/13/17/21/25 . Active: Raina forms her shield and focuses on target enemy, granting her vision and increasing all damage she deals to them by 5/7.5/10/12.5/15% while draining her Discipline. In addition, Raina takes 10/13.8/17.5/21.2/25% less damage from enemies in front of her.",
+    "ranks": {
+     "range": [
+      985
+     ],
+     "passive_armor_and_mr": [
+      9,
+      13,
+      17,
+      21,
+      25
+     ],
+     "damage_amp_pct": [
+      5,
+      7.5,
+      10,
+      12.5,
+      15
+     ],
+     "frontal_damage_reduction_pct": [
+      10,
+      13.8,
+      17.5,
+      21.2,
+      25
+     ],
+     "cooldown_s": [
+      1.5
+     ],
+     "discipline_cost": [
+      15
+     ]
+    },
+    "notes": "Gamepedia: rank 4 = 21.3. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Raina raises her shield against an enemy, dealing increased damage to them while reducing all damage she takes from all enemies in front of her.",
+    "cooldown_cost_text_game_files": "Cooldown 1.5 Cost 15"
+   },
+   {
+    "slot": "E",
+    "name": "Shockwave",
+    "description": "Raina slams the ground, launching a shockwave at target enemy that deals 50/85/120/155/190 ( +40% of Power ) physical damage and reduces their Movement Speed by 30/35/40/45/50% for 3 seconds before splitting and hitting up to 3 other enemies behind the first, dealing 50/85/120/155/190 ( +40% of Power ) physical damage to each. Generates 5 Discipline per target hit.",
+    "ranks": {
+     "range": [
+      485
+     ],
+     "physical_damage": [
+      50,
+      85,
+      120,
+      155,
+      190
+     ],
+     "power_ratio": [
+      "40%"
+     ],
+     "slow_pct": [
+      30,
+      35,
+      40,
+      45,
+      50
+     ],
+     "slow_s": [
+      3
+     ],
+     "split_damage": [
+      50,
+      85,
+      120,
+      155,
+      190
+     ],
+     "discipline_per_hit": [
+      5
+     ],
+     "cooldown_s": [
+      12,
+      11,
+      10,
+      9,
+      8
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Raina slams the ground, sending out a shockwave that damages and slows a targeted enemy, then splits and damages up to three other enemies behind the first.",
+    "cooldown_cost_text_game_files": "Cooldown 12/11/10/9/8"
+   },
+   {
+    "slot": "R",
+    "name": "Wisdom's Reach",
+    "description": "Raina throws her hammer, Wisdom's Reach, in target direction. Upon hitting an enemy Shaper, or at max distance, it emits a blast of force dealing 150/225/300 ( +70% of Power ) physical damage to all enemies in the area and stunning them for 1.5 seconds.",
+    "ranks": {
+     "range": [
+      850
+     ],
+     "physical_damage": [
+      150,
+      225,
+      300
+     ],
+     "power_ratio": [
+      "70%"
+     ],
+     "stun_s": [
+      1.5
+     ],
+     "cooldown_s": [
+      130,
+      120,
+      110
+     ]
+    },
+    "notes": "Cooldown 130/120/110 since patch 37.1 (was 150/130/110). Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Raina throws her hammer, damaging and stunning enemies near the first enemy it hits or where it lands.",
+    "cooldown_cost_text_game_files": "Cooldown 130/120/110"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/raina (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150220192755/http://dawngate.gamepedia.com:80/Raina (oldid 9776, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 0.5, CDR->Haste 0.5. Gamepedia differences: Basic attack damage per_level: game files 2.85, gamepedia 2.8",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Renzo",
+  "title": "the Sculptor",
+  "roles": [
+   "Melee support",
+   "Support",
+   "Melee",
+   "Physical damage"
+  ],
+  "resource": "Inspiration",
+  "base_stats": {
+   "Health": {
+    "base": 540,
+    "per_level": 83
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 8,
+    "per_level": 0.85
+   },
+   "Armor": {
+    "base": 20,
+    "per_level": 2.8
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 1
+   },
+   "Basic attack damage": {
+    "base": 58,
+    "per_level": 2.7
+   },
+   "Basic attack Power ratio": {
+    "base": 0.8,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "2.6% attack speed"
+   },
+   "Attack range": {
+    "base": 130,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 385,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": 5,
+    "per_level": 0
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Fists of Inspiration",
+    "description": "Renzo may empower his abilities with Inspiration. Inspiration is lost on death. Renzo's Basic Attacks grant him 12 (+2 per level) Armor for 2.5 seconds and, when the primary target is a Shaper, grant him 1 Inspiration.",
+    "ranks": {
+     "armor_on_attack": [
+      "12 (+2 per level)"
+     ],
+     "armor_duration_s": [
+      2.5
+     ],
+     "inspiration_per_shaper_attack": [
+      1
+     ]
+    },
+    "notes": "Gamepedia: '12 to 50 (based on level)'.",
+    "summary": "Renzo uses Inspiration to empower his abilities. Renzo's Basic Attacks grant him Armor and generate Inspiration when used against enemy Shapers.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Inspiring Strike",
+    "description": "Renzo hammers target enemy, dealing 80/130/180/230/280 ( +70% of Power ) physical damage and generating 1 Inspiration. Generates 2 Inspiration when used against Shapers.",
+    "ranks": {
+     "range": [
+      175
+     ],
+     "physical_damage": [
+      80,
+      130,
+      180,
+      230,
+      280
+     ],
+     "power_ratio": [
+      "70%"
+     ],
+     "inspiration_generated": [
+      "1 (2 vs Shapers)"
+     ],
+     "cooldown_s": [
+      8,
+      7,
+      6,
+      5,
+      4
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Slams an enemy with a giant hammer, damaging them and generating Inspiration.",
+    "cooldown_cost_text_game_files": "Cooldown 8/7/6/5/4"
+   },
+   {
+    "slot": "W",
+    "name": "Renzo's Embrace",
+    "description": "Shields target ally Shaper for 65/115/165/215/265 ( +35% of Power ) damage and increases their Armor by 10/15/20/25/30 for 5 seconds. Fully Inspired : The target is also healed for 50/90/130/170/210 ( +60% of Power ).",
+    "ranks": {
+     "range": [
+      660
+     ],
+     "shield": [
+      65,
+      115,
+      165,
+      215,
+      265
+     ],
+     "shield_ratio": [
+      "35%"
+     ],
+     "armor_bonus": [
+      10,
+      15,
+      20,
+      25,
+      30
+     ],
+     "duration_s": [
+      5
+     ],
+     "inspired_heal": [
+      50,
+      90,
+      130,
+      170,
+      210
+     ],
+     "inspired_heal_ratio": [
+      "60%"
+     ],
+     "cooldown_s": [
+      11,
+      10,
+      9,
+      8,
+      7
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Shields target ally from damage while simultaneously increasing their Armor. Heals the target if Renzo is fully Inspired when casting.",
+    "cooldown_cost_text_game_files": "Cooldown 11/10/9/8/7"
+   },
+   {
+    "slot": "E",
+    "name": "Kinetic Sculpture",
+    "description": "Renzo fires a rupture of stone at target enemy, dealing 50/85/120/155/190 ( +50% of Power ) physical damage and stunning them for 1.25 ( +0.4% of Power ) seconds. Fully Inspired : The target's Armor is reduced by 15/20/25/30/35 ( +12.5% of Power ) for 3 seconds.",
+    "ranks": {
+     "range": [
+      525
+     ],
+     "physical_damage": [
+      50,
+      85,
+      120,
+      155,
+      190
+     ],
+     "power_ratio": [
+      "50%"
+     ],
+     "stun_s": [
+      "1.25 (+0.4% Power)"
+     ],
+     "inspired_armor_reduction": [
+      15,
+      20,
+      25,
+      30,
+      35
+     ],
+     "inspired_armor_reduction_ratio": [
+      "12.5%"
+     ],
+     "cooldown_s": [
+      13,
+      12,
+      11,
+      10,
+      9
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Fires a stone at an enemy, damaging and stunning them. Reduces their Armor if Renzo is fully Inspired when casting.",
+    "cooldown_cost_text_game_files": "Cooldown 13/12/11/10/9"
+   },
+   {
+    "slot": "R",
+    "name": "Masterpiece",
+    "description": "Renzo creates an area of mud at target location, slowing all enemies inside by 20/30/40% . After a brief delay, all enemies in the area take 175/275/375 (+ 65% of Power ) physical damage. Enemies at the epicenter are launched airborne for 1 second, all other enemies are launched away.",
+    "ranks": {
+     "range": [
+      675
+     ],
+     "slow_pct": [
+      20,
+      30,
+      40
+     ],
+     "physical_damage": [
+      175,
+      275,
+      375
+     ],
+     "power_ratio": [
+      "65%"
+     ],
+     "knockup_s": [
+      1
+     ],
+     "cooldown_s": [
+      120,
+      110,
+      100
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Creates a pool of mud, slowing all enemies inside. After a brief delay, a marvelous statue of Renzo bursts forth damaging and knocking up all targets hit.",
+    "cooldown_cost_text_game_files": "Cooldown 120/110/100"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/renzo (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150222054347/http://dawngate.gamepedia.com:80/Renzo (oldid 9803, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 0.3, CDR->Haste 0.6. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Ronan",
+  "title": "the Peacemaker",
+  "roles": [
+   "Ranged carry",
+   "Carry",
+   "Ranged",
+   "Physical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 520,
+    "per_level": 77
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.6
+   },
+   "Armor": {
+    "base": 16,
+    "per_level": 3
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 58,
+    "per_level": 2.2
+   },
+   "Basic attack Power ratio": {
+    "base": 1,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.4,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.71,
+    "per_level": "2.4% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 370,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Keen Senses",
+    "description": "Ronan may cast his abilities freely. Ronan's wards are empowered by his heightened sense of hearing, augmenting normal ward vision with sight over walls, terrain and into bushes.",
+    "ranks": {},
+    "notes": null,
+    "summary": "Ronan may cast his abilities freely. Ronan's wards have enhanced vision, allowing them to see over walls, terrain and into bushes.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Bolt",
+    "description": "Ronan dashes in target direction, resetting his basic attack cooldown and causing his next basic attack within 5 seconds to deal 25% of basic attack damage/30% of basic attack damage/35% of basic attack damage/40% of basic attack damage/45% of basic attack damage bonus physical damage. The bonus damage is equal to 25/29/35/39/45% of Ronan's basic attack damage. Ronan will not dash through terrain with Bolt.",
+    "ranks": {
+     "range": [
+      300
+     ],
+     "bonus_pct_of_attack_damage": [
+      25,
+      30,
+      35,
+      40,
+      45
+     ],
+     "window_s": [
+      5
+     ],
+     "cooldown_s": [
+      6,
+      5,
+      4,
+      3,
+      2
+     ]
+    },
+    "notes": "Game-file text lists 25/30/35/40/45% then a second line '25/29/35/39/45%'. Patch 37.1 notes: 25/30/35/40/45%, cooldown 6/5/4/3/2. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Ronan dashes in target direction, resetting his basic attack and causing it to deal bonus damage.",
+    "cooldown_cost_text_game_files": "Cooldown 6/5/4/3/2"
+   },
+   {
+    "slot": "W",
+    "name": "Injection",
+    "description": "Ronan throws his vim ampoules into the air around him. After 0.75 seconds they inject into him, removing all disabling effects. If any disabling effects were removed, Ronan gains 18/22/27/31/35% increased Movement Speed for 3 seconds.",
+    "ranks": {
+     "delay_s": [
+      0.75
+     ],
+     "movespeed_pct": [
+      18,
+      22,
+      27,
+      31,
+      35
+     ],
+     "duration_s": [
+      3
+     ],
+     "cooldown_s": [
+      20,
+      19,
+      18,
+      17,
+      16
+     ]
+    },
+    "notes": null,
+    "summary": "After a brief delay, Ronan cleanses all disabling effects and gains bonus Movement Speed if any were cleansed.",
+    "cooldown_cost_text_game_files": "Cooldown 20/19/18/17/16"
+   },
+   {
+    "slot": "E",
+    "name": "On The House",
+    "description": "Ronan throws a burning flask in target direction, impacting on the first target hit or after reaching max distance. On The House deals between 60/95/130/165/200 ( +60% of Power ) to 40/65/90/115/140 ( +30% of Power ) physical damage to all targets in a cone and reveals them for 3 seconds. The damage dealt is decreased against targets that are further away from the impact point.",
+    "ranks": {
+     "range": [
+      800
+     ],
+     "physical_damage_min": [
+      40,
+      65,
+      90,
+      115,
+      140
+     ],
+     "power_ratio_min": [
+      "30%"
+     ],
+     "physical_damage_max": [
+      60,
+      95,
+      130,
+      165,
+      200
+     ],
+     "power_ratio_max": [
+      "60%"
+     ],
+     "reveal_s": [
+      3
+     ],
+     "cooldown_s": [
+      14,
+      13,
+      12,
+      11,
+      10
+     ]
+    },
+    "notes": "Raised in patch 36.1 (from 35/50/65/80/95 to 50/80/110/140/170). Gamepedia still shows the old values. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Ronan throws a flask in target direction, dealing damage and revealing all enemies in a cone when it hits an enemy or reaches max range.",
+    "cooldown_cost_text_game_files": "Cooldown 14/13/12/11/10"
+   },
+   {
+    "slot": "R",
+    "name": "Reckoning",
+    "description": "Ronan embodies Justice for the next 6 seconds, causing his basic attacks during this period to deal 50/75/100 ( +20% of Power ) bonus physical damage to his primary target and, if his primary target was an enemy Shaper, additionally ricochet to a nearby enemy Shaper with the lowest percent Health to deal 75/110/145 ( +60% of Power ) physical damage. Reckoning will seek out 2 targets to damage if Ronan is attacking with a Bolt -enhanced basic attack.",
+    "ranks": {
+     "duration_s": [
+      6
+     ],
+     "bonus_physical_damage": [
+      50,
+      75,
+      100
+     ],
+     "power_ratio": [
+      "20%"
+     ],
+     "ricochet_damage": [
+      75,
+      110,
+      145
+     ],
+     "ricochet_ratio": [
+      "60%"
+     ],
+     "cooldown_s": [
+      110,
+      100,
+      90
+     ]
+    },
+    "notes": "Raised in patch 36.1 (from 35/60/85). Gamepedia still shows the old value.",
+    "summary": "For several seconds, Ronan's basic attacks will deal bonus damage and bounce to the nearest low Health Shaper target. Bounces two bullets when using Bolt.",
+    "cooldown_cost_text_game_files": "Cooldown 110/100/90"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/ronan (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150217044209/http://dawngate.gamepedia.com:80/Ronan (oldid 9828, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 1, CDR->Haste 0.15. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Sakari",
+  "title": "the Bride of Winter",
+  "roles": [
+   "Burst mage",
+   "Mage",
+   "Ranged",
+   "Magical damage"
+  ],
+  "resource": "Frost",
+  "base_stats": {
+   "Health": {
+    "base": 450,
+    "per_level": 67
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.45
+   },
+   "Armor": {
+    "base": 15,
+    "per_level": 3.1
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 54,
+    "per_level": 2.8
+   },
+   "Basic attack Power ratio": {
+    "base": 0.2,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "1.6% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 380,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": 10,
+    "per_level": 0
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Black Ice",
+    "description": "Sakari uses Frost to cast Ice Lance . Whenever Sakari deals damage with an ability she gains a stack of Black Ice, granting her 6 ( +7.5% of Power ) Armor for 4 seconds. Stacks up to 5 times for a maximum of 30 ( +37.5% of Power ) Armor.",
+    "ranks": {
+     "armor_per_stack": [
+      "6 (+7.5% Power)"
+     ],
+     "max_armor": [
+      "30 (+37.5% Power)"
+     ],
+     "max_stacks": [
+      5
+     ],
+     "duration_s": [
+      4
+     ]
+    },
+    "notes": "Gamepedia: max 30 (+25% Power). Patch 36.1 raised the ratio to 0.075 per stack.",
+    "summary": "Sakari uses Frost to cast Ice Lance. Whenever Sakari deals damage with an ability she gains a stack of Black Ice, increasing her Armor.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Ice Lance",
+    "description": "Passive: After not using any abilities for 6.5 seconds Sakari will begin to rapidly freeze the air around her, restoring her supply of Frost. Active: Sakari fires an ice bolt in target direction, dealing 45/65/85/105/125 ( +35% of Power ) magical damage to the first enemy hit and applying one stack of Frozen , reducing their Movement Speed by 20% plus an additional 5/7.5/10/12.5/15% per stack for 3 seconds.",
+    "ranks": {
+     "range": [
+      1000
+     ],
+     "magic_damage": [
+      45,
+      65,
+      85,
+      105,
+      125
+     ],
+     "power_ratio": [
+      "35%"
+     ],
+     "frozen_base_slow_pct": [
+      20
+     ],
+     "frozen_slow_per_stack_pct": [
+      5,
+      7.5,
+      10,
+      12.5,
+      15
+     ],
+     "frozen_duration_s": [
+      3
+     ],
+     "frost_cost": [
+      1
+     ],
+     "cooldown_s": [
+      1.5
+     ],
+     "frost_regen_delay_s": [
+      6.5
+     ]
+    },
+    "notes": "Gamepedia: Frost starts restoring after 6 s without abilities; game files: 6.5 s. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Fires an ice bolt in target direction, damaging and applying Frozen to the first target hit. Frozen slows enemies and stacks several times.",
+    "cooldown_cost_text_game_files": "Cooldown 1.5 Cost 1"
+   },
+   {
+    "slot": "W",
+    "name": "Iceberg",
+    "description": "Passive: Sakari creates an Ice Shard every 10 + -10% of Cooldown Reduction Percent seconds and begins to freeze the air around her more quickly, permanently gaining 10/15/20/25/30 Power and causing her Frost to replenish 0.5/1/1.5/2/2.5 seconds faster. Active: Sakari consumes an Ice Shard to instantly freeze the ground at the target location, creating an impassable barrier of ice. The ice persists for 4 seconds before melting. Sakari may store up to 2/3/4/5/5 Ice Shards.",
+    "ranks": {
+     "range": [
+      715
+     ],
+     "passive_power": [
+      10,
+      15,
+      20,
+      25,
+      30
+     ],
+     "frost_replenish_faster_s": [
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+     ],
+     "max_shards": [
+      2,
+      3,
+      4,
+      5,
+      5
+     ],
+     "shard_interval_s": [
+      "10 (reduced by CDR)"
+     ],
+     "barrier_duration_s": [
+      4
+     ],
+     "cooldown_s": [
+      0
+     ]
+    },
+    "notes": "No cooldown (shard-limited). | Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Passive: Increases Frost Generation rate. Active: Creates an ice block at target location, blocking units' movement.",
+    "cooldown_cost_text_game_files": "Cooldown 0"
+   },
+   {
+    "slot": "E",
+    "name": "Shatter",
+    "description": "Sakari blasts the target with ice, consuming any stacks of Frozen on the target to deal 20/30/40/50/60 plus an additional 50/75/100/125/150 ( +30% of Power ) magical damage for each stack of Frozen the target had.",
+    "ranks": {
+     "range": [
+      700
+     ],
+     "base_magic_damage": [
+      20,
+      30,
+      40,
+      50,
+      60
+     ],
+     "magic_damage_per_frozen_stack": [
+      50,
+      75,
+      100,
+      125,
+      150
+     ],
+     "power_ratio_per_stack": [
+      "30%"
+     ],
+     "cooldown_s": [
+      8
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Blasts a target enemy with snow, damaging them based on the number of Frozen stacks they have. Consumes Frozen stacks.",
+    "cooldown_cost_text_game_files": "Cooldown 8"
+   },
+   {
+    "slot": "R",
+    "name": "Avalanche",
+    "description": "Sakari summons a massive ice crystal at the target location, dealing 50/100/150 ( +20% of Power ) magical damage and stunning any enemies within a small radius for 1.75 seconds. The crystal freezes the surrounding area on impact, creating a patch of ice that applies one stack of Frozen to any enemies who enter it. After 1.75 seconds the crystal will shatter, dealing an additional 150/225/300 ( +60% of Power ) magical damage and applying another stack of Frozen to nearby enemies.",
+    "ranks": {
+     "range": [
+      750
+     ],
+     "impact_magic_damage": [
+      50,
+      100,
+      150
+     ],
+     "impact_power_ratio": [
+      "20%"
+     ],
+     "stun_s": [
+      1.75
+     ],
+     "shatter_magic_damage": [
+      150,
+      225,
+      300
+     ],
+     "shatter_power_ratio": [
+      "60%"
+     ],
+     "cooldown_s": [
+      130,
+      120,
+      110
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Summons a massive ice crystal at target location, stunning and damaging enemies while applying Frozen. Explodes after a brief delay, dealing more damage.",
+    "cooldown_cost_text_game_files": "Cooldown 130/120/110"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/sakari (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150221203857/http://dawngate.gamepedia.com:80/Sakari (oldid 9830, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 0.2, CDR->Haste 0.6. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Salous",
+  "title": "the Penitent",
+  "roles": [
+   "Ability bruiser",
+   "Bruiser",
+   "Melee",
+   "Physical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 515,
+    "per_level": 77
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 7.5,
+    "per_level": 0.65
+   },
+   "Armor": {
+    "base": 19,
+    "per_level": 3.4
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 1
+   },
+   "Basic attack damage": {
+    "base": 59,
+    "per_level": 2.4
+   },
+   "Basic attack Power ratio": {
+    "base": 1,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "3.1% attack speed"
+   },
+   "Attack range": {
+    "base": 130,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 390,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Inner Calm, Outer Storm",
+    "description": "Salous may cast his abilities freely. Salous's Movement Speed is increased by between 8% to 20%, based on the number of enemy shapers he has damaged with an attack or ability in the last 5 seconds.",
+    "ranks": {
+     "movespeed_pct_range": [
+      "8 to 20"
+     ]
+    },
+    "notes": "Gamepedia lists 8/11/14/17/20 by number of shapers damaged; game files only give '8% to 20%'. Added in patch 37.",
+    "summary": "Salous may cast his abilities freely. In addition, he receives increased Movement Speed based on the number of enemy shapers he has recently damaged with an attack or ability.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Judgment",
+    "description": "First Cast: Salous projects a shockwave that reveals and marks the first enemy it strikes and 2 enemies behind them for 4 seconds, dealing 30/45/60/75/90 ( +30% of Power ) physical damage to each. Multi-Cast: Salous lunges at target marked enemy near cursor location, dealing 70/85/100/115/130 ( +50% of Power ) physical damage. Salous may recast Judgment once for each marked enemy.",
+    "ranks": {
+     "range": [
+      1000
+     ],
+     "physical_damage": [
+      30,
+      45,
+      60,
+      75,
+      90
+     ],
+     "power_ratio": [
+      "30%"
+     ],
+     "lunge_physical_damage": [
+      70,
+      85,
+      100,
+      115,
+      130
+     ],
+     "lunge_power_ratio": [
+      "50%"
+     ],
+     "mark_s": [
+      4
+     ],
+     "cooldown_s": [
+      11,
+      10,
+      9,
+      8,
+      7
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Project a shockwave that marks the first enemy it strikes and several behind them. Reactivate to dash and strike marked enemies.",
+    "cooldown_cost_text_game_files": "Cooldown 11/10/9/8/7"
+   },
+   {
+    "slot": "W",
+    "name": "Spirit Seals",
+    "description": "Salous focuses, increasing his Haste by 20/30/40/50/60 for 4 seconds and creating 3 orbiting Spirit Seals. The seals break when they touch an enemy, dealing 30/45/60/75/90 ( +30% of Power ) physical damage to nearby enemies. If all Seals are broken, Salous's Haste bonus is refreshed and Salous also increases the Haste of all nearby allied Shapers by 10/15/20/25/30 for 4 seconds.",
+    "ranks": {
+     "radius": [
+      255
+     ],
+     "haste": [
+      20,
+      30,
+      40,
+      50,
+      60
+     ],
+     "physical_damage_per_seal": [
+      30,
+      45,
+      60,
+      75,
+      90
+     ],
+     "power_ratio": [
+      "30%"
+     ],
+     "ally_haste": [
+      10,
+      15,
+      20,
+      25,
+      30
+     ],
+     "duration_s": [
+      4
+     ],
+     "cooldown_s": [
+      11,
+      10,
+      9,
+      8,
+      7
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Summon Seals that orbit you, increasing your Haste and damaging enemies when touched.",
+    "cooldown_cost_text_game_files": "Cooldown 11/10/9/8/7"
+   },
+   {
+    "slot": "E",
+    "name": "Penance",
+    "description": "Salous performs a binding incantation on target nearby enemy, dealing 50/85/120/155/190 ( +50% of Power ) physical damage and rooting them for 1.5 seconds.",
+    "ranks": {
+     "range": [
+      170
+     ],
+     "physical_damage": [
+      50,
+      85,
+      120,
+      155,
+      190
+     ],
+     "power_ratio": [
+      "50%"
+     ],
+     "root_s": [
+      1.5
+     ],
+     "cooldown_s": [
+      12,
+      11,
+      10,
+      9,
+      8
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Bind a nearby enemy, dealing physical damage and rooting them.",
+    "cooldown_cost_text_game_files": "Cooldown 12/11/10/9/8"
+   },
+   {
+    "slot": "R",
+    "name": "Absolution",
+    "description": "Salous releases a great wave of force, dealing 150/225/300 ( +60% of Power ) physical damage to all enemies in an arc and reducing their Movement Speeds by 40% to 80% for 2 seconds, depending on how close they are to Salous. Enemies directly adjacent to Salous are instead dealt 150/225/300 ( +60% of Power ) physical damage and are stunned for 1.5 seconds.",
+    "ranks": {
+     "range": [
+      680
+     ],
+     "physical_damage": [
+      150,
+      225,
+      300
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "stun_s": [
+      1.5
+     ],
+     "slow_pct_range": [
+      "40 to 80"
+     ],
+     "cooldown_s": [
+      150,
+      130,
+      110
+     ],
+     "slow_s": [
+      2
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Release a powerful shockwave, stunning nearby enemies and slowing enemies in a wide arc.",
+    "cooldown_cost_text_game_files": "Cooldown 150/130/110"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/salous (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150218091626/http://dawngate.gamepedia.com:80/Salous (oldid 9832, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 0.6, CDR->Haste 0.6. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Tess",
+  "title": "the Sky Captain",
+  "roles": [
+   "Ranged carry",
+   "Carry",
+   "Ranged",
+   "Physical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 520,
+    "per_level": 77
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.6
+   },
+   "Armor": {
+    "base": 16,
+    "per_level": 3
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 58,
+    "per_level": 2.2
+   },
+   "Basic attack Power ratio": {
+    "base": 1,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.4,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.71,
+    "per_level": "2.4% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 370,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Crow's Nest",
+    "description": "Tess may cast her abilities freely. Tess' Basic Attacks against an enemy Shaper signal a shot from the Osprey, dealing 10 (+3 per level) true damage to the target. This effect has a 10 second cooldown and is delayed by 1 second when Tess is damaged by an enemy Shaper.",
+    "ranks": {
+     "true_damage": [
+      "10 (+3 per level)"
+     ],
+     "cooldown_s": [
+      10
+     ]
+    },
+    "notes": "Gamepedia: '10 to 67 (based on level)'.",
+    "summary": "Tess may cast her abilities freely. Deals true damage when attacking enemy Shapers, on a cooldown. The cooldown of this effect is extended when taking damage from enemy Shapers.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Bombshell",
+    "description": "Fires a missile in target direction, dealing 50/75/100/125/150 ( +80% of Power ) physical damage to the first target hit and applying on-hit effects. Deals 30/45/60/75/90 ( +40% of Power ) physical damage to all targets behind the primary target in a cone. Overdrive: Fires a cluster shot, dealing 87/131/175/218/262 ( +140% of Power ) total physical damage and applying 3 on-hit effects. Deals 52/78/105/131/157 ( +70% of Power ) physical damage to all targets behind the primary target in a cone.",
+    "ranks": {
+     "range": [
+      1000
+     ],
+     "physical_damage": [
+      50,
+      75,
+      100,
+      125,
+      150
+     ],
+     "power_ratio": [
+      "80%"
+     ],
+     "cone_damage": [
+      30,
+      45,
+      60,
+      75,
+      90
+     ],
+     "cone_ratio": [
+      "40%"
+     ],
+     "overdrive_damage": [
+      87,
+      131,
+      175,
+      218,
+      262
+     ],
+     "overdrive_ratio": [
+      "140%"
+     ],
+     "overdrive_cone_damage": [
+      52,
+      78,
+      105,
+      131,
+      157
+     ],
+     "overdrive_cone_ratio": [
+      "70%"
+     ],
+     "cooldown_s": [
+      6,
+      5.5,
+      5,
+      4.5,
+      4
+     ]
+    },
+    "notes": "Gamepedia rounds up: 88/131/175/219/263 and 53/79/105/131/158. Patch 36.1: ratios 0.8/0.4, overdrive 175% of one cast. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Fires a missile in target direction, damaging and applying on-hit effects to the first target struck and damaging all enemies in a cone behind them. Overdrive: Deals increased damage and applies 3 on-hit effects.",
+    "cooldown_cost_text_game_files": "Cooldown 6/5.5/5/4.5/4"
+   },
+   {
+    "slot": "W",
+    "name": "Mount Up",
+    "description": "Tess mounts the Iron Horse over 2 seconds, extended by 0.5 seconds if she takes damage from an enemy Shaper (up to a max of 4 seconds). When mounted, Tess ramps up to 70% increased Movespeed over 2 seconds. After being mounted for 9/8/7/6/5 seconds, Tess' gun becomes Overdriven - empowering her next Bombshell or Backdraft cast. Overdrive may last up to 4 seconds after dismounting. Casting an ability or basic attacking while the Iron Horse is active will cancel the ability. Once mounted, any form of disabling effect applied to Tess will instantly dismount her.",
+    "ranks": {
+     "range": [
+      0
+     ],
+     "movespeed_pct": [
+      70
+     ],
+     "time_to_overdrive_s": [
+      9,
+      8,
+      7,
+      6,
+      5
+     ],
+     "cooldown_s": [
+      18,
+      16,
+      14,
+      12,
+      10
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Grants greatly increased Movespeed after a short mounting period. Remaining mounted for a duration enters Overdrive, empowering Bombshell or Backdraft.",
+    "cooldown_cost_text_game_files": "Cooldown 18/16/14/12/10"
+   },
+   {
+    "slot": "E",
+    "name": "Backdraft",
+    "description": "Tess fires a rocket to target location, dealing 60/105/150/195/240 ( +60% of Power ) physical damage and slowing all targets by 25/30/35/40/45% for 2 seconds. Overdrive: Slow is increased to 40/50/60/70/80% .",
+    "ranks": {
+     "range": [
+      900
+     ],
+     "physical_damage": [
+      60,
+      105,
+      150,
+      195,
+      240
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "slow_pct": [
+      25,
+      30,
+      35,
+      40,
+      45
+     ],
+     "overdrive_slow_pct": [
+      40,
+      50,
+      60,
+      70,
+      80
+     ],
+     "slow_s": [
+      2
+     ],
+     "cooldown_s": [
+      11,
+      10,
+      9,
+      8,
+      7
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Fires a rocket to target location, damaging and slowing all enemies hit. Overdrive: Slow is greatly increased.",
+    "cooldown_cost_text_game_files": "Cooldown 11/10/9/8/7"
+   },
+   {
+    "slot": "R",
+    "name": "Heavy Iron",
+    "description": "Tess orders her skyship, the Osprey, to drop an anchor in target direction, dealing 190/310/430 ( +90% of Power ) physical damage. Tess' anchor destroys the ground it travels along for 4 seconds, causing enemy Shapers to be slowed by 30/40/50% while in the destruction.",
+    "ranks": {
+     "range": [
+      2550
+     ],
+     "physical_damage": [
+      190,
+      310,
+      430
+     ],
+     "power_ratio": [
+      "90%"
+     ],
+     "slow_pct": [
+      30,
+      40,
+      50
+     ],
+     "trail_duration_s": [
+      4
+     ],
+     "cooldown_s": [
+      120,
+      110,
+      100
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Drops an anchor in target direction, damaging all enemies it hits and leaving a trail of destruction on the ground that slows enemies.",
+    "cooldown_cost_text_game_files": "Cooldown 120/110/100"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/tess (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20141020074724/http://dawngate.gamepedia.com:80/Tess (oldid 8663, page last modified 15 October 2014)"
+  ],
+  "notes": "Gamepedia has only an Oct 2014 snapshot; the game-file values (OpenDawngate) supersede it and match patch 36.1.",
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 1, CDR->Haste 0.15. Gamepedia agrees.",
+  "date_last_changed": "15 October 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Varion",
+  "title": "the Mercenary",
+  "roles": [
+   "Carry",
+   "Ranged",
+   "Physical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 520,
+    "per_level": 77
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.6
+   },
+   "Armor": {
+    "base": 16,
+    "per_level": 3
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 58,
+    "per_level": 2.2
+   },
+   "Basic attack Power ratio": {
+    "base": 1,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.4,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.71,
+    "per_level": "2.4% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 370,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Pure Shaper",
+    "description": "Varion may cast his abilities freely.",
+    "ranks": {},
+    "notes": null,
+    "summary": "Varion may cast his abilities freely.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Celerity Shell",
+    "description": "Varion overcharges a shell and fires it, dealing 55/100/145/190/235 ( +70% of Power ) physical damage to the first enemy it passes through and 8% less damage to each subsequent enemy (minimum 60%.)",
+    "ranks": {
+     "range": [
+      950
+     ],
+     "width": [
+      380
+     ],
+     "physical_damage": [
+      55,
+      100,
+      145,
+      190,
+      235
+     ],
+     "power_ratio": [
+      "70%"
+     ],
+     "cooldown_s": [
+      11,
+      10,
+      9,
+      8,
+      7
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Overcharge and fire a shell, damaging all enemies it passes through.",
+    "cooldown_cost_text_game_files": "Cooldown 11/10/9/8/7"
+   },
+   {
+    "slot": "W",
+    "name": "Progress Gate",
+    "description": "First Cast: Varion tosses a Progress Gate onto the battlefield that lasts for 5 seconds. Recast: Varion instantly teleports to the Progress Gate.",
+    "ranks": {
+     "range": [
+      550
+     ],
+     "gate_duration_s": [
+      5
+     ],
+     "cooldown_s": [
+      24,
+      21.5,
+      19,
+      16.5,
+      14
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Throw a gate onto the battlefield. Recast to teleport to it.",
+    "cooldown_cost_text_game_files": "Cooldown 24/21.5/19/16.5/14"
+   },
+   {
+    "slot": "E",
+    "name": "Insight Shell",
+    "description": "Passive: Whenever Varion uses an ability, he gains 20/30/40/50/60 bonus Haste and his next 2 Basic Attacks deal 8/16/24/32/40 ( +10% of Power ) extra physical damage. This effect stacks 6 times and lasts 5 seconds. Active: Varion fires a flare shell, revealing a large area and all enemies in it for 5 seconds.",
+    "ranks": {
+     "range": [
+      1050
+     ],
+     "haste_per_stack": [
+      20,
+      30,
+      40,
+      50,
+      60
+     ],
+     "bonus_physical_damage": [
+      8,
+      16,
+      24,
+      32,
+      40
+     ],
+     "power_ratio": [
+      "10%"
+     ],
+     "max_stacks": [
+      6
+     ],
+     "duration_s": [
+      5
+     ],
+     "reveal_s": [
+      5
+     ],
+     "cooldown_s": [
+      18,
+      17,
+      16,
+      15,
+      14
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Passively grants bonus damage and Haste whenever you cast. Activate to fire a shell that reveals an area.",
+    "cooldown_cost_text_game_files": "Cooldown 18/17/16/15/14"
+   },
+   {
+    "slot": "R",
+    "name": "Chaos Shell",
+    "description": "Varion fires an experimental shell that detonates on the first enemy Shaper hit, causing 240/380/520 ( +100% of Power ) physical damage over 5 seconds to that enemy and all enemy Shapers near them.",
+    "ranks": {
+     "range": [
+      1075
+     ],
+     "physical_damage_total": [
+      240,
+      380,
+      520
+     ],
+     "power_ratio": [
+      "100%"
+     ],
+     "duration_s": [
+      5
+     ],
+     "cooldown_s": [
+      120,
+      105,
+      90
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Fire a shell that causes massive damage over time to the first enemy Shaper it strikes, as well as all other enemy Shapers near them.",
+    "cooldown_cost_text_game_files": "Cooldown 120/105/90"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/varion (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150221191859/http://dawngate.gamepedia.com:80/Varion (oldid 9837, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 1, CDR->Haste 0.15. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Vex",
+  "title": "the Beast",
+  "roles": [
+   "Carry",
+   "Ranged",
+   "Physical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 520,
+    "per_level": 77
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.6
+   },
+   "Armor": {
+    "base": 16,
+    "per_level": 3
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 58,
+    "per_level": 2.2
+   },
+   "Basic attack Power ratio": {
+    "base": 1,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.4,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.71,
+    "per_level": "2.4% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 370,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Pure Shaper",
+    "description": "Vex may use his abilities freely.",
+    "ranks": {},
+    "notes": null,
+    "summary": "Vex may use his abilities freely.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Skewer",
+    "description": "Vex summons a wave of spikes that rips through the ground, dealing 60/95/130/165/200 ( +50% of Power ) physical damage to each enemy it passes through. Enemies with impaired movement are skewered by the spines, reducing their Armor by 15% for 5 seconds.",
+    "ranks": {
+     "range": [
+      950
+     ],
+     "physical_damage": [
+      60,
+      95,
+      130,
+      165,
+      200
+     ],
+     "power_ratio": [
+      "50%"
+     ],
+     "armor_reduction_pct": [
+      15
+     ],
+     "duration_s": [
+      5
+     ],
+     "cooldown_s": [
+      12,
+      11,
+      10,
+      9,
+      8
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Vex produces a wave of spines that rips through the ground, damaging each enemy it passes through. Movement-impaired enemies also have their Armor reduced.",
+    "cooldown_cost_text_game_files": "Cooldown 12/11/10/9/8"
+   },
+   {
+    "slot": "W",
+    "name": "Grievous Wounds",
+    "description": "Passive: Vex's every third basic attack will be a Grievous attack, dealing bonus magical damage equal to 3/3.5/4/4.5/5% ( +2% of Power % ) of the target's maximum Health (maximum 60/75/90/105/120 to minions and creatures.) This passive is disabled while Grievous Wounds is on cooldown. Active: For 8 seconds, all of Vex's basic attacks are Grievous attacks.",
+    "ranks": {
+     "max_health_pct": [
+      3,
+      3.5,
+      4,
+      4.5,
+      5
+     ],
+     "power_ratio": [
+      "+2% Power (as written)"
+     ],
+     "cap_vs_minions_creatures": [
+      60,
+      75,
+      90,
+      105,
+      120
+     ],
+     "active_duration_s": [
+      8
+     ],
+     "cooldown_s": [
+      20,
+      19,
+      18,
+      17,
+      16
+     ]
+    },
+    "notes": "Gamepedia's summary says bonus physical damage, the detailed text and game files say magical damage.",
+    "summary": "Passive: Vex's every third attack is a Grievous attack, dealing bonus magical damage based on the target's maximum Health. Active: For a short time, all of Vex's basic attacks are Grievous.",
+    "cooldown_cost_text_game_files": "Cooldown 20/19/18/17/16"
+   },
+   {
+    "slot": "E",
+    "name": "Jagged Volley",
+    "description": "Vex launches the spikes on his back in a high arc towards a targeted area, dealing 50/85/120/155/190 ( +30% of Power ) physical damage to enemies they strike. The spikes remain stuck in the ground for 4 seconds, reducing the Movement Speed of enemies in the area by 30/35/40/45/50% .",
+    "ranks": {
+     "range": [
+      900
+     ],
+     "physical_damage": [
+      50,
+      85,
+      120,
+      155,
+      190
+     ],
+     "power_ratio": [
+      "30%"
+     ],
+     "slow_pct": [
+      30,
+      35,
+      40,
+      45,
+      50
+     ],
+     "duration_s": [
+      4
+     ],
+     "cooldown_s": [
+      12,
+      11,
+      10,
+      9,
+      8
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Vex fires an arcing volley of spines that damage enemies in an area. The spines linger, slowing enemies that pass through them.",
+    "cooldown_cost_text_game_files": "Cooldown 12/11/10/9/8"
+   },
+   {
+    "slot": "R",
+    "name": "Splintering Spines",
+    "description": "Vex fires Splintering Spines with his basic attacks for 8 seconds. Splintering Spines have 20% increased basic attack range and 30/45/60 additional basic attack damage and shatter on the primary target, dealing 19.5 + 65% of basic attack damage/29.2 + 65% of basic attack damage/39 + 65% of basic attack damage physical damage to enemies in an arc behind the primary target. The shatter damage is equal to 65% of your basic attack damage.",
+    "ranks": {
+     "duration_s": [
+      8
+     ],
+     "attack_range_bonus_pct": [
+      20
+     ],
+     "bonus_attack_damage": [
+      30,
+      45,
+      60
+     ],
+     "splash_pct_of_attack": [
+      65
+     ],
+     "cooldown_s": [
+      100,
+      90,
+      80
+     ],
+     "splash_damage": [
+      "19.5 + 65% of basic attack damage",
+      "29.2 + 65% of basic attack damage",
+      "39 + 65% of basic attack damage"
+     ]
+    },
+    "notes": "Gamepedia heading 'Splintering Spikes'; game files 'Splintering Spines'.",
+    "summary": "Vex fires huge Splintering Spines with each basic attack for several seconds. These spines have increased range and base damage, and shatter on the target, damaging enemies behind them.",
+    "cooldown_cost_text_game_files": "Cooldown 100/90/80"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/vex (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150217053755/http://dawngate.gamepedia.com:80/Vex (oldid 9838, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 1, CDR->Haste 0.15. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Viridian",
+  "title": "the Abyssal",
+  "roles": [
+   "Assassin",
+   "Melee",
+   "Physical damage"
+  ],
+  "resource": "Rage",
+  "base_stats": {
+   "Health": {
+    "base": 530,
+    "per_level": 78
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 7.5,
+    "per_level": 0.6
+   },
+   "Armor": {
+    "base": 19.5,
+    "per_level": 3.3
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 1
+   },
+   "Basic attack damage": {
+    "base": 59,
+    "per_level": 2.6
+   },
+   "Basic attack Power ratio": {
+    "base": 0.3,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "2.6% attack speed"
+   },
+   "Attack range": {
+    "base": 130,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 395,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": 100,
+    "per_level": 0
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Adrenal Glands",
+    "description": "Viridian uses Rage to empower his abilities. Viridian gains 10 Rage from Basic Attacks and Knife Toss . When Viridian's Rage is drained or consumed, Viridian heals for 0.72 (+0.12 per level) ( +1% of Power ) per point of Rage.",
+    "ranks": {
+     "rage_per_attack": [
+      10
+     ],
+     "heal_per_rage_point": [
+      "0.72 (+0.12 per level) (+1% Power)"
+     ]
+    },
+    "notes": "Gamepedia: '0.72 to 3 (based on level) (+0.01)'.",
+    "summary": "Viridian uses Rage to empower his abilities. Viridian is healed whenever his Rage drains or is consumed.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Knife Toss",
+    "description": "Viridian throws a bone knife at the nearest enemy, prioritizing Viridian's basic attack target and then Shapers, dealing 55/90/125/160/195 ( +55% of Power ) physical damage. Enemies struck by a knife take 5/7.5/10/12.5/15% increased damage from Viridian for 5 seconds. This effect stacks twice, but Knife Toss cannot target an enemy with a knife already in them. Viridian generates 1 knife every 6 + -6% of Cooldown Reduction Percent seconds and can hold up to 2 knives.",
+    "ranks": {
+     "range": [
+      625
+     ],
+     "physical_damage": [
+      55,
+      90,
+      125,
+      160,
+      195
+     ],
+     "power_ratio": [
+      "55%"
+     ],
+     "damage_amp_pct": [
+      5,
+      7.5,
+      10,
+      12.5,
+      15
+     ],
+     "amp_duration_s": [
+      5
+     ],
+     "knife_recharge_s": [
+      "6 (reduced by CDR)"
+     ],
+     "max_knives": [
+      2
+     ],
+     "cooldown_s": [
+      0.75
+     ]
+    },
+    "notes": "Gamepedia: cooldown 0.8 s. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Viridian throws a knife at the closest target, causing them to take increased damage from Viridian.",
+    "cooldown_cost_text_game_files": "Cooldown 0.75"
+   },
+   {
+    "slot": "W",
+    "name": "Surge",
+    "description": "First Cast: Viridian dashes in target direction, gaining 10/12.5/15/17.5/20% Movement Speed for 4 seconds. Viridian's next Basic Attack within this window deals 40/80/120/160/200 ( +60% of Power ) bonus physical damage and will allow Viridian to recast Surge. Recast: Viridian dashes in target direction, gaining 10/12/15/17/20% Movement Speed for 4 seconds. Viridian's next Basic Attack within this window deals 40/80/120/160/200 ( +60% of Power ) bonus physical damage. Viridian will not dash through terrain with Surge.",
+    "ranks": {
+     "range": [
+      500
+     ],
+     "movespeed_pct": [
+      10,
+      12.5,
+      15,
+      17.5,
+      20
+     ],
+     "bonus_physical_damage": [
+      40,
+      80,
+      120,
+      160,
+      200
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "window_s": [
+      4
+     ],
+     "cooldown_s": [
+      13,
+      12,
+      11,
+      10,
+      9
+     ]
+    },
+    "notes": "Game-file text shows recast movespeed as 10/12/15/17/20% (rounded) vs first cast 10/12.5/15/17.5/20%. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Viridian dashes in target direction, then gains increased Movement Speed and damage on his next basic attack which allows Surge to be reactivated when used.",
+    "cooldown_cost_text_game_files": "Cooldown 13/12/11/10/9"
+   },
+   {
+    "slot": "E",
+    "name": "Heartstrike",
+    "description": "Viridian performs a tremendous slash against target enemy, dealing 55/85/115/145/175 ( +75% of Power ) + up to 65/115/165/215/265 physical damage based on Viridian's current Rage. Consumes all Rage. If the target is afflicted by Knife Toss , Heartstrike will remove the knife and return it to Viridian.",
+    "ranks": {
+     "range": [
+      170
+     ],
+     "physical_damage": [
+      55,
+      85,
+      115,
+      145,
+      175
+     ],
+     "power_ratio": [
+      "75%"
+     ],
+     "max_rage_bonus_damage": [
+      65,
+      115,
+      165,
+      215,
+      265
+     ],
+     "cooldown_s": [
+      12,
+      11,
+      10,
+      9,
+      8
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Deals massive damage to target enemy based on his Rage. Viridian will remove any Knives in the target, returning them to his supply and allowing the target to be knifed again.",
+    "cooldown_cost_text_game_files": "Cooldown 12/11/10/9/8"
+   },
+   {
+    "slot": "R",
+    "name": "Deep Rising",
+    "description": "Viridian catches a ride on a Cetan Whale in target direction, spearing and dealing 200/325/450 ( +70% of Power ) physical damage to the first enemy Shaper hit by the Cetan Whale spear. The speared target is dragged along with the whale. Other enemy Shapers hit by the whale are knocked away.",
+    "ranks": {
+     "range": [
+      1000
+     ],
+     "physical_damage": [
+      200,
+      325,
+      450
+     ],
+     "power_ratio": [
+      "70%"
+     ],
+     "cooldown_s": [
+      130,
+      120,
+      110
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Viridian summons a giant Cetan Whale in target direction, impaling the first Shaper struck and dragging them along with him. Any other Shapers hit get knocked away.",
+    "cooldown_cost_text_game_files": "Cooldown 130/120/110"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/viridian (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150218023209/http://dawngate.gamepedia.com:80/Viridian (oldid 9901, page last modified 21 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 0.3, CDR->Haste 0.6. Gamepedia differences: Armor base: game files 19.5, gamepedia 19",
+  "date_last_changed": "21 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Viyana",
+  "title": "the Purifier",
+  "roles": [
+   "Support",
+   "Ranged",
+   "Magical damage"
+  ],
+  "resource": "Health (abilities paid with health)",
+  "base_stats": {
+   "Health": {
+    "base": 440,
+    "per_level": 65
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.5
+   },
+   "Armor": {
+    "base": 10,
+    "per_level": 2.9
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 53,
+    "per_level": 2.7
+   },
+   "Basic attack Power ratio": {
+    "base": 0.2,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "2% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 380,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Pulse",
+    "description": "Viyana uses Health to cast her abilities. Viyana gains up to 25% increased effectiveness of Heals, Regen and Lifedrain on her as her current Health decreases.",
+    "ranks": {
+     "max_heal_effectiveness_pct": [
+      25
+     ]
+    },
+    "notes": null,
+    "summary": "Viyana uses Health to cast her abilities, and gains increased effectiveness of Heals, Regen and Lifedrain effectiveness on her based on her missing Health.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Needle",
+    "description": "Fires a cursed bolt in target direction, dealing 70/110/150/190/230 ( +60% of Power ) magical damage to the first target struck. If the target was an enemy Shaper, up to 2 bolts seek out nearby Allies and heal them for 40/55/70/85/100 ( +12% of Bonus Health ). Only 1 bolt if the target was an enemy Minion, Creature or Worker.",
+    "ranks": {
+     "range": [
+      800
+     ],
+     "magic_damage": [
+      70,
+      110,
+      150,
+      190,
+      230
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "ally_heal": [
+      40,
+      55,
+      70,
+      85,
+      100
+     ],
+     "ally_heal_ratio": [
+      "12% Bonus Health"
+     ],
+     "cooldown_s": [
+      12,
+      11,
+      10,
+      9,
+      8
+     ],
+     "health_cost": [
+      30,
+      50,
+      70,
+      90,
+      110
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Launches a cursed bolt in target direction, damaging the first enemy hit before healing nearby low Health allies.",
+    "cooldown_cost_text_game_files": "Cooldown 12/11/10/9/8 Cost 30/50/70/90/110"
+   },
+   {
+    "slot": "W",
+    "name": "Pure Blood",
+    "description": "Viyana generates a Blood Orb every 22 + -22% of Cooldown Reduction Percent/20 + -20% of Cooldown Reduction Percent/18 + -18% of Cooldown Reduction Percent/16 + -16% of Cooldown Reduction Percent/14 + -14% of Cooldown Reduction Percent seconds. Blood Orbs will seek out allied Shapers (except Viyana) with less than 30% Health and heal them for 45 ( +8% of Bonus Health ). Each ally can only be healed once every 15 seconds. Max 5 Orbs. Viyana may consume a Blood Orb to cast to target location, dealing 55/80/105/130/155 ( +50% of Power ) magical damage and reducing shielding and healing done to targets by 25/35/45/55/65% for 3 seconds upon arrival. Enemies hit by multiple Blood Orbs within 3 seconds take 60% damage.",
+    "ranks": {
+     "range": [
+      775
+     ],
+     "orb_interval_s": [
+      "22/20/18/16/14 (reduced by CDR)"
+     ],
+     "orb_heal": [
+      "45 (+8% Bonus Health)"
+     ],
+     "magic_damage": [
+      55,
+      80,
+      105,
+      130,
+      155
+     ],
+     "power_ratio": [
+      "50%"
+     ],
+     "healing_reduction_pct": [
+      25,
+      35,
+      45,
+      55,
+      65
+     ],
+     "max_orbs": [
+      5
+     ],
+     "cooldown_s": [
+      0.5
+     ]
+    },
+    "notes": "Game files: reduces shielding and healing. Gamepedia says healing only and '+8% Health'. Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Generates Blood Orbs that heal nearby low Health allies. Viyana may consume a Blood Orb to damage enemies at target area and reduce their healing.",
+    "cooldown_cost_text_game_files": "Cooldown 0.5"
+   },
+   {
+    "slot": "E",
+    "name": "Leech",
+    "description": "Deals 75/105/135/165/195 ( +50% of Power ) magical damage to target enemy over 2.5 seconds. Each tick, the nearest allied Shaper with the lowest Health is shielded for 26/38/50/62/74 ( +2.5% of Bonus Health ) for 2 seconds. When a Shaper is shielded, the cooldown of Leech is reduced by 0.5 seconds.",
+    "ranks": {
+     "range": [
+      575
+     ],
+     "magic_damage_total": [
+      75,
+      105,
+      135,
+      165,
+      195
+     ],
+     "power_ratio": [
+      "50%"
+     ],
+     "shield_per_tick": [
+      26,
+      38,
+      50,
+      62,
+      74
+     ],
+     "shield_ratio": [
+      "2.5% Bonus Health"
+     ],
+     "cooldown_s": [
+      14
+     ],
+     "health_cost": [
+      25,
+      35,
+      45,
+      55,
+      65
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Drains the soul of target enemy, damaging them and shielding a nearby low Health ally.",
+    "cooldown_cost_text_game_files": "Cooldown 14 Cost 25/35/45/55/65"
+   },
+   {
+    "slot": "R",
+    "name": "Exsanguinate",
+    "description": "Viyana channels and takes control of target enemy Shaper's blood, instantly suppressing them and dealing 150/250/350 ( +60% of Power ) magical damage over 2 seconds. While channeling, Viyana is healed 144/216/288 ( +17.6% of Bonus Health ) over the duration.",
+    "ranks": {
+     "range": [
+      650
+     ],
+     "magic_damage": [
+      150,
+      250,
+      350
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "self_heal": [
+      144,
+      216,
+      288
+     ],
+     "self_heal_ratio": [
+      "17.6% Bonus Health"
+     ],
+     "duration_s": [
+      2
+     ],
+     "cooldown_s": [
+      140,
+      125,
+      110
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Controls target enemy Shaper's blood, suppressing and damaging them while healing Viyana.",
+    "cooldown_cost_text_game_files": "Cooldown 140/125/110"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/viyana (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150220192800/http://dawngate.gamepedia.com:80/Viyana (oldid 9842, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 0.2, CDR->Haste 0.6. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Voluc",
+  "title": "the Devourer",
+  "roles": [
+   "Carry bruiser",
+   "Bruiser",
+   "Melee",
+   "Physical and magical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 525,
+    "per_level": 78
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 8,
+    "per_level": 0.5
+   },
+   "Armor": {
+    "base": 21,
+    "per_level": 3
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 1
+   },
+   "Basic attack damage": {
+    "base": 63,
+    "per_level": 2.7
+   },
+   "Basic attack Power ratio": {
+    "base": 1,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "3% attack speed"
+   },
+   "Attack range": {
+    "base": 160,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 395,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Mark of Consumption",
+    "description": "Voluc may cast his abilities freely. Whenever Voluc deals damage with an ability to a target he applies a Mark of Consumption, causing them to take 3% ( +1.5% of Power % ) of their maximum Health as magical damage over 2 seconds. Voluc is healed an amount equal to 50% of the damage dealt. Against non-Shapers the total damage is reduced to 1.5% ( +0.8% of Power % ) of their maximum Health and cannot exceed 46 (+6 per level) damage.",
+    "ranks": {
+     "max_health_pct": [
+      "3% (+1.5% Power)"
+     ],
+     "vs_non_shapers": [
+      "1.5% (+0.8% Power), max 46 (+6 per level)"
+     ],
+     "heal_pct_of_damage": [
+      50
+     ],
+     "duration_s": [
+      2
+     ]
+    },
+    "notes": "Gamepedia: cap 46 flat.",
+    "summary": "Voluc may cast his abilities freely. Whenever Voluc deals damage with an ability to a target they take magical damage over time based on their max Health. Voluc is healed an amount equal to the damage dealt.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Sentinel Strike",
+    "description": "Voluc fills his blade with baleful energy, causing his next basic attack against his primary target within 6 seconds to deal 40/75/110/145/180 ( +70% of Power ) magical damage to his target and every enemy in an arc in front of him. Basic attacks against Shapers reduce the cooldown of Sentinel Strike by 2 second. The cooldown reduction effect only triggers against your primary target.",
+    "ranks": {
+     "magic_damage": [
+      40,
+      75,
+      110,
+      145,
+      180
+     ],
+     "power_ratio": [
+      "70%"
+     ],
+     "cdr_per_attack_s": [
+      2
+     ],
+     "cooldown_s": [
+      10,
+      9,
+      8,
+      7,
+      6
+     ]
+    },
+    "notes": null,
+    "summary": "Charge your sword, causing your next attack to deal high magical damage to enemies in an arc.",
+    "cooldown_cost_text_game_files": "Cooldown 10/9/8/7/6"
+   },
+   {
+    "slot": "W",
+    "name": "Curse of Weakness",
+    "description": "Voluc cuts a path towards target enemy with a shockwave, dealing 30/45/60/75/90 ( +30% of Power ) magical damage to each enemy it passes through, reducing the primary target's Movement Speed by 40/45/50/55/60% for 4 seconds and the secondary targets' by 19/23/27/31/35% for 2 seconds. Curse of Weakness marks the primary target for 5 seconds. Voluc's next basic attack against the marked enemy deals 50/75/100/125/150 ( +50% of Power ) bonus magical damage.",
+    "ranks": {
+     "range": [
+      575
+     ],
+     "magic_damage": [
+      30,
+      45,
+      60,
+      75,
+      90
+     ],
+     "power_ratio": [
+      "30%"
+     ],
+     "primary_slow_pct": [
+      40,
+      45,
+      50,
+      55,
+      60
+     ],
+     "secondary_slow_pct": [
+      19,
+      23,
+      27,
+      31,
+      35
+     ],
+     "mark_bonus_damage": [
+      50,
+      75,
+      100,
+      125,
+      150
+     ],
+     "mark_power_ratio": [
+      "50%"
+     ],
+     "cooldown_s": [
+      14,
+      13,
+      12,
+      11,
+      10
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Fires a shockwave at target enemy that damages, slows, and marks them, making your next attack against them deal bonus magical damage.",
+    "cooldown_cost_text_game_files": "Cooldown 14/13/12/11/10"
+   },
+   {
+    "slot": "E",
+    "name": "Devour",
+    "description": "Voluc howls with rage, dealing 55/95/135/175/215 ( +60% of Power ) magical damage to all enemies in an arc. Voluc gains 1 stack of Vengeance for each enemy hit (2 from Shapers), which increases Voluc's Haste by 5/7.5/10/12.5/15 per stack and lasts 4 seconds. This effect can stack up to 4 times for a total of 20/30/40/50/60 bonus Haste.",
+    "ranks": {
+     "range": [
+      540
+     ],
+     "magic_damage": [
+      55,
+      95,
+      135,
+      175,
+      215
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "haste_per_stack": [
+      5,
+      7.5,
+      10,
+      12.5,
+      15
+     ],
+     "max_haste": [
+      20,
+      30,
+      40,
+      50,
+      60
+     ],
+     "max_stacks": [
+      4
+     ],
+     "cooldown_s": [
+      10,
+      9.5,
+      9,
+      8.5,
+      8
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Damage all enemies in an arc and gain a stacking bonus to your Haste for each enemy struck.",
+    "cooldown_cost_text_game_files": "Cooldown 10/9.5/9/8.5/8"
+   },
+   {
+    "slot": "R",
+    "name": "Damnation",
+    "description": "Voluc creates a vortex of blight around him, dealing 175/300/425 ( +100% of Power ) magical damage over 4 seconds to all nearby enemies. Damnation grants Voluc 30/45/60% bonus Lifedrain for the duration of the effect.",
+    "ranks": {
+     "radius": [
+      400
+     ],
+     "magic_damage_total": [
+      175,
+      300,
+      425
+     ],
+     "power_ratio": [
+      "100%"
+     ],
+     "lifedrain_pct": [
+      30,
+      45,
+      60
+     ],
+     "duration_s": [
+      4
+     ],
+     "cooldown_s": [
+      100,
+      90,
+      80
+     ]
+    },
+    "notes": "Lifedrain 30/45/60% since patch 37.1 (was 25/50/75%). Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Create a vortex around you that deals massive damage to nearby enemies and greatly increases Lifedrain for the duration.",
+    "cooldown_cost_text_game_files": "Cooldown 100/90/80"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/voluc (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150218012729/http://dawngate.gamepedia.com:80/Voluc (oldid 9843, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 1, CDR->Haste 0.2. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Zalgus",
+  "title": "the Loremaster",
+  "roles": [
+   "Burst mage",
+   "Mage",
+   "Ranged",
+   "Magical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 450,
+    "per_level": 67
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.45
+   },
+   "Armor": {
+    "base": 15,
+    "per_level": 3.1
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 54,
+    "per_level": 2.8
+   },
+   "Basic attack Power ratio": {
+    "base": 0.2,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "1.6% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 380,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Pure Shaper",
+    "description": "Zalgus may cast his abilities freely.",
+    "ranks": {},
+    "notes": null,
+    "summary": "Zalgus may cast his abilities freely.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Chains of Fate",
+    "description": "Zalgus throws spectral chains in a targeted direction, dealing 50/95/140/185/230 ( +60% of Power ) magical damage to each enemy they pass through. Each Shaper struck becomes rooted for 0.75/1/1.25/1.5/1.75 seconds, revealed for 5 seconds, and releases lesser chains that link to other nearby enemy Shapers. (Links break if stretched too far.) Whenever any linked Shaper is damaged by one of Zalgus's attacks or abilities, any other linked Shapers that weren't damaged by that ability take damage based on how many Shapers are linked together. Two Shapers Chained: 100% Damage Three Shapers Chained: 85% Damage Four Shapers Chained: 70% Damage Five Shapers Chained: 55% Damage",
+    "ranks": {
+     "range": [
+      1025
+     ],
+     "magic_damage": [
+      50,
+      95,
+      140,
+      185,
+      230
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "root_s": [
+      0.75,
+      1,
+      1.25,
+      1.5,
+      1.75
+     ],
+     "reveal_s": [
+      5
+     ],
+     "shared_damage_pct_2_3_4_5_linked": [
+      100,
+      85,
+      70,
+      55
+     ],
+     "cooldown_s": [
+      13,
+      12,
+      11,
+      10,
+      9
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Zalgus throws a chain that damages, roots, and links all Shapers it passes through. Whenever Zalgus damages a linked Shaper, all other linked Shapers are damaged as well.",
+    "cooldown_cost_text_game_files": "Cooldown 13/12/11/10/9"
+   },
+   {
+    "slot": "W",
+    "name": "Burden of Knowledge",
+    "description": "Passive: Zalgus summons a book that follows him, dealing 15/30/45/60/75 ( +55% of Power ) bonus magical damage with each basic attack. Every 24/22/20/18/16 seconds, the book becomes empowered, causing Zalgus's next basic attack against an enemy Shaper to slow them by 40/50/60/70/80% , decaying over 0.5 seconds. Active: Zalgus's piercing gaze reveals all enemies in a massive arc for 3 seconds.",
+    "ranks": {
+     "range": [
+      2720
+     ],
+     "bonus_magic_damage": [
+      15,
+      30,
+      45,
+      60,
+      75
+     ],
+     "power_ratio": [
+      "55%"
+     ],
+     "empower_interval_s": [
+      24,
+      22,
+      20,
+      18,
+      16
+     ],
+     "slow_pct": [
+      40,
+      50,
+      60,
+      70,
+      80
+     ],
+     "reveal_s": [
+      3
+     ],
+     "cooldown_s": [
+      45,
+      40,
+      35,
+      30,
+      25
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Passive: Zalgus's basic attacks deal additional magical damage and can slow enemy Shapers. Active: Reveals all enemies in a massive arc.",
+    "cooldown_cost_text_game_files": "Cooldown 45/40/35/30/25"
+   },
+   {
+    "slot": "E",
+    "name": "Great Rift",
+    "description": "Zalgus creates an astrological portent at a targeted location. After a short delay, light erupts from the portent, dealing 80/130/180/230/280 ( +75% of Power ) magical damage to nearby enemies.",
+    "ranks": {
+     "range": [
+      1000
+     ],
+     "magic_damage": [
+      80,
+      130,
+      180,
+      230,
+      280
+     ],
+     "power_ratio": [
+      "75%"
+     ],
+     "cooldown_s": [
+      13,
+      12,
+      11,
+      10,
+      9
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Zalgus creates a portent at a targeted location that erupts, dealing magical damage to nearby enemies.",
+    "cooldown_cost_text_game_files": "Cooldown 13/12/11/10/9"
+   },
+   {
+    "slot": "R",
+    "name": "Final Chapter",
+    "description": "Multi-Cast: Zalgus focuses briefly, then opens a forbidden book in a targeted direction, unleashing a blast of energy that deals 275/375/475 ( +80% of Power ) magical damage to the first enemy Shaper it strikes. If the blast kills a Shaper, Zalgus enters a trance for 12 seconds in which he may recast Final Chapter each time he kills an enemy Shaper with it.",
+    "ranks": {
+     "range": [
+      2750
+     ],
+     "magic_damage": [
+      275,
+      375,
+      475
+     ],
+     "power_ratio": [
+      "80%"
+     ],
+     "trance_s": [
+      12
+     ],
+     "cooldown_s": [
+      100,
+      90,
+      80
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Zalgus fires an energy blast, damaging the first enemy Shaper it strikes. If it kills that enemy, for a short time, Zalgus can recast Final Chapter again each time he kills a Shaper with it.",
+    "cooldown_cost_text_game_files": "Cooldown 100/90/80"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/zalgus (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150218012733/http://dawngate.gamepedia.com:80/Zalgus (oldid 9847, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 0.2, CDR->Haste 0.6. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ },
+ {
+  "name": "Zeri",
+  "title": "the Painter",
+  "roles": [
+   "Support",
+   "Ranged",
+   "Magical damage"
+  ],
+  "resource": "None (Pure Shaper; abilities cost only cooldowns)",
+  "base_stats": {
+   "Health": {
+    "base": 440,
+    "per_level": 65
+   },
+   "Health regeneration (per 5 s)": {
+    "base": 5,
+    "per_level": 0.5
+   },
+   "Armor": {
+    "base": 10,
+    "per_level": 2.9
+   },
+   "Magic Resistance": {
+    "base": 33,
+    "per_level": 0
+   },
+   "Basic attack damage": {
+    "base": 53,
+    "per_level": 2.7
+   },
+   "Basic attack Power ratio": {
+    "base": 0.2,
+    "per_level": null
+   },
+   "Attack interval (s)": {
+    "base": 1.5,
+    "per_level": null
+   },
+   "Attacks per second": {
+    "base": 0.67,
+    "per_level": "2% attack speed"
+   },
+   "Attack range": {
+    "base": 550,
+    "per_level": null
+   },
+   "Movement Speed": {
+    "base": 380,
+    "per_level": null
+   },
+   "Power": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Haste": {
+    "base": 0,
+    "per_level": 0
+   },
+   "Resource": {
+    "base": null,
+    "per_level": null
+   },
+   "Resource regeneration": {
+    "base": null,
+    "per_level": null
+   },
+   "Crit": {
+    "base": null,
+    "per_level": null
+   }
+  },
+  "abilities": [
+   {
+    "slot": "passive",
+    "name": "Pure Shaper",
+    "description": "Zeri may cast her abilities freely.",
+    "ranks": {},
+    "notes": null,
+    "summary": "Zeri may cast her abilities freely.",
+    "cooldown_cost_text_game_files": null
+   },
+   {
+    "slot": "Q",
+    "name": "Spatter",
+    "description": "Zeri flings a ball of paint that bursts, dealing 65/110/155/200/245 ( +55% of Power ) magical damage to each enemy in the area, as well as reducing their Magic Resistance by 15/20/25/30/35 ( +12.5% of Power ) and their Movement Speed by 25/30/35/40/45% , decaying over 3 seconds.",
+    "ranks": {
+     "range": [
+      1000
+     ],
+     "radius": [
+      200
+     ],
+     "magic_damage": [
+      65,
+      110,
+      155,
+      200,
+      245
+     ],
+     "power_ratio": [
+      "55%"
+     ],
+     "mr_reduction": [
+      15,
+      20,
+      25,
+      30,
+      35
+     ],
+     "mr_reduction_ratio": [
+      "12.5%"
+     ],
+     "slow_pct": [
+      25,
+      30,
+      35,
+      40,
+      45
+     ],
+     "duration_s": [
+      3
+     ],
+     "cooldown_s": [
+      11,
+      10,
+      9,
+      8,
+      7
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Throw a ball of paint that bursts, damaging enemies and reducing their Magic Resistances and Movement Speeds.",
+    "cooldown_cost_text_game_files": "Cooldown 11/10/9/8/7"
+   },
+   {
+    "slot": "W",
+    "name": "Muse",
+    "description": "Passive: Zeri gains 8/12/16/20/24 Power. Active: Zeri's butterfly empowers target ally Shaper, lending them 25% of her bonus Power, Haste, Armor, Magic Resist and Lifedrain. If the butterfly is empowering Zeri, she gains a 15% increase to these bonus stats. \"It can EAT your FACE!\" 5 lines need a running match and isn't shown.",
+    "ranks": {
+     "range": [
+      700
+     ],
+     "passive_power": [
+      8,
+      12,
+      16,
+      20,
+      24
+     ],
+     "shared_pct": [
+      25
+     ],
+     "self_pct": [
+      15
+     ],
+     "cooldown_s": [
+      1.5
+     ]
+    },
+    "notes": "Gamepedia also lists 'Shared Power Bonus 0.333' etc. (a live tooltip readout, not a constant). Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Passively grants Zeri bonus Power. Activate to lend an ally a portion of all of your stat bonuses.",
+    "cooldown_cost_text_game_files": "Cooldown 1.5"
+   },
+   {
+    "slot": "E",
+    "name": "Desaturate",
+    "description": "Zeri washes out target enemy's color, dealing 55/100/145/190/235 ( +60% of Power ) magical damage and silencing them for 1 ( +0.2% of Power ) seconds.",
+    "ranks": {
+     "range": [
+      600
+     ],
+     "magic_damage": [
+      55,
+      100,
+      145,
+      190,
+      235
+     ],
+     "power_ratio": [
+      "60%"
+     ],
+     "silence_s": [
+      "1 (+0.2% Power)"
+     ],
+     "cooldown_s": [
+      10
+     ]
+    },
+    "notes": "Gamepedia: 1.25 (+0.2% Power). Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Wash out an enemy's color, damaging and silencing them.",
+    "cooldown_cost_text_game_files": "Cooldown 10"
+   },
+   {
+    "slot": "R",
+    "name": "Prismatic Vortex",
+    "description": "Zeri wards herself or target ally with a vibrant spell, instantly granting them 300/400/500 ( +115% of Power ) bonus Health for 5 seconds. In addition, that ally drains 10/15/20 ( +2.5% of Power ) Power from each nearby enemy Shaper and 3/4/5 from each other nearby enemy.",
+    "ranks": {
+     "range": [
+      800
+     ],
+     "bonus_health": [
+      300,
+      400,
+      500
+     ],
+     "power_ratio": [
+      "115%"
+     ],
+     "duration_s": [
+      5
+     ],
+     "power_drain_per_enemy_shaper": [
+      10,
+      15,
+      20
+     ],
+     "power_drain_ratio": [
+      "2.5%"
+     ],
+     "power_drain_per_other_enemy": [
+      3,
+      4,
+      5
+     ],
+     "cooldown_s": [
+      115,
+      100,
+      85
+     ]
+    },
+    "notes": "Range/radius/width from gamepedia only (not shown by OpenDawngate).",
+    "summary": "Grant an allied Shaper extra Health. That ally also absorbs Power from nearby enemies for a few seconds.",
+    "cooldown_cost_text_game_files": "Cooldown 115/100/85"
+   }
+  ],
+  "patch": "37.1 (2014-11-04), the last balance patch: game files build 1.0.903.854 via OpenDawngate; cross-checked against official patch notes 32-37.1",
+  "sources": [
+   "https://opendawngate.com/wiki/shapers/zeri (fetched 2026-12-19; values read from 2014 game files, build 1.0.903.854)",
+   "https://opendawngate.com/assets/wiki-stats.604b3fb0a3.json (raw base-stat table behind the OpenDawngate wiki, fetched 2026-12-19)",
+   "https://web.archive.org/web/20150217061845/http://dawngate.gamepedia.com:80/Zeri (oldid 9844, page last modified 17 November 2014)"
+  ],
+  "notes": null,
+  "base_stats_notes": "Game files (OpenDawngate). Base stats are largely shared per archetype (patch 32.1 changed 'all Carry Bruisers' together). Gamepedia also lists Haste ratios: AS->Haste 0.2, CDR->Haste 0.6. Gamepedia agrees.",
+  "date_last_changed": "17 November 2014",
+  "date_last_changed_note": "Date the archived gamepedia page was last edited; for in-game changes see the patch notes in the sources md."
+ }
+]

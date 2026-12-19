@@ -1,0 +1,276 @@
+{
+  "meta": {
+    "what": "Dawngate Sparks (the small socketed stat gems of the Loadout system)",
+    "final_state_basis": "Values in value_final are read from the in-client Crafting list in a YouTube capture uploaded 2014-09-06 (video sk0cH3-6z3w, after patch 32.1 because Regeneration already shows 0.3). No later patch note found changes a Spark, so these are believed to hold to the final patch 37.1 (2014-11-04). Not yet cross-checked against the OpenDawngate content file (build 1.0.903.854), which is only served to logged-in accounts.",
+    "colours": {
+      "green": "Offense",
+      "red": "Defense",
+      "blue": "Utility"
+    },
+    "cost_destiny": {
+      "2014-01 (patch 22, loadouts launch)": 45,
+      "2014-09 (community beta)": 110,
+      "note": "Every Spark had the same price in both captures. Patch 23 says 'Spiritstones and Sparks have had their prices adjusted' without numbers."
+    },
+    "max_ownable": "Official tutorial (2014-01): you can own at most as many of an item as fit on one grid. A Reddit post (2014-10-17, 2jjl8m) gives per-page maxima of 6.4 Haste, 6.4% CDR, 1.6 Vim/5 and 16% Haste from blue Sparks, which is 16 x each Spark's value, so 16 sockets per page is the implied ceiling. Not confirmed from game data.",
+    "naming": "In-game tooltip name is '<Colour> Spark of <Name>', for example 'Green Spark of Piercing'. The Collection card uses the short name ('Piercing').",
+    "conventions": "null = not found in any source. Numbers are exactly as displayed in the client or patch notes."
+  },
+  "sparks": [
+    {
+      "id": "green_power",
+      "name": "Green Spark of Power",
+      "short_name": "Power",
+      "colour": "green",
+      "group": "Offense",
+      "stat": "Power",
+      "op": "flat",
+      "value_final": 0.4,
+      "display_final": "+0.4 Power",
+      "history": [
+        { "when": "2014-01 (patch 22 tutorial video)", "value": 0.4 }
+      ],
+      "cost_destiny": { "2014-01": 45, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "green_piercing",
+      "name": "Green Spark of Piercing",
+      "short_name": "Piercing",
+      "colour": "green",
+      "group": "Offense",
+      "stat": "Defense Penetration",
+      "op": "flat",
+      "value_final": 0.3,
+      "display_final": "+0.3 Defense Penetration",
+      "history": [
+        { "when": "2014-01", "value": 0.3 }
+      ],
+      "cost_destiny": { "2014-01": 45, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "green_mastery",
+      "name": "Green Spark of Mastery",
+      "short_name": "Mastery",
+      "colour": "green",
+      "group": "Offense",
+      "stat": "Mastery",
+      "op": "flat",
+      "value_final": 0.3,
+      "display_final": "+0.3 Mastery",
+      "history": [
+        { "when": "2014-01", "value": 0.3 }
+      ],
+      "cost_destiny": { "2014-01": 45, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "green_power_growth",
+      "name": "Green Spark of Power Growth",
+      "short_name": "Power Growth",
+      "colour": "green",
+      "group": "Offense",
+      "stat": "Power",
+      "op": "percent",
+      "value_final": 0.5,
+      "display_final": "+0.5% Power",
+      "history": [
+        { "when": "2014-01 (loadout stats panel shows +0.5% Power from one spark)", "value": 0.5 }
+      ],
+      "cost_destiny": { "2014-01": 45, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "red_regeneration",
+      "name": "Red Spark of Regeneration",
+      "short_name": "Regeneration",
+      "colour": "red",
+      "group": "Defense",
+      "stat": "Health Regen per 5 Seconds",
+      "op": "flat",
+      "value_final": 0.3,
+      "display_final": "+0.3 Health Regen per 5 Seconds",
+      "history": [
+        { "when": "before patch 27", "value": 0.6 },
+        { "when": "patch 27", "value": 0.5, "note": "'reduced to 0.5 ... down from 0.6'" },
+        { "when": "patch 32.1", "value": 0.3, "note": "'reduced to 0.3, down from 0.5' (developer note: loadout health regen made laning too passive)" }
+      ],
+      "cost_destiny": { "2014-01": 45, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "red_health",
+      "name": "Red Spark of Health",
+      "short_name": "Health",
+      "colour": "red",
+      "group": "Defense",
+      "stat": "Health",
+      "op": "flat",
+      "value_final": 4.7,
+      "display_final": "+4.7 Health",
+      "history": [
+        { "when": "2014-01", "value": 4.7 }
+      ],
+      "cost_destiny": { "2014-01": 45, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "red_armor",
+      "name": "Red Spark of Armor",
+      "short_name": "Armor",
+      "colour": "red",
+      "group": "Defense",
+      "stat": "Armor",
+      "op": "flat",
+      "value_final": 1,
+      "display_final": "+1 Armor",
+      "history": [
+        { "when": "patch 22 to 22.x", "value": 0.7 },
+        { "when": "patch 23", "value": 1, "note": "'increased to 1, up from 0.7'" }
+      ],
+      "cost_destiny": { "2014-01": null, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "red_magic_resistance",
+      "name": "Red Spark of Magic Resistance",
+      "short_name": "Resistance",
+      "colour": "red",
+      "group": "Defense",
+      "stat": "Magic Resistance",
+      "op": "flat",
+      "value_final": 1,
+      "display_final": "+1 Magic Resistance",
+      "history": [
+        { "when": "patch 22", "value": 0.7 },
+        { "when": "patch 23", "value": 1, "note": "patch note calls it 'Red Spark of Magic Resist'" }
+      ],
+      "cost_destiny": { "2014-01": 45, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "red_health_growth",
+      "name": "Red Spark of Health Growth",
+      "short_name": "Health Growth",
+      "colour": "red",
+      "group": "Defense",
+      "stat": "Health",
+      "op": "percent",
+      "value_final": 0.4,
+      "display_final": "+0.4% Health",
+      "history": [],
+      "cost_destiny": { "2014-01": 45, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "red_armor_growth",
+      "name": "Red Spark of Armor Growth",
+      "short_name": "Armor Growth",
+      "colour": "red",
+      "group": "Defense",
+      "stat": "Armor",
+      "op": "percent",
+      "value_final": 0.7,
+      "display_final": "+0.7% Armor",
+      "history": [
+        { "when": "patch 22", "value": 1.2 },
+        { "when": "patch 23", "value": 0.7, "note": "'reduced to 0.7%, down from 1.2%'" }
+      ],
+      "cost_destiny": { "2014-01": 45, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "red_magic_resistance_growth",
+      "name": "Red Spark of Magic Resistance Growth",
+      "short_name": "Resistance Growth",
+      "colour": "red",
+      "group": "Defense",
+      "stat": "Magic Resistance",
+      "op": "percent",
+      "value_final": 0.7,
+      "display_final": "+0.7% Magic Resistance",
+      "history": [
+        { "when": "patch 22", "value": 1.2 },
+        { "when": "patch 23", "value": 0.7 }
+      ],
+      "cost_destiny": { "2014-01": 45, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "blue_celerity",
+      "name": "Blue Spark of Celerity",
+      "short_name": "Celerity",
+      "colour": "blue",
+      "group": "Utility",
+      "stat": "Ability Cooldown Reduction",
+      "op": "percent",
+      "value_final": 0.4,
+      "display_final": "+0.4% Cooldown Reduction",
+      "history": [],
+      "cost_destiny": { "2014-01": null, "2014-09": 110 },
+      "tier": null,
+      "rarity": null,
+      "notes": "Gamepedia: cooldown reduction from loadouts works regardless of a Shaper's haste scaling. Patch 29 fixed ward cooldowns being reduced by loadout CDR."
+    },
+    {
+      "id": "blue_haste",
+      "name": "Blue Spark of Haste",
+      "short_name": "Haste",
+      "colour": "blue",
+      "group": "Utility",
+      "stat": "Haste",
+      "op": "flat",
+      "value_final": 0.4,
+      "display_final": "+0.4 Haste",
+      "history": [
+        { "when": "2014-01", "value": 0.4 }
+      ],
+      "cost_destiny": { "2014-01": 45, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    },
+    {
+      "id": "blue_fortune",
+      "name": "Blue Spark of Fortune",
+      "short_name": "Fortune",
+      "colour": "blue",
+      "group": "Utility",
+      "stat": "Vim per 5 Seconds",
+      "op": "flat",
+      "value_final": 0.1,
+      "display_final": "+0.1 Vim Per 5 Seconds",
+      "history": [],
+      "cost_destiny": { "2014-01": null, "2014-09": 110 },
+      "tier": null,
+      "rarity": null,
+      "notes": "Full tooltip name not captured; 'Blue Spark of Fortune' is inferred from the Collection card 'Fortune' plus the naming pattern."
+    },
+    {
+      "id": "blue_haste_growth",
+      "name": "Blue Spark of Haste Growth",
+      "short_name": "Haste Growth",
+      "colour": "blue",
+      "group": "Utility",
+      "stat": "Haste",
+      "op": "percent",
+      "value_final": 1,
+      "display_final": "+1% Haste",
+      "history": [],
+      "cost_destiny": { "2014-01": null, "2014-09": 110 },
+      "tier": null,
+      "rarity": null
+    }
+  ]
+}

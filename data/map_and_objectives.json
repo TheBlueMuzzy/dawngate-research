@@ -1,0 +1,275 @@
+{
+  "meta": {
+    "topic": "Dawngate map, lane minions, structures (Bindings, Cores, Guardian, base), Spirit Wells and workers, vim income, roles",
+    "patch_reflected": "Final live patch 37.1 (2014-11-04). Primary numbers from the 2014 client files (build 1.0.903.854) as read by the OpenDawngate wiki, cross-checked against official patch notes 1-37.1.",
+    "primary_source": "https://opendawngate.com/wiki/map/, /wiki/creatures/, /wiki/roles/ (+ /assets/map-data.6223d317c8.json), fetched 2026-12-19",
+    "units": "Times m:ss or seconds (_s). Ranges/speeds in game units; 34 game units = 1 metre. Map x/y in metres, origin = map centre.",
+    "images": [
+      "images/map_dawngate_gamepedia_camps.png (community wiki minimap with numbered camps, buffs, pigs, Parasite, wells)",
+      "images/map_dawngate_terrain_lanepushinggames.png (simplified terrain: lanes, Bindings, Cores, Guardians, Locus, wells, Parasite)",
+      "images/spirit_well_locked_hud.png, images/spirit_well_unlocked_hud.png (well HUD states)"
+    ]
+  },
+  "map": {
+    "name": "The Dawngate",
+    "name_note": "The only map. 'Mistforge' does not appear in any source found.",
+    "players": "5 v 5",
+    "teams": ["Mortal", "Spirit"],
+    "lanes": 2,
+    "lane_layout": "Top lane runs along the north-west side, Bottom lane along the south-east side, each from the Mortal base (south-west corner) to the Spirit base (north-east corner). Lane path length about 532-536 m. The jungle fills the area between and outside the lanes.",
+    "lane_note": "The two lanes are near-identical; the Power and Damage-Reduction (Armor) buff positions are swapped between them (lanepushinggames).",
+    "parasite": {"x": -3.4, "y": 3.2, "where": "map centre"},
+    "spirit_wells": [
+      {"place_id": "well-w", "direction": "west", "starting_owner": "Mortal", "x": -182.3, "y": 27.9},
+      {"place_id": "well-s", "direction": "south", "starting_owner": "Mortal", "x": 28.2, "y": -182.6},
+      {"place_id": "well-n", "direction": "north", "starting_owner": "Spirit", "x": -27.6, "y": 182.7},
+      {"place_id": "well-e", "direction": "east", "starting_owner": "Spirit", "x": 182.5, "y": -27.9}
+    ],
+    "bases": {
+      "Mortal": {"corner": "south-west", "fountain": [-250.0, -250.0], "base_tower": [-242.0, -242.0], "guardian": [-182.0, -182.0], "shops": 2, "respawn_points": 5},
+      "Spirit": {"corner": "north-east", "fountain": [250.0, 250.0], "base_tower": [242.0, 242.0], "guardian": [182.0, 182.0], "shops": 2, "respawn_points": 5}
+    },
+    "bindings_positions": [
+      {"team": "Mortal", "lane": "top", "tier": "outer", "x": -116.3, "y": 28.9},
+      {"team": "Mortal", "lane": "top", "tier": "middle", "x": -124.5, "y": -44.4},
+      {"team": "Mortal", "lane": "top", "tier": "inner", "x": -158.4, "y": -111.0},
+      {"team": "Mortal", "lane": "bottom", "tier": "outer", "x": 28.8, "y": -116.4},
+      {"team": "Mortal", "lane": "bottom", "tier": "middle", "x": -44.3, "y": -124.4},
+      {"team": "Mortal", "lane": "bottom", "tier": "inner", "x": -110.9, "y": -158.4},
+      {"team": "Spirit", "lane": "top", "tier": "outer", "x": -28.8, "y": 116.4},
+      {"team": "Spirit", "lane": "top", "tier": "middle", "x": 44.3, "y": 124.4},
+      {"team": "Spirit", "lane": "top", "tier": "inner", "x": 110.9, "y": 158.4},
+      {"team": "Spirit", "lane": "bottom", "tier": "outer", "x": 116.3, "y": -28.9},
+      {"team": "Spirit", "lane": "bottom", "tier": "middle", "x": 124.5, "y": 44.4},
+      {"team": "Spirit", "lane": "bottom", "tier": "inner", "x": 158.4, "y": 111.0}
+    ],
+    "brush": "Tall grass hides units from enemies (community wiki).",
+    "wards": "Each shaper has an innate ward every 3 minutes at no cost (lanepushinggames)."
+  },
+  "timeline": [
+    {"time": "1:00", "event": "First minion wave, then one every 0:30"},
+    {"time": "1:30", "event": "All jungle camps (incl. buff camps) spawn"},
+    {"time": "3:30", "event": "Money Pigs spawn"},
+    {"time": "4:00", "event": "Bindings and Cores start levelling (level 2)"},
+    {"time": "5:00", "event": "Parasite (stage 1) attackable"},
+    {"time": "6:00", "event": "Jungle creatures start levelling"},
+    {"time": "10:00", "event": "Guardian starts levelling"},
+    {"time": "15:00", "event": "Spirit Wells unlock (capturable); Parasite evolves to stage 2"},
+    {"time": "25:00", "event": "Parasite evolves to stage 3 (kills give Striders)"}
+  ],
+  "lane_minions": {
+    "community_names": "minions / lane troops / creeps",
+    "first_wave": "1:00",
+    "wave_interval_s": 30,
+    "wave_composition": {"melee": 3, "ranged": 3, "per_lane_per_team": true},
+    "level_rule": "level 2 at 1:30, +1 every 1:00, max 30; a minion keeps the level it spawned with",
+    "walk_speed_units": 325,
+    "melee": {
+      "health": {"base": 450, "per_level": 8},
+      "power": {"base": 0, "per_level": 0.5},
+      "armor": {"base": 0, "per_level": 0.5},
+      "spell_armor": {"base": 0, "per_level": 0.25},
+      "attack_damage": 12,
+      "attack_interval_s": 0.8,
+      "attack_range_units": 68,
+      "vim": {"base": 4, "per_level": 0.025, "to": "last hit and everyone near"},
+      "experience": {"base": 58, "per_level": 4.7, "to": "shared nearby"}
+    },
+    "ranged": {
+      "health": {"base": 280, "per_level": 6},
+      "power": {"base": 0, "per_level": 1},
+      "armor": {"base": 0, "per_level": 0.3},
+      "spell_armor": {"base": 0, "per_level": 0.5},
+      "attack_damage": 15,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 527,
+      "vim": {"base": 3, "per_level": 0.025, "to": "last hit and everyone near"},
+      "experience": {"base": 28, "per_level": 2.25, "to": "shared nearby"}
+    },
+    "vim_conflict": "Patch 26 notes: ranged base vim 2.5, melee base vim 3.5 (per-level 0.025). Files read by OpenDawngate: ranged 3, melee 4. No later patch note found changing them.",
+    "last_hit_bonus_note": "Patch 26: 'The Vim bonus when last hitting a lane minion has been increased to 300% of its base bounty, up from 250%.'",
+    "experience_radius_units": 1250,
+    "experience_radius_note": "Patch 5 value; no later change found.",
+    "large_strider": {
+      "when": "Only after a stage-3 Parasite kill: 1 per wave with the killers' waves for 4:00",
+      "health": {"base": 2300, "per_level": 100},
+      "power": {"base": 0, "per_level": 3},
+      "armor": {"base": 65, "per_level": 0},
+      "spell_armor": {"base": 0, "per_level": 0},
+      "attack_damage": 100,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 115,
+      "move_speed_units": 325,
+      "level_rule": "level 2 at 25:00, +1 every 1:00, max 20",
+      "vim": {"base": 7, "per_level": 0.025, "to": "last hit and everyone near"},
+      "experience": {"base": 75, "per_level": 2.5, "to": "shared nearby"}
+    },
+    "small_strider": {
+      "when": "Disabled on the final map (map has a slot for 1 per wave, switched off). Before Patch 26, Striders came from Binding kills.",
+      "health": {"base": 700, "per_level": 40},
+      "power": {"base": 0, "per_level": 1},
+      "armor": {"base": 15, "per_level": 3},
+      "attack_damage": 40,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 75,
+      "move_speed_units": 325,
+      "level_rule": "level 2 at 5:00, +1 every 1:00, max 30",
+      "vim": {"base": 7, "per_level": 0.025},
+      "experience": {"base": 75, "per_level": 2.5}
+    }
+  },
+  "bindings": {
+    "what": "Lane towers. 3 per lane per team (outer, middle, inner) = 12 on the map. Inner bindings sit inside the base.",
+    "rebuilt": false,
+    "rebuilt_note": "Bindings stopped respawning in Patch 26 (earlier: tier 1 12 min, tier 2 8 min per Patch 1).",
+    "levels": "level 2 at 4:00, +1 every 1:00; max 36 (outer) / 40 (middle, inner). Each level +4 attack damage (Patch 29).",
+    "attack_interval_s": 1.5,
+    "attack_range_units": null,
+    "attack_power_ratio": 1.0,
+    "on_consecutive_hits_vs_shapers": {"power_bonus": [25, 50, 75, 100], "haste_bonus": [12.5, 25, 37.5, 50], "haste_ratio": 1.0, "reset": "only when no enemy shaper is left to target", "source": "Patch 29"},
+    "vs_minions": "Deal percent-of-health damage to lane minions (Patch 29); exact percent: null",
+    "targeting": "Prefer minions; switch to a shaper who is alone in range or who damages an allied shaper in range; wait 0.25 s in range before firing (Patch 30).",
+    "reward": {"vim": 150, "to": "each player of the destroying team"},
+    "tiers": {
+      "outer": {"health": 3000, "armor": 50, "spell_armor": 0, "attack_damage": {"base": 165, "per_level": 4}},
+      "middle": {"health": 3750, "armor": 50, "spell_armor": 0, "attack_damage": {"base": 200, "per_level": 4}},
+      "inner": {"health": 4500, "armor": 50, "spell_armor": 0, "attack_damage": {"base": 250, "per_level": 4}}
+    }
+  },
+  "guardian_cores": {
+    "per_guardian": 5,
+    "health": 3000,
+    "armor": 50,
+    "spell_armor": 0,
+    "power": {"base": 0, "per_level": 1.75},
+    "levels": "level 2 at 4:00, +1 every 1:00, max 40",
+    "respawn": "8:00",
+    "respawn_conflict": "8:00 = Patch 29 (up from 6:00) and game files. Older/other sources: 6 min (wiki 'The Dawngate'), 'four? minutes' (wiki Guardian page), about 5 min (lanepushinggames).",
+    "respawn_warning_s": 30,
+    "reward": "none (no vim or XP) per community wiki",
+    "while_down": "Attacking team's minions get: melee +30 health +2 Power, ranged +15 health +4 Power, until the Core returns.",
+    "gate_rule": "Guardian is invulnerable while any Core stands (single health bar since Patch 26).",
+    "cores": {
+      "A": {"name": "Health Packs (front centre)", "effect": "Drops 5 health packs for allies; each heals 10% of max health; packs last 8 s; range 60 m; cooldown 10 s. Community wiki: also grants Haste.", "name_note": "Name is OpenDawngate's; files have none."},
+      "B": {"name": "Valkyrie Barrage (Missile Core)", "effect": "Volley of energy blasts, magical damage, leaves slowing zones.", "damage_per_blast": 275, "blasts_per_enemy": 5, "slow_zone_s": 4, "slow_zone_radius_m": 2.5, "slow_pct": null, "range_m": 67, "cooldown_s": 10},
+      "C": {"name": "Fissure (Flame Fissure / Fire Line)", "effect": "Long narrow crack, heavy magical damage over time.", "damage_per_tick": 110, "ticks": 8, "tick_interval_s": 0.5, "length_m": 67, "width_m": 7.25, "cooldown_s": 10},
+      "D": {"name": "Eidolic Prison (Trap Bubbles / Stun Balls)", "effect": "Ring of orbs moving outwards; a hit suspends the shaper in the air.", "orbs": 15, "length_m": 67, "disable_duration_s": null, "disable_duration_conflict": "Community wiki: 1 s knock-up; another wiki page: 1.75 s stun; fandom: 'a couple of seconds'.", "cooldown_s": 10},
+      "E": {"name": "Eradication Beam (Laser)", "effect": "Targets an area, then vaporises targets in it with massive magical damage.", "damage_per_tick": 140, "tick_interval_s": 0.5, "beam_duration_s": 2, "zone_duration_s": 6, "radius_m": 10, "range_m": 67, "cooldown_s": 10}
+    }
+  },
+  "guardian": {
+    "what": "Final objective, one per base; destroying it wins.",
+    "health": 5000,
+    "armor": 100,
+    "spell_armor": 0,
+    "power": {"base": 0, "per_level": 6},
+    "levels": "level 2 at 10:00, +1 every 1:00, max 30",
+    "basic_attack": {"damage": 300, "power_ratio": 1.0, "interval_s": 1.5, "range_units": 1020, "splash_radius_units": 182, "vs_minions_pct": 50, "note": "Dodgeable ground-targeted attack once Cores are down."},
+    "specials": "Uses one Core special at a time, chosen at random; 6 s between specials +2 s for each Core that is down (Patch 28.1).",
+    "special_range_m": 67,
+    "full_heal_time": "4:00",
+    "vision_m": 65,
+    "history": "Patch 28.1: basic attack 340 -> 300; Fire Line 300 -> 220 dmg/s; Laser 360 -> 280 dmg/s; Missile Barrage 300 -> 275; Power per minute after 10:00 5 -> 6. Patch 27: attack speed +25%, splash radius +30%.",
+    "conflict": "Fandom wiki (older): level 1 5000 HP, 320 attack damage, 100 armor; +5 AD and +5 Power per minute from 10:00; max level 30 at 38:00 (465 AD, 145 Power)."
+  },
+  "base": {
+    "fountain": {"radius_m": 40, "effect": "Own shapers regain all health in about 5 s and 20% of their resource per second (approximate reading)", "shop_reach_m": 40},
+    "base_tower": {"health": 50000, "attack_damage": 2000, "attack_interval_s": 1, "range_units": 1309, "charge_bonus_damage": [2500, 2750, 3000], "charges": "each hit adds a charge lasting 3 s, up to 10 (approximate reading)", "vs_lane_minions": "40% of a melee minion's max health, 60% of a ranged minion's", "name_note": "Name is OpenDawngate's"},
+    "community_name": "The Locus (spawn area with item store; heals allies, attacks enemies)"
+  },
+  "spirit_wells": {
+    "count": 4,
+    "starting_ownership": "2 per team",
+    "unlock_time": "15:00",
+    "unlock_history": "7:30 -> 10:00 (Patch 4) -> 15:00 (Patch 26)",
+    "worker_slots_max": 18,
+    "worker_spawn_interval_s": 15,
+    "vim_per_worker": 1.5,
+    "vim_per_worker_unit": "OpenDawngate reads it as vim per minute per worker; Patch 26 says only '1.5 Vim per worker, up from 1' with no time unit.",
+    "income_paid_to": "Team, automatically over time",
+    "capture": {
+      "how": "Enemy shaper stands in the central ring without taking damage",
+      "ring_radius_m": 12,
+      "time_s_by_shapers_in_ring": {"1": 16, "2": 14, "3": 12, "4": 10, "5": 8},
+      "pause_on_hit_s": 5,
+      "contested": "Capture pauses if an enemy shaper is also in the ring",
+      "reward_vim_each_player": 50,
+      "on_capture": "All existing workers die; new owner's workers start gathering",
+      "lock_after_capture": "4:00",
+      "bounty": "50% of the well's mined vim to the capturers (approximate reading of a file setting)"
+    },
+    "new_owner_first_worker_conflict": "lanepushinggames: new owner's workers start after 90 s; files: one worker every 15 s.",
+    "workers": {
+      "health": {"base": 90, "per_level": 10},
+      "armor": {"base": 0, "per_level": 1},
+      "spell_armor": {"base": 0, "per_level": 1},
+      "attack_damage": {"base": 3, "per_level": 0.8},
+      "attack_interval_s": 1.5,
+      "attack_range_units": 68,
+      "move_speed_units": 306,
+      "level_rule": "level 2 at 1:30, +1 every 1:00, max 30",
+      "vim": {"base": 6, "per_level": 0.1, "to": "shared nearby"},
+      "experience": {"base": 15, "per_level": 1, "to": "shared nearby"},
+      "note": "Killing workers lowers the owner's passive vim. Workers gather from three directions (lanepushinggames)."
+    }
+  },
+  "vim_economy": {
+    "currency": "Vim (buys items)",
+    "sources": [
+      "Passive income over time (Patch 26: 'increased by 100 Vim per minute, up from 40' - wording ambiguous whether 100 is the new total or the increase)",
+      "Lane minion last hits and proximity (see lane_minions and roles)",
+      "Jungle creatures (last hit)",
+      "Shaper kills and assists (kill-share radius +12% in Patch 26)",
+      "Spirit Well workers (passive income to owner; bounty to killers)",
+      "Spirit Well capture (50 vim each player)",
+      "Bindings (150 vim each player)",
+      "Parasite (team vim 150/250/350 by stage)",
+      "Loadouts can add passive vim (community wiki)"
+    ],
+    "death_streak_penalty": "Patch 5: a player is worth 10% less vim after one death and 30% less for each later death; cap: worth 22 vim after 8 deaths in a row (was 138 vim after 4). Base shaper bounty: null.",
+    "surrender_threshold_vim_lead": 20000,
+    "shaper_respawn_time": "15 s + 0.5 s per level + 1.25 s per minute (Patch 26.1). OpenDawngate data also lists a 'cap' of 20 with unclear meaning."
+  },
+  "roles": {
+    "note": "Chosen before the match, visible to both teams; any shaper can take any role. Values = final files (match Patch 37.1).",
+    "Gladiator": {
+      "focus": "Last-hitting lane minions (usually one per lane)",
+      "bonuses": [
+        "Vim for the killing blow on lane minions is 200% of normal.",
+        "Melee only: store 50% of the vim of nearby minions you fail to kill; gained on your next minion kill; up to 3 minions stored."
+      ],
+      "numbers": {"last_hit_vim_pct": 200, "melee_store_pct": 50, "melee_store_max": 3},
+      "history": "Before Patch 26: stacking bonus per consecutive last hit (2 vim per stack after Patch 1, from 3). Patch 32: melee creep score counts +1 per 2 stored stacks consumed."
+    },
+    "Tactician": {
+      "focus": "Harass and territory control (lane)",
+      "bonuses": [
+        "Vim for being near lane minions when they die is 200% of normal.",
+        "+20 vim when you damage an enemy shaper with a ranged attack/ability (5 s cooldown).",
+        "+20 vim when you damage an enemy shaper with a melee attack/ability (5 s cooldown, separate from ranged since 37.1)."
+      ],
+      "numbers": {"proximity_vim_pct": 200, "harass_vim_ranged": 20, "harass_vim_melee": 20, "harass_cooldown_s": 5},
+      "history": "Patch 26: proximity 150% -> 200%; harass 15/30 -> 20/40 (notes say 'melee and ranged, respectively', but fandom wiki and Patch 37.1 show melee was the 40). Patch 37.1: melee proc 40 -> 20 and melee/ranged on separate cooldowns."
+    },
+    "Hunter": {
+      "focus": "Jungle",
+      "bonuses": [
+        "+10% damage to jungle creatures.",
+        "Heal 2.5% of the creature's max health when you kill a jungle creature.",
+        "25% chance for +30 bonus vim when you kill a jungle creature."
+      ],
+      "numbers": {"damage_bonus_pct": 10, "heal_pct_creature_max_hp": 2.5, "bonus_vim_chance_pct": 25, "bonus_vim": 30},
+      "history": "Patch 1 added the 25% chance for 20 vim; Patch 11 raised it to 30. Patch 26 cut the heal from 5% to 2.5%."
+    },
+    "Predator": {
+      "focus": "Killing enemy shapers (ganks)",
+      "bonuses": [
+        "Vim for killing an enemy shaper is 150% of normal; for assists 200% of normal.",
+        "Vim for killing Spirit Well workers is 200% of normal.",
+        "Experience for a kill or assist on an enemy shaper is 130% of normal."
+      ],
+      "numbers": {"kill_vim_pct": 150, "assist_vim_pct": 200, "worker_vim_pct": 200, "kill_assist_xp_pct": 130},
+      "history": "Patch 8: flat +100 vim per kill/assist -> 135%. Patch 26: kill 135% -> 150%, assist 180% -> 200%. Patch 3: 200% of worker vim."
+    }
+  }
+}

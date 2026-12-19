@@ -1,0 +1,493 @@
+{
+  "meta": {
+    "topic": "Dawngate jungle camps and jungle creatures (incl. the Parasite)",
+    "patch_reflected": "Final live patch 37.1 (2014-11-04). Primary numbers are read from the 2014 client files (build 1.0.903.854) by the OpenDawngate wiki; cross-checked against official patch notes 1-37.1. The build matches 37.1-era values (e.g. Tactician melee proc 20 vim, set in 37.1).",
+    "primary_source": "https://opendawngate.com/wiki/creatures/ and https://opendawngate.com/wiki/map/ (+ its data file /assets/map-data.6223d317c8.json), fetched 2026-12-19",
+    "units": {
+      "time": "match time m:ss, or seconds where the key ends in _s",
+      "attack_interval_s": "seconds between basic attacks (attack speed = 1 / interval)",
+      "range_units": "game units; 34 game units = 1 metre on the OpenDawngate map",
+      "move_speed_units": "game units per second (shaper-style movement speed)",
+      "per_level": "value added for each level above level 1"
+    },
+    "level_rule_jungle": "All jungle creatures: level 1 at spawn, level 2 at 6:00, +1 level every 1:00 after, max level 30 (OpenDawngate files; patch 1 notes: 'All jungle minions begin growing stronger at 6 minutes').",
+    "reward_rules": {
+      "vim": "Jungle creature vim goes to the player who lands the last hit.",
+      "experience": "Experience is shared by every player near the creature when it dies.",
+      "experience_share_radius_units": 450,
+      "experience_share_radius_note": "Set to 450 (down from 1200) in Closed Beta Patch 3; no later change found.",
+      "buffs": "Buff goes to the last player to hit the buff monster."
+    },
+    "behaviour": [
+      "Jungle creatures attack whoever damages them, regardless of line of sight or distance (Patch 29).",
+      "At the edge of its tether range a creature Evades: untargetable until back at its camp centre, then regenerates health rapidly (Patch 29)."
+    ],
+    "naming_note": "The game files give most creatures no name. 'Fish/Fungus/Ugger/Boar (minor/medium/major)' are OpenDawngate's labels. Community wiki names: Fish camp = 'Sahuagin Warriors', Fungus camp = 'Blue Shroomlings', Ugger camp = 'Ugger Tribesmen'. Community buff nicknames: Green buff = Scarscale (Fish), Blue buff = Shroomling Queen (Fungus/Mushroom), Orange buff = Ugger Chieftain; the Money Pigs were also called the 'Bacon Buff'."
+  },
+  "camp_spawns_summary": {
+    "buff_camps_first_spawn": "1:30",
+    "buff_camps_respawn": "5:00 after cleared",
+    "minor_camps_first_spawn": "1:30",
+    "minor_camps_respawn": "3:00 after cleared",
+    "money_pigs_first_spawn": "3:30",
+    "money_pigs_respawn": "5:00 after cleared",
+    "buff_duration_s": 150,
+    "total_camps_on_map": 22,
+    "note": "OpenDawngate's map page header says 23 camps, its per-camp list adds up to 22 (6 buff + 2 pig + 4 fish + 6 fungus + 4 ugger). The Parasite is listed separately."
+  },
+  "camps": [
+    {
+      "id": "buff-fish",
+      "name": "Scarscale the Great (Power buff / 'Green buff')",
+      "type": "buff",
+      "count_on_map": 2,
+      "locations": [
+        {"place_id": "buff-fish-s", "direction": "south", "x": 68.0, "y": -165.6},
+        {"place_id": "buff-fish-n", "direction": "north", "x": -67.6, "y": 165.9}
+      ],
+      "creatures": [
+        {"creature_id": "creep-jungle-fish-major", "count": 1},
+        {"creature_id": "creep-jungle-fish-minor", "count": 2}
+      ],
+      "creature_total": 3,
+      "first_spawn": "1:30",
+      "respawn": "5:00",
+      "buff": "power_buff",
+      "in_game_tip": "Scarscale grants the Power Buff when she is slain. Power increases the damage of your basic attacks and abilities."
+    },
+    {
+      "id": "buff-fungus",
+      "name": "The Shroomling Queen (Haste buff / 'Blue buff')",
+      "type": "buff",
+      "count_on_map": 2,
+      "locations": [
+        {"place_id": "buff-fungus-sw", "direction": "south-west", "x": -59.4, "y": -57.4},
+        {"place_id": "buff-fungus-ne", "direction": "north-east", "x": 59.0, "y": 58.7}
+      ],
+      "creatures": [
+        {"creature_id": "creep-jungle-fungus-major", "count": 1},
+        {"creature_id": "creep-jungle-fungus-minor", "count": 2}
+      ],
+      "creature_total": 3,
+      "first_spawn": "1:30",
+      "respawn": "5:00",
+      "buff": "haste_buff",
+      "in_game_tip": "The Shroomling Queen grants the Haste Buff when she is slain. Haste increases your movement and attack speed, and reduces your cooldowns."
+    },
+    {
+      "id": "buff-ugger",
+      "name": "The Ugger Chieftain (Armor buff / 'Orange buff')",
+      "type": "buff",
+      "count_on_map": 2,
+      "locations": [
+        {"place_id": "buff-ugger-w", "direction": "west", "x": -169.1, "y": 61.5},
+        {"place_id": "buff-ugger-e", "direction": "east", "x": 167.5, "y": -62.7}
+      ],
+      "creatures": [
+        {"creature_id": "creep-jungle-ugger-major", "count": 1},
+        {"creature_id": "creep-jungle-ugger-minor", "count": 1}
+      ],
+      "creature_total": 2,
+      "first_spawn": "1:30",
+      "respawn": "5:00",
+      "buff": "armor_buff",
+      "in_game_tip": "The Ugger Chieftain grants the Armor Buff when he is slain. Armor provides protection from physical damage."
+    },
+    {
+      "id": "boar",
+      "name": "The Money Pigs ('Bacon Buff')",
+      "type": "vim camp (no buff)",
+      "count_on_map": 2,
+      "locations": [
+        {"place_id": "boar-nw", "direction": "north-west", "x": -175.8, "y": 147.9},
+        {"place_id": "boar-se", "direction": "south-east", "x": 176.1, "y": -147.5}
+      ],
+      "creatures": [
+        {"creature_id": "creep-jungle-boar-major", "count": 1},
+        {"creature_id": "creep-jungle-boar-medium", "count": 1}
+      ],
+      "creature_total": 2,
+      "first_spawn": "3:30",
+      "respawn": "5:00",
+      "buff": null,
+      "in_game_tip": "These pigs may look unassuming, but they will reward anyone who slays them with a substantial amount of Vim.",
+      "timer_conflict": "Spawner data and Patch 26 notes: first at 3:30. The level's map markers say first at 2:00. Older wiki (Jan 2014): 3:00."
+    },
+    {
+      "id": "fish",
+      "name": "Fish camp ('Sahuagin Warriors')",
+      "type": "minor",
+      "count_on_map": 4,
+      "locations": [
+        {"place_id": "fish-s", "direction": "south", "x": -4.8, "y": -163.7},
+        {"place_id": "fish-se", "direction": "south-east", "x": 65.7, "y": -132.2},
+        {"place_id": "fish-nw", "direction": "north-west", "x": -65.0, "y": 130.7},
+        {"place_id": "fish-n", "direction": "north", "x": 4.4, "y": 164.7}
+      ],
+      "creatures": [
+        {"creature_id": "creep-jungle-fish-medium", "count": 1},
+        {"creature_id": "creep-jungle-fish-minor", "count": 2}
+      ],
+      "creature_total": 3,
+      "first_spawn": "1:30",
+      "respawn": "3:00",
+      "buff": null,
+      "timer_conflict": "Spawner data: respawn 3:00 (matches the community wiki). The level's map markers say respawn 1:00."
+    },
+    {
+      "id": "fungus",
+      "name": "Fungus / Mushroom camp ('Blue Shroomlings')",
+      "type": "minor",
+      "count_on_map": 6,
+      "locations": [
+        {"place_id": "fungus-ssw", "direction": "south-south-west", "x": -54.4, "y": -88.7},
+        {"place_id": "fungus-wsw", "direction": "west-south-west", "x": -87.5, "y": -52.6},
+        {"place_id": "fungus-w", "direction": "west", "x": -67.4, "y": 3.3},
+        {"place_id": "fungus-e", "direction": "east", "x": 67.6, "y": -3.2},
+        {"place_id": "fungus-ene", "direction": "east-north-east", "x": 86.4, "y": 52.5},
+        {"place_id": "fungus-nne", "direction": "north-north-east", "x": 54.1, "y": 88.0}
+      ],
+      "creatures": [
+        {"creature_id": "creep-jungle-fungus-medium", "count": 1},
+        {"creature_id": "creep-jungle-fungus-minor", "count": 3}
+      ],
+      "creature_total": 4,
+      "first_spawn": "1:30",
+      "respawn": "3:00",
+      "buff": null,
+      "timer_conflict": "Spawner data: 1:30 / respawn 3:00. The level's map markers: 4 camps 1:30 / respawn 1:00, 2 camps 1:50 / respawn 3:00."
+    },
+    {
+      "id": "ugger",
+      "name": "Ugger camp ('Ugger Tribesmen')",
+      "type": "minor",
+      "count_on_map": 4,
+      "locations": [
+        {"place_id": "ugger-w", "direction": "west", "x": -170.9, "y": -9.4},
+        {"place_id": "ugger-wnw", "direction": "west-north-west", "x": -219.8, "y": 76.9},
+        {"place_id": "ugger-ese", "direction": "east-south-east", "x": 221.0, "y": -76.5},
+        {"place_id": "ugger-e", "direction": "east", "x": 170.3, "y": 8.9}
+      ],
+      "creatures": [
+        {"creature_id": "creep-jungle-ugger-medium", "count": 1},
+        {"creature_id": "creep-jungle-ugger-minor", "count": 1}
+      ],
+      "creature_total": 2,
+      "first_spawn": "1:30",
+      "respawn": "3:00",
+      "buff": null,
+      "timer_conflict": "Spawner data: respawn 3:00. The level's map markers say respawn 1:00."
+    }
+  ],
+  "location_note": "x/y are OpenDawngate map coordinates in metres, map spans about -262.7..262.7 on both axes, origin = map centre (Parasite at -3.4, 3.2). Mortal base is the south-west corner (-250,-250), Spirit base the north-east corner (250,250). See map_and_objectives.json and images/map_dawngate_gamepedia_camps.png.",
+  "creatures": {
+    "creep-jungle-fish-major": {
+      "name": "Scarscale the Great",
+      "rank": "major (buff monster)",
+      "health": {"base": 1350, "per_level": 125},
+      "power": {"base": 0, "per_level": 3.5},
+      "armor": {"base": 18, "per_level": 0.5},
+      "spell_armor": {"base": 8, "per_level": 0.5},
+      "attack_damage": 42,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 102,
+      "move_speed_units": 306,
+      "abilities": null,
+      "vim": {"base": 75, "per_level": 0.6, "to": "last hit"},
+      "experience": {"base": 240, "per_level": 3, "to": "shared nearby"},
+      "buff": "power_buff",
+      "stats_flagged_approximate_by_source": true
+    },
+    "creep-jungle-fish-minor": {
+      "name": "Fish (minor)",
+      "rank": "minor",
+      "health": {"base": 300, "per_level": 30},
+      "power": {"base": 0, "per_level": 2.5},
+      "armor": {"base": 6, "per_level": 0.5},
+      "spell_armor": {"base": 3, "per_level": 0.5},
+      "attack_damage": 9,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 42,
+      "move_speed_units": 306,
+      "abilities": null,
+      "vim": {"base": 6, "per_level": 0.1, "to": "last hit"},
+      "experience": {"base": 20, "per_level": 1, "to": "shared nearby"},
+      "buff": null
+    },
+    "creep-jungle-fish-medium": {
+      "name": "Fish (medium)",
+      "rank": "medium",
+      "health": {"base": 950, "per_level": 50},
+      "power": {"base": 0, "per_level": 2},
+      "armor": {"base": 9, "per_level": 0.5},
+      "spell_armor": {"base": 4, "per_level": 0.5},
+      "attack_damage": 37,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 51,
+      "move_speed_units": 306,
+      "abilities": null,
+      "vim": {"base": 45, "per_level": 0.8, "to": "last hit"},
+      "experience": {"base": 135, "per_level": 2.5, "to": "shared nearby"},
+      "buff": null
+    },
+    "creep-jungle-fungus-major": {
+      "name": "The Shroomling Queen",
+      "rank": "major (buff monster)",
+      "health": {"base": 1500, "per_level": 125},
+      "power": {"base": 0, "per_level": 3.5},
+      "armor": {"base": 18, "per_level": 0.5},
+      "spell_armor": {"base": 8, "per_level": 0.5},
+      "attack_damage": 46,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 136,
+      "move_speed_units": 306,
+      "abilities": null,
+      "vim": {"base": 75, "per_level": 0.5, "to": "last hit"},
+      "experience": {"base": 240, "per_level": 3, "to": "shared nearby"},
+      "buff": "haste_buff",
+      "stats_flagged_approximate_by_source": true
+    },
+    "creep-jungle-fungus-minor": {
+      "name": "Fungus (minor) / Shroomling",
+      "rank": "minor",
+      "health": {"base": 200, "per_level": 20},
+      "power": {"base": 0, "per_level": 1.5},
+      "armor": {"base": 5, "per_level": 0.33},
+      "spell_armor": {"base": 2, "per_level": 0.33},
+      "attack_damage": 7,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 51,
+      "move_speed_units": 306,
+      "abilities": null,
+      "vim": {"base": 4, "per_level": 0.1, "to": "last hit"},
+      "experience": {"base": 10, "per_level": 0.5, "to": "shared nearby"},
+      "buff": null
+    },
+    "creep-jungle-fungus-medium": {
+      "name": "Fungus (medium)",
+      "rank": "medium",
+      "health": {"base": 950, "per_level": 50},
+      "power": {"base": 0, "per_level": 2.5},
+      "armor": {"base": 11, "per_level": 0.5},
+      "spell_armor": {"base": 5, "per_level": 0.5},
+      "attack_damage": 36,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 51,
+      "move_speed_units": 306,
+      "abilities": null,
+      "vim": {"base": 38, "per_level": 0.4, "to": "last hit"},
+      "experience": {"base": 105, "per_level": 2, "to": "shared nearby"},
+      "buff": null
+    },
+    "creep-jungle-ugger-major": {
+      "name": "The Ugger Chieftain",
+      "rank": "major (buff monster)",
+      "health": {"base": 1600, "per_level": 135},
+      "power": {"base": 0, "per_level": 3.5},
+      "armor": {"base": 17, "per_level": 0.5},
+      "spell_armor": {"base": 8, "per_level": 0.5},
+      "attack_damage": 41,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 51,
+      "move_speed_units": 306,
+      "abilities": null,
+      "vim": {"base": 75, "per_level": 1.4, "to": "last hit"},
+      "experience": {"base": 240, "per_level": 3, "to": "shared nearby"},
+      "buff": "armor_buff",
+      "stats_flagged_approximate_by_source": true
+    },
+    "creep-jungle-ugger-minor": {
+      "name": "Ugger (minor)",
+      "rank": "minor",
+      "health": {"base": 350, "per_level": 40},
+      "power": {"base": 0, "per_level": 2.5},
+      "armor": {"base": 11, "per_level": 0.5},
+      "spell_armor": {"base": 6, "per_level": 0.5},
+      "attack_damage": 18,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 85,
+      "move_speed_units": 306,
+      "abilities": null,
+      "vim": {"base": 19, "per_level": 0.2, "to": "last hit"},
+      "experience": {"base": 40, "per_level": 1.5, "to": "shared nearby"},
+      "buff": null
+    },
+    "creep-jungle-ugger-medium": {
+      "name": "Ugger (medium)",
+      "rank": "medium",
+      "health": {"base": 1200, "per_level": 70},
+      "power": {"base": 0, "per_level": 3},
+      "armor": {"base": 12, "per_level": 0.5},
+      "spell_armor": {"base": 5, "per_level": 0.5},
+      "attack_damage": 39,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 102,
+      "move_speed_units": 306,
+      "abilities": null,
+      "vim": {"base": 58, "per_level": 0.3, "to": "last hit"},
+      "experience": {"base": 160, "per_level": 3, "to": "shared nearby"},
+      "buff": null
+    },
+    "creep-jungle-boar-major": {
+      "name": "Money Pig, large (Boar major)",
+      "rank": "major",
+      "health": {"base": 1500, "per_level": 100},
+      "power": {"base": 0, "per_level": 3},
+      "armor": {"base": 18, "per_level": 1},
+      "spell_armor": {"base": 9, "per_level": 0.5},
+      "attack_damage": 55,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 51,
+      "move_speed_units": 272,
+      "abilities": null,
+      "vim": {"base": 110, "per_level": 1, "to": "last hit"},
+      "experience": {"base": 135, "per_level": 3, "to": "shared nearby"},
+      "buff": null
+    },
+    "creep-jungle-boar-medium": {
+      "name": "Money Pig, small (Boar medium)",
+      "rank": "medium",
+      "health": {"base": 1050, "per_level": 75},
+      "power": {"base": 0, "per_level": 2},
+      "armor": {"base": 14, "per_level": 0.5},
+      "spell_armor": {"base": 6, "per_level": 0.5},
+      "attack_damage": 30,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 42,
+      "move_speed_units": 289,
+      "abilities": null,
+      "vim": {"base": 52, "per_level": 0.75, "to": "last hit"},
+      "experience": {"base": 80, "per_level": 1.5, "to": "shared nearby"},
+      "buff": null
+    },
+    "creep-jungle-boar-minor (unused)": {
+      "name": "Boar (minor)",
+      "note": "Present in the game files but placed in no camp on the map.",
+      "health": {"base": 300, "per_level": 25},
+      "power": {"base": 0, "per_level": 1.5},
+      "armor": {"base": 10, "per_level": 0.5},
+      "spell_armor": {"base": 0, "per_level": null},
+      "attack_damage": 12,
+      "attack_interval_s": 1.5,
+      "attack_range_units": 51,
+      "move_speed_units": 289,
+      "level_rule": "level 2 at 1:00, +1 every 1:00, max 30",
+      "vim": {"base": 10, "per_level": 0.5, "to": "last hit"},
+      "experience": {"base": 18, "per_level": null, "to": "shared nearby"}
+    }
+  },
+  "buffs": {
+    "power_buff": {
+      "name": "Power Buff",
+      "older_name": "Sigil of the Scary Fish (community wiki, Jan 2014)",
+      "source_monster": "Scarscale the Great",
+      "effect": "Grants 15 Power and increases your total Power by 10%.",
+      "numbers": {"flat_power": 15, "total_power_pct": 10},
+      "duration_s": 150,
+      "granted_to": "last player to hit",
+      "note": "Power: 10 Power = +10% damage (lanepushinggames)."
+    },
+    "haste_buff": {
+      "name": "Haste Buff",
+      "older_name": "Sigil of the Cute Mushroom (community wiki, Jan 2014)",
+      "source_monster": "The Shroomling Queen",
+      "effect": "Passively grants 20 Haste. Using an ability will grant an additional 20 Haste for 3 seconds.",
+      "numbers": {"passive_haste": 20, "on_ability_haste": 20, "on_ability_duration_s": 3},
+      "duration_s": 150,
+      "granted_to": "last player to hit",
+      "note": "Haste: 20 Haste = 20% cooldown reduction and +8 movement speed (lanepushinggames); in-game tip says Haste raises movement and attack speed and reduces cooldowns."
+    },
+    "armor_buff": {
+      "name": "Armor Buff",
+      "older_name": "Sigil of the Ugly Ugger (community wiki, Jan 2014; that version listed only the damage-reduction stacks, not the +20 Armor)",
+      "source_monster": "The Ugger Chieftain",
+      "effect": "Passively grants 20 Armor. Dealing damage grants 1% Damage Reduction for 3 seconds. This effect stacks up to 10 times for a total of 10% Damage Reduction.",
+      "numbers": {"armor": 20, "dr_per_stack_pct": 1, "stack_duration_s": 3, "max_stacks": 10, "max_dr_pct": 10},
+      "duration_s": 150,
+      "granted_to": "last player to hit"
+    },
+    "duration_conflict": "150 s (2:30) from game files and community wiki; lanepushinggames review (Jan 2015) says 210 s."
+  },
+  "parasite": {
+    "name": "The Parasite",
+    "location": "Map centre where the two jungles meet (x -3.4, y 3.2)",
+    "attackable_from": "5:00",
+    "evolves_at": ["15:00", "25:00"],
+    "respawn_after_kill": "5:00",
+    "respawn_rule_community_wiki": "Respawns at the stage it should be at for the current time; comes back with half the level it had when killed; resets to level 1 on each evolution (gamepedia, 2017 snapshot; not confirmed in game files).",
+    "kill_effects": [
+      "Global vision of the kill and kill callout for both teams (Patch 26); vision lasts 8 s (OpenDawngate).",
+      "Stage 1: team vim. Stage 2: team vim + team buff. Stage 3: team vim + team buff + Striders with the killers' lane waves for 4:00 (Patch 36)."
+    ],
+    "basic_attack_effects": [
+      "Lesser Spirit Fire: debuff, each Parasite basic attack deals extra flat magic damage per stack; 10/20/30 magic damage per stack by evolution (Patch 26.1). Stack cap: null.",
+      "Mortal Strike on the primary target: 50% healing/regeneration reduction (Patch 7). Duration: null."
+    ],
+    "abilities": [
+      {"name": "Spirit Bombs / Orb Launcher", "description": "Bombs launched at random locations / at targets up to its max range; deal direct damage (Patch 11, Patch 31, lanepushinggames).", "damage": null, "cooldown_s": null},
+      {"name": "Ground Fire / energy breath", "description": "Direct damage (no DoT since Patch 11); lanepushinggames calls it an 'energy breath'.", "damage": null, "cooldown_s": null}
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "active": "5:00-15:00",
+        "health": {"base": 4000, "per_level": 225},
+        "power": {"base": 0, "per_level": 2},
+        "armor": {"base": 20, "per_level": 2},
+        "spell_armor": {"base": 33, "per_level": 1},
+        "attack_damage_by_stage": [50, 85, 120],
+        "attack_interval_s": 1.6,
+        "attack_range_units": 272,
+        "levels": "level 2 at 5:30, +1 every 0:30, max 20",
+        "vim": {"base": 150, "per_level": 5, "to": "whole team"},
+        "experience": {"base": 300, "per_level": 15, "to": "shared nearby"},
+        "buff": null,
+        "striders": false
+      },
+      {
+        "stage": 2,
+        "active": "15:00-25:00",
+        "health": {"base": 8500, "per_level": 325},
+        "power": {"base": 30, "per_level": 2.4},
+        "armor": {"base": 60, "per_level": 4},
+        "spell_armor": {"base": 53, "per_level": 2},
+        "attack_damage_by_stage": [50, 85, 120],
+        "attack_interval_s": 1.6,
+        "attack_range_units": 272,
+        "levels": "level 2 at 15:30, +1 every 0:30, max 20",
+        "vim": {"base": 250, "per_level": 5, "to": "whole team"},
+        "experience": {"base": 600, "per_level": 15, "to": "shared nearby"},
+        "buff": {"name": "Parasite Essence", "effect": "Grants 25 Power and Health Regen equal to 3% of maximum Health.", "power": 25, "health_regen_pct_max_health": 3, "duration_s": 120, "to": "whole team"},
+        "striders": false
+      },
+      {
+        "stage": 3,
+        "active": "25:00+",
+        "health": {"base": 15000, "per_level": 165},
+        "power": {"base": 78, "per_level": 2.8},
+        "armor": {"base": 140, "per_level": 0},
+        "spell_armor": {"base": 95, "per_level": 0},
+        "attack_damage_by_stage": [50, 85, 120],
+        "attack_interval_s": 1.6,
+        "attack_range_units": 272,
+        "levels": "level 2 at 25:30, +1 every 0:30, max 30",
+        "vim": {"base": 350, "per_level": 0, "to": "whole team"},
+        "experience": {"base": 900, "per_level": 0, "to": "shared nearby"},
+        "buff": {"name": "Greater Parasite Essence", "effect": "Grants 50 Power and Health Regen equal to 3% of maximum Health.", "power": 50, "health_regen_pct_max_health": 3, "duration_s": 180, "to": "whole team"},
+        "striders": {"unit": "Large Strider", "per_wave": 1, "duration_s": 240}
+      }
+    ],
+    "attack_damage_note": "Files list basic attack damage 50/85/120 for every stage entry; Patch 26.1 describes 50/85/120 as the per-evolution base attack damage (up from 35/55/85).",
+    "health_range_patch_26_1": "Evolution 1: 4000 to 8500 HP; Evolution 2: 8500 to 15000; Evolution 3 (25-40 min): 15000 to 19950.",
+    "regen_unit_note": "Buff text says '3% of maximum Health Regen'; the community wiki called it 'HP/5' (health per 5 seconds) — the time unit is not stated in the files."
+  },
+  "historical_values": {
+    "note": "Older numbers kept for reference; superseded by the values above.",
+    "buff_monsters_xp": "320 +5/lvl (wiki Jan 2014) -> 290 +4 (Patch 5) -> 240 +3 (Patch 26.1, final).",
+    "buff_camp_first_spawn": "2:00 (wiki Jan 2014) -> 1:30 (Patch 26).",
+    "money_pigs": "Wiki Jan 2014: first spawn 3:00, respawn 5:00, total vim 162 +1.75/lvl, total XP 435 +6.9/lvl. Patch 5: large pig XP 125 +2, small pig XP 70 +1.5. Patch 26: spawn 3:30 (from 4:00). Final files: vim 110+52 = 162 (+1.75/lvl), XP 135+80 = 215 (+4.5/lvl).",
+    "fish_xp_patch_26": "Small fish 20 +1 (from 10 +0.5); medium fish 135 +2.5 (from 95 +2).",
+    "ugger_xp_patch_26": "Small ugger 40 (from 30); medium ugger 160 +3 (from 150 +2.7).",
+    "parasite_community_wiki_stage_1": "Wiki (2017 snapshot, older patch): 3775 HP (+225/lvl), 48 attack, 0 Power (+2), 18 armor (+2), 32 MR (+1), 300 global vim, 270 XP +30/lvl; stage-2 buff +30 Power & 1.5% max HP HP/5; stage-3 buff +50 Power & 3% max HP HP/5; stage 3 per level +3 damage, +3 power, +65 HP."
+  }
+}

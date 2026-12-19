@@ -1,0 +1,5635 @@
+[
+  {
+    "name": "Vitality Potion",
+    "tier": "consumable",
+    "tier_generic": "consumable",
+    "category": [
+      "Consumables"
+    ],
+    "shop_filters": [],
+    "shop_tab": "Consumables",
+    "cost_total": 40,
+    "cost_combine": 40,
+    "sell_value": 20,
+    "builds_from": [],
+    "builds_into": [],
+    "stats": {},
+    "passives": [],
+    "actives": [
+      {
+        "name": "Use",
+        "type": "use",
+        "text": "Heal for 150 Health over 15 seconds.",
+        "values": {
+          "all_numbers_in_text": [
+            150,
+            15
+          ]
+        }
+      }
+    ],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Amarynth",
+      "Ashabel",
+      "Basko",
+      "Cerulean",
+      "Desecrator",
+      "Dibs",
+      "Faris",
+      "Fenmore",
+      "Flin &amp; Sgt. Buttersworth",
+      "Freia",
+      "Kahgen",
+      "Kel",
+      "Kensu",
+      "Kindra",
+      "King of Masks",
+      "Lillin",
+      "Marah",
+      "Mikella",
+      "Mina",
+      "Moya",
+      "Nissa",
+      "Petrus",
+      "Raina",
+      "Renzo",
+      "Ronan",
+      "Sakari",
+      "Salous",
+      "Tess",
+      "Varion",
+      "Vex",
+      "Viridian",
+      "Viyana",
+      "Voluc",
+      "Zalgus",
+      "Zeri"
+    ],
+    "internal_name": "Consumable_Potion_HealingPotion",
+    "internal_id": "0x11A0F947",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [
+      {
+        "field": "stack",
+        "opendawngate_game_files": 5,
+        "fandom_wiki_2013": 10,
+        "note": "The 2013 wiki page (then named Healing Potion) gave a stack of 10. The game files read 5. Renamed to Vitality Potion by Aug 2014 (patch 34 notes say \"Potions of Vitality\").",
+        "sources": [
+          "https://opendawngate.com/wiki/items/vitality-potion",
+          "https://dawngate.fandom.com/wiki/Healing_Potion",
+          "https://web.archive.org/web/20141105065423/https://www.dawngate.com/news/detail/beta_-patch-34---notes_27115"
+        ]
+      }
+    ],
+    "sources": [
+      "https://opendawngate.com/wiki/items/vitality-potion",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Healing_Potion"
+    ]
+  },
+  {
+    "name": "Flask of Moxie",
+    "tier": "consumable",
+    "tier_generic": "consumable",
+    "category": [
+      "Consumables"
+    ],
+    "shop_filters": [],
+    "shop_tab": "Consumables",
+    "cost_total": 325,
+    "cost_combine": 325,
+    "sell_value": 162,
+    "builds_from": [],
+    "builds_into": [],
+    "stats": {},
+    "passives": [],
+    "actives": [
+      {
+        "name": "Use",
+        "type": "use",
+        "text": "Increases maximum Health by 90 (+15 per level) for 120 seconds. In addition, you regain 0.6% of maximum Health per second while in combat. The healing is equal to 0.6% of your maximum Health. This effect persists through death.",
+        "values": {
+          "durations_s": [
+            120.0
+          ],
+          "all_numbers_in_text": [
+            90,
+            15,
+            120,
+            0.6,
+            0.6
+          ]
+        }
+      }
+    ],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Consumable_Flask_Vim",
+    "internal_id": "0xA7C7933C",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/flask-of-moxie",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Flask_of_Moxie"
+    ],
+    "internal_name_note": "Consumable_Flask_Vim matched to Moxie by elimination (the other three flask/potion ids map by name)."
+  },
+  {
+    "name": "Flask of Foresight",
+    "tier": "consumable",
+    "tier_generic": "consumable",
+    "category": [
+      "Consumables"
+    ],
+    "shop_filters": [],
+    "shop_tab": "Consumables",
+    "cost_total": 150,
+    "cost_combine": 150,
+    "sell_value": 75,
+    "builds_from": [],
+    "builds_into": [],
+    "stats": {},
+    "passives": [],
+    "actives": [
+      {
+        "name": "Use",
+        "type": "use",
+        "text": "Allows you to sense the presence of nearby enemy shapers for 240 seconds. The eye will shift from blue to yellow to red as enemies draw closer. This effect persists through death.",
+        "values": {
+          "durations_s": [
+            240.0
+          ],
+          "all_numbers_in_text": [
+            240
+          ]
+        }
+      }
+    ],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Consumable_Flask_Vision",
+    "internal_id": "0xBEC8DBFA",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/flask-of-foresight",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Flask_of_Foresight"
+    ]
+  },
+  {
+    "name": "Flask of Prowess",
+    "tier": "consumable",
+    "tier_generic": "consumable",
+    "category": [
+      "Consumables"
+    ],
+    "shop_filters": [],
+    "shop_tab": "Consumables",
+    "cost_total": 375,
+    "cost_combine": 375,
+    "sell_value": 187,
+    "builds_from": [],
+    "builds_into": [],
+    "stats": {},
+    "passives": [],
+    "actives": [
+      {
+        "name": "Use",
+        "type": "use",
+        "text": "Increases Power by 15 and Haste by 25 for 120 seconds. This effect persists through death.",
+        "values": {
+          "durations_s": [
+            120.0
+          ],
+          "all_numbers_in_text": [
+            15,
+            25,
+            120
+          ]
+        }
+      }
+    ],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Consumable_Flask_Power",
+    "internal_id": "0xB747A7D5",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/flask-of-prowess",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Flask_of_Prowess"
+    ]
+  },
+  {
+    "name": "Life",
+    "tier": "basic",
+    "tier_generic": "base",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 380,
+    "cost_combine": 380,
+    "sell_value": 190,
+    "builds_from": [],
+    "builds_into": [
+      {
+        "name": "Vigor",
+        "extra_cost": 520
+      },
+      {
+        "name": "Purity",
+        "extra_cost": 820
+      },
+      {
+        "name": "Pride",
+        "extra_cost": 1120
+      },
+      {
+        "name": "Growth",
+        "extra_cost": 1120
+      }
+    ],
+    "stats": {
+      "Health": 100,
+      "Health Regen per 5 Seconds": 5
+    },
+    "passives": [
+      {
+        "name": "Consume I",
+        "type": "stacking",
+        "text": "When a nearby enemy dies there is a 33% chance that you will be healed for 3 Health. The amount healed is doubled for melee shapers.",
+        "values": {
+          "all_numbers_in_text": [
+            33,
+            3
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Cerulean",
+      "Desecrator",
+      "Dibs",
+      "Fenmore",
+      "Flin &amp; Sgt. Buttersworth",
+      "Kel",
+      "Kindra",
+      "Lillin",
+      "Marah",
+      "Mina",
+      "Raina",
+      "Renzo",
+      "Sakari",
+      "Viyana",
+      "Zeri"
+    ],
+    "internal_name": "Basic_Life",
+    "internal_id": "0xB22758B1",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/life",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Life"
+    ]
+  },
+  {
+    "name": "Resilience",
+    "tier": "basic",
+    "tier_generic": "base",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 380,
+    "cost_combine": 380,
+    "sell_value": 190,
+    "builds_from": [],
+    "builds_into": [
+      {
+        "name": "Integrity",
+        "extra_cost": 520
+      },
+      {
+        "name": "Resolve",
+        "extra_cost": 820
+      },
+      {
+        "name": "Form",
+        "extra_cost": 1120
+      },
+      {
+        "name": "Discipline",
+        "extra_cost": 1120
+      }
+    ],
+    "stats": {
+      "Armor": 18
+    },
+    "passives": [
+      {
+        "name": "Toughness I",
+        "type": "stacking",
+        "text": "Reduces the damage taken from basic attacks by 3. The reduction is doubled against shapers. When stacked, the reduction for every Toughness I beyond the first is only 50% as effective as the previous stack.",
+        "values": {
+          "all_numbers_in_text": [
+            3,
+            50
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Basko",
+      "Freia",
+      "Kahgen",
+      "Moya",
+      "Petrus",
+      "Salous",
+      "Voluc"
+    ],
+    "internal_name": "Basic_Resilience",
+    "internal_id": "0x6F470916",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/resilience",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Resilience"
+    ]
+  },
+  {
+    "name": "Will",
+    "tier": "basic",
+    "tier_generic": "base",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 340,
+    "cost_combine": 340,
+    "sell_value": 170,
+    "builds_from": [],
+    "builds_into": [
+      {
+        "name": "Conviction",
+        "extra_cost": 560
+      },
+      {
+        "name": "Resolve",
+        "extra_cost": 860
+      },
+      {
+        "name": "Freedom",
+        "extra_cost": 860
+      },
+      {
+        "name": "Balance",
+        "extra_cost": 1160
+      }
+    ],
+    "stats": {
+      "Magic Resistance": 20
+    },
+    "passives": [
+      {
+        "name": "Void",
+        "type": "stacking",
+        "text": "Attempts to reduce any magical damage taken by 10%. The amount of damage reduced cannot exceed 10 damage. When stacked, the amount reduced and the damage limit for every Void beyond the first is only 50% as effective as the previous stack.",
+        "values": {
+          "all_numbers_in_text": [
+            10,
+            10,
+            50
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Basic_Will",
+    "internal_id": "0xD1CDA3DF",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/will",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Will"
+    ]
+  },
+  {
+    "name": "Power",
+    "tier": "basic",
+    "tier_generic": "base",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 380,
+    "cost_combine": 380,
+    "sell_value": 190,
+    "builds_from": [],
+    "builds_into": [
+      {
+        "name": "Might",
+        "extra_cost": 520
+      },
+      {
+        "name": "Command",
+        "extra_cost": 820
+      },
+      {
+        "name": "Control",
+        "extra_cost": 820
+      },
+      {
+        "name": "Aggression",
+        "extra_cost": 1120
+      },
+      {
+        "name": "Force",
+        "extra_cost": 1120
+      }
+    ],
+    "stats": {
+      "Power": 10
+    },
+    "passives": [],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Amarynth",
+      "Ashabel",
+      "Faris",
+      "King of Masks",
+      "Mikella",
+      "Nissa",
+      "Ronan",
+      "Tess",
+      "Viridian",
+      "Zalgus"
+    ],
+    "internal_name": "Basic_Power",
+    "internal_id": "0x595ED4FA",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/power",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Power"
+    ]
+  },
+  {
+    "name": "Time",
+    "tier": "basic",
+    "tier_generic": "base",
+    "category": [
+      "Utility"
+    ],
+    "shop_filters": [
+      "Utility/Haste"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 420,
+    "cost_combine": 420,
+    "sell_value": 210,
+    "builds_from": [],
+    "builds_into": [
+      {
+        "name": "Motion",
+        "extra_cost": 480
+      },
+      {
+        "name": "Clarity",
+        "extra_cost": 480
+      },
+      {
+        "name": "Inspiration",
+        "extra_cost": 780
+      },
+      {
+        "name": "Abolition",
+        "extra_cost": 1080
+      },
+      {
+        "name": "Energy",
+        "extra_cost": 1080
+      }
+    ],
+    "stats": {
+      "Haste": 15
+    },
+    "passives": [],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Basic_Time",
+    "internal_id": "0x7FDF6F5A",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/time",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Time"
+    ]
+  },
+  {
+    "name": "Hunger",
+    "tier": "basic",
+    "tier_generic": "base",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/LifeDrain"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 460,
+    "cost_combine": 460,
+    "sell_value": 230,
+    "builds_from": [],
+    "builds_into": [
+      {
+        "name": "Desire",
+        "extra_cost": 740
+      },
+      {
+        "name": "Consumption",
+        "extra_cost": 1040
+      }
+    ],
+    "stats": {
+      "Power": 5
+    },
+    "passives": [
+      {
+        "name": "Life Leech",
+        "type": "stacking",
+        "text": "Dealing damage causes you to restore 5 Health. The amount healed is doubled against shapers. This effect has a 0.5 second cooldown.",
+        "values": {
+          "cooldown_s": 0.5,
+          "all_numbers_in_text": [
+            5,
+            0.5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Kensu",
+      "Varion",
+      "Vex"
+    ],
+    "internal_name": "Basic_Hunger",
+    "internal_id": "0x183E3A78",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/hunger",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Hunger"
+    ]
+  },
+  {
+    "name": "Vigor",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 900,
+    "cost_combine": 520,
+    "sell_value": 450,
+    "builds_from": [
+      "Life"
+    ],
+    "builds_into": [
+      {
+        "name": "Rampancy",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Defiance",
+        "extra_cost": 2100
+      },
+      {
+        "name": "Prosperity",
+        "extra_cost": 2400
+      }
+    ],
+    "stats": {
+      "Health": 350
+    },
+    "passives": [
+      {
+        "name": "Consume II",
+        "type": "stacking",
+        "text": "When a nearby enemy dies there is a 66% chance that you will be healed for 7 Health. The amount healed is doubled for melee shapers.",
+        "values": {
+          "all_numbers_in_text": [
+            66,
+            7
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Vigor",
+    "internal_id": "0x46E84A06",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/vigor",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Vigor"
+    ]
+  },
+  {
+    "name": "Purity",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1200,
+    "cost_combine": 820,
+    "sell_value": 600,
+    "builds_from": [
+      "Life"
+    ],
+    "builds_into": [
+      {
+        "name": "Devotion",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Harmony",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Pestilence",
+        "extra_cost": 1800
+      }
+    ],
+    "stats": {
+      "Health": 250
+    },
+    "passives": [
+      {
+        "name": "Transfusion",
+        "type": "stacking",
+        "text": "You transfuse the allied shaper with the lowest health percentage within 800 range, healing them for 30 Health. This effect has a 15 second cooldown.",
+        "values": {
+          "cooldown_s": 15.0,
+          "range": [
+            800
+          ],
+          "all_numbers_in_text": [
+            800,
+            30,
+            15
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Purity",
+    "internal_id": "0x13587A9C",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/purity",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Purity"
+    ]
+  },
+  {
+    "name": "Pride",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/MaxHealth",
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1500,
+    "cost_combine": 1120,
+    "sell_value": 750,
+    "builds_from": [
+      "Life"
+    ],
+    "builds_into": [
+      {
+        "name": "Glory",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Vengeance",
+        "extra_cost": 1500
+      }
+    ],
+    "stats": {
+      "Health": 300,
+      "Armor": 30
+    },
+    "passives": [
+      {
+        "name": "Blaze",
+        "type": "stacking",
+        "text": "Your basic attacks set the target ablaze, causing them to take 30 magical damage over 3 seconds, stacking up to 3 times.",
+        "values": {
+          "all_numbers_in_text": [
+            30,
+            3,
+            3
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Pride",
+    "internal_id": "0xF16A118F",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/pride",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Pride"
+    ]
+  },
+  {
+    "name": "Growth",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1500,
+    "cost_combine": 1120,
+    "sell_value": 750,
+    "builds_from": [
+      "Life"
+    ],
+    "builds_into": [
+      {
+        "name": "Creation",
+        "extra_cost": 900
+      },
+      {
+        "name": "Vibrance",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Rebirth",
+        "extra_cost": 1800
+      }
+    ],
+    "stats": {
+      "Health": 225,
+      "Health Regen per 5 Seconds": 25,
+      "Haste": 20
+    },
+    "passives": [],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Growth",
+    "internal_id": "0xEA6C002A",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/growth",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Growth"
+    ]
+  },
+  {
+    "name": "Form",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Offense",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1500,
+    "cost_combine": 1120,
+    "sell_value": 750,
+    "builds_from": [
+      "Resilience"
+    ],
+    "builds_into": [
+      {
+        "name": "Preservation",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Adamance",
+        "extra_cost": 1500
+      }
+    ],
+    "stats": {
+      "Armor": 40,
+      "Power": 20
+    },
+    "passives": [
+      {
+        "name": "Vanguard",
+        "type": "stacking",
+        "text": "Your abilities will deal additional damage equal to 10% of your Armor.",
+        "values": {
+          "all_numbers_in_text": [
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Form",
+    "internal_id": "0x35EA2247",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/form",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Form"
+    ]
+  },
+  {
+    "name": "Integrity",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 900,
+    "cost_combine": 520,
+    "sell_value": 450,
+    "builds_from": [
+      "Resilience"
+    ],
+    "builds_into": [
+      {
+        "name": "Order",
+        "extra_cost": 1200
+      }
+    ],
+    "stats": {
+      "Armor": 55
+    },
+    "passives": [
+      {
+        "name": "Toughness II",
+        "type": "unique",
+        "text": "Reduces the damage taken from basic attacks by 10%.",
+        "values": {
+          "all_numbers_in_text": [
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Integrity",
+    "internal_id": "0x22651152",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/integrity",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Integrity"
+    ]
+  },
+  {
+    "name": "Discipline",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Utility/DebuffingEffect",
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1500,
+    "cost_combine": 1120,
+    "sell_value": 750,
+    "builds_from": [
+      "Resilience"
+    ],
+    "builds_into": [
+      {
+        "name": "Equilibrium",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Subjugation",
+        "extra_cost": 1500
+      }
+    ],
+    "stats": {
+      "Armor": 40,
+      "Haste": 20
+    },
+    "passives": [
+      {
+        "name": "Inner Peace",
+        "type": "stacking",
+        "text": "Dealing damage calms the target, reducing their Power by 10 for 3 seconds.",
+        "values": {
+          "durations_s": [
+            3.0
+          ],
+          "all_numbers_in_text": [
+            10,
+            3
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Discipline",
+    "internal_id": "0xA90CD55F",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/discipline",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Discipline"
+    ]
+  },
+  {
+    "name": "Conviction",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/MaxHealth",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 900,
+    "cost_combine": 560,
+    "sell_value": 450,
+    "builds_from": [
+      "Will"
+    ],
+    "builds_into": [
+      {
+        "name": "Retribution",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Faith",
+        "extra_cost": 1800
+      }
+    ],
+    "stats": {
+      "Health": 200,
+      "Magic Resistance": 35
+    },
+    "passives": [
+      {
+        "name": "Fervor",
+        "type": "stacking",
+        "text": "Taking damage from an enemy shaper will cause you to regenerate 40 Health over 10 seconds.",
+        "values": {
+          "all_numbers_in_text": [
+            40,
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Conviction",
+    "internal_id": "0x008B0129",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/conviction",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Conviction"
+    ]
+  },
+  {
+    "name": "Resolve",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/PhysicalDamageReduction",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1200,
+    "cost_combine": 480,
+    "sell_value": 600,
+    "builds_from": [
+      "Resilience",
+      "Will"
+    ],
+    "builds_into": [
+      {
+        "name": "Empathy",
+        "extra_cost": 1800
+      },
+      {
+        "name": "Hope",
+        "extra_cost": 1800
+      }
+    ],
+    "stats": {
+      "Armor": 40,
+      "Magic Resistance": 25
+    },
+    "passives": [
+      {
+        "name": "Shield Wall",
+        "type": "stacking",
+        "text": "When you drop below 50% Health, you gain 35 Armor and 35 Magic Resistance for 4 seconds. This effect has a 30 second cooldown.",
+        "values": {
+          "cooldown_s": 30.0,
+          "durations_s": [
+            4.0
+          ],
+          "all_numbers_in_text": [
+            50,
+            35,
+            35,
+            4,
+            30
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Resolve",
+    "internal_id": "0xBD9441F1",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/resolve",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Resolve"
+    ]
+  },
+  {
+    "name": "Freedom",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Defense/MagicalDamageReduction",
+      "Defense/DisableReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1200,
+    "cost_combine": 860,
+    "sell_value": 600,
+    "builds_from": [
+      "Will"
+    ],
+    "builds_into": [
+      {
+        "name": "Stability",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Momentum",
+        "extra_cost": 1500
+      }
+    ],
+    "stats": {
+      "Magic Resistance": 25,
+      "Haste": 20
+    },
+    "passives": [
+      {
+        "name": "Tenacity",
+        "type": "stacking",
+        "text": "Reduces the duration of all disabling effects except for suppression by 30%.",
+        "values": {
+          "all_numbers_in_text": [
+            30
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Freedom",
+    "internal_id": "0x813F2DE7",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/freedom",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Freedom"
+    ]
+  },
+  {
+    "name": "Might",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Offense",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 900,
+    "cost_combine": 520,
+    "sell_value": 450,
+    "builds_from": [
+      "Power"
+    ],
+    "builds_into": [
+      {
+        "name": "Strife",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Decay",
+        "extra_cost": 1800
+      }
+    ],
+    "stats": {
+      "Health": 150,
+      "Power": 15
+    },
+    "passives": [
+      {
+        "name": "Soul Collector",
+        "type": "unique",
+        "text": "Killing a minion, creature, or worker permanently grants 4 bonus Health and 0.5 bonus Power. The bonuses stack up to 30 times.",
+        "values": {
+          "max_stacks": 30,
+          "all_numbers_in_text": [
+            4,
+            0.5,
+            30
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Might",
+    "internal_id": "0x584438CE",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/might",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Might"
+    ]
+  },
+  {
+    "name": "Command",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1200,
+    "cost_combine": 820,
+    "sell_value": 600,
+    "builds_from": [
+      "Power"
+    ],
+    "builds_into": [
+      {
+        "name": "Supremacy",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Wisdom",
+        "extra_cost": 1800
+      },
+      {
+        "name": "Justice",
+        "extra_cost": 2100
+      }
+    ],
+    "stats": {
+      "Power": 30
+    },
+    "passives": [
+      {
+        "name": "Surge",
+        "type": "stacking",
+        "text": "Using an ability grants you 10% increased Power for 4 seconds. This effect has a 2 second cooldown.",
+        "values": {
+          "cooldown_s": 2.0,
+          "durations_s": [
+            4.0
+          ],
+          "all_numbers_in_text": [
+            10,
+            4,
+            2
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Command",
+    "internal_id": "0x7AE6CC48",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/command",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Command"
+    ]
+  },
+  {
+    "name": "Aggression",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/DefensePenetration"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1500,
+    "cost_combine": 1120,
+    "sell_value": 750,
+    "builds_from": [
+      "Power"
+    ],
+    "builds_into": [
+      {
+        "name": "Rage",
+        "extra_cost": 900
+      },
+      {
+        "name": "Judgement",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Destruction",
+        "extra_cost": 1500
+      }
+    ],
+    "stats": {
+      "Power": 30,
+      "Defense Penetration": 15
+    },
+    "passives": [],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Aggression",
+    "internal_id": "0xC8846639",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/aggression",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Aggression"
+    ]
+  },
+  {
+    "name": "Control",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/DebuffingEffect"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1200,
+    "cost_combine": 820,
+    "sell_value": 600,
+    "builds_from": [
+      "Power"
+    ],
+    "builds_into": [
+      {
+        "name": "Pursuit",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Inevitability",
+        "extra_cost": 1800
+      }
+    ],
+    "stats": {
+      "Power": 25
+    },
+    "passives": [
+      {
+        "name": "Frost I",
+        "type": "unique",
+        "text": "Dealing damage will slow the target for 1 second based on the type of attack used. Ranged basic attacks: 15% Melee basic attacks: 25% Single Target Abilities: 20% AoE and DoT Abilities: 10%",
+        "values": {
+          "durations_s": [
+            1.0
+          ],
+          "all_numbers_in_text": [
+            1,
+            15,
+            25,
+            20,
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Control",
+    "internal_id": "0xD37B324C",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/control",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Control"
+    ]
+  },
+  {
+    "name": "Force",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/Mastery"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1500,
+    "cost_combine": 1120,
+    "sell_value": 750,
+    "builds_from": [
+      "Power"
+    ],
+    "builds_into": [
+      {
+        "name": "Pain",
+        "extra_cost": 900
+      },
+      {
+        "name": "Hostility",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Divinity",
+        "extra_cost": 1800
+      },
+      {
+        "name": "Dominance",
+        "extra_cost": 2100
+      }
+    ],
+    "stats": {
+      "Power": 30,
+      "Mastery": 10
+    },
+    "passives": [],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Force",
+    "internal_id": "0x9DA67B0A",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/force",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Force"
+    ]
+  },
+  {
+    "name": "Motion",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Utility"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Utility/MovementSpeedPercentIncrease"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 900,
+    "cost_combine": 480,
+    "sell_value": 450,
+    "builds_from": [
+      "Time"
+    ],
+    "builds_into": [
+      {
+        "name": "Fluidity",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Impulse",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Influence",
+        "extra_cost": 1800
+      }
+    ],
+    "stats": {
+      "Haste": 20,
+      "Movement Speed (%)": 5
+    },
+    "passives": [],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Motion",
+    "internal_id": "0x79E76C0B",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/motion",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Motion"
+    ]
+  },
+  {
+    "name": "Balance",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/DebuffingEffect",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1500,
+    "cost_combine": 1160,
+    "sell_value": 750,
+    "builds_from": [
+      "Will"
+    ],
+    "builds_into": [
+      {
+        "name": "Oppression",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Valor",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Betrayal",
+        "extra_cost": 1800
+      }
+    ],
+    "stats": {
+      "Magic Resistance": 30,
+      "Power": 20
+    },
+    "passives": [
+      {
+        "name": "Will Thief",
+        "type": "stacking",
+        "text": "Dealing damage causes you to steal the target's Magic Resistance, reducing it by 3 and increasing yours by the same amount for 4 seconds. This effect stacks up to 5 times.",
+        "values": {
+          "durations_s": [
+            4.0
+          ],
+          "max_stacks": 5,
+          "all_numbers_in_text": [
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Balance",
+    "internal_id": "0xD2DDFA15",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/balance",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Balance"
+    ]
+  },
+  {
+    "name": "Abolition",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Haste"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1500,
+    "cost_combine": 1080,
+    "sell_value": 750,
+    "builds_from": [
+      "Time"
+    ],
+    "builds_into": [
+      {
+        "name": "Conquest",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Ruin",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Finesse",
+        "extra_cost": 1500
+      }
+    ],
+    "stats": {
+      "Power": 20,
+      "Haste": 20
+    },
+    "passives": [
+      {
+        "name": "Precision",
+        "type": "stacking",
+        "text": "Your basic attacks deal an additional 20 bonus physical damage.",
+        "values": {
+          "all_numbers_in_text": [
+            20
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Abolition",
+    "internal_id": "0x0484AAA0",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/abolition",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Abolition"
+    ]
+  },
+  {
+    "name": "Inspiration",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Utility"
+    ],
+    "shop_filters": [
+      "Utility/Haste"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1200,
+    "cost_combine": 780,
+    "sell_value": 600,
+    "builds_from": [
+      "Time"
+    ],
+    "builds_into": [
+      {
+        "name": "Corruption",
+        "extra_cost": 900
+      },
+      {
+        "name": "Grace",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Duress",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Furor",
+        "extra_cost": 1800
+      }
+    ],
+    "stats": {
+      "Haste": 30
+    },
+    "passives": [
+      {
+        "name": "Brilliance",
+        "type": "stacking",
+        "text": "Your spellbook spells have 10% cooldown reduction.",
+        "values": {
+          "all_numbers_in_text": [
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Inspiration",
+    "internal_id": "0x5CB67D6D",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/inspiration",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Inspiration"
+    ]
+  },
+  {
+    "name": "Clarity",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Utility"
+    ],
+    "shop_filters": [
+      "Utility/Haste"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 900,
+    "cost_combine": 480,
+    "sell_value": 450,
+    "builds_from": [
+      "Time"
+    ],
+    "builds_into": [
+      {
+        "name": "Zeal",
+        "extra_cost": 1800
+      },
+      {
+        "name": "Fate",
+        "extra_cost": 2100
+      },
+      {
+        "name": "Insight",
+        "extra_cost": 2400
+      }
+    ],
+    "stats": {
+      "Haste": 30
+    },
+    "passives": [],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Clarity",
+    "internal_id": "0x8DB56EF1",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/clarity",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Clarity"
+    ]
+  },
+  {
+    "name": "Energy",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Mastery",
+      "Utility/Haste"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1500,
+    "cost_combine": 1080,
+    "sell_value": 750,
+    "builds_from": [
+      "Time"
+    ],
+    "builds_into": [
+      {
+        "name": "Chaos",
+        "extra_cost": 1200
+      },
+      {
+        "name": "Potency",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Resonance",
+        "extra_cost": 1800
+      }
+    ],
+    "stats": {
+      "Haste": 25,
+      "Mastery": 10
+    },
+    "passives": [
+      {
+        "name": "Shock",
+        "type": "stacking",
+        "text": "Whenever you deal damage to an enemy, you zap them for an additional 20 (+50% Power) magical damage. This effect has a 10 second cooldown.",
+        "values": {
+          "cooldown_s": 10.0,
+          "all_numbers_in_text": [
+            20,
+            50,
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Energy",
+    "internal_id": "0xF485EF39",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/energy",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Energy"
+    ]
+  },
+  {
+    "name": "Desire",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Offense",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/LifeDrain",
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1200,
+    "cost_combine": 740,
+    "sell_value": 600,
+    "builds_from": [
+      "Hunger"
+    ],
+    "builds_into": [
+      {
+        "name": "Ambition",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Passion",
+        "extra_cost": 1800
+      }
+    ],
+    "stats": {
+      "Power": 10,
+      "Armor": 25,
+      "Lifedrain (%)": 8
+    },
+    "passives": [],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Desire",
+    "internal_id": "0xEA8DF487",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/desire",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Desire"
+    ]
+  },
+  {
+    "name": "Consumption",
+    "tier": "advanced",
+    "tier_generic": "upgraded",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/LifeDrain"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 1500,
+    "cost_combine": 1040,
+    "sell_value": 750,
+    "builds_from": [
+      "Hunger"
+    ],
+    "builds_into": [
+      {
+        "name": "Voracity",
+        "extra_cost": 1500
+      },
+      {
+        "name": "Assimilation",
+        "extra_cost": 1500
+      }
+    ],
+    "stats": {
+      "Power": 35,
+      "Lifedrain (%)": 10
+    },
+    "passives": [],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Advanced_Consumption",
+    "internal_id": "0x2D4AEB6E",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/consumption",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Consumption"
+    ]
+  },
+  {
+    "name": "Prosperity",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/MaxHealth",
+      "Defense/PhysicalDamageReduction",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3300,
+    "cost_combine": 2400,
+    "sell_value": 1650,
+    "builds_from": [
+      "Vigor"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 450,
+      "Armor": 20,
+      "Magic Resistance": 15
+    },
+    "passives": [
+      {
+        "name": "Consume III",
+        "type": "stacking",
+        "text": "When a nearby enemy dies there is a 100% chance that you will be healed for 12 Health. The amount healed is doubled for melee shapers.",
+        "values": {
+          "all_numbers_in_text": [
+            100,
+            12
+          ]
+        }
+      },
+      {
+        "name": "Endless Bounty",
+        "type": "unique",
+        "text": "Every 60 seconds, you gain 25 Health, 3 Armor, and 2 Magic Resistance. These bonuses stack up to 10 times.",
+        "values": {
+          "max_stacks": 10,
+          "all_numbers_in_text": [
+            60,
+            25,
+            3,
+            2,
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Cerulean",
+      "Kahgen",
+      "Lillin",
+      "Marah",
+      "Raina",
+      "Renzo",
+      "Sakari"
+    ],
+    "internal_name": "Legendary_Prosperity",
+    "internal_id": "0x02696CC3",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/prosperity",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Prosperity"
+    ]
+  },
+  {
+    "name": "Defiance",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 2100,
+    "sell_value": 1500,
+    "builds_from": [
+      "Vigor"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 900
+    },
+    "passives": [
+      {
+        "name": "Consume III",
+        "type": "stacking",
+        "text": "When a nearby enemy dies there is a 100% chance that you will be healed for 12 Health. The amount healed is doubled for melee shapers.",
+        "values": {
+          "all_numbers_in_text": [
+            100,
+            12
+          ]
+        }
+      },
+      {
+        "name": "Cornered Beast",
+        "type": "unique",
+        "text": "When you drop below 25% Health all of your non-ultimate abilities have their cooldowns reset and as long as you remain below 25% Health you gain 50% cooldown reduction.",
+        "values": {
+          "all_numbers_in_text": [
+            25,
+            25,
+            50
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Amarynth",
+      "Basko",
+      "Fenmore",
+      "Freia",
+      "Kindra",
+      "Mina",
+      "Viridian",
+      "Zalgus"
+    ],
+    "internal_name": "Legendary_Defiance",
+    "internal_id": "0xFA8CE86F",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/defiance",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Defiance"
+    ]
+  },
+  {
+    "name": "Rampancy",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2400,
+    "cost_combine": 1500,
+    "sell_value": 1200,
+    "builds_from": [
+      "Vigor"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 550
+    },
+    "passives": [
+      {
+        "name": "Consume III",
+        "type": "stacking",
+        "text": "When a nearby enemy dies there is a 100% chance that you will be healed for 12 Health. The amount healed is doubled for melee shapers.",
+        "values": {
+          "all_numbers_in_text": [
+            100,
+            12
+          ]
+        }
+      },
+      {
+        "name": "Juggernaut",
+        "type": "unique",
+        "text": "You gain bonus Power equal to 1.5% of your maximum Health.",
+        "values": {
+          "all_numbers_in_text": [
+            1.5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Rampancy",
+    "internal_id": "0x5FD24179",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/rampancy",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Rampancy"
+    ]
+  },
+  {
+    "name": "Harmony",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Utility/Aura",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1500,
+    "sell_value": 1350,
+    "builds_from": [
+      "Purity"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 325,
+      "Haste": 20
+    },
+    "passives": [
+      {
+        "name": "Symbiosis",
+        "type": "unique",
+        "text": "Nearby allied shapers gain 10 Health Regen and Symbiosis. When allies under the influence of Symbiosis deal damage, your cooldowns are reduced by 0.25 seconds. Whenever you deal damage, allies under the influence of Symbiosis gain 20 Power for 2 seconds. The cooldown reduction effect can only be triggered once every 0.5 seconds.",
+        "values": {
+          "durations_s": [
+            2.0
+          ],
+          "all_numbers_in_text": [
+            10,
+            0.25,
+            20,
+            2,
+            0.5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Dibs",
+      "Mina",
+      "Viyana"
+    ],
+    "internal_name": "Legendary_Harmony",
+    "internal_id": "0xED6E120E",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/harmony",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Harmony"
+    ]
+  },
+  {
+    "name": "Devotion",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Aura",
+      "Defense/MaxHealth",
+      "Defense/PhysicalDamageReduction",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2400,
+    "cost_combine": 1200,
+    "sell_value": 1200,
+    "builds_from": [
+      "Purity"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 300,
+      "Armor": 15
+    },
+    "passives": [
+      {
+        "name": "Devotion Aura",
+        "type": "unique",
+        "text": "You and nearby allied shapers gain 15 Armor and 15 Magic Resistance. Additionally, you will heal the allied shaper with the lowest health percentage within the aura for 45 (+20% Power). This healing effect has a 15 second cooldown.",
+        "values": {
+          "cooldown_s": 15.0,
+          "all_numbers_in_text": [
+            15,
+            15,
+            45,
+            20,
+            15
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Dibs",
+      "Mina",
+      "Raina",
+      "Renzo",
+      "Zeri"
+    ],
+    "internal_name": "Legendary_Devotion",
+    "internal_id": "0xD0A7565C",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [
+      {
+        "field": "stats.Magic Resistance",
+        "opendawngate_game_files": null,
+        "patch_31_notes": 20,
+        "note": "Patch 31 says Devotion's Magic Resistance was increased to 20 (from 15); patch 37.1 cut only its Armor; game files list no Magic Resistance stat on Devotion (only the aura's 15). Kept the game files.",
+        "sources": [
+          "https://opendawngate.com/wiki/items/devotion",
+          "https://web.archive.org/web/20140816164736/https://www.dawngate.com/releaseNote/detail/beta_-patch-31---notes_24577",
+          "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920"
+        ]
+      }
+    ],
+    "sources": [
+      "https://opendawngate.com/wiki/items/devotion",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Devotion"
+    ]
+  },
+  {
+    "name": "Pestilence",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Aura",
+      "Utility/DebuffingEffect",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1800,
+    "sell_value": 1500,
+    "builds_from": [
+      "Purity"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 400,
+      "Power": 35
+    },
+    "passives": [
+      {
+        "name": "Plague Host",
+        "type": "unique",
+        "text": "The closest allied shaper within 800 units gains 10 Health Regen and becomes a Plague Carrier, infecting enemies whenever they deal damage. The infection reduces the victim's movement speed by 20% and deals 75 (+40% Power) magical damage over 2 seconds. The infection can only apply to the same target once every 4 seconds.",
+        "values": {
+          "range": [
+            800
+          ],
+          "all_numbers_in_text": [
+            800,
+            10,
+            20,
+            75,
+            40,
+            2,
+            4
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Dibs",
+      "Mina",
+      "Renzo",
+      "Viyana",
+      "Zeri"
+    ],
+    "internal_name": "Legendary_Pestilence",
+    "internal_id": "0xBA39CD7C",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/pestilence",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Pestilence"
+    ]
+  },
+  {
+    "name": "Glory",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Aura",
+      "Defense/MaxHealth",
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1200,
+    "sell_value": 1350,
+    "builds_from": [
+      "Pride"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 400,
+      "Armor": 40
+    },
+    "passives": [
+      {
+        "name": "Blazing Aura",
+        "type": "unique",
+        "text": "You are wreathed in flame, dealing 20 (+1.5% of maximum Health) magical damage per second to nearby enemies. The additional bonus damage is equal to 1.5% of your maximum Health.",
+        "values": {
+          "all_numbers_in_text": [
+            20,
+            1.5,
+            1.5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Basko"
+    ],
+    "internal_name": "Legendary_Glory",
+    "internal_id": "0x848E0E69",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/glory",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Glory"
+    ]
+  },
+  {
+    "name": "Vengeance",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Defense/MaxHealth",
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1500,
+    "sell_value": 1500,
+    "builds_from": [
+      "Pride"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 400,
+      "Armor": 30,
+      "Power": 20
+    },
+    "passives": [
+      {
+        "name": "Hellfire",
+        "type": "unique",
+        "text": "Your basic attacks ignite the target, dealing 30 magical damage over 3 seconds and stacking up to 3 times. Every third attack against a target affected by Hellfire will cause the target to erupt with flame, dealing 75 (+30% Power) magical damage to each enemy within 500 units.",
+        "values": {
+          "range": [
+            500
+          ],
+          "all_numbers_in_text": [
+            30,
+            3,
+            3,
+            75,
+            30,
+            500
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Marah",
+      "Moya",
+      "Nissa",
+      "Ronan",
+      "Salous",
+      "Varion"
+    ],
+    "internal_name": "Legendary_Vengeance",
+    "internal_id": "0x31E5063A",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/vengeance",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Vengeance"
+    ]
+  },
+  {
+    "name": "Rebirth",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3300,
+    "cost_combine": 1800,
+    "sell_value": 1650,
+    "builds_from": [
+      "Growth"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 400,
+      "Health Regen per 5 Seconds": 25,
+      "Haste": 35
+    },
+    "passives": [
+      {
+        "name": "Ashborn",
+        "type": "unique",
+        "text": "When you drop below 30% Health, you surge with lifeforce, recovering 30% of your maximum Health over 5 seconds. This effect has a 120 second cooldown.",
+        "values": {
+          "cooldown_s": 120.0,
+          "all_numbers_in_text": [
+            30,
+            30,
+            5,
+            120
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Basko",
+      "Cerulean",
+      "Desecrator",
+      "Flin &amp; Sgt. Buttersworth",
+      "Freia",
+      "Kel",
+      "Marah",
+      "Raina",
+      "Renzo"
+    ],
+    "internal_name": "Legendary_Rebirth",
+    "internal_id": "0x99BD92EE",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/rebirth",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Rebirth"
+    ]
+  },
+  {
+    "name": "Creation",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2400,
+    "cost_combine": 900,
+    "sell_value": 1200,
+    "builds_from": [
+      "Growth"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 300,
+      "Health Regen per 5 Seconds": 30,
+      "Haste": 30
+    },
+    "passives": [
+      {
+        "name": "Vital Blessing",
+        "type": "unique",
+        "text": "Increases the effectiveness of lifedrain, regen, and healing effects on you by 30%.",
+        "values": {
+          "all_numbers_in_text": [
+            30
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Viyana"
+    ],
+    "internal_name": "Legendary_Creation",
+    "internal_id": "0xD9E78243",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/creation",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Creation"
+    ]
+  },
+  {
+    "name": "Vibrance",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1200,
+    "sell_value": 1350,
+    "builds_from": [
+      "Growth"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 400,
+      "Health Regen per 5 Seconds": 45,
+      "Haste": 25
+    },
+    "passives": [
+      {
+        "name": "Wellspring",
+        "type": "unique",
+        "text": "For every 1% Health you are missing your Health Regen is increased by 1%.",
+        "values": {
+          "all_numbers_in_text": [
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Vibrance",
+    "internal_id": "0xF3CD7A80",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/vibrance",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Vibrance"
+    ]
+  },
+  {
+    "name": "Preservation",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1200,
+    "sell_value": 1350,
+    "builds_from": [
+      "Form"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Armor": 40,
+      "Power": 35
+    },
+    "passives": [
+      {
+        "name": "Ablative Armor",
+        "type": "unique",
+        "text": "You gain five stacks of Ablation, increasing your Power by 5 per stack for a total of 25 bonus Power. Enemy shaper basic attacks remove one stack of Ablation but are reduced in damage by 15% in the process. Ablation stacks are refreshed upon exiting combat.",
+        "values": {
+          "all_numbers_in_text": [
+            5,
+            25,
+            15
+          ]
+        }
+      },
+      {
+        "name": "Vanguard",
+        "type": "stacking",
+        "text": "Your abilities will deal additional damage equal to 10% of your Armor.",
+        "values": {
+          "all_numbers_in_text": [
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Kahgen",
+      "Kensu",
+      "Kindra",
+      "Mikella",
+      "Petrus",
+      "Salous"
+    ],
+    "internal_name": "Legendary_Preservation",
+    "internal_id": "0x8B99C808",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/preservation",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Preservation"
+    ]
+  },
+  {
+    "name": "Order",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2100,
+    "cost_combine": 1200,
+    "sell_value": 1050,
+    "builds_from": [
+      "Integrity"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Armor": 90
+    },
+    "passives": [
+      {
+        "name": "Toughness III",
+        "type": "unique",
+        "text": "Reduces the damage taken from basic attacks by 20%.",
+        "values": {
+          "all_numbers_in_text": [
+            20
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Order",
+    "internal_id": "0x977E2A08",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/order",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Order"
+    ]
+  },
+  {
+    "name": "Equilibrium",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Utility/DebuffingEffect",
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1200,
+    "sell_value": 1350,
+    "builds_from": [
+      "Discipline"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Armor": 80,
+      "Haste": 30
+    },
+    "passives": [
+      {
+        "name": "Subdue",
+        "type": "unique",
+        "text": "Dealing damage will reduce the target's Power by 10 and attack speed by 30% for 3 seconds.",
+        "values": {
+          "durations_s": [
+            3.0
+          ],
+          "all_numbers_in_text": [
+            10,
+            30,
+            3
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Cerulean",
+      "Desecrator",
+      "Flin &amp; Sgt. Buttersworth",
+      "Kahgen",
+      "Kel",
+      "Moya",
+      "Viyana",
+      "Zeri"
+    ],
+    "internal_name": "Legendary_Equilibrium",
+    "internal_id": "0xB9E0FE48",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/equilibrium",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Equilibrium"
+    ]
+  },
+  {
+    "name": "Subjugation",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Utility/DebuffingEffect",
+      "Defense/PhysicalDamageReduction",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1500,
+    "sell_value": 1500,
+    "builds_from": [
+      "Discipline"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Armor": 55,
+      "Magic Resistance": 35,
+      "Haste": 25
+    },
+    "passives": [
+      {
+        "name": "Power Lock",
+        "type": "unique",
+        "text": "Dealing damage reduces the target's Power by 10 and all damage they deal by 10% for 3 seconds.",
+        "values": {
+          "durations_s": [
+            3.0
+          ],
+          "all_numbers_in_text": [
+            10,
+            10,
+            3
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Basko",
+      "Desecrator",
+      "Dibs",
+      "Fenmore",
+      "Flin &amp; Sgt. Buttersworth",
+      "Kahgen",
+      "Kel",
+      "Moya",
+      "Petrus",
+      "Raina",
+      "Viridian",
+      "Zeri"
+    ],
+    "internal_name": "Legendary_Subjugation",
+    "internal_id": "0xD74B4399",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/subjugation",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Subjugation"
+    ]
+  },
+  {
+    "name": "Faith",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/MaxHealth",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1800,
+    "sell_value": 1350,
+    "builds_from": [
+      "Conviction"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 325,
+      "Magic Resistance": 50
+    },
+    "passives": [
+      {
+        "name": "Fervor",
+        "type": "stacking",
+        "text": "Taking damage from an enemy shaper will cause you to regenerate 40 Health over 10 seconds.",
+        "values": {
+          "all_numbers_in_text": [
+            40,
+            10
+          ]
+        }
+      },
+      {
+        "name": "Arcane Aegis",
+        "type": "unique",
+        "text": "Every 3 seconds you will gain a shield that absorbs up to 25 magical damage. This effect will continue to stack until the shield reaches a value of 375.",
+        "values": {
+          "all_numbers_in_text": [
+            3,
+            25,
+            375
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Basko",
+      "Kel",
+      "Petrus",
+      "Viyana"
+    ],
+    "internal_name": "Legendary_Faith",
+    "internal_id": "0x4792EAB0",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/faith",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Faith"
+    ]
+  },
+  {
+    "name": "Retribution",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Defense/MaxHealth",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2400,
+    "cost_combine": 1500,
+    "sell_value": 1200,
+    "builds_from": [
+      "Conviction"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 250,
+      "Magic Resistance": 40,
+      "Power": 10
+    },
+    "passives": [
+      {
+        "name": "Fervor",
+        "type": "stacking",
+        "text": "Taking damage from an enemy shaper will cause you to regenerate 40 Health over 10 seconds.",
+        "values": {
+          "all_numbers_in_text": [
+            40,
+            10
+          ]
+        }
+      },
+      {
+        "name": "Mage Slayer",
+        "type": "unique",
+        "text": "10% of the raw magical damage that would be dealt to you is stored instead. The stored damage is released as bonus magic damage on your next basic attack.",
+        "values": {
+          "all_numbers_in_text": [
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Cerulean",
+      "Kahgen",
+      "Marah",
+      "Raina",
+      "Salous"
+    ],
+    "internal_name": "Legendary_Retribution",
+    "internal_id": "0xA6C747D1",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/retribution",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Retribution"
+    ]
+  },
+  {
+    "name": "Betrayal",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Haste",
+      "Utility/DebuffingEffect",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3300,
+    "cost_combine": 1800,
+    "sell_value": 1650,
+    "builds_from": [
+      "Balance"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Magic Resistance": 35,
+      "Power": 30,
+      "Haste": 20
+    },
+    "passives": [
+      {
+        "name": "Contempt",
+        "type": "unique",
+        "text": "Your basic attacks deal an additional 40 bonus magical damage.",
+        "values": {
+          "all_numbers_in_text": [
+            40
+          ]
+        }
+      },
+      {
+        "name": "Will Thief",
+        "type": "stacking",
+        "text": "Dealing damage causes you to steal the target's Magic Resistance, reducing it by 3 and increasing yours by the same amount for 4 seconds. This effect stacks up to 5 times.",
+        "values": {
+          "durations_s": [
+            4.0
+          ],
+          "max_stacks": 5,
+          "all_numbers_in_text": [
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Basko",
+      "Freia",
+      "Kensu",
+      "Marah",
+      "Moya",
+      "Nissa",
+      "Ronan",
+      "Salous",
+      "Tess",
+      "Varion",
+      "Vex",
+      "Voluc"
+    ],
+    "internal_name": "Legendary_Betrayal",
+    "internal_id": "0x63C3F8AA",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [
+      {
+        "field": "stats.Haste",
+        "opendawngate_game_files": 20,
+        "patch_32_notes": 25,
+        "note": "Patch 32 notes: \"reduced to 25, down from 30\"; no later note found; game files read 20. Kept 20.",
+        "sources": [
+          "https://opendawngate.com/wiki/items/betrayal",
+          "https://web.archive.org/web/20141105074351/https://www.dawngate.com/releaseNote/detail/beta_-patch-32---notes_25585"
+        ]
+      }
+    ],
+    "sources": [
+      "https://opendawngate.com/wiki/items/betrayal",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Betrayal"
+    ]
+  },
+  {
+    "name": "Oppression",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Aura",
+      "Utility/DebuffingEffect",
+      "Defense/MaxHealth",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1200,
+    "sell_value": 1350,
+    "builds_from": [
+      "Balance"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 200,
+      "Magic Resistance": 35,
+      "Power": 25
+    },
+    "passives": [
+      {
+        "name": "Despair Aura",
+        "type": "unique",
+        "text": "Nearby enemies have their Magic Resist reduced by 15.",
+        "values": {
+          "all_numbers_in_text": [
+            15
+          ]
+        }
+      },
+      {
+        "name": "Will Thief",
+        "type": "stacking",
+        "text": "Dealing damage causes you to steal the target's Magic Resistance, reducing it by 3 and increasing yours by the same amount for 4 seconds. This effect stacks up to 5 times.",
+        "values": {
+          "durations_s": [
+            4.0
+          ],
+          "max_stacks": 5,
+          "all_numbers_in_text": [
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Amarynth",
+      "Desecrator",
+      "Dibs",
+      "Faris",
+      "Kindra",
+      "King of Masks",
+      "Mina",
+      "Viyana",
+      "Voluc"
+    ],
+    "internal_name": "Legendary_Oppression",
+    "internal_id": "0xC9E846F6",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/oppression",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Oppression"
+    ]
+  },
+  {
+    "name": "Strife",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2400,
+    "cost_combine": 1500,
+    "sell_value": 1200,
+    "builds_from": [
+      "Might"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 250,
+      "Power": 30
+    },
+    "passives": [
+      {
+        "name": "Soul Master",
+        "type": "unique",
+        "text": "Whenever you kill a minion, creature, or worker, you gain permanent bonus Health and Power. The bonuses start at 3 Health and 0.25 Power per stack and decreases by 0.5% for each additional stack. Any previous bonuses from the Soul Collector passive of Might are carried forward and included.",
+        "values": {
+          "all_numbers_in_text": [
+            3,
+            0.25,
+            0.5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Strife",
+    "internal_id": "0xDD1E0AE9",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/strife",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Strife"
+    ]
+  },
+  {
+    "name": "Adamance",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/DebuffingEffect",
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1500,
+    "sell_value": 1500,
+    "builds_from": [
+      "Form"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Armor": 60,
+      "Power": 35
+    },
+    "passives": [
+      {
+        "name": "Lockdown",
+        "type": "unique",
+        "text": "Taking physical damage from enemy shapers builds a stack of Lockdown for 4 seconds. At 5 stacks, Lockdown will activate, reducing any nearby enemies' movespeed by 30% and attack speed by 40% for 3 seconds.",
+        "values": {
+          "durations_s": [
+            4.0,
+            3.0
+          ],
+          "all_numbers_in_text": [
+            4,
+            5,
+            30,
+            40,
+            3
+          ]
+        }
+      },
+      {
+        "name": "Vanguard",
+        "type": "stacking",
+        "text": "Your abilities will deal additional damage equal to 10% of your Armor.",
+        "values": {
+          "all_numbers_in_text": [
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Basko",
+      "Cerulean",
+      "Desecrator",
+      "Faris",
+      "Flin &amp; Sgt. Buttersworth",
+      "Freia",
+      "Kahgen",
+      "Kel",
+      "Marah",
+      "Moya",
+      "Petrus",
+      "Raina",
+      "Salous",
+      "Viridian",
+      "Voluc"
+    ],
+    "internal_name": "Legendary_Adamance",
+    "internal_id": "0xEAB6BFD2",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/adamance",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Adamance"
+    ]
+  },
+  {
+    "name": "Valor",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/DebuffingEffect",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1500,
+    "sell_value": 1500,
+    "builds_from": [
+      "Balance"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Magic Resistance": 40,
+      "Power": 30
+    },
+    "passives": [
+      {
+        "name": "Last Stand",
+        "type": "unique",
+        "text": "Grants up to 40 bonus Power based on your missing health. Additionally, when you would drop below 30% Health, you will first gain a shield that absorbs 350 damage for 5 seconds. This effect has a 60 second cooldown.",
+        "values": {
+          "cooldown_s": 60.0,
+          "durations_s": [
+            5.0
+          ],
+          "all_numbers_in_text": [
+            40,
+            30,
+            350,
+            5,
+            60
+          ]
+        }
+      },
+      {
+        "name": "Will Thief",
+        "type": "stacking",
+        "text": "Dealing damage causes you to steal the target's Magic Resistance, reducing it by 3 and increasing yours by the same amount for 4 seconds. This effect stacks up to 5 times.",
+        "values": {
+          "durations_s": [
+            4.0
+          ],
+          "max_stacks": 5,
+          "all_numbers_in_text": [
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Faris",
+      "Fenmore",
+      "Kindra"
+    ],
+    "internal_name": "Legendary_Valor",
+    "internal_id": "0x998E205E",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/valor",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Valor"
+    ]
+  },
+  {
+    "name": "Supremacy",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1500,
+    "sell_value": 1350,
+    "builds_from": [
+      "Command"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 90
+    },
+    "passives": [],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Supremacy",
+    "internal_id": "0x8DD2812F",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/supremacy",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Supremacy"
+    ]
+  },
+  {
+    "name": "Wisdom",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1800,
+    "sell_value": 1500,
+    "builds_from": [
+      "Command"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 60
+    },
+    "passives": [
+      {
+        "name": "Enlightenment",
+        "type": "unique",
+        "text": "You gain bonus Power equal to 20% of your total Power. (The site shows a pre-computed figure in the first sentence; the game text says the bonus equals 20% of your total Power.)",
+        "values": {
+          "all_numbers_in_text": [
+            20,
+            20
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Lillin"
+    ],
+    "internal_name": "Legendary_Wisdom",
+    "internal_id": "0x0EC81301",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/wisdom",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Wisdom"
+    ]
+  },
+  {
+    "name": "Justice",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/Mastery",
+      "Utility/Haste",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3300,
+    "cost_combine": 2100,
+    "sell_value": 1650,
+    "builds_from": [
+      "Command"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 200,
+      "Power": 30,
+      "Haste": 20,
+      "Mastery": 10
+    },
+    "passives": [
+      {
+        "name": "Power Overwhelming",
+        "type": "unique",
+        "text": "Using an ability grants you 10% increased Power and Movespeed, and 20% increased Haste and Mastery for 3 seconds. This effect has a 2.5 second cooldown.",
+        "values": {
+          "cooldown_s": 2.5,
+          "durations_s": [
+            3.0
+          ],
+          "all_numbers_in_text": [
+            10,
+            20,
+            3,
+            2.5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Lillin",
+      "Sakari",
+      "Voluc",
+      "Zalgus"
+    ],
+    "internal_name": "Legendary_Justice",
+    "internal_id": "0xAB47FDDD",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/justice",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Justice"
+    ]
+  },
+  {
+    "name": "Judgement",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/DefensePenetration",
+      "Utility/DebuffingEffect",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1200,
+    "sell_value": 1350,
+    "builds_from": [
+      "Aggression"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 250,
+      "Power": 40,
+      "Defense Penetration": 15
+    },
+    "passives": [
+      {
+        "name": "Sundering Strikes",
+        "type": "unique",
+        "text": "Dealing damage reduces the target's Armor or Magic Resist by 5% for 4 seconds, depending on if the damage dealt was physical or magical. This effect stacks up to 4 times for a maximum reduction of 20%.",
+        "values": {
+          "durations_s": [
+            4.0
+          ],
+          "max_stacks": 4,
+          "all_numbers_in_text": [
+            5,
+            4,
+            4,
+            20
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Fenmore",
+      "Kensu",
+      "Moya",
+      "Petrus",
+      "Ronan",
+      "Sakari",
+      "Tess",
+      "Voluc"
+    ],
+    "internal_name": "Legendary_Judgement",
+    "internal_id": "0x8A86E54F",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [
+      {
+        "field": "stats.Power",
+        "opendawngate_game_files": 40,
+        "patch_37_1_notes": 30,
+        "note": "Patch 37.1 notes say \"reduced to 30, down from 35\"; the game files (build 854) read 40. Kept 40 (game files).",
+        "sources": [
+          "https://opendawngate.com/wiki/items/judgement",
+          "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920"
+        ]
+      }
+    ],
+    "sources": [
+      "https://opendawngate.com/wiki/items/judgement",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Judgement"
+    ]
+  },
+  {
+    "name": "Rage",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/DefensePenetration"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2400,
+    "cost_combine": 900,
+    "sell_value": 1200,
+    "builds_from": [
+      "Aggression"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 40
+    },
+    "passives": [
+      {
+        "name": "Furious Assault",
+        "type": "unique",
+        "text": "Your basic attacks and abilities passively penetrate 50% of your target's bonus defenses.",
+        "values": {
+          "all_numbers_in_text": [
+            50
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Amarynth",
+      "Ashabel",
+      "Faris",
+      "Kensu",
+      "Kindra",
+      "King of Masks",
+      "Mikella",
+      "Nissa",
+      "Varion",
+      "Vex",
+      "Viridian",
+      "Zalgus"
+    ],
+    "internal_name": "Legendary_Rage",
+    "internal_id": "0xA7AE27CB",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/rage",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Rage"
+    ]
+  },
+  {
+    "name": "Destruction",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/DefensePenetration"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1500,
+    "sell_value": 1500,
+    "builds_from": [
+      "Aggression"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 60
+    },
+    "passives": [
+      {
+        "name": "Guard Break",
+        "type": "unique",
+        "text": "Increases Defense Penetration by 30.",
+        "values": {
+          "all_numbers_in_text": [
+            30
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Amarynth",
+      "Ashabel",
+      "Faris",
+      "Kindra",
+      "King of Masks",
+      "Lillin",
+      "Nissa",
+      "Sakari",
+      "Tess",
+      "Zalgus"
+    ],
+    "internal_name": "Legendary_Destruction",
+    "internal_id": "0x49056D24",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/destruction",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Destruction"
+    ]
+  },
+  {
+    "name": "Inevitability",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/DebuffingEffect",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1800,
+    "sell_value": 1500,
+    "builds_from": [
+      "Control"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 500,
+      "Power": 30
+    },
+    "passives": [
+      {
+        "name": "Frost II",
+        "type": "unique",
+        "text": "Dealing damage will slow the target for 1 second based on the type of attack used. Ranged basic attacks: 25% Melee basic attacks: 45% Single Target Abilities: 35% AoE and DoT Abilities: 15%",
+        "values": {
+          "durations_s": [
+            1.0
+          ],
+          "all_numbers_in_text": [
+            1,
+            25,
+            45,
+            35,
+            15
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Cerulean",
+      "Dibs",
+      "Mina",
+      "Viyana",
+      "Zeri"
+    ],
+    "internal_name": "Legendary_Inevitability",
+    "internal_id": "0x51AE1179",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/inevitability",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Inevitability"
+    ]
+  },
+  {
+    "name": "Pursuit",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Haste",
+      "Utility/MovementSpeedPercentIncrease",
+      "Utility/DebuffingEffect"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1500,
+    "sell_value": 1350,
+    "builds_from": [
+      "Control"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 45,
+      "Haste": 25
+    },
+    "passives": [
+      {
+        "name": "Relentless",
+        "type": "unique",
+        "text": "Dealing damage to an enemy will reduce their movement speed by 50 and increase your movement speed by 50 for 2 seconds.",
+        "values": {
+          "durations_s": [
+            2.0
+          ],
+          "all_numbers_in_text": [
+            50,
+            50,
+            2
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Nissa"
+    ],
+    "internal_name": "Legendary_Pursuit",
+    "internal_id": "0x6F553DFA",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/pursuit",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Pursuit"
+    ]
+  },
+  {
+    "name": "Hostility",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/Mastery",
+      "Utility/Aura",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1500,
+    "sell_value": 1500,
+    "builds_from": [
+      "Force"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 210,
+      "Power": 30,
+      "Mastery": 10
+    },
+    "passives": [
+      {
+        "name": "Violence Aura",
+        "type": "unique",
+        "text": "You and nearby allied shapers are granted 15 Power and 10 Mastery.",
+        "values": {
+          "all_numbers_in_text": [
+            15,
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Hostility",
+    "internal_id": "0xDFC050AD",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/hostility",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Hostility"
+    ]
+  },
+  {
+    "name": "Pain",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/Mastery",
+      "Utility/DebuffingEffect"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2400,
+    "cost_combine": 900,
+    "sell_value": 1200,
+    "builds_from": [
+      "Force"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 40,
+      "Mastery": 20
+    },
+    "passives": [
+      {
+        "name": "Mortal Strike",
+        "type": "unique",
+        "text": "Dealing damage to an enemy will Mortal Strike them, reducing the effect of Heals, Shields, Regen, and Lifedrain by 50% for 3 seconds.",
+        "values": {
+          "durations_s": [
+            3.0
+          ],
+          "all_numbers_in_text": [
+            50,
+            3
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Ronan"
+    ],
+    "internal_name": "Legendary_Pain",
+    "internal_id": "0x5F9338CA",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/pain",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Pain"
+    ]
+  },
+  {
+    "name": "Dominance",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/Mastery"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3600,
+    "cost_combine": 2100,
+    "sell_value": 1800,
+    "builds_from": [
+      "Force"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 60,
+      "Mastery": 20
+    },
+    "passives": [
+      {
+        "name": "Obliterate",
+        "type": "unique",
+        "text": "Your critical strike damage is increased by 50%.",
+        "values": {
+          "all_numbers_in_text": [
+            50
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Mikella",
+      "Nissa",
+      "Ronan",
+      "Varion",
+      "Vex"
+    ],
+    "internal_name": "Legendary_Dominance",
+    "internal_id": "0x6809FA7C",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/dominance",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Dominance"
+    ]
+  },
+  {
+    "name": "Divinity",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/Mastery"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3300,
+    "cost_combine": 1800,
+    "sell_value": 1650,
+    "builds_from": [
+      "Force"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 55,
+      "Mastery": 20
+    },
+    "passives": [
+      {
+        "name": "Prodigy",
+        "type": "unique",
+        "text": "Your abilities will overload for an additional 7.5% damage.",
+        "values": {
+          "all_numbers_in_text": [
+            7.5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Amarynth",
+      "Ashabel",
+      "King of Masks",
+      "Lillin",
+      "Sakari",
+      "Viridian",
+      "Zalgus"
+    ],
+    "internal_name": "Legendary_Divinity",
+    "internal_id": "0xF6F88EF6",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/divinity",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Divinity"
+    ]
+  },
+  {
+    "name": "Fluidity",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Haste",
+      "Utility/MovementSpeedPercentIncrease"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2100,
+    "cost_combine": 1200,
+    "sell_value": 1050,
+    "builds_from": [
+      "Motion"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Haste": 35,
+      "Power": 15,
+      "Movement Speed (%)": 10
+    },
+    "passives": [
+      {
+        "name": "Spirit Walk",
+        "type": "unique",
+        "text": "You move through units without colliding.",
+        "values": {
+          "all_numbers_in_text": []
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Fluidity",
+    "internal_id": "0x05E8C38A",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/fluidity",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Fluidity"
+    ]
+  },
+  {
+    "name": "Influence",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Utility/MovementSpeedPercentIncrease",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1800,
+    "sell_value": 1350,
+    "builds_from": [
+      "Motion"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 335,
+      "Haste": 35,
+      "Movement Speed (%)": 5
+    },
+    "passives": [
+      {
+        "name": "Commanding Presence",
+        "type": "unique",
+        "text": "Allied shapers within 1200 range move 15% faster while moving towards you.",
+        "values": {
+          "range": [
+            1200
+          ],
+          "all_numbers_in_text": [
+            1200,
+            15
+          ]
+        }
+      },
+      {
+        "name": "Unstoppable",
+        "type": "unique",
+        "text": "The effects of movement speed slows are reduced by 35%.",
+        "values": {
+          "all_numbers_in_text": [
+            35
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Kel"
+    ],
+    "internal_name": "Legendary_Influence",
+    "internal_id": "0x2923BB47",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/influence",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Influence"
+    ]
+  },
+  {
+    "name": "Impulse",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Haste",
+      "Utility/MovementSpeedPercentIncrease"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2400,
+    "cost_combine": 1500,
+    "sell_value": 1200,
+    "builds_from": [
+      "Motion"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Haste": 30,
+      "Power": 10,
+      "Movement Speed (%)": 5
+    },
+    "passives": [
+      {
+        "name": "Zealous Charge",
+        "type": "unique",
+        "text": "Melee Shapers: Issuing an attack command outside of melee basic attack range will cause you to dash to the target enemy shaper. Ranged Shapers: Issuing an attack command from inside of melee basic attack range will cause you to disengage from the target enemy shaper, dashing away from them. This effect has a 20 second cooldown.",
+        "values": {
+          "cooldown_s": 20.0,
+          "all_numbers_in_text": [
+            20
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Impulse",
+    "internal_id": "0xC6E5AB8B",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/impulse",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Impulse"
+    ]
+  },
+  {
+    "name": "Stability",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Utility/MovementSpeedPercentIncrease",
+      "Defense/MaxHealth",
+      "Defense/MagicalDamageReduction",
+      "Defense/DisableReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2400,
+    "cost_combine": 1200,
+    "sell_value": 1200,
+    "builds_from": [
+      "Freedom"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 300,
+      "Magic Resistance": 30,
+      "Haste": 20
+    },
+    "passives": [
+      {
+        "name": "Swift Recovery",
+        "type": "unique",
+        "text": "You gain 40% bonus movement speed for 1 second whenever a disabling effect, other than slows, expires from you.",
+        "values": {
+          "durations_s": [
+            1.0
+          ],
+          "all_numbers_in_text": [
+            40,
+            1
+          ]
+        }
+      },
+      {
+        "name": "Tenacity",
+        "type": "stacking",
+        "text": "Reduces the duration of all disabling effects except for suppression by 30%.",
+        "values": {
+          "all_numbers_in_text": [
+            30
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Cerulean",
+      "Flin &amp; Sgt. Buttersworth",
+      "Kahgen",
+      "Petrus",
+      "Renzo",
+      "Voluc"
+    ],
+    "internal_name": "Legendary_Stability",
+    "internal_id": "0xE7327947",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/stability",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Stability"
+    ]
+  },
+  {
+    "name": "Momentum",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Haste",
+      "Defense/MagicalDamageReduction",
+      "Defense/DisableReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1500,
+    "sell_value": 1350,
+    "builds_from": [
+      "Freedom"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Magic Resistance": 25,
+      "Power": 25,
+      "Haste": 25
+    },
+    "passives": [
+      {
+        "name": "Unshakable",
+        "type": "unique",
+        "text": "Every 30 seconds you will gain a shield that will prevent the first disabling effect used against you.",
+        "values": {
+          "all_numbers_in_text": [
+            30
+          ]
+        }
+      },
+      {
+        "name": "Tenacity",
+        "type": "stacking",
+        "text": "Reduces the duration of all disabling effects except for suppression by 30%.",
+        "values": {
+          "all_numbers_in_text": [
+            30
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Ashabel",
+      "King of Masks",
+      "Lillin",
+      "Sakari",
+      "Tess",
+      "Zalgus"
+    ],
+    "internal_name": "Legendary_Momentum",
+    "internal_id": "0x51CD1140",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/momentum",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Momentum"
+    ]
+  },
+  {
+    "name": "Conquest",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Haste",
+      "Utility/MovementSpeedPercentIncrease"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1200,
+    "sell_value": 1350,
+    "builds_from": [
+      "Abolition"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 30,
+      "Haste": 25,
+      "Movement Speed (%)": 5
+    },
+    "passives": [
+      {
+        "name": "Aftermath",
+        "type": "unique",
+        "text": "After using an ability, your next basic attack within 6 seconds will deal 70 (+120% Power) additional physical damage. This effect has a 3 second cooldown.",
+        "values": {
+          "cooldown_s": 3.0,
+          "all_numbers_in_text": [
+            6,
+            70,
+            120,
+            3
+          ]
+        }
+      },
+      {
+        "name": "Precision",
+        "type": "stacking",
+        "text": "Your basic attacks deal an additional 20 bonus physical damage.",
+        "values": {
+          "all_numbers_in_text": [
+            20
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Ronan",
+      "Tess",
+      "Viridian"
+    ],
+    "internal_name": "Legendary_Conquest",
+    "internal_id": "0x79333B14",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/conquest",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Conquest"
+    ]
+  },
+  {
+    "name": "Ruin",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Haste"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1500,
+    "sell_value": 1500,
+    "builds_from": [
+      "Abolition"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Haste": 35,
+      "Power": 25
+    },
+    "passives": [
+      {
+        "name": "Giant Killer",
+        "type": "unique",
+        "text": "Your basic attacks deal an additional 20 (+2% of the target's maximum Health) (+8% of the target's bonus Health) as physical damage. Bonus damage against non-shapers cannot exceed 225 damage per hit.",
+        "values": {
+          "all_numbers_in_text": [
+            20,
+            2,
+            8,
+            225
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Freia",
+      "Varion"
+    ],
+    "internal_name": "Legendary_Ruin",
+    "internal_id": "0xF4DE8330",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/ruin",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Ruin"
+    ]
+  },
+  {
+    "name": "Finesse",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Haste",
+      "Utility/DebuffingEffect"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1500,
+    "sell_value": 1500,
+    "builds_from": [
+      "Abolition"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 30,
+      "Haste": 30
+    },
+    "passives": [
+      {
+        "name": "Exploit Weakness",
+        "type": "unique",
+        "text": "Your basic attacks deal an additional 20 bonus physical damage and causes all damage you deal to the target to be increased by 5% for 3 seconds. The damage amplification applies only to your damage and stacks up to 5 times for a total of 25% increased damage.",
+        "values": {
+          "durations_s": [
+            3.0
+          ],
+          "max_stacks": 5,
+          "all_numbers_in_text": [
+            20,
+            5,
+            3,
+            5,
+            25
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Faris",
+      "Freia",
+      "Kensu",
+      "Mikella"
+    ],
+    "internal_name": "Legendary_Finesse",
+    "internal_id": "0x33DA840D",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/finesse",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Finesse"
+    ]
+  },
+  {
+    "name": "Decay",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/DefensePenetration",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1800,
+    "sell_value": 1350,
+    "builds_from": [
+      "Might"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 200,
+      "Power": 30,
+      "Defense Penetration": 10
+    },
+    "passives": [
+      {
+        "name": "Spirit Burn",
+        "type": "unique",
+        "text": "Dealing damage with abilities will deal 6% of the targets maximum Health over 3 seconds as magical damage. Damage against non-shapers cannot exceed 320 total damage.",
+        "values": {
+          "all_numbers_in_text": [
+            6,
+            3,
+            320
+          ]
+        }
+      },
+      {
+        "name": "Soul Collector",
+        "type": "unique",
+        "text": "Killing a minion, creature, or worker permanently grants 4 bonus Health and 0.5 bonus Power. The bonuses stack up to 30 times.",
+        "values": {
+          "max_stacks": 30,
+          "all_numbers_in_text": [
+            4,
+            0.5,
+            30
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Ashabel",
+      "Desecrator",
+      "Flin &amp; Sgt. Buttersworth"
+    ],
+    "internal_name": "Legendary_Decay",
+    "internal_id": "0xFC34A372",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/decay",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Decay"
+    ]
+  },
+  {
+    "name": "Corruption",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Utility/Haste",
+      "Utility/DebuffingEffect"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2100,
+    "cost_combine": 900,
+    "sell_value": 1050,
+    "builds_from": [
+      "Inspiration"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Haste": 40,
+      "Power": 20
+    },
+    "passives": [
+      {
+        "name": "Mortal Strike",
+        "type": "unique",
+        "text": "Dealing damage to an enemy will Mortal Strike them, reducing the effect of Heals, Shields, Regen, and Lifedrain by 50% for 3 seconds.",
+        "values": {
+          "durations_s": [
+            3.0
+          ],
+          "all_numbers_in_text": [
+            50,
+            3
+          ]
+        }
+      },
+      {
+        "name": "Brilliance",
+        "type": "stacking",
+        "text": "Your spellbook spells have 10% cooldown reduction.",
+        "values": {
+          "all_numbers_in_text": [
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Corruption",
+    "internal_id": "0x4DF411E3",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/corruption",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Corruption"
+    ]
+  },
+  {
+    "name": "Furor",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Utility/Aura",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1800,
+    "sell_value": 1500,
+    "builds_from": [
+      "Inspiration"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 125,
+      "Haste": 30
+    },
+    "passives": [
+      {
+        "name": "Windstrike Aura",
+        "type": "unique",
+        "text": "You and all nearby allied shapers have a 25% chance when attacking of triggering an additional basic attack that deals 50% damage.",
+        "values": {
+          "all_numbers_in_text": [
+            25,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Brilliance",
+        "type": "stacking",
+        "text": "Your spellbook spells have 10% cooldown reduction.",
+        "values": {
+          "all_numbers_in_text": [
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Renzo"
+    ],
+    "internal_name": "Legendary_Furor",
+    "internal_id": "0xAD2F89A0",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/furor",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Furor"
+    ]
+  },
+  {
+    "name": "Grace",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Utility/Aura",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2400,
+    "cost_combine": 1200,
+    "sell_value": 1200,
+    "builds_from": [
+      "Inspiration"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 200,
+      "Haste": 35
+    },
+    "passives": [
+      {
+        "name": "Zephyr Aura",
+        "type": "unique",
+        "text": "You and nearby allied shapers gain Zephyr, which grants 40% increased movement speed for 3 seconds upon scoring a kill or an assist on an enemy shaper.",
+        "values": {
+          "durations_s": [
+            3.0
+          ],
+          "all_numbers_in_text": [
+            40,
+            3
+          ]
+        }
+      },
+      {
+        "name": "Brilliance",
+        "type": "stacking",
+        "text": "Your spellbook spells have 10% cooldown reduction.",
+        "values": {
+          "all_numbers_in_text": [
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Grace",
+    "internal_id": "0x62A19ED4",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/grace",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Grace"
+    ]
+  },
+  {
+    "name": "Zeal",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1800,
+    "sell_value": 1350,
+    "builds_from": [
+      "Clarity"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 200,
+      "Haste": 40
+    },
+    "passives": [
+      {
+        "name": "Fast Forward",
+        "type": "unique",
+        "text": "Dealing damage with basic attacks reduces the cooldown of all of your abilities by 0.5 seconds. The cooldown reduction is only half as effective when dealing damage against a non-shaper.",
+        "values": {
+          "all_numbers_in_text": [
+            0.5
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Zeal",
+    "internal_id": "0x34D0A812",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/zeal",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Zeal"
+    ]
+  },
+  {
+    "name": "Fate",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Defense/MaxHealth"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 2100,
+    "sell_value": 1500,
+    "builds_from": [
+      "Clarity"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Health": 200,
+      "Haste": 50
+    },
+    "passives": [
+      {
+        "name": "Collateral Damage",
+        "type": "unique",
+        "text": "Dealing damage with basic attacks fires shrapnel at up to 3 enemies near the target, each dealing 40% of the initial damage dealt to the primary target. Fate applies on-hit and other item effects but will not propagate effects that apply only to the primary target.",
+        "values": {
+          "all_numbers_in_text": [
+            3,
+            40
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Vex"
+    ],
+    "internal_name": "Legendary_Fate",
+    "internal_id": "0xD4EBC6FC",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/fate",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Fate"
+    ]
+  },
+  {
+    "name": "Insight",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility"
+    ],
+    "shop_filters": [
+      "Utility/Haste"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3300,
+    "cost_combine": 2400,
+    "sell_value": 1650,
+    "builds_from": [
+      "Clarity"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Haste": 35
+    },
+    "passives": [
+      {
+        "name": "Eagle Eye",
+        "type": "unique",
+        "text": "Increases basic attack range by 20%.",
+        "values": {
+          "all_numbers_in_text": [
+            20
+          ]
+        }
+      },
+      {
+        "name": "Puncture",
+        "type": "unique",
+        "text": "Your basic attacks will deal an additional 10% of basic attack damage bonus true damage. The damage is equal to 10% of your basic attack damage.",
+        "values": {
+          "all_numbers_in_text": [
+            10,
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Mikella",
+      "Vex"
+    ],
+    "internal_name": "Legendary_Insight",
+    "internal_id": "0x03C416DC",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/insight",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Insight"
+    ]
+  },
+  {
+    "name": "Duress",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility"
+    ],
+    "shop_filters": [
+      "Utility/Haste",
+      "Utility/DebuffingEffect"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1500,
+    "sell_value": 1350,
+    "builds_from": [
+      "Inspiration"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Haste": 35
+    },
+    "passives": [
+      {
+        "name": "Netherbind",
+        "type": "unique",
+        "text": "Basic attacks and melee abilities against enemy shapers will Constrict them for 4 seconds. Upon being Constricted 3 times, the target will be rooted for a short duration and cannot be affected by Constrict again for 6 seconds. Additionally, applying Constrict has a 0.75 second cooldown. The root lasts for 0.75 seconds as a ranged shaper and 1.5 seconds as a melee shaper.",
+        "values": {
+          "cooldown_s": 0.75,
+          "durations_s": [
+            4.0,
+            6.0,
+            0.75
+          ],
+          "all_numbers_in_text": [
+            4,
+            3,
+            6,
+            0.75,
+            0.75,
+            1.5
+          ]
+        }
+      },
+      {
+        "name": "Brilliance",
+        "type": "stacking",
+        "text": "Your spellbook spells have 10% cooldown reduction.",
+        "values": {
+          "all_numbers_in_text": [
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Duress",
+    "internal_id": "0xD26C7B6A",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/duress",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Duress"
+    ]
+  },
+  {
+    "name": "Potency",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/Mastery",
+      "Utility/Haste"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1500,
+    "sell_value": 1500,
+    "builds_from": [
+      "Energy"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Haste": 30,
+      "Mastery": 20,
+      "Power": 10
+    },
+    "passives": [
+      {
+        "name": "Stormcall",
+        "type": "unique",
+        "text": "Whenever you damage an enemy with a single-target ability, they are also struck by lightning that deals magical damage equal to 20 (+50% Power) plus 5% of the target's maximum Health. This effect has a 6 second cooldown.",
+        "values": {
+          "cooldown_s": 6.0,
+          "all_numbers_in_text": [
+            20,
+            50,
+            5,
+            6
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Amarynth",
+      "Fenmore",
+      "King of Masks",
+      "Zeri"
+    ],
+    "internal_name": "Legendary_Potency",
+    "internal_id": "0xD62F5190",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/potency",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Potency"
+    ]
+  },
+  {
+    "name": "Chaos",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Mastery",
+      "Utility/Haste",
+      "Utility/DebuffingEffect"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1200,
+    "sell_value": 1350,
+    "builds_from": [
+      "Energy"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Haste": 40,
+      "Mastery": 15
+    },
+    "passives": [
+      {
+        "name": "Chain Lightning",
+        "type": "unique",
+        "text": "Dealing damage causes a chain lightning, dealing 75 (+10% of the damage dealt) as magical damage to up to 4 nearby enemies and causes them to take 10% increased magical damage for 3 seconds. This effect has a 6 second cooldown.",
+        "values": {
+          "cooldown_s": 6.0,
+          "durations_s": [
+            3.0
+          ],
+          "all_numbers_in_text": [
+            75,
+            10,
+            4,
+            10,
+            3,
+            6
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Amarynth",
+      "Ashabel",
+      "Desecrator",
+      "Dibs",
+      "Faris",
+      "Fenmore",
+      "Kindra",
+      "King of Masks",
+      "Lillin",
+      "Mina",
+      "Sakari",
+      "Zalgus",
+      "Zeri"
+    ],
+    "internal_name": "Legendary_Chaos",
+    "internal_id": "0x97AF2200",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/chaos",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Chaos"
+    ]
+  },
+  {
+    "name": "Resonance",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility"
+    ],
+    "shop_filters": [
+      "Offense/Mastery",
+      "Utility/Haste"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3300,
+    "cost_combine": 1800,
+    "sell_value": 1650,
+    "builds_from": [
+      "Energy"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Haste": 45,
+      "Mastery": 25
+    },
+    "passives": [
+      {
+        "name": "Static Discharge",
+        "type": "unique",
+        "text": "Your basic attacks become charged, dealing 15 (+10% Power) bonus magical damage before arcing to a random enemy within 450 range of your primary target, dealing magical damage to them equal to 50% of the damage your basic attack dealt to the primary target.",
+        "values": {
+          "range": [
+            450
+          ],
+          "all_numbers_in_text": [
+            15,
+            10,
+            450,
+            50
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Kensu",
+      "Mikella",
+      "Tess",
+      "Varion",
+      "Vex"
+    ],
+    "internal_name": "Legendary_Resonance",
+    "internal_id": "0xB0FB4E50",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/resonance",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Resonance"
+    ]
+  },
+  {
+    "name": "Empathy",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Utility/Aura",
+      "Defense/PhysicalDamageReduction",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1800,
+    "sell_value": 1500,
+    "builds_from": [
+      "Resolve"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Armor": 90,
+      "Magic Resistance": 60
+    },
+    "passives": [
+      {
+        "name": "Life Link",
+        "type": "unique",
+        "text": "Redirects 10% of the raw damage nearby allied shapers would take to you instead. This effect deactivates when you are below 25% Health.",
+        "values": {
+          "all_numbers_in_text": [
+            10,
+            25
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Empathy",
+    "internal_id": "0x3768ED3C",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/empathy",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Empathy"
+    ]
+  },
+  {
+    "name": "Hope",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Defense"
+    ],
+    "shop_filters": [
+      "Defense/PhysicalDamageReduction",
+      "Defense/MagicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1800,
+    "sell_value": 1500,
+    "builds_from": [
+      "Resolve"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Armor": 60,
+      "Magic Resistance": 40
+    },
+    "passives": [
+      {
+        "name": "Avatar",
+        "type": "unique",
+        "text": "When you drop below 50% Health, you gain bonus Armor and Magic Resistance equal to 50% of your Armor and Magic Resistance as well as 10% Damage Reduction for 3 seconds. Damaging an enemy extends this effect by 1 second, to a maximum of 6 seconds. This effect has a 30 second cooldown.",
+        "values": {
+          "cooldown_s": 30.0,
+          "durations_s": [
+            3.0
+          ],
+          "all_numbers_in_text": [
+            50,
+            50,
+            10,
+            3,
+            1,
+            6,
+            30
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Flin &amp; Sgt. Buttersworth",
+      "Kel",
+      "Marah",
+      "Raina",
+      "Renzo"
+    ],
+    "internal_name": "Legendary_Hope",
+    "internal_id": "0x38234B18",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/hope",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Hope"
+    ]
+  },
+  {
+    "name": "Passion",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/LifeDrain",
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1800,
+    "sell_value": 1500,
+    "builds_from": [
+      "Desire"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Armor": 50,
+      "Power": 35,
+      "Lifedrain (%)": 10
+    },
+    "passives": [
+      {
+        "name": "Blood Fever",
+        "type": "unique",
+        "text": "Your abilities have an additional 15% Lifedrain.",
+        "values": {
+          "all_numbers_in_text": [
+            15
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Ashabel",
+      "Petrus",
+      "Salous",
+      "Viridian"
+    ],
+    "internal_name": "Legendary_Passion",
+    "internal_id": "0xE777D941",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/passion",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Passion"
+    ]
+  },
+  {
+    "name": "Ambition",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense",
+      "Utility",
+      "Defense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/LifeDrain",
+      "Utility/Haste",
+      "Defense/PhysicalDamageReduction"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 2700,
+    "cost_combine": 1500,
+    "sell_value": 1350,
+    "builds_from": [
+      "Desire"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 25,
+      "Haste": 25,
+      "Armor": 25,
+      "Lifedrain (%)": 10
+    },
+    "passives": [
+      {
+        "name": "Desperate Thirst",
+        "type": "unique",
+        "text": "Grants bonus Haste and Lifedrain based on your missing health, up to a maximum of 30 Haste and 10% Lifedrain.",
+        "values": {
+          "all_numbers_in_text": [
+            30,
+            10
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Fenmore",
+      "Freia",
+      "Moya",
+      "Nissa",
+      "Ronan",
+      "Salous",
+      "Vex",
+      "Voluc"
+    ],
+    "internal_name": "Legendary_Ambition",
+    "internal_id": "0x4D83E1BF",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/ambition",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Ambition"
+    ]
+  },
+  {
+    "name": "Voracity",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/LifeDrain"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1500,
+    "sell_value": 1500,
+    "builds_from": [
+      "Consumption"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 50,
+      "Lifedrain (%)": 10
+    },
+    "passives": [
+      {
+        "name": "Rising Hunger",
+        "type": "unique",
+        "text": "Dealing damage with basic attacks grants 7 Power and 1% Lifedrain for 4 seconds. This effect stacks up to 5 times for a maximum bonus of 35 Power and 4% Lifedrain.",
+        "values": {
+          "durations_s": [
+            4.0
+          ],
+          "max_stacks": 5,
+          "all_numbers_in_text": [
+            7,
+            1,
+            4,
+            5,
+            35,
+            4
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [
+      "Kensu",
+      "Mikella",
+      "Tess",
+      "Varion"
+    ],
+    "internal_name": "Legendary_Voracity",
+    "internal_id": "0xF1F810B3",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/voracity",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Voracity"
+    ]
+  },
+  {
+    "name": "Assimilation",
+    "tier": "legendary",
+    "tier_generic": "final",
+    "category": [
+      "Offense"
+    ],
+    "shop_filters": [
+      "Offense/Power",
+      "Offense/DefensePenetration",
+      "Offense/LifeDrain"
+    ],
+    "shop_tab": "Items",
+    "cost_total": 3000,
+    "cost_combine": 1500,
+    "sell_value": 1500,
+    "builds_from": [
+      "Consumption"
+    ],
+    "builds_into": [],
+    "stats": {
+      "Power": 50,
+      "Defense Penetration": 10,
+      "Lifedrain (%)": 10
+    },
+    "passives": [
+      {
+        "name": "Undying Storm",
+        "type": "unique",
+        "text": "Whenever you score a kill or an assist on an enemy shaper, you are instantly healed for 100 (+100% Power).",
+        "values": {
+          "all_numbers_in_text": [
+            100,
+            100
+          ]
+        }
+      }
+    ],
+    "actives": [],
+    "stack_size": null,
+    "recommended_for_approx": [],
+    "internal_name": "Legendary_Assimilation",
+    "internal_id": "0xA4593C15",
+    "patch": "37.1 (2014-11-04); values from game build 1.0.903.854",
+    "conflicts": [],
+    "sources": [
+      "https://opendawngate.com/wiki/items/assimilation",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920",
+      "https://dawngate.fandom.com/wiki/Assimilation"
+    ]
+  }
+]

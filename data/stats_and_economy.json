@@ -1,0 +1,152 @@
+{
+  "patch": "37.1 (2014-11-04), game build 1.0.903.854, unless a field says otherwise",
+  "stats": [
+    {
+      "name": "Health",
+      "game_text": null,
+      "definition": "Total hit points.",
+      "formula": null,
+      "sources": ["https://dawngate.fandom.com/wiki/Stats"]
+    },
+    {
+      "name": "Health Regen per 5 Seconds",
+      "definition": "Health regained per 5 seconds.",
+      "formula": "health per second = value / 5 (10 regen gives back 2 health a second)",
+      "sources": ["https://opendawngate.com/wiki/glossary/"]
+    },
+    {
+      "name": "Power",
+      "game_text": "Increases the effectiveness of your abilities and the damage of your basic attacks.",
+      "definition": "Dawngate's single offensive stat. It boosts both physical and magical abilities. There is no separate attack damage stat or ability power stat.",
+      "formula": "A basic attack gains 20 to 100% of the shaper's Power as damage. Each shaper has its own share, on its page. Abilities name their own Power ratio in their text.",
+      "notes": "Apr 2014 wiki table of basic-attack damage per point of Power: 1.0 = Cerulean, Freia, Mikella, Moya, Nissa, Petrus, Varion, Vex, Voluc; 0.8 = Desecrator, Kel, Raina, Renzo; 0.3 = Kindra; 0.2 = Amarynth, Dibs, Fenmore, Zalgus, Zeri. This table predates later shapers and patches.",
+      "sources": ["https://opendawngate.com/wiki/glossary/", "https://web.archive.org/web/2015/http://dawngate.gamepedia.com/Power"]
+    },
+    {
+      "name": "Haste",
+      "game_text": "Haste increases basic attack speed, reduces the cooldown of abilities, and increases movement speed.",
+      "definition": "One stat that does three jobs: faster attacks, shorter ability cooldowns and more movement speed. Each shaper has two fixed ratios that set how much of the attack-speed and cooldown effect it gets.",
+      "formula": "new cooldown (attack or ability) = 100 x base cooldown / (100 + ratio x Haste). Movement speed: +0.5 per point of Haste (patch 26.1 onward; was 0.34 before 26.1).",
+      "notes": "Haste does not shorten Spell (spellbook) cooldowns. The ratios are per shaper (Apr 2014 wiki: cooldown ratio 0.15-0.6, attack-speed ratio 0.2-1.0). Final-patch ratios are shaper data and are not repeated here. Most shapers had a 1.5 s base attack cooldown (Apr 2014).",
+      "sources": ["https://web.archive.org/web/2015/http://dawngate.gamepedia.com/Haste", "https://opendawngate.com/wiki/glossary/", "https://web.archive.org/web/20141105074351/https://www.dawngate.com/releaseNote/detail/closed-beta_-patch-26_1---notes_20282"]
+    },
+    {
+      "name": "Mastery",
+      "game_text": "Gives basic attacks a chance to critically strike and causes abilities to overload, redealing a percentage of their damage.",
+      "definition": "Dawngate's crit stat for both basic attacks and abilities.",
+      "formula": "+1% crit chance per point (capped at 100%). A critical strike deals 200% damage. +0.5% ability 'overload' (the ability's damage dealt again) per point.",
+      "notes": "Dominance's Obliterate adds 50% critical strike damage. Divinity's Prodigy adds 7.5% overload. OpenDawngate marks the 0.5% overload value as approximate. The game spreads crits out to avoid long streaks (OpenDawngate, describing its server).",
+      "sources": ["https://opendawngate.com/wiki/glossary/", "https://web.archive.org/web/2015/http://dawngate.gamepedia.com/Mastery"]
+    },
+    {
+      "name": "Lifedrain",
+      "game_text": "Causes you to be healed for a percentage of the damage you deal (reduced to 33% effectiveness for multi-target and periodic damage).",
+      "definition": "Lifesteal and spell vamp combined. It works on physical and magical damage from attacks and abilities.",
+      "formula": "heal = Lifedrain% x damage dealt after resistances; x 0.33 for area-of-effect and damage-over-time.",
+      "sources": ["https://opendawngate.com/wiki/glossary/", "https://web.archive.org/web/2015/http://dawngate.gamepedia.com/Lifedrain"]
+    },
+    {
+      "name": "Armor",
+      "game_text": "Armor reduces the amount of damage you take from physical damage sources.",
+      "formula": "physical damage taken = damage x 100 / (100 + Armor). 100 Armor halves physical damage. Each point = +1% of max Health as effective HP against physical damage.",
+      "notes": "All basic attacks deal physical damage.",
+      "sources": ["https://opendawngate.com/wiki/glossary/"]
+    },
+    {
+      "name": "Magic Resistance",
+      "game_text": "Magic Resistance reduces the amount of damage you take from magical damage sources.",
+      "formula": "magical damage taken = damage x 100 / (100 + Magic Resistance)",
+      "notes": "Every shaper starts with 33. Apr 2014 wiki: ranged shapers gain none per level, melee shapers +1 per level (Freia 1.25).",
+      "sources": ["https://opendawngate.com/wiki/glossary/", "https://web.archive.org/web/2015/http://dawngate.gamepedia.com/Magic_Resistance"]
+    },
+    {
+      "name": "Defense Penetration",
+      "game_text": "Causes any damage you deal to be unaffected by a portion of your target's Armor and Magic Resistance.",
+      "definition": "One penetration stat that works on both Armor and Magic Resistance.",
+      "formula": "effective defense = max(0, defense x (1 - percent pen) - flat pen). The percentage applies first, then the flat amount. Example: 80 Armor, 30% + 10 flat leaves 46.",
+      "notes": "Structures ignore penetration. Rage's Furious Assault penetrates 50% of the target's BONUS defenses.",
+      "sources": ["https://opendawngate.com/wiki/glossary/"]
+    },
+    {
+      "name": "Movement Speed",
+      "game_text": "Movement speed is how far a unit will travel over the duration of one second.",
+      "formula": "Haste adds 0.5 per point. Items add percent movement speed (Motion +5%, Fluidity +10%, etc.). Game units: metres x 34 (380 = about 11.18 m/s).",
+      "notes": "Every shaper's base movement speed and attack range went up 11% in patch 26. There are no boots: movement comes from Haste and the Motion tree.",
+      "sources": ["https://opendawngate.com/wiki/glossary/", "https://web.archive.org/web/20140817102906/https://www.dawngate.com/news/detail/closed-beta_-patch-26---notes_20114"]
+    },
+    {
+      "name": "Basic Attack Damage",
+      "game_text": "The damage dealt by basic attacks before armor is applied.",
+      "formula": "shaper's level-based attack damage + (shaper's Power share x Power); always physical",
+      "sources": ["https://opendawngate.com/wiki/glossary/"]
+    },
+    {
+      "name": "Damage Reduction",
+      "definition": "A flat percentage cut to all damage taken (e.g. Hope's Avatar 10%). True damage ignores everything except Damage Reduction (Apr 2014 wiki).",
+      "formula": null,
+      "sources": ["https://web.archive.org/web/2015/http://dawngate.gamepedia.com/Power"]
+    },
+    {
+      "name": "Disable Reduction (Tenacity)",
+      "definition": "Shortens disabling effects (Tenacity passive: 30%, except suppression). Listed as a shop filter (Defense/DisableReduction).",
+      "formula": null,
+      "sources": ["https://opendawngate.com/wiki/items/freedom"]
+    }
+  ],
+  "passive_stacking_rules": {
+    "unique": "A Unique passive does not stack with another copy of itself; only one instance counts. Items with a same-named trait do not stack.",
+    "stacking": "A Stacking passive adds up across items. Exceptions with diminishing returns: Toughness I (Resilience) and Void (Will). Each extra copy is 50% as effective as the one before (6->3->1.5 per patch 28.1, written for Toughness at the then value).",
+    "transfer": "Might's Soul Collector stacks carry into Strife (Soul Master) and Decay.",
+    "sources": ["https://dawngate.fandom.com/wiki/Items", "https://web.archive.org/web/20140816171641/https://www.dawngate.com/releaseNote/detail/closed-beta_-patch-28_1---notes_22231", "https://opendawngate.com/wiki/items/"]
+  },
+  "shop": {
+    "currency": "Vim",
+    "currency_description": "Formless spirit energy. It is gained passively over time and from defeating minions, structures and enemy shapers, plus Spirit Well workers, jungle creatures, money pigs and Parasite kills (global team Vim from patch 36).",
+    "where_you_can_buy": "Only at your Locus, the home base area where you also heal quickly. You can browse the shop anywhere (P key or click the Vim display). Patch 29 added a clickable shop Archon at the Locus.",
+    "how_to_buy": "Right-click (or double-click) an item to craft it. Recommended items are shown at the top of the shop and can be double-clicked.",
+    "shop_tabs": ["Items", "Consumables", "Search"],
+    "shop_filters": {
+      "Offense": ["Power", "DefensePenetration", "Mastery", "LifeDrain"],
+      "Utility": ["Haste", "MovementSpeedPercentIncrease", "Aura", "DebuffingEffect"],
+      "Defense": ["MaxHealth", "PhysicalDamageReduction", "MagicalDamageReduction", "DisableReduction"]
+    },
+    "item_tiers": "Basic (6) -> Advanced (23) -> Legendary (59), plus 4 Consumables. Each Basic item upgrades into 2-5 Advanced items. Each Advanced item upgrades into 1-4 Legendary items. Upgrading always costs Vim. An upgrade keeps its component's stat line and adds more. Only Resolve has two components (Resilience + Will).",
+    "price_bands_37_1": "Patch 37.1 normalised prices into early, mid and late options per tier. Advanced items: 900/1200/1500. Legendary items: 2100/2400/2700/3000/3300/3600 total.",
+    "sell_back_ratio": 0.5,
+    "sell_back_notes": "Sell value = 50% of the item's total price, rounded down (e.g. Flask of Moxie 325 -> 162). The original game had no full-price undo. OpenDawngate added a refund-on-same-visit feature to its fan server; it was not in the original.",
+    "inventory_slots": 6,
+    "consumable_slots": 2,
+    "consumable_keys": ["4", "5"],
+    "consumable_stack_limit": {"Vitality Potion": 5},
+    "spell_slots": 3,
+    "spells_note": "Spells (Bastion, Blink, Blitz, Deflect, Dispel, Drain, Exceed, Stagger, Stasis, Tailwind, Vanquish, Wither) are items internally. They are learned with spell points at levels 1, 10 and 20, not bought with Vim. Unlearning one costs a small Vim fee at the Locus. Not included in items.json.",
+    "item_limits": "No per-item purchase cap is documented. Unique passives don't stack (see passive_stacking_rules).",
+    "starting_vim": null,
+    "passive_vim_income": null,
+    "passive_vim_income_note": "Patch 26 notes: 'The amount of passive Vim gained naturally over time has been increased by 100 Vim per minute, up from 40.' The wording is unclear (it may mean 100/min). No later value was found.",
+    "vision": "Not a shop item. Every shaper has a free Ward ability (F key). The ward gives vision in a small radius for 3 minutes, then the ability can be reused. Flask of Foresight (150 Vim) is the only vision-like consumable: it senses nearby enemy shapers for 240 s.",
+    "boots": "None. Movement speed comes from Haste (+0.5 per point) and percent movement-speed items: Motion +5%, Fluidity +10%, Influence +5%, Impulse +5%, Conquest +5%.",
+    "sources": [
+      "https://opendawngate.com/wiki/glossary/",
+      "https://opendawngate.com/wiki/items/",
+      "https://github.com/Aisoga/OpenDawngateServer/blob/HEAD/client_ui/itemshop/ShopRefund.as",
+      "https://github.com/Aisoga/OpenDawngateServer/blob/HEAD/gms/core/rules/items.h",
+      "https://dawngate.fandom.com/wiki/Vim",
+      "https://dawngate.fandom.com/wiki/Locus",
+      "https://dawngate.fandom.com/wiki/Consumable",
+      "https://web.archive.org/web/20141105074351/https://www.dawngate.com/releaseNote/detail/closed-beta_-patch-2---notes_15069",
+      "https://web.archive.org/web/20140816161057/https://www.dawngate.com/releaseNote/detail/closed-beta_-patch-29---notes_22472",
+      "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920"
+    ]
+  },
+  "vim_economy_notes_patch_26": {
+    "note": "From the patch 26 'Itempalooza' notes (2014-02-27). Later role changes (e.g. 37.1 melee Tactician proc 40 -> 20 Vim) are noted, but there is no full final list.",
+    "gladiator_role": "+200% Vim on minion last hits; melee Gladiators store 50% of a missed minion's Vim, up to 3 times",
+    "predator_role": "Shaper kill Vim bonus 150%, assist bonus 200%",
+    "tactician_role": "proximity Vim bonus 200%; harass bonus 20 (melee) / 40 (ranged) Vim, melee changed to 20 in 37.1 per its notes",
+    "last_hit_bonus": "Last-hitting a lane minion gives 300% of its base bounty",
+    "lane_minion_bounty": "ranged base 2.5 (+0.025/level), melee base 3.5 (+0.025/level) as written",
+    "spirit_well_workers": "1.5 Vim per worker gather tick; wells unlock at 15 min",
+    "sources": ["https://web.archive.org/web/20140817102906/https://www.dawngate.com/news/detail/closed-beta_-patch-26---notes_20114", "https://web.archive.org/web/20141105065727/https://www.dawngate.com/news/detail/beta_-patch-notes---37_1_32920"]
+  }
+}
