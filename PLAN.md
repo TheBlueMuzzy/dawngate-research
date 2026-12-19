@@ -1,0 +1,24 @@
+# Plan — best Hunter (jungle) loadout pages: Basko first
+
+Muzzy, 2026-12-19: "I want to start with Basko, as a test." Stone data confirmed ("yes as far as I can tell").
+
+## Why Basko is a good test
+- Basko has no resource: his abilities cost nothing and are limited only by their cooldowns, so Haste/CDR is pure uptime.
+- His W, Unbreakable, chains jungle creatures too: damage over time to everything within 500 range, plus a shield (only 33% as strong against creatures).
+- His Q, Revolt, has a 3 s cooldown and hits much harder right after another ability.
+- His passive, Underdog: below 50% Health, +35% of whichever stat he has spent the most vim on, for 5 s. Loadout stats aren't bought with vim, so the loadout probably doesn't change which stat it picks; we check this.
+- The Hunter role: +10% damage to creatures, a heal of 2.5% of the creature's max Health per kill, and a 25% chance of +30 vim per kill.
+
+## Steps
+1. **Page solver.** The page is 4 × 4 cells, cut into 64 quarter-cell triangles. Stones turn in quarter-turns and never flip, and they can't overlap. A stone counts only when every socket holds a spark of its colour (a tri-colour socket takes any). The solver lists every legal page, keeping only the best one for each mix of stats. Max one passive per page (to check).
+2. **Basko jungle sim.** Basko at levels 1–6 with his starting items:
+   - clears the real camps (`jungle.json` stats), using his ability order and cooldowns
+   - measures time to clear a camp, Health left after a full clear, and burst damage on an enemy shaper (a gank)
+3. **Score every page** with the sim and rank them. Show the top pages as pictures on the 4 × 4 grid, with the stat totals and the reason each one wins.
+4. **Item builds.** The same sim with the items from `items.json`: starting buy, first back, full build.
+5. Check in game: Muzzy builds the top page and clears the jungle with it. Does it feel right?
+
+## Decisions (2026-12-19)
+- Muzzy: "I need Build and loadout" (both items and loadout page) and "I don't want you to use the internet to find suggestions or ideas. I want you to analyze everything and determine it yourself." So: no web, only our data plus our own solver and sim.
+- "Best": he didn't pick, so Claude's pick stands: a balance of clear speed, Health left after a full clear, and gank burst. Each metric's own winner is also shown.
+- Assumed until Muzzy checks in game: at most one passive per page, and no limit on sparks per page.
