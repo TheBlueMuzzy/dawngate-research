@@ -9,7 +9,7 @@
 - The game's own data files are EA "DBPF" compressed packages. Unpacking them was judged a long side project and set aside.
 
 ## Ask Muzzy (open)
-1. Do the stone drawings match the game? (He thought stones were missing. The first check image showed one colour per stone; the every-colour image shows all 70.)
+1. Do the stone drawings match the game? The every-colour image now shows all 70 stat stones and all 11 passives in one picture. Muzzy had noticed 9 passives missing from the earlier version.
 2. Should the Hunter work start with all 35 shapers ranked (Claude's pick), or only the ones he plays?
 
 ## Next
