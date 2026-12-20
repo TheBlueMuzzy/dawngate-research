@@ -69,6 +69,11 @@ KNOBS = {
     "vanquish_base": 300.0,
     "vanquish_per_level": 30.0,
     "vanquish_cooldown_s": 75.0,
+    # Which camps get it (data/jungle.json camp "type"). Muzzy (2026-12-19):
+    # "usually on the big camps and money pigs and the center monster
+    # (parasite). The small camps are easy enough. Always on the biggest
+    # creature." None = whenever ready.
+    "vanquish_camp_types": ["buff", "vim camp (no buff)", "parasite"],
     "fountain_heal_s": 5.0,
     # Seconds of walking before Outrider's +10% speed is back.
     "outrider_refresh_s": 5.0,

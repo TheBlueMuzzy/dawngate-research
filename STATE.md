@@ -14,6 +14,7 @@
   - three_loadouts.py now uses those (re-run in flight). His built pages are the yardsticks.
   - Known: run_clear "lowest_hp" is a wrong report field (unused in scores). run_clear returns no dealt_by when he dies.
 - **Re-run with Vanquish + Resilience start + suggested builds (results/three_loadouts.log/json):** his built pages vs best: Warden .246 vs .253 (tie; Armor 9-10 versions lead by a hair), Ravager .249 vs .258 (tie), Adventurer .190 vs .217 (tie by the 0.04 rule, but Petrus .173 vs .230). Told him: keep Warden + Ravager; on Adventurer swap the 6 Armor sparks in the multi-colour sockets to green Power (same stones; Armor 2, LD 4, Power 7.2). 2 Draining stones still in every top page.
+- Vanquish rule now Muzzy's (2026-12-19): big camps only (buff, money pigs, Parasite), biggest creature (knob vanquish_camp_types). Re-scored: Warden his .244 vs .246, Ravager .248 vs .259, Adventurer .189 vs .218 (Power-spark swap page). Same advice. Asked: does he take the money pigs in his first clear? (route has none.)
 - Next: Muzzy builds them in game and sends "Loadout Statistics" screenshots to check; then each shaper's own items.
 
 

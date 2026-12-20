@@ -728,12 +728,17 @@ class Engine:
         return None
 
     # ------------------------------------------------------------ rewards
-    def vanquish(self, enemies):
+    def vanquish(self, enemies, camp_type=None):
         """Vanquish (spell, opendawngate.com/wiki/spells/vanquish): 300 + 30 x
         level true damage to one creature, 75 s cooldown. Used when ready at
-        the start of a camp on the creature with the most Health (knobs
-        vanquish_*). Assumed: no Lifedrain, no Hunter bonus, no item procs."""
+        the start of a camp on the creature with the most Health, only on
+        the camp types in knob vanquish_camp_types (Muzzy 2026-12-19: big
+        camps, money pigs, Parasite; small camps are easy). camp_type None
+        = any camp. Assumed: no Lifedrain, no Hunter bonus, no item procs."""
         if not KNOBS["vanquish"] or self.t < self.vanq_ready:
+            return 0.0
+        types = KNOBS["vanquish_camp_types"]
+        if camp_type is not None and types is not None and camp_type not in types:
             return 0.0
         alive = [e for e in enemies if e.alive]
         if not alive:
@@ -1502,7 +1507,7 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False):
             for _ in range(cr["count"]):
                 enemies.append(make_creature(cr["creature_id"], e.t))
         t0 = e.t
-        e.vanquish(enemies)
+        e.vanquish(enemies, camp["camp"].get("type"))
         return t0, e.fight(enemies, no_death=not recall)
 
     for c in camps:

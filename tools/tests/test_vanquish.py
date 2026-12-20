@@ -38,3 +38,10 @@ def test_vanquish_cooldown():
     assert eng.vanquish(e2) == 0.0
     eng.t = 75.0
     assert eng.vanquish(e2) > 0.0
+
+
+def test_vanquish_only_on_listed_camp_types():
+    camp = sim.camps_for(dict(SETUP))[0]["camp"]["creatures"][0]
+    eng = sim.make_engine(dict(SETUP))
+    assert eng.vanquish([sim.make_creature(camp["creature_id"], 0.0)], "minor") == 0.0
+    assert eng.vanquish([sim.make_creature(camp["creature_id"], 0.0)], "buff") > 0.0

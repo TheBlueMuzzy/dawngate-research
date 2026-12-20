@@ -1,14 +1,4 @@
 references
-solver
-  warden / basko: best early 0.410 Haste 0.4, Health 34.5, Lifedrain_pct 4, Power 4
-  warden / petrus: best early 0.378 Armor 10, Haste 0.8, Lifedrain_pct 4, Power 2.4
-  warden / salous: best early 0.322 Armor 9, Health 11, Lifedrain_pct 4, Power 2.8
-  ravager / basko: best early 0.426 Health 49.9, Lifedrain_pct 4, Power 4.8
-  ravager / petrus: best early 0.346 Armor 6, Lifedrain_pct 4, Penetration 1.2, Power 5.2
-  ravager / salous: best early 0.293 Armor 3, HealthRegen_per5 1.4, Lifedrain_pct 4, Power 6.2
-  adventurer / basko: best early 0.404 CDR_pct 0.8, Health 22, Lifedrain_pct 4, Power 5.6
-  adventurer / petrus: best early 0.277 Armor 10.6, Lifedrain_pct 4, Power 3.2
-  adventurer / salous: best early 0.232 Armor 8, Haste 1.6, Lifedrain_pct 4, Power 3.2
 warden: scoring 19 pages
   duels basko done
   duels petrus done
@@ -16,25 +6,25 @@ warden: scoring 19 pages
 
 warden: sorted by average early+mid over 3 shapers
 page                                e+mid  early   mid8   late   B e+m  P e+m  S e+m  totals / passive
-cand 13 (petrus)                    0.253  0.366 +0.139 +0.137   0.269  0.260  0.229  {'Lifedrain_pct': 4.0, 'Power': 2.8, 'Armor': 9.0, 'Health': 11.0} ['warden']
-cand 14 (petrus)                    0.252  0.366 +0.138 +0.134   0.275  0.255  0.225  {'Power': 3.2, 'Armor': 10.0, 'Lifedrain_pct': 4.0} ['warden']
-cand 11 (petrus)                    0.251  0.365 +0.137 +0.134   0.266  0.261  0.225  {'Lifedrain_pct': 4.0, 'Power': 2.4, 'Armor': 10.0, 'Health': 9.2} ['warden']
-cand 15 (petrus)                    0.249  0.363 +0.135 +0.131   0.274  0.252  0.221  {'Power': 3.5, 'Lifedrain_pct': 4.0, 'Armor': 9.0} ['warden']
-cand 12 (petrus)                    0.249  0.363 +0.134 +0.130   0.264  0.256  0.226  {'Lifedrain_pct': 4.0, 'Power': 2.8, 'Armor': 10.6} ['warden']
-cand 17 (salous)                    0.248  0.353 +0.143 +0.136   0.284  0.244  0.216  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Health': 9.2, 'Armor': 6.0} ['warden']
-cand 9 (petrus)                     0.248  0.362 +0.134 +0.131   0.261  0.258  0.225  {'Lifedrain_pct': 4.0, 'Power': 2.4, 'Armor': 10.0, 'Haste': 0.8} ['warden']
-cand 10 (petrus)                    0.247  0.362 +0.133 +0.132   0.262  0.257  0.223  {'Lifedrain_pct': 4.0, 'Power': 2.4, 'Armor': 11.3} ['warden']
-cand 2 (basko)                      0.246  0.339 +0.154 +0.135   0.295  0.237  0.208  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Health': 37.4} ['warden']
-cand 4 (basko)                      0.246  0.339 +0.153 +0.136   0.295  0.235  0.206  {'Lifedrain_pct': 4.0, 'Power': 4.4, 'Health': 34.5} ['warden']
-his built Warden page               0.246  0.339 +0.153 +0.136   0.295  0.235  0.206  {'Health': 34.5, 'Lifedrain_pct': 4.0, 'Power': 4.4} ['warden']
-cand 1 (basko)                      0.245  0.338 +0.153 +0.135   0.295  0.235  0.206  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Health': 34.5, 'Haste': 0.4} ['warden']
-cand 18 (salous)                    0.245  0.351 +0.139 +0.134   0.279  0.241  0.214  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Armor': 7.3} ['warden']
-cand 7 (basko)                      0.244  0.341 +0.147 +0.132   0.287  0.232  0.213  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Haste': 0.8, 'Health': 28.2} ['warden']
-cand 5 (basko)                      0.244  0.336 +0.152 +0.137   0.299  0.231  0.203  {'Power': 4.8, 'Health': 28.2, 'Lifedrain_pct': 4.0} ['warden']
-cand 8 (basko)                      0.243  0.338 +0.148 +0.133   0.289  0.233  0.208  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Armor': 1.3, 'Health': 28.2} ['warden']
-cand 16 (petrus)                    0.243  0.312 +0.174 +0.108   0.294  0.256  0.179  {'Power': 7.2, 'Armor': 16.0} ['warden']
-cand 3 (basko)                      0.243  0.336 +0.149 +0.134   0.303  0.227  0.198  {'Power': 5.1, 'Lifedrain_pct': 4.0, 'Health': 23.5} ['warden']
-cand 6 (basko)                      0.243  0.333 +0.152 +0.135   0.298  0.228  0.202  {'Power': 4.8, 'Haste': 0.4, 'Lifedrain_pct': 4.0, 'Health': 23.5} ['warden']
+cand 3 (basko)                      0.246  0.343 +0.149 +0.134   0.304  0.227  0.208  {'Power': 5.1, 'Lifedrain_pct': 4.0, 'Health': 23.5} ['warden']
+cand 14 (petrus)                    0.246  0.354 +0.138 +0.134   0.280  0.255  0.202  {'Power': 3.2, 'Armor': 10.0, 'Lifedrain_pct': 4.0} ['warden']
+cand 15 (petrus)                    0.245  0.356 +0.135 +0.131   0.280  0.252  0.204  {'Power': 3.5, 'Lifedrain_pct': 4.0, 'Armor': 9.0} ['warden']
+cand 13 (petrus)                    0.245  0.350 +0.139 +0.137   0.269  0.260  0.205  {'Lifedrain_pct': 4.0, 'Power': 2.8, 'Armor': 9.0, 'Health': 11.0} ['warden']
+cand 16 (petrus)                    0.244  0.315 +0.174 +0.108   0.293  0.256  0.183  {'Power': 7.2, 'Armor': 16.0} ['warden']
+cand 11 (petrus)                    0.244  0.350 +0.137 +0.134   0.266  0.261  0.203  {'Lifedrain_pct': 4.0, 'Power': 2.4, 'Armor': 10.0, 'Health': 9.2} ['warden']
+cand 4 (basko)                      0.244  0.335 +0.153 +0.136   0.301  0.235  0.195  {'Lifedrain_pct': 4.0, 'Power': 4.4, 'Health': 34.5} ['warden']
+his built Warden page               0.244  0.335 +0.153 +0.136   0.301  0.235  0.195  {'Health': 34.5, 'Lifedrain_pct': 4.0, 'Power': 4.4} ['warden']
+cand 17 (salous)                    0.243  0.343 +0.143 +0.136   0.290  0.244  0.196  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Health': 9.2, 'Armor': 6.0} ['warden']
+cand 1 (basko)                      0.243  0.334 +0.153 +0.135   0.299  0.235  0.195  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Health': 34.5, 'Haste': 0.4} ['warden']
+cand 5 (basko)                      0.242  0.332 +0.152 +0.137   0.304  0.231  0.191  {'Power': 4.8, 'Health': 28.2, 'Lifedrain_pct': 4.0} ['warden']
+cand 2 (basko)                      0.241  0.329 +0.154 +0.135   0.301  0.237  0.187  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Health': 37.4} ['warden']
+cand 12 (petrus)                    0.241  0.347 +0.134 +0.130   0.264  0.256  0.203  {'Lifedrain_pct': 4.0, 'Power': 2.8, 'Armor': 10.6} ['warden']
+cand 6 (basko)                      0.241  0.329 +0.152 +0.135   0.302  0.228  0.192  {'Power': 4.8, 'Haste': 0.4, 'Lifedrain_pct': 4.0, 'Health': 23.5} ['warden']
+cand 10 (petrus)                    0.240  0.348 +0.133 +0.132   0.262  0.257  0.201  {'Lifedrain_pct': 4.0, 'Power': 2.4, 'Armor': 11.3} ['warden']
+cand 18 (salous)                    0.240  0.342 +0.139 +0.134   0.285  0.241  0.194  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Armor': 7.3} ['warden']
+cand 9 (petrus)                     0.240  0.346 +0.134 +0.131   0.261  0.258  0.201  {'Lifedrain_pct': 4.0, 'Power': 2.4, 'Armor': 10.0, 'Haste': 0.8} ['warden']
+cand 7 (basko)                      0.239  0.331 +0.147 +0.132   0.292  0.232  0.193  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Haste': 0.8, 'Health': 28.2} ['warden']
+cand 8 (basko)                      0.238  0.328 +0.148 +0.133   0.294  0.233  0.187  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Armor': 1.3, 'Health': 28.2} ['warden']
 ravager: scoring 22 pages
   duels basko done
   duels petrus done
@@ -42,28 +32,28 @@ ravager: scoring 22 pages
 
 ravager: sorted by average early+mid over 3 shapers
 page                                e+mid  early   mid8   late   B e+m  P e+m  S e+m  totals / passive
-cand 9 (petrus)                     0.258  0.344 +0.171 +0.130   0.293  0.285  0.195  {'Power': 5.2, 'Armor': 6.0, 'Penetration': 1.2, 'Lifedrain_pct': 4.0} ['ravager']
-cand 19 (salous)                    0.254  0.339 +0.170 +0.128   0.292  0.274  0.197  {'Power': 5.8, 'Penetration': 1.2, 'Armor': 4.0, 'Lifedrain_pct': 4.0} ['ravager']
-cand 21 (salous)                    0.251  0.337 +0.165 +0.133   0.300  0.262  0.191  {'Penetration': 1.2, 'Armor': 4.0, 'Lifedrain_pct': 4.0, 'Power': 4.4, 'Health': 22.0} ['ravager']
-cand 3 (basko)                      0.251  0.341 +0.160 +0.130   0.302  0.257  0.193  {'Health': 19.3, 'Power': 7.1, 'Haste': 0.4, 'Lifedrain_pct': 4.0} ['ravager']
-cand 7 (basko)                      0.250  0.334 +0.165 +0.132   0.298  0.258  0.193  {'Mastery': 0.8, 'Power': 6.0, 'Lifedrain_pct': 4.0, 'Health': 23.4} ['ravager']
-cand 10 (petrus)                    0.249  0.337 +0.162 +0.126   0.292  0.270  0.187  {'Lifedrain_pct': 4.0, 'Power': 3.6, 'Armor': 6.0, 'Health': 19.8, 'HealthRegen_per5': 1.2} ['ravager']
-cand 6 (basko)                      0.249  0.336 +0.162 +0.125   0.299  0.259  0.190  {'Lifedrain_pct': 4.0, 'Power': 6.0, 'Health': 23.4, 'HealthRegen_per5': 1.4} ['ravager']
-cand 12 (petrus)                    0.249  0.336 +0.162 +0.126   0.293  0.268  0.187  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Armor': 5.0, 'Health': 19.8, 'HealthRegen_per5': 1.4} ['ravager']
-cand 13 (petrus)                    0.249  0.335 +0.163 +0.127   0.293  0.268  0.186  {'Lifedrain_pct': 4.0, 'Power': 3.6, 'Armor': 8.4, 'Health': 18.4} ['ravager']
-cand 2 (basko)                      0.249  0.330 +0.168 +0.128   0.304  0.257  0.186  {'Lifedrain_pct': 4.0, 'Power': 6.0, 'Health': 35.8} ['ravager']
-his built Ravager page              0.249  0.331 +0.166 +0.129   0.296  0.265  0.185  {'Armor': 5.8, 'Health': 27.8, 'Lifedrain_pct': 4.0, 'Power': 4.0} ['ravager']
-cand 4 (basko)                      0.249  0.331 +0.167 +0.129   0.304  0.262  0.180  {'Lifedrain_pct': 4.0, 'Power': 4.8, 'Armor': 3.0, 'Health': 35.8} ['ravager']
-cand 8 (basko)                      0.249  0.342 +0.156 +0.126   0.294  0.256  0.196  {'Power': 6.8, 'Health': 9.4, 'Lifedrain_pct': 4.0, 'HealthRegen_per5': 1.4} ['ravager']
-cand 15 (petrus)                    0.248  0.341 +0.156 +0.128   0.294  0.262  0.188  {'Power': 5.6, 'Armor': 7.8, 'Lifedrain_pct': 4.0} ['ravager']
-cand 18 (salous)                    0.248  0.327 +0.169 +0.129   0.288  0.268  0.187  {'Penetration': 2.4, 'Armor': 5.0, 'Lifedrain_pct': 4.0, 'Power': 3.6} ['ravager']
-cand 14 (petrus)                    0.247  0.342 +0.153 +0.121   0.292  0.262  0.188  {'Power': 5.6, 'Armor': 5.0, 'Lifedrain_pct': 4.0, 'HealthRegen_per5': 1.4} ['ravager']
-cand 1 (basko)                      0.246  0.323 +0.170 +0.130   0.307  0.259  0.173  {'Lifedrain_pct': 4.0, 'Power': 4.8, 'Health': 49.9} ['ravager']
-cand 16 (petrus)                    0.245  0.331 +0.160 +0.127   0.287  0.265  0.184  {'Lifedrain_pct': 4.0, 'Power': 3.6, 'Armor': 10.0, 'MagicResist': 1.6} ['ravager']
-cand 17 (salous)                    0.245  0.336 +0.154 +0.124   0.290  0.251  0.193  {'Power': 6.2, 'Lifedrain_pct': 4.0, 'Armor': 3.0, 'HealthRegen_per5': 1.4} ['ravager']
-cand 11 (petrus)                    0.244  0.333 +0.155 +0.123   0.285  0.264  0.184  {'Lifedrain_pct': 4.0, 'Power': 3.6, 'Armor': 11.0} ['ravager']
-cand 20 (salous)                    0.244  0.329 +0.158 +0.128   0.290  0.252  0.189  {'Power': 5.8, 'Mastery': 0.9, 'Armor': 4.0, 'Lifedrain_pct': 4.0} ['ravager']
-cand 5 (basko)                      0.243  0.319 +0.166 +0.128   0.304  0.255  0.169  {'Lifedrain_pct': 4.0, 'Power': 4.8, 'Health': 44.5} ['ravager']
+cand 9 (petrus)                     0.259  0.346 +0.171 +0.130   0.293  0.285  0.198  {'Power': 5.2, 'Armor': 6.0, 'Penetration': 1.2, 'Lifedrain_pct': 4.0} ['ravager']
+cand 19 (salous)                    0.256  0.343 +0.170 +0.128   0.292  0.277  0.201  {'Power': 5.8, 'Penetration': 1.2, 'Armor': 4.0, 'Lifedrain_pct': 4.0} ['ravager']
+cand 3 (basko)                      0.253  0.345 +0.160 +0.130   0.302  0.260  0.196  {'Health': 19.3, 'Power': 7.1, 'Haste': 0.4, 'Lifedrain_pct': 4.0} ['ravager']
+cand 21 (salous)                    0.252  0.339 +0.165 +0.133   0.300  0.262  0.194  {'Penetration': 1.2, 'Armor': 4.0, 'Lifedrain_pct': 4.0, 'Power': 4.4, 'Health': 22.0} ['ravager']
+cand 7 (basko)                      0.251  0.337 +0.165 +0.132   0.298  0.258  0.196  {'Mastery': 0.8, 'Power': 6.0, 'Lifedrain_pct': 4.0, 'Health': 23.4} ['ravager']
+cand 8 (basko)                      0.251  0.346 +0.156 +0.126   0.294  0.259  0.199  {'Power': 6.8, 'Health': 9.4, 'Lifedrain_pct': 4.0, 'HealthRegen_per5': 1.4} ['ravager']
+cand 6 (basko)                      0.250  0.338 +0.162 +0.125   0.299  0.259  0.192  {'Lifedrain_pct': 4.0, 'Power': 6.0, 'Health': 23.4, 'HealthRegen_per5': 1.4} ['ravager']
+cand 2 (basko)                      0.250  0.332 +0.168 +0.128   0.304  0.257  0.189  {'Lifedrain_pct': 4.0, 'Power': 6.0, 'Health': 35.8} ['ravager']
+cand 4 (basko)                      0.250  0.333 +0.167 +0.129   0.304  0.262  0.183  {'Lifedrain_pct': 4.0, 'Power': 4.8, 'Armor': 3.0, 'Health': 35.8} ['ravager']
+cand 15 (petrus)                    0.249  0.343 +0.156 +0.128   0.294  0.262  0.191  {'Power': 5.6, 'Armor': 7.8, 'Lifedrain_pct': 4.0} ['ravager']
+cand 10 (petrus)                    0.249  0.336 +0.162 +0.126   0.292  0.270  0.185  {'Lifedrain_pct': 4.0, 'Power': 3.6, 'Armor': 6.0, 'Health': 19.8, 'HealthRegen_per5': 1.2} ['ravager']
+cand 18 (salous)                    0.249  0.329 +0.169 +0.129   0.288  0.268  0.190  {'Penetration': 2.4, 'Armor': 5.0, 'Lifedrain_pct': 4.0, 'Power': 3.6} ['ravager']
+cand 13 (petrus)                    0.249  0.334 +0.163 +0.127   0.293  0.268  0.185  {'Lifedrain_pct': 4.0, 'Power': 3.6, 'Armor': 8.4, 'Health': 18.4} ['ravager']
+cand 12 (petrus)                    0.249  0.335 +0.162 +0.126   0.293  0.268  0.185  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Armor': 5.0, 'Health': 19.8, 'HealthRegen_per5': 1.4} ['ravager']
+cand 14 (petrus)                    0.248  0.344 +0.153 +0.121   0.292  0.262  0.191  {'Power': 5.6, 'Armor': 5.0, 'Lifedrain_pct': 4.0, 'HealthRegen_per5': 1.4} ['ravager']
+his built Ravager page              0.248  0.331 +0.166 +0.129   0.296  0.265  0.184  {'Armor': 5.8, 'Health': 27.8, 'Lifedrain_pct': 4.0, 'Power': 4.0} ['ravager']
+cand 1 (basko)                      0.247  0.325 +0.170 +0.130   0.307  0.259  0.176  {'Lifedrain_pct': 4.0, 'Power': 4.8, 'Health': 49.9} ['ravager']
+cand 17 (salous)                    0.246  0.338 +0.154 +0.124   0.290  0.251  0.196  {'Power': 6.2, 'Lifedrain_pct': 4.0, 'Armor': 3.0, 'HealthRegen_per5': 1.4} ['ravager']
+cand 16 (petrus)                    0.245  0.329 +0.160 +0.127   0.287  0.265  0.182  {'Lifedrain_pct': 4.0, 'Power': 3.6, 'Armor': 10.0, 'MagicResist': 1.6} ['ravager']
+cand 20 (salous)                    0.245  0.331 +0.158 +0.128   0.290  0.252  0.193  {'Power': 5.8, 'Mastery': 0.9, 'Armor': 4.0, 'Lifedrain_pct': 4.0} ['ravager']
+cand 5 (basko)                      0.244  0.321 +0.166 +0.128   0.304  0.255  0.173  {'Lifedrain_pct': 4.0, 'Power': 4.8, 'Health': 44.5} ['ravager']
+cand 11 (petrus)                    0.244  0.332 +0.155 +0.123   0.285  0.264  0.181  {'Lifedrain_pct': 4.0, 'Power': 3.6, 'Armor': 11.0} ['ravager']
 adventurer: scoring 17 pages
   duels basko done
   duels petrus done
@@ -71,20 +61,20 @@ adventurer: scoring 17 pages
 
 adventurer: sorted by average early+mid over 3 shapers
 page                                e+mid  early   mid8   late   B e+m  P e+m  S e+m  totals / passive
-cand 3 (basko)                      0.217  0.311 +0.122 +0.081   0.266  0.230  0.154  {'Power': 7.2, 'Armor': 2.0, 'Lifedrain_pct': 4.0} ['adventurer']
-cand 2 (basko)                      0.216  0.307 +0.125 +0.082   0.268  0.229  0.151  {'Power': 7.2, 'Health': 9.4, 'Lifedrain_pct': 4.0} ['adventurer']
-cand 4 (basko)                      0.215  0.299 +0.131 +0.085   0.270  0.224  0.152  {'Lifedrain_pct': 4.0, 'Power': 6.4, 'Health': 22.0} ['adventurer']
-cand 6 (basko)                      0.208  0.297 +0.119 +0.081   0.265  0.217  0.142  {'Power': 7.8, 'Lifedrain_pct': 4.0} ['adventurer']
-cand 8 (basko)                      0.206  0.293 +0.119 +0.083   0.256  0.221  0.141  {'Power': 5.4, 'Lifedrain_pct': 4.0, 'Armor': 6.0} ['adventurer']
-cand 7 (basko)                      0.206  0.292 +0.120 +0.080   0.261  0.210  0.146  {'Penetration': 1.2, 'Health': 4.7, 'Lifedrain_pct': 4.0, 'Power': 5.6} ['adventurer']
-cand 5 (basko)                      0.194  0.285 +0.102 +0.088   0.266  0.181  0.134  {'Lifedrain_pct': 4.0, 'Power': 5.6, 'Health': 27.8} ['adventurer']
-cand 1 (basko)                      0.192  0.283 +0.102 +0.086   0.264  0.172  0.142  {'Lifedrain_pct': 4.0, 'Power': 5.6, 'Health': 22.0, 'CDR_pct': 0.8} ['adventurer']
-cand 14 (petrus)                    0.190  0.288 +0.091 +0.085   0.253  0.173  0.144  {'Power': 4.8, 'Armor': 8.0, 'Lifedrain_pct': 4.0} ['adventurer']
-his built Adventurer page           0.190  0.288 +0.091 +0.085   0.253  0.173  0.144  {'Armor': 8.0, 'Lifedrain_pct': 4.0, 'Power': 4.8} ['adventurer']
-cand 13 (petrus)                    0.189  0.286 +0.091 +0.094   0.246  0.174  0.146  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Armor': 6.0, 'Health': 22.0} ['adventurer']
-cand 11 (petrus)                    0.188  0.290 +0.086 +0.089   0.239  0.177  0.147  {'Lifedrain_pct': 4.0, 'Power': 3.2, 'Armor': 8.0, 'Health': 18.4} ['adventurer']
-cand 10 (petrus)                    0.186  0.290 +0.082 +0.091   0.235  0.177  0.145  {'Lifedrain_pct': 4.0, 'Power': 3.2, 'Armor': 9.6, 'MagicResist': 1.6} ['adventurer']
-cand 9 (petrus)                     0.185  0.292 +0.077 +0.086   0.233  0.177  0.144  {'Lifedrain_pct': 4.0, 'Power': 3.2, 'Armor': 10.6} ['adventurer']
-cand 12 (petrus)                    0.184  0.285 +0.084 +0.085   0.228  0.179  0.147  {'Lifedrain_pct': 4.0, 'Power': 3.2, 'Armor': 8.0, 'Haste': 1.6} ['adventurer']
-cand 16 (salous)                    0.184  0.288 +0.081 +0.088   0.241  0.167  0.146  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Armor': 9.2} ['adventurer']
-cand 15 (petrus)                    0.179  0.283 +0.074 +0.080   0.235  0.164  0.137  {'Lifedrain_pct': 4.0, 'Power': 3.6, 'Armor': 6.0, 'HealthRegen_per5': 1.4} ['adventurer']
+cand 3 (basko)                      0.218  0.313 +0.122 +0.081   0.266  0.230  0.157  {'Power': 7.2, 'Armor': 2.0, 'Lifedrain_pct': 4.0} ['adventurer']
+cand 2 (basko)                      0.217  0.310 +0.125 +0.082   0.268  0.229  0.155  {'Power': 7.2, 'Health': 9.4, 'Lifedrain_pct': 4.0} ['adventurer']
+cand 4 (basko)                      0.216  0.301 +0.131 +0.085   0.270  0.224  0.154  {'Lifedrain_pct': 4.0, 'Power': 6.4, 'Health': 22.0} ['adventurer']
+cand 6 (basko)                      0.209  0.299 +0.119 +0.081   0.265  0.217  0.146  {'Power': 7.8, 'Lifedrain_pct': 4.0} ['adventurer']
+cand 8 (basko)                      0.208  0.296 +0.119 +0.083   0.256  0.221  0.146  {'Power': 5.4, 'Lifedrain_pct': 4.0, 'Armor': 6.0} ['adventurer']
+cand 7 (basko)                      0.207  0.294 +0.120 +0.080   0.261  0.210  0.150  {'Penetration': 1.2, 'Health': 4.7, 'Lifedrain_pct': 4.0, 'Power': 5.6} ['adventurer']
+cand 5 (basko)                      0.194  0.286 +0.102 +0.088   0.266  0.181  0.136  {'Lifedrain_pct': 4.0, 'Power': 5.6, 'Health': 27.8} ['adventurer']
+cand 1 (basko)                      0.193  0.284 +0.102 +0.086   0.264  0.172  0.142  {'Lifedrain_pct': 4.0, 'Power': 5.6, 'Health': 22.0, 'CDR_pct': 0.8} ['adventurer']
+cand 14 (petrus)                    0.189  0.286 +0.091 +0.085   0.254  0.173  0.139  {'Power': 4.8, 'Armor': 8.0, 'Lifedrain_pct': 4.0} ['adventurer']
+his built Adventurer page           0.189  0.286 +0.091 +0.085   0.254  0.173  0.139  {'Armor': 8.0, 'Lifedrain_pct': 4.0, 'Power': 4.8} ['adventurer']
+cand 13 (petrus)                    0.185  0.279 +0.091 +0.094   0.251  0.174  0.132  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Armor': 6.0, 'Health': 22.0} ['adventurer']
+cand 11 (petrus)                    0.183  0.280 +0.086 +0.089   0.242  0.177  0.128  {'Lifedrain_pct': 4.0, 'Power': 3.2, 'Armor': 8.0, 'Health': 18.4} ['adventurer']
+cand 10 (petrus)                    0.180  0.278 +0.082 +0.091   0.237  0.177  0.127  {'Lifedrain_pct': 4.0, 'Power': 3.2, 'Armor': 9.6, 'MagicResist': 1.6} ['adventurer']
+cand 16 (salous)                    0.180  0.279 +0.081 +0.088   0.242  0.167  0.131  {'Lifedrain_pct': 4.0, 'Power': 4.0, 'Armor': 9.2} ['adventurer']
+cand 9 (petrus)                     0.179  0.281 +0.077 +0.086   0.234  0.177  0.126  {'Lifedrain_pct': 4.0, 'Power': 3.2, 'Armor': 10.6} ['adventurer']
+cand 12 (petrus)                    0.178  0.273 +0.084 +0.085   0.235  0.179  0.122  {'Lifedrain_pct': 4.0, 'Power': 3.2, 'Armor': 8.0, 'Haste': 1.6} ['adventurer']
+cand 15 (petrus)                    0.176  0.277 +0.074 +0.080   0.236  0.164  0.127  {'Lifedrain_pct': 4.0, 'Power': 3.6, 'Armor': 6.0, 'HealthRegen_per5': 1.4} ['adventurer']
