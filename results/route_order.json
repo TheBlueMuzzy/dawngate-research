@@ -1,0 +1,4088 @@
+{
+ "pages": [
+  [
+   "his built Warden page",
+   {
+    "Health": 34.5,
+    "Lifedrain_pct": 4.0,
+    "Power": 4.4
+   },
+   [
+    "warden"
+   ]
+  ],
+  [
+   "his built Ravager page",
+   {
+    "Armor": 5.8,
+    "Health": 27.8,
+    "Lifedrain_pct": 4.0,
+    "Power": 4.0
+   },
+   [
+    "ravager"
+   ]
+  ],
+  [
+   "his built Adventurer page (Power sparks)",
+   {
+    "Armor": 2.0,
+    "Lifedrain_pct": 4.0,
+    "Power": 7.2
+   },
+   [
+    "adventurer"
+   ]
+  ]
+ ],
+ "basko": {
+  "current": {
+   "order": "QEWQQ",
+   "route": [
+    "buff-fish-s",
+    "fish-se",
+    "fish-s",
+    "fungus-ssw",
+    "buff-fungus-sw",
+    "fungus-wsw",
+    "fungus-w",
+    "ugger-w",
+    "ugger-wnw",
+    "buff-ugger-w"
+   ],
+   "first_camp": "buff-fish-s",
+   "score": 0.4047763588428999,
+   "clear_s": 196.2220879229916,
+   "hp_left": 803.5672788655661,
+   "per_page": [
+    0.4235,
+    0.3993,
+    0.3916
+   ]
+  },
+  "best": {
+   "order": "QEWQQ",
+   "route": [
+    "buff-fish-s",
+    "fish-se",
+    "fish-s",
+    "fungus-ssw",
+    "buff-fungus-sw",
+    "fungus-wsw",
+    "fungus-w",
+    "ugger-w",
+    "ugger-wnw",
+    "buff-ugger-w"
+   ],
+   "first_camp": "buff-fish-s",
+   "score": 0.4047763588428999,
+   "clear_s": 196.2220879229916,
+   "hp_left": 803.5672788655661,
+   "per_page": [
+    0.4235,
+    0.3993,
+    0.3916
+   ]
+  },
+  "keep_current": true,
+  "rows": [
+   {
+    "order": "QEWQQ",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.4047763588428999,
+    "clear_s": 196.2220879229916,
+    "hp_left": 803.5672788655661,
+    "per_page": [
+     0.4235,
+     0.3993,
+     0.3916
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.39736963977805834,
+    "clear_s": 198.3088934785463,
+    "hp_left": 807.2851994795765,
+    "per_page": [
+     0.4003,
+     0.4092,
+     0.3826
+    ]
+   },
+   {
+    "order": "QEWQE",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.39657578015298095,
+    "clear_s": 196.5269490341025,
+    "hp_left": 796.5137192960474,
+    "per_page": [
+     0.4177,
+     0.3931,
+     0.379
+    ]
+   },
+   {
+    "order": "QEWQW",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.3949259507246188,
+    "clear_s": 196.90542125632462,
+    "hp_left": 795.792785959593,
+    "per_page": [
+     0.4125,
+     0.3933,
+     0.379
+    ]
+   },
+   {
+    "order": "QWEQQ",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.3886865362856675,
+    "clear_s": 209.2736149329238,
+    "hp_left": 814.7807953015282,
+    "per_page": [
+     0.3944,
+     0.3951,
+     0.3765
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.3873628324017238,
+    "clear_s": 223.814969230742,
+    "hp_left": 841.0209059711051,
+    "per_page": [
+     0.376,
+     0.4019,
+     0.3842
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.383701360235118,
+    "clear_s": 208.89081310539288,
+    "hp_left": 800.9726340877347,
+    "per_page": [
+     0.3948,
+     0.3898,
+     0.3665
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.38267929403261874,
+    "clear_s": 210.35192421650368,
+    "hp_left": 818.009005797403,
+    "per_page": [
+     0.3927,
+     0.391,
+     0.3644
+    ]
+   },
+   {
+    "order": "QEWQE",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.3823066976333438,
+    "clear_s": 223.56774700852,
+    "hp_left": 840.6138831102676,
+    "per_page": [
+     0.3715,
+     0.3966,
+     0.3787
+    ]
+   },
+   {
+    "order": "QEWQW",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.3811223576931351,
+    "clear_s": 223.94830256407536,
+    "hp_left": 841.0668205919038,
+    "per_page": [
+     0.3696,
+     0.3956,
+     0.3782
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.37971848657162005,
+    "clear_s": 225.45265560301166,
+    "hp_left": 843.4438700443211,
+    "per_page": [
+     0.3715,
+     0.393,
+     0.3747
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.3790713137188906,
+    "clear_s": 212.82307307690152,
+    "hp_left": 804.873022304802,
+    "per_page": [
+     0.3822,
+     0.3885,
+     0.3664
+    ]
+   },
+   {
+    "order": "QEWQE",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.37836117330347646,
+    "clear_s": 208.97553532761506,
+    "hp_left": 800.1188111532618,
+    "per_page": [
+     0.3892,
+     0.3841,
+     0.3618
+    ]
+   },
+   {
+    "order": "QEWQW",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.3778791087618711,
+    "clear_s": 209.12831310539286,
+    "hp_left": 801.3994764294789,
+    "per_page": [
+     0.3867,
+     0.3849,
+     0.3621
+    ]
+   },
+   {
+    "order": "QWEQQ",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.37670980490689754,
+    "clear_s": 213.3674745778393,
+    "hp_left": 801.1938418291247,
+    "per_page": [
+     0.3931,
+     0.3841,
+     0.3529
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.3752585445546579,
+    "clear_s": 214.42168418801202,
+    "hp_left": 815.5648123486,
+    "per_page": [
+     0.3824,
+     0.39,
+     0.3534
+    ]
+   },
+   {
+    "order": "QWEQQ",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.3745028399485482,
+    "clear_s": 231.95535712247803,
+    "hp_left": 841.0209059711051,
+    "per_page": [
+     0.3617,
+     0.3908,
+     0.371
+    ]
+   },
+   {
+    "order": "QEWQW",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.3739586553339614,
+    "clear_s": 213.00085085467933,
+    "hp_left": 806.8200863123997,
+    "per_page": [
+     0.3776,
+     0.3836,
+     0.3607
+    ]
+   },
+   {
+    "order": "QWEQQ",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.3734083506129071,
+    "clear_s": 218.281022941398,
+    "hp_left": 812.182878021154,
+    "per_page": [
+     0.3789,
+     0.3776,
+     0.3638
+    ]
+   },
+   {
+    "order": "QEWQE",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.37326137385270597,
+    "clear_s": 212.91751752134596,
+    "hp_left": 802.8950388290186,
+    "per_page": [
+     0.3766,
+     0.3828,
+     0.3603
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.37110946075920387,
+    "clear_s": 231.57170565280845,
+    "hp_left": 831.0284952339524,
+    "per_page": [
+     0.3363,
+     0.4015,
+     0.3756
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.3695130092085874,
+    "clear_s": 233.29409774161732,
+    "hp_left": 833.9316510644588,
+    "per_page": [
+     0.3588,
+     0.3874,
+     0.3623
+    ]
+   },
+   {
+    "order": "QEWQE",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.36619989606422637,
+    "clear_s": 232.09965329717352,
+    "hp_left": 834.140344439831,
+    "per_page": [
+     0.3541,
+     0.3832,
+     0.3613
+    ]
+   },
+   {
+    "order": "QEWQE",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.3651917865404097,
+    "clear_s": 227.95503248207567,
+    "hp_left": 815.5561793962851,
+    "per_page": [
+     0.3306,
+     0.3962,
+     0.3687
+    ]
+   },
+   {
+    "order": "QWEQQ",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.36498048335021754,
+    "clear_s": 235.50642787502966,
+    "hp_left": 831.2426669861292,
+    "per_page": [
+     0.3292,
+     0.3946,
+     0.3711
+    ]
+   },
+   {
+    "order": "QEWQW",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.3645765956592372,
+    "clear_s": 232.63020885272888,
+    "hp_left": 834.0871224802082,
+    "per_page": [
+     0.3524,
+     0.3821,
+     0.3592
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.3644153061362038,
+    "clear_s": 225.98232094361938,
+    "hp_left": 792.5981892681035,
+    "per_page": [
+     0.3409,
+     0.3869,
+     0.3655
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.3626640310603238,
+    "clear_s": 231.1626648669022,
+    "hp_left": 823.4336609658267,
+    "per_page": [
+     0.3293,
+     0.3914,
+     0.3673
+    ]
+   },
+   {
+    "order": "QEWQW",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.36207429163803134,
+    "clear_s": 232.26337231947457,
+    "hp_left": 826.3697287102653,
+    "per_page": [
+     0.3285,
+     0.3922,
+     0.3655
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.36112273945812506,
+    "clear_s": 225.60453666177418,
+    "hp_left": 798.1238581525373,
+    "per_page": [
+     0.3344,
+     0.3854,
+     0.3636
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.35965345024185796,
+    "clear_s": 234.95923306925226,
+    "hp_left": 831.0197419535474,
+    "per_page": [
+     0.3548,
+     0.3771,
+     0.3471
+    ]
+   },
+   {
+    "order": "QWEQQ",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.35939607649279487,
+    "clear_s": 239.9786816239034,
+    "hp_left": 835.0143968580616,
+    "per_page": [
+     0.3476,
+     0.3777,
+     0.3529
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.3584008058604973,
+    "clear_s": 231.84156031544345,
+    "hp_left": 800.825176245205,
+    "per_page": [
+     0.3349,
+     0.3905,
+     0.3497
+    ]
+   },
+   {
+    "order": "QEWQE",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.35809340908339077,
+    "clear_s": 222.24342555066437,
+    "hp_left": 775.6571825562718,
+    "per_page": [
+     0.3359,
+     0.3802,
+     0.3582
+    ]
+   },
+   {
+    "order": "QWEQQ",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.35677351862418244,
+    "clear_s": 232.26426538806194,
+    "hp_left": 798.2488613313558,
+    "per_page": [
+     0.3302,
+     0.3837,
+     0.3564
+    ]
+   },
+   {
+    "order": "QEWQW",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.3544311510613198,
+    "clear_s": 226.73162649917438,
+    "hp_left": 785.8224296870699,
+    "per_page": [
+     0.3309,
+     0.3776,
+     0.3547
+    ]
+   },
+   {
+    "order": "QEWQE",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.3535413481413336,
+    "clear_s": 231.6214214265548,
+    "hp_left": 801.0090742737756,
+    "per_page": [
+     0.3327,
+     0.3853,
+     0.3426
+    ]
+   },
+   {
+    "order": "QEWQW",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.35212818018415337,
+    "clear_s": 232.2686436487766,
+    "hp_left": 801.9416889124469,
+    "per_page": [
+     0.3311,
+     0.3842,
+     0.341
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.3442509063062862,
+    "clear_s": 233.98253253766438,
+    "hp_left": 789.1932104832014,
+    "per_page": [
+     0.3177,
+     0.3838,
+     0.3313
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.3442381895663384,
+    "clear_s": 244.7177794072356,
+    "hp_left": 815.758536904536,
+    "per_page": [
+     0.3317,
+     0.3754,
+     0.3257
+    ]
+   },
+   {
+    "order": "QWEQQ",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.34237586989934493,
+    "clear_s": 246.47058357650596,
+    "hp_left": 818.0361658520119,
+    "per_page": [
+     0.3124,
+     0.3809,
+     0.3338
+    ]
+   },
+   {
+    "order": "QEWQE",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.33738414938778655,
+    "clear_s": 238.8922283683903,
+    "hp_left": 789.4681812467775,
+    "per_page": [
+     0.3262,
+     0.3689,
+     0.317
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.3361321239100496,
+    "clear_s": 242.0012561461665,
+    "hp_left": 800.397744054001,
+    "per_page": [
+     0.3272,
+     0.3664,
+     0.3148
+    ]
+   },
+   {
+    "order": "QEWQW",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.3343304845441318,
+    "clear_s": 245.52541829612392,
+    "hp_left": 809.3961679271175,
+    "per_page": [
+     0.3219,
+     0.3654,
+     0.3158
+    ]
+   },
+   {
+    "order": "QWEQQ",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.3292286682454959,
+    "clear_s": 252.63444607389843,
+    "hp_left": 809.601470861558,
+    "per_page": [
+     0.3133,
+     0.355,
+     0.3193
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.31520061166276886,
+    "clear_s": 257.1164753317681,
+    "hp_left": 792.3562898742879,
+    "per_page": [
+     0.3077,
+     0.3416,
+     0.2962
+    ]
+   },
+   {
+    "order": "QWEQQ",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.3102757295973926,
+    "clear_s": 264.6670263706062,
+    "hp_left": 809.7745533346298,
+    "per_page": [
+     0.2984,
+     0.3408,
+     0.2916
+    ]
+   },
+   {
+    "order": "QEWQE",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.30851238499275063,
+    "clear_s": 257.1074475539904,
+    "hp_left": 788.8467980267409,
+    "per_page": [
+     0.3041,
+     0.3354,
+     0.2861
+    ]
+   },
+   {
+    "order": "QEWQW",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.30829698912928244,
+    "clear_s": 257.6484197762123,
+    "hp_left": 792.3239555366117,
+    "per_page": [
+     0.3031,
+     0.3373,
+     0.2845
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.2973505374745076,
+    "clear_s": 260.5164753317665,
+    "hp_left": 776.470905860905,
+    "per_page": [
+     0.2826,
+     0.3387,
+     0.2708
+    ]
+   }
+  ],
+  "order_first_pass": {
+   "QEWQQ": 0.4012,
+   "QEWQE": 0.392,
+   "QEWQW": 0.3903,
+   "QEWWQ": 0.389,
+   "QWEQQ": 0.3884,
+   "QEWEQ": 0.3882,
+   "EQWQQ": 0.3871,
+   "QEWEW": 0.3805,
+   "QWEQE": 0.3794,
+   "QEWEE": 0.379,
+   "EQWWQ": 0.3785,
+   "QEWWE": 0.3766,
+   "QWEEQ": 0.3766,
+   "QEWWW": 0.3762,
+   "EQWQW": 0.3761
+  }
+ },
+ "petrus": {
+  "current": {
+   "order": "EQWQQ",
+   "route": [
+    "buff-fish-s",
+    "fish-se",
+    "fish-s",
+    "fungus-ssw",
+    "buff-fungus-sw",
+    "fungus-wsw",
+    "fungus-w",
+    "ugger-w",
+    "ugger-wnw",
+    "buff-ugger-w"
+   ],
+   "first_camp": "buff-fish-s",
+   "score": 0.3192858361678193,
+   "clear_s": 178.170081373766,
+   "hp_left": 614.3419840185278,
+   "per_page": [
+    0.3272,
+    0.3277,
+    0.3029
+   ]
+  },
+  "best": {
+   "order": "QEWQQ",
+   "route": [
+    "buff-fish-s",
+    "fish-se",
+    "fish-s",
+    "fungus-ssw",
+    "buff-fungus-sw",
+    "fungus-wsw",
+    "fungus-w",
+    "ugger-w",
+    "ugger-wnw",
+    "buff-ugger-w"
+   ],
+   "first_camp": "buff-fish-s",
+   "score": 0.3244348735950377,
+   "clear_s": 188.35758137376197,
+   "hp_left": 671.7013238380792,
+   "per_page": [
+    0.3621,
+    0.3186,
+    0.2927
+   ]
+  },
+  "keep_current": true,
+  "rows": [
+   {
+    "order": "QEWQQ",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.3244348735950377,
+    "clear_s": 188.35758137376197,
+    "hp_left": 671.7013238380792,
+    "per_page": [
+     0.3621,
+     0.3186,
+     0.2927
+    ]
+   },
+   {
+    "order": "EQWQQ",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.3192858361678193,
+    "clear_s": 178.170081373766,
+    "hp_left": 614.3419840185278,
+    "per_page": [
+     0.3272,
+     0.3277,
+     0.3029
+    ]
+   },
+   {
+    "order": "EQWWQ",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.3118352219985901,
+    "clear_s": 177.77147026265507,
+    "hp_left": 615.0468021951559,
+    "per_page": [
+     0.3359,
+     0.3171,
+     0.2825
+    ]
+   },
+   {
+    "order": "QEWEQ",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.3107251664740087,
+    "clear_s": 187.4318869293177,
+    "hp_left": 673.9274545210624,
+    "per_page": [
+     0.3396,
+     0.3175,
+     0.2751
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.30792994198539825,
+    "clear_s": 188.2548035959842,
+    "hp_left": 651.3438619341003,
+    "per_page": [
+     0.3509,
+     0.3093,
+     0.2636
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.27829949033138895,
+    "clear_s": 205.7156347647624,
+    "hp_left": 645.6094458623708,
+    "per_page": [
+     0.2791,
+     0.2915,
+     0.2643
+    ]
+   },
+   {
+    "order": "EQWQQ",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.26619494749615524,
+    "clear_s": 204.5491010557885,
+    "hp_left": 610.6016419351969,
+    "per_page": [
+     0.2958,
+     0.2908,
+     0.212
+    ]
+   },
+   {
+    "order": "EQWQQ",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.25294515217497215,
+    "clear_s": 204.0013382426312,
+    "hp_left": 575.4985191611512,
+    "per_page": [
+     0.2747,
+     0.2594,
+     0.2248
+    ]
+   },
+   {
+    "order": "QEWEQ",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.2517756672132564,
+    "clear_s": 205.69688476476242,
+    "hp_left": 623.3268566960847,
+    "per_page": [
+     0.2567,
+     0.2692,
+     0.2294
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.24423613682205195,
+    "clear_s": 208.10105143142798,
+    "hp_left": 594.6657134218239,
+    "per_page": [
+     0.2361,
+     0.2671,
+     0.2295
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.24234930109490327,
+    "clear_s": 211.8184463908983,
+    "hp_left": 583.5841756868784,
+    "per_page": [
+     0.2511,
+     0.2767,
+     0.1993
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.23789206007195818,
+    "clear_s": 219.82549873468335,
+    "hp_left": 607.6781014899046,
+    "per_page": [
+     0.2685,
+     0.265,
+     0.1801
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.2358599613644146,
+    "clear_s": 208.9132283056604,
+    "hp_left": 543.0782449220021,
+    "per_page": [
+     0.2337,
+     0.2805,
+     0.1933
+    ]
+   },
+   {
+    "order": "EQWQQ",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.23388626700829918,
+    "clear_s": 196.11045052788722,
+    "hp_left": 482.11379424872035,
+    "per_page": [
+     0.2552,
+     0.2625,
+     0.1839
+    ]
+   },
+   {
+    "order": "EQWWQ",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.23280193981497277,
+    "clear_s": 208.2038375230231,
+    "hp_left": 566.8641486204334,
+    "per_page": [
+     0.2581,
+     0.2574,
+     0.1828
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.2302530656994954,
+    "clear_s": 208.52225608343846,
+    "hp_left": 548.3620136838928,
+    "per_page": [
+     0.2431,
+     0.267,
+     0.1807
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.2283280203094643,
+    "clear_s": 206.53999611192944,
+    "hp_left": 514.0793509782766,
+    "per_page": [
+     0.2351,
+     0.2589,
+     0.191
+    ]
+   },
+   {
+    "order": "EQWWQ",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.22802285880211767,
+    "clear_s": 195.96392275010942,
+    "hp_left": 487.8408830614372,
+    "per_page": [
+     0.2544,
+     0.252,
+     0.1777
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.22479213248006336,
+    "clear_s": 206.02332944526302,
+    "hp_left": 523.9312546757452,
+    "per_page": [
+     0.2443,
+     0.2453,
+     0.1847
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.2195342242484913,
+    "clear_s": 228.15822010281227,
+    "hp_left": 598.859848027961,
+    "per_page": [
+     0.2332,
+     0.2393,
+     0.1861
+    ]
+   },
+   {
+    "order": "EQWWQ",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.2184335207021271,
+    "clear_s": 206.385366020408,
+    "hp_left": 523.4415762876775,
+    "per_page": [
+     0.2286,
+     0.2348,
+     0.1919
+    ]
+   },
+   {
+    "order": "EQWQQ",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.21757344502932893,
+    "clear_s": 213.91259015436012,
+    "hp_left": 531.6029717499672,
+    "per_page": [
+     0.2241,
+     0.2367,
+     0.192
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.2170652198760823,
+    "clear_s": 215.65167065872092,
+    "hp_left": 537.9552651250926,
+    "per_page": [
+     0.2287,
+     0.2393,
+     0.1832
+    ]
+   },
+   {
+    "order": "QEWEQ",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.21631539652955487,
+    "clear_s": 211.70921027978736,
+    "hp_left": 562.1146534654945,
+    "per_page": [
+     0.2316,
+     0.2469,
+     0.1705
+    ]
+   },
+   {
+    "order": "QEWEQ",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.21441969087449542,
+    "clear_s": 219.53173092841567,
+    "hp_left": 591.7279274227031,
+    "per_page": [
+     0.2347,
+     0.2385,
+     0.1701
+    ]
+   },
+   {
+    "order": "QEWEQ",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.2130623231623133,
+    "clear_s": 209.42642275010454,
+    "hp_left": 529.1706557272959,
+    "per_page": [
+     0.2198,
+     0.2552,
+     0.1642
+    ]
+   },
+   {
+    "order": "EQWQQ",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.21280037440184316,
+    "clear_s": 195.32471833415534,
+    "hp_left": 426.6067178488872,
+    "per_page": [
+     0.24,
+     0.2416,
+     0.1568
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.20806068340961512,
+    "clear_s": 214.46844639089667,
+    "hp_left": 533.2493533421703,
+    "per_page": [
+     0.2063,
+     0.2495,
+     0.1683
+    ]
+   },
+   {
+    "order": "EQWQQ",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.20800067770315103,
+    "clear_s": 205.39598519211242,
+    "hp_left": 470.63546976506655,
+    "per_page": [
+     0.199,
+     0.2323,
+     0.1928
+    ]
+   },
+   {
+    "order": "EQWWQ",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.20693696619566282,
+    "clear_s": 195.17819055637747,
+    "hp_left": 432.33380666160673,
+    "per_page": [
+     0.2393,
+     0.2311,
+     0.1505
+    ]
+   },
+   {
+    "order": "QEWEQ",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.20597153821381645,
+    "clear_s": 206.85180166748486,
+    "hp_left": 500.378144825486,
+    "per_page": [
+     0.2211,
+     0.2336,
+     0.1633
+    ]
+   },
+   {
+    "order": "EQWQQ",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.19643864783729517,
+    "clear_s": 209.5158797553017,
+    "hp_left": 460.13929530192127,
+    "per_page": [
+     0.1938,
+     0.2448,
+     0.1507
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.1962635288859432,
+    "clear_s": 223.08012836431126,
+    "hp_left": 541.8587138447903,
+    "per_page": [
+     0.2233,
+     0.2213,
+     0.1442
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.19194114651144792,
+    "clear_s": 219.09542065871915,
+    "hp_left": 513.7134948928857,
+    "per_page": [
+     0.1983,
+     0.2202,
+     0.1573
+    ]
+   },
+   {
+    "order": "QEWEQ",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.19021320058879798,
+    "clear_s": 228.29780343614573,
+    "hp_left": 570.3566782632284,
+    "per_page": [
+     0.201,
+     0.2152,
+     0.1544
+    ]
+   },
+   {
+    "order": "QEWEQ",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.18786478886282473,
+    "clear_s": 217.33639288094238,
+    "hp_left": 516.5304225188438,
+    "per_page": [
+     0.1979,
+     0.211,
+     0.1547
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.18702090916491101,
+    "clear_s": 224.4144294033632,
+    "hp_left": 502.175612700567,
+    "per_page": [
+     0.1977,
+     0.2159,
+     0.1474
+    ]
+   },
+   {
+    "order": "EQWWQ",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.18449293146885706,
+    "clear_s": 215.8334234876924,
+    "hp_left": 481.04725147511493,
+    "per_page": [
+     0.1721,
+     0.2143,
+     0.167
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.18312821442676505,
+    "clear_s": 230.44433121392197,
+    "hp_left": 541.7004023943939,
+    "per_page": [
+     0.1826,
+     0.2167,
+     0.15
+    ]
+   },
+   {
+    "order": "EQWWQ",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.17765556909297145,
+    "clear_s": 207.78140185877797,
+    "hp_left": 428.87208398053934,
+    "per_page": [
+     0.1598,
+     0.2097,
+     0.1635
+    ]
+   },
+   {
+    "order": "EQWQQ",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.17236251529124672,
+    "clear_s": 209.66555954761088,
+    "hp_left": 401.3605018185149,
+    "per_page": [
+     0.1839,
+     0.1883,
+     0.145
+    ]
+   },
+   {
+    "order": "QEWEQ",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.1719777585816337,
+    "clear_s": 224.62689379082744,
+    "hp_left": 509.2494028685638,
+    "per_page": [
+     0.1881,
+     0.1975,
+     0.1304
+    ]
+   },
+   {
+    "order": "EQWWQ",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.16722984617104042,
+    "clear_s": 213.9826917211116,
+    "hp_left": 430.2934155688629,
+    "per_page": [
+     0.1671,
+     0.2138,
+     0.1208
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.15199085612797644,
+    "clear_s": 229.67213951732074,
+    "hp_left": 461.42324548336205,
+    "per_page": [
+     0.1606,
+     0.1785,
+     0.1169
+    ]
+   },
+   {
+    "order": "EQWQQ",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.150258090722741,
+    "clear_s": 219.08807609696433,
+    "hp_left": 388.0783553174354,
+    "per_page": [
+     0.1518,
+     0.1849,
+     0.1141
+    ]
+   },
+   {
+    "order": "EQWWQ",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.14723346951351066,
+    "clear_s": 213.1148651031648,
+    "hp_left": 377.1308946209508,
+    "per_page": [
+     0.1534,
+     0.1692,
+     0.1191
+    ]
+   },
+   {
+    "order": "QEWQQ",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.139124901493296,
+    "clear_s": 231.8417525675468,
+    "hp_left": 416.46658754081113,
+    "per_page": [
+     0.1522,
+     0.1706,
+     0.0945
+    ]
+   },
+   {
+    "order": "EQWWQ",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.13062834601290896,
+    "clear_s": 221.98877054140735,
+    "hp_left": 375.01711625316784,
+    "per_page": [
+     0.1326,
+     0.1686,
+     0.0906
+    ]
+   },
+   {
+    "order": "QEWWQ",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.11949507387118223,
+    "clear_s": 234.74244701198973,
+    "hp_left": 403.40514376611947,
+    "per_page": [
+     0.1331,
+     0.1544,
+     0.071
+    ]
+   },
+   {
+    "order": "QEWEQ",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.11361762116423392,
+    "clear_s": 232.65772478976865,
+    "hp_left": 400.352239569648,
+    "per_page": [
+     0.1297,
+     0.1451,
+     0.066
+    ]
+   }
+  ],
+  "order_first_pass": {
+   "QEWQQ": 0.3236,
+   "EQWQQ": 0.315,
+   "EQWWQ": 0.3138,
+   "QEWWQ": 0.3101,
+   "QEWEQ": 0.3086,
+   "EQWQW": 0.3056,
+   "QEWQW": 0.3046,
+   "EWQQQ": 0.3002,
+   "EQWWW": 0.2996,
+   "EQWEQ": 0.2989,
+   "QEWWW": 0.2989,
+   "EWQWQ": 0.2985,
+   "EQWQE": 0.2978,
+   "QEWQE": 0.2967,
+   "QEWEW": 0.2934
+  }
+ },
+ "salous": {
+  "current": {
+   "order": "WQWEW",
+   "route": [
+    "buff-fish-s",
+    "fish-se",
+    "fish-s",
+    "fungus-ssw",
+    "buff-fungus-sw",
+    "fungus-wsw",
+    "fungus-w",
+    "ugger-w",
+    "ugger-wnw",
+    "buff-ugger-w"
+   ],
+   "first_camp": "buff-fish-s",
+   "score": 0.25454917994070075,
+   "clear_s": 204.96467574055282,
+   "hp_left": 494.805159967542,
+   "per_page": [
+    0.2536,
+    0.2649,
+    0.2451
+   ]
+  },
+  "best": {
+   "order": "WQWEW",
+   "route": [
+    "buff-fungus-sw",
+    "fungus-w",
+    "buff-ugger-w",
+    "ugger-wnw",
+    "ugger-w",
+    "fungus-wsw",
+    "fungus-ssw",
+    "fish-s",
+    "buff-fish-s",
+    "fish-se"
+   ],
+   "first_camp": "buff-fungus-sw",
+   "score": 0.2951385492453927,
+   "clear_s": 219.47399893159795,
+   "hp_left": 669.0782284215647,
+   "per_page": [
+    0.3074,
+    0.3291,
+    0.2489
+   ]
+  },
+  "keep_current": false,
+  "rows": [
+   {
+    "order": "WQWEW",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.2951385492453927,
+    "clear_s": 219.47399893159795,
+    "hp_left": 669.0782284215647,
+    "per_page": [
+     0.3074,
+     0.3291,
+     0.2489
+    ]
+   },
+   {
+    "order": "WQWQW",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.2811670008664902,
+    "clear_s": 220.01781125353514,
+    "hp_left": 642.2191897221958,
+    "per_page": [
+     0.2884,
+     0.3322,
+     0.2229
+    ]
+   },
+   {
+    "order": "QWWEW",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.27284238882568496,
+    "clear_s": 228.36266855384778,
+    "hp_left": 632.1938689166445,
+    "per_page": [
+     0.2985,
+     0.3066,
+     0.2134
+    ]
+   },
+   {
+    "order": "QWWEW",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.27283725137017895,
+    "clear_s": 226.19590064099785,
+    "hp_left": 640.4841020113228,
+    "per_page": [
+     0.2871,
+     0.2937,
+     0.2377
+    ]
+   },
+   {
+    "order": "WQWQE",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.2706812371136647,
+    "clear_s": 220.43308903131273,
+    "hp_left": 637.4174928899729,
+    "per_page": [
+     0.2743,
+     0.3224,
+     0.2154
+    ]
+   },
+   {
+    "order": "QWWEE",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.26405224896142837,
+    "clear_s": 228.7557241094032,
+    "hp_left": 632.030418774064,
+    "per_page": [
+     0.2908,
+     0.296,
+     0.2054
+    ]
+   },
+   {
+    "order": "QWWEQ",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.2624304277481357,
+    "clear_s": 228.75850188718096,
+    "hp_left": 631.5605123163241,
+    "per_page": [
+     0.2892,
+     0.2945,
+     0.2035
+    ]
+   },
+   {
+    "order": "QWWEE",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.262405755702737,
+    "clear_s": 231.77917514242313,
+    "hp_left": 657.696292477066,
+    "per_page": [
+     0.2797,
+     0.285,
+     0.2226
+    ]
+   },
+   {
+    "order": "QWWEQ",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.25872411727765693,
+    "clear_s": 231.81806403131202,
+    "hp_left": 652.6890802394796,
+    "per_page": [
+     0.2775,
+     0.2798,
+     0.2189
+    ]
+   },
+   {
+    "order": "WQWEW",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.25454917994070075,
+    "clear_s": 204.96467574055282,
+    "hp_left": 494.805159967542,
+    "per_page": [
+     0.2536,
+     0.2649,
+     0.2451
+    ]
+   },
+   {
+    "order": "WQWQW",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.24082579089191003,
+    "clear_s": 197.9038546630794,
+    "hp_left": 449.6706337509543,
+    "per_page": [
+     0.2421,
+     0.2526,
+     0.2278
+    ]
+   },
+   {
+    "order": "WQWQE",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.2387599979278621,
+    "clear_s": 198.01045188530156,
+    "hp_left": 451.99974907621555,
+    "per_page": [
+     0.2403,
+     0.2508,
+     0.2252
+    ]
+   },
+   {
+    "order": "WQWEW",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.22116306464980742,
+    "clear_s": 238.6980607490308,
+    "hp_left": 562.196816811232,
+    "per_page": [
+     0.2269,
+     0.251,
+     0.1856
+    ]
+   },
+   {
+    "order": "QWWEW",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.21699346047910403,
+    "clear_s": 261.88223319839335,
+    "hp_left": 643.206008608163,
+    "per_page": [
+     0.2247,
+     0.2465,
+     0.1798
+    ]
+   },
+   {
+    "order": "WQWQW",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.21322193688818858,
+    "clear_s": 263.4568104226809,
+    "hp_left": 645.5386695404344,
+    "per_page": [
+     0.214,
+     0.2526,
+     0.173
+    ]
+   },
+   {
+    "order": "QWWEE",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.2096395160495792,
+    "clear_s": 262.10862208728236,
+    "hp_left": 646.957127841734,
+    "per_page": [
+     0.2149,
+     0.2412,
+     0.1728
+    ]
+   },
+   {
+    "order": "QWWEQ",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.2081043459147811,
+    "clear_s": 256.17430589173506,
+    "hp_left": 623.7157384111888,
+    "per_page": [
+     0.2155,
+     0.2361,
+     0.1728
+    ]
+   },
+   {
+    "order": "QWWEW",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.20353802354942854,
+    "clear_s": 236.65908971923818,
+    "hp_left": 510.6115798402431,
+    "per_page": [
+     0.2131,
+     0.2361,
+     0.1614
+    ]
+   },
+   {
+    "order": "WQWQE",
+    "route": [
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-ugger-w",
+    "score": 0.20350393435990052,
+    "clear_s": 268.71830738745876,
+    "hp_left": 661.7282890825105,
+    "per_page": [
+     0.2029,
+     0.2469,
+     0.1607
+    ]
+   },
+   {
+    "order": "QWWEW",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.20108437064951504,
+    "clear_s": 252.02152997669296,
+    "hp_left": 548.1087629397872,
+    "per_page": [
+     0.1963,
+     0.2532,
+     0.1537
+    ]
+   },
+   {
+    "order": "QWWEW",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.19977419658197393,
+    "clear_s": 243.9258987410827,
+    "hp_left": 513.0256758986501,
+    "per_page": [
+     0.201,
+     0.2475,
+     0.1509
+    ]
+   },
+   {
+    "order": "QWWEW",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.1962701802130756,
+    "clear_s": 271.6628839655671,
+    "hp_left": 630.4751776268164,
+    "per_page": [
+     0.1877,
+     0.2421,
+     0.159
+    ]
+   },
+   {
+    "order": "QWWEE",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.1944112701882911,
+    "clear_s": 237.05132618647454,
+    "hp_left": 510.63988545722856,
+    "per_page": [
+     0.2052,
+     0.2306,
+     0.1474
+    ]
+   },
+   {
+    "order": "QWWEQ",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.1927881933742047,
+    "clear_s": 242.03298590435028,
+    "hp_left": 530.1933167051606,
+    "per_page": [
+     0.2036,
+     0.226,
+     0.1488
+    ]
+   },
+   {
+    "order": "QWWEE",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.19209487426020733,
+    "clear_s": 252.47187719891497,
+    "hp_left": 547.6785498296878,
+    "per_page": [
+     0.1884,
+     0.2427,
+     0.1451
+    ]
+   },
+   {
+    "order": "QWWEQ",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.1907727379184391,
+    "clear_s": 252.47187719891497,
+    "hp_left": 547.9376473887854,
+    "per_page": [
+     0.1874,
+     0.2413,
+     0.1437
+    ]
+   },
+   {
+    "order": "QWWEE",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.19070741243202002,
+    "clear_s": 244.32381540774918,
+    "hp_left": 512.1983159584514,
+    "per_page": [
+     0.1928,
+     0.237,
+     0.1423
+    ]
+   },
+   {
+    "order": "QWWEQ",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.18935876557718823,
+    "clear_s": 244.2533292966381,
+    "hp_left": 512.114405125118,
+    "per_page": [
+     0.1917,
+     0.2355,
+     0.1408
+    ]
+   },
+   {
+    "order": "QWWEE",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.1888431646455779,
+    "clear_s": 271.6503839655672,
+    "hp_left": 633.1069421584751,
+    "per_page": [
+     0.1779,
+     0.2366,
+     0.1521
+    ]
+   },
+   {
+    "order": "QWWEQ",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.18567201349359094,
+    "clear_s": 271.6330228544561,
+    "hp_left": 629.138738518539,
+    "per_page": [
+     0.1787,
+     0.2263,
+     0.152
+    ]
+   },
+   {
+    "order": "WQWEW",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.1803711006380937,
+    "clear_s": 257.0746625120781,
+    "hp_left": 533.8207503545904,
+    "per_page": [
+     0.1952,
+     0.213,
+     0.1329
+    ]
+   },
+   {
+    "order": "QWWEW",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.17905849746189983,
+    "clear_s": 278.3516525407162,
+    "hp_left": 614.3558556914141,
+    "per_page": [
+     0.1987,
+     0.2024,
+     0.1361
+    ]
+   },
+   {
+    "order": "WQWEW",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.179056072294143,
+    "clear_s": 262.63067058355733,
+    "hp_left": 535.5264984010082,
+    "per_page": [
+     0.1897,
+     0.2003,
+     0.1472
+    ]
+   },
+   {
+    "order": "WQWEW",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.17551023653077644,
+    "clear_s": 260.2112318607305,
+    "hp_left": 517.2904271684301,
+    "per_page": [
+     0.1884,
+     0.1945,
+     0.1436
+    ]
+   },
+   {
+    "order": "QWWEE",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.17228370664343354,
+    "clear_s": 278.51623587404964,
+    "hp_left": 619.293981226907,
+    "per_page": [
+     0.1906,
+     0.1971,
+     0.1292
+    ]
+   },
+   {
+    "order": "WQWQW",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.16853546967389846,
+    "clear_s": 259.1392407884304,
+    "hp_left": 518.2244072835903,
+    "per_page": [
+     0.179,
+     0.2019,
+     0.1247
+    ]
+   },
+   {
+    "order": "QWWEQ",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.16809300680748915,
+    "clear_s": 278.53498587404965,
+    "hp_left": 612.9504449887145,
+    "per_page": [
+     0.1856,
+     0.1895,
+     0.1291
+    ]
+   },
+   {
+    "order": "WQWEW",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.16485409197124867,
+    "clear_s": 257.4882989632144,
+    "hp_left": 497.0923460553723,
+    "per_page": [
+     0.1545,
+     0.2134,
+     0.1266
+    ]
+   },
+   {
+    "order": "WQWQE",
+    "route": [
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-ssw",
+    "score": 0.1596164580459786,
+    "clear_s": 259.016769278459,
+    "hp_left": 515.173469347932,
+    "per_page": [
+     0.1716,
+     0.19,
+     0.1172
+    ]
+   },
+   {
+    "order": "WQWEW",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.15904419013063434,
+    "clear_s": 263.32191489248913,
+    "hp_left": 505.71860684453765,
+    "per_page": [
+     0.1624,
+     0.2003,
+     0.1144
+    ]
+   },
+   {
+    "order": "WQWQW",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.15605588310735605,
+    "clear_s": 270.1100826114243,
+    "hp_left": 530.6579239935594,
+    "per_page": [
+     0.1426,
+     0.2041,
+     0.1215
+    ]
+   },
+   {
+    "order": "WQWQW",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.15526209831348062,
+    "clear_s": 271.09882647577496,
+    "hp_left": 532.543028731792,
+    "per_page": [
+     0.1347,
+     0.2171,
+     0.114
+    ]
+   },
+   {
+    "order": "WQWQW",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.1530318726975696,
+    "clear_s": 253.33500804489157,
+    "hp_left": 451.2040152394032,
+    "per_page": [
+     0.1685,
+     0.1709,
+     0.1197
+    ]
+   },
+   {
+    "order": "WQWQW",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.15252931387654195,
+    "clear_s": 256.4979589134834,
+    "hp_left": 462.48165392823313,
+    "per_page": [
+     0.176,
+     0.1649,
+     0.1167
+    ]
+   },
+   {
+    "order": "WQWQE",
+    "route": [
+     "fish-se",
+     "buff-fish-s",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-se",
+    "score": 0.1508270869674971,
+    "clear_s": 253.38952193378046,
+    "hp_left": 452.984967034166,
+    "per_page": [
+     0.166,
+     0.1692,
+     0.1173
+    ]
+   },
+   {
+    "order": "WQWQE",
+    "route": [
+     "fish-s",
+     "buff-fish-s",
+     "fish-se",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "fish-s",
+    "score": 0.15033014175476392,
+    "clear_s": 256.5507366912612,
+    "hp_left": 464.26966257214616,
+    "per_page": [
+     0.1736,
+     0.1632,
+     0.1142
+    ]
+   },
+   {
+    "order": "WQWQE",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.14931284265049785,
+    "clear_s": 269.25383261142497,
+    "hp_left": 530.087898877705,
+    "per_page": [
+     0.1353,
+     0.1984,
+     0.1142
+    ]
+   },
+   {
+    "order": "WQWEW",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.1476278271115211,
+    "clear_s": 258.52749221374717,
+    "hp_left": 458.6751207482368,
+    "per_page": [
+     0.148,
+     0.192,
+     0.1029
+    ]
+   },
+   {
+    "order": "WQWQE",
+    "route": [
+     "ugger-wnw",
+     "buff-ugger-w",
+     "ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-wnw",
+    "score": 0.14701317083289786,
+    "clear_s": 275.90168789924843,
+    "hp_left": 550.4994439293979,
+    "per_page": [
+     0.128,
+     0.2114,
+     0.1017
+    ]
+   },
+   {
+    "order": "QWWEW",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.14351159488361467,
+    "clear_s": 276.2467315093799,
+    "hp_left": 518.2353561731674,
+    "per_page": [
+     0.1265,
+     0.2003,
+     0.1038
+    ]
+   },
+   {
+    "order": "WQWQW",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.14079433710657693,
+    "clear_s": 270.3456150254976,
+    "hp_left": 493.89111555640187,
+    "per_page": [
+     0.1245,
+     0.1961,
+     0.1018
+    ]
+   },
+   {
+    "order": "QWWEE",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.1371034845548223,
+    "clear_s": 276.35749539826884,
+    "hp_left": 523.8674756472064,
+    "per_page": [
+     0.1194,
+     0.1947,
+     0.0972
+    ]
+   },
+   {
+    "order": "WQWQE",
+    "route": [
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-w",
+    "score": 0.1318610036307009,
+    "clear_s": 276.248310348016,
+    "hp_left": 514.4847724271355,
+    "per_page": [
+     0.113,
+     0.1906,
+     0.092
+    ]
+   },
+   {
+    "order": "QWWEQ",
+    "route": [
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "fungus-wsw",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "ugger-w",
+    "score": 0.13151422352843425,
+    "clear_s": 276.51881085839995,
+    "hp_left": 514.6433140201782,
+    "per_page": [
+     0.1145,
+     0.1854,
+     0.0947
+    ]
+   },
+   {
+    "order": "WQWEW",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.13097014837231916,
+    "clear_s": 294.38320370316956,
+    "hp_left": 558.7140538888918,
+    "per_page": [
+     0.1393,
+     0.1737,
+     0.08
+    ]
+   },
+   {
+    "order": "WQWQW",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.12352240658234243,
+    "clear_s": 295.46827314761344,
+    "hp_left": 550.093520191607,
+    "per_page": [
+     0.1146,
+     0.1735,
+     0.0825
+    ]
+   },
+   {
+    "order": "QWWEW",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.12239141612598271,
+    "clear_s": 272.5493591015613,
+    "hp_left": 451.60981466566255,
+    "per_page": [
+     0.121,
+     0.1683,
+     0.0779
+    ]
+   },
+   {
+    "order": "WQWQE",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.1184349802768987,
+    "clear_s": 295.04709259205833,
+    "hp_left": 555.3264395809521,
+    "per_page": [
+     0.1102,
+     0.1681,
+     0.077
+    ]
+   },
+   {
+    "order": "QWWEE",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.11576091569799464,
+    "clear_s": 273.0326924348944,
+    "hp_left": 458.16104496400663,
+    "per_page": [
+     0.1139,
+     0.1622,
+     0.0712
+    ]
+   },
+   {
+    "order": "QWWEQ",
+    "route": [
+     "fungus-wsw",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w",
+     "fungus-w",
+     "buff-fungus-sw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "fungus-wsw",
+    "score": 0.1095373910016682,
+    "clear_s": 273.4299146571164,
+    "hp_left": 448.28913879526607,
+    "per_page": [
+     0.1031,
+     0.1578,
+     0.0678
+    ]
+   }
+  ],
+  "order_first_pass": {
+   "QWWEW": 0.2575,
+   "QWWEE": 0.2543,
+   "WQWQW": 0.2542,
+   "QWWEQ": 0.2525,
+   "WQWQE": 0.2517,
+   "WQWEW": 0.2488,
+   "QWWQW": 0.2461,
+   "WQWEE": 0.2455,
+   "WQWEQ": 0.2439,
+   "QWWQE": 0.2436,
+   "QWEWW": 0.2381,
+   "QWEWE": 0.2346,
+   "QWEWQ": 0.2331,
+   "WQEWW": 0.2317,
+   "WQQWW": 0.2303
+  }
+ }
+}

@@ -16,7 +16,11 @@
 - **Re-run with Vanquish + Resilience start + suggested builds (results/three_loadouts.log/json):** his built pages vs best: Warden .246 vs .253 (tie; Armor 9-10 versions lead by a hair), Ravager .249 vs .258 (tie), Adventurer .190 vs .217 (tie by the 0.04 rule, but Petrus .173 vs .230). Told him: keep Warden + Ravager; on Adventurer swap the 6 Armor sparks in the multi-colour sockets to green Power (same stones; Armor 2, LD 4, Power 7.2). 2 Draining stones still in every top page.
 - Vanquish rule now Muzzy's (2026-12-19): big camps only (buff, money pigs, Parasite), biggest creature (knob vanquish_camp_types). Re-scored: Warden his .244 vs .246, Ravager .248 vs .259, Adventurer .189 vs .218 (Power-spark swap page). Same advice. Asked: does he take the money pigs in his first clear? (route has none.)
 - Money pigs (Muzzy 2026-12-19): NOT in the first clear (too tough without a leash, which is unlikely); taken after the first clear + gank. The sim's 10-camp route is right as is.
-- Next: each shaper's own ability order + route check (all use Basko's route); later, the money pigs after the gank (second loop).
+- **Own route + order (2026-12-19, tools/route_order.py -> results/route_order.json/.log)**, his 3 built pages, Resilience start, Vanquish on big camps; 126 orders, then top 5 x 10 first camps at 3 steps:
+  - Basko: keep QEWQQ from the fish buff (already best, .405).
+  - Petrus: keep EQWQQ from the fish buff (.319); QEWQQ .324 is a tie (+60 Health, 10 s slower).
+  - Salous: CHANGE to start at the fungus (Haste) buff: fungus buff, fungus-w, ugger buff, 2 ugger, 2 fungus, fish-s, fish buff, fish-se. Order WQWEW kept. .295 vs .255 (+0.040, at the tie line, but better on all 3 pages; 669 vs 495 Health left, 14 s slower). three_loadouts.py still uses Basko's route for all; switch Salous's base route if pages are searched again.
+- (done) Next: each shaper's own ability order + route check (all use Basko's route); later, the money pigs after the gank (second loop).
 - (old) Next: Muzzy builds them in game and sends "Loadout Statistics" screenshots to check; then each shaper's own items.
 
 

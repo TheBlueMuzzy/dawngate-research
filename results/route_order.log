@@ -1,0 +1,36 @@
+basko: references
+  orders tried 126; top [('QEWQQ', 0.401), ('QEWQE', 0.392), ('QEWQW', 0.39), ('QEWWQ', 0.389), ('QWEQQ', 0.388)]
+  current QEWQQ from buff-fish-s: 0.405 (clear 196s, hp 804)
+   QEWQQ from buff-fish-s     0.405 clear 196s hp 804 pages [0.4235, 0.3993, 0.3916]
+   QEWWQ from buff-fish-s     0.397 clear 198s hp 807 pages [0.4003, 0.4092, 0.3826]
+   QEWQE from buff-fish-s     0.397 clear 197s hp 797 pages [0.4177, 0.3931, 0.379]
+   QEWQW from buff-fish-s     0.395 clear 197s hp 796 pages [0.4125, 0.3933, 0.379]
+   QWEQQ from buff-fish-s     0.389 clear 209s hp 815 pages [0.3944, 0.3951, 0.3765]
+   QEWQQ from buff-fungus-sw  0.387 clear 224s hp 841 pages [0.376, 0.4019, 0.3842]
+   QEWQQ from fish-se         0.384 clear 209s hp 801 pages [0.3948, 0.3898, 0.3665]
+   QEWWQ from fish-se         0.383 clear 210s hp 818 pages [0.3927, 0.391, 0.3644]
+  -> keep current (tie)
+petrus: references
+  orders tried 126; top [('QEWQQ', 0.324), ('EQWQQ', 0.315), ('EQWWQ', 0.314), ('QEWWQ', 0.31), ('QEWEQ', 0.309)]
+  current EQWQQ from buff-fish-s: 0.319 (clear 178s, hp 614)
+   QEWQQ from buff-fish-s     0.324 clear 188s hp 672 pages [0.3621, 0.3186, 0.2927]
+   EQWQQ from buff-fish-s     0.319 clear 178s hp 614 pages [0.3272, 0.3277, 0.3029]
+   EQWWQ from buff-fish-s     0.312 clear 178s hp 615 pages [0.3359, 0.3171, 0.2825]
+   QEWEQ from buff-fish-s     0.311 clear 187s hp 674 pages [0.3396, 0.3175, 0.2751]
+   QEWWQ from buff-fish-s     0.308 clear 188s hp 651 pages [0.3509, 0.3093, 0.2636]
+   QEWQQ from buff-ugger-w    0.278 clear 206s hp 646 pages [0.2791, 0.2915, 0.2643]
+   EQWQQ from buff-fungus-sw  0.266 clear 205s hp 611 pages [0.2958, 0.2908, 0.212]
+   EQWQQ from buff-ugger-w    0.253 clear 204s hp 575 pages [0.2747, 0.2594, 0.2248]
+  -> keep current (tie)
+salous: references
+  orders tried 126; top [('QWWEW', 0.257), ('QWWEE', 0.254), ('WQWQW', 0.254), ('QWWEQ', 0.252), ('WQWQE', 0.252), ('WQWEW', 0.249)]
+  current WQWEW from buff-fish-s: 0.255 (clear 205s, hp 495)
+   WQWEW from buff-fungus-sw  0.295 clear 219s hp 669 pages [0.3074, 0.3291, 0.2489]
+   WQWQW from buff-fungus-sw  0.281 clear 220s hp 642 pages [0.2884, 0.3322, 0.2229]
+   QWWEW from buff-fish-s     0.273 clear 228s hp 632 pages [0.2985, 0.3066, 0.2134]
+   QWWEW from buff-fungus-sw  0.273 clear 226s hp 640 pages [0.2871, 0.2937, 0.2377]
+   WQWQE from buff-fungus-sw  0.271 clear 220s hp 637 pages [0.2743, 0.3224, 0.2154]
+   QWWEE from buff-fish-s     0.264 clear 229s hp 632 pages [0.2908, 0.296, 0.2054]
+   QWWEQ from buff-fish-s     0.262 clear 229s hp 632 pages [0.2892, 0.2945, 0.2035]
+   QWWEE from buff-fungus-sw  0.262 clear 232s hp 658 pages [0.2797, 0.285, 0.2226]
+  -> CHANGE to WQWEW from buff-fungus-sw
