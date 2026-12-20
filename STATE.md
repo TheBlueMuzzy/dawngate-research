@@ -91,6 +91,7 @@
 2. Which shaper after Basko. Claude's pick: his next favourite jungler.
 
 ## Decided by Muzzy (2026-12-19)
+- Wording (2026-12-20): call creature/minion kills "Farm" in reports, never "kills" (kills = enemy shapers). The sim's "kills"/"creature_kills" are jungle creatures only (no lane minions).
 - **No team-fight simulator.** Too many unknowns (every shaper's items and choices). Don't propose it again unless he asks.
 - Petrus **cannot** basic-attack while spinning (E): `petrus_e_can_attack=False` is confirmed, not a guess.
 - Bruisers are judged mostly on mid game (power curve B); see data/muzzy_strategy.md.
