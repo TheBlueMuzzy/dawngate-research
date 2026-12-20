@@ -1,0 +1,15 @@
+{
+  "note": "The game's own suggested builds (OpenDawngate wiki, read from the 2014 game files; the wiki calls the shaper link 'approximate'). Start = Resilience + 3 Vitality Potions (380 + 3 x 40 = 500 = starting vim, server code startingGold 500). Muzzy (2026-12-19): the game suggests Resilience + 3 potions; a Hunger start felt weak in play. Sim builds: start; mid (level 8) = start + first core item; core (level 11) = first two core items; full (level 16) = 3 core + 2 offensive + 1 defensive.",
+  "sources": [
+    "https://opendawngate.com/wiki/shapers/basko",
+    "https://opendawngate.com/wiki/shapers/petrus",
+    "https://opendawngate.com/wiki/shapers/salous",
+    "https://github.com/Aisoga/OpenDawngateServer"
+  ],
+  "start": {"items": ["Resilience"], "consumables": ["Vitality Potion", "Vitality Potion", "Vitality Potion"]},
+  "shapers": {
+    "basko": {"core": ["Glory", "Rebirth", "Subjugation"], "offensive": ["Adamance", "Betrayal"], "defensive": ["Faith", "Defiance"]},
+    "petrus": {"core": ["Adamance", "Stability", "Subjugation"], "offensive": ["Preservation", "Judgement"], "defensive": ["Passion", "Faith"]},
+    "salous": {"core": ["Vengeance", "Passion", "Betrayal"], "offensive": ["Ambition", "Adamance"], "defensive": ["Preservation", "Retribution"]}
+  }
+}

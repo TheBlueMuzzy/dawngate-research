@@ -15,7 +15,9 @@ For each passive:
      plus late (levels 11 + 16) for show.
   3. Winner = best average over the three shapers of (early + mid) / 2.
 Writes results/three_loadouts.json and results/loadout_<passive>.png.
-Items: Basko's builds and route for all three (no per-shaper items yet).
+Items: the game's suggested start (Resilience + 3 potions) and each
+shaper's suggested build (data/suggested_builds.json); Vanquish on
+(knobs vanquish_*); Basko's route for all three.
 """
 import json
 import os
@@ -44,19 +46,31 @@ PASSIVES = ("warden", "ravager", "adventurer")
 TOP = 8
 MID_CHECK = {"level": 8, "build": "mid", "game_time_s": 600, "creature_kills": 75}
 # Muzzy's own pages (in-game totals) as yardsticks, no placements.
+# (His pages as built 2026-12-19 from the first run of this script.)
 HIS = {
-    "warden": ("his page 4 Warden AR/Pwr/Drain", {"Armor": 11.3, "Lifedrain_pct": 4.0, "Power": 2.4}),
-    "ravager": ("his page 2 Rav Drain,Regen,HP,PWR",
-                {"Lifedrain_pct": 4.0, "HealthRegen_per5": 3.0, "Power": 4.4, "Health": 10.6}),
-    "adventurer": ("his page 6 AdvRav", {"Armor": 11.3, "Power": 4.0, "Health": 10.6}),
+    "warden": ("his built Warden page", {"Health": 34.5, "Lifedrain_pct": 4.0, "Power": 4.4}),
+    "ravager": ("his built Ravager page", {"Armor": 5.8, "Health": 27.8, "Lifedrain_pct": 4.0, "Power": 4.0}),
+    "adventurer": ("his built Adventurer page", {"Armor": 8.0, "Lifedrain_pct": 4.0, "Power": 4.8}),
 }
+
+
+def suggested():
+    """The game's suggested start + per-shaper builds (data/suggested_builds.json)."""
+    with open(os.path.join(gamedata.ROOT, "data", "suggested_builds.json"), encoding="utf-8") as f:
+        S = json.load(f)
+    builds = {}
+    for sh, b in S["shapers"].items():
+        start = list(S["start"]["items"])
+        builds[sh] = {"start": start, "mid": start + b["core"][:1], "core": b["core"][:2],
+                      "full": b["core"] + b["offensive"] + b["defensive"][:1]}
+    return S["start"], builds
 
 
 def bases():
     with open(os.path.join(RESULTS, "basko_results.json"), encoding="utf-8") as f:
         R = json.load(f)
-    st = R["start_chosen"]
-    return {sh: {"page": {}, "passive": None, "items": st["items"], "consumables": st["consumables"],
+    st, _ = suggested()
+    return {sh: {"page": {}, "passive": None, "items": list(st["items"]), "consumables": list(st["consumables"]),
                  "order": o, "route": R["route"]["camps"], "shaper": sh} for sh, o in ORD.items()}
 
 
@@ -102,7 +116,7 @@ def mid_late(B, pages, builds):
     for sh, base in B.items():
         d = {}
         for chk in checks:
-            items = builds[chk["build"]]
+            items = builds[sh][chk["build"]]
             empty = dict(base, items=items, consumables=[], page={}, passive=())
             for var, hpm in (("even", 1.0), ("tank", 2.0)):
                 c = dict(chk, hp_mult=hpm)
@@ -130,15 +144,14 @@ def main():
         cands = search(B, R)
         with open(CACHE, "wb") as f:
             pickle.dump(cands, f)
-    with open(os.path.join(RESULTS, "muzzy_page_v2_and_late_game.json"), encoding="utf-8") as f:
-        builds = dict(json.load(f)["builds"])
-    builds["mid"] = list(builds["start"]) + [builds["core"][0]]
+    _, builds = suggested()
 
-    out = {"items_note": "Basko's builds and route for all three shapers", "orders": ORD}
+    out = {"items_note": "Game's suggested start (Resilience + 3 potions) and each shaper's suggested build; "
+                         "Basko's route; Vanquish on", "orders": ORD, "builds": builds}
     for pas in PASSIVES:
         pool = cands[pas]
         entries = [(pg["totals"], tuple(pg["passive"])) for pg in pool]
-        entries.append((HIS[pas][1], (pas, "ravager") if pas == "adventurer" else (pas,)))
+        entries.append((HIS[pas][1], (pas,)))
         names = [f"cand {i + 1} ({pg['found_for']})" for i, pg in enumerate(pool)] + [HIS[pas][0]]
         print(f"{pas}: scoring {len(entries)} pages", flush=True)
         early = {sh: score([dict(B[sh], page=t, passive=p) for t, p in entries], R[sh]) for sh in ORD}

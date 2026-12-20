@@ -8,6 +8,11 @@
 - Every page's core: 2 Draining (LD 4). Health beat Armor as filler on Warden/Ravager by a hair (ties).
 - Muzzy built them (2026-12-19). Adventurer exact. Warden: 2 Warden "any" sockets got green Penetration sparks (Power 3.6 + Pen 0.6 instead of Power 4.4) -> told him to swap to Power. Ravager: he filled the empty half-cell (2 Health squares w/ Health sparks + Armor stone): Armor 5.8, Health 27.8, LD 4, Power 4 -> avg e+mid .235 vs .236, tie, keep his (tools/check_ravager_variant.py).
 - Lifedrain worth: 4% heals ~460-635 Health over the clear (about 15,000 damage dealt). Ravager page without the Draining stones: Health left after the clear Basko 847 -> 442, Petrus 349 -> -109 (dies / must back), Salous 764 -> 154.
+- **2026-12-19 later: Muzzy challenged the sim's basics.** Checked: Power scaling, attack speed, creature stats, ability unlock by level from camp XP, fixed 10-camp route, Lifedrain (all damage; area x0.33) are all modelled. MISSING were: Vanquish and the real start. Done:
+  - Vanquish added (sim.Engine.vanquish, knobs vanquish_*): 300 + 30 x level true damage, 75 s cd, at camp start on the biggest creature; no Lifedrain/Hunter bonus/procs (assumed). Test tools/tests/test_vanquish.py. Saves ~13-15 s and ~250-300 Health per clear.
+  - data/suggested_builds.json: game's suggested start Resilience + 3 potions (= 500 vim) and each shaper's suggested build (OpenDawngate wiki). Muzzy: Hunger start felt weak in play.
+  - three_loadouts.py now uses those (re-run in flight). His built pages are the yardsticks.
+  - Known: run_clear "lowest_hp" is a wrong report field (unused in scores). run_clear returns no dealt_by when he dies.
 - Next: Muzzy builds them in game and sends "Loadout Statistics" screenshots to check; then each shaper's own items.
 
 

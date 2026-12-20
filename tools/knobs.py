@@ -62,6 +62,13 @@ KNOBS = {
     # Channel time is not in the data (guess); the fountain "regains all
     # health in about 5 s" (map data).
     "recall_channel_s": 8.0,
+    # Vanquish spell (smite): opendawngate.com/wiki/spells/vanquish and the
+    # OpenDawngate server code: 300 + 30 x level true damage, 75 s cooldown,
+    # creatures only. Used at the start of a camp on its biggest creature.
+    "vanquish": True,
+    "vanquish_base": 300.0,
+    "vanquish_per_level": 30.0,
+    "vanquish_cooldown_s": 75.0,
     "fountain_heal_s": 5.0,
     # Seconds of walking before Outrider's +10% speed is back.
     "outrider_refresh_s": 5.0,

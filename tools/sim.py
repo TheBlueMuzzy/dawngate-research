@@ -171,6 +171,8 @@ class Engine:
         self.aftermath_ready = 0.0
         self.hellfire_count = 0
         self.leech_ready = 0.0
+        self.vanq_ready = 0.0           # Vanquish spell cooldown
+        self.vanq_dmg = 0.0
         self.potion_until, self.potions = -1.0, setup.get("consumables", []).count("Vitality Potion")
         self.moxie_until = self.prowess_until = -1.0
         self.flasks_pending = [c for c in setup.get("consumables", []) if c.startswith("Flask")]
@@ -726,6 +728,30 @@ class Engine:
         return None
 
     # ------------------------------------------------------------ rewards
+    def vanquish(self, enemies):
+        """Vanquish (spell, opendawngate.com/wiki/spells/vanquish): 300 + 30 x
+        level true damage to one creature, 75 s cooldown. Used when ready at
+        the start of a camp on the creature with the most Health (knobs
+        vanquish_*). Assumed: no Lifedrain, no Hunter bonus, no item procs."""
+        if not KNOBS["vanquish"] or self.t < self.vanq_ready:
+            return 0.0
+        alive = [e for e in enemies if e.alive]
+        if not alive:
+            return 0.0
+        tgt = max(alive, key=lambda e: e.hp)
+        dmg = min(tgt.hp, KNOBS["vanquish_base"] + KNOBS["vanquish_per_level"] * self.level)
+        tgt.hp -= dmg
+        if not tgt.aggro:
+            tgt.aggro = True
+            tgt.next_swing = self.t + KNOBS["creature_first_swing_s"]
+        self.dmg_dealt += dmg
+        self.vanq_dmg += dmg
+        self.dealt_by["spell"] = self.dealt_by.get("spell", 0.0) + dmg
+        self.vanq_ready = self.t + KNOBS["vanquish_cooldown_s"]
+        if tgt.hp <= 0 and tgt.alive:
+            self.kill(tgt)
+        return dmg
+
     def kill(self, e):
         e.alive = False
         e.hp = 0
@@ -1476,6 +1502,7 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False):
             for _ in range(cr["count"]):
                 enemies.append(make_creature(cr["creature_id"], e.t))
         t0 = e.t
+        e.vanquish(enemies)
         return t0, e.fight(enemies, no_death=not recall)
 
     for c in camps:
