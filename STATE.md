@@ -57,7 +57,10 @@
 - Bruisers are judged mostly on mid game (power curve B); see data/muzzy_strategy.md.
 - His favourite shapers list comes later, once the sim testing is solid.
 
+- His saved pages now (2026-12-19): 1 Warden HP,PWR · 2 AdvHop · 4 Warden AR,Pwr,Drain · 5 RavHop · 6 AdvRav. **Page 3 (Lifesteal) was deleted**; the Brawler/Warden/Haste page was replaced by Warden HP,PWR. Lifesteal was Petrus's best page and Salous's best early+mid; asked him whether to bring it back.
+
 ## Gaps
+- Shared-engine swing-timer drift (creature next swing counted from the slice, not the due time): tried a fix 2026-12-19; it made the recommended Basko page swing 0.044 at the 0.0125 step, so it was rejected (kept in `git stash`, "rejected: creature swing-timer drift fix"). Treat early-score gaps under 0.04 as ties for all shapers.
 - Fixed 2026-12-19: Petrus's early score swung with the time step (Lifesteal 0.385 / 0.386 / 0.305). True cause: he started the spin a split second before W came back, so W waited 3 s and every cooldown after shifted (one camp 10 s → 14 s); and rounding made Life Leech skip some spin ticks at some steps (~10 Health a camp). Both fixed (sim.PetrusEngine.spin_now, spin_tick).
 - Left: Petrus page 1 (Brawler/Warden) early 0.032 / -0.005 / -0.003 (spread 0.037). Not his AI: fights last the same at every step; at the 0.05 step creatures swing a little later each time (the shared engine restarts the swing timer from the step), so a camp's last swing sometimes misses (~30 Health, 3 camps). Same cause as Salous page 7 (0.031). Fixing it means changing the shared engine, which changes Basko's numbers too — a separate decision. Gaps under 0.04 in early scores are ties.
 - Where the tall grass is (knob 25%).
