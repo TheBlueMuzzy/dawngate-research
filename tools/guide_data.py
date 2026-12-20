@@ -1,0 +1,71 @@
+"""Data for the shaper guide page (guide/index.html): map routes in image
+pixels, camps, per-shaper order, items. Writes guide/data.json."""
+import json
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import terrain  # noqa: E402
+import sim  # noqa: E402
+import basko as bk  # noqa: E402
+import gamedata  # noqa: E402
+
+ROOT = gamedata.ROOT
+RO = json.load(open(os.path.join(ROOT, "results", "route_order.json"), encoding="utf-8"))
+pts = terrain.named_points()
+md = json.load(open(terrain.MAPDATA, encoding="utf-8"))
+
+
+def px(pid):
+    return terrain.to_px(*pts[pid])
+
+
+camps = []
+for p in md["places"]:
+    if p["kind"] == "camp":
+        cx, cy = terrain.to_px(p["x"], p["y"])
+        camps.append({"id": p["id"], "x": cx, "y": cy, "name": p.get("name", p["id"])})
+routes = {"basko": RO["basko"]["current"]["route"], "petrus": RO["petrus"]["current"]["route"],
+          "salous": RO["salous"]["best"]["route"]}
+orders = {"basko": "QEWQQ", "petrus": "EQWQQ", "salous": "WQWEW"}
+out = {"image_size": terrain.size(), "camps": camps, "shapers": {}}
+for sh, route in routes.items():
+    stops = [sim.FOUNTAIN_ID] + route
+    lane, _ = sim.nearest_lane(route[-1])
+    stops.append(lane)
+    legs = []
+    for a, b in zip(stops, stops[1:]):
+        path, m = terrain.path_px(pts[a], pts[b])
+        legs.append({"from": a, "to": b, "m": round(m), "pts": path[::4] + [path[-1]]})
+    seq = []
+    for lvl in range(1, 19):
+        r0, r1 = bk.ranks_at(orders[sh], lvl - 1), bk.ranks_at(orders[sh], lvl)
+        seq.append(next(a for a in "QWER" if r1[a] > r0[a]))
+    out["shapers"][sh] = {"route": route, "lane": lane, "legs": legs,
+                          "stops": [{"id": s, "x": px(s)[0], "y": px(s)[1]} for s in stops],
+                          "levels": seq}
+json.dump(out, open(os.path.join(ROOT, "guide", "data.json"), "w", encoding="utf-8"), default=int)
+for sh, d in out["shapers"].items():
+    print(sh, d["lane"], "".join(d["levels"]), [l["m"] for l in d["legs"]])
+
+# items and ability names for the page
+db = {i["name"]: i for i in json.load(open(os.path.join(ROOT, "data", "items.json"), encoding="utf-8"))}
+S = json.load(open(os.path.join(ROOT, "data", "suggested_builds.json"), encoding="utf-8"))
+names = set(S["start"]["items"]) | {"Vitality Potion", "Life", "Pride", "Form"}
+for b in S["shapers"].values():
+    for k in ("core", "offensive", "defensive"):
+        names |= set(b[k])
+out["items"] = {n: {"cost": db[n]["cost_total"], "stats": db[n]["stats"],
+                    "from": db[n]["builds_from"],
+                    "passives": [p["name"] for p in db[n].get("passives", [])]} for n in sorted(names)}
+out["builds"] = S
+abil = {}
+for f in ("shapers_A-K.json", "shapers_L-Z.json"):
+    D = json.load(open(os.path.join(ROOT, "data", f), encoding="utf-8"))
+    L = D if isinstance(D, list) else D.get("shapers", list(D.values()))
+    for s in L:
+        if isinstance(s, dict) and s.get("name", "").lower() in out["shapers"]:
+            abil[s["name"].lower()] = {a["slot"].upper(): a["name"] for a in s["abilities"]}
+for sh in out["shapers"]:
+    out["shapers"][sh]["abilities"] = abil[sh]
+json.dump(out, open(os.path.join(ROOT, "guide", "data.json"), "w", encoding="utf-8"), default=int)
+print(abil)
