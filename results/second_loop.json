@@ -1,0 +1,1135 @@
+{
+ "basko | his built Warden page": {
+  "t": 607.1882870542693,
+  "level": 8,
+  "xp": 104.0,
+  "kills": 63,
+  "vim_from_kills": 1982.5500000000004,
+  "vim_loop2_kills": 1075.5500000000004,
+  "vim_total": 3494.5304784237824,
+  "items": [
+   "Resilience",
+   "Life"
+  ],
+  "hp": 1121.5475324170316,
+  "max_hp": 1188.5,
+  "camps_loop2": 11,
+  "recalls_loop2": 1,
+  "first_clear_recalls": 0,
+  "log": [
+   {
+    "what": "first clear",
+    "end": 280.8713639774938,
+    "level": 5
+   },
+   {
+    "what": "recall + shop",
+    "t": 323,
+    "items": [
+     "Resilience",
+     "Life"
+    ],
+    "vim_left": 1065
+   },
+   {
+    "what": "fish-s",
+    "start": 323,
+    "end": 358,
+    "hp": 958,
+    "level": 5
+   },
+   {
+    "what": "fish-se",
+    "start": 358,
+    "end": 378,
+    "hp": 950,
+    "level": 5
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 378,
+    "end": 404,
+    "hp": 1034,
+    "level": 6
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 404,
+    "end": 422,
+    "hp": 1027,
+    "level": 6
+   },
+   {
+    "what": "fungus-w",
+    "start": 422,
+    "end": 442,
+    "hp": 973,
+    "level": 6
+   },
+   {
+    "what": "ugger-w",
+    "start": 442,
+    "end": 467,
+    "hp": 981,
+    "level": 6
+   },
+   {
+    "what": "ugger-wnw",
+    "start": 467,
+    "end": 493,
+    "hp": 977,
+    "level": 6
+   },
+   {
+    "what": "boar-nw",
+    "start": 493,
+    "end": 522,
+    "hp": 860,
+    "level": 7
+   },
+   {
+    "what": "buff-fungus-sw",
+    "start": 522,
+    "end": 566,
+    "hp": 1011,
+    "level": 7
+   },
+   {
+    "what": "fish-s",
+    "start": 566,
+    "end": 587,
+    "hp": 1112,
+    "level": 7
+   },
+   {
+    "what": "buff-fish-s",
+    "start": 587,
+    "end": 607,
+    "hp": 1122,
+    "level": 8
+   }
+  ]
+ },
+ "basko | his built Ravager page": {
+  "t": 604.473042307559,
+  "level": 8,
+  "xp": 293.0,
+  "kills": 66,
+  "vim_from_kills": 2065.3500000000004,
+  "vim_loop2_kills": 1158.3500000000004,
+  "vim_total": 3572.805070512599,
+  "items": [
+   "Resilience",
+   "Life"
+  ],
+  "hp": 1181.8,
+  "max_hp": 1181.8,
+  "camps_loop2": 12,
+  "recalls_loop2": 1,
+  "first_clear_recalls": 0,
+  "log": [
+   {
+    "what": "first clear",
+    "end": 275.36601153847437,
+    "level": 5
+   },
+   {
+    "what": "recall + shop",
+    "t": 317,
+    "items": [
+     "Resilience",
+     "Life"
+    ],
+    "vim_left": 1055
+   },
+   {
+    "what": "fish-s",
+    "start": 317,
+    "end": 353,
+    "hp": 950,
+    "level": 5
+   },
+   {
+    "what": "fish-se",
+    "start": 353,
+    "end": 373,
+    "hp": 949,
+    "level": 5
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 373,
+    "end": 398,
+    "hp": 1020,
+    "level": 6
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 398,
+    "end": 416,
+    "hp": 1023,
+    "level": 6
+   },
+   {
+    "what": "fungus-w",
+    "start": 416,
+    "end": 434,
+    "hp": 1008,
+    "level": 6
+   },
+   {
+    "what": "ugger-w",
+    "start": 434,
+    "end": 459,
+    "hp": 953,
+    "level": 6
+   },
+   {
+    "what": "ugger-wnw",
+    "start": 459,
+    "end": 484,
+    "hp": 923,
+    "level": 6
+   },
+   {
+    "what": "boar-nw",
+    "start": 484,
+    "end": 510,
+    "hp": 1017,
+    "level": 7
+   },
+   {
+    "what": "buff-fungus-sw",
+    "start": 510,
+    "end": 552,
+    "hp": 1029,
+    "level": 7
+   },
+   {
+    "what": "fish-s",
+    "start": 552,
+    "end": 572,
+    "hp": 1102,
+    "level": 7
+   },
+   {
+    "what": "buff-fish-s",
+    "start": 572,
+    "end": 592,
+    "hp": 1124,
+    "level": 8
+   },
+   {
+    "what": "fish-se",
+    "start": 592,
+    "end": 604,
+    "hp": 1182,
+    "level": 8
+   }
+  ]
+ },
+ "basko | his built Adventurer page (Power sparks)": {
+  "t": 602.9703846152504,
+  "level": 8,
+  "xp": 285.0,
+  "kills": 66,
+  "vim_from_kills": 2063.65,
+  "vim_loop2_kills": 1156.65,
+  "vim_total": 3568.6006410254176,
+  "items": [
+   "Resilience",
+   "Life"
+  ],
+  "hp": 1154.0,
+  "max_hp": 1154.0,
+  "camps_loop2": 12,
+  "recalls_loop2": 1,
+  "first_clear_recalls": 0,
+  "log": [
+   {
+    "what": "first clear",
+    "end": 274.82942307693645,
+    "level": 5
+   },
+   {
+    "what": "recall + shop",
+    "t": 316,
+    "items": [
+     "Resilience",
+     "Life"
+    ],
+    "vim_left": 1054
+   },
+   {
+    "what": "fish-s",
+    "start": 316,
+    "end": 352,
+    "hp": 919,
+    "level": 5
+   },
+   {
+    "what": "fish-se",
+    "start": 352,
+    "end": 371,
+    "hp": 914,
+    "level": 5
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 371,
+    "end": 396,
+    "hp": 995,
+    "level": 6
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 396,
+    "end": 414,
+    "hp": 993,
+    "level": 6
+   },
+   {
+    "what": "fungus-w",
+    "start": 414,
+    "end": 432,
+    "hp": 982,
+    "level": 6
+   },
+   {
+    "what": "ugger-w",
+    "start": 432,
+    "end": 455,
+    "hp": 939,
+    "level": 6
+   },
+   {
+    "what": "ugger-wnw",
+    "start": 455,
+    "end": 479,
+    "hp": 926,
+    "level": 6
+   },
+   {
+    "what": "boar-nw",
+    "start": 479,
+    "end": 509,
+    "hp": 923,
+    "level": 7
+   },
+   {
+    "what": "buff-fungus-sw",
+    "start": 509,
+    "end": 550,
+    "hp": 970,
+    "level": 7
+   },
+   {
+    "what": "fish-s",
+    "start": 550,
+    "end": 571,
+    "hp": 1075,
+    "level": 7
+   },
+   {
+    "what": "buff-fish-s",
+    "start": 571,
+    "end": 590,
+    "hp": 1087,
+    "level": 8
+   },
+   {
+    "what": "fish-se",
+    "start": 590,
+    "end": 603,
+    "hp": 1154,
+    "level": 8
+   }
+  ]
+ },
+ "petrus | his built Warden page": {
+  "t": 603.249963977496,
+  "level": 8,
+  "xp": 931.5,
+  "kills": 80,
+  "vim_from_kills": 2402.0,
+  "vim_loop2_kills": 1495.0,
+  "vim_total": 3907.41660662916,
+  "items": [
+   "Form"
+  ],
+  "hp": 1088.5,
+  "max_hp": 1088.5,
+  "camps_loop2": 16,
+  "recalls_loop2": 1,
+  "first_clear_recalls": 0,
+  "log": [
+   {
+    "what": "first clear",
+    "end": 265.12136397750265,
+    "level": 5
+   },
+   {
+    "what": "recall + shop",
+    "t": 307,
+    "items": [
+     "Form"
+    ],
+    "vim_left": 298
+   },
+   {
+    "what": "fish-s",
+    "start": 307,
+    "end": 337,
+    "hp": 858,
+    "level": 5
+   },
+   {
+    "what": "fish-se",
+    "start": 337,
+    "end": 351,
+    "hp": 836,
+    "level": 5
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 351,
+    "end": 372,
+    "hp": 934,
+    "level": 6
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 372,
+    "end": 386,
+    "hp": 902,
+    "level": 6
+   },
+   {
+    "what": "fungus-w",
+    "start": 386,
+    "end": 400,
+    "hp": 913,
+    "level": 6
+   },
+   {
+    "what": "ugger-w",
+    "start": 400,
+    "end": 417,
+    "hp": 934,
+    "level": 6
+   },
+   {
+    "what": "ugger-wnw",
+    "start": 417,
+    "end": 441,
+    "hp": 883,
+    "level": 6
+   },
+   {
+    "what": "boar-nw",
+    "start": 441,
+    "end": 463,
+    "hp": 918,
+    "level": 7
+   },
+   {
+    "what": "buff-fungus-sw",
+    "start": 463,
+    "end": 498,
+    "hp": 941,
+    "level": 7
+   },
+   {
+    "what": "buff-fish-s",
+    "start": 498,
+    "end": 523,
+    "hp": 988,
+    "level": 7
+   },
+   {
+    "what": "fish-s",
+    "start": 523,
+    "end": 536,
+    "hp": 1041,
+    "level": 8
+   },
+   {
+    "what": "fish-se",
+    "start": 536,
+    "end": 548,
+    "hp": 1057,
+    "level": 8
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 548,
+    "end": 566,
+    "hp": 1088,
+    "level": 8
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 566,
+    "end": 576,
+    "hp": 1047,
+    "level": 8
+   },
+   {
+    "what": "fungus-w",
+    "start": 576,
+    "end": 587,
+    "hp": 1083,
+    "level": 8
+   },
+   {
+    "what": "ugger-w",
+    "start": 587,
+    "end": 603,
+    "hp": 1088,
+    "level": 8
+   }
+  ]
+ },
+ "petrus | his built Ravager page": {
+  "t": 600.0,
+  "level": 9,
+  "xp": 19.5,
+  "kills": 80,
+  "vim_from_kills": 2421.0,
+  "vim_loop2_kills": 1514.0,
+  "vim_total": 3921.0,
+  "items": [
+   "Form"
+  ],
+  "hp": 1143.2418246557927,
+  "max_hp": 1158.8,
+  "camps_loop2": 16,
+  "recalls_loop2": 1,
+  "first_clear_recalls": 0,
+  "log": [
+   {
+    "what": "first clear",
+    "end": 257.3160115384853,
+    "level": 5
+   },
+   {
+    "what": "recall + shop",
+    "t": 299,
+    "items": [
+     "Form"
+    ],
+    "vim_left": 285
+   },
+   {
+    "what": "fish-s",
+    "start": 299,
+    "end": 331,
+    "hp": 843,
+    "level": 5
+   },
+   {
+    "what": "fish-se",
+    "start": 331,
+    "end": 345,
+    "hp": 838,
+    "level": 5
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 345,
+    "end": 365,
+    "hp": 920,
+    "level": 6
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 365,
+    "end": 379,
+    "hp": 920,
+    "level": 6
+   },
+   {
+    "what": "fungus-w",
+    "start": 379,
+    "end": 393,
+    "hp": 921,
+    "level": 6
+   },
+   {
+    "what": "ugger-w",
+    "start": 393,
+    "end": 411,
+    "hp": 896,
+    "level": 6
+   },
+   {
+    "what": "ugger-wnw",
+    "start": 411,
+    "end": 434,
+    "hp": 837,
+    "level": 6
+   },
+   {
+    "what": "boar-nw",
+    "start": 434,
+    "end": 456,
+    "hp": 902,
+    "level": 7
+   },
+   {
+    "what": "buff-fungus-sw",
+    "start": 456,
+    "end": 490,
+    "hp": 919,
+    "level": 7
+   },
+   {
+    "what": "buff-fish-s",
+    "start": 490,
+    "end": 515,
+    "hp": 916,
+    "level": 7
+   },
+   {
+    "what": "fish-s",
+    "start": 515,
+    "end": 528,
+    "hp": 1082,
+    "level": 8
+   },
+   {
+    "what": "fish-se",
+    "start": 528,
+    "end": 540,
+    "hp": 1067,
+    "level": 8
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 540,
+    "end": 558,
+    "hp": 1082,
+    "level": 8
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 558,
+    "end": 568,
+    "hp": 1046,
+    "level": 8
+   },
+   {
+    "what": "fungus-w",
+    "start": 568,
+    "end": 579,
+    "hp": 1082,
+    "level": 8
+   },
+   {
+    "what": "buff-ugger-w",
+    "start": 579,
+    "end": 596,
+    "hp": 1133,
+    "level": 9
+   }
+  ]
+ },
+ "petrus | his built Adventurer page (Power sparks)": {
+  "t": 600.0,
+  "level": 9,
+  "xp": 19.5,
+  "kills": 80,
+  "vim_from_kills": 2421.0,
+  "vim_loop2_kills": 1514.0,
+  "vim_total": 3921.0,
+  "items": [
+   "Form"
+  ],
+  "hp": 1112.905468638403,
+  "max_hp": 1131.0,
+  "camps_loop2": 16,
+  "recalls_loop2": 1,
+  "first_clear_recalls": 0,
+  "log": [
+   {
+    "what": "first clear",
+    "end": 255.04851860540336,
+    "level": 5
+   },
+   {
+    "what": "recall + shop",
+    "t": 297,
+    "items": [
+     "Form"
+    ],
+    "vim_left": 281
+   },
+   {
+    "what": "fish-s",
+    "start": 297,
+    "end": 331,
+    "hp": 814,
+    "level": 5
+   },
+   {
+    "what": "fish-se",
+    "start": 331,
+    "end": 344,
+    "hp": 809,
+    "level": 5
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 344,
+    "end": 364,
+    "hp": 888,
+    "level": 6
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 364,
+    "end": 378,
+    "hp": 869,
+    "level": 6
+   },
+   {
+    "what": "fungus-w",
+    "start": 378,
+    "end": 393,
+    "hp": 864,
+    "level": 6
+   },
+   {
+    "what": "ugger-w",
+    "start": 393,
+    "end": 410,
+    "hp": 864,
+    "level": 6
+   },
+   {
+    "what": "ugger-wnw",
+    "start": 410,
+    "end": 432,
+    "hp": 804,
+    "level": 6
+   },
+   {
+    "what": "boar-nw",
+    "start": 432,
+    "end": 454,
+    "hp": 859,
+    "level": 7
+   },
+   {
+    "what": "buff-fungus-sw",
+    "start": 454,
+    "end": 491,
+    "hp": 880,
+    "level": 7
+   },
+   {
+    "what": "buff-fish-s",
+    "start": 491,
+    "end": 515,
+    "hp": 877,
+    "level": 7
+   },
+   {
+    "what": "fish-s",
+    "start": 515,
+    "end": 528,
+    "hp": 1054,
+    "level": 8
+   },
+   {
+    "what": "fish-se",
+    "start": 528,
+    "end": 540,
+    "hp": 1037,
+    "level": 8
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 540,
+    "end": 558,
+    "hp": 1054,
+    "level": 8
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 558,
+    "end": 568,
+    "hp": 1015,
+    "level": 8
+   },
+   {
+    "what": "fungus-w",
+    "start": 568,
+    "end": 579,
+    "hp": 1038,
+    "level": 8
+   },
+   {
+    "what": "buff-ugger-w",
+    "start": 579,
+    "end": 596,
+    "hp": 1102,
+    "level": 9
+   }
+  ]
+ },
+ "salous | his built Warden page": {
+  "t": 606.2273684234192,
+  "level": 8,
+  "xp": 293.0,
+  "kills": 66,
+  "vim_from_kills": 2065.3500000000004,
+  "vim_loop2_kills": 1158.3500000000004,
+  "vim_total": 3575.728947372366,
+  "items": [
+   "Resilience",
+   "Life"
+  ],
+  "hp": 1084.160659360566,
+  "max_hp": 1188.5,
+  "camps_loop2": 12,
+  "recalls_loop2": 1,
+  "first_clear_recalls": 0,
+  "log": [
+   {
+    "what": "first clear",
+    "end": 287.0952081671475,
+    "level": 5
+   },
+   {
+    "what": "recall + shop",
+    "t": 329,
+    "items": [
+     "Resilience",
+     "Life"
+    ],
+    "vim_left": 1075
+   },
+   {
+    "what": "fish-s",
+    "start": 329,
+    "end": 363,
+    "hp": 958,
+    "level": 5
+   },
+   {
+    "what": "fish-se",
+    "start": 363,
+    "end": 381,
+    "hp": 940,
+    "level": 5
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 381,
+    "end": 404,
+    "hp": 1034,
+    "level": 6
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 404,
+    "end": 421,
+    "hp": 1016,
+    "level": 6
+   },
+   {
+    "what": "fungus-w",
+    "start": 421,
+    "end": 440,
+    "hp": 995,
+    "level": 6
+   },
+   {
+    "what": "ugger-w",
+    "start": 440,
+    "end": 464,
+    "hp": 960,
+    "level": 6
+   },
+   {
+    "what": "ugger-wnw",
+    "start": 464,
+    "end": 488,
+    "hp": 960,
+    "level": 6
+   },
+   {
+    "what": "boar-nw",
+    "start": 488,
+    "end": 516,
+    "hp": 800,
+    "level": 7
+   },
+   {
+    "what": "buff-fungus-sw",
+    "start": 516,
+    "end": 555,
+    "hp": 981,
+    "level": 7
+   },
+   {
+    "what": "fish-s",
+    "start": 555,
+    "end": 575,
+    "hp": 1083,
+    "level": 7
+   },
+   {
+    "what": "buff-fish-s",
+    "start": 575,
+    "end": 594,
+    "hp": 1071,
+    "level": 8
+   },
+   {
+    "what": "fish-se",
+    "start": 594,
+    "end": 606,
+    "hp": 1084,
+    "level": 8
+   }
+  ]
+ },
+ "salous | his built Ravager page": {
+  "t": 600.0,
+  "level": 8,
+  "xp": 285.0,
+  "kills": 66,
+  "vim_from_kills": 2063.65,
+  "vim_loop2_kills": 1156.65,
+  "vim_total": 3563.65,
+  "items": [
+   "Resilience",
+   "Life"
+  ],
+  "hp": 1038.3105611918747,
+  "max_hp": 1181.8,
+  "camps_loop2": 12,
+  "recalls_loop2": 1,
+  "first_clear_recalls": 0,
+  "log": [
+   {
+    "what": "first clear",
+    "end": 277.6556402184343,
+    "level": 5
+   },
+   {
+    "what": "recall + shop",
+    "t": 319,
+    "items": [
+     "Resilience",
+     "Life"
+    ],
+    "vim_left": 1059
+   },
+   {
+    "what": "fish-s",
+    "start": 319,
+    "end": 352,
+    "hp": 940,
+    "level": 5
+   },
+   {
+    "what": "fish-se",
+    "start": 352,
+    "end": 370,
+    "hp": 939,
+    "level": 5
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 370,
+    "end": 393,
+    "hp": 1009,
+    "level": 6
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 393,
+    "end": 411,
+    "hp": 1013,
+    "level": 6
+   },
+   {
+    "what": "fungus-w",
+    "start": 411,
+    "end": 429,
+    "hp": 1010,
+    "level": 6
+   },
+   {
+    "what": "ugger-w",
+    "start": 429,
+    "end": 452,
+    "hp": 949,
+    "level": 6
+   },
+   {
+    "what": "ugger-wnw",
+    "start": 452,
+    "end": 475,
+    "hp": 929,
+    "level": 6
+   },
+   {
+    "what": "boar-nw",
+    "start": 475,
+    "end": 502,
+    "hp": 913,
+    "level": 7
+   },
+   {
+    "what": "buff-fungus-sw",
+    "start": 502,
+    "end": 541,
+    "hp": 916,
+    "level": 7
+   },
+   {
+    "what": "fish-s",
+    "start": 541,
+    "end": 560,
+    "hp": 950,
+    "level": 7
+   },
+   {
+    "what": "buff-fish-s",
+    "start": 560,
+    "end": 577,
+    "hp": 983,
+    "level": 8
+   },
+   {
+    "what": "fish-se",
+    "start": 577,
+    "end": 589,
+    "hp": 1002,
+    "level": 8
+   }
+  ]
+ },
+ "salous | his built Adventurer page (Power sparks)": {
+  "t": 600.0,
+  "level": 8,
+  "xp": 285.0,
+  "kills": 66,
+  "vim_from_kills": 2063.65,
+  "vim_loop2_kills": 1156.65,
+  "vim_total": 3563.65,
+  "items": [
+   "Resilience",
+   "Life"
+  ],
+  "hp": 969.8942178830742,
+  "max_hp": 1154.0,
+  "camps_loop2": 12,
+  "recalls_loop2": 1,
+  "first_clear_recalls": 0,
+  "log": [
+   {
+    "what": "first clear",
+    "end": 275.6494383111871,
+    "level": 5
+   },
+   {
+    "what": "recall + shop",
+    "t": 317,
+    "items": [
+     "Resilience",
+     "Life"
+    ],
+    "vim_left": 1055
+   },
+   {
+    "what": "fish-s",
+    "start": 317,
+    "end": 349,
+    "hp": 907,
+    "level": 5
+   },
+   {
+    "what": "fish-se",
+    "start": 349,
+    "end": 368,
+    "hp": 908,
+    "level": 5
+   },
+   {
+    "what": "fungus-ssw",
+    "start": 368,
+    "end": 391,
+    "hp": 981,
+    "level": 6
+   },
+   {
+    "what": "fungus-wsw",
+    "start": 391,
+    "end": 408,
+    "hp": 983,
+    "level": 6
+   },
+   {
+    "what": "fungus-w",
+    "start": 408,
+    "end": 426,
+    "hp": 983,
+    "level": 6
+   },
+   {
+    "what": "ugger-w",
+    "start": 426,
+    "end": 450,
+    "hp": 893,
+    "level": 6
+   },
+   {
+    "what": "ugger-wnw",
+    "start": 450,
+    "end": 474,
+    "hp": 887,
+    "level": 6
+   },
+   {
+    "what": "boar-nw",
+    "start": 474,
+    "end": 501,
+    "hp": 814,
+    "level": 7
+   },
+   {
+    "what": "buff-fungus-sw",
+    "start": 501,
+    "end": 540,
+    "hp": 879,
+    "level": 7
+   },
+   {
+    "what": "fish-s",
+    "start": 540,
+    "end": 559,
+    "hp": 886,
+    "level": 7
+   },
+   {
+    "what": "buff-fish-s",
+    "start": 559,
+    "end": 577,
+    "hp": 918,
+    "level": 8
+   },
+   {
+    "what": "fish-se",
+    "start": 577,
+    "end": 589,
+    "hp": 934,
+    "level": 8
+   }
+  ]
+ }
+}

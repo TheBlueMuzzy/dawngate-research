@@ -1479,7 +1479,7 @@ def camps_for(setup):
     return _BY_PLACES[key]
 
 
-def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False):
+def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False, keep_engine=False):
     """Full clear of one side. Returns a dict of results.
 
     recall=False (used for scoring): Basko never recalls and cannot die;
@@ -1556,7 +1556,8 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False):
             "camps_done": len(log), "potions_left": eng.potions, "recalls": recalls,
             "buffs": dict(eng.buffs), "rank_end": dict(eng.ranks),
             "ld_healed": eng.ld_healed, "dmg_taken": eng.dmg_taken,
-            "dealt_by": dict(eng.dealt_by), "casts": dict(eng.casts)}
+            "dealt_by": dict(eng.dealt_by), "casts": dict(eng.casts),
+            **({"engine": eng} if keep_engine else {})}
 
 
 def realistic_clear(setup, **kw):
