@@ -1,0 +1,3117 @@
+{
+ "items_note": "Basko's builds and route for all three shapers",
+ "orders": {
+  "basko": "QEWQQ",
+  "petrus": "EQWQQ",
+  "salous": "WQWEW"
+ },
+ "warden": {
+  "winner": "cand 11 (salous)",
+  "picture": "C:\\Users\\Muzzy\\Documents\\dev\\research\\dawngate\\results\\loadout_warden.png",
+  "stones": [
+   {
+    "n": 1,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 0,
+    "box_top_left_col_row": [
+     1,
+     0
+    ],
+    "outline": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      2.0
+     ],
+     [
+      3.0,
+      2.0
+     ],
+     [
+      3.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 0,
+    "box_top_left_col_row": [
+     1,
+     2
+    ],
+    "outline": [
+     [
+      1.0,
+      2.0
+     ],
+     [
+      4.0,
+      2.0
+     ],
+     [
+      4.0,
+      4.0
+     ],
+     [
+      3.0,
+      4.0
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      1.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stone": "Spiritstone of Health (Square)",
+    "id": "health_square",
+    "version": "green",
+    "stats": "Health 11",
+    "rotation_quarter_turns_cw": 0,
+    "box_top_left_col_row": [
+     0,
+     0
+    ],
+    "outline": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stone": "Spiritstone of the Warden",
+    "id": "warden",
+    "version": "passive",
+    "stats": "passive",
+    "rotation_quarter_turns_cw": 2,
+    "box_top_left_col_row": [
+     0,
+     1
+    ],
+    "outline": [
+     [
+      3.0,
+      4.0
+     ],
+     [
+      0.0,
+      4.0
+     ],
+     [
+      0.0,
+      1.0
+     ],
+     [
+      3.0,
+      1.0
+     ],
+     [
+      3.0,
+      2.0
+     ],
+     [
+      1.0,
+      2.0
+     ],
+     [
+      1.0,
+      3.0
+     ],
+     [
+      3.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "red",
+      "spark": "Red Spark of Health"
+     },
+     {
+      "socket": "red",
+      "spark": "Red Spark of Health"
+     },
+     {
+      "socket": "any",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "red",
+      "spark": "Red Spark of Health"
+     },
+     {
+      "socket": "red",
+      "spark": "Red Spark of Health"
+     },
+     {
+      "socket": "red",
+      "spark": "Red Spark of Health"
+     },
+     {
+      "socket": "any",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "name": "cand 11 (salous)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 4.4,
+     "Health": 34.5
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3699949952617903,
+      "clear_s": 236.77172820509796,
+      "hp_left": 821.8440171630791,
+      "mid8": 0.18930334631656082,
+      "late": 0.1491689554424137,
+      "early_mid": 0.27964917078917556
+     },
+     "petrus": {
+      "early": 0.2114592071859778,
+      "clear_s": 198.53839487177723,
+      "hp_left": 303.5822808890975,
+      "mid8": 0.1400549019289392,
+      "late": 0.12960690522859375,
+      "early_mid": 0.1757570545574585
+     },
+     "salous": {
+      "early": 0.3014853997950808,
+      "clear_s": 259.7587660730828,
+      "hp_left": 708.4937954162,
+      "mid8": 0.23250843828925907,
+      "late": 0.16348049261715641,
+      "early_mid": 0.26699691904216993
+     }
+    },
+    "avg_early_mid": 0.24080104812960132,
+    "avg_early": 0.2943132007476163,
+    "avg_mid8": 0.18728889551158637,
+    "avg_late": 0.14741878442938797
+   },
+   {
+    "name": "cand 2 (basko)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Power": 3.2,
+     "Armor": 10.0,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.39684706351296684,
+      "clear_s": 211.561311538441,
+      "hp_left": 798.8301675901845,
+      "mid8": 0.1964481095745308,
+      "late": 0.1614279245743758,
+      "early_mid": 0.2966475865437488
+     },
+     "petrus": {
+      "early": 0.24527187350744217,
+      "clear_s": 201.8240198717757,
+      "hp_left": 408.7488798173409,
+      "mid8": 0.14374408060457822,
+      "late": 0.13850881807657933,
+      "early_mid": 0.1945079770560102
+     },
+     "salous": {
+      "early": 0.3097514601820462,
+      "clear_s": 263.7859829534248,
+      "hp_left": 753.3048883194434,
+      "mid8": 0.13970642857722276,
+      "late": 0.16827864650440996,
+      "early_mid": 0.22472894437963448
+     }
+    },
+    "avg_early_mid": 0.23862816932646447,
+    "avg_early": 0.3172901324008184,
+    "avg_mid8": 0.15996620625211058,
+    "avg_late": 0.1560717963851217
+   },
+   {
+    "name": "cand 6 (basko)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 2.4,
+     "Armor": 10.0,
+     "Health": 9.2
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.40160692928975145,
+      "clear_s": 213.78006153843955,
+      "hp_left": 819.2225779524279,
+      "mid8": 0.17381793612902413,
+      "late": 0.16558594135652588,
+      "early_mid": 0.2877124327093878
+     },
+     "petrus": {
+      "early": 0.23281208880537405,
+      "clear_s": 203.34568653844156,
+      "hp_left": 380.2396831714361,
+      "mid8": 0.15161243908854588,
+      "late": 0.1431110507844726,
+      "early_mid": 0.19221226394695995
+     },
+     "salous": {
+      "early": 0.31355646049813063,
+      "clear_s": 263.7859829534248,
+      "hp_left": 761.8905462824622,
+      "mid8": 0.14729922780740595,
+      "late": 0.172641424296116,
+      "early_mid": 0.2304278441527683
+     }
+    },
+    "avg_early_mid": 0.23678418026970535,
+    "avg_early": 0.31599182619775207,
+    "avg_mid8": 0.15757653434165866,
+    "avg_late": 0.1604461388123715
+   },
+   {
+    "name": "cand 3 (basko)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Power": 3.5,
+     "Lifedrain_pct": 4.0,
+     "Armor": 9.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.4013799066198224,
+      "clear_s": 210.88006153844142,
+      "hp_left": 807.60418439482,
+      "mid8": 0.19337310445657174,
+      "late": 0.15889418472518715,
+      "early_mid": 0.29737650553819706
+     },
+     "petrus": {
+      "early": 0.23660079004061044,
+      "clear_s": 201.8240198717757,
+      "hp_left": 388.48586551311763,
+      "mid8": 0.14057130412544885,
+      "late": 0.13599956000521377,
+      "early_mid": 0.18858604708302965
+     },
+     "salous": {
+      "early": 0.31195582700003865,
+      "clear_s": 261.64744128675767,
+      "hp_left": 750.9693612657485,
+      "mid8": 0.13667393798012292,
+      "late": 0.1662521953161649,
+      "early_mid": 0.2243148824900808
+     }
+    },
+    "avg_early_mid": 0.2367591450371025,
+    "avg_early": 0.31664550788682383,
+    "avg_mid8": 0.15687278218738118,
+    "avg_late": 0.15371531334885527
+   },
+   {
+    "name": "cand 1 (basko)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 2.8,
+     "Armor": 9.0,
+     "Health": 11.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3979119899095804,
+      "clear_s": 211.561311538441,
+      "hp_left": 799.5557687062134,
+      "mid8": 0.17220280040266608,
+      "late": 0.16382178036163392,
+      "early_mid": 0.2850573951561232
+     },
+     "petrus": {
+      "early": 0.23195056842519368,
+      "clear_s": 203.34068653844156,
+      "hp_left": 376.75033748588,
+      "mid8": 0.15004293736593932,
+      "late": 0.14153378028873967,
+      "early_mid": 0.1909967528955665
+     },
+     "salous": {
+      "early": 0.31428160440165204,
+      "clear_s": 263.7859829534248,
+      "hp_left": 761.4318119833885,
+      "mid8": 0.14584048554782691,
+      "late": 0.17149996543154106,
+      "early_mid": 0.23006104497473948
+     }
+    },
+    "avg_early_mid": 0.23537173100880973,
+    "avg_early": 0.3147147209121421,
+    "avg_mid8": 0.15602874110547746,
+    "avg_late": 0.1589518420273049
+   },
+   {
+    "name": "cand 7 (basko)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Power": 3.2,
+     "CDR_pct": 0.4,
+     "Lifedrain_pct": 4.0,
+     "Armor": 9.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.38619003423863857,
+      "clear_s": 210.88779649779016,
+      "hp_left": 775.9588506547713,
+      "mid8": 0.20030434620929094,
+      "late": 0.1568703792134966,
+      "early_mid": 0.2932471902239647
+     },
+     "petrus": {
+      "early": 0.23387159592181186,
+      "clear_s": 201.77401987177564,
+      "hp_left": 383.75068120529176,
+      "mid8": 0.14433733596678605,
+      "late": 0.1359738654960692,
+      "early_mid": 0.18910446594429897
+     },
+     "salous": {
+      "early": 0.30756683769295967,
+      "clear_s": 263.0057746200917,
+      "hp_left": 747.1447330018791,
+      "mid8": 0.1370661594278697,
+      "late": 0.16700291863752842,
+      "early_mid": 0.2223164985604147
+     }
+    },
+    "avg_early_mid": 0.23488938490955946,
+    "avg_early": 0.30920948928447006,
+    "avg_mid8": 0.1605692805346489,
+    "avg_late": 0.15328238778236475
+   },
+   {
+    "name": "cand 5 (basko)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 2.4,
+     "Armor": 11.3
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3994790981227337,
+      "clear_s": 213.78006153843955,
+      "hp_left": 817.2734354736582,
+      "mid8": 0.17082224586857164,
+      "late": 0.16470626624464366,
+      "early_mid": 0.2851506719956527
+     },
+     "petrus": {
+      "early": 0.2369695190101296,
+      "clear_s": 203.34568653844156,
+      "hp_left": 395.7327618344628,
+      "mid8": 0.14773023944514502,
+      "late": 0.14169156954866602,
+      "early_mid": 0.1923498792276373
+     },
+     "salous": {
+      "early": 0.3095625013321687,
+      "clear_s": 263.7859829534248,
+      "hp_left": 755.972638780659,
+      "mid8": 0.1434584778739149,
+      "late": 0.170830775868066,
+      "early_mid": 0.22651048960304182
+     }
+    },
+    "avg_early_mid": 0.2346703469421106,
+    "avg_early": 0.31533703948834396,
+    "avg_mid8": 0.15400365439587718,
+    "avg_late": 0.15907620388712523
+   },
+   {
+    "name": "his page 4 Warden AR/Pwr/Drain",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Armor": 11.3,
+     "Lifedrain_pct": 4.0,
+     "Power": 2.4
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3994790981227337,
+      "clear_s": 213.78006153843955,
+      "hp_left": 817.2734354736582,
+      "mid8": 0.17082224586857164,
+      "late": 0.16470626624464366,
+      "early_mid": 0.2851506719956527
+     },
+     "petrus": {
+      "early": 0.2369695190101296,
+      "clear_s": 203.34568653844156,
+      "hp_left": 395.7327618344628,
+      "mid8": 0.14773023944514502,
+      "late": 0.14169156954866602,
+      "early_mid": 0.1923498792276373
+     },
+     "salous": {
+      "early": 0.3095625013321687,
+      "clear_s": 263.7859829534248,
+      "hp_left": 755.972638780659,
+      "mid8": 0.1434584778739149,
+      "late": 0.170830775868066,
+      "early_mid": 0.22651048960304182
+     }
+    },
+    "avg_early_mid": 0.2346703469421106,
+    "avg_early": 0.31533703948834396,
+    "avg_mid8": 0.15400365439587718,
+    "avg_late": 0.15907620388712523
+   },
+   {
+    "name": "cand 4 (basko)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 2.8,
+     "Armor": 10.6
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.4019879685767102,
+      "clear_s": 212.71756153843992,
+      "hp_left": 817.8487116301794,
+      "mid8": 0.16882424724205164,
+      "late": 0.16293419899132083,
+      "early_mid": 0.2854061079093809
+     },
+     "petrus": {
+      "early": 0.23747605496143817,
+      "clear_s": 203.34068653844156,
+      "hp_left": 396.37186526812957,
+      "mid8": 0.1455868635305987,
+      "late": 0.13998129096521505,
+      "early_mid": 0.19153145924601844
+     },
+     "salous": {
+      "early": 0.3095559299858813,
+      "clear_s": 263.7859829534248,
+      "hp_left": 754.5199715964887,
+      "mid8": 0.14143685872203304,
+      "late": 0.1694560982903336,
+      "early_mid": 0.22549639435395716
+     }
+    },
+    "avg_early_mid": 0.2341446538364522,
+    "avg_early": 0.3163399845080099,
+    "avg_mid8": 0.15194932316489446,
+    "avg_late": 0.15745719608228984
+   },
+   {
+    "name": "cand 9 (petrus)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 2.4,
+     "Armor": 10.0,
+     "Haste": 0.8
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3942142295256073,
+      "clear_s": 212.73530596399345,
+      "hp_left": 807.3087018903028,
+      "mid8": 0.17608899730871402,
+      "late": 0.15806023718099604,
+      "early_mid": 0.28515161341716067
+     },
+     "petrus": {
+      "early": 0.2269966024708213,
+      "clear_s": 202.94758893768156,
+      "hp_left": 373.889294402988,
+      "mid8": 0.14775594563526087,
+      "late": 0.13844029938552732,
+      "early_mid": 0.18737627405304108
+     },
+     "salous": {
+      "early": 0.312862925362188,
+      "clear_s": 260.2568162106659,
+      "hp_left": 754.1602603711234,
+      "mid8": 0.1398433134670225,
+      "late": 0.1695473397871413,
+      "early_mid": 0.22635311941460526
+     }
+    },
+    "avg_early_mid": 0.232960335628269,
+    "avg_early": 0.31135791911953886,
+    "avg_mid8": 0.15456275213699913,
+    "avg_late": 0.1553492921178882
+   },
+   {
+    "name": "cand 8 (basko)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 2.4,
+     "Armor": 9.0,
+     "Haste": 0.7,
+     "CDR_pct": 0.4
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.37279183011172884,
+      "clear_s": 221.4202787864924,
+      "hp_left": 790.3666929332531,
+      "mid8": 0.17415381467670124,
+      "late": 0.15535773161569702,
+      "early_mid": 0.27347282239421505
+     },
+     "petrus": {
+      "early": 0.22867275011773971,
+      "clear_s": 202.56825538182179,
+      "hp_left": 379.8799315675228,
+      "mid8": 0.14615654201694,
+      "late": 0.12969892904627503,
+      "early_mid": 0.18741464606733987
+     },
+     "salous": {
+      "early": 0.31012700377874625,
+      "clear_s": 259.80230614149383,
+      "hp_left": 748.0361844625767,
+      "mid8": 0.13759263244803732,
+      "late": 0.16785817182505092,
+      "early_mid": 0.22385981811339178
+     }
+    },
+    "avg_early_mid": 0.2282490955249822,
+    "avg_early": 0.30386386133607163,
+    "avg_mid8": 0.15263432971389287,
+    "avg_late": 0.15097161082900765
+   },
+   {
+    "name": "cand 10 (petrus)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 2.8,
+     "Armor": 9.0,
+     "Haste": 0.8
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.37849568284756047,
+      "clear_s": 211.05794640023146,
+      "hp_left": 761.3903113434932,
+      "mid8": 0.17298983729532091,
+      "late": 0.15558389482040452,
+      "early_mid": 0.2757427600714407
+     },
+     "petrus": {
+      "early": 0.22366035269195392,
+      "clear_s": 202.90862789872054,
+      "hp_left": 365.91204161615445,
+      "mid8": 0.14460166010943867,
+      "late": 0.13593960615054307,
+      "early_mid": 0.1841310064006963
+     },
+     "salous": {
+      "early": 0.31228220372985427,
+      "clear_s": 260.2568162106659,
+      "hp_left": 751.9015260720497,
+      "mid8": 0.13684241077499384,
+      "late": 0.16753898346272406,
+      "early_mid": 0.22456230725242404
+     }
+    },
+    "avg_early_mid": 0.22814535790818702,
+    "avg_early": 0.3048127464231229,
+    "avg_mid8": 0.15147796939325112,
+    "avg_late": 0.15302082814455722
+   },
+   {
+    "name": "cand 12 (salous)",
+    "passive": [
+     "warden"
+    ],
+    "totals": {
+     "Lifedrain_pct": 2.0,
+     "Power": 2.4,
+     "Armor": 8.0,
+     "HealthRegen_per5": 4.2
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3552086534037386,
+      "clear_s": 222.4854139774659,
+      "hp_left": 751.4687577642684,
+      "mid8": 0.13505470395737024,
+      "late": 0.1260472283678939,
+      "early_mid": 0.2451316786805544
+     },
+     "petrus": {
+      "early": 0.17647655546964613,
+      "clear_s": 203.34568653844156,
+      "hp_left": 252.55066325342992,
+      "mid8": 0.11880903672051471,
+      "late": 0.11423687247947373,
+      "early_mid": 0.1476427960950804
+     },
+     "salous": {
+      "early": 0.2807791863640268,
+      "clear_s": 263.7859829534248,
+      "hp_left": 691.100734950172,
+      "mid8": 0.1151723384886269,
+      "late": 0.13988063287687968,
+      "early_mid": 0.19797576242632686
+     }
+    },
+    "avg_early_mid": 0.19691674573398724,
+    "avg_early": 0.2708214650791372,
+    "avg_mid8": 0.12301202638883729,
+    "avg_late": 0.12672157790808244
+   }
+  ]
+ },
+ "ravager": {
+  "winner": "cand 21 (salous)",
+  "picture": "C:\\Users\\Muzzy\\Documents\\dev\\research\\dawngate\\results\\loadout_ravager.png",
+  "stones": [
+   {
+    "n": 1,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 1,
+    "box_top_left_col_row": [
+     0,
+     1
+    ],
+    "outline": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      2.0,
+      4.0
+     ],
+     [
+      0.0,
+      4.0
+     ],
+     [
+      0.0,
+      3.0
+     ],
+     [
+      1.0,
+      3.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 3,
+    "box_top_left_col_row": [
+     0,
+     0
+    ],
+    "outline": [
+     [
+      0.0,
+      3.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      2.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stone": "Spiritstone of Health (Square)",
+    "id": "health_square",
+    "version": "green",
+    "stats": "Health 11",
+    "rotation_quarter_turns_cw": 0,
+    "box_top_left_col_row": [
+     3,
+     3
+    ],
+    "outline": [
+     [
+      3.0,
+      3.0
+     ],
+     [
+      4.0,
+      3.0
+     ],
+     [
+      4.0,
+      4.0
+     ],
+     [
+      3.0,
+      4.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stone": "Spiritstone of Health (Triangle)",
+    "id": "health_triangle",
+    "version": "green",
+    "stats": "Health 12.4",
+    "rotation_quarter_turns_cw": 1,
+    "box_top_left_col_row": [
+     2,
+     2
+    ],
+    "outline": [
+     [
+      3.0,
+      2.0
+     ],
+     [
+      3.0,
+      4.0
+     ],
+     [
+      2.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "stone": "Spiritstone of Health (Triangle)",
+    "id": "health_triangle",
+    "version": "green",
+    "stats": "Health 12.4",
+    "rotation_quarter_turns_cw": 3,
+    "box_top_left_col_row": [
+     2,
+     1
+    ],
+    "outline": [
+     [
+      2.0,
+      3.0
+     ],
+     [
+      2.0,
+      1.0
+     ],
+     [
+      3.0,
+      2.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "stone": "Spiritstone of the Ravager",
+    "id": "ravager",
+    "version": "passive",
+    "stats": "passive",
+    "rotation_quarter_turns_cw": 3,
+    "box_top_left_col_row": [
+     2,
+     0
+    ],
+    "outline": [
+     [
+      3.0,
+      3.0
+     ],
+     [
+      3.0,
+      2.0
+     ],
+     [
+      2.0,
+      1.0
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "name": "cand 21 (salous)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 4.8,
+     "Armor": 3.0,
+     "Health": 35.8
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.38638765042666917,
+      "clear_s": 224.37291397745904,
+      "hp_left": 846.5552735381007,
+      "mid8": 0.15851654124251385,
+      "late": 0.10556977499764594,
+      "early_mid": 0.2724520958345915
+     },
+     "petrus": {
+      "early": 0.23616803526448152,
+      "clear_s": 179.4696448717856,
+      "hp_left": 348.9560412944281,
+      "mid8": 0.09764519868544286,
+      "late": 0.082771483602103,
+      "early_mid": 0.16690661697496217
+     },
+     "salous": {
+      "early": 0.32696139956332315,
+      "clear_s": 244.72848568372686,
+      "hp_left": 764.3462381402738,
+      "mid8": 0.209151918252099,
+      "late": 0.10496924157348968,
+      "early_mid": 0.2680566589077111
+     }
+    },
+    "avg_early_mid": 0.23580512390575492,
+    "avg_early": 0.3165056950848246,
+    "avg_mid8": 0.15510455272668525,
+    "avg_late": 0.09777016672441287
+   },
+   {
+    "name": "cand 15 (petrus)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Penetration": 1.2,
+     "Armor": 6.0,
+     "Lifedrain_pct": 4.0,
+     "Power": 3.6,
+     "Health": 18.4
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.37843383778242673,
+      "clear_s": 224.37291397745904,
+      "hp_left": 833.650913419708,
+      "mid8": 0.1553828546562329,
+      "late": 0.12610932872585245,
+      "early_mid": 0.2669083462193298
+     },
+     "petrus": {
+      "early": 0.24930776015071254,
+      "clear_s": 179.4696448717856,
+      "hp_left": 389.53777878707723,
+      "mid8": 0.09349154938951697,
+      "late": 0.10418299839384183,
+      "early_mid": 0.17139965477011476
+     },
+     "salous": {
+      "early": 0.32886445222806643,
+      "clear_s": 244.72848568372686,
+      "hp_left": 774.742296841043,
+      "mid8": 0.20534641635566345,
+      "late": 0.10340242919940562,
+      "early_mid": 0.26710543429186495
+     }
+    },
+    "avg_early_mid": 0.2351378117604365,
+    "avg_early": 0.3188686833870686,
+    "avg_mid8": 0.15140694013380443,
+    "avg_late": 0.11123158543969996
+   },
+   {
+    "name": "cand 22 (salous)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Penetration": 1.2,
+     "Armor": 4.0,
+     "Lifedrain_pct": 4.0,
+     "Power": 4.4,
+     "Health": 22.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.38343706613382195,
+      "clear_s": 223.92708064412568,
+      "hp_left": 840.3573195060326,
+      "mid8": 0.15481873892717582,
+      "late": 0.12428591937621415,
+      "early_mid": 0.2691279025304989
+     },
+     "petrus": {
+      "early": 0.23763171239078348,
+      "clear_s": 179.4696448717856,
+      "hp_left": 358.08585283388544,
+      "mid8": 0.08995570457914082,
+      "late": 0.10221432132888988,
+      "early_mid": 0.16379370848496216
+     },
+     "salous": {
+      "early": 0.329385723126442,
+      "clear_s": 241.95973568372816,
+      "hp_left": 762.6957392017129,
+      "mid8": 0.20239754501270263,
+      "late": 0.10090100981080258,
+      "early_mid": 0.2658916340695723
+     }
+    },
+    "avg_early_mid": 0.23293774836167777,
+    "avg_early": 0.3168181672170158,
+    "avg_mid8": 0.14905732950633976,
+    "avg_late": 0.10913375017196887
+   },
+   {
+    "name": "cand 9 (petrus)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 4.8,
+     "Armor": 9.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3705001748417121,
+      "clear_s": 224.37291397745904,
+      "hp_left": 818.4642614928654,
+      "mid8": 0.15530417260945306,
+      "late": 0.10607010381256256,
+      "early_mid": 0.26290217372558256
+     },
+     "petrus": {
+      "early": 0.2603668461734927,
+      "clear_s": 179.4696448717856,
+      "hp_left": 426.23322628807136,
+      "mid8": 0.08729540031191788,
+      "late": 0.08064428544854872,
+      "early_mid": 0.17383112324270528
+     },
+     "salous": {
+      "early": 0.32297707691176036,
+      "clear_s": 244.72848568372686,
+      "hp_left": 765.3650248789828,
+      "mid8": 0.19999542421199448,
+      "late": 0.1006379918328134,
+      "early_mid": 0.2614862505618774
+     }
+    },
+    "avg_early_mid": 0.23273984917672175,
+    "avg_early": 0.3179480326423217,
+    "avg_mid8": 0.1475316657111218,
+    "avg_late": 0.09578412703130823
+   },
+   {
+    "name": "cand 11 (petrus)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 5.6,
+     "Armor": 7.8,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3749310101679297,
+      "clear_s": 223.92708064412568,
+      "hp_left": 823.0,
+      "mid8": 0.1518492469345149,
+      "late": 0.11705882243140193,
+      "early_mid": 0.2633901285512223
+     },
+     "petrus": {
+      "early": 0.2535046330943455,
+      "clear_s": 179.4696448717856,
+      "hp_left": 407.6119122844416,
+      "mid8": 0.08351396381798863,
+      "late": 0.0786188276057292,
+      "early_mid": 0.16850929845616708
+     },
+     "salous": {
+      "early": 0.3274211180715802,
+      "clear_s": 241.95973568372816,
+      "hp_left": 763.5437358162562,
+      "mid8": 0.19681986237210647,
+      "late": 0.09822483289004685,
+      "early_mid": 0.26212049022184336
+     }
+    },
+    "avg_early_mid": 0.23133997240974424,
+    "avg_early": 0.3186189204446184,
+    "avg_mid8": 0.14406102437487,
+    "avg_late": 0.09796749430905934
+   },
+   {
+    "name": "cand 10 (petrus)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Penetration": 1.2,
+     "Armor": 8.6,
+     "Lifedrain_pct": 4.0,
+     "Power": 3.6
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.36917587340602176,
+      "clear_s": 224.37291397745904,
+      "hp_left": 818.1670627527536,
+      "mid8": 0.1532728827230031,
+      "late": 0.1248091118733632,
+      "early_mid": 0.26122437806451243
+     },
+     "petrus": {
+      "early": 0.256831586138157,
+      "clear_s": 179.4696448717856,
+      "hp_left": 419.1545732908459,
+      "mid8": 0.08630820471198312,
+      "late": 0.10167815818819725,
+      "early_mid": 0.17156989542507006
+     },
+     "salous": {
+      "early": 0.3217883444428828,
+      "clear_s": 244.72848568372686,
+      "hp_left": 764.5164540603267,
+      "mid8": 0.1990113931191595,
+      "late": 0.10000954804090845,
+      "early_mid": 0.26039986878102117
+     }
+    },
+    "avg_early_mid": 0.2310647140902012,
+    "avg_early": 0.31593193466235386,
+    "avg_mid8": 0.1461974935180486,
+    "avg_late": 0.10883227270082296
+   },
+   {
+    "name": "cand 14 (petrus)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 4.0,
+     "Armor": 10.4
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3675372406402855,
+      "clear_s": 216.83124731078988,
+      "hp_left": 786.1775131404333,
+      "mid8": 0.1561966027074631,
+      "late": 0.10939923495785253,
+      "early_mid": 0.26186692167387426
+     },
+     "petrus": {
+      "early": 0.2504963847677299,
+      "clear_s": 181.92589487178444,
+      "hp_left": 412.4709674276872,
+      "mid8": 0.09165214173992489,
+      "late": 0.08413870940380339,
+      "early_mid": 0.1710742632538274
+     },
+     "salous": {
+      "early": 0.3168088095253097,
+      "clear_s": 248.81088418799868,
+      "hp_left": 767.4095718345419,
+      "mid8": 0.20367447541292127,
+      "late": 0.10343166388949468,
+      "early_mid": 0.2602416424691155
+     }
+    },
+    "avg_early_mid": 0.23106094246560574,
+    "avg_early": 0.311614144977775,
+    "avg_mid8": 0.15050773995343644,
+    "avg_late": 0.0989898694170502
+   },
+   {
+    "name": "cand 3 (basko)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 4.8,
+     "Health": 49.9
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.39030973194742824,
+      "clear_s": 224.37291397745904,
+      "hp_left": 855.6387445757099,
+      "mid8": 0.15801683000504718,
+      "late": 0.10299528119180593,
+      "early_mid": 0.2741632809762377
+     },
+     "petrus": {
+      "early": 0.21873960535807904,
+      "clear_s": 179.4696448717856,
+      "hp_left": 302.4268747380807,
+      "mid8": 0.09886918994515059,
+      "late": 0.0815138127062122,
+      "early_mid": 0.1588043976516148
+     },
+     "salous": {
+      "early": 0.30994345573186194,
+      "clear_s": 244.72848568372686,
+      "hp_left": 720.1700560173573,
+      "mid8": 0.2102681242466565,
+      "late": 0.10491027109341731,
+      "early_mid": 0.2601057899892592
+     }
+    },
+    "avg_early_mid": 0.23102448953903723,
+    "avg_early": 0.3063309310124564,
+    "avg_mid8": 0.1557180480656181,
+    "avg_late": 0.09647312166381182
+   },
+   {
+    "name": "cand 12 (petrus)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 5.2,
+     "Armor": 6.0,
+     "Penetration": 1.2,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3772910764442146,
+      "clear_s": 221.87708064412675,
+      "hp_left": 821.9615111339695,
+      "mid8": 0.15302069197790522,
+      "late": 0.12172067115912925,
+      "early_mid": 0.2651558842110599
+     },
+     "petrus": {
+      "early": 0.24889870337536588,
+      "clear_s": 177.95297820511973,
+      "hp_left": 391.1466771670489,
+      "mid8": 0.07796635072419364,
+      "late": 0.09813975802876324,
+      "early_mid": 0.16343252704977976
+     },
+     "salous": {
+      "early": 0.33180891756496983,
+      "clear_s": 238.15308504270385,
+      "hp_left": 760.4345540020022,
+      "mid8": 0.1919841875397474,
+      "late": 0.09196645868462924,
+      "early_mid": 0.2618965525523586
+     }
+    },
+    "avg_early_mid": 0.2301616546043994,
+    "avg_early": 0.3193328991281834,
+    "avg_mid8": 0.1409904100806154,
+    "avg_late": 0.10394229595750726
+   },
+   {
+    "name": "cand 23 (salous)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 6.0,
+     "Health": 35.8
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3881131865879867,
+      "clear_s": 223.92708064412568,
+      "hp_left": 848.4110195723582,
+      "mid8": 0.1545077393512549,
+      "late": 0.11055280144756645,
+      "early_mid": 0.2713104629696208
+     },
+     "petrus": {
+      "early": 0.22098174936705675,
+      "clear_s": 177.95297820511973,
+      "hp_left": 307.9279878586918,
+      "mid8": 0.08742620281197463,
+      "late": 0.08204169191536231,
+      "early_mid": 0.1542039760895157
+     },
+     "salous": {
+      "early": 0.3259772407160602,
+      "clear_s": 238.15308504270385,
+      "hp_left": 737.3020438883492,
+      "mid8": 0.2004169647765609,
+      "late": 0.0983660330978175,
+      "early_mid": 0.2631971027463106
+     }
+    },
+    "avg_early_mid": 0.22957051393514902,
+    "avg_early": 0.31169072555703453,
+    "avg_mid8": 0.14745030231326348,
+    "avg_late": 0.0969868421535821
+   },
+   {
+    "name": "cand 16 (petrus)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Penetration": 1.2,
+     "Armor": 7.2,
+     "Lifedrain_pct": 4.0,
+     "Power": 4.4
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.37300754383029266,
+      "clear_s": 223.92708064412568,
+      "hp_left": 823.0,
+      "mid8": 0.15225470210408132,
+      "late": 0.1231722613033606,
+      "early_mid": 0.262631122967187
+     },
+     "petrus": {
+      "early": 0.24807995672506422,
+      "clear_s": 179.4696448717856,
+      "hp_left": 396.7424263690843,
+      "mid8": 0.08184212529294657,
+      "late": 0.09959049025899616,
+      "early_mid": 0.16496104100900538
+     },
+     "salous": {
+      "early": 0.3258566176466562,
+      "clear_s": 241.95973568372816,
+      "hp_left": 762.3096116735746,
+      "mid8": 0.19524035615321544,
+      "late": 0.09715348027092055,
+      "early_mid": 0.2605484868999358
+     }
+    },
+    "avg_early_mid": 0.2293802169587094,
+    "avg_early": 0.31564803940067104,
+    "avg_mid8": 0.14311239451674776,
+    "avg_late": 0.10663874394442578
+   },
+   {
+    "name": "cand 4 (basko)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 5.6,
+     "Health": 23.5,
+     "Lifedrain_pct": 4.0,
+     "Armor": 2.8
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.38328204091571655,
+      "clear_s": 223.92708064412568,
+      "hp_left": 840.30263235514,
+      "mid8": 0.15210882488892266,
+      "late": 0.11345145130931884,
+      "early_mid": 0.2676954329023196
+     },
+     "petrus": {
+      "early": 0.2275761363463191,
+      "clear_s": 179.4696448717856,
+      "hp_left": 335.8760873843628,
+      "mid8": 0.0868002631803596,
+      "late": 0.07717035645217046,
+      "early_mid": 0.15718819976333936
+     },
+     "salous": {
+      "early": 0.3228325733890773,
+      "clear_s": 241.95973568372816,
+      "hp_left": 748.0475327627129,
+      "mid8": 0.1997693818296483,
+      "late": 0.0987294546074528,
+      "early_mid": 0.2613009776093628
+     }
+    },
+    "avg_early_mid": 0.22872820342500724,
+    "avg_early": 0.31123025021703765,
+    "avg_mid8": 0.14622615663297686,
+    "avg_late": 0.09645042078964737
+   },
+   {
+    "name": "cand 17 (salous)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 6.0,
+     "Health": 23.4,
+     "HealthRegen_per5": 1.4
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.38236228488612684,
+      "clear_s": 223.92708064412568,
+      "hp_left": 841.2019535723322,
+      "mid8": 0.14679227417367263,
+      "late": 0.10520594214613253,
+      "early_mid": 0.26457727952989973
+     },
+     "petrus": {
+      "early": 0.23195251308710874,
+      "clear_s": 177.95297820511973,
+      "hp_left": 344.99198842279503,
+      "mid8": 0.07883878704086125,
+      "late": 0.07671004430266294,
+      "early_mid": 0.15539565006398498
+     },
+     "salous": {
+      "early": 0.33579087830029436,
+      "clear_s": 238.15308504270385,
+      "hp_left": 768.5601003948444,
+      "mid8": 0.19342343439158743,
+      "late": 0.09318468797868215,
+      "early_mid": 0.2646071563459409
+     }
+    },
+    "avg_early_mid": 0.2281933619799419,
+    "avg_early": 0.3167018920911766,
+    "avg_mid8": 0.1396848318687071,
+    "avg_late": 0.09170022480915922
+   },
+   {
+    "name": "cand 18 (salous)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Penetration": 1.2,
+     "Armor": 1.0,
+     "Lifedrain_pct": 4.0,
+     "Power": 5.6,
+     "Health": 22.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3862662802632249,
+      "clear_s": 221.252080644127,
+      "hp_left": 836.4980637630443,
+      "mid8": 0.1520280094602928,
+      "late": 0.1183268669972443,
+      "early_mid": 0.26914714486175884
+     },
+     "petrus": {
+      "early": 0.22271020317347034,
+      "clear_s": 177.95297820511973,
+      "hp_left": 317.8298298560612,
+      "mid8": 0.07975228278587841,
+      "late": 0.09663181813125307,
+      "early_mid": 0.15123124297967439
+     },
+     "salous": {
+      "early": 0.3290430865090412,
+      "clear_s": 238.15308504270385,
+      "hp_left": 747.4890566043836,
+      "mid8": 0.19368069777081762,
+      "late": 0.0916507099562023,
+      "early_mid": 0.2613618921399294
+     }
+    },
+    "avg_early_mid": 0.22724675999378752,
+    "avg_early": 0.3126731899819122,
+    "avg_mid8": 0.14182033000566294,
+    "avg_late": 0.10220313169489988
+   },
+   {
+    "name": "cand 1 (basko)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Penetration": 1.2,
+     "Health": 40.8,
+     "Lifedrain_pct": 4.0,
+     "Power": 4.4
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.38894763575786384,
+      "clear_s": 223.92708064412568,
+      "hp_left": 852.8193862022907,
+      "mid8": 0.15431318539297562,
+      "late": 0.12099849952783419,
+      "early_mid": 0.2716304105754197
+     },
+     "petrus": {
+      "early": 0.21477389035013159,
+      "clear_s": 179.4696448717856,
+      "hp_left": 296.6765997186128,
+      "mid8": 0.09182764712266539,
+      "late": 0.10080262999247808,
+      "early_mid": 0.15330076873639847
+     },
+     "salous": {
+      "early": 0.3081266262838871,
+      "clear_s": 241.95973568372816,
+      "hp_left": 707.1584585430454,
+      "mid8": 0.20409646483824623,
+      "late": 0.10091865996682922,
+      "early_mid": 0.25611154556106663
+     }
+    },
+    "avg_early_mid": 0.22701424162429493,
+    "avg_early": 0.3039493841306275,
+    "avg_mid8": 0.1500790991179624,
+    "avg_late": 0.10757326316238051
+   },
+   {
+    "name": "cand 13 (petrus)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 5.6,
+     "Armor": 5.0,
+     "Lifedrain_pct": 4.0,
+     "HealthRegen_per5": 1.4
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.37252834020717396,
+      "clear_s": 223.92708064412568,
+      "hp_left": 823.0,
+      "mid8": 0.14680695444628075,
+      "late": 0.10938092336526377,
+      "early_mid": 0.25966764732672737
+     },
+     "petrus": {
+      "early": 0.24983503843179786,
+      "clear_s": 179.4696448717856,
+      "hp_left": 405.07525105719424,
+      "mid8": 0.07605271240007411,
+      "late": 0.07208478107660679,
+      "early_mid": 0.16294387541593597
+     },
+     "salous": {
+      "early": 0.3255559785075049,
+      "clear_s": 241.95973568372816,
+      "hp_left": 764.0953279855736,
+      "mid8": 0.190862300746794,
+      "late": 0.09297058301967637,
+      "early_mid": 0.2582091396271494
+     }
+    },
+    "avg_early_mid": 0.22694022078993759,
+    "avg_early": 0.3159731190488256,
+    "avg_mid8": 0.13790732253104962,
+    "avg_late": 0.0914787624871823
+   },
+   {
+    "name": "cand 2 (basko)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 5.2,
+     "Health": 28.2,
+     "Penetration": 1.2,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.38614412141619453,
+      "clear_s": 221.87708064412675,
+      "hp_left": 840.7917958819012,
+      "mid8": 0.15260598929316624,
+      "late": 0.11701479262271187,
+      "early_mid": 0.26937505535468037
+     },
+     "petrus": {
+      "early": 0.2163420448210989,
+      "clear_s": 177.95297820511973,
+      "hp_left": 302.1261403278705,
+      "mid8": 0.08139993173062766,
+      "late": 0.09625834812428968,
+      "early_mid": 0.1488709882758633
+     },
+     "salous": {
+      "early": 0.32202491562843877,
+      "clear_s": 238.15308504270385,
+      "hp_left": 731.1748232690642,
+      "mid8": 0.19507829244913324,
+      "late": 0.09229937186847778,
+      "early_mid": 0.258551604038786
+     }
+    },
+    "avg_early_mid": 0.22559921588977652,
+    "avg_early": 0.3081703606219108,
+    "avg_mid8": 0.14302807115764238,
+    "avg_late": 0.10185750420515978
+   },
+   {
+    "name": "cand 8 (basko)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 5.2,
+     "Health": 28.2,
+     "Mastery": 0.9,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.38148230839968617,
+      "clear_s": 223.92708064412568,
+      "hp_left": 840.614886311016,
+      "mid8": 0.1513974531800697,
+      "late": 0.11443836516104353,
+      "early_mid": 0.2664398807898779
+     },
+     "petrus": {
+      "early": 0.21450918374906977,
+      "clear_s": 177.95297820511973,
+      "hp_left": 300.31477257038364,
+      "mid8": 0.08118612218349179,
+      "late": 0.08661980034711002,
+      "early_mid": 0.14784765296628077
+     },
+     "salous": {
+      "early": 0.3202430724496517,
+      "clear_s": 238.15308504270385,
+      "hp_left": 729.4771273195375,
+      "mid8": 0.19495962831968672,
+      "late": 0.09488408802625622,
+      "early_mid": 0.25760135038466925
+     }
+    },
+    "avg_early_mid": 0.22396296138027597,
+    "avg_early": 0.30541152153280254,
+    "avg_mid8": 0.14251440122774942,
+    "avg_late": 0.09864741784480324
+   },
+   {
+    "name": "cand 6 (basko)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 6.0,
+     "Health": 28.2,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3825079980657135,
+      "clear_s": 223.92708064412568,
+      "hp_left": 840.8110195723581,
+      "mid8": 0.14872609120580388,
+      "late": 0.1068652385632643,
+      "early_mid": 0.2656170446357587
+     },
+     "petrus": {
+      "early": 0.21457088105038377,
+      "clear_s": 177.95297820511973,
+      "hp_left": 300.3279878586932,
+      "mid8": 0.08101744208509538,
+      "late": 0.07828267500554113,
+      "early_mid": 0.14779416156773958
+     },
+     "salous": {
+      "early": 0.3205045389040179,
+      "clear_s": 238.15308504270385,
+      "hp_left": 729.7020438883546,
+      "mid8": 0.1948017078298801,
+      "late": 0.09468263790420019,
+      "early_mid": 0.257653123366949
+     }
+    },
+    "avg_early_mid": 0.22368810985681575,
+    "avg_early": 0.3058611393400384,
+    "avg_mid8": 0.14151508037359312,
+    "avg_late": 0.09327685049100187
+   },
+   {
+    "name": "cand 19 (salous)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 6.4,
+     "Armor": 3.0,
+     "Penetration": 1.2,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.37786008056771747,
+      "clear_s": 220.90416397746057,
+      "hp_left": 818.238915319962,
+      "mid8": 0.1429730866369671,
+      "late": 0.1163801604800225,
+      "early_mid": 0.26041658360234227
+     },
+     "petrus": {
+      "early": 0.22664022271608275,
+      "clear_s": 177.95297820511973,
+      "hp_left": 338.6811850611586,
+      "mid8": 0.06783699424982546,
+      "late": 0.09268418930284002,
+      "early_mid": 0.14723860848295411
+     },
+     "salous": {
+      "early": 0.3307030058994535,
+      "clear_s": 234.72698995723354,
+      "hp_left": 744.880955526504,
+      "mid8": 0.1874204815480447,
+      "late": 0.08428116633124005,
+      "early_mid": 0.2590617437237491
+     }
+    },
+    "avg_early_mid": 0.22223897860301514,
+    "avg_early": 0.3117344363944179,
+    "avg_mid8": 0.13274352081161242,
+    "avg_late": 0.09778183870470086
+   },
+   {
+    "name": "cand 24 (salous)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 6.8,
+     "Armor": 2.0,
+     "Lifedrain_pct": 4.0,
+     "HealthRegen_per5": 1.4
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.37650765216318827,
+      "clear_s": 221.252080644127,
+      "hp_left": 821.5865275098107,
+      "mid8": 0.14077763089697487,
+      "late": 0.10803715446368871,
+      "early_mid": 0.25864264153008154
+     },
+     "petrus": {
+      "early": 0.2349112837671612,
+      "clear_s": 177.95297820511973,
+      "hp_left": 365.0441878261216,
+      "mid8": 0.06577910342051756,
+      "late": 0.07168468813812909,
+      "early_mid": 0.15034519359383938
+     },
+     "salous": {
+      "early": 0.3324724562499293,
+      "clear_s": 235.82698995723345,
+      "hp_left": 758.7273211230399,
+      "mid8": 0.1820862214941493,
+      "late": 0.08640421905905288,
+      "early_mid": 0.2572793388720393
+     }
+    },
+    "avg_early_mid": 0.22208905799865342,
+    "avg_early": 0.31463046406009293,
+    "avg_mid8": 0.12954765193721393,
+    "avg_late": 0.08870868722029022
+   },
+   {
+    "name": "cand 20 (salous)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 6.4,
+     "Armor": 3.0,
+     "Mastery": 0.9,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.37604092509358705,
+      "clear_s": 221.08124731079374,
+      "hp_left": 818.0605298036785,
+      "mid8": 0.14275324584307092,
+      "late": 0.11311041390590974,
+      "early_mid": 0.25939708546832896
+     },
+     "petrus": {
+      "early": 0.22479284525509835,
+      "clear_s": 177.95297820511973,
+      "hp_left": 336.85493233927326,
+      "mid8": 0.06761684811220245,
+      "late": 0.08855957497702102,
+      "early_mid": 0.1462048466836504
+     },
+     "salous": {
+      "early": 0.3293144751441884,
+      "clear_s": 234.72698995723354,
+      "hp_left": 744.1905301250007,
+      "mid8": 0.18321320863685397,
+      "late": 0.08539579505581407,
+      "early_mid": 0.2562638418905212
+     }
+    },
+    "avg_early_mid": 0.22062192468083353,
+    "avg_early": 0.31004941516429124,
+    "avg_mid8": 0.13119443419737578,
+    "avg_late": 0.09568859464624828
+   },
+   {
+    "name": "cand 5 (basko)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 5.8,
+     "Penetration": 1.2,
+     "Health": 18.8,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3826227203201415,
+      "clear_s": 221.252080644127,
+      "hp_left": 831.8211031416087,
+      "mid8": 0.14580398638275788,
+      "late": 0.11428397734456536,
+      "early_mid": 0.2642133533514497
+     },
+     "petrus": {
+      "early": 0.21110911071025598,
+      "clear_s": 177.95297820511973,
+      "hp_left": 295.1090114639001,
+      "mid8": 0.07346157686020564,
+      "late": 0.09289656613555103,
+      "early_mid": 0.1422853437852308
+     },
+     "salous": {
+      "early": 0.31724638143442074,
+      "clear_s": 237.34365662390027,
+      "hp_left": 719.2460323054506,
+      "mid8": 0.18821347583529743,
+      "late": 0.08660543586316194,
+      "early_mid": 0.2527299286348591
+     }
+    },
+    "avg_early_mid": 0.21974287525717986,
+    "avg_early": 0.3036594041549394,
+    "avg_mid8": 0.13582634635942034,
+    "avg_late": 0.09792865978109278
+   },
+   {
+    "name": "cand 7 (basko)",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Power": 5.8,
+     "Mastery": 0.9,
+     "Health": 18.8,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.38108467758389675,
+      "clear_s": 221.252080644127,
+      "hp_left": 831.6434555980244,
+      "mid8": 0.14558854356936546,
+      "late": 0.11169342259193983,
+      "early_mid": 0.2633366105766311
+     },
+     "petrus": {
+      "early": 0.20926918863261948,
+      "clear_s": 177.95297820511973,
+      "hp_left": 293.2902012242129,
+      "mid8": 0.07324559125200034,
+      "late": 0.08869607017203822,
+      "early_mid": 0.1412573899423099
+     },
+     "salous": {
+      "early": 0.31686266349083686,
+      "clear_s": 238.15308504270385,
+      "hp_left": 723.9579995036771,
+      "mid8": 0.18809342538942714,
+      "late": 0.08899830469911753,
+      "early_mid": 0.252478044440132
+     }
+    },
+    "avg_early_mid": 0.21902401498635768,
+    "avg_early": 0.302405509902451,
+    "avg_mid8": 0.1356425200702643,
+    "avg_late": 0.09646259915436518
+   },
+   {
+    "name": "his page 2 Rav Drain,Regen,HP,PWR",
+    "passive": [
+     "ravager"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "HealthRegen_per5": 3.0,
+     "Power": 4.4,
+     "Health": 10.6
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3672034401264351,
+      "clear_s": 224.37291397745904,
+      "hp_left": 827.3876531226971,
+      "mid8": 0.13112973476313813,
+      "late": 0.0846712221617942,
+      "early_mid": 0.2491665874447866
+     },
+     "petrus": {
+      "early": 0.23014518038151047,
+      "clear_s": 179.4696448717856,
+      "hp_left": 368.44465717375505,
+      "mid8": 0.06968483690074936,
+      "late": 0.06355194497125678,
+      "early_mid": 0.14991500864112992
+     },
+     "salous": {
+      "early": 0.3177416087646757,
+      "clear_s": 246.02119401705946,
+      "hp_left": 771.901202291845,
+      "mid8": 0.18578042495148397,
+      "late": 0.0875713098069182,
+      "early_mid": 0.25176101685807983
+     }
+    },
+    "avg_early_mid": 0.2169475376479988,
+    "avg_early": 0.3050300764242071,
+    "avg_mid8": 0.12886499887179048,
+    "avg_late": 0.07859815897998973
+   }
+  ]
+ },
+ "adventurer": {
+  "winner": "cand 9 (petrus)",
+  "picture": "C:\\Users\\Muzzy\\Documents\\dev\\research\\dawngate\\results\\loadout_adventurer.png",
+  "stones": [
+   {
+    "n": 1,
+    "stone": "Spiritstone of Power (Square)",
+    "id": "power_square",
+    "version": "red",
+    "stats": "Power 0.8",
+    "rotation_quarter_turns_cw": 0,
+    "box_top_left_col_row": [
+     0,
+     2
+    ],
+    "outline": [
+     [
+      0.0,
+      2.0
+     ],
+     [
+      1.0,
+      2.0
+     ],
+     [
+      1.0,
+      3.0
+     ],
+     [
+      0.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "red",
+      "spark": "Red Spark of Armor"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stone": "Spiritstone of Power (Square)",
+    "id": "power_square",
+    "version": "red",
+    "stats": "Power 0.8",
+    "rotation_quarter_turns_cw": 0,
+    "box_top_left_col_row": [
+     3,
+     2
+    ],
+    "outline": [
+     [
+      3.0,
+      2.0
+     ],
+     [
+      4.0,
+      2.0
+     ],
+     [
+      4.0,
+      3.0
+     ],
+     [
+      3.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "red",
+      "spark": "Red Spark of Armor"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 0,
+    "box_top_left_col_row": [
+     1,
+     0
+    ],
+    "outline": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      2.0
+     ],
+     [
+      3.0,
+      2.0
+     ],
+     [
+      3.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 2,
+    "box_top_left_col_row": [
+     0,
+     0
+    ],
+    "outline": [
+     [
+      3.0,
+      2.0
+     ],
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      3.0,
+      1.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "stone": "Spiritstone of the Adventurer",
+    "id": "adventurer",
+    "version": "passive",
+    "stats": "passive",
+    "rotation_quarter_turns_cw": 2,
+    "box_top_left_col_row": [
+     0,
+     2
+    ],
+    "outline": [
+     [
+      4.0,
+      4.0
+     ],
+     [
+      0.0,
+      4.0
+     ],
+     [
+      0.0,
+      3.0
+     ],
+     [
+      1.0,
+      3.0
+     ],
+     [
+      1.0,
+      2.0
+     ],
+     [
+      3.0,
+      2.0
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      4.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     }
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "name": "cand 9 (petrus)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Power": 4.8,
+     "Armor": 8.0,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3475559686757592,
+      "clear_s": 231.77983974355962,
+      "hp_left": 801.3675038995835,
+      "mid8": 0.14467877952841288,
+      "late": 0.09361262724296349,
+      "early_mid": 0.24611737410208606
+     },
+     "petrus": {
+      "early": 0.18688496200549146,
+      "clear_s": 191.76942307690842,
+      "hp_left": 306.2946345548161,
+      "mid8": 0.08255447828132977,
+      "late": 0.07735036388965386,
+      "early_mid": 0.1347197201434106
+     },
+     "salous": {
+      "early": 0.2651600162429539,
+      "clear_s": 258.3877289094233,
+      "hp_left": 687.0916383001007,
+      "mid8": 0.17917932868905906,
+      "late": 0.0951037744014834,
+      "early_mid": 0.22216967246600647
+     }
+    },
+    "avg_early_mid": 0.20100225557050103,
+    "avg_early": 0.2665336489747348,
+    "avg_mid8": 0.13547086216626722,
+    "avg_late": 0.08868892184470024
+   },
+   {
+    "name": "cand 10 (petrus)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Power": 5.4,
+     "Lifedrain_pct": 4.0,
+     "Armor": 6.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3476889488020249,
+      "clear_s": 230.72983974355984,
+      "hp_left": 798.4456261113122,
+      "mid8": 0.13816126373502186,
+      "late": 0.09411627186750957,
+      "early_mid": 0.24292510626852337
+     },
+     "petrus": {
+      "early": 0.18279841172344455,
+      "clear_s": 186.80067307690982,
+      "hp_left": 279.4160420312857,
+      "mid8": 0.0759935660750839,
+      "late": 0.072185492547332,
+      "early_mid": 0.12939598889926424
+     },
+     "salous": {
+      "early": 0.2500157703436627,
+      "clear_s": 258.3877289094233,
+      "hp_left": 650.8871504195228,
+      "mid8": 0.17355574114722855,
+      "late": 0.09087995047851391,
+      "early_mid": 0.21178575574544561
+     }
+    },
+    "avg_early_mid": 0.19470228363774442,
+    "avg_early": 0.2601677102897107,
+    "avg_mid8": 0.1292368569857781,
+    "avg_late": 0.08572723829778517
+   },
+   {
+    "name": "cand 11 (petrus)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Penetration": 1.2,
+     "Armor": 7.0,
+     "Lifedrain_pct": 4.0,
+     "Power": 3.2
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.33726301542421866,
+      "clear_s": 235.59650641022617,
+      "hp_left": 800.2072000621521,
+      "mid8": 0.140140919838451,
+      "late": 0.09640450749093692,
+      "early_mid": 0.23870196763133483
+     },
+     "petrus": {
+      "early": 0.174093880541935,
+      "clear_s": 192.36525641024164,
+      "hp_left": 284.3312577464516,
+      "mid8": 0.07946744987529444,
+      "late": 0.07504453289529969,
+      "early_mid": 0.12678066520861472
+     },
+     "salous": {
+      "early": 0.2521495190023651,
+      "clear_s": 258.8922160889103,
+      "hp_left": 663.9801106761943,
+      "mid8": 0.1762866077315147,
+      "late": 0.09309002385094936,
+      "early_mid": 0.21421806336693988
+     }
+    },
+    "avg_early_mid": 0.19323356540229644,
+    "avg_early": 0.2545021383228396,
+    "avg_mid8": 0.1319649924817534,
+    "avg_late": 0.088179688079062
+   },
+   {
+    "name": "cand 6 (basko)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 4.0,
+     "Armor": 6.0,
+     "Health": 22.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3513994545102847,
+      "clear_s": 235.59650641022617,
+      "hp_left": 820.5539014531925,
+      "mid8": 0.13793279559889604,
+      "late": 0.09194753826902517,
+      "early_mid": 0.24466612505459037
+     },
+     "petrus": {
+      "early": 0.12584941019219953,
+      "clear_s": 200.6461387631788,
+      "hp_left": 179.15243980189675,
+      "mid8": 0.09462716974482527,
+      "late": 0.08310157160049829,
+      "early_mid": 0.1102382899685124
+     },
+     "salous": {
+      "early": 0.257568156303503,
+      "clear_s": 258.8922160889103,
+      "hp_left": 664.678301378318,
+      "mid8": 0.19000177789059391,
+      "late": 0.10142056702183266,
+      "early_mid": 0.22378496709704845
+     }
+    },
+    "avg_early_mid": 0.19289646070671707,
+    "avg_early": 0.24493900700199575,
+    "avg_mid8": 0.1408539144114384,
+    "avg_late": 0.09215655896378538
+   },
+   {
+    "name": "cand 14 (petrus)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 4.0,
+     "Armor": 9.2
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.34124360575481544,
+      "clear_s": 235.59650641022617,
+      "hp_left": 803.894431476374,
+      "mid8": 0.13173417508781438,
+      "late": 0.09040007148819683,
+      "early_mid": 0.2364888904213149
+     },
+     "petrus": {
+      "early": 0.13927190487300342,
+      "clear_s": 200.6461387631788,
+      "hp_left": 225.45141976196177,
+      "mid8": 0.08632358336592624,
+      "late": 0.08034770938345877,
+      "early_mid": 0.11279774411946483
+     },
+     "salous": {
+      "early": 0.2712395817003998,
+      "clear_s": 258.8922160889103,
+      "hp_left": 706.8184020668455,
+      "mid8": 0.18233508200849266,
+      "late": 0.09750895822809712,
+      "early_mid": 0.22678733185444622
+     }
+    },
+    "avg_early_mid": 0.1920246554650753,
+    "avg_early": 0.25058503077607286,
+    "avg_mid8": 0.13346428015407777,
+    "avg_late": 0.0894189130332509
+   },
+   {
+    "name": "cand 1 (basko)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Power": 4.8,
+     "Health": 37.6,
+     "Lifedrain_pct": 4.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3586221377387573,
+      "clear_s": 231.77983974355962,
+      "hp_left": 824.5717195381461,
+      "mid8": 0.14493299103384932,
+      "late": 0.08771415635742692,
+      "early_mid": 0.2517775643863033
+     },
+     "petrus": {
+      "early": 0.1388918850616407,
+      "clear_s": 191.76942307690842,
+      "hp_left": 175.99938348757112,
+      "mid8": 0.08729614213113984,
+      "late": 0.07473794294861737,
+      "early_mid": 0.11309401359639028
+     },
+     "salous": {
+      "early": 0.21423080570601785,
+      "clear_s": 258.3877289094233,
+      "hp_left": 554.7612628858432,
+      "mid8": 0.18402521916170977,
+      "late": 0.09569234675942465,
+      "early_mid": 0.1991280124338638
+     }
+    },
+    "avg_early_mid": 0.18799986347218578,
+    "avg_early": 0.23724827616880528,
+    "avg_mid8": 0.1387514507755663,
+    "avg_late": 0.08604814868848965
+   },
+   {
+    "name": "cand 4 (basko)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Power": 5.4,
+     "Lifedrain_pct": 4.0,
+     "Health": 28.2
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.35594952955765646,
+      "clear_s": 230.72983974355984,
+      "hp_left": 815.9373801089486,
+      "mid8": 0.1381337684763126,
+      "late": 0.0894296252702241,
+      "early_mid": 0.24704164901698453
+     },
+     "petrus": {
+      "early": 0.14721017365058012,
+      "clear_s": 186.80067307690982,
+      "hp_left": 182.667396390798,
+      "mid8": 0.0794785539629676,
+      "late": 0.07010360952986655,
+      "early_mid": 0.11334436380677386
+     },
+     "salous": {
+      "early": 0.2110770688088359,
+      "clear_s": 258.3877289094233,
+      "hp_left": 549.6057140578292,
+      "mid8": 0.17713005506443974,
+      "late": 0.09122871334733514,
+      "early_mid": 0.1941035619366378
+     }
+    },
+    "avg_early_mid": 0.1848298582534654,
+    "avg_early": 0.23807892400569083,
+    "avg_mid8": 0.13158079250123997,
+    "avg_late": 0.08358731604914194
+   },
+   {
+    "name": "cand 8 (basko)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Power": 4.8,
+     "CDR_pct": 0.8,
+     "Lifedrain_pct": 4.0,
+     "Health": 28.2
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3507901700761304,
+      "clear_s": 230.7485897435598,
+      "hp_left": 812.0553455467003,
+      "mid8": 0.14681803232809365,
+      "late": 0.07658733065534798,
+      "early_mid": 0.24880410120211202
+     },
+     "petrus": {
+      "early": 0.12357275856411702,
+      "clear_s": 191.60692307690866,
+      "hp_left": 147.764494308797,
+      "mid8": 0.08500618517891685,
+      "late": 0.064213605468898,
+      "early_mid": 0.10428947187151694
+     },
+     "salous": {
+      "early": 0.2171303117918906,
+      "clear_s": 256.6315323282281,
+      "hp_left": 562.8551494153221,
+      "mid8": 0.17817082182359825,
+      "late": 0.09229946729800181,
+      "early_mid": 0.19765056680774443
+     }
+    },
+    "avg_early_mid": 0.18358137996045779,
+    "avg_early": 0.23049774681071267,
+    "avg_mid8": 0.13666501311020293,
+    "avg_late": 0.0777001344740826
+   },
+   {
+    "name": "cand 2 (basko)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 4.0,
+     "Health": 50.2
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.35254651999037057,
+      "clear_s": 235.59650641022617,
+      "hp_left": 821.4904106558502,
+      "mid8": 0.13750790734555135,
+      "late": 0.08737023897536145,
+      "early_mid": 0.24502721366796096
+     },
+     "petrus": {
+      "early": 0.08468911117834403,
+      "clear_s": 200.6461387631788,
+      "hp_left": 69.8365016862265,
+      "mid8": 0.09756684214908284,
+      "late": 0.08087613950898849,
+      "early_mid": 0.09112797666371344
+     },
+     "salous": {
+      "early": 0.2183222111542911,
+      "clear_s": 258.8922160889103,
+      "hp_left": 563.3968650166324,
+      "mid8": 0.1930848645461303,
+      "late": 0.10160501936091357,
+      "early_mid": 0.2057035378502107
+     }
+    },
+    "avg_early_mid": 0.18061957606062837,
+    "avg_early": 0.21851928077433524,
+    "avg_mid8": 0.14271987134692152,
+    "avg_late": 0.08995046594842115
+   },
+   {
+    "name": "cand 17 (salous)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 3.2,
+     "Armor": 6.0,
+     "Health": 22.0,
+     "Haste": 0.8
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3492951337018549,
+      "clear_s": 237.06611053647737,
+      "hp_left": 822.187792012818,
+      "mid8": 0.14478395365839883,
+      "late": 0.0912411520874282,
+      "early_mid": 0.24703954368012687
+     },
+     "petrus": {
+      "early": 0.12481439378181369,
+      "clear_s": 199.3153535451025,
+      "hp_left": 174.53519791427925,
+      "mid8": 0.0985539911307812,
+      "late": 0.08302537720819544,
+      "early_mid": 0.11168419245629745
+     },
+     "salous": {
+      "early": 0.25150091874622366,
+      "clear_s": 259.3933232562504,
+      "hp_left": 657.5810028948201,
+      "mid8": 0.09547999784913727,
+      "late": 0.10267462482585751,
+      "early_mid": 0.17349045829768045
+     }
+    },
+    "avg_early_mid": 0.17740473147803493,
+    "avg_early": 0.2418701487432974,
+    "avg_mid8": 0.11293931421277244,
+    "avg_late": 0.09231371804049371
+   },
+   {
+    "name": "cand 15 (petrus)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 3.2,
+     "Armor": 8.0,
+     "Health": 18.4
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3470743823467262,
+      "clear_s": 237.69257009586212,
+      "hp_left": 822.0134070477314,
+      "mid8": 0.14137141997286434,
+      "late": 0.09565001653995849,
+      "early_mid": 0.24422290115979528
+     },
+     "petrus": {
+      "early": 0.12761398204242821,
+      "clear_s": 199.84613876317917,
+      "hp_left": 183.22063263601424,
+      "mid8": 0.09799897128856003,
+      "late": 0.08640523648522723,
+      "early_mid": 0.11280647666549412
+     },
+     "salous": {
+      "early": 0.24856236552481392,
+      "clear_s": 262.38994578976514,
+      "hp_left": 658.447927245811,
+      "mid8": 0.0985423663147571,
+      "late": 0.10381690657276124,
+      "early_mid": 0.1735523659197855
+     }
+    },
+    "avg_early_mid": 0.17686058124835832,
+    "avg_early": 0.24108357663798943,
+    "avg_mid8": 0.11263758585872714,
+    "avg_late": 0.09529071986598232
+   },
+   {
+    "name": "cand 12 (petrus)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 3.2,
+     "Armor": 8.0,
+     "Haste": 1.6
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3409537713840374,
+      "clear_s": 236.16895477258154,
+      "hp_left": 803.536932979202,
+      "mid8": 0.1356786292521444,
+      "late": 0.08681247961014213,
+      "early_mid": 0.2383162003180909
+     },
+     "petrus": {
+      "early": 0.13510977552820558,
+      "clear_s": 198.53678502667336,
+      "hp_left": 214.31439357851568,
+      "mid8": 0.09041171838040885,
+      "late": 0.07744682840304881,
+      "early_mid": 0.11276074695430721
+     },
+     "salous": {
+      "early": 0.27301691559157293,
+      "clear_s": 257.44989702001754,
+      "hp_left": 713.0994683456702,
+      "mid8": 0.08407150642933696,
+      "late": 0.09713623498583791,
+      "early_mid": 0.17854421101045495
+     }
+    },
+    "avg_early_mid": 0.17654038609428435,
+    "avg_early": 0.24969348750127196,
+    "avg_mid8": 0.10338728468729674,
+    "avg_late": 0.08713184766634295
+   },
+   {
+    "name": "cand 13 (petrus)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 3.2,
+     "Armor": 10.6
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.33908643929870314,
+      "clear_s": 228.76340342919912,
+      "hp_left": 776.5837677210548,
+      "mid8": 0.13587733796596452,
+      "late": 0.09401084033146315,
+      "early_mid": 0.23748188863233383
+     },
+     "petrus": {
+      "early": 0.13759962852549731,
+      "clear_s": 199.84613876317917,
+      "hp_left": 219.1135055790196,
+      "mid8": 0.09066852416178198,
+      "late": 0.0838028956968036,
+      "early_mid": 0.11413407634363965
+     },
+     "salous": {
+      "early": 0.25911879748795646,
+      "clear_s": 262.38994578976514,
+      "hp_left": 692.0318861498848,
+      "mid8": 0.09112157452470154,
+      "late": 0.10029380547152555,
+      "early_mid": 0.175120186006329
+     }
+    },
+    "avg_early_mid": 0.17557871699410085,
+    "avg_early": 0.24526828843738566,
+    "avg_mid8": 0.10588914555081601,
+    "avg_late": 0.09270251383326411
+   },
+   {
+    "name": "cand 16 (petrus)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 3.6,
+     "Armor": 6.0,
+     "HealthRegen_per5": 1.4
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.33385625890405507,
+      "clear_s": 237.50923676252896,
+      "hp_left": 803.709209629802,
+      "mid8": 0.1380631619870779,
+      "late": 0.08136608180437382,
+      "early_mid": 0.2359597104455665
+     },
+     "petrus": {
+      "early": 0.12901033201779336,
+      "clear_s": 200.6461387631788,
+      "hp_left": 211.1151562959869,
+      "mid8": 0.07761747268408142,
+      "late": 0.07284835351566701,
+      "early_mid": 0.10331390235093739
+     },
+     "salous": {
+      "early": 0.2562679085225526,
+      "clear_s": 260.2243207897647,
+      "hp_left": 683.9840722668032,
+      "mid8": 0.07885881759696438,
+      "late": 0.09141868962610863,
+      "early_mid": 0.1675633630597585
+     }
+    },
+    "avg_early_mid": 0.1689456586187541,
+    "avg_early": 0.23971149981480036,
+    "avg_mid8": 0.09817981742270791,
+    "avg_late": 0.08187770831538316
+   },
+   {
+    "name": "cand 7 (basko)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 3.2,
+     "Health": 50.2,
+     "CDR_pct": 0.8
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.35231356593521596,
+      "clear_s": 236.7300700958624,
+      "hp_left": 835.7784334713723,
+      "mid8": 0.1458111369926328,
+      "late": 0.08667514016526412,
+      "early_mid": 0.24906235146392436
+     },
+     "petrus": {
+      "early": 0.08050653092890249,
+      "clear_s": 200.22113876317906,
+      "hp_left": 63.78818199611151,
+      "mid8": 0.10294817089472391,
+      "late": 0.0750308126961732,
+      "early_mid": 0.0917273509118132
+     },
+     "salous": {
+      "early": 0.20260534174608294,
+      "clear_s": 261.3785942940394,
+      "hp_left": 539.8373710957304,
+      "mid8": 0.09947401573612721,
+      "late": 0.1026276225357336,
+      "early_mid": 0.15103967874110508
+     }
+    },
+    "avg_early_mid": 0.16394312703894756,
+    "avg_early": 0.2118084795367338,
+    "avg_mid8": 0.1160777745411613,
+    "avg_late": 0.08811119179905698
+   },
+   {
+    "name": "cand 5 (basko)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 3.2,
+     "Health": 37.6,
+     "Haste": 1.6
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.3502297993073107,
+      "clear_s": 236.16895477258154,
+      "hp_left": 822.6670951697953,
+      "mid8": 0.13558368644965496,
+      "late": 0.08106763576198964,
+      "early_mid": 0.24290674287848282
+     },
+     "petrus": {
+      "early": 0.08298727141451502,
+      "clear_s": 198.53678502667336,
+      "hp_left": 73.80222672808631,
+      "mid8": 0.0948827407610679,
+      "late": 0.07483178922609587,
+      "early_mid": 0.08893500608779145
+     },
+     "salous": {
+      "early": 0.22289437652609756,
+      "clear_s": 257.44989702001754,
+      "hp_left": 582.7622117676608,
+      "mid8": 0.08907952379610812,
+      "late": 0.09768360804620779,
+      "early_mid": 0.15598695016110284
+     }
+    },
+    "avg_early_mid": 0.16260956637579238,
+    "avg_early": 0.21870381574930775,
+    "avg_mid8": 0.106515317002277,
+    "avg_late": 0.08452767767809777
+   },
+   {
+    "name": "cand 3 (basko)",
+    "passive": [
+     "adventurer"
+    ],
+    "totals": {
+     "Lifedrain_pct": 4.0,
+     "Power": 3.2,
+     "Health": 56.0
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.34554654590418726,
+      "clear_s": 237.69257009586212,
+      "hp_left": 815.2717406629463,
+      "mid8": 0.14120225325513305,
+      "late": 0.08978160802177587,
+      "early_mid": 0.24337439957966017
+     },
+     "petrus": {
+      "early": 0.07372037263492033,
+      "clear_s": 199.84613876317917,
+      "hp_left": 39.55121547085425,
+      "mid8": 0.10213886977629069,
+      "late": 0.08363315815776223,
+      "early_mid": 0.08792962120560552
+     },
+     "salous": {
+      "early": 0.19584869330353416,
+      "clear_s": 262.38994578976514,
+      "hp_left": 522.5377808329966,
+      "mid8": 0.10297718381554631,
+      "late": 0.10422366957069941,
+      "early_mid": 0.14941293855954024
+     }
+    },
+    "avg_early_mid": 0.16023898644826864,
+    "avg_early": 0.2050385372808806,
+    "avg_mid8": 0.11543943561565669,
+    "avg_late": 0.09254614525007916
+   },
+   {
+    "name": "his page 6 AdvRav",
+    "passive": [
+     "adventurer",
+     "ravager"
+    ],
+    "totals": {
+     "Armor": 11.3,
+     "Power": 4.0,
+     "Health": 10.6
+    },
+    "per_shaper": {
+     "basko": {
+      "early": 0.24248552099581,
+      "clear_s": 223.81768527201777,
+      "hp_left": 507.51405468087995,
+      "mid8": 0.10400432673248741,
+      "late": 0.056498052952215855,
+      "early_mid": 0.1732449238641487
+     },
+     "petrus": {
+      "early": 0.07393477700890762,
+      "clear_s": 180.70275641024637,
+      "hp_left": -22.680570901080642,
+      "mid8": 0.04489406514613485,
+      "late": 0.0356168924292305,
+      "early_mid": 0.059414421077521234
+     },
+     "salous": {
+      "early": 0.11589249602949546,
+      "clear_s": 247.28774572646066,
+      "hp_left": 265.00528338859857,
+      "mid8": 0.16074328818413167,
+      "late": 0.056623343215434614,
+      "early_mid": 0.13831789210681356
+     }
+    },
+    "avg_early_mid": 0.12365907901616117,
+    "avg_early": 0.14410426467807103,
+    "avg_mid8": 0.10321389335425131,
+    "avg_late": 0.049579429532293655
+   }
+  ]
+ }
+}

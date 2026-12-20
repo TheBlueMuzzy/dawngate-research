@@ -1,6 +1,15 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-19, end of session) — "Build the 3 Loadouts"
+## ▶ RESUME HERE (2026-12-19, late) — the 3 Loadouts are built
+- `python tools/three_loadouts.py` (`--score` reuses results/three_loadouts_candidates.pkl). Solver per passive per shaper (passive required, top 8 each), pooled, every page scored for all 3 shapers: early (3 steps) + mid8 duel; winner = best average (early+mid)/2. Table in results/three_loadouts.log, numbers in results/three_loadouts.json.
+- **Warden** (results/loadout_warden.png): Warden + 2 Draining (Power sparks) + green Health square. Totals Health 34.5, LD 4, Power 4.4. Avg e+mid .241. Ties: all 13 Warden pages .197-.241; Armor versions (Armor 10, LD 4, Power 3.2) .239 and his page 4 .235.
+- **Ravager** (results/loadout_ravager.png): Ravager + 2 Draining + Health square + 2 Health triangles. Totals Armor 3, Health 35.8, LD 4, Power 4.8. Avg .236; all 25 pages .217-.236 (ties); his page 2 last (.217). One half-cell left empty.
+- **Adventurer** (results/loadout_adventurer.png): Adventurer + 2 Draining + 2 red Power squares, Armor sparks in every any/red socket. Totals Armor 8, LD 4, Power 4.8. Avg .201 (~.04 behind the other two, at the tie line). His old AdvRav page 6: .124 (really worse).
+- Every page's core: 2 Draining (LD 4). Health beat Armor as filler on Warden/Ravager by a hair (ties).
+- Next: Muzzy builds them in game and sends "Loadout Statistics" screenshots to check; then each shaper's own items.
+
+
+## (done, see above) "Build the 3 Loadouts" plan
 **When Muzzy says "Build the 3 Loadouts"** (his exact plan, 2026-12-19): he is deleting ALL his saved pages. Give him exactly **three pages to create in the game**: one built around **Warden**, one around **Ravager**, one around **Adventurer**. Each is ONE page shared by his bruiser junglers (Basko, Petrus, Salous), not one per shaper.
 - **Judge them by early + mid** (level 8 duel), equal weight — his bruisers aim for power curve B (data/muzzy_strategy.md). Show late too. Gaps under 0.04 are ties.
 - **What already exists:**
