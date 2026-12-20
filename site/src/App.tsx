@@ -185,7 +185,6 @@ function Levels({ sh }: { sh: ShaperId }) {
   const spellAt = (lvl: number) => SPELLS.find(s => s.lvl === lvl)
   return (
     <div className="panel">
-      <h2>Level-up order</h2>
       <div className="abil">
         <Tip tip={<AbilityTip sh={sh} k="PASSIVE" />} wide><Icon src={abilityImg(sh, 'passive')} label="Passive" size={44} /></Tip>
         <span><small>Passive</small>{S.abilities.PASSIVE}</span>
@@ -286,14 +285,10 @@ function LineageRow({ n, count }: { n: string; count?: number }) {
   const chain = lineage(n)
   return (
     <div className="line">
-      <div className="chain">
-        {chain.slice(0, -1).map(c => (
-          <span key={c} className="part" title={`${c} · ${D.items[c]?.cost} vim · ${statLine(c)}`}>
-            <Icon src={itemImg(c)} label={c} size={30} /><span>{c}</span><i>›</i>
-          </span>
-        ))}
-      </div>
-      <ItemTile n={n} count={count} />
+      {chain.map((c, i) => [
+        i > 0 && <i key={c + '>'} className="arrow">›</i>,
+        <ItemTile key={c} n={c} count={c === n ? count : undefined} />,
+      ])}
     </div>
   )
 }
@@ -341,10 +336,9 @@ export default function App() {
       <main>
         <section className="band" style={{ paddingTop: 0 }}><div className="wrap top">
           <MapView sh={sh} />
-          <div><Levels sh={sh} /></div>
+          <div className="side"><Levels sh={sh} /><Loadout sh={sh} /></div>
         </div></section>
-        <section className="band alt"><div className="wrap grid2">
-          <Loadout sh={sh} />
+        <section className="band alt"><div className="wrap">
           <Items sh={sh} />
         </div></section>
       </main>

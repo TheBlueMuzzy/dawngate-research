@@ -91,11 +91,13 @@ figcaption{display:flex;gap:8px;align-items:center;padding:10px 14px;color:var(-
 @media(max-width:520px){.step{grid-template-columns:minmax(0,1fr);gap:4px}.step>b{padding-top:0}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .lines{display:grid;gap:8px}
-.line{display:grid;grid-template-columns:minmax(0,15.5em) minmax(0,1fr);align-items:center;gap:6px}
-.chain{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap}
-@media(max-width:520px){.line{grid-template-columns:minmax(0,1fr)}.chain{justify-content:flex-start}}
-.part{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--dim)}
-.part i{font-style:normal;color:var(--dim);font-size:18px;margin:0 2px}
+.line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr) 1.2em) minmax(0,1fr);align-items:center;gap:6px}
+/* final items line up in the last column; shorter lineages start further right */
+.line>.item:only-child{grid-column:5}
+.line>.item:first-child:nth-last-child(3){grid-column:3}
+.arrow{font-style:normal;color:var(--dim);font-size:22px;text-align:center}
+@media(max-width:700px){.lines{gap:22px}.line{grid-template-columns:minmax(0,1fr)}.line>.item{grid-column:auto!important}.arrow{transform:rotate(90deg);line-height:1}}
+.side{display:grid;gap:16px}
 .item{display:flex;gap:10px;align-items:center;background:var(--tile);border-radius:10px;padding:8px}
 .item b{display:block;font-size:15px}
 .item .cost{color:var(--gold);font-size:13px}
