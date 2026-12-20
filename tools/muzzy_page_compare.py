@@ -278,11 +278,13 @@ def write(out):
     a("- Picture: `results/muzzy_page_his.png`.")
     a("")
     a("## Scores")
-    a("| Page | Score (range) | Clear + walk (s) | Health left | Gank dealt % | Gank lost % | Page totals |")
-    a("|---|---|---|---|---|---|---|")
+    a("| Page | Score (range) | Clear + walk (s) | Health left | Gank dealt % | Gank lost % | Pulls | Page totals |")
+    a("|---|---|---|---|---|---|---|---|")
     for p in sorted(out["pages"], key=lambda p: -M(p, "score")):
+        tac_ = collections.Counter(r["tactic"] for r in p["runs"]).most_common(1)[0][0]
         a(f"| {p['name']} | {M(p, 'score'):.3f} ({p['lo']['score']:.3f}-{p['hi']['score']:.3f}) | "
           f"{M(p, 'clear_s'):.0f} | {M(p, 'hp_left'):.0f} | {M(p, 'dealt'):.0f} | {M(p, 'lost'):.0f} | "
+          f"{'whole camp' if tac_ == 'all_in' else 'one at a time'} | "
           f"{txt(p['totals'])}; {', '.join(x.capitalize() for x in p['passive']) or 'no passive'} |")
     a("")
     a("His page against the others (other minus his; ≈ = tie):")
@@ -346,6 +348,29 @@ def write(out):
           f"{vs(p, his, 'dealt', '{:+.1f}')}, lost {vs(p, his, 'lost', '{:+.1f}')} points.")
         a("")
     a(f"- His sparks: {his['sparks']}. His stones: {his['stones']}.")
+    a("")
+    sl = out["slopes"]
+    k1000 = lambda k, n: 1000 * n * sl[k]["score"]  # noqa: E731  score x1000 for n points of k
+    a("### What changed, and why")
+    a(f"- **The 5 Celerity sparks go.** 0.4% CDR is worth {k1000('CDR_pct', 0.4):.1f} / 1000 each on his page; "
+      f"an Armor spark {k1000('Armor', 1):.1f}, a Power spark {k1000('Power', 0.4):.1f}. His blue stones (2 Armor "
+      "squares) only take blue sparks, which is why they are swapped out, not just re-sparked. On Hoplite and "
+      "Ravager the any sockets switch from Celerity to Armor.")
+    a(f"- **(a) the free space:** his 2 red Regeneration wedges + Armor wedge + 2 blue Armor squares "
+      f"(Regen 2.4 + Armor 5.6 ≈ {k1000('HealthRegen_per5', 2.4) + k1000('Armor', 5.6):.0f} / 1000, sparks 3 Armor "
+      f"+ 2 Celerity) become 3 green Regeneration wedges + 2 red Power squares (Regen 4.2 + Power 1.6 ≈ "
+      f"{k1000('HealthRegen_per5', 4.2) + k1000('Power', 1.6):.0f} / 1000, sparks 3 Power + 2 Armor). "
+      "Regen pays on this page because it keeps healing on the walks between camps, and with no Lifedrain "
+      "nothing else heals him.")
+    a("- **(a) cannot add Lifedrain:** with Hoplite and Ravager where he put them, no Draining stone fits in "
+      "the 26 quarter-cells left (checked every spot and turn).")
+    a(f"- **(b) moves the passives to make room for 1 Draining stone.** 2% Lifedrain ≈ "
+      f"{k1000('Lifedrain_pct', 2):.0f} / 1000 on its own, the biggest single gain on this page, plus 3 more "
+      "green sockets for Power.")
+    a(f"- **(b) vs recommended:** score {vs(ib, rec, 'score', '{:+.3f}')}, clear {vs(ib, rec, 'clear_s')} s, "
+      f"Health left {vs(ib, rec, 'hp_left')}, gank dealt {vs(ib, rec, 'dealt', '{:+.1f}')}, lost "
+      f"{vs(ib, rec, 'lost', '{:+.1f}')}. Hoplite + Ravager take about half the board, so there is room for only "
+      "1 Draining stone instead of 2-4.")
     a("")
     a("### Why, in numbers: what one point is worth on his page")
     a("| Stat | Score ×1000 per point | Clear (s) | Health left | Per spark / stone (score ×1000) |")

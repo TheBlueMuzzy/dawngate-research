@@ -8,14 +8,14 @@ Made by `tools/muzzy_page_compare.py`. Full sim (clear one side + walk to lane, 
 - Picture: `results/muzzy_page_his.png`.
 
 ## Scores
-| Page | Score (range) | Clear + walk (s) | Health left | Gank dealt % | Gank lost % | Page totals |
-|---|---|---|---|---|---|---|
-| 4x Draining, any sockets Power | 0.397 (0.396-0.399) | 206 | 823 | 63 | 26 | Lifedrain % 8, Power 6.4; no passive |
-| 4x Draining, any sockets Armor (his) | 0.389 (0.387-0.391) | 209 | 823 | 62 | 25 | Armor 4, Lifedrain % 8, Power 4.8; no passive |
-| recommended | 0.382 (0.365-0.400) | 211 | 776 | 61 | 22 | Armor 9, CDR % 0.4, Lifedrain % 4, Power 3.2; Warden |
-| improved b: passives free to move | 0.370 (0.366-0.373) | 222 | 803 | 65 | 27 | Armor 7.8, Health 11, Lifedrain % 2, Power 3.6; Hoplite, Ravager |
-| improved a: passives where he put them | 0.329 (0.324-0.332) | 221 | 707 | 65 | 28 | Armor 6, Regen /5 s 4.2, Power 4.4; Hoplite, Ravager |
-| his page (Hoplite + Ravager) | 0.290 (0.270-0.303) | 222 | 638 | 64 | 28 | Armor 9.6, CDR % 2, Regen /5 s 2.4, Power 1.6; Hoplite, Ravager |
+| Page | Score (range) | Clear + walk (s) | Health left | Gank dealt % | Gank lost % | Pulls | Page totals |
+|---|---|---|---|---|---|---|---|
+| 4x Draining, any sockets Power | 0.397 (0.396-0.399) | 206 | 823 | 63 | 26 | whole camp | Lifedrain % 8, Power 6.4; no passive |
+| 4x Draining, any sockets Armor (his) | 0.389 (0.387-0.391) | 209 | 823 | 62 | 25 | whole camp | Armor 4, Lifedrain % 8, Power 4.8; no passive |
+| recommended | 0.382 (0.365-0.400) | 211 | 776 | 61 | 22 | whole camp | Armor 9, CDR % 0.4, Lifedrain % 4, Power 3.2; Warden |
+| improved b: passives free to move | 0.370 (0.366-0.373) | 222 | 803 | 65 | 27 | one at a time | Armor 7.8, Health 11, Lifedrain % 2, Power 3.6; Hoplite, Ravager |
+| improved a: passives where he put them | 0.329 (0.324-0.332) | 221 | 707 | 65 | 28 | one at a time | Armor 6, Regen /5 s 4.2, Power 4.4; Hoplite, Ravager |
+| his page (Hoplite + Ravager) | 0.290 (0.270-0.303) | 222 | 638 | 64 | 28 | one at a time | Armor 9.6, CDR % 2, Regen /5 s 2.4, Power 1.6; Hoplite, Ravager |
 
 His page against the others (other minus his; ≈ = tie):
 
@@ -58,6 +58,13 @@ Same stones and sparks, passive effect switched off (score / clear s / Health le
 - Score 0.370 vs his 0.290 (+0.081); clear -1 s; Health left +165; gank dealt +1.1, lost -1.2 points.
 
 - His sparks: 5× Blue Celerity, 4× Green Power, 4× Red Armor. His stones: Spiritstone of the Ravager (passive), Spiritstone of the Hoplite (passive), 2× Spiritstone of Regeneration (red), (unnamed) Armor (red), 2× Spiritstone of Armor (Square) (blue).
+
+### What changed, and why
+- **The 5 Celerity sparks go.** 0.4% CDR is worth 0.2 / 1000 each on his page; an Armor spark 3.5, a Power spark 4.0. His blue stones (2 Armor squares) only take blue sparks, which is why they are swapped out, not just re-sparked. On Hoplite and Ravager the any sockets switch from Celerity to Armor.
+- **(a) the free space:** his 2 red Regeneration wedges + Armor wedge + 2 blue Armor squares (Regen 2.4 + Armor 5.6 ≈ 39 / 1000, sparks 3 Armor + 2 Celerity) become 3 green Regeneration wedges + 2 red Power squares (Regen 4.2 + Power 1.6 ≈ 50 / 1000, sparks 3 Power + 2 Armor). Regen pays on this page because it keeps healing on the walks between camps, and with no Lifedrain nothing else heals him.
+- **(a) cannot add Lifedrain:** with Hoplite and Ravager where he put them, no Draining stone fits in the 26 quarter-cells left (checked every spot and turn).
+- **(b) moves the passives to make room for 1 Draining stone.** 2% Lifedrain ≈ 41 / 1000 on its own, the biggest single gain on this page, plus 3 more green sockets for Power.
+- **(b) vs recommended:** score -0.011 ≈, clear +11 s, Health left +27 ≈, gank dealt +3.6, lost +4.6. Hoplite + Ravager take about half the board, so there is room for only 1 Draining stone instead of 2-4.
 
 ### Why, in numbers: what one point is worth on his page
 | Stat | Score ×1000 per point | Clear (s) | Health left | Per spark / stone (score ×1000) |
