@@ -123,6 +123,13 @@ KNOBS = {
     #   Basko's max HP; gank: better trade (damage dealt minus Health lost)
     #   as a share of the empty page's damage (levels 3 and 6).
     "weights": {"clear": 1.0, "hp": 1.0, "gank": 1.0},
+    # Restrict the page search (used by tools/compare_haste_armor.py):
+    # None = everything allowed. A set of stat names = only stones whose
+    # stats are all in it, and only sparks of those stats (so a socket
+    # colour with no allowed spark rules its stone out). A set of passive
+    # ids = only those passive stones.
+    "page_allowed_stats": None,
+    "page_allowed_passives": None,
 
     # --------------------------------------------------- item phases
     # When the item phases happen, for the item search.

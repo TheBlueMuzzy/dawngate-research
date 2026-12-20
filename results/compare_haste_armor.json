@@ -1,0 +1,687 @@
+{
+ "pages": [
+  {
+   "name": "a. max Haste",
+   "totals": {
+    "Haste": 22.399999999999995
+   },
+   "passive": [],
+   "stones": [
+    "bar4_haste",
+    "bar4_haste",
+    "bar4_haste",
+    "bar4_haste"
+   ],
+   "score": 0.09967536567182173,
+   "clear_s": 223.31907695085067,
+   "hp_left": 270.26481362954866,
+   "dealt": 60.92310415410381,
+   "lost": 30.406020410894367,
+   "ld_healed": 0.0,
+   "dmg_taken": 2379.5207184526053,
+   "tactic": "one_by_one"
+  },
+  {
+   "name": "b. max Armor",
+   "totals": {
+    "Armor": 36.8
+   },
+   "passive": [],
+   "stones": [
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)",
+    "Spiritstone of Armor (Square)"
+   ],
+   "score": 0.29076422785937933,
+   "clear_s": 245.13006153844998,
+   "hp_left": 762.3403719163413,
+   "dealt": 59.580288166866666,
+   "lost": 24.535189763294138,
+   "ld_healed": 0.0,
+   "dmg_taken": 1967.0710955070574,
+   "tactic": "one_by_one"
+  },
+  {
+   "name": "c. best Haste + Armor mix",
+   "totals": {
+    "Armor": 33.2,
+    "Haste": 9.6
+   },
+   "passive": [],
+   "stones": [
+    "j4_armor_haste",
+    "j4_armor_haste",
+    "j4_armor_haste",
+    "j4_armor_haste"
+   ],
+   "score": 0.2923302377031333,
+   "clear_s": 235.91075037414726,
+   "hp_left": 754.3190015088352,
+   "dealt": 59.580288166866666,
+   "lost": 26.20901990602303,
+   "ld_healed": 0.0,
+   "dmg_taken": 1931.3370253928642,
+   "tactic": "one_by_one"
+  },
+  {
+   "name": "d. Warden + Haste/Armor",
+   "totals": {
+    "Armor": 25.9,
+    "Haste": 4.8
+   },
+   "passive": [
+    "warden"
+   ],
+   "stones": [
+    "Spiritstone of Armor (Square)",
+    "j4_armor_haste",
+    "j4_armor_haste",
+    "Warden"
+   ],
+   "score": 0.3334036378864547,
+   "clear_s": 239.8899157045426,
+   "hp_left": 803.5269408188339,
+   "dealt": 59.580288166866666,
+   "lost": 21.335991496464175,
+   "ld_healed": 0.0,
+   "dmg_taken": 2053.8432490906516,
+   "tactic": "one_by_one"
+  },
+  {
+   "name": "e. recommended",
+   "totals": {
+    "Power": 3.1999999999999997,
+    "CDR_pct": 0.4,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0
+   },
+   "passive": [
+    "warden"
+   ],
+   "stones": null,
+   "score": 0.39984966108305003,
+   "clear_s": 210.5666639774916,
+   "hp_left": 823.0,
+   "dealt": 61.46815314916729,
+   "lost": 20.818093595465196,
+   "ld_healed": 578.9659168459013,
+   "dmg_taken": 2526.039780712393,
+   "tactic": "all_in"
+  },
+  {
+   "name": "f. 4x Draining",
+   "totals": {
+    "Lifedrain_pct": 8.0,
+    "Power": 6.400000000000001
+   },
+   "passive": [],
+   "stones": null,
+   "score": 0.39655601974111837,
+   "clear_s": 205.08631153846596,
+   "hp_left": 823.0,
+   "dealt": 63.35733993454835,
+   "lost": 24.802567765590016,
+   "ld_healed": 1116.3200999220069,
+   "dmg_taken": 2766.4395590092167,
+   "tactic": "all_in"
+  }
+ ],
+ "noise": {
+  "score": 0.0555262840999583,
+  "clear_s": 2.0187500000921546,
+  "hp_left": 116.76885464380194,
+  "dealt": 1.399338418746133,
+  "lost": 2.503077066591459
+ },
+ "slopes": {
+  "Haste": {
+   "score": 5.929471386358089e-05,
+   "clear_s": -0.7820319555856037,
+   "hp_left": -1.1629485779183297,
+   "dealt": 6.683555797844122e-16,
+   "lost": 0.12019596908794172
+  },
+  "Armor": {
+   "score": 0.00046784218474190433,
+   "clear_s": 0.12758975609759568,
+   "hp_left": 2.454719518522477e-14,
+   "dealt": 6.683555797844122e-16,
+   "lost": -0.11869764356102139
+  },
+  "Power": {
+   "score": 0.007615721236788073,
+   "clear_s": -1.614791666666129,
+   "hp_left": 3.3099313200264,
+   "dealt": 0.5907452091945883,
+   "lost": -0.08696098807485587
+  },
+  "Lifedrain_pct": {
+   "score": 0.0016930557027372219,
+   "clear_s": 0.19138463414639353,
+   "hp_left": 3.682079277783716e-14,
+   "dealt": 1.0025333696766182e-15,
+   "lost": -0.35523093047052473
+  },
+  "CDR_pct": {
+   "score": 0.0003599797430187857,
+   "clear_s": -1.1329903658537375,
+   "hp_left": -1.0533602739404373,
+   "dealt": 1.0025333696766182e-15,
+   "lost": 0.17086520706937405
+  }
+ },
+ "blue_cell": [
+  {
+   "what": "Spiritstone of Health (Square) (green) + Green Spark of Power",
+   "totals": {
+    "Power": 2.7999999999999994,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0,
+    "Health": 11.0
+   },
+   "score": 0.4027102382205323,
+   "clear_s": 212.14881153846756,
+   "hp_left": 834.0,
+   "dealt": 61.23209774027376,
+   "lost": 20.432129423150165,
+   "ld_healed": 571.7911851663931,
+   "dmg_taken": 2529.050082730283,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Health (Square) (red) + Red Spark of Armor",
+   "totals": {
+    "Power": 2.3999999999999995,
+    "Lifedrain_pct": 4.0,
+    "Armor": 10.0,
+    "Health": 9.2
+   },
+   "score": 0.39988419879665127,
+   "clear_s": 212.76131153846728,
+   "hp_left": 832.2,
+   "dealt": 60.99606298455335,
+   "lost": 20.402534514871817,
+   "ld_healed": 563.9155389190356,
+   "dmg_taken": 2510.270727920284,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Power square + Blue Spark of Celerity",
+   "totals": {
+    "Power": 3.1999999999999993,
+    "CDR_pct": 0.4,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0
+   },
+   "score": 0.39984966108305003,
+   "clear_s": 210.5666639774916,
+   "hp_left": 823.0,
+   "dealt": 61.46815314916729,
+   "lost": 20.818093595465196,
+   "ld_healed": 578.9659168459013,
+   "dmg_taken": 2526.039780712393,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Power (Square) (blue) + Blue Spark of Celerity",
+   "totals": {
+    "Power": 3.1999999999999993,
+    "CDR_pct": 0.4,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0
+   },
+   "score": 0.39984966108305003,
+   "clear_s": 210.5666639774916,
+   "hp_left": 823.0,
+   "dealt": 61.46815314916729,
+   "lost": 20.818093595465196,
+   "ld_healed": 578.9659168459013,
+   "dmg_taken": 2526.039780712393,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Power (Square) (green) + Green Spark of Power",
+   "totals": {
+    "Power": 3.4999999999999996,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0
+   },
+   "score": 0.3991767348865811,
+   "clear_s": 212.14881153846756,
+   "hp_left": 823.0,
+   "dealt": 61.64520825948232,
+   "lost": 20.68048703324552,
+   "ld_healed": 576.0470697164591,
+   "dmg_taken": 2523.857204392004,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Power (Square) (red) + Red Spark of Armor",
+   "totals": {
+    "Power": 3.1999999999999993,
+    "Lifedrain_pct": 4.0,
+    "Armor": 10.0
+   },
+   "score": 0.3986378097198085,
+   "clear_s": 212.14881153846756,
+   "hp_left": 823.0,
+   "dealt": 61.46815314916729,
+   "lost": 20.599759873140556,
+   "ld_healed": 565.865038612685,
+   "dmg_taken": 2505.1160887450264,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Power square + Blue Spark of Fortune",
+   "totals": {
+    "Power": 3.1999999999999993,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0,
+    "Vim_per5": 0.1
+   },
+   "score": 0.3980383709060961,
+   "clear_s": 212.16041397749194,
+   "hp_left": 823.0,
+   "dealt": 61.46815314916729,
+   "lost": 20.70371451049788,
+   "ld_healed": 566.3703995860633,
+   "dmg_taken": 2499.9905766602947,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Power square + Blue Spark of Haste Growth",
+   "totals": {
+    "Power": 3.1999999999999993,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0,
+    "Haste_pct": 1.0
+   },
+   "score": 0.3980383709060961,
+   "clear_s": 212.16041397749194,
+   "hp_left": 823.0,
+   "dealt": 61.46815314916729,
+   "lost": 20.70371451049788,
+   "ld_healed": 566.3703995860633,
+   "dmg_taken": 2499.9905766602947,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Power square + Blue Spark of Haste",
+   "totals": {
+    "Power": 3.1999999999999993,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0,
+    "Haste": 0.4
+   },
+   "score": 0.39767352596198197,
+   "clear_s": 211.95278708162743,
+   "hp_left": 823.0,
+   "dealt": 61.46815314916729,
+   "lost": 20.826004988979335,
+   "ld_healed": 574.4347386234057,
+   "dmg_taken": 2499.9905766602947,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Armor (Square) (green) + Green Spark of Power",
+   "totals": {
+    "Power": 2.7999999999999994,
+    "Lifedrain_pct": 4.0,
+    "Armor": 10.6
+   },
+   "score": 0.3975273113741213,
+   "clear_s": 212.14881153846756,
+   "hp_left": 823.0,
+   "dealt": 61.23209774027376,
+   "lost": 20.562195898581642,
+   "ld_healed": 562.9253686480382,
+   "dmg_taken": 2499.136519130754,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Resistance (Square) (green) + Green Spark of Power",
+   "totals": {
+    "Power": 2.7999999999999994,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0,
+    "MagicResist": 1.6
+   },
+   "score": 0.3974349451909762,
+   "clear_s": 212.16041397749194,
+   "hp_left": 823.0,
+   "dealt": 61.23209774027376,
+   "lost": 20.575515935586772,
+   "ld_healed": 566.1715282733724,
+   "dmg_taken": 2505.1834549985733,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Armor (Square) (red) + Red Spark of Armor",
+   "totals": {
+    "Power": 2.3999999999999995,
+    "Lifedrain_pct": 4.0,
+    "Armor": 11.3
+   },
+   "score": 0.3955849937924633,
+   "clear_s": 212.76131153846728,
+   "hp_left": 823.0,
+   "dealt": 60.99606298455335,
+   "lost": 20.50495304147636,
+   "ld_healed": 558.289141932948,
+   "dmg_taken": 2486.270921660369,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Resistance (Square) (red) + Red Spark of Armor",
+   "totals": {
+    "Power": 2.3999999999999995,
+    "Lifedrain_pct": 4.0,
+    "Armor": 10.0,
+    "MagicResist": 1.3
+   },
+   "score": 0.3954505957483981,
+   "clear_s": 212.76131153846728,
+   "hp_left": 823.0,
+   "dealt": 60.99606298455335,
+   "lost": 20.52897546405977,
+   "ld_healed": 565.6881539967528,
+   "dmg_taken": 2510.270727920284,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Haste (Square) (red) + Red Spark of Armor",
+   "totals": {
+    "Power": 2.3999999999999995,
+    "Lifedrain_pct": 4.0,
+    "Armor": 10.0,
+    "Haste": 0.8
+   },
+   "score": 0.394646496646665,
+   "clear_s": 212.35849053610895,
+   "hp_left": 823.0,
+   "dealt": 60.99606298455335,
+   "lost": 20.783438545864815,
+   "ld_healed": 578.6732470284093,
+   "dmg_taken": 2544.144071071978,
+   "tactic": "all_in"
+  },
+  {
+   "what": "cell left empty",
+   "totals": {
+    "Power": 2.3999999999999995,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0
+   },
+   "score": 0.3941210357958893,
+   "clear_s": 212.7666639774917,
+   "hp_left": 823.0,
+   "dealt": 60.99606298455335,
+   "lost": 20.765150744395143,
+   "ld_healed": 566.3027002635638,
+   "dmg_taken": 2505.1834549985733,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Haste (Square) (green) + Green Spark of Power",
+   "totals": {
+    "Power": 2.7999999999999994,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0,
+    "Haste": 0.8
+   },
+   "score": 0.39250741344025447,
+   "clear_s": 210.39516808857599,
+   "hp_left": 808.1399901105814,
+   "dealt": 61.23209774027376,
+   "lost": 20.865767014079907,
+   "ld_healed": 576.8329823227959,
+   "dmg_taken": 2565.3572881307905,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Health (Square) (blue) + Blue Spark of Celerity",
+   "totals": {
+    "Power": 2.3999999999999995,
+    "CDR_pct": 0.4,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0,
+    "Health": 11.0
+   },
+   "score": 0.390724941799471,
+   "clear_s": 211.17291397749142,
+   "hp_left": 805.8134331536802,
+   "dealt": 60.99606298455335,
+   "lost": 20.566097311587118,
+   "ld_healed": 576.7599670305543,
+   "dmg_taken": 2560.187461310559,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Armor (Square) (blue) + Blue Spark of Celerity",
+   "totals": {
+    "Power": 2.3999999999999995,
+    "CDR_pct": 0.4,
+    "Lifedrain_pct": 4.0,
+    "Armor": 10.6
+   },
+   "score": 0.3869021577793817,
+   "clear_s": 212.44881153846728,
+   "hp_left": 803.2042109011852,
+   "dealt": 60.99606298455335,
+   "lost": 20.709741643326907,
+   "ld_healed": 577.8183851745157,
+   "dmg_taken": 2532.7749571227773,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Resistance (Square) (blue) + Blue Spark of Celerity",
+   "totals": {
+    "Power": 2.3999999999999995,
+    "CDR_pct": 0.4,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0,
+    "MagicResist": 1.6
+   },
+   "score": 0.38379529921084904,
+   "clear_s": 211.17291397749142,
+   "hp_left": 790.963433153683,
+   "dealt": 60.99606298455335,
+   "lost": 20.72965624640959,
+   "ld_healed": 576.7599670305543,
+   "dmg_taken": 2560.187461310559,
+   "tactic": "all_in"
+  },
+  {
+   "what": "Spiritstone of Haste (Square) (blue) + Blue Spark of Celerity",
+   "totals": {
+    "Power": 2.3999999999999995,
+    "CDR_pct": 0.4,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0,
+    "Haste": 0.7
+   },
+   "score": 0.34593699707822584,
+   "clear_s": 238.8346048804242,
+   "hp_left": 804.7112865907048,
+   "dealt": 60.99606298455335,
+   "lost": 20.88739318322215,
+   "ld_healed": 566.322460054983,
+   "dmg_taken": 2453.945736288027,
+   "tactic": "one_by_one"
+  }
+ ],
+ "haste_sweep": [
+  {
+   "haste": 0,
+   "clear_s": 210.5666639774916,
+   "fight_s": 145.8000000000057,
+   "walk_s": 64.7666639774859,
+   "casts": {
+    "Q": 58,
+    "W": 9,
+    "E": 32,
+    "R": 0
+   },
+   "dealt_by": {
+    "ability": 8745.041245920604,
+    "basic": 8997.869687037717
+   },
+   "q_cd": 2.988,
+   "e_cd": 9.96,
+   "w_cd": 13.943999999999999,
+   "attack_interval": 1.4124293785310733,
+   "score": 0.39984966108305003
+  },
+  {
+   "haste": 5,
+   "clear_s": 208.29825141697177,
+   "fight_s": 143.90000000000515,
+   "walk_s": 64.39825141696662,
+   "casts": {
+    "Q": 57,
+    "W": 9,
+    "E": 31,
+    "R": 0
+   },
+   "dealt_by": {
+    "ability": 8473.035028853828,
+    "basic": 9360.877978692011
+   },
+   "q_cd": 2.9009708737864077,
+   "e_cd": 9.669902912621358,
+   "w_cd": 13.537864077669902,
+   "attack_interval": 1.3712906587680322,
+   "score": 0.39810167815731407
+  },
+  {
+   "haste": 10,
+   "clear_s": 201.6603561173962,
+   "fight_s": 137.70000000000584,
+   "walk_s": 63.96035611739035,
+   "casts": {
+    "Q": 58,
+    "W": 9,
+    "E": 32,
+    "R": 0
+   },
+   "dealt_by": {
+    "ability": 8707.576412479277,
+    "basic": 9033.404929289143
+   },
+   "q_cd": 2.8188679245283015,
+   "e_cd": 9.39622641509434,
+   "w_cd": 13.154716981132076,
+   "attack_interval": 1.3324805457840314,
+   "score": 0.4081355151005385
+  },
+  {
+   "haste": 20,
+   "clear_s": 194.37267439025646,
+   "fight_s": 131.17500000001252,
+   "walk_s": 63.19767439024395,
+   "casts": {
+    "Q": 57,
+    "W": 9,
+    "E": 31,
+    "R": 0
+   },
+   "dealt_by": {
+    "ability": 8571.623451762445,
+    "basic": 9082.944872535374
+   },
+   "q_cd": 2.6678571428571427,
+   "e_cd": 8.892857142857142,
+   "w_cd": 12.45,
+   "attack_interval": 1.2610976594027439,
+   "score": 0.42749326618337163
+  },
+  {
+   "haste": 40,
+   "clear_s": 180.07662015505912,
+   "fight_s": 118.42500000002032,
+   "walk_s": 61.6516201550388,
+   "casts": {
+    "Q": 54,
+    "W": 9,
+    "E": 32,
+    "R": 0
+   },
+   "dealt_by": {
+    "ability": 8591.453794383971,
+    "basic": 9094.536926127425
+   },
+   "q_cd": 2.4096774193548387,
+   "e_cd": 8.032258064516128,
+   "w_cd": 11.245161290322581,
+   "attack_interval": 1.139055950428285,
+   "score": 0.448649056754128
+  }
+ ],
+ "camp_fights": [
+  {
+   "camp": "buff-fish-s",
+   "fight_s": 33.02500000000751
+  },
+  {
+   "camp": "fish-se",
+   "fight_s": 13.250000000003013
+  },
+  {
+   "camp": "fish-s",
+   "fight_s": 13.250000000003013
+  },
+  {
+   "camp": "fungus-ssw",
+   "fight_s": 12.325000000002802
+  },
+  {
+   "camp": "buff-fungus-sw",
+   "fight_s": 18.275000000004155
+  },
+  {
+   "camp": "fungus-wsw",
+   "fight_s": 12.375000000002814
+  },
+  {
+   "camp": "fungus-w",
+   "fight_s": 9.175000000002086
+  },
+  {
+   "camp": "ugger-w",
+   "fight_s": 9.975000000002268
+  },
+  {
+   "camp": "ugger-wnw",
+   "fight_s": 9.999999999990905
+  },
+  {
+   "camp": "buff-ugger-w",
+   "fight_s": 14.14999999998713
+  }
+ ],
+ "camp_hp": {
+  "buff-fish-s": 1950,
+  "buff-fungus-sw": 1900,
+  "buff-ugger-w": 1950,
+  "fish-s": 1550,
+  "fish-se": 1550,
+  "fungus-ssw": 1550,
+  "fungus-wsw": 1550,
+  "fungus-w": 1550,
+  "ugger-w": 1550,
+  "ugger-wnw": 1550
+ }
+}

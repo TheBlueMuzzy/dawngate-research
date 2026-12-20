@@ -86,8 +86,11 @@ class PageProblem:
              "none"  -> no passive stone
              "rogue" -> Rogue forced in, other passives free."""
         vals = self.placement_values(stat_values, passive_bonus)
-        ub = np.array([0.0 if (p.passive and mode == "none") else 1.0
+        ub = np.array([0.0 if (p.passive and mode == "none") or not ps.placement_allowed(p) else 1.0
                        for p in self.placements])
+        if mode not in ("free", "none") and not any(
+                p.passive == mode and ub[i] for i, p in enumerate(self.placements)):
+            return None                    # that passive is not allowed here
         cons = [LinearConstraint(self.A_quarter, 0, 1),
                 LinearConstraint(self.A_owned, 0, self.owned_cap),
                 # each passive stone at most once

@@ -181,6 +181,11 @@ class Engine:
         self.reaper_until = -1.0
         self.shaper_kills = 0
         self.enemies = []
+        # bookkeeping for the reports (no effect on the fight)
+        self.ld_healed = 0.0          # Health gained from Lifedrain
+        self.dmg_taken = 0.0          # damage taken after Armor/MR, before shields
+        self.dealt_by = {}            # damage dealt by tag: basic / ability / item
+        self.casts = {"Q": 0, "W": 0, "E": 0, "R": 0}
         st = self.stats()
         self.hp = st.max_hp
         self.enemies = []
@@ -335,7 +340,10 @@ class Engine:
         # Lifedrain (33% for area and damage over time)
         ld = st.lifedrain + (self.fx.get("blood_fever", 0) / 100.0 if tag == "ability" else 0.0)
         if ld > 0:
+            before = self.hp
             self.heal(dmg * ld * (0.33 if aoe else 1.0))
+            self.ld_healed += self.hp - before       # Health actually gained
+        self.dealt_by[tag] = self.dealt_by.get(tag, 0.0) + dmg
         if procs and tag in ("basic", "ability"):
             self.on_damage(tgt, dmg, kind, tag, st)
             if tgt.is_shaper:
@@ -463,6 +471,7 @@ class Engine:
     # ------------------------------------------------------------ abilities
     def used_ability(self, slot, st):
         t = self.t
+        self.casts[slot] = self.casts.get(slot, 0) + 1
         self.last_ability = t
         if slot != "Q":
             self.last_other_ability = t
@@ -667,6 +676,7 @@ class Engine:
         # Berserker: 5% less damage for 2 s after he damages an enemy shaper
         if "berserker" in self.passives and t - self.last_hit_shaper <= 2.0:
             dmg *= 0.95
+        self.dmg_taken += dmg
         for s in sorted(self.shields, key=lambda s: s[1]):
             if s[1] <= t or dmg <= 0:
                 continue
@@ -1007,7 +1017,9 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False):
             "lowest_hp": min_hp, "max_hp": st.max_hp, "level": eng.level, "vim": eng.vim,
             "end_time": eng.t, "log": log, "kills": eng.kills, "xp": eng.xp,
             "camps_done": len(log), "potions_left": eng.potions, "recalls": recalls,
-            "buffs": dict(eng.buffs), "rank_end": dict(eng.ranks)}
+            "buffs": dict(eng.buffs), "rank_end": dict(eng.ranks),
+            "ld_healed": eng.ld_healed, "dmg_taken": eng.dmg_taken,
+            "dealt_by": dict(eng.dealt_by), "casts": dict(eng.casts)}
 
 
 def realistic_clear(setup, **kw):
