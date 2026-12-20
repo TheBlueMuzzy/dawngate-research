@@ -15,3 +15,9 @@
 ## Next
 - Once he answers: plan the loadout solver (fit stones on the 4 × 4 page with 64 quarter-cell triangles, turning but never flipping, then fill sockets with sparks), plus Hunter build scoring.
 - Optional: names for the 12 unnamed stones that have two stats, or a % bonus (hover them in game).
+
+## Update 2026-12-19 19:45: Basko v2 done
+- results/basko_hunter.md. Recommended page: Warden passive + 2× Draining + a blue Power square (Armor 9, Lifedrain 4%, Power 3.2). Near-tie: v1's 4× Draining (Lifedrain 8%, Power 6.4).
+- Order: Q E W Q Q, R at 6. Build: start Hunger + 1 potion; first back Life + Might; core Destruction + Decay; full Destruction, Divinity, Justice, Resonance, Dominance, Judgement.
+- Shown to Muzzy; waiting for his in-game test of both pages. The "in flight" notes above are done.
+- Gaps: where the tall grass is (knob 25%), the target doesn't use abilities, no allies or assists. Knobs not in the data are in tools/knobs.py.
