@@ -50,6 +50,12 @@
 1. Early vs late weighting. Claude's pick: equal.
 2. Which shaper after Basko. Claude's pick: his next favourite jungler.
 
+## Decided by Muzzy (2026-12-19)
+- **No team-fight simulator.** Too many unknowns (every shaper's items and choices). Don't propose it again unless he asks.
+- Petrus **cannot** basic-attack while spinning (E): `petrus_e_can_attack=False` is confirmed, not a guess.
+- Bruisers are judged mostly on mid game (power curve B); see data/muzzy_strategy.md.
+- His favourite shapers list comes later, once the sim testing is solid.
+
 ## Gaps
 - Petrus early score swings between time steps (Lifesteal 0.385 / 0.386 / 0.305). Cause found 2026-12-19: one camp's fight flips from 10 s to 14 s at the 0.0125 step (an E-spin decision near its threshold), costing about 180 Health. Fix idea: make the spin rule smoother (e.g. compare spin damage with the camp's Health left) instead of a hard cut-off. Gaps under 0.05 in Petrus's early score are ties until then.
 - Where the tall grass is (knob 25%).
