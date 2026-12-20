@@ -55,6 +55,20 @@ names = set(S["start"]["items"]) | {"Vitality Potion", "Life", "Pride", "Form"}
 for b in S["shapers"].values():
     for k in ("core", "offensive", "defensive"):
         names |= set(b[k])
+# The sim's own pick after the first clear (tools/item_builds.py), for the
+# site's "Game's pick | Sim's pick" switch.
+IB = os.path.join(ROOT, "results", "item_builds.json")
+sim_builds = {}
+if os.path.exists(IB):
+    for sh, r in json.load(open(IB, encoding="utf-8"))["shapers"].items():
+        sim_builds[sh] = {"first_back": r["first_back"]["best"]["buys"],
+                          "core": r["core"]["triple"]["best"]["items"],
+                          "full": r["full"]["best"]["items"]}
+        for k in ("first_back", "core", "full"):
+            names |= set(sim_builds[sh][k])
+out["builds_sim"] = sim_builds
+
+
 def with_parts(n):
     """The item and everything it builds from (for the lineage view)."""
     yield n

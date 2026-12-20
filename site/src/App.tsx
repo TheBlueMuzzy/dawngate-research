@@ -19,6 +19,7 @@ const D = data as unknown as {
   shapers: Record<ShaperId, ShaperData>
   items: Record<string, Item>
   builds: { start: { items: string[] }; shapers: Record<ShaperId, { core: string[]; offensive: string[]; defensive: string[] }> }
+  builds_sim: Partial<Record<ShaperId, { first_back: string[]; core: string[]; full: string[] }>>
 }
 const SLOT_COL: Record<string, string> = { Q: '#e5484d', W: '#3e8ce0', E: '#46a758', R: '#d9b45a' }
 const LEVELS = 20
@@ -296,18 +297,22 @@ function LineageRow({ n, count }: { n: string; count?: number }) {
 function Items({ sh }: { sh: ShaperId }) {
   const [view, setView] = useState<'lineage' | 'simple'>(() => (localStorage.getItem('itemView') as 'simple') || 'lineage')
   useEffect(() => localStorage.setItem('itemView', view), [view])
-  const b = D.builds.shapers[sh]
-  const rows: [string, [string, number?][]][] = [
-    ['Start', [...D.builds.start.items.map(n => [n] as [string]), ['Vitality Potion', 3]]],
-    ['First back', FIRSTBACK[sh].map(n => [n])],
-    ['Core', b.core.map(n => [n])],
-    ['Then offence', b.offensive.map(n => [n])],
-    ['Or defence', b.defensive.map(n => [n])],
-  ]
+  const [pick, setPick] = useState<'game' | 'sim'>(() => (localStorage.getItem('itemPick') as 'sim') || 'game')
+  useEffect(() => localStorage.setItem('itemPick', pick), [pick])
+  const b = D.builds.shapers[sh], s = D.builds_sim?.[sh]
+  const start: [string, number?][] = [...D.builds.start.items.map(n => [n] as [string]), ['Vitality Potion', 3]]
+  const one = (l: string[]) => l.map(n => [n] as [string])
+  const rows: [string, [string, number?][]][] = pick === 'sim' && s
+    ? [['Start', start], ['First back', one(s.first_back)], ['Core', one(s.core)], ['Full build', one(s.full)]]
+    : [['Start', start], ['First back', one(FIRSTBACK[sh])], ['Core', one(b.core)], ['Then offence', one(b.offensive)], ['Or defence', one(b.defensive)]]
   return (
     <div>
       <div className="ihead">
         <h2>Item build</h2>
+        {s && <div className="seg" role="group" aria-label="Whose build">
+          <button aria-pressed={pick === 'game'} onClick={() => setPick('game')}>Game's pick</button>
+          <button aria-pressed={pick === 'sim'} onClick={() => setPick('sim')}>Sim's pick</button>
+        </div>}
         <div className="seg" role="group" aria-label="Item view">
           <button aria-pressed={view === 'lineage'} onClick={() => setView('lineage')}>Lineage</button>
           <button aria-pressed={view === 'simple'} onClick={() => setView('simple')}>Simple</button>
@@ -323,7 +328,9 @@ function Items({ sh }: { sh: ShaperId }) {
           </div>
         ))}
       </div>
-      <p className="note">The game's own suggested build for this shaper. The sim checked the start (Resilience + 3 potions) and the first back; the later items are the game's list, not yet tested here.</p>
+      <p className="note">{pick === 'sim' && s
+        ? "The sim's best items after the first clear on this page and route (not yet tried in a game). Core = the first 3 items in buy order; full build = the best 6."
+        : "The game's own suggested build for this shaper."}</p>
     </div>
   )
 }

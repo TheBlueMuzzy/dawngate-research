@@ -35,14 +35,14 @@
       "Might"
      ],
      "cost": 1320,
-     "farm_by_10": 74.0,
+     "farm_by_10": 72.7,
      "level_by_10": 8.0,
-     "xp_by_10": 4637,
-     "vim_by_10": 3732,
+     "xp_by_10": 4592,
+     "vim_by_10": 3707,
      "health_10": 1353,
-     "loop_part": 0.1143,
+     "loop_part": 0.1082,
      "duel8": 0.4713,
-     "score": 0.2928
+     "score": 0.2897
     },
     "suggested": {
      "buys": [
@@ -74,14 +74,14 @@
        "Might"
       ],
       "cost": 1320,
-      "farm_by_10": 74.0,
+      "farm_by_10": 72.7,
       "level_by_10": 8.0,
-      "xp_by_10": 4637,
-      "vim_by_10": 3732,
+      "xp_by_10": 4592,
+      "vim_by_10": 3707,
       "health_10": 1353,
-      "loop_part": 0.1143,
+      "loop_part": 0.1082,
       "duel8": 0.4713,
-      "score": 0.2928
+      "score": 0.2897
      },
      {
       "buys": [
@@ -94,14 +94,14 @@
        "Might"
       ],
       "cost": 1360,
-      "farm_by_10": 72.7,
+      "farm_by_10": 68.7,
       "level_by_10": 8.0,
-      "xp_by_10": 4590,
-      "vim_by_10": 3706,
+      "xp_by_10": 4450,
+      "vim_by_10": 3623,
       "health_10": 1358,
-      "loop_part": 0.1093,
+      "loop_part": 0.0897,
       "duel8": 0.4581,
-      "score": 0.2837
+      "score": 0.2739
      },
      {
       "buys": [
@@ -113,14 +113,14 @@
        "Might"
       ],
       "cost": 1420,
-      "farm_by_10": 68.7,
+      "farm_by_10": 67.3,
       "level_by_10": 8.0,
-      "xp_by_10": 4447,
-      "vim_by_10": 3619,
+      "xp_by_10": 4404,
+      "vim_by_10": 3597,
       "health_10": 1358,
-      "loop_part": 0.0891,
+      "loop_part": 0.0835,
       "duel8": 0.4413,
-      "score": 0.2652
+      "score": 0.2624
      },
      {
       "buys": [
@@ -133,14 +133,14 @@
        "Might"
       ],
       "cost": 1240,
-      "farm_by_10": 68.7,
+      "farm_by_10": 67.3,
       "level_by_10": 8.0,
-      "xp_by_10": 4447,
-      "vim_by_10": 3619,
+      "xp_by_10": 4404,
+      "vim_by_10": 3597,
       "health_10": 1358,
-      "loop_part": 0.0891,
+      "loop_part": 0.0835,
       "duel8": 0.4272,
-      "score": 0.2582
+      "score": 0.2554
      },
      {
       "buys": [
@@ -153,20 +153,20 @@
        "Might"
       ],
       "cost": 1280,
-      "farm_by_10": 68.7,
+      "farm_by_10": 67.3,
       "level_by_10": 8.0,
-      "xp_by_10": 4447,
-      "vim_by_10": 3619,
+      "xp_by_10": 4404,
+      "vim_by_10": 3597,
       "health_10": 1458,
-      "loop_part": 0.0891,
+      "loop_part": 0.0835,
       "duel8": 0.389,
-      "score": 0.2391
+      "score": 0.2362
      }
     ],
     "rank_of_suggested": 89,
     "options": 97,
     "verdict": "different",
-    "gap": 0.2788
+    "gap": 0.2757
    },
    "core": {
     "first_item": {
@@ -868,14 +868,14 @@
       "Might"
      ],
      "cost": 1360,
-     "farm_by_10": 64.3,
+     "farm_by_10": 63.0,
      "level_by_10": 8.0,
-     "xp_by_10": 4273,
-     "vim_by_10": 3559,
+     "xp_by_10": 4130,
+     "vim_by_10": 3488,
      "health_10": 1358,
-     "loop_part": 0.0809,
+     "loop_part": 0.062,
      "duel8": 0.3974,
-     "score": 0.2392
+     "score": 0.2297
     },
     "suggested": {
      "buys": [
@@ -907,14 +907,14 @@
        "Might"
       ],
       "cost": 1360,
-      "farm_by_10": 64.3,
+      "farm_by_10": 63.0,
       "level_by_10": 8.0,
-      "xp_by_10": 4273,
-      "vim_by_10": 3559,
+      "xp_by_10": 4130,
+      "vim_by_10": 3488,
       "health_10": 1358,
-      "loop_part": 0.0809,
+      "loop_part": 0.062,
       "duel8": 0.3974,
-      "score": 0.2392
+      "score": 0.2297
      },
      {
       "buys": [
@@ -927,14 +927,34 @@
        "Might"
       ],
       "cost": 1320,
-      "farm_by_10": 65.0,
+      "farm_by_10": 64.3,
       "level_by_10": 8.0,
-      "xp_by_10": 4344,
-      "vim_by_10": 3586,
-      "health_10": 1352,
-      "loop_part": 0.0881,
+      "xp_by_10": 4271,
+      "vim_by_10": 3556,
+      "health_10": 1355,
+      "loop_part": 0.0796,
       "duel8": 0.3378,
-      "score": 0.2129
+      "score": 0.2087
+     },
+     {
+      "buys": [
+       "Hunger",
+       "Conviction"
+      ],
+      "inventory": [
+       "Resilience",
+       "Hunger",
+       "Conviction"
+      ],
+      "cost": 1360,
+      "farm_by_10": 60.3,
+      "level_by_10": 7.67,
+      "xp_by_10": 4129,
+      "vim_by_10": 3480,
+      "health_10": 1263,
+      "loop_part": 0.0612,
+      "duel8": 0.3518,
+      "score": 0.2065
      },
      {
       "buys": [
@@ -946,14 +966,14 @@
        "Might"
       ],
       "cost": 1420,
-      "farm_by_10": 64.3,
+      "farm_by_10": 63.0,
       "level_by_10": 8.0,
-      "xp_by_10": 4273,
-      "vim_by_10": 3558,
+      "xp_by_10": 4130,
+      "vim_by_10": 3488,
       "health_10": 1358,
-      "loop_part": 0.0808,
+      "loop_part": 0.062,
       "duel8": 0.3428,
-      "score": 0.2118
+      "score": 0.2024
      },
      {
       "buys": [
@@ -966,40 +986,20 @@
        "Might"
       ],
       "cost": 1280,
-      "farm_by_10": 64.3,
+      "farm_by_10": 63.0,
       "level_by_10": 8.0,
-      "xp_by_10": 4273,
-      "vim_by_10": 3558,
+      "xp_by_10": 4130,
+      "vim_by_10": 3488,
       "health_10": 1458,
-      "loop_part": 0.0808,
+      "loop_part": 0.062,
       "duel8": 0.3426,
-      "score": 0.2117
-     },
-     {
-      "buys": [
-       "Will",
-       "Might"
-      ],
-      "inventory": [
-       "Resilience",
-       "Will",
-       "Might"
-      ],
-      "cost": 1240,
-      "farm_by_10": 64.3,
-      "level_by_10": 8.0,
-      "xp_by_10": 4273,
-      "vim_by_10": 3558,
-      "health_10": 1353,
-      "loop_part": 0.0794,
-      "duel8": 0.3404,
-      "score": 0.2099
+      "score": 0.2023
      }
     ],
     "rank_of_suggested": 85,
     "options": 99,
     "verdict": "different",
-    "gap": 0.2242
+    "gap": 0.2147
    },
    "core": {
     "first_item": {
@@ -1258,5 +1258,5 @@
    }
   }
  },
- "runtime_s": 506
+ "runtime_s": 544
 }
