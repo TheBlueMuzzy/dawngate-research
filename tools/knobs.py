@@ -130,6 +130,10 @@ KNOBS = {
     # ids = only those passive stones.
     "page_allowed_stats": None,
     "page_allowed_passives": None,
+    # Passive ids that must be on the page, and placement numbers that must
+    # stay where they are (tools/muzzy_page_compare.py).
+    "page_required_passives": None,
+    "page_fixed": None,
 
     # --------------------------------------------------- item phases
     # When the item phases happen, for the item search.

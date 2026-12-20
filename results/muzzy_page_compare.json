@@ -1,0 +1,4658 @@
+{
+ "his_check": {
+  "solver": {
+   "CDR_pct": 2.0,
+   "Power": 1.6,
+   "Armor": 9.6,
+   "HealthRegen_per5": 2.4
+  },
+  "in_game": {
+   "HealthRegen_per5": 2.4,
+   "Armor": 9.6,
+   "Power": 1.6,
+   "CDR_pct": 2.0
+  },
+  "match": true
+ },
+ "top8_a": [
+  {
+   "totals": {
+    "Power": 4.3999999999999995,
+    "Armor": 6.0,
+    "HealthRegen_per5": 4.199999999999999
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.328848227468236
+  },
+  {
+   "totals": {
+    "Power": 3.9999999999999996,
+    "Armor": 5.0,
+    "Health": 12.4,
+    "HealthRegen_per5": 4.199999999999999
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.3239865228688694
+  },
+  {
+   "totals": {
+    "Power": 5.600000000000001,
+    "Armor": 12.6
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.3148662401101719
+  },
+  {
+   "totals": {
+    "HealthRegen_per5": 3.5999999999999996,
+    "Armor": 11.6,
+    "Power": 1.6
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.3115633277228758
+  },
+  {
+   "totals": {
+    "Power": 7.200000000000001,
+    "Armor": 10.0
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.32039782097854236
+  },
+  {
+   "totals": {
+    "Power": 6.100000000000001,
+    "Armor": 8.0,
+    "Haste": 2.5,
+    "CDR_pct": 0.4
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.30096891759876937
+  },
+  {
+   "totals": {
+    "Penetration": 3.5999999999999996,
+    "Armor": 9.6,
+    "Health": 10.6,
+    "Power": 2.0
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.2950419638428881
+  },
+  {
+   "totals": {
+    "Health": 19.799999999999997,
+    "Armor": 9.0,
+    "HealthRegen_per5": 3.5999999999999996,
+    "Power": 1.6
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.30386212375507377
+  }
+ ],
+ "top8_b": [
+  {
+   "totals": {
+    "Lifedrain_pct": 2.0,
+    "Power": 3.5999999999999996,
+    "Armor": 7.8,
+    "Health": 11.0
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.3703238369264656
+  },
+  {
+   "totals": {
+    "Penetration": 1.2,
+    "Armor": 6.0,
+    "Lifedrain_pct": 2.0,
+    "Power": 3.1999999999999997,
+    "Health": 11.0
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.3698859695624817
+  },
+  {
+   "totals": {
+    "Power": 3.9999999999999996,
+    "Armor": 8.8,
+    "Lifedrain_pct": 2.0
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.36905663228556945
+  },
+  {
+   "totals": {
+    "Power": 4.3,
+    "Lifedrain_pct": 2.0,
+    "Armor": 7.8
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.3680964257993797
+  },
+  {
+   "totals": {
+    "Lifedrain_pct": 2.0,
+    "Power": 3.1999999999999997,
+    "Armor": 10.1
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.36714152344237333
+  },
+  {
+   "totals": {
+    "Power": 3.5999999999999996,
+    "Armor": 7.0,
+    "Penetration": 1.2,
+    "Lifedrain_pct": 2.0
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.3679122846697078
+  },
+  {
+   "totals": {
+    "Penetration": 1.2,
+    "Armor": 7.6,
+    "Lifedrain_pct": 2.0,
+    "Power": 3.1999999999999997
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.3668217011227561
+  },
+  {
+   "totals": {
+    "Power": 4.3999999999999995,
+    "Armor": 7.0,
+    "Lifedrain_pct": 2.0
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "score_mean": 0.3666503506833592
+  }
+ ],
+ "pages": [
+  {
+   "name": "his page (Hoplite + Ravager)",
+   "totals": {
+    "CDR_pct": 2.0,
+    "Power": 1.6,
+    "Armor": 9.6,
+    "HealthRegen_per5": 2.4
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "stones": "Spiritstone of the Ravager (passive), Spiritstone of the Hoplite (passive), 2\u00d7 Spiritstone of Regeneration (red), (unnamed) Armor (red), 2\u00d7 Spiritstone of Armor (Square) (blue)",
+   "sparks": "5\u00d7 Blue Celerity, 4\u00d7 Green Power, 4\u00d7 Red Armor",
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of the Ravager",
+     "id": "ravager",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       0.0,
+       3.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "any",
+       "spark": "Blue Spark of Celerity"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of the Hoplite",
+     "id": "hoplite",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      0
+     ],
+     "outline": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       1.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Blue Spark of Celerity"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Blue Spark of Celerity"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Regeneration",
+     "id": "regeneration",
+     "version": "red",
+     "stats": "HealthRegen_per5 1.2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      3,
+      1
+     ],
+     "outline": [
+      [
+       4.0,
+       1.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       3.0,
+       2.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of Regeneration",
+     "id": "regeneration",
+     "version": "red",
+     "stats": "HealthRegen_per5 1.2",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      2,
+      2
+     ],
+     "outline": [
+      [
+       2.0,
+       4.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       3.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "stone": "(unnamed) Armor",
+     "id": "armor_wedge",
+     "version": "red",
+     "stats": "Armor 2.4",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      2,
+      3
+     ],
+     "outline": [
+      [
+       3.0,
+       3.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       2.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "stone": "Spiritstone of Armor (Square)",
+     "id": "armor_square",
+     "version": "blue",
+     "stats": "Armor 1.6",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      0,
+      3
+     ],
+     "outline": [
+      [
+       0.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       1.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "stone": "Spiritstone of Armor (Square)",
+     "id": "armor_square",
+     "version": "blue",
+     "stats": "Armor 1.6",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      3
+     ],
+     "outline": [
+      [
+       1.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       1.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      }
+     ]
+    }
+   ],
+   "mean": {
+    "score": 0.28969635175939606,
+    "clear_s": 222.19999731079346,
+    "hp_left": 637.8055398189289,
+    "dealt": 63.76881818219249,
+    "lost": 27.819331586084527,
+    "ld_healed": 0.0,
+    "dmg_taken": 2105.205983677531,
+    "fight_s": 157.37916666664088
+   },
+   "lo": {
+    "score": 0.26981831922979227,
+    "clear_s": 220.39166397738256,
+    "hp_left": 590.587278914185,
+    "dealt": 62.52909543498907,
+    "lost": 26.725038603071628,
+    "ld_healed": 0.0,
+    "dmg_taken": 2088.8759829136266,
+    "fight_s": 155.6124999998966
+   },
+   "hi": {
+    "score": 0.3030679089436578,
+    "clear_s": 224.83541397751276,
+    "hp_left": 668.5440616794687,
+    "dealt": 64.74354910587567,
+    "lost": 28.982397851702814,
+    "ld_healed": 0.0,
+    "dmg_taken": 2137.214696888941,
+    "fight_s": 159.95000000002685
+   },
+   "runs": [
+    {
+     "score": 0.26981831922979227,
+     "clear_s": 224.83541397751276,
+     "hp_left": 590.587278914185,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2137.214696888941,
+     "fight_s": 159.95000000002685,
+     "casts": {
+      "Q": 62,
+      "W": 7,
+      "E": 26,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6688.976342562843,
+      "basic": 11303.49309534942
+     },
+     "dealt": 64.74354910587567,
+     "lost": 27.750558303479135,
+     "tactics": {
+      "all_in": {
+       "clear_s": 197.24791397750647,
+       "hp_left": 197.13206839887224,
+       "score": 0.15205640718311128
+      },
+      "one_by_one": {
+       "clear_s": 224.83541397751276,
+       "hp_left": 590.587278914185,
+       "score": 0.26981831922979227
+      }
+     }
+    },
+    {
+     "score": 0.29620282710473816,
+     "clear_s": 221.3729139774851,
+     "hp_left": 654.2852788631329,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2089.5272712300252,
+     "fight_s": 156.57499999999914,
+     "casts": {
+      "Q": 63,
+      "W": 7,
+      "E": 26,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6816.835353814778,
+      "basic": 11194.913274249575
+     },
+     "dealt": 64.03381000571274,
+     "lost": 26.725038603071628,
+     "tactics": {
+      "all_in": {
+       "clear_s": 196.0416639774969,
+       "hp_left": 227.3282082059655,
+       "score": 0.16223545704143075
+      },
+      "one_by_one": {
+       "clear_s": 221.3729139774851,
+       "hp_left": 654.2852788631329,
+       "score": 0.29620282710473816
+      }
+     }
+    },
+    {
+     "score": 0.3030679089436578,
+     "clear_s": 220.39166397738256,
+     "hp_left": 668.5440616794687,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2088.8759829136266,
+     "fight_s": 155.6124999998966,
+     "casts": {
+      "Q": 63,
+      "W": 7,
+      "E": 26,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6893.788450860267,
+      "basic": 11093.473830310273
+     },
+     "dealt": 62.52909543498907,
+     "lost": 28.982397851702814,
+     "tactics": {
+      "all_in": {
+       "clear_s": 195.17291397740541,
+       "hp_left": 292.69875881815886,
+       "score": 0.18963786734802368
+      },
+      "one_by_one": {
+       "clear_s": 220.39166397738256,
+       "hp_left": 668.5440616794687,
+       "score": 0.3030679089436578
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "improved a: passives where he put them",
+   "totals": {
+    "Power": 4.3999999999999995,
+    "Armor": 6.0,
+    "HealthRegen_per5": 4.199999999999999
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "stones": "2\u00d7 Spiritstone of Power (Square) (red), 3\u00d7 Spiritstone of Regeneration (green), Spiritstone of the Hoplite (passive), Spiritstone of the Ravager (passive)",
+   "sparks": "7\u00d7 Green Power, 6\u00d7 Red Armor",
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Power (Square)",
+     "id": "power_square",
+     "version": "red",
+     "stats": "Power 0.8",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      2,
+      2
+     ],
+     "outline": [
+      [
+       2.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Power (Square)",
+     "id": "power_square",
+     "version": "red",
+     "stats": "Power 0.8",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      3,
+      3
+     ],
+     "outline": [
+      [
+       3.0,
+       3.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       3.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Regeneration",
+     "id": "regeneration",
+     "version": "green",
+     "stats": "HealthRegen_per5 1.4",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      3
+     ],
+     "outline": [
+      [
+       1.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       3.0,
+       4.0
+      ],
+      [
+       2.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of Regeneration",
+     "id": "regeneration",
+     "version": "green",
+     "stats": "HealthRegen_per5 1.4",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      3,
+      1
+     ],
+     "outline": [
+      [
+       4.0,
+       1.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       3.0,
+       2.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "stone": "Spiritstone of Regeneration",
+     "id": "regeneration",
+     "version": "green",
+     "stats": "HealthRegen_per5 1.4",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      0,
+      3
+     ],
+     "outline": [
+      [
+       2.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "stone": "Spiritstone of the Hoplite",
+     "id": "hoplite",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      0
+     ],
+     "outline": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       1.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "stone": "Spiritstone of the Ravager",
+     "id": "ravager",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       0.0,
+       3.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    }
+   ],
+   "mean": {
+    "score": 0.328848227468236,
+    "clear_s": 220.64374731079405,
+    "hp_left": 707.2248010026275,
+    "dealt": 65.2115083027711,
+    "lost": 27.714442526170824,
+    "ld_healed": 0.0,
+    "dmg_taken": 2095.9648063388736,
+    "fight_s": 155.80833333330816
+   },
+   "lo": {
+    "score": 0.32352854822158283,
+    "clear_s": 219.49166397738333,
+    "hp_left": 693.8121460371975,
+    "dealt": 63.93247946187643,
+    "lost": 26.603253551677113,
+    "ld_healed": 0.0,
+    "dmg_taken": 2087.1943921376896,
+    "fight_s": 154.67499999989744
+   },
+   "hi": {
+    "score": 0.33191361072335496,
+    "clear_s": 222.71666397751227,
+    "hp_left": 717.479707625921,
+    "dealt": 66.22090084753935,
+    "lost": 29.191349457302973,
+    "ld_healed": 0.0,
+    "dmg_taken": 2111.2866998299974,
+    "fight_s": 157.85000000002634
+   },
+   "runs": [
+    {
+     "score": 0.33191361072335496,
+     "clear_s": 222.71666397751227,
+     "hp_left": 710.3825493447641,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2111.2866998299974,
+     "fight_s": 157.85000000002634,
+     "casts": {
+      "Q": 62,
+      "W": 7,
+      "E": 23,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6617.710590007441,
+      "basic": 11451.449196180036
+     },
+     "dealt": 66.22090084753935,
+     "lost": 27.34872456953238,
+     "tactics": {
+      "all_in": {
+       "clear_s": 196.64166397750637,
+       "hp_left": 280.07847158209285,
+       "score": 0.1969465511270332
+      },
+      "one_by_one": {
+       "clear_s": 222.71666397751227,
+       "hp_left": 710.3825493447641,
+       "score": 0.33191361072335496
+      }
+     }
+    },
+    {
+     "score": 0.32352854822158283,
+     "clear_s": 219.7229139774866,
+     "hp_left": 693.8121460371975,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2087.1943921376896,
+     "fight_s": 154.90000000000072,
+     "casts": {
+      "Q": 62,
+      "W": 7,
+      "E": 23,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6668.19456522078,
+      "basic": 11341.033311591673
+     },
+     "dealt": 65.48114459889749,
+     "lost": 26.603253551677113,
+     "tactics": {
+      "all_in": {
+       "clear_s": 194.32916397749847,
+       "hp_left": 258.30444578934083,
+       "score": 0.1861941084188602
+      },
+      "one_by_one": {
+       "clear_s": 219.7229139774866,
+       "hp_left": 693.8121460371975,
+       "score": 0.32352854822158283
+      }
+     }
+    },
+    {
+     "score": 0.3311025234597702,
+     "clear_s": 219.49166397738333,
+     "hp_left": 717.479707625921,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2089.4133270489324,
+     "fight_s": 154.67499999989744,
+     "casts": {
+      "Q": 62,
+      "W": 7,
+      "E": 23,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6747.292984309761,
+      "basic": 11340.107116803525
+     },
+     "dealt": 63.93247946187643,
+     "lost": 29.191349457302973,
+     "tactics": {
+      "all_in": {
+       "clear_s": 193.3979139774071,
+       "hp_left": 304.4727698979316,
+       "score": 0.20396726255090555
+      },
+      "one_by_one": {
+       "clear_s": 219.49166397738333,
+       "hp_left": 717.479707625921,
+       "score": 0.3311025234597702
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "improved b: passives free to move",
+   "totals": {
+    "Lifedrain_pct": 2.0,
+    "Power": 3.5999999999999996,
+    "Armor": 7.8,
+    "Health": 11.0
+   },
+   "passive": [
+    "hoplite",
+    "ravager"
+   ],
+   "stones": "Spiritstone of Draining (one version), Spiritstone of Health (Square) (green), (unnamed) Armor (green), Spiritstone of the Hoplite (passive), Spiritstone of the Ravager (passive)",
+   "sparks": "9\u00d7 Green Power, 5\u00d7 Red Armor",
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      0
+     ],
+     "outline": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Health (Square)",
+     "id": "health_square",
+     "version": "green",
+     "stats": "Health 11",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "(unnamed) Armor",
+     "id": "armor_wedge",
+     "version": "green",
+     "stats": "Armor 2.8",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      0,
+      2
+     ],
+     "outline": [
+      [
+       1.0,
+       3.0
+      ],
+      [
+       1.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       2.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of the Hoplite",
+     "id": "hoplite",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      0,
+      1
+     ],
+     "outline": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       0.0,
+       2.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "stone": "Spiritstone of the Ravager",
+     "id": "ravager",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      2
+     ],
+     "outline": [
+      [
+       1.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       4.0,
+       2.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       1.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    }
+   ],
+   "mean": {
+    "score": 0.3703238369264656,
+    "clear_s": 221.68541397746026,
+    "hp_left": 802.9044686437873,
+    "dealt": 64.8464229591567,
+    "lost": 26.58120357380984,
+    "ld_healed": 321.43125302467837,
+    "dmg_taken": 2115.5039573119034,
+    "fight_s": 156.879166666641
+   },
+   "lo": {
+    "score": 0.3663982416600256,
+    "clear_s": 220.33541397738253,
+    "hp_left": 796.5169804473067,
+    "dealt": 63.57691154978835,
+    "lost": 25.486528809989967,
+    "ld_healed": 315.9637096190095,
+    "dmg_taken": 2085.8163067012774,
+    "fight_s": 155.56249999989663
+   },
+   "hi": {
+    "score": 0.37311354049673745,
+    "clear_s": 223.9604139775126,
+    "hp_left": 809.8131689251444,
+    "dealt": 65.84764035715135,
+    "lost": 28.034511540297945,
+    "ld_healed": 327.96559726267174,
+    "dmg_taken": 2171.1684320110185,
+    "fight_s": 159.10000000002665
+   },
+   "runs": [
+    {
+     "score": 0.3714597286226336,
+     "clear_s": 223.9604139775126,
+     "hp_left": 802.3832565589105,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 327.96559726267174,
+     "dmg_taken": 2171.1684320110185,
+     "fight_s": 159.10000000002665,
+     "casts": {
+      "Q": 62,
+      "W": 7,
+      "E": 24,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6646.759847112994,
+      "basic": 11545.269068423917
+     },
+     "dealt": 65.84764035715135,
+     "lost": 26.222570371141607,
+     "tactics": {
+      "all_in": {
+       "clear_s": 197.69791397750657,
+       "hp_left": 409.7036834056107,
+       "score": 0.2520141425325815
+      },
+      "one_by_one": {
+       "clear_s": 223.9604139775126,
+       "hp_left": 802.3832565589105,
+       "score": 0.3714597286226336
+      }
+     }
+    },
+    {
+     "score": 0.37311354049673745,
+     "clear_s": 220.7604139774856,
+     "hp_left": 809.8131689251444,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 320.36445219235395,
+     "dmg_taken": 2085.8163067012774,
+     "fight_s": 155.9749999999997,
+     "casts": {
+      "Q": 63,
+      "W": 7,
+      "E": 23,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6716.889044711029,
+      "basic": 11435.523005264125
+     },
+     "dealt": 65.11471697053037,
+     "lost": 25.486528809989967,
+     "tactics": {
+      "all_in": {
+       "clear_s": 195.64791397749724,
+       "hp_left": 404.54227850821695,
+       "score": 0.24759311649498694
+      },
+      "one_by_one": {
+       "clear_s": 220.7604139774856,
+       "hp_left": 809.8131689251444,
+       "score": 0.37311354049673745
+      }
+     }
+    },
+    {
+     "score": 0.3663982416600256,
+     "clear_s": 220.33541397738253,
+     "hp_left": 796.5169804473067,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 315.9637096190095,
+     "dmg_taken": 2089.527133223415,
+     "fight_s": 155.56249999989663,
+     "casts": {
+      "Q": 63,
+      "W": 7,
+      "E": 23,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6795.490803614827,
+      "basic": 11332.171945611124
+     },
+     "dealt": 63.57691154978835,
+     "lost": 28.034511540297945,
+     "tactics": {
+      "all_in": {
+       "clear_s": 195.14791397740538,
+       "hp_left": 419.18517686558073,
+       "score": 0.2523180602079723
+      },
+      "one_by_one": {
+       "clear_s": 220.33541397738253,
+       "hp_left": 796.5169804473067,
+       "score": 0.3663982416600256
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "recommended",
+   "totals": {
+    "Power": 3.1999999999999997,
+    "CDR_pct": 0.4,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0
+   },
+   "passive": [
+    "warden"
+   ],
+   "stones": null,
+   "sparks": null,
+   "rows": null,
+   "mean": {
+    "score": 0.3815330846068666,
+    "clear_s": 210.88779649779016,
+    "hp_left": 775.9588506547713,
+    "dealt": 61.2857707399206,
+    "lost": 22.026887348189685,
+    "ld_healed": 578.7821736482497,
+    "dmg_taken": 2573.626199140585,
+    "fight_s": 146.11249999997904
+   },
+   "lo": {
+    "score": 0.36540994317405157,
+    "clear_s": 208.77916397739307,
+    "hp_left": 726.4795579810883,
+    "dealt": 60.12480826486188,
+    "lost": 20.818093595465196,
+    "ld_healed": 577.9952461048813,
+    "dmg_taken": 2526.039780712393,
+    "fight_s": 144.0374999999071
+   },
+   "hi": {
+    "score": 0.39984966108305003,
+    "clear_s": 213.3175615384858,
+    "hp_left": 823.0,
+    "dealt": 62.26435080573264,
+    "lost": 22.90345438506396,
+    "ld_healed": 579.3853579939664,
+    "dmg_taken": 2619.1805842627164,
+    "fight_s": 148.50000000002424
+   },
+   "runs": [
+    {
+     "score": 0.37933964956349825,
+     "clear_s": 213.3175615384858,
+     "hp_left": 778.3969939832256,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 577.9952461048813,
+     "dmg_taken": 2619.1805842627164,
+     "fight_s": 148.50000000002424,
+     "casts": {
+      "Q": 56,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8435.907367633841,
+      "basic": 9222.416389216896
+     },
+     "dealt": 62.26435080573264,
+     "lost": 22.359114064039897,
+     "tactics": {
+      "all_in": {
+       "clear_s": 213.3175615384858,
+       "hp_left": 778.3969939832256,
+       "score": 0.37933964956349825
+      },
+      "one_by_one": {
+       "clear_s": 240.9229139775165,
+       "hp_left": 806.0392283909883,
+       "score": 0.3489122395889283
+      }
+     }
+    },
+    {
+     "score": 0.39984966108305003,
+     "clear_s": 210.5666639774916,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 578.9659168459013,
+     "dmg_taken": 2526.039780712393,
+     "fight_s": 145.8000000000057,
+     "casts": {
+      "Q": 58,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8745.041245920604,
+      "basic": 8997.869687037717
+     },
+     "dealt": 61.46815314916729,
+     "lost": 20.818093595465196,
+     "tactics": {
+      "all_in": {
+       "clear_s": 210.5666639774916,
+       "hp_left": 823.0,
+       "score": 0.39984966108305003
+      },
+      "one_by_one": {
+       "clear_s": 238.79166397748014,
+       "hp_left": 805.3675545021247,
+       "score": 0.3492977524652568
+      }
+     }
+    },
+    {
+     "score": 0.36540994317405157,
+     "clear_s": 208.77916397739307,
+     "hp_left": 726.4795579810883,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 579.3853579939664,
+     "dmg_taken": 2575.6582324466444,
+     "fight_s": 144.0374999999071,
+     "casts": {
+      "Q": 57,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8758.012752463335,
+      "basic": 9040.533510600666
+     },
+     "dealt": 60.12480826486188,
+     "lost": 22.90345438506396,
+     "tactics": {
+      "all_in": {
+       "clear_s": 208.77916397739307,
+       "hp_left": 726.4795579810883,
+       "score": 0.36540994317405157
+      },
+      "one_by_one": {
+       "clear_s": 236.74881153834326,
+       "hp_left": 805.2918045021246,
+       "score": 0.35430309170867785
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "4x Draining, any sockets Power",
+   "totals": {
+    "Lifedrain_pct": 8.0,
+    "Power": 6.400000000000001
+   },
+   "passive": [],
+   "stones": null,
+   "sparks": null,
+   "rows": null,
+   "mean": {
+    "score": 0.39692384571726197,
+    "clear_s": 206.10297820510831,
+    "hp_left": 823.0,
+    "dealt": 63.168088534659425,
+    "lost": 25.859622545251966,
+    "ld_healed": 1111.1114500887236,
+    "dmg_taken": 2753.8875928968787,
+    "fight_s": 141.32916666664678
+   },
+   "lo": {
+    "score": 0.3956162647219555,
+    "clear_s": 203.0675615383738,
+    "hp_left": 823.0,
+    "dealt": 61.958001515802216,
+    "lost": 24.802567765590016,
+    "ld_healed": 1073.0070306805915,
+    "dmg_taken": 2721.5876101325002,
+    "fight_s": 138.31249999991232
+   },
+   "hi": {
+    "score": 0.39859925268871205,
+    "clear_s": 210.15506153848509,
+    "hp_left": 823.0,
+    "dealt": 64.1889241536277,
+    "lost": 27.305644832181475,
+    "ld_healed": 1144.0072196635726,
+    "dmg_taken": 2773.63560954892,
+    "fight_s": 145.35000000002353
+   },
+   "runs": [
+    {
+     "score": 0.3956162647219555,
+     "clear_s": 210.15506153848509,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1144.0072196635726,
+     "dmg_taken": 2773.63560954892,
+     "fight_s": 145.35000000002353,
+     "casts": {
+      "Q": 53,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8415.185537639662,
+      "basic": 9517.881547231742
+     },
+     "dealt": 64.1889241536277,
+     "lost": 25.470655037984407,
+     "tactics": {
+      "all_in": {
+       "clear_s": 210.15506153848509,
+       "hp_left": 823.0,
+       "score": 0.3956162647219555
+      },
+      "one_by_one": {
+       "clear_s": 233.6300615384904,
+       "hp_left": 823.0,
+       "score": 0.3602208465783663
+      }
+     }
+    },
+    {
+     "score": 0.39655601974111837,
+     "clear_s": 205.08631153846596,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1116.3200999220069,
+     "dmg_taken": 2766.4395590092167,
+     "fight_s": 140.32500000000448,
+     "casts": {
+      "Q": 53,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8644.27297041277,
+      "basic": 9233.54202342222
+     },
+     "dealt": 63.35733993454835,
+     "lost": 24.802567765590016,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.08631153846596,
+       "hp_left": 823.0,
+       "score": 0.39655601974111837
+      },
+      "one_by_one": {
+       "clear_s": 231.19256153845623,
+       "hp_left": 823.0,
+       "score": 0.35640430626141884
+      }
+     }
+    },
+    {
+     "score": 0.39859925268871205,
+     "clear_s": 203.0675615383738,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1073.0070306805915,
+     "dmg_taken": 2721.5876101325002,
+     "fight_s": 138.31249999991232,
+     "casts": {
+      "Q": 52,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8612.149213487131,
+      "basic": 9100.59575407595
+     },
+     "dealt": 61.958001515802216,
+     "lost": 27.305644832181475,
+     "tactics": {
+      "all_in": {
+       "clear_s": 203.0675615383738,
+       "hp_left": 823.0,
+       "score": 0.39859925268871205
+      },
+      "one_by_one": {
+       "clear_s": 229.99881153834934,
+       "hp_left": 823.0,
+       "score": 0.3571691216946993
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "4x Draining, any sockets Armor (his)",
+   "totals": {
+    "Lifedrain_pct": 8.0,
+    "Power": 4.800000000000001,
+    "Armor": 4.0
+   },
+   "passive": [],
+   "stones": null,
+   "sparks": null,
+   "rows": null,
+   "mean": {
+    "score": 0.38895297471996937,
+    "clear_s": 209.29464487177438,
+    "hp_left": 823.0,
+    "dealt": 62.22676441190496,
+    "lost": 25.468204728608423,
+    "ld_healed": 1103.8587765735845,
+    "dmg_taken": 2695.3435581700483,
+    "fight_s": 144.5166666666462
+   },
+   "lo": {
+    "score": 0.3866759218573374,
+    "clear_s": 206.39256153837084,
+    "hp_left": 823.0,
+    "dealt": 61.041239664946985,
+    "lost": 24.376402631577644,
+    "ld_healed": 1093.9874577120322,
+    "dmg_taken": 2682.1227722746034,
+    "fight_s": 141.6249999999093
+   },
+   "hi": {
+    "score": 0.390925625639144,
+    "clear_s": 211.8675615384854,
+    "hp_left": 823.0,
+    "dealt": 63.22647225429512,
+    "lost": 26.836320676330583,
+    "ld_healed": 1118.0270782136436,
+    "dmg_taken": 2702.755600224504,
+    "fight_s": 147.05000000002389
+   },
+   "runs": [
+    {
+     "score": 0.3892573766634266,
+     "clear_s": 211.8675615384854,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1099.5617937950774,
+     "dmg_taken": 2682.1227722746034,
+     "fight_s": 147.05000000002389,
+     "casts": {
+      "Q": 56,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8539.428591636362,
+      "basic": 9313.792922288274
+     },
+     "dealt": 63.22647225429512,
+     "lost": 25.191890877917032,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.8675615384854,
+       "hp_left": 823.0,
+       "score": 0.3892573766634266
+      },
+      "one_by_one": {
+       "clear_s": 234.33006153849055,
+       "hp_left": 823.0,
+       "score": 0.3553885979605351
+      }
+     }
+    },
+    {
+     "score": 0.3866759218573374,
+     "clear_s": 209.62381153846695,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1118.0270782136436,
+     "dmg_taken": 2702.755600224504,
+     "fight_s": 144.87500000000543,
+     "casts": {
+      "Q": 58,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8862.25829047806,
+      "basic": 9073.629949150301
+     },
+     "dealt": 62.41258131647277,
+     "lost": 24.376402631577644,
+     "tactics": {
+      "all_in": {
+       "clear_s": 209.62381153846695,
+       "hp_left": 823.0,
+       "score": 0.3866759218573374
+      },
+      "one_by_one": {
+       "clear_s": 232.46756153845655,
+       "hp_left": 823.0,
+       "score": 0.35154197099109613
+      }
+     }
+    },
+    {
+     "score": 0.390925625639144,
+     "clear_s": 206.39256153837084,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1093.9874577120322,
+     "dmg_taken": 2701.1523020110367,
+     "fight_s": 141.6249999999093,
+     "casts": {
+      "Q": 57,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8944.973862709952,
+      "basic": 8978.212806293157
+     },
+     "dealt": 61.041239664946985,
+     "lost": 26.836320676330583,
+     "tactics": {
+      "all_in": {
+       "clear_s": 206.39256153837084,
+       "hp_left": 823.0,
+       "score": 0.390925625639144
+      },
+      "one_by_one": {
+       "clear_s": 232.37381153834718,
+       "hp_left": 823.0,
+       "score": 0.3509569427563149
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "any_sockets": [
+  {
+   "mix": "1 Health + 3 Power",
+   "mean": {
+    "score": 0.3976100675172926,
+    "clear_s": 206.4863115384413,
+    "hp_left": 827.7000000000002,
+    "dealt": 62.93272652421111,
+    "lost": 25.736195205248137,
+    "ld_healed": 1123.548187603324,
+    "dmg_taken": 2759.550316825857,
+    "fight_s": 141.7083333333131
+   },
+   "lo": {
+    "score": 0.39690106281878523,
+    "clear_s": 204.1425615383729,
+    "hp_left": 827.7,
+    "dealt": 61.728780073328714,
+    "lost": 24.69109990847104,
+    "ld_healed": 1110.1113612060794,
+    "dmg_taken": 2752.507670464325,
+    "fight_s": 139.37499999991135
+   },
+   "hi": {
+    "score": 0.39828281946363275,
+    "clear_s": 210.15506153848509,
+    "hp_left": 827.7,
+    "dealt": 63.94828019903487,
+    "lost": 27.175456212201453,
+    "ld_healed": 1139.3599243950111,
+    "dmg_taken": 2773.63560954892,
+    "fight_s": 145.35000000002353
+   },
+   "runs": [
+    {
+     "score": 0.39690106281878523,
+     "clear_s": 210.15506153848509,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1139.3599243950111,
+     "dmg_taken": 2773.63560954892,
+     "fight_s": 145.35000000002353,
+     "casts": {
+      "Q": 53,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8386.764021044444,
+      "basic": 9471.15135528159
+     },
+     "dealt": 63.94828019903487,
+     "lost": 25.342029495071916,
+     "tactics": {
+      "all_in": {
+       "clear_s": 210.15506153848509,
+       "hp_left": 827.7,
+       "score": 0.39690106281878523
+      },
+      "one_by_one": {
+       "clear_s": 233.6300615384904,
+       "hp_left": 827.7,
+       "score": 0.361505644675196
+      }
+     }
+    },
+    {
+     "score": 0.39764632026945984,
+     "clear_s": 205.1613115384659,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1121.1732772088817,
+     "dmg_taken": 2752.507670464325,
+     "fight_s": 140.4000000000044,
+     "casts": {
+      "Q": 54,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8752.551547701674,
+      "basic": 9113.299462729698
+     },
+     "dealt": 63.121119300269754,
+     "lost": 24.69109990847104,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.1613115384659,
+       "hp_left": 827.7,
+       "score": 0.39764632026945984
+      },
+      "one_by_one": {
+       "clear_s": 231.19256153845623,
+       "hp_left": 827.7,
+       "score": 0.35760995765443737
+      }
+     }
+    },
+    {
+     "score": 0.39828281946363275,
+     "clear_s": 204.1425615383729,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1110.1113612060794,
+     "dmg_taken": 2752.507670464325,
+     "fight_s": 139.37499999991135,
+     "casts": {
+      "Q": 54,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8814.129601091201,
+      "basic": 9113.299462729698
+     },
+     "dealt": 61.728780073328714,
+     "lost": 27.175456212201453,
+     "tactics": {
+      "all_in": {
+       "clear_s": 204.1425615383729,
+       "hp_left": 827.7,
+       "score": 0.39828281946363275
+      },
+      "one_by_one": {
+       "clear_s": 231.12381153834832,
+       "hp_left": 827.7,
+       "score": 0.35677577014797884
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "3 Health + 1 Power",
+   "mean": {
+    "score": 0.39743878100272273,
+    "clear_s": 208.22797820510797,
+    "hp_left": 837.1,
+    "dealt": 62.46206446283387,
+    "lost": 25.499289111353352,
+    "ld_healed": 1124.2873045482531,
+    "dmg_taken": 2758.2394083942054,
+    "fight_s": 143.44999999997978
+   },
+   "lo": {
+    "score": 0.39504041654836075,
+    "clear_s": 205.14256153837198,
+    "hp_left": 837.1,
+    "dealt": 61.27039914790109,
+    "lost": 24.481872030343236,
+    "ld_healed": 1105.1555706696827,
+    "dmg_taken": 2752.507670464325,
+    "fight_s": 140.37499999991044
+   },
+   "hi": {
+    "score": 0.39945726322578223,
+    "clear_s": 211.16756153848524,
+    "hp_left": 837.1,
+    "dealt": 63.46705424936856,
+    "lost": 26.908462517298126,
+    "ld_healed": 1139.6856743850205,
+    "dmg_taken": 2768.0712216315915,
+    "fight_s": 146.35000000002375
+   },
+   "runs": [
+    {
+     "score": 0.3978186632340252,
+     "clear_s": 211.16756153848524,
+     "hp_left": 837.1,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1128.0206685900566,
+     "dmg_taken": 2768.0712216315915,
+     "fight_s": 146.35000000002375,
+     "casts": {
+      "Q": 55,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8523.035603042605,
+      "basic": 9360.48382852414
+     },
+     "dealt": 63.46705424936856,
+     "lost": 25.107532786418695,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.16756153848524,
+       "hp_left": 837.1,
+       "score": 0.3978186632340252
+      },
+      "one_by_one": {
+       "clear_s": 233.68006153849046,
+       "hp_left": 837.1,
+       "score": 0.36387449492912394
+      }
+     }
+    },
+    {
+     "score": 0.39504041654836075,
+     "clear_s": 208.37381153846667,
+     "hp_left": 837.1,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1139.6856743850205,
+     "dmg_taken": 2754.1393330867,
+     "fight_s": 143.62500000000514,
+     "casts": {
+      "Q": 57,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8846.755334125335,
+      "basic": 9119.119787010099
+     },
+     "dealt": 62.64873999123197,
+     "lost": 24.481872030343236,
+     "tactics": {
+      "all_in": {
+       "clear_s": 208.37381153846667,
+       "hp_left": 837.1,
+       "score": 0.39504041654836075
+      },
+      "one_by_one": {
+       "clear_s": 231.2175615384562,
+       "hp_left": 837.1,
+       "score": 0.3599064656821196
+      }
+     }
+    },
+    {
+     "score": 0.39945726322578223,
+     "clear_s": 205.14256153837198,
+     "hp_left": 837.1,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1105.1555706696827,
+     "dmg_taken": 2752.507670464325,
+     "fight_s": 140.37499999991044,
+     "casts": {
+      "Q": 56,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8930.081007971454,
+      "basic": 9023.241691772004
+     },
+     "dealt": 61.27039914790109,
+     "lost": 26.908462517298126,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.14256153837198,
+       "hp_left": 837.1,
+       "score": 0.39945726322578223
+      },
+      "one_by_one": {
+       "clear_s": 231.12381153834832,
+       "hp_left": 837.1,
+       "score": 0.3594885803429531
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "4 Health",
+   "mean": {
+    "score": 0.3970233722683196,
+    "clear_s": 209.29464487177438,
+    "hp_left": 841.7999999999998,
+    "dealt": 62.22676441190496,
+    "lost": 25.386399423069836,
+    "ld_healed": 1130.9840558433532,
+    "dmg_taken": 2781.7688201589112,
+    "fight_s": 144.5166666666462
+   },
+   "lo": {
+    "score": 0.3943012457981953,
+    "clear_s": 206.39256153837084,
+    "hp_left": 841.8,
+    "dealt": 61.041239664946985,
+    "lost": 24.374453436028006,
+    "ld_healed": 1122.5217930486456,
+    "dmg_taken": 2768.0712216315915,
+    "fight_s": 141.6249999999093
+   },
+   "hi": {
+    "score": 0.3988960590209805,
+    "clear_s": 211.8675615384854,
+    "hp_left": 841.8,
+    "dealt": 63.22647225429512,
+    "lost": 26.77406126853752,
+    "ld_healed": 1145.693776324049,
+    "dmg_taken": 2789.433450733758,
+    "fight_s": 147.05000000002389
+   },
+   "runs": [
+    {
+     "score": 0.39787281198578284,
+     "clear_s": 211.8675615384854,
+     "hp_left": 841.8,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1124.7365981573653,
+     "dmg_taken": 2768.0712216315915,
+     "fight_s": 147.05000000002389,
+     "casts": {
+      "Q": 56,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8539.428591636362,
+      "basic": 9313.792922288274
+     },
+     "dealt": 63.22647225429512,
+     "lost": 25.010683564643987,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.8675615384854,
+       "hp_left": 841.8,
+       "score": 0.39787281198578284
+      },
+      "one_by_one": {
+       "clear_s": 234.33006153849055,
+       "hp_left": 841.8,
+       "score": 0.3640040332828914
+      }
+     }
+    },
+    {
+     "score": 0.3943012457981953,
+     "clear_s": 209.62381153846695,
+     "hp_left": 841.8,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1145.693776324049,
+     "dmg_taken": 2789.433450733758,
+     "fight_s": 144.87500000000543,
+     "casts": {
+      "Q": 58,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8862.25829047806,
+      "basic": 9073.629949150301
+     },
+     "dealt": 62.41258131647277,
+     "lost": 24.374453436028006,
+     "tactics": {
+      "all_in": {
+       "clear_s": 209.62381153846695,
+       "hp_left": 841.8,
+       "score": 0.3943012457981953
+      },
+      "one_by_one": {
+       "clear_s": 232.46756153845655,
+       "hp_left": 841.8,
+       "score": 0.35916729493195404
+      }
+     }
+    },
+    {
+     "score": 0.3988960590209805,
+     "clear_s": 206.39256153837084,
+     "hp_left": 841.8,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1122.5217930486456,
+     "dmg_taken": 2787.8017881113833,
+     "fight_s": 141.6249999999093,
+     "casts": {
+      "Q": 57,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8944.973862709952,
+      "basic": 8978.212806293157
+     },
+     "dealt": 61.041239664946985,
+     "lost": 26.77406126853752,
+     "tactics": {
+      "all_in": {
+       "clear_s": 206.39256153837084,
+       "hp_left": 841.8,
+       "score": 0.3988960590209805
+      },
+      "one_by_one": {
+       "clear_s": 232.37381153834718,
+       "hp_left": 841.8,
+       "score": 0.35892737613815145
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "4 Power",
+   "mean": {
+    "score": 0.39692384571726197,
+    "clear_s": 206.10297820510831,
+    "hp_left": 823.0,
+    "dealt": 63.168088534659425,
+    "lost": 25.859622545251966,
+    "ld_healed": 1111.1114500887236,
+    "dmg_taken": 2753.8875928968787,
+    "fight_s": 141.32916666664678
+   },
+   "lo": {
+    "score": 0.3956162647219555,
+    "clear_s": 203.0675615383738,
+    "hp_left": 823.0,
+    "dealt": 61.958001515802216,
+    "lost": 24.802567765590016,
+    "ld_healed": 1073.0070306805915,
+    "dmg_taken": 2721.5876101325002,
+    "fight_s": 138.31249999991232
+   },
+   "hi": {
+    "score": 0.39859925268871205,
+    "clear_s": 210.15506153848509,
+    "hp_left": 823.0,
+    "dealt": 64.1889241536277,
+    "lost": 27.305644832181475,
+    "ld_healed": 1144.0072196635726,
+    "dmg_taken": 2773.63560954892,
+    "fight_s": 145.35000000002353
+   },
+   "runs": [
+    {
+     "score": 0.3956162647219555,
+     "clear_s": 210.15506153848509,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1144.0072196635726,
+     "dmg_taken": 2773.63560954892,
+     "fight_s": 145.35000000002353,
+     "casts": {
+      "Q": 53,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8415.185537639662,
+      "basic": 9517.881547231742
+     },
+     "dealt": 64.1889241536277,
+     "lost": 25.470655037984407,
+     "tactics": {
+      "all_in": {
+       "clear_s": 210.15506153848509,
+       "hp_left": 823.0,
+       "score": 0.3956162647219555
+      },
+      "one_by_one": {
+       "clear_s": 233.6300615384904,
+       "hp_left": 823.0,
+       "score": 0.3602208465783663
+      }
+     }
+    },
+    {
+     "score": 0.39655601974111837,
+     "clear_s": 205.08631153846596,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1116.3200999220069,
+     "dmg_taken": 2766.4395590092167,
+     "fight_s": 140.32500000000448,
+     "casts": {
+      "Q": 53,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8644.27297041277,
+      "basic": 9233.54202342222
+     },
+     "dealt": 63.35733993454835,
+     "lost": 24.802567765590016,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.08631153846596,
+       "hp_left": 823.0,
+       "score": 0.39655601974111837
+      },
+      "one_by_one": {
+       "clear_s": 231.19256153845623,
+       "hp_left": 823.0,
+       "score": 0.35640430626141884
+      }
+     }
+    },
+    {
+     "score": 0.39859925268871205,
+     "clear_s": 203.0675615383738,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1073.0070306805915,
+     "dmg_taken": 2721.5876101325002,
+     "fight_s": 138.31249999991232,
+     "casts": {
+      "Q": 52,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8612.149213487131,
+      "basic": 9100.59575407595
+     },
+     "dealt": 61.958001515802216,
+     "lost": 27.305644832181475,
+     "tactics": {
+      "all_in": {
+       "clear_s": 203.0675615383738,
+       "hp_left": 823.0,
+       "score": 0.39859925268871205
+      },
+      "one_by_one": {
+       "clear_s": 229.99881153834934,
+       "hp_left": 823.0,
+       "score": 0.3571691216946993
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "2 Health + 2 Power",
+   "mean": {
+    "score": 0.39613713802397316,
+    "clear_s": 208.22797820510797,
+    "hp_left": 832.4,
+    "dealt": 62.69738516693592,
+    "lost": 25.62725577300884,
+    "ld_healed": 1127.2166339289356,
+    "dmg_taken": 2758.2394083942054,
+    "fight_s": 143.44999999997978
+   },
+   "lo": {
+    "score": 0.39382659371735335,
+    "clear_s": 205.14256153837198,
+    "hp_left": 832.4,
+    "dealt": 61.499579284028336,
+    "lost": 24.59475915100627,
+    "ld_healed": 1105.9756756647153,
+    "dmg_taken": 2752.507670464325,
+    "fight_s": 140.37499999991044
+   },
+   "hi": {
+    "score": 0.3980859695578707,
+    "clear_s": 211.16756153848524,
+    "hp_left": 832.4,
+    "dealt": 63.70765689761515,
+    "lost": 27.044552733648374,
+    "ld_healed": 1144.1402469494465,
+    "dmg_taken": 2768.0712216315915,
+    "fight_s": 146.35000000002375
+   },
+   "runs": [
+    {
+     "score": 0.39649885079669556,
+     "clear_s": 211.16756153848524,
+     "hp_left": 832.4,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1131.533979172645,
+     "dmg_taken": 2768.0712216315915,
+     "fight_s": 146.35000000002375,
+     "casts": {
+      "Q": 55,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8552.246004279332,
+      "basic": 9407.174734760009
+     },
+     "dealt": 63.70765689761515,
+     "lost": 25.242455434371884,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.16756153848524,
+       "hp_left": 832.4,
+       "score": 0.39649885079669556
+      },
+      "one_by_one": {
+       "clear_s": 233.68006153849046,
+       "hp_left": 832.4,
+       "score": 0.3625546824917943
+      }
+     }
+    },
+    {
+     "score": 0.39382659371735335,
+     "clear_s": 208.37381153846667,
+     "hp_left": 832.4,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1144.1402469494465,
+     "dmg_taken": 2754.1393330867,
+     "fight_s": 143.62500000000514,
+     "casts": {
+      "Q": 57,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8876.855767603096,
+      "basic": 9164.6096248699
+     },
+     "dealt": 62.88491931916429,
+     "lost": 24.59475915100627,
+     "tactics": {
+      "all_in": {
+       "clear_s": 208.37381153846667,
+       "hp_left": 832.4,
+       "score": 0.39382659371735335
+      },
+      "one_by_one": {
+       "clear_s": 231.2175615384562,
+       "hp_left": 832.4,
+       "score": 0.3586926428511122
+      }
+     }
+    },
+    {
+     "score": 0.3980859695578707,
+     "clear_s": 205.14256153837198,
+     "hp_left": 832.4,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1105.9756756647153,
+     "dmg_taken": 2752.507670464325,
+     "fight_s": 140.37499999991044,
+     "casts": {
+      "Q": 56,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8960.791543063428,
+      "basic": 9068.270577250853
+     },
+     "dealt": 61.499579284028336,
+     "lost": 27.044552733648374,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.14256153837198,
+       "hp_left": 832.4,
+       "score": 0.3980859695578707
+      },
+      "one_by_one": {
+       "clear_s": 231.12381153834832,
+       "hp_left": 832.4,
+       "score": 0.35811728667504156
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "1 Armor + 3 Power",
+   "mean": {
+    "score": 0.39560132986082874,
+    "clear_s": 206.4863115384413,
+    "hp_left": 823.0,
+    "dealt": 62.93272652421111,
+    "lost": 25.75495305975525,
+    "ld_healed": 1113.0003321418576,
+    "dmg_taken": 2737.6117891480994,
+    "fight_s": 141.7083333333131
+   },
+   "lo": {
+    "score": 0.3948762581410093,
+    "clear_s": 204.1425615383729,
+    "hp_left": 823.0,
+    "dealt": 61.728780073328714,
+    "lost": 24.70832912834031,
+    "ld_healed": 1097.5439935888112,
+    "dmg_taken": 2730.6218149758724,
+    "fight_s": 139.37499999991135
+   },
+   "hi": {
+    "score": 0.3962814080406804,
+    "clear_s": 210.15506153848509,
+    "hp_left": 823.0,
+    "dealt": 63.94828019903487,
+    "lost": 27.192560535870047,
+    "ld_healed": 1132.6409433522447,
+    "dmg_taken": 2751.5917374925534,
+    "fight_s": 145.35000000002353
+   },
+   "runs": [
+    {
+     "score": 0.3948762581410093,
+     "clear_s": 210.15506153848509,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1132.6409433522447,
+     "dmg_taken": 2751.5917374925534,
+     "fight_s": 145.35000000002353,
+     "casts": {
+      "Q": 53,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8386.764021044444,
+      "basic": 9471.15135528159
+     },
+     "dealt": 63.94828019903487,
+     "lost": 25.363969515055384,
+     "tactics": {
+      "all_in": {
+       "clear_s": 210.15506153848509,
+       "hp_left": 823.0,
+       "score": 0.3948762581410093
+      },
+      "one_by_one": {
+       "clear_s": 233.6300615384904,
+       "hp_left": 823.0,
+       "score": 0.3594808399974201
+      }
+     }
+    },
+    {
+     "score": 0.3956463234007965,
+     "clear_s": 205.1613115384659,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1108.8160594845167,
+     "dmg_taken": 2730.6218149758724,
+     "fight_s": 140.4000000000044,
+     "casts": {
+      "Q": 54,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8752.551547701674,
+      "basic": 9113.299462729698
+     },
+     "dealt": 63.121119300269754,
+     "lost": 24.70832912834031,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.1613115384659,
+       "hp_left": 823.0,
+       "score": 0.3956463234007965
+      },
+      "one_by_one": {
+       "clear_s": 231.19256153845623,
+       "hp_left": 823.0,
+       "score": 0.35560996078577406
+      }
+     }
+    },
+    {
+     "score": 0.3962814080406804,
+     "clear_s": 204.1425615383729,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1097.5439935888112,
+     "dmg_taken": 2730.6218149758724,
+     "fight_s": 139.37499999991135,
+     "casts": {
+      "Q": 54,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8814.129601091201,
+      "basic": 9113.299462729698
+     },
+     "dealt": 61.728780073328714,
+     "lost": 27.192560535870047,
+     "tactics": {
+      "all_in": {
+       "clear_s": 204.1425615383729,
+       "hp_left": 823.0,
+       "score": 0.3962814080406804
+      },
+      "one_by_one": {
+       "clear_s": 231.12381153834832,
+       "hp_left": 823.0,
+       "score": 0.3547743587250265
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "1 Armor + 2 Health + 1 Power",
+   "mean": {
+    "score": 0.3954786864219397,
+    "clear_s": 208.22797820510797,
+    "hp_left": 832.4,
+    "dealt": 62.46206446283387,
+    "lost": 25.509409653781088,
+    "ld_healed": 1117.779118060733,
+    "dmg_taken": 2736.3131319015433,
+    "fight_s": 143.44999999997978
+   },
+   "lo": {
+    "score": 0.39312613442198613,
+    "clear_s": 205.14256153837198,
+    "hp_left": 832.4,
+    "dealt": 61.27039914790109,
+    "lost": 24.483780523075367,
+    "ld_healed": 1100.0251232155151,
+    "dmg_taken": 2730.6218149758724,
+    "fight_s": 140.37499999991044
+   },
+   "hi": {
+    "score": 0.3975061433058808,
+    "clear_s": 211.16756153848524,
+    "hp_left": 832.4,
+    "dealt": 63.46705424936856,
+    "lost": 26.916771922737396,
+    "ld_healed": 1135.993719362463,
+    "dmg_taken": 2746.071232760692,
+    "fight_s": 146.35000000002375
+   },
+   "runs": [
+    {
+     "score": 0.395803781537952,
+     "clear_s": 211.16756153848524,
+     "hp_left": 832.4,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1117.3185116042214,
+     "dmg_taken": 2746.071232760692,
+     "fight_s": 146.35000000002375,
+     "casts": {
+      "Q": 55,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8523.035603042605,
+      "basic": 9360.48382852414
+     },
+     "dealt": 63.46705424936856,
+     "lost": 25.127676515530496,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.16756153848524,
+       "hp_left": 832.4,
+       "score": 0.395803781537952
+      },
+      "one_by_one": {
+       "clear_s": 233.68006153849046,
+       "hp_left": 832.4,
+       "score": 0.3618596132330507
+      }
+     }
+    },
+    {
+     "score": 0.39312613442198613,
+     "clear_s": 208.37381153846667,
+     "hp_left": 832.4,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1135.993719362463,
+     "dmg_taken": 2732.2463479680655,
+     "fight_s": 143.62500000000514,
+     "casts": {
+      "Q": 57,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8846.755334125335,
+      "basic": 9119.119787010099
+     },
+     "dealt": 62.64873999123197,
+     "lost": 24.483780523075367,
+     "tactics": {
+      "all_in": {
+       "clear_s": 208.37381153846667,
+       "hp_left": 832.4,
+       "score": 0.39312613442198613
+      },
+      "one_by_one": {
+       "clear_s": 231.2175615384562,
+       "hp_left": 832.4,
+       "score": 0.35799218355574497
+      }
+     }
+    },
+    {
+     "score": 0.3975061433058808,
+     "clear_s": 205.14256153837198,
+     "hp_left": 832.4,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1100.0251232155151,
+     "dmg_taken": 2730.6218149758724,
+     "fight_s": 140.37499999991044,
+     "casts": {
+      "Q": 56,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8930.081007971454,
+      "basic": 9023.241691772004
+     },
+     "dealt": 61.27039914790109,
+     "lost": 26.916771922737396,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.14256153837198,
+       "hp_left": 832.4,
+       "score": 0.3975061433058808
+      },
+      "one_by_one": {
+       "clear_s": 231.12381153834832,
+       "hp_left": 832.4,
+       "score": 0.3575374604230516
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "1 Armor + 3 Health",
+   "mean": {
+    "score": 0.3950622641220527,
+    "clear_s": 209.29464487177438,
+    "hp_left": 837.1,
+    "dealt": 62.22676441190496,
+    "lost": 25.396654373443383,
+    "ld_healed": 1121.254194512358,
+    "dmg_taken": 2759.646465234877,
+    "fight_s": 144.5166666666462
+   },
+   "lo": {
+    "score": 0.39241372969942395,
+    "clear_s": 206.39256153837084,
+    "hp_left": 837.1,
+    "dealt": 61.041239664946985,
+    "lost": 24.371577745847098,
+    "ld_healed": 1109.565807784316,
+    "dmg_taken": 2746.071232760692,
+    "fight_s": 141.6249999999093
+   },
+   "hi": {
+    "score": 0.3969110380247598,
+    "clear_s": 211.8675615384854,
+    "hp_left": 837.1,
+    "dealt": 63.22647225429512,
+    "lost": 26.788299253876502,
+    "ld_healed": 1137.7261103437395,
+    "dmg_taken": 2767.2463479680655,
+    "fight_s": 147.05000000002389
+   },
+   "runs": [
+    {
+     "score": 0.3958620246419744,
+     "clear_s": 211.8675615384854,
+     "hp_left": 837.1,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1116.4706654090187,
+     "dmg_taken": 2746.071232760692,
+     "fight_s": 147.05000000002389,
+     "casts": {
+      "Q": 56,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8539.428591636362,
+      "basic": 9313.792922288274
+     },
+     "dealt": 63.22647225429512,
+     "lost": 25.030086120606544,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.8675615384854,
+       "hp_left": 837.1,
+       "score": 0.3958620246419744
+      },
+      "one_by_one": {
+       "clear_s": 234.33006153849055,
+       "hp_left": 837.1,
+       "score": 0.36199324593908294
+      }
+     }
+    },
+    {
+     "score": 0.39241372969942395,
+     "clear_s": 209.62381153846695,
+     "hp_left": 837.1,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1137.7261103437395,
+     "dmg_taken": 2767.2463479680655,
+     "fight_s": 144.87500000000543,
+     "casts": {
+      "Q": 58,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8862.25829047806,
+      "basic": 9073.629949150301
+     },
+     "dealt": 62.41258131647277,
+     "lost": 24.371577745847098,
+     "tactics": {
+      "all_in": {
+       "clear_s": 209.62381153846695,
+       "hp_left": 837.1,
+       "score": 0.39241372969942395
+      },
+      "one_by_one": {
+       "clear_s": 232.46756153845655,
+       "hp_left": 837.1,
+       "score": 0.35727977883318274
+      }
+     }
+    },
+    {
+     "score": 0.3969110380247598,
+     "clear_s": 206.39256153837084,
+     "hp_left": 837.1,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1109.565807784316,
+     "dmg_taken": 2765.6218149758724,
+     "fight_s": 141.6249999999093,
+     "casts": {
+      "Q": 57,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8944.973862709952,
+      "basic": 8978.212806293157
+     },
+     "dealt": 61.041239664946985,
+     "lost": 26.788299253876502,
+     "tactics": {
+      "all_in": {
+       "clear_s": 206.39256153837084,
+       "hp_left": 837.1,
+       "score": 0.3969110380247598
+      },
+      "one_by_one": {
+       "clear_s": 232.37381153834718,
+       "hp_left": 837.1,
+       "score": 0.3569423551419307
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "1 Armor + 1 Health + 2 Power",
+   "mean": {
+    "score": 0.39427387807373493,
+    "clear_s": 208.22797820510797,
+    "hp_left": 827.7000000000002,
+    "dealt": 62.69738516693592,
+    "lost": 25.619909460891588,
+    "ld_healed": 1121.3083535918338,
+    "dmg_taken": 2736.3131319015433,
+    "fight_s": 143.44999999997978
+   },
+   "lo": {
+    "score": 0.3920087609543345,
+    "clear_s": 205.14256153837198,
+    "hp_left": 827.7,
+    "dealt": 61.499579284028336,
+    "lost": 24.57942820115167,
+    "ld_healed": 1104.0198848594282,
+    "dmg_taken": 2730.6218149758724,
+    "fight_s": 140.37499999991044
+   },
+   "hi": {
+    "score": 0.39612952284864056,
+    "clear_s": 211.16756153848524,
+    "hp_left": 827.7,
+    "dealt": 63.70765689761515,
+    "lost": 27.053793681668946,
+    "ld_healed": 1138.0905469302052,
+    "dmg_taken": 2746.071232760692,
+    "fight_s": 146.35000000002375
+   },
+   "runs": [
+    {
+     "score": 0.3946833504182297,
+     "clear_s": 211.16756153848524,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1121.8146289858682,
+     "dmg_taken": 2746.071232760692,
+     "fight_s": 146.35000000002375,
+     "casts": {
+      "Q": 55,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8552.246004279332,
+      "basic": 9407.174734760009
+     },
+     "dealt": 63.70765689761515,
+     "lost": 25.22650649985414,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.16756153848524,
+       "hp_left": 827.7,
+       "score": 0.3946833504182297
+      },
+      "one_by_one": {
+       "clear_s": 233.68006153849046,
+       "hp_left": 827.7,
+       "score": 0.3607391821133284
+      }
+     }
+    },
+    {
+     "score": 0.3920087609543345,
+     "clear_s": 208.37381153846667,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1138.0905469302052,
+     "dmg_taken": 2732.2463479680655,
+     "fight_s": 143.62500000000514,
+     "casts": {
+      "Q": 57,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8876.855767603096,
+      "basic": 9164.6096248699
+     },
+     "dealt": 62.88491931916429,
+     "lost": 24.57942820115167,
+     "tactics": {
+      "all_in": {
+       "clear_s": 208.37381153846667,
+       "hp_left": 827.7,
+       "score": 0.3920087609543345
+      },
+      "one_by_one": {
+       "clear_s": 231.2175615384562,
+       "hp_left": 827.7,
+       "score": 0.35687481008809335
+      }
+     }
+    },
+    {
+     "score": 0.39612952284864056,
+     "clear_s": 205.14256153837198,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1104.0198848594282,
+     "dmg_taken": 2730.6218149758724,
+     "fight_s": 140.37499999991044,
+     "casts": {
+      "Q": 56,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8960.791543063428,
+      "basic": 9068.270577250853
+     },
+     "dealt": 61.499579284028336,
+     "lost": 27.053793681668946,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.14256153837198,
+       "hp_left": 827.7,
+       "score": 0.39612952284864056
+      },
+      "one_by_one": {
+       "clear_s": 231.12381153834832,
+       "hp_left": 827.7,
+       "score": 0.35616083996581144
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "2 Armor + 1 Health + 1 Power",
+   "mean": {
+    "score": 0.3935720089182377,
+    "clear_s": 208.22797820510797,
+    "hp_left": 827.7000000000002,
+    "dealt": 62.46206446283387,
+    "lost": 25.509805937351114,
+    "ld_healed": 1112.8626559470524,
+    "dmg_taken": 2714.73308113499,
+    "fight_s": 143.44999999997978
+   },
+   "lo": {
+    "score": 0.39129526157308364,
+    "clear_s": 205.14256153837198,
+    "hp_left": 827.7,
+    "dealt": 61.27039914790109,
+    "lost": 24.470780369444757,
+    "ld_healed": 1098.0991462944557,
+    "dmg_taken": 2709.0816249725412,
+    "fight_s": 140.37499999991044
+   },
+   "hi": {
+    "score": 0.39549741950277467,
+    "clear_s": 211.16756153848524,
+    "hp_left": 827.7,
+    "dealt": 63.46705424936856,
+    "lost": 26.93515502674884,
+    "ld_healed": 1124.1710410073504,
+    "dmg_taken": 2724.418565313775,
+    "fight_s": 146.35000000002375
+   },
+   "runs": [
+    {
+     "score": 0.39392334567885473,
+     "clear_s": 211.16756153848524,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1116.3177805393511,
+     "dmg_taken": 2724.418565313775,
+     "fight_s": 146.35000000002375,
+     "casts": {
+      "Q": 55,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8523.035603042605,
+      "basic": 9360.48382852414
+     },
+     "dealt": 63.46705424936856,
+     "lost": 25.123482415859733,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.16756153848524,
+       "hp_left": 827.7,
+       "score": 0.39392334567885473
+      },
+      "one_by_one": {
+       "clear_s": 233.68006153849046,
+       "hp_left": 827.7,
+       "score": 0.3599791773739534
+      }
+     }
+    },
+    {
+     "score": 0.39129526157308364,
+     "clear_s": 208.37381153846667,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1124.1710410073504,
+     "dmg_taken": 2710.6990531186534,
+     "fight_s": 143.62500000000514,
+     "casts": {
+      "Q": 57,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8846.755334125335,
+      "basic": 9119.119787010099
+     },
+     "dealt": 62.64873999123197,
+     "lost": 24.470780369444757,
+     "tactics": {
+      "all_in": {
+       "clear_s": 208.37381153846667,
+       "hp_left": 827.7,
+       "score": 0.39129526157308364
+      },
+      "one_by_one": {
+       "clear_s": 231.2175615384562,
+       "hp_left": 827.7,
+       "score": 0.3561613107068425
+      }
+     }
+    },
+    {
+     "score": 0.39549741950277467,
+     "clear_s": 205.14256153837198,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1098.0991462944557,
+     "dmg_taken": 2709.0816249725412,
+     "fight_s": 140.37499999991044,
+     "casts": {
+      "Q": 56,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8930.081007971454,
+      "basic": 9023.241691772004
+     },
+     "dealt": 61.27039914790109,
+     "lost": 26.93515502674884,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.14256153837198,
+       "hp_left": 827.7,
+       "score": 0.39549741950277467
+      },
+      "one_by_one": {
+       "clear_s": 231.12381153834832,
+       "hp_left": 827.7,
+       "score": 0.3555287366199455
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "2 Armor + 2 Health",
+   "mean": {
+    "score": 0.3931395064095405,
+    "clear_s": 209.29464487177438,
+    "hp_left": 832.4,
+    "dealt": 62.22676441190496,
+    "lost": 25.39997972396277,
+    "ld_healed": 1114.8940158672656,
+    "dmg_taken": 2737.8735770027583,
+    "fight_s": 144.5166666666462
+   },
+   "lo": {
+    "score": 0.390486463948716,
+    "clear_s": 206.39256153837084,
+    "hp_left": 832.4,
+    "dealt": 61.041239664946985,
+    "lost": 24.37580694281693,
+    "ld_healed": 1097.7526558369864,
+    "dmg_taken": 2724.418565313775,
+    "fight_s": 141.6249999999093
+   },
+   "hi": {
+    "score": 0.3949469939348471,
+    "clear_s": 211.8675615384854,
+    "hp_left": 832.4,
+    "dealt": 63.22647225429512,
+    "lost": 26.79886882279339,
+    "ld_healed": 1136.5904279039655,
+    "dmg_taken": 2745.4097969203067,
+    "fight_s": 147.05000000002389
+   },
+   "runs": [
+    {
+     "score": 0.3939850613450584,
+     "clear_s": 211.8675615384854,
+     "hp_left": 832.4,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1110.3389638608446,
+     "dmg_taken": 2724.418565313775,
+     "fight_s": 147.05000000002389,
+     "casts": {
+      "Q": 56,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8539.428591636362,
+      "basic": 9313.792922288274
+     },
+     "dealt": 63.22647225429512,
+     "lost": 25.025263406277986,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.8675615384854,
+       "hp_left": 832.4,
+       "score": 0.3939850613450584
+      },
+      "one_by_one": {
+       "clear_s": 234.33006153849055,
+       "hp_left": 832.4,
+       "score": 0.36011628264216694
+      }
+     }
+    },
+    {
+     "score": 0.390486463948716,
+     "clear_s": 209.62381153846695,
+     "hp_left": 832.4,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1136.5904279039655,
+     "dmg_taken": 2745.4097969203067,
+     "fight_s": 144.87500000000543,
+     "casts": {
+      "Q": 58,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8862.25829047806,
+      "basic": 9073.629949150301
+     },
+     "dealt": 62.41258131647277,
+     "lost": 24.37580694281693,
+     "tactics": {
+      "all_in": {
+       "clear_s": 209.62381153846695,
+       "hp_left": 832.4,
+       "score": 0.390486463948716
+      },
+      "one_by_one": {
+       "clear_s": 232.46756153845655,
+       "hp_left": 832.4,
+       "score": 0.3553525130824748
+      }
+     }
+    },
+    {
+     "score": 0.3949469939348471,
+     "clear_s": 206.39256153837084,
+     "hp_left": 832.4,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1097.7526558369864,
+     "dmg_taken": 2743.792368774194,
+     "fight_s": 141.6249999999093,
+     "casts": {
+      "Q": 57,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8944.973862709952,
+      "basic": 8978.212806293157
+     },
+     "dealt": 61.041239664946985,
+     "lost": 26.79886882279339,
+     "tactics": {
+      "all_in": {
+       "clear_s": 206.39256153837084,
+       "hp_left": 832.4,
+       "score": 0.3949469939348471
+      },
+      "one_by_one": {
+       "clear_s": 232.37381153834718,
+       "hp_left": 832.4,
+       "score": 0.354978311052018
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "2 Armor + 2 Power",
+   "mean": {
+    "score": 0.3922522161367233,
+    "clear_s": 208.22797820510797,
+    "hp_left": 823.0,
+    "dealt": 62.69738516693592,
+    "lost": 25.640970257003985,
+    "ld_healed": 1115.2212490368804,
+    "dmg_taken": 2714.73308113499,
+    "fight_s": 143.44999999997978
+   },
+   "lo": {
+    "score": 0.38999566714227085,
+    "clear_s": 205.14256153837198,
+    "hp_left": 823.0,
+    "dealt": 61.499579284028336,
+    "lost": 24.59899838000662,
+    "ld_healed": 1102.0939079383693,
+    "dmg_taken": 2709.0816249725412,
+    "fight_s": 140.37499999991044
+   },
+   "hi": {
+    "score": 0.39411508024197134,
+    "clear_s": 211.16756153848524,
+    "hp_left": 823.0,
+    "dealt": 63.70765689761515,
+    "lost": 27.073176883244702,
+    "ld_healed": 1125.8024175970463,
+    "dmg_taken": 2724.418565313775,
+    "fight_s": 146.35000000002375
+   },
+   "runs": [
+    {
+     "score": 0.3926459010259277,
+     "clear_s": 211.16756153848524,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1117.7674215752254,
+     "dmg_taken": 2724.418565313775,
+     "fight_s": 146.35000000002375,
+     "casts": {
+      "Q": 55,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8552.246004279332,
+      "basic": 9407.174734760009
+     },
+     "dealt": 63.70765689761515,
+     "lost": 25.250735507760634,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.16756153848524,
+       "hp_left": 823.0,
+       "score": 0.3926459010259277
+      },
+      "one_by_one": {
+       "clear_s": 233.68006153849046,
+       "hp_left": 823.0,
+       "score": 0.35870173272102646
+      }
+     }
+    },
+    {
+     "score": 0.38999566714227085,
+     "clear_s": 208.37381153846667,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1125.8024175970463,
+     "dmg_taken": 2710.6990531186534,
+     "fight_s": 143.62500000000514,
+     "casts": {
+      "Q": 57,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8876.855767603096,
+      "basic": 9164.6096248699
+     },
+     "dealt": 62.88491931916429,
+     "lost": 24.59899838000662,
+     "tactics": {
+      "all_in": {
+       "clear_s": 208.37381153846667,
+       "hp_left": 823.0,
+       "score": 0.38999566714227085
+      },
+      "one_by_one": {
+       "clear_s": 231.2175615384562,
+       "hp_left": 823.0,
+       "score": 0.3548617162760297
+      }
+     }
+    },
+    {
+     "score": 0.39411508024197134,
+     "clear_s": 205.14256153837198,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1102.0939079383693,
+     "dmg_taken": 2709.0816249725412,
+     "fight_s": 140.37499999991044,
+     "casts": {
+      "Q": 56,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8960.791543063428,
+      "basic": 9068.270577250853
+     },
+     "dealt": 61.499579284028336,
+     "lost": 27.073176883244702,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.14256153837198,
+       "hp_left": 823.0,
+       "score": 0.39411508024197134
+      },
+      "one_by_one": {
+       "clear_s": 231.12381153834832,
+       "hp_left": 823.0,
+       "score": 0.3541463973591423
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "3 Armor + 1 Power",
+   "mean": {
+    "score": 0.39124976033250064,
+    "clear_s": 208.22797820510797,
+    "hp_left": 823.0,
+    "dealt": 62.46206446283387,
+    "lost": 25.585382171902456,
+    "ld_healed": 1103.3188069375485,
+    "dmg_taken": 2693.491111091578,
+    "fight_s": 143.44999999997978
+   },
+   "lo": {
+    "score": 0.38934397876276156,
+    "clear_s": 205.14256153837198,
+    "hp_left": 823.0,
+    "dealt": 61.27039914790109,
+    "lost": 24.47930239641277,
+    "ld_healed": 1089.9603094105078,
+    "dmg_taken": 2687.8789668719223,
+    "fight_s": 140.37499999991044
+   },
+   "hi": {
+    "score": 0.3935099403440037,
+    "clear_s": 211.16756153848524,
+    "hp_left": 823.0,
+    "dealt": 63.46705424936856,
+    "lost": 26.949822892630475,
+    "ld_healed": 1112.1099186713984,
+    "dmg_taken": 2703.1050500697875,
+    "fight_s": 146.35000000002375
+   },
+   "runs": [
+    {
+     "score": 0.39089536189073654,
+     "clear_s": 211.16756153848524,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1107.8861927307394,
+     "dmg_taken": 2703.1050500697875,
+     "fight_s": 146.35000000002375,
+     "casts": {
+      "Q": 55,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8523.035603042605,
+      "basic": 9360.48382852414
+     },
+     "dealt": 63.46705424936856,
+     "lost": 25.327021226664126,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.16756153848524,
+       "hp_left": 823.0,
+       "score": 0.39089536189073654
+      },
+      "one_by_one": {
+       "clear_s": 233.68006153849046,
+       "hp_left": 823.0,
+       "score": 0.3569511935858352
+      }
+     }
+    },
+    {
+     "score": 0.38934397876276156,
+     "clear_s": 208.37381153846667,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1112.1099186713984,
+     "dmg_taken": 2689.489316333025,
+     "fight_s": 143.62500000000514,
+     "casts": {
+      "Q": 57,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8846.755334125335,
+      "basic": 9119.119787010099
+     },
+     "dealt": 62.64873999123197,
+     "lost": 24.47930239641277,
+     "tactics": {
+      "all_in": {
+       "clear_s": 208.37381153846667,
+       "hp_left": 823.0,
+       "score": 0.38934397876276156
+      },
+      "one_by_one": {
+       "clear_s": 231.2175615384562,
+       "hp_left": 823.0,
+       "score": 0.3542100278965204
+      }
+     }
+    },
+    {
+     "score": 0.3935099403440037,
+     "clear_s": 205.14256153837198,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1089.9603094105078,
+     "dmg_taken": 2687.8789668719223,
+     "fight_s": 140.37499999991044,
+     "casts": {
+      "Q": 56,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8930.081007971454,
+      "basic": 9023.241691772004
+     },
+     "dealt": 61.27039914790109,
+     "lost": 26.949822892630475,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.14256153837198,
+       "hp_left": 823.0,
+       "score": 0.3935099403440037
+      },
+      "one_by_one": {
+       "clear_s": 231.12381153834832,
+       "hp_left": 823.0,
+       "score": 0.35354125746117465
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "3 Armor + 1 Health",
+   "mean": {
+    "score": 0.3912374733879187,
+    "clear_s": 209.29464487177438,
+    "hp_left": 827.7000000000002,
+    "dealt": 62.22676441190496,
+    "lost": 25.39949953864119,
+    "ld_healed": 1110.270487048154,
+    "dmg_taken": 2716.4419307637095,
+    "fight_s": 144.5166666666462
+   },
+   "lo": {
+    "score": 0.3886428283855228,
+    "clear_s": 206.39256153837084,
+    "hp_left": 827.7,
+    "dealt": 61.041239664946985,
+    "lost": 24.365088007772016,
+    "ld_healed": 1095.8558162369714,
+    "dmg_taken": 2703.1050500697875,
+    "fight_s": 141.6249999999093
+   },
+   "hi": {
+    "score": 0.39292557611208007,
+    "clear_s": 211.8675615384854,
+    "hp_left": 827.7,
+    "dealt": 63.22647225429512,
+    "lost": 26.81947184186298,
+    "ld_healed": 1130.178563750579,
+    "dmg_taken": 2723.9155458412215,
+    "fight_s": 147.05000000002389
+   },
+   "runs": [
+    {
+     "score": 0.39214401566615337,
+     "clear_s": 211.8675615384854,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1104.7770811569121,
+     "dmg_taken": 2703.1050500697875,
+     "fight_s": 147.05000000002389,
+     "casts": {
+      "Q": 56,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8539.428591636362,
+      "basic": 9313.792922288274
+     },
+     "dealt": 63.22647225429512,
+     "lost": 25.013938766288568,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.8675615384854,
+       "hp_left": 827.7,
+       "score": 0.39214401566615337
+      },
+      "one_by_one": {
+       "clear_s": 234.33006153849055,
+       "hp_left": 827.7,
+       "score": 0.358275236963262
+      }
+     }
+    },
+    {
+     "score": 0.3886428283855228,
+     "clear_s": 209.62381153846695,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1130.178563750579,
+     "dmg_taken": 2723.9155458412215,
+     "fight_s": 144.87500000000543,
+     "casts": {
+      "Q": 58,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8862.25829047806,
+      "basic": 9073.629949150301
+     },
+     "dealt": 62.41258131647277,
+     "lost": 24.365088007772016,
+     "tactics": {
+      "all_in": {
+       "clear_s": 209.62381153846695,
+       "hp_left": 827.7,
+       "score": 0.3886428283855228
+      },
+      "one_by_one": {
+       "clear_s": 232.46756153845655,
+       "hp_left": 827.7,
+       "score": 0.35350887751928156
+      }
+     }
+    },
+    {
+     "score": 0.39292557611208007,
+     "clear_s": 206.39256153837084,
+     "hp_left": 827.7,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1095.8558162369714,
+     "dmg_taken": 2722.305196380119,
+     "fight_s": 141.6249999999093,
+     "casts": {
+      "Q": 57,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8944.973862709952,
+      "basic": 8978.212806293157
+     },
+     "dealt": 61.041239664946985,
+     "lost": 26.81947184186298,
+     "tactics": {
+      "all_in": {
+       "clear_s": 206.39256153837084,
+       "hp_left": 827.7,
+       "score": 0.39292557611208007
+      },
+      "one_by_one": {
+       "clear_s": 232.37381153834718,
+       "hp_left": 827.7,
+       "score": 0.352956893229251
+      }
+     }
+    }
+   ]
+  },
+  {
+   "mix": "4 Armor",
+   "mean": {
+    "score": 0.38895297471996937,
+    "clear_s": 209.29464487177438,
+    "hp_left": 823.0,
+    "dealt": 62.22676441190496,
+    "lost": 25.468204728608423,
+    "ld_healed": 1103.8587765735845,
+    "dmg_taken": 2695.3435581700483,
+    "fight_s": 144.5166666666462
+   },
+   "lo": {
+    "score": 0.3866759218573374,
+    "clear_s": 206.39256153837084,
+    "hp_left": 823.0,
+    "dealt": 61.041239664946985,
+    "lost": 24.376402631577644,
+    "ld_healed": 1093.9874577120322,
+    "dmg_taken": 2682.1227722746034,
+    "fight_s": 141.6249999999093
+   },
+   "hi": {
+    "score": 0.390925625639144,
+    "clear_s": 211.8675615384854,
+    "hp_left": 823.0,
+    "dealt": 63.22647225429512,
+    "lost": 26.836320676330583,
+    "ld_healed": 1118.0270782136436,
+    "dmg_taken": 2702.755600224504,
+    "fight_s": 147.05000000002389
+   },
+   "runs": [
+    {
+     "score": 0.3892573766634266,
+     "clear_s": 211.8675615384854,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1099.5617937950774,
+     "dmg_taken": 2682.1227722746034,
+     "fight_s": 147.05000000002389,
+     "casts": {
+      "Q": 56,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8539.428591636362,
+      "basic": 9313.792922288274
+     },
+     "dealt": 63.22647225429512,
+     "lost": 25.191890877917032,
+     "tactics": {
+      "all_in": {
+       "clear_s": 211.8675615384854,
+       "hp_left": 823.0,
+       "score": 0.3892573766634266
+      },
+      "one_by_one": {
+       "clear_s": 234.33006153849055,
+       "hp_left": 823.0,
+       "score": 0.3553885979605351
+      }
+     }
+    },
+    {
+     "score": 0.3866759218573374,
+     "clear_s": 209.62381153846695,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1118.0270782136436,
+     "dmg_taken": 2702.755600224504,
+     "fight_s": 144.87500000000543,
+     "casts": {
+      "Q": 58,
+      "W": 9,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8862.25829047806,
+      "basic": 9073.629949150301
+     },
+     "dealt": 62.41258131647277,
+     "lost": 24.376402631577644,
+     "tactics": {
+      "all_in": {
+       "clear_s": 209.62381153846695,
+       "hp_left": 823.0,
+       "score": 0.3866759218573374
+      },
+      "one_by_one": {
+       "clear_s": 232.46756153845655,
+       "hp_left": 823.0,
+       "score": 0.35154197099109613
+      }
+     }
+    },
+    {
+     "score": 0.390925625639144,
+     "clear_s": 206.39256153837084,
+     "hp_left": 823.0,
+     "died": false,
+     "tactic": "all_in",
+     "ld_healed": 1093.9874577120322,
+     "dmg_taken": 2701.1523020110367,
+     "fight_s": 141.6249999999093,
+     "casts": {
+      "Q": 57,
+      "W": 8,
+      "E": 32,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 8944.973862709952,
+      "basic": 8978.212806293157
+     },
+     "dealt": 61.041239664946985,
+     "lost": 26.836320676330583,
+     "tactics": {
+      "all_in": {
+       "clear_s": 206.39256153837084,
+       "hp_left": 823.0,
+       "score": 0.390925625639144
+      },
+      "one_by_one": {
+       "clear_s": 232.37381153834718,
+       "hp_left": 823.0,
+       "score": 0.3509569427563149
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "toggles": [
+  {
+   "passives": [
+    "hoplite",
+    "ravager"
+   ],
+   "mean": {
+    "score": 0.28969635175939606,
+    "clear_s": 222.19999731079346,
+    "hp_left": 637.8055398189289,
+    "dealt": 63.76881818219249,
+    "lost": 27.819331586084527,
+    "ld_healed": 0.0,
+    "dmg_taken": 2105.205983677531,
+    "fight_s": 157.37916666664088
+   },
+   "lo": {
+    "score": 0.26981831922979227,
+    "clear_s": 220.39166397738256,
+    "hp_left": 590.587278914185,
+    "dealt": 62.52909543498907,
+    "lost": 26.725038603071628,
+    "ld_healed": 0.0,
+    "dmg_taken": 2088.8759829136266,
+    "fight_s": 155.6124999998966
+   },
+   "hi": {
+    "score": 0.3030679089436578,
+    "clear_s": 224.83541397751276,
+    "hp_left": 668.5440616794687,
+    "dealt": 64.74354910587567,
+    "lost": 28.982397851702814,
+    "ld_healed": 0.0,
+    "dmg_taken": 2137.214696888941,
+    "fight_s": 159.95000000002685
+   },
+   "runs": [
+    {
+     "score": 0.26981831922979227,
+     "clear_s": 224.83541397751276,
+     "hp_left": 590.587278914185,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2137.214696888941,
+     "fight_s": 159.95000000002685,
+     "casts": {
+      "Q": 62,
+      "W": 7,
+      "E": 26,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6688.976342562843,
+      "basic": 11303.49309534942
+     },
+     "dealt": 64.74354910587567,
+     "lost": 27.750558303479135,
+     "tactics": {
+      "all_in": {
+       "clear_s": 197.24791397750647,
+       "hp_left": 197.13206839887224,
+       "score": 0.15205640718311128
+      },
+      "one_by_one": {
+       "clear_s": 224.83541397751276,
+       "hp_left": 590.587278914185,
+       "score": 0.26981831922979227
+      }
+     }
+    },
+    {
+     "score": 0.29620282710473816,
+     "clear_s": 221.3729139774851,
+     "hp_left": 654.2852788631329,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2089.5272712300252,
+     "fight_s": 156.57499999999914,
+     "casts": {
+      "Q": 63,
+      "W": 7,
+      "E": 26,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6816.835353814778,
+      "basic": 11194.913274249575
+     },
+     "dealt": 64.03381000571274,
+     "lost": 26.725038603071628,
+     "tactics": {
+      "all_in": {
+       "clear_s": 196.0416639774969,
+       "hp_left": 227.3282082059655,
+       "score": 0.16223545704143075
+      },
+      "one_by_one": {
+       "clear_s": 221.3729139774851,
+       "hp_left": 654.2852788631329,
+       "score": 0.29620282710473816
+      }
+     }
+    },
+    {
+     "score": 0.3030679089436578,
+     "clear_s": 220.39166397738256,
+     "hp_left": 668.5440616794687,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2088.8759829136266,
+     "fight_s": 155.6124999998966,
+     "casts": {
+      "Q": 63,
+      "W": 7,
+      "E": 26,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6893.788450860267,
+      "basic": 11093.473830310273
+     },
+     "dealt": 62.52909543498907,
+     "lost": 28.982397851702814,
+     "tactics": {
+      "all_in": {
+       "clear_s": 195.17291397740541,
+       "hp_left": 292.69875881815886,
+       "score": 0.18963786734802368
+      },
+      "one_by_one": {
+       "clear_s": 220.39166397738256,
+       "hp_left": 668.5440616794687,
+       "score": 0.3030679089436578
+      }
+     }
+    }
+   ]
+  },
+  {
+   "passives": [
+    "hoplite"
+   ],
+   "mean": {
+    "score": 0.2164994192102753,
+    "clear_s": 230.51131153843212,
+    "hp_left": 504.9100124094489,
+    "dealt": 62.702687232094895,
+    "lost": 27.94098960654233,
+    "ld_healed": 0.0,
+    "dmg_taken": 2280.6898472902535,
+    "fight_s": 165.7666666666373
+   },
+   "lo": {
+    "score": 0.18423552386029965,
+    "clear_s": 229.52381153834978,
+    "hp_left": 423.1317894955338,
+    "dealt": 61.50689586013709,
+    "lost": 26.867621035147593,
+    "ld_healed": 0.0,
+    "dmg_taken": 2237.4338505514947,
+    "fight_s": 164.77499999988825
+   },
+   "hi": {
+    "score": 0.23600160320841523,
+    "clear_s": 232.2363115384901,
+    "hp_left": 555.2946480782464,
+    "dealt": 63.70940829811853,
+    "lost": 29.04407199221104,
+    "ld_healed": 0.0,
+    "dmg_taken": 2341.2652413441388,
+    "fight_s": 167.50000000002856
+   },
+   "runs": [
+    {
+     "score": 0.18423552386029965,
+     "clear_s": 232.2363115384901,
+     "hp_left": 423.1317894955338,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2341.2652413441388,
+     "fight_s": 167.50000000002856,
+     "casts": {
+      "Q": 66,
+      "W": 9,
+      "E": 28,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6945.523157192534,
+      "basic": 10938.598786856515
+     },
+     "dealt": 63.70940829811853,
+     "lost": 27.911275792268363,
+     "tactics": {
+      "all_in": {
+       "clear_s": 207.66666397750885,
+       "hp_left": 221.55751761927607,
+       "score": 0.1396393724593898
+      },
+      "one_by_one": {
+       "clear_s": 232.2363115384901,
+       "hp_left": 423.1317894955338,
+       "score": 0.18423552386029965
+      }
+     }
+    },
+    {
+     "score": 0.23600160320841523,
+     "clear_s": 229.77381153845658,
+     "hp_left": 555.2946480782464,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2237.4338505514947,
+     "fight_s": 165.02499999999506,
+     "casts": {
+      "Q": 67,
+      "W": 9,
+      "E": 27,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 6984.06150211434,
+      "basic": 10886.428556404418
+     },
+     "dealt": 62.89175753802907,
+     "lost": 26.867621035147593,
+     "tactics": {
+      "all_in": {
+       "clear_s": 206.01666397749108,
+       "hp_left": 177.841667246611,
+       "score": 0.11966350458961154
+      },
+      "one_by_one": {
+       "clear_s": 229.77381153845658,
+       "hp_left": 555.2946480782464,
+       "score": 0.23600160320841523
+      }
+     }
+    },
+    {
+     "score": 0.22926113056211106,
+     "clear_s": 229.52381153834978,
+     "hp_left": 536.3035996545665,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2263.370449975126,
+     "fight_s": 164.77499999988825,
+     "casts": {
+      "Q": 67,
+      "W": 9,
+      "E": 27,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 7059.496403562753,
+      "basic": 10886.428556404418
+     },
+     "dealt": 61.50689586013709,
+     "lost": 29.04407199221104,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.96666397739557,
+       "hp_left": 196.0515662465442,
+       "score": 0.12769100256184904
+      },
+      "one_by_one": {
+       "clear_s": 229.52381153834978,
+       "hp_left": 536.3035996545665,
+       "score": 0.22926113056211106
+      }
+     }
+    }
+   ]
+  },
+  {
+   "passives": [
+    "ravager"
+   ],
+   "mean": {
+    "score": 0.22544834364817853,
+    "clear_s": 230.80714487176513,
+    "hp_left": 548.9244860030107,
+    "dealt": 61.41045177662119,
+    "lost": 28.14985422742806,
+    "ld_healed": 0.0,
+    "dmg_taken": 2235.4150908633546,
+    "fight_s": 166.07083333330363
+   },
+   "lo": {
+    "score": 0.21020872886032768,
+    "clear_s": 230.07381153834928,
+    "hp_left": 508.3826112961757,
+    "dealt": 60.23011689710971,
+    "lost": 27.084959292423605,
+    "ld_healed": 0.0,
+    "dmg_taken": 2210.845962811465,
+    "fight_s": 165.33749999988774
+   },
+   "hi": {
+    "score": 0.23538444219424823,
+    "clear_s": 232.08631153849007,
+    "hp_left": 575.5665278182745,
+    "dealt": 62.336001200814486,
+    "lost": 29.23708843466247,
+    "ld_healed": 0.0,
+    "dmg_taken": 2258.6167475435022,
+    "fight_s": 167.35000000002853
+   },
+   "runs": [
+    {
+     "score": 0.21020872886032768,
+     "clear_s": 232.08631153849007,
+     "hp_left": 508.3826112961757,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2258.6167475435022,
+     "fight_s": 167.35000000002853,
+     "casts": {
+      "Q": 67,
+      "W": 9,
+      "E": 27,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 7032.116213361416,
+      "basic": 11048.325180371061
+     },
+     "dealt": 62.336001200814486,
+     "lost": 28.12751495519811,
+     "tactics": {
+      "all_in": {
+       "clear_s": 205.91041397750848,
+       "hp_left": 200.04734141772502,
+       "score": 0.12479388600106038
+      },
+      "one_by_one": {
+       "clear_s": 232.08631153849007,
+       "hp_left": 508.3826112961757,
+       "score": 0.21020872886032768
+      }
+     }
+    },
+    {
+     "score": 0.23538444219424823,
+     "clear_s": 230.26131153845608,
+     "hp_left": 575.5665278182745,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2210.845962811465,
+     "fight_s": 165.52499999999458,
+     "casts": {
+      "Q": 66,
+      "W": 9,
+      "E": 27,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 7031.983076321879,
+      "basic": 11111.082105107775
+     },
+     "dealt": 61.66523723193935,
+     "lost": 27.084959292423605,
+     "tactics": {
+      "all_in": {
+       "clear_s": 203.56666397749194,
+       "hp_left": 171.82633043324964,
+       "score": 0.1129173441578869
+      },
+      "one_by_one": {
+       "clear_s": 230.26131153845608,
+       "hp_left": 575.5665278182745,
+       "score": 0.23538444219424823
+      }
+     }
+    },
+    {
+     "score": 0.23075185988995964,
+     "clear_s": 230.07381153834928,
+     "hp_left": 562.8243188945818,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2236.782562235096,
+     "fight_s": 165.33749999988774,
+     "casts": {
+      "Q": 66,
+      "W": 9,
+      "E": 27,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 7076.5985774438805,
+      "basic": 11107.937202191983
+     },
+     "dealt": 60.23011689710971,
+     "lost": 29.23708843466247,
+     "tactics": {
+      "all_in": {
+       "clear_s": 203.5041639773978,
+       "hp_left": 191.39400025817673,
+       "score": 0.12118816071658445
+      },
+      "one_by_one": {
+       "clear_s": 230.07381153834928,
+       "hp_left": 562.8243188945818,
+       "score": 0.23075185988995964
+      }
+     }
+    }
+   ]
+  },
+  {
+   "passives": [],
+   "mean": {
+    "score": 0.17118421280558296,
+    "clear_s": 237.98839487176429,
+    "hp_left": 458.55108441881293,
+    "dealt": 60.34510751870636,
+    "lost": 28.28067136743802,
+    "ld_healed": 0.0,
+    "dmg_taken": 2373.2765982808883,
+    "fight_s": 173.2249999999694
+   },
+   "lo": {
+    "score": 0.15230073591397783,
+    "clear_s": 235.64256153834418,
+    "hp_left": 416.31653150579547,
+    "dealt": 59.20870731554688,
+    "lost": 27.24567678121283,
+    "ld_healed": 0.0,
+    "dmg_taken": 2324.8624890937967,
+    "fight_s": 170.89999999988268
+   },
+   "hi": {
+    "score": 0.19223355134690187,
+    "clear_s": 241.3863115384919,
+    "hp_left": 504.29724153589234,
+    "dealt": 61.30255980794026,
+    "lost": 29.308104877113895,
+    "ld_healed": 0.0,
+    "dmg_taken": 2408.033421833877,
+    "fight_s": 176.60000000003032
+   },
+   "runs": [
+    {
+     "score": 0.15230073591397783,
+     "clear_s": 241.3863115384919,
+     "hp_left": 416.31653150579547,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2408.033421833877,
+     "fight_s": 176.60000000003032,
+     "casts": {
+      "Q": 71,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 7211.867982116842,
+      "basic": 10736.951108279369
+     },
+     "dealt": 61.30255980794026,
+     "lost": 28.288232443987347,
+     "tactics": {
+      "all_in": {
+       "clear_s": 213.4738115384855,
+       "hp_left": 129.20588030278762,
+       "score": 0.07810077175719517
+      },
+      "one_by_one": {
+       "clear_s": 241.3863115384919,
+       "hp_left": 416.31653150579547,
+       "score": 0.15230073591397783
+      }
+     }
+    },
+    {
+     "score": 0.1690183511558692,
+     "clear_s": 236.93631153845672,
+     "hp_left": 455.0394802147508,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2386.9338839149905,
+     "fight_s": 172.17499999999518,
+     "casts": {
+      "Q": 70,
+      "W": 9,
+      "E": 30,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 7130.213866514907,
+      "basic": 10773.529550018333
+     },
+     "dealt": 60.524055432631926,
+     "lost": 27.24567678121283,
+     "tactics": {
+      "all_in": {
+       "clear_s": 210.7425615384666,
+       "hp_left": 163.99508701462867,
+       "score": 0.09142517802786519
+      },
+      "one_by_one": {
+       "clear_s": 236.93631153845672,
+       "hp_left": 455.0394802147508,
+       "score": 0.1690183511558692
+      }
+     }
+    },
+    {
+     "score": 0.19223355134690187,
+     "clear_s": 235.64256153834418,
+     "hp_left": 504.29724153589234,
+     "died": false,
+     "tactic": "one_by_one",
+     "ld_healed": 0.0,
+     "dmg_taken": 2324.8624890937967,
+     "fight_s": 170.89999999988268,
+     "casts": {
+      "Q": 69,
+      "W": 9,
+      "E": 29,
+      "R": 0
+     },
+     "dealt_by": {
+      "ability": 7103.336275104815,
+      "basic": 10696.663599499927
+     },
+     "dealt": 59.20870731554688,
+     "lost": 29.308104877113895,
+     "tactics": {
+      "all_in": {
+       "clear_s": 210.90416397739108,
+       "hp_left": 158.87141839920815,
+       "score": 0.09038511860280092
+      },
+      "one_by_one": {
+       "clear_s": 235.64256153834418,
+       "hp_left": 504.29724153589234,
+       "score": 0.19223355134690187
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "passive_numbers": {
+  "1": {
+   "armor": 28.6,
+   "power_from_hoplite": 2.8600000000000003,
+   "power_without": 6.6,
+   "ravager_full": 7.0
+  },
+  "3": {
+   "armor": 35.4,
+   "power_from_hoplite": 3.54,
+   "power_without": 6.6,
+   "ravager_full": 9.0
+  },
+  "6": {
+   "armor": 45.6,
+   "power_from_hoplite": 4.5600000000000005,
+   "power_without": 6.6,
+   "ravager_full": 12.0
+  }
+ },
+ "fights": [
+  {
+   "camp": "buff-fish-s",
+   "s": 30.275000000006884
+  },
+  {
+   "camp": "fish-se",
+   "s": 16.000000000003638
+  },
+  {
+   "camp": "fish-s",
+   "s": 16.000000000003638
+  },
+  {
+   "camp": "fungus-ssw",
+   "s": 16.45000000000374
+  },
+  {
+   "camp": "buff-fungus-sw",
+   "s": 18.175000000004133
+  },
+  {
+   "camp": "fungus-wsw",
+   "s": 12.80000000000291
+  },
+  {
+   "camp": "fungus-w",
+   "s": 11.650000000002649
+  },
+  {
+   "camp": "ugger-w",
+   "s": 9.924999999994554
+  },
+  {
+   "camp": "ugger-wnw",
+   "s": 11.674999999989382
+  },
+  {
+   "camp": "buff-ugger-w",
+   "s": 13.624999999987608
+  }
+ ],
+ "slopes": {
+  "Power": {
+   "score": 0.00996016594119565,
+   "clear_s": -1.3577499999995408,
+   "hp_left": 10.393450129648446,
+   "dealt": 0.5895405005335529,
+   "lost": -0.06576741209687646
+  },
+  "Armor": {
+   "score": 0.0035232623393535866,
+   "clear_s": -0.3957708333330357,
+   "hp_left": 4.824776318131887,
+   "dealt": 0.05887660065411176,
+   "lost": -0.11254079501309852
+  },
+  "Lifedrain_pct": {
+   "score": 0.02059707344436975,
+   "clear_s": -4.6201041666647775,
+   "hp_left": 28.22609075754864,
+   "dealt": 1.5203137069483959e-15,
+   "lost": -0.37387032514204005
+  },
+  "HealthRegen_per5": {
+   "score": 0.008015080646155278,
+   "clear_s": -5.931070191244296e-15,
+   "hp_left": 18.571477029962477,
+   "dealt": 1.0135424712989305e-15,
+   "lost": -0.08766151802033
+  },
+  "CDR_pct": {
+   "score": 0.0004384942263920335,
+   "clear_s": -0.6216187967476393,
+   "hp_left": 4.7491579708597715,
+   "dealt": -0.4025949127930325,
+   "lost": 0.03325908340416468
+  },
+  "Health": {
+   "score": 0.0005886258313696027,
+   "clear_s": -1.1712689306723953e-15,
+   "hp_left": 1.0000000000003797,
+   "dealt": -2.878190857911328e-18,
+   "lost": -0.03270415260818883
+  }
+ }
+}

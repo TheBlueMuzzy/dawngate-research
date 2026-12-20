@@ -38,6 +38,7 @@ import board
 import gamedata
 import page_stats as ps
 from evaluate import evaluate
+from knobs import KNOBS
 from parallel import pmap
 
 # Step sizes for measuring each stat's value (about one stone's worth).
@@ -98,11 +99,23 @@ class PageProblem:
         if mode not in ("free", "none"):
             row = np.array([1.0 if p.passive == mode else 0.0 for p in self.placements])
             cons.append(LinearConstraint(row[None, :], 1, 1))
+        # KNOBS page_required_passives: these passives must be on the page
+        required = KNOBS.get("page_required_passives") or ()
+        if required and mode == "none":
+            return None
+        for pid in required:
+            row = np.array([1.0 if p.passive == pid else 0.0 for p in self.placements])
+            cons.append(LinearConstraint(row[None, :], 1, 1))
+        # KNOBS page_fixed: placement numbers that must stay exactly where they are
+        lb = np.zeros(self.n)
+        for i in KNOBS.get("page_fixed") or ():
+            lb[i] = 1.0
+            ub[i] = 1.0
         # tiny cost per stone: when two pages are worth the same, take the
         # one with fewer stones
         c = -(vals - 1e-7)
         res = milp(c=c, constraints=cons, integrality=np.ones(self.n),
-                   bounds=Bounds(np.zeros(self.n), ub), options={"mip_rel_gap": 0})
+                   bounds=Bounds(lb, ub), options={"mip_rel_gap": 0})
         if not res.success:
             return None
         return [i for i in range(self.n) if res.x[i] > 0.5]
@@ -254,13 +267,13 @@ def explore(prob, base_setup, ref, weights, vals, pvals, tried, n=40, seed=1):
     _add_pages(prob, idx_lists, vals, base_setup, ref, weights, tried)
 
 
-def optimise(base_setup, ref, weights=None, rounds=5, log=print, seed=1):
+def optimise(base_setup, ref, weights=None, rounds=5, log=print, seed=1, start=None, start_passive=()):
     """Rounds of (iterate, explore), each restarting from the best page,
     until a round finds nothing better. Returns
     (best page, its evaluation, every page tried, history)."""
     prob = problem()
     tried, history = {}, []
-    start, passive = {}, ()
+    start, passive = dict(start or {}), tuple(start_passive or ())
     best_score = -1e9
     for r in range(rounds):
         log(f"  round {r + 1}: value iteration")

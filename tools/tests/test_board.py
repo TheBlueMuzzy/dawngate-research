@@ -196,3 +196,32 @@ def test_solver_allows_several_passives_but_each_once():
     assert len(names) >= 2
     assert len(names) == len(set(names))
     assert board.page_is_legal(chosen, prob.owned)
+
+
+def test_muzzy_hoplite_ravager_page_rebuilds_and_can_be_pinned():
+    """Muzzy's Hoplite + Ravager page (2026-12-19 screenshot) rebuilds with
+    the in-game totals; the solver can keep its two passives pinned in place
+    (page_fixed) or merely required (page_required_passives)."""
+    import muzzy_page_compare as mpc
+    import solver
+    from knobs import KNOBS
+    his = mpc.build_his()
+    for k, v in mpc.HIS_INGAME.items():
+        assert abs(his["totals"][k] - v) < 1e-6
+    prob = solver.problem()
+    pinned = [prob.placements.index(p) for p in his["placements"] if p.passive]
+    vals = {"Power": 1.0, "Lifedrain_pct": 2.0}
+    try:
+        KNOBS["page_fixed"] = pinned
+        KNOBS["page_required_passives"] = ["hoplite", "ravager"]
+        idx = prob.solve_indices(vals, {}, "free")
+        assert all(i in idx for i in pinned)
+        assert prob.solve_indices(vals, {}, "none") is None
+        KNOBS["page_fixed"] = None
+        idx = prob.solve_indices(vals, {}, "free")
+        names = sorted(prob.placements[i].passive for i in idx if prob.placements[i].passive)
+        assert {"hoplite", "ravager"} <= set(names)
+        assert board.page_is_legal([prob.placements[i] for i in idx], prob.owned)
+    finally:
+        KNOBS["page_fixed"] = None
+        KNOBS["page_required_passives"] = None
