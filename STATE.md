@@ -9,6 +9,8 @@
 - Official map render covers the same world square as the old map, so the route coords (720 px space) are drawn on it unchanged.
 - Missing art: Ravager spirit stone, Health spark (and other sparks but Power/Armor), stat-stone pictures (drawn as coloured shapes), buff HUD icons. Muzzy could screenshot them in his client.
 - Old artifact (slug 678564ed-2f59-46dd-8bf2-4a9add55b3ec) still exists; not updated any more.
+- Notes round 1 done + live (2026-12-20), Muzzy's asks: spells = icon + name + level only, as a "Spells" row under R (1, 10, 20); 20 level columns (19-20 have no point: 5+5+5+3 = 18); hover the Q/W/E/R icons for ability text; no Max line; map same size for every shaper (one frame for all); map stops = pills (number + creature icon), hover = creature picture, time to kill, walk time; gold glow = Vanquish used there (from the sim); no key under the map; loadout drawn with in-game art (stone texture + spark orbs cut from his screenshots), beside it only the passive name + totals (no score bars/notes); items: Lineage | Simple toggle, each item on one line basic > advanced > item.
+- Times to kill / Vanquish stops: sim.run_clear on each shaper's picked page (guide_data.py PICK, same as guide.ts PICK). Health spark art is a soft 26 px crop from a 2014 video until Muzzy screenshots one.
 
 ## Jungle guide page (2026-12-20) — what Muzzy wants now
 - Muzzy: "I don't want to dev the second loop. all I want to do is get a graphic of the map, then i can select a shaper, and it shows me the first jungle path, and the loadout, and the build path, including which spells to take, and order of unlocking and maxing abilities."
