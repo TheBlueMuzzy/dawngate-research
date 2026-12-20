@@ -1,8 +1,8 @@
 // Hand-set guide content (moved from the old guide/index.html).
 // Map routes, camps, level orders and items come from data/guide.json (tools/guide_data.py).
 
-export type ShaperId = 'basko' | 'petrus' | 'salous'
-export const SHAPERS: ShaperId[] = ['basko', 'petrus', 'salous']
+export type ShaperId = 'basko' | 'petrus' | 'salous' | 'freia'
+export const SHAPERS: ShaperId[] = ['basko', 'petrus', 'salous', 'freia']
 export const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
 // Camp families and their colours (buff colour in game: fish = green Power, fungus = blue Haste, ugger = orange Armor).
@@ -63,10 +63,27 @@ export const PAGES: Record<string, Page> = {
     ],
     sparks: 'PPPP PPPP APPA PPPP',
   },
+  // Muzzy's Duelist page (his screenshot 2026-12-20), Freia. Sockets are not one per cell here,
+  // so every spark has its own spot (measured from the screenshot).
+  duelist: {
+    name: 'Duelist page', passive: 'Duelist', tot: ['Power 10.3'],
+    stones: [
+      st('Duelist', [[0, 0], [4, 0], [4, 4], [2, 4], [2, 2]], 'passive'),
+      st('Power', [[0, 0], [2, 2], [0, 2]], 'Power'),
+      st('Power', [[0, 2], [2, 2], [2, 4], [0, 4]], 'Power'),
+    ],
+    sparks: 'PPP. P.PP PPP. PPPP',
+    spot: {
+      '0,0': [0.42, 0.92], '1,0': [1.33, 0.5], '2,0': [2.92, 0.42],
+      '0,1': [0.96, 1.5], '2,1': [2.42, 1.42], '3,1': [3.42, 1.42],
+      '0,2': [0.42, 2.88], '1,2': [0.96, 2.29], '2,2': [2.92, 2.42],
+      '0,3': [0.96, 3.46], '1,3': [1.54, 2.88], '2,3': [2.42, 3.42], '3,3': [3.42, 3.42],
+    },
+  },
 }
 export const SPARK: Record<string, string> = { P: 'Power', H: 'Health', A: 'Armor' }
 
 // The page each shaper uses: best early + mid score in the sim (Warden and Ravager tie for Basko and Salous).
 // tools/guide_data.py has the same picks for the camp times.
-export const PICK: Record<ShaperId, string> = { basko: 'warden', petrus: 'ravager', salous: 'warden' }
-export const FIRSTBACK: Record<ShaperId, string[]> = { basko: ['Life'], petrus: ['Form'], salous: ['Pride'] }
+export const PICK: Record<ShaperId, string> = { basko: 'warden', petrus: 'ravager', salous: 'warden', freia: 'duelist' }
+export const FIRSTBACK: Record<ShaperId, string[]> = { basko: ['Life'], petrus: ['Form'], salous: ['Pride'], freia: ['Form'] }

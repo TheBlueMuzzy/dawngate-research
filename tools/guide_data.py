@@ -28,7 +28,10 @@ for p in md["places"]:
 routes = {"basko": RO["basko"]["current"]["route"], "petrus": RO["petrus"]["current"]["route"],
           "salous": RO["salous"]["best"]["route"]}
 orders = {"basko": "QEWQQ", "petrus": "EQWQQ", "salous": "WQWEW"}
-out = {"image_size": terrain.size(), "camps": camps, "shapers": {}}
+# Freia: her own search (tools/freia_pipeline.py -> results/freia.json)
+FR = json.load(open(os.path.join(ROOT, "results", "freia.json"), encoding="utf-8"))
+routes["freia"], orders["freia"] = FR["pick"]["route"], FR["pick"]["order"]
+out ={"image_size": terrain.size(), "camps": camps, "shapers": {}}
 for sh, route in routes.items():
     stops = [sim.FOUNTAIN_ID] + route
     lane, _ = sim.nearest_lane(route[-1])
@@ -66,6 +69,10 @@ if os.path.exists(IB):
                           "full": r["full"]["best"]["items"]}
         for k in ("first_back", "core", "full"):
             names |= set(sim_builds[sh][k])
+# Freia's Sim's pick = the on-hit / sustain build (Muzzy 2026-12-20)
+sim_builds["freia"] = {k: FR["pick"][k] for k in ("first_back", "core", "full")}
+for k in ("first_back", "core", "full"):
+    names |= set(sim_builds["freia"][k])
 out["builds_sim"] = sim_builds
 
 
@@ -97,10 +104,12 @@ for sh in out["shapers"]:
 # Each camp's fight time and Vanquish use on the page the guide recommends
 # (sim run_clear, no recall), for the map pop-ups.
 import three_loadouts as tl  # noqa: E402
-PICK = {"basko": "warden", "petrus": "ravager", "salous": "warden"}   # = site/src/guide.ts PICK
+PICK = {"basko": "warden", "petrus": "ravager", "salous": "warden", "freia": "duelist"}   # = site/src/guide.ts PICK
 bases = tl.bases()
+bases["freia"] = dict(bases["basko"], shaper="freia")
+HIS = dict(tl.HIS, duelist=("his Duelist page", {"Power": 10.3}))   # = freia_pipeline.PAGES
 for sh, route in routes.items():
-    _, page = tl.HIS[PICK[sh]]
+    _, page = HIS[PICK[sh]]
     r = sim.run_clear(dict(bases[sh], page=page, passive=(PICK[sh],), order=orders[sh], route=route))
     out["shapers"][sh]["camps"] = [{"id": x["camp"], "fight_s": round(x["end"] - x["start"], 1),
                                     "walk_s": round(x["walk_s"], 1), "start_s": round(x["start"], 1),

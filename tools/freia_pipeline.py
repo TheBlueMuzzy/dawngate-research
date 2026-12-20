@@ -47,6 +47,13 @@ from parallel import pmap  # noqa: E402
 
 TIE = 0.04
 TOP_ORDERS = 5
+# Run 1 (2026-12-20): EWWEW (no Q before level 6) scored best, 0.433 vs
+# QEWQQ 0.414 over all pages: a tie. Its lead is a cliff in the gank
+# score: the level-6 gank deals 79% vs 76% of the target's Health, which
+# crosses the kill line in 28% of runs (+0.5 bonus). QEWQQ clears ~11 s
+# faster with more Health left and wins the level-3 gank, so on a tie it
+# is the steadier pick (and Basko's order). None = take the best.
+CHOSEN_ORDER = "QEWQQ"
 START_CAMPS = ("buff-fish-s", "buff-fungus-sw")   # green or blue buff first (Muzzy 2026-12-20)
 
 # The legendaries Freia may buy. Each one has an on-hit effect (her basic
@@ -168,6 +175,12 @@ def main():
     log("=== 1. ability order + route (3 built pages)")
     orr = order_and_route(base)
     best = orr["best"]
+    if CHOSEN_ORDER:
+        tied = orr["best"]["score"] - next(r for r in orr["rows"] if r["order"] == CHOSEN_ORDER)["score"] < TIE
+        assert tied, "CHOSEN_ORDER is no longer a tie with the best: re-check"
+        best = next(r for r in orr["rows"] if r["order"] == CHOSEN_ORDER)
+        orr["chosen"] = best
+        log(f"  best {orr['best']['order']} ties {CHOSEN_ORDER}; using {CHOSEN_ORDER} (see CHOSEN_ORDER)")
     base = dict(base, order=best["order"], route=best["route"])
     out["order_route"] = orr
     log(f"  -> {best['order']} from {best['first_camp']}")
@@ -212,10 +225,17 @@ def main():
            "core": co["triple"]["best"]["items"][:2], "full": fu["best"]["items"]}
     pages2 = page_pick(base, best, own)
     out["pages_sustain_items"] = pages2
-    out["pick"] = {"page": pages2[0]["passive"], "order": base["order"], "route": base["route"],
+    # Muzzy (2026-12-20): "I think Duelist loadout is likely the best option."
+    # His page is kept unless another one beats it by more than a tie.
+    page_win = pages2[0]["passive"]
+    duel = next(r for r in pages2 if r["passive"] == "duelist")
+    if pages2[0]["early_mid"] - duel["early_mid"] < TIE:
+        page_win = "duelist"
+    out["pick"] = {"page": page_win, "order": base["order"], "route": base["route"],
                    "first_back": fb["best"]["buys"], "core": co["triple"]["best"]["items"],
                    "full": fu["best"]["items"]}
-    log(f"  -> {pages2[0]['passive']} (step 2 said {pick['passive']})")
+    log(f"  -> best {pages2[0]['passive']} (step 2 said {pick['passive']}); pick {page_win}"
+        + (" (Muzzy's Duelist page, tied)" if page_win == "duelist" != pages2[0]["passive"] else ""))
 
     out["runtime_s"] = round(time.time() - t0)
     log(f"\nruntime {out['runtime_s']} s")
