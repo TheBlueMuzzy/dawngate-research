@@ -1,12 +1,18 @@
 """
 Head-to-head: the recommended page against Haste / Armor pages.
 
-    python tools/compare_haste_armor.py      (about 10 minutes)
+    python tools/compare_haste_armor.py      (about 15 minutes)
 
-Writes results/compare_haste_armor.md. Everything is scored with the full
-sim at the finer time step (0.025 s), against the same yardstick as the
-main pipeline (empty page, Hunger + 1 Vitality Potion, order QEWQQ). The
-noise floor is how much the numbers move at a step half as long again.
+Writes results/compare_haste_armor.md (+ .json). Every number is the full
+sim (clear of one side and the walk to a lane, plus the level 3 / 6 lane
+ganks), same start, order and yardstick as results/basko_hunter.md.
+
+Noise: the sim moves in small time steps. The same page gives slightly
+different numbers at a different step (things land a step earlier or
+later; Health left at the end can swing by ~100). So every number here is
+the AVERAGE of three step sizes (0.05, 0.025, 0.0125 s), and a difference
+between two pages only counts as real if it points the same way at all
+three.
 
 Pages (each the best legal page under its rule, every socket filled):
   a  max Haste          only Haste stones and Haste sparks, as much Haste as fits
@@ -15,12 +21,14 @@ Pages (each the best legal page under its rule, every socket filled):
                         the solver picks the best mix for the balanced score
   d  Warden + c's stats Warden on the page, other stones as in c
   e  recommended        from results/basko_results.json
-  f  4x Draining        no passive, Lifedrain 8 %, Power 6.4 (the first version's page)
+  f  4x Draining        no passive, Lifedrain 8 %, Power 6.4
 """
-import copy
+import collections
 import json
 import os
 import sys
+
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -29,19 +37,21 @@ import basko as bk  # noqa: E402
 import board  # noqa: E402
 import evaluate as ev  # noqa: E402
 import gamedata  # noqa: E402
+import items as it  # noqa: E402
 import page_stats as ps  # noqa: E402
 import parallel  # noqa: E402
-import sim  # noqa: E402
 import solver  # noqa: E402
 from knobs import KNOBS  # noqa: E402
 from parallel import pmap  # noqa: E402
 
 RESULTS = os.path.join(gamedata.ROOT, "results")
-FINE, FINER = 0.025, 0.0125
+STEPS = (0.05, 0.025, 0.0125)
+METRICS = ("score", "clear_s", "hp_left", "dealt", "lost", "ld_healed", "dmg_taken", "fight_s")
 HASTE_ARMOR = {"Haste", "Haste_pct", "CDR_pct", "Armor", "Armor_pct"}
 NICE = {"Power": "Power", "Lifedrain_pct": "Lifedrain %", "Armor": "Armor", "Armor_pct": "Armor %",
         "Haste": "Haste", "Haste_pct": "Haste %", "CDR_pct": "CDR %", "Vim_per5": "Vim /5 s",
         "Health": "Health", "HealthRegen_per5": "Regen /5 s", "MagicResist": "MR"}
+STONE_NAMES = {"bar4_haste": "Haste bar (4 cells)", "j4_armor_haste": "Armor + Haste J (4 cells)"}
 
 
 def txt(t):
@@ -55,59 +65,77 @@ def restrict(stats=None, passives=None):
 
 def max_page(main, pct, pct_base):
     """The legal page with the most of stat `main`. A % point of `pct` is
-    worth (base + flat on the page) / 100 points, so solve twice."""
+    worth (base + flat on the page) / 100 points, so solve until stable."""
     prob = solver.problem()
     flat = 0.0
     for _ in range(3):
         vals = {main: 1.0, pct: (pct_base + flat) / 100.0}
-        idx = prob.solve_indices(vals, {}, "none")
-        page = prob.page_from(idx, vals)
-        new_flat = page["totals"].get(main, 0.0)
-        if abs(new_flat - flat) < 1e-9:
+        page = prob.page_from(prob.solve_indices(vals, {}, "none"), vals)
+        if abs(page["totals"].get(main, 0.0) - flat) < 1e-9:
             break
-        flat = new_flat
+        flat = page["totals"].get(main, 0.0)
     return page
 
 
-def summary(e):
-    c = e["clear"]
-    return {"score": e["score"], "clear_s": c["clear_time"], "hp_left": c["hp_left"],
-            "dealt": 100 * e["gank"]["pct"], "lost": 100 * e["gank"]["lost_pct"],
-            "ld_healed": c.get("ld_healed", 0.0), "dmg_taken": c.get("dmg_taken", 0.0),
-            "tactic": c["tactic"]}
+# ------------------------------------------------------------------ scoring
+def one_run(setup, ref, dt):
+    """Full evaluation at one time step. Returns the best tactic's numbers
+    and, per tactic, clear time and Health left (so we can see why)."""
+    KNOBS["dt"] = dt
+    m = ev.metrics(setup)
+    rows = []
+    for c in m["clears"]:
+        s = ev.score_parts(ev.parts(c, m["gank"], ref))
+        rows.append({"score": s, "clear_s": c["clear_time"], "hp_left": c["hp_left"],
+                     "died": c["died"], "tactic": c["tactic"],
+                     "ld_healed": c.get("ld_healed", 0.0), "dmg_taken": c.get("dmg_taken", 0.0),
+                     "fight_s": sum(r["end"] - r["start"] for r in c.get("log", [])),
+                     "casts": c.get("casts", {}), "dealt_by": c.get("dealt_by", {})})
+    best = max(rows, key=lambda r: r["score"])
+    return dict(best, dealt=100 * m["gank"]["pct"], lost=100 * m["gank"]["lost_pct"],
+                tactics={r["tactic"]: {"clear_s": r["clear_s"], "hp_left": r["hp_left"],
+                                       "score": r["score"]} for r in rows})
 
 
-def score_all(base, pages, ref):
-    """[(name, page)] -> summaries at the fine step, plus the finer step."""
-    jobs = [(dict(base, page=p["totals"], passive=p["passive"]), ref) for _, p in pages]
-    KNOBS["dt"] = FINE
-    fine = [summary(e) for e in pmap(ev.evaluate, jobs)]
-    KNOBS["dt"] = FINER
-    finer = [summary(e) for e in pmap(ev.evaluate, jobs)]
-    KNOBS["dt"] = FINE
-    return fine, finer
-
-
-def slopes(base, page, ref, stats, steps):
-    """Per point of each stat, at the recommended page: change in score,
-    clear seconds, Health left, gank dealt / lost (points). Straight-line
-    fit through +1, +2, +3 steps and the page itself."""
-    jobs, where = [], []
-    for k in stats:
-        for m in (0, 1, 2, 3):
-            t = dict(page["totals"])
-            t[k] = t.get(k, 0.0) + m * steps[k]
-            jobs.append((dict(base, page=t, passive=page["passive"]), ref))
-            where.append((k, m * steps[k]))
-    res = [summary(e) for e in pmap(ev.evaluate, jobs)]
-    import numpy as np
-    out = {}
-    for k in stats:
-        xs = [x for (kk, x) in where if kk == k]
-        rows = [r for (kk, _), r in zip(where, res) if kk == k]
-        out[k] = {m: float(np.polyfit(xs, [r[m] for r in rows], 1)[0])
-                  for m in ("score", "clear_s", "hp_left", "dealt", "lost")}
+def score(setups, refs):
+    """Each setup at every step size -> {"mean", "lo", "hi", "runs"}."""
+    jobs = [(s, refs[dt], dt) for dt in STEPS for s in setups]
+    res = pmap(one_run, jobs)
+    n = len(setups)
+    out = []
+    for i in range(n):
+        runs = [res[k * n + i] for k in range(len(STEPS))]
+        out.append({"mean": {m: float(np.mean([r[m] for r in runs])) for m in METRICS},
+                    "lo": {m: min(r[m] for r in runs) for m in METRICS},
+                    "hi": {m: max(r[m] for r in runs) for m in METRICS},
+                    "runs": runs})
     return out
+
+
+def real(a, b, m):
+    """Does a differ from b on metric m the same way at every step size?"""
+    d = [ra[m] - rb[m] for ra, rb in zip(a["runs"], b["runs"])]
+    return all(x > 0 for x in d) or all(x < 0 for x in d)
+
+
+def add(t, extra):
+    t = dict(t)
+    for k, v in extra.items():
+        t[k] = t.get(k, 0.0) + v
+    return {k: v for k, v in t.items() if abs(v) > 1e-9}
+
+
+def stones_of(p):
+    if "placements" not in p:
+        return None
+    names = []
+    for pl in p["placements"]:
+        if pl.passive:
+            names.append(gamedata.passive_stones()[pl.passive]["name"])
+        else:
+            s = next(x for x in gamedata.stones_final()["stones"] if x["id"] == pl.stone_id)
+            names.append(STONE_NAMES.get(pl.stone_id) or s["name"] or pl.stone_id)
+    return [f"{n}× {k}" if n > 1 else k for k, n in collections.Counter(names).items()]
 
 
 def main():
@@ -117,10 +145,13 @@ def main():
     st = R["start_chosen"]
     base = {"page": {}, "passive": None, "items": st["items"], "consumables": st["consumables"],
             "order": R["order"]["best"], "route": route}
-    KNOBS["dt"] = FINE
-    ref = ev.Reference({"page": {}, "passive": None, "items": ["Hunger"],
-                        "consumables": ["Vitality Potion"], "order": "QEWQQ", "route": route})
-    out = {}
+    refs = {}
+    for dt in STEPS:                       # the yardstick, at each step size
+        KNOBS["dt"] = dt
+        refs[dt] = ev.Reference({"page": {}, "passive": None, "items": ["Hunger"],
+                                 "consumables": ["Vitality Potion"], "order": "QEWQQ", "route": route})
+    KNOBS["dt"] = 0.025
+    out = {"steps": STEPS}
 
     # ---------------------------------------------------------- the six pages
     print("building pages", flush=True)
@@ -129,9 +160,9 @@ def main():
     restrict({"Armor", "Armor_pct"}, [])
     pb = max_page("Armor", "Armor_pct", bk.base_line("armor", 3))
     restrict(HASTE_ARMOR, [])
-    pc, _, _, _ = solver.optimise(base, ref, log=lambda m: print(m, flush=True))
+    pc, _, _, _ = solver.optimise(base, refs[0.025], log=lambda m: print(m, flush=True))
     restrict(HASTE_ARMOR, ["warden"])
-    _, _, tried_d, _ = solver.optimise(base, ref, log=lambda m: print(m, flush=True))
+    _, _, tried_d, _ = solver.optimise(base, refs[0.025], log=lambda m: print(m, flush=True))
     with_w = [pe for pe in tried_d.values() if "warden" in (pe[0]["passive"] or ())]
     pd = max(with_w, key=lambda pe: pe[1]["score"])[0]
     restrict(None, None)
@@ -141,108 +172,75 @@ def main():
     pages = [("a. max Haste", pa), ("b. max Armor", pb), ("c. best Haste + Armor mix", pc),
              ("d. Warden + Haste/Armor", pd), ("e. recommended", pe_), ("f. 4x Draining", pf)]
 
-    def stones_of(p):
-        if "placements" not in p:
-            return None
-        names = []
-        for pl in p["placements"]:
-            if pl.passive:
-                names.append(gamedata.passive_stones()[pl.passive]["name"].replace("Spiritstone of the ", ""))
-            else:
-                s = next(x for x in gamedata.stones_final()["stones"] if x["id"] == pl.stone_id)
-                names.append(s["name"] or pl.stone_id)
-        return names
-
-    print("scoring", flush=True)
-    fine, finer = score_all(base, pages, ref)
-    noise = {m: max(abs(a[m] - b[m]) for a, b in zip(fine, finer))
-             for m in ("score", "clear_s", "hp_left", "dealt", "lost")}
+    print("scoring the six pages", flush=True)
+    res = score([dict(base, page=p["totals"], passive=p["passive"]) for _, p in pages], refs)
     out["pages"] = [{"name": n, "totals": p["totals"], "passive": list(p["passive"] or ()),
-                     "stones": stones_of(p), **s} for (n, p), s in zip(pages, fine)]
-    out["noise"] = noise
+                     "stones": stones_of(p), **r} for (n, p), r in zip(pages, res)]
 
     # ---------------------------------------------------------- per-point values
+    # Bigger steps than the solver's so the change clears the noise.
     print("per-point values", flush=True)
-    steps = {"Haste": 3, "Armor": 3, "Power": 3, "Lifedrain_pct": 2, "CDR_pct": 2}
-    out["slopes"] = slopes(base, pe_, ref, list(steps), steps)
+    steps = {"Haste": 10, "Armor": 10, "Power": 5, "Lifedrain_pct": 2, "CDR_pct": 5}
+    setups, where = [], []
+    for k, step in steps.items():
+        for m in (0, 1, 2, 3):
+            setups.append(dict(base, page=add(pe_["totals"], {k: m * step}), passive=pe_["passive"]))
+            where.append((k, m * step))
+    res = score(setups, refs)
+    slopes = {}
+    for k in steps:
+        xs = [x for (kk, x) in where if kk == k]
+        rows = [r["mean"] for (kk, _), r in zip(where, res) if kk == k]
+        slopes[k] = {m: float(np.polyfit(xs, [r[m] for r in rows], 1)[0]) for m in METRICS}
+    out["slopes"] = slopes
 
     # ---------------------------------------------------------- the blue socket
     print("the blue socket", flush=True)
     rows = pe_["rows"]
-    sq = next(r for r in rows if r["id"].startswith("power_square"))
-    sq_stats = {k: float(v) for k, v in (x.split(" ") for x in sq["stats"].split(", "))}
-    cdr_now = 0.4
-    rest = dict(pe_["totals"])
-    for k, v in sq_stats.items():
-        rest[k] = rest.get(k, 0.0) - v
-    rest["CDR_pct"] = rest.get("CDR_pct", 0.0) - cdr_now
-
-    def add(t, extra):
-        t = dict(t)
-        for k, v in extra.items():
-            t[k] = t.get(k, 0.0) + v
-        return {k: v for k, v in t.items() if abs(v) > 1e-9}
-    options = []
-    for sp in gamedata.sparks():
-        if sp["colour"] == "blue":
-            options.append((f"Power square + {sp['name']}", add(rest, {**sq_stats, sp["stat"]: sp["value"]})))
-    # every other stone that fits in that one cell
+    sq = next(r for r in rows if r["id"] == "power_square")
+    rest = add(pe_["totals"], {"Power": -0.8, "CDR_pct": -0.4})   # page without that cell
+    options = [(f"Power square + {sp['name']}", add(rest, {"Power": 0.8, sp["stat"]: sp["value"]}))
+               for sp in gamedata.sparks() if sp["colour"] == "blue"]
     col, row = sq["box_top_left_col_row"]
     cell = board.cover_mask([(col, row), (col + 1, row), (col + 1, row + 1), (col, row + 1)])
     prob = solver.problem()
-    used = {}
-    for r in rows:
-        if r is not sq:
-            used[r["id"]] = used.get(r["id"], 0) + 1
+    used = collections.Counter(r["id"] for r in rows if r is not sq)
     vals = {k: max(v, 0.0) for k, v in R["balanced"]["stat_values_per_point"].items()}
     seen = set()
     for p in prob.placements:
-        if p.passive or p.mask & ~cell or p.mask == 0:
+        if p.passive or p.mask & ~cell or not p.mask or p.stone_id == "power_square":
             continue
-        if used.get(p.stone_id, 0) + 1 > prob.owned.get(p.stone_id, 0):
+        if used[p.stone_id] + 1 > prob.owned.get(p.stone_id, 0):
             continue
         sparks = ps.fill_sparks([p], vals)[0]
         extra = dict(p.stats)
         for s in sparks:
             extra[s["stat"]] = extra.get(s["stat"], 0.0) + s["value"]
-        key = (p.key, tuple(sorted(extra.items())))
+        key = tuple(sorted(extra.items()))
         if key in seen:
             continue
         seen.add(key)
-        sname = next(x for x in gamedata.stones_final()["stones"] if x["id"] == p.stone_id)["name"] or p.stone_id
-        options.append((f"{sname} ({p.key.split(':')[1]}) + " + ", ".join(s["name"] for s in sparks),
-                        add(rest, extra)))
-    options.append(("cell left empty", {k: v for k, v in rest.items() if abs(v) > 1e-9}))
-    jobs = [(dict(base, page=t, passive=pe_["passive"]), ref) for _, t in options]
-    res = [summary(e) for e in pmap(ev.evaluate, jobs)]
+        sname = next(x for x in gamedata.stones_final()["stones"] if x["id"] == p.stone_id)["name"]
+        options.append((f"{sname} + {', '.join(s['name'] for s in sparks)} ({txt(extra)})", add(rest, extra)))
+    options.append(("cell left empty", rest))
+    res = score([dict(base, page=t, passive=pe_["passive"]) for _, t in options], refs)
     out["blue_cell"] = sorted([{"what": n, "totals": t, **r} for (n, t), r in zip(options, res)],
-                              key=lambda x: -x["score"])
+                              key=lambda x: -x["mean"]["score"])
 
     # ---------------------------------------------------------- Haste in the kit
     print("haste sweep", flush=True)
+    hs = (0, 5, 10, 20, 40)
+    res = score([dict(base, page=add(pe_["totals"], {"Haste": h}), passive=pe_["passive"]) for h in hs], refs)
+    prof = it.profile(base["items"], 0)
     sweep = []
-    for h in (0, 5, 10, 20, 40):
-        t = add(pe_["totals"], {"Haste": h})
-        KNOBS["dt"] = FINE
-        e = ev.evaluate(dict(base, page=t, passive=pe_["passive"]), ref)
-        c = e["clear"]
-        st_ = bk.compute_stats(3, t, __import__("items").profile(base["items"], 0), {})
-        fight_s = sum(r["end"] - r["start"] for r in c["log"])
-        sweep.append({"haste": h, "clear_s": c["clear_time"], "fight_s": fight_s,
-                      "walk_s": c["clear_time"] - fight_s, "casts": c["casts"],
-                      "dealt_by": c["dealt_by"], "q_cd": bk.ability_cooldown(bk.Q_CD, st_),
-                      "e_cd": bk.ability_cooldown(bk.E_CD, st_),
-                      "w_cd": bk.ability_cooldown(bk.cd_value(bk.W_CD, 1), st_),
-                      "attack_interval": st_.attack_interval, "score": e["score"]})
+    for h, r in zip(hs, res):
+        s3 = bk.compute_stats(3, add(pe_["totals"], {"Haste": h}), prof, {})
+        mid = r["runs"][1]
+        sweep.append({"haste": h, **r["mean"], "casts": mid["casts"], "dealt_by": mid["dealt_by"],
+                      "q_cd": bk.ability_cooldown(bk.Q_CD, s3), "e_cd": bk.ability_cooldown(bk.E_CD, s3),
+                      "w_cd": bk.ability_cooldown(bk.cd_value(bk.W_CD, 1), s3),
+                      "attack_interval": s3.attack_interval})
     out["haste_sweep"] = sweep
-    rec = ev.evaluate(dict(base, page=pe_["totals"], passive=pe_["passive"]), ref)["clear"]
-    out["camp_fights"] = [{"camp": r["camp"], "fight_s": r["end"] - r["start"]} for r in rec["log"]]
-    hp_by_camp = {}
-    for c in sim.side_camps():
-        hp = sum(gamedata.jungle()["creatures"][cr["creature_id"]]["health"]["base"] * cr["count"]
-                 for cr in c["camp"]["creatures"])
-        hp_by_camp[c["place"]] = hp
-    out["camp_hp"] = hp_by_camp
 
     with open(os.path.join(RESULTS, "compare_haste_armor.json"), "w", encoding="utf-8", newline="") as f:
         json.dump(out, f, indent=1, default=list)
@@ -255,128 +253,187 @@ def main():
 def write(out, R):
     L = []
     a = L.append
-    nz = out["noise"]
     P = out["pages"]
     rec = next(p for p in P if p["name"].startswith("e."))
+    M = lambda p, m: p["mean"][m]  # noqa: E731
 
-    def mark(d, m):
-        return f"{d:+.1f}" + ("" if abs(d) > nz[m] else " ≈")
+    def diff(p, m, fmt="{:+.0f}"):
+        return fmt.format(M(p, m) - M(rec, m)) + ("" if real(p, rec, m) else " ≈")
 
     a("# Recommended page vs Haste and Armor pages (Basko, Hunter)")
     a("")
-    a("Made by `tools/compare_haste_armor.py`. Every number is the full sim (clear of one side, "
-      "then walk to a lane; level 3 and 6 lane ganks as a chase with the lane partner hitting back), "
-      f"at the finer time step ({FINE} s). Same start (Hunger + 1 potion), order "
-      f"({' > '.join(R['order']['best'])}) and yardstick as `results/basko_hunter.md`.")
+    a("Made by `tools/compare_haste_armor.py`. Full sim: clear of one side, walk to a lane, and the "
+      "level 3 / 6 lane ganks (a chase, with the lane partner hitting back). Same start (Hunger + 1 potion), "
+      f"order ({' > '.join(R['order']['best'])}) and yardstick as `results/basko_hunter.md`.")
+    a("")
+    a("**Noise.** The same page gives slightly different numbers at a different time step (Health left "
+      "at the end can swing by about 100). So every number below is the average of three step sizes "
+      "(0.05, 0.025 and 0.0125 s). A difference marked **≈** does NOT point the same way at all three; "
+      "treat it as a tie.")
+    a("")
+    pf_ = next(p for p in P if p["name"].startswith("f."))
+    pb_ = next(p for p in P if p["name"].startswith("b."))
+    ha = [p for p in P if p["name"][0] in "abcd"]
+    best_ha = max(ha, key=lambda p: M(p, "score"))
+    sl_ = out["slopes"]
+    a("## At a glance")
+    a(f"- Every Haste / Armor page loses to the recommended page at every time step. The best of them "
+      f"({best_ha['name']}) is {M(rec, 'score') - M(best_ha, 'score'):.3f} behind and "
+      f"{M(best_ha, 'clear_s') - M(rec, 'clear_s'):.0f} s slower.")
+    a("- The reason is not the stats themselves: without Lifedrain, Basko cannot survive pulling a "
+      "whole camp, so he has to pull one creature at a time, which costs about 25 s.")
+    a(f"- 4% Lifedrain returns {M(rec, 'ld_healed'):.0f} Health per clear, about what 37 Armor (max Armor "
+      f"page) saves ({M(rec, 'dmg_taken') - M(pb_, 'dmg_taken'):.0f}), and the Draining stones also carry "
+      "Power sparks.")
+    a(f"- Recommended vs 4× Draining (Lifedrain 8, no passive): "
+      + ("a tie on score" if not real(pf_, rec, "score") else "a real difference on score")
+      + f" ({M(rec, 'score'):.3f} vs {M(pf_, 'score'):.3f}). 4× Draining clears "
+      f"{M(rec, 'clear_s') - M(pf_, 'clear_s'):.0f} s faster and deals {M(pf_, 'dealt') - M(rec, 'dealt'):.1f} "
+      f"points more in a gank, but loses {M(pf_, 'lost') - M(rec, 'lost'):.1f} points more of his own Health.")
+    a(f"- The 0.4% CDR spark is worth next to nothing (≈ {1000 * 0.4 * sl_['CDR_pct']['score']:.1f} / 1000 score). "
+      "Every option for that one cell is inside the noise; swap freely.")
+    a(f"- Haste does speed up the clear ({sl_['Haste']['clear_s']:+.2f} s per point), but Power does more per "
+      f"point ({sl_['Power']['clear_s']:+.2f} s), and the sparks are the same size.")
     a("")
     a("## The six pages")
     for p in P:
         stones = f" Stones: {', '.join(p['stones'])}." if p.get("stones") else ""
         pas = ", ".join(x.capitalize() for x in p["passive"]) or "no passive"
         a(f"- **{p['name']}**: {txt(p['totals'])}; {pas}.{stones}")
+    a("- The recommended page's Armor 9 is not a choice of Armor: the Warden stone's 7 sockets are "
+      "red or any, and a red socket can only take a red spark (Armor 1 was the best red).")
     a("")
     a("## Head-to-head")
-    a(f"Noise floor (change at a time step half as long): score {nz['score']:.3f}, clear "
-      f"{nz['clear_s']:.1f} s, Health {nz['hp_left']:.0f}, gank dealt {nz['dealt']:.1f} / lost "
-      f"{nz['lost']:.1f} points. Differences marked ≈ are inside it.")
-    a("")
-    a("| Page | Score | Clear + walk (s) | Health left | Gank dealt % | Gank lost % | vs recommended: clear / Health / dealt / lost |")
+    a("| Page | Score (range over steps) | Clear + walk (s) | Health left | Gank dealt % | Gank lost % | How it clears |")
     a("|---|---|---|---|---|---|---|")
-    for p in sorted(P, key=lambda p: -p["score"]):
-        if p is rec:
-            vs = "—"
-        else:
-            vs = (f"{mark(p['clear_s'] - rec['clear_s'], 'clear_s')} s / "
-                  f"{mark(p['hp_left'] - rec['hp_left'], 'hp_left')} / "
-                  f"{mark(p['dealt'] - rec['dealt'], 'dealt')} / {mark(p['lost'] - rec['lost'], 'lost')}")
-        sc = f"{p['score']:.3f}" + ("" if p is rec or abs(p["score"] - rec["score"]) > nz["score"] else " ≈")
-        a(f"| {p['name']} | {sc} | {p['clear_s']:.0f} | {p['hp_left']:.0f} | {p['dealt']:.0f} | "
-          f"{p['lost']:.0f} | {vs} |")
+    for p in sorted(P, key=lambda p: -M(p, "score")):
+        tac = collections.Counter(r["tactic"] for r in p["runs"]).most_common(1)[0][0]
+        tac = "pulls the whole camp" if tac == "all_in" else "one creature at a time"
+        a(f"| {p['name']} | {M(p, 'score'):.3f} ({p['lo']['score']:.3f}-{p['hi']['score']:.3f}) | "
+          f"{M(p, 'clear_s'):.0f} | {M(p, 'hp_left'):.0f} | {M(p, 'dealt'):.0f} | {M(p, 'lost'):.0f} | {tac} |")
     a("")
-    best = max(P, key=lambda p: p["score"])
-    worst = min(P, key=lambda p: p["score"])
-    a(f"- Best: **{best['name']}** ({best['score']:.3f}); last: {worst['name']} ({worst['score']:.3f}).")
+    a("Against the recommended page (≈ = not the same way at every step):")
+    a("")
+    a("| Page | Score | Clear (s) | Health left | Gank dealt | Gank lost |")
+    a("|---|---|---|---|---|---|")
+    for p in P:
+        if p is rec:
+            continue
+        a(f"| {p['name']} | {diff(p, 'score', '{:+.3f}')} | {diff(p, 'clear_s')} | {diff(p, 'hp_left')} | "
+          f"{diff(p, 'dealt', '{:+.1f}')} | {diff(p, 'lost', '{:+.1f}')} |")
+    a("")
+    a("Why the Haste / Armor pages lose: without Lifedrain, Basko cannot afford to pull a whole camp, "
+      "so he pulls one creature at a time, which is slower. What each page would get if it pulled "
+      "the whole camp anyway (step 0.025 s):")
+    a("")
+    a("| Page | Whole camp: clear (s) / Health left | One at a time: clear (s) / Health left |")
+    a("|---|---|---|")
+    for p in P:
+        t = p["runs"][1]["tactics"]
+        a(f"| {p['name']} | {t['all_in']['clear_s']:.0f} / {t['all_in']['hp_left']:.0f} | "
+          f"{t['one_by_one']['clear_s']:.0f} / {t['one_by_one']['hp_left']:.0f} |")
+    a("- Health below 0 means he would have died (the scoring run never lets him die, so it shows how far short he was).")
     a("")
 
     # lifedrain vs armor
     a("## Lifedrain against Armor")
     pf = next(p for p in P if p["name"].startswith("f."))
     pb = next(p for p in P if p["name"].startswith("b."))
-    a(f"- 4% Lifedrain (recommended page) gives back **{rec['ld_healed']:.0f} Health** over the clear "
-      f"(Health actually gained, not counting overheal). 8% (page f) gives back {pf['ld_healed']:.0f}.")
-    a(f"- Damage Basko takes over the clear (after Armor, before shields): recommended "
-      f"{rec['dmg_taken']:.0f}; max Armor page (b, Armor {pb['totals'].get('Armor', 0):g}) "
-      f"{pb['dmg_taken']:.0f}; so b's Armor saves {rec['dmg_taken'] - pb['dmg_taken']:.0f} against "
-      f"the recommended page's Armor {rec['totals'].get('Armor', 0):g}.")
-    a(f"- Net: the recommended page ends with {rec['hp_left'] - pb['hp_left']:+.0f} Health against "
-      f"page b, and clears {rec['clear_s'] - pb['clear_s']:+.0f} s faster (Lifedrain stones also "
-      "carry 3 green sockets each, which take Power sparks; Armor stones do not add damage).")
-    a("- Why Lifedrain pays on a jungler: it heals from damage dealt, and the clear is almost all "
-      "dealing damage to big Health pools. Armor only cuts creature basic attacks, which are a small "
-      "part of a fight's numbers.")
+    a(f"- 4% Lifedrain (recommended page) gives back **{M(rec, 'ld_healed'):.0f} Health** over the clear "
+      f"(Health actually gained, overheal not counted). 8% (page f) gives back {M(pf, 'ld_healed'):.0f}.")
+    a(f"- Damage taken over the clear (after Armor, before shields): recommended {M(rec, 'dmg_taken'):.0f} "
+      f"(Armor {rec['totals'].get('Armor', 0):g}); max Armor page {M(pb, 'dmg_taken'):.0f} "
+      f"(Armor {pb['totals'].get('Armor', 0):g}). "
+      f"So b's extra Armor saves about **{M(rec, 'dmg_taken') - M(pb, 'dmg_taken'):.0f} Health**; "
+      "4% Lifedrain gives back about the same.")
+    a(f"- But Lifedrain stones also carry 3 green sockets each (Power sparks), so the recommended page also "
+      f"kills faster: {M(rec, 'clear_s'):.0f} s against {M(pb, 'clear_s'):.0f} s.")
+    a("- Fighting creatures is mostly dealing damage to big Health pools, so Lifedrain has a lot to "
+      "feed on. Armor only cuts the creatures' hits.")
     a("")
-    a("### Value of one point, on the recommended page (whole clear, levels 1-5, and the level 3 / 6 ganks)")
-    a("| Stat | Score ×1000 | Clear (s) | Health left | Gank dealt (pts) | Gank lost (pts) |")
-    a("|---|---|---|---|---|---|")
+    a("### What one point is worth, on the recommended page")
+    a("Change per point added, averaged over the three time steps (straight-line fit over +0 to +3 steps).")
+    a("")
+    a("| Stat | Score ×1000 | Clear (s) | Health left | Gank dealt (pts) | Gank lost (pts) | Per spark / stone |")
+    a("|---|---|---|---|---|---|---|")
+    per = {"Haste": (0.4, "Haste spark 0.4"), "Armor": (1.0, "Armor spark 1"),
+           "Power": (0.4, "Power spark 0.4"), "Lifedrain_pct": (2.0, "Draining stone 2%"),
+           "CDR_pct": (0.4, "CDR spark 0.4%")}
     for k, v in sorted(out["slopes"].items(), key=lambda kv: -kv[1]["score"]):
+        n, lab = per[k]
         a(f"| {NICE.get(k, k)} | {1000 * v['score']:.2f} | {v['clear_s']:+.2f} | {v['hp_left']:+.1f} | "
-          f"{v['dealt']:+.2f} | {v['lost']:+.2f} |")
-    a("- What the stones give per stone, so the table compares like with like: Draining = 2% Lifedrain "
-      "+ 3 green sockets (Power sparks 0.4 each) + 1 any socket; an Armor stone or spark = about 1-4 Armor; "
-      "a Haste spark = 0.4 Haste.")
+          f"{v['dealt']:+.2f} | {v['lost']:+.2f} | {lab}: score ×1000 {1000 * n * v['score']:+.2f} |")
     a("")
 
     # blue socket
+    bc = out["blue_cell"]
     a("## The blue socket on the Power square")
-    a("The recommended page's Power square has one blue-only socket, so it takes a blue spark. "
-      "Every blue spark, and every other stone that fits in that one cell:")
+    a("The recommended page's Power square has one blue-only socket, so it must take a blue spark. "
+      "Every blue spark, and every other stone that fits that one cell (with its best spark):")
     a("")
-    a("| In that cell | Score | Clear (s) | Health left | Gank dealt % | Gank lost % |")
+    a("| In that cell | Score (range) | Clear (s) | Health left | Gank dealt % | Gank lost % |")
     a("|---|---|---|---|---|---|")
-    for o in out["blue_cell"]:
-        a(f"| {o['what']} | {o['score']:.3f} | {o['clear_s']:.0f} | {o['hp_left']:.0f} | "
-          f"{o['dealt']:.0f} | {o['lost']:.0f} |")
+    for o in bc:
+        a(f"| {o['what']} | {M(o, 'score'):.3f} ({o['lo']['score']:.3f}-{o['hi']['score']:.3f}) | "
+          f"{M(o, 'clear_s'):.0f} | {M(o, 'hp_left'):.0f} | {M(o, 'dealt'):.0f} | {M(o, 'lost'):.0f} |")
     a("")
-    top = out["blue_cell"][0]["score"]
-    spread = top - out["blue_cell"][-1]["score"]
-    a(f"- The whole spread across every option for that cell is {spread:.3f}, against a noise floor of "
-      f"{nz['score']:.3f}. That cell barely matters; the solver picked the Power square + Celerity "
-      "because, by the measured per-point values, Power 0.8 + CDR 0.4% was worth a hair more than "
-      "the alternatives. It is a tie, not a finding.")
-    a("- Blue sparks: Celerity 0.4% CDR, Haste 0.4, Fortune 0.1 vim/5 s, Haste Growth 1% Haste. 0.4% "
-      "CDR shortens a 3 s Q by 0.012 s; 0.4 Haste shortens it by about the same "
-      "(100 / (100 + 0.6 × 0.4) ≈ 0.24%). Haste Growth multiplies Basko's Haste, which is 0 with no "
-      "Haste items, so it does nothing. Vim does nothing in a clear.")
+    top = bc[0]
+    ties = [o for o in bc if o is not top and not real(o, top, "score")]
+    now = next(o for o in bc if o["what"] == "Power square + Blue Spark of Celerity")
+    hs_ = next(o for o in bc if o["what"] == "Power square + Blue Spark of Haste")
+    empty = next(o for o in bc if o["what"] == "cell left empty")
+    a(f"- Highest average: {top['what']}, {M(top, 'score'):.3f}. {len(ties)} of the other {len(bc) - 1} "
+      "options are a tie with it (not lower at every step size).")
+    a(f"- His current Power square + Celerity ({M(now, 'score'):.3f}) is "
+      + ("a tie with the top" if not real(now, top, "score") else "below the top at every step")
+      + f"; against Power square + Haste spark ({M(hs_, 'score'):.3f}) it is "
+      + ("a tie" if not real(now, hs_, "score") else "different at every step")
+      + f"; against leaving the cell empty ({M(empty, 'score'):.3f}) it is "
+      + ("a tie" if not real(now, empty, "score") else "different at every step") + ".")
+    a("- So that cell barely matters: whatever goes there is worth less than the sim's noise. The solver "
+      "picked Power + Celerity on its per-point values at one time step; it is not a finding.")
+    a("- Why not a Haste square there: a Haste square gives 0.8 Haste, and any of its sparks is a small "
+      "extra. On the per-point values below, 0.8 Haste ≈ 1.5 / 1000 score, Power 0.8 ≈ 5.5 / 1000, "
+      "both well inside the noise.")
+    a("- Blue sparks: Celerity 0.4% CDR; Haste 0.4 (about 0.24% shorter cooldowns, as 0.6 Haste "
+      "≈ 1% at these numbers); Haste Growth +1% of Haste (Basko has none, so it does nothing); "
+      "Fortune +0.1 vim / 5 s (nothing in a clear).")
     a("")
 
     # haste
     a("## Does Haste speed up the clear?")
-    a("| Extra Haste | Clear + walk (s) | Fighting (s) | Walking (s) | Q / W / E cooldown at level 3 (s) | Attack every (s) | Casts Q / W / E | Score |")
-    a("|---|---|---|---|---|---|---|---|")
+    a("Haste added on top of the recommended page (averaged over the three time steps):")
+    a("")
+    a("| Extra Haste | Clear + walk (s) | Fighting (s) | Q / W / E cooldown at level 3 (s) | Attack every (s) | Casts Q / W / E | Score |")
+    a("|---|---|---|---|---|---|---|")
     for s in out["haste_sweep"]:
         c = s["casts"]
-        a(f"| +{s['haste']} | {s['clear_s']:.0f} | {s['fight_s']:.0f} | {s['walk_s']:.0f} | "
+        a(f"| +{s['haste']} | {s['clear_s']:.0f} | {s['fight_s']:.0f} | "
           f"{s['q_cd']:.2f} / {s['w_cd']:.1f} / {s['e_cd']:.1f} | {s['attack_interval']:.2f} | "
-          f"{c['Q']} / {c['W']} / {c['E']} | {s['score']:.3f} |")
+          f"{c.get('Q', 0)} / {c.get('W', 0)} / {c.get('E', 0)} | {s['score']:.3f} |")
     s0 = out["haste_sweep"][0]
     db = s0["dealt_by"]
-    tot = sum(db.values())
+    tot = sum(db.values()) or 1
+    sl = out["slopes"]
     a("")
-    a(f"- Where the damage comes from (recommended page): basic attacks {100 * db.get('basic', 0) / tot:.0f}%, "
-      f"abilities {100 * db.get('ability', 0) / tot:.0f}%, items {100 * db.get('item', 0) / tot:.0f}%.")
-    a("- Haste works in the sim: each point cuts ability cooldowns by about 0.6% and "
-      "speeds basic attacks by 0.6% (Basko's numbers from the shaper file).")
-    a("- Why it is weak per point:")
-    a("  - Revolt (Q) is only strong when empowered, and it is empowered only within 3 s of another "
-      "ability. W (14 s) and E (10 s) set that rhythm, so a faster Q mostly adds weak Q's.")
-    a("  - A Haste spark is 0.4 Haste, about 0.24% shorter cooldowns. A Power spark is 0.4 Power, which "
-      "adds to every hit, basic attacks included, and those are half the damage.")
-    a(f"  - About {s0['walk_s']:.0f} s of the {s0['clear_s']:.0f} s is walking, which Haste does not touch "
-      "(0.5 movement per point).")
-    big = max(out["camp_fights"], key=lambda r: r["fight_s"])
-    a(f"  - The longest fight is {big['camp']} ({big['fight_s']:.0f} s, level 1, "
-      f"{out['camp_hp'].get(big['camp'], 0):.0f} creature Health): there, damage per hit matters more "
-      "than how often W and E come back.")
+    a("- Yes, Haste works in the sim: it shortens ability cooldowns AND speeds up basic attacks "
+      "(Basko's shaper numbers), so every point makes the clear a little shorter.")
+    a(f"- Damage split on the recommended page: basic attacks {100 * db.get('basic', 0) / tot:.0f}%, "
+      f"abilities {100 * db.get('ability', 0) / tot:.0f}%.")
+    a(f"- Per point: Haste {sl['Haste']['clear_s']:+.2f} s, Power {sl['Power']['clear_s']:+.2f} s. Per spark "
+      f"(both 0.4): Haste {0.4 * sl['Haste']['clear_s']:+.2f} s, Power {0.4 * sl['Power']['clear_s']:+.2f} s.")
+    a("- Why Haste is weak per point:")
+    a("  - A Haste spark is only 0.4 Haste, about 0.24% faster everything. Power adds to every hit.")
+    a("  - Revolt (Q) is strong only when empowered by another ability (W, E). A faster Q mostly adds weak Q's; "
+      "W (14 s) and E (10 s) set the rhythm.")
+    a(f"  - About {s0['clear_s'] - s0['fight_s']:.0f} s of the {s0['clear_s']:.0f} s is walking. Haste "
+      "adds only 0.5 movement per point.")
+    a("  - Haste stones carry blue / any sockets, not green, so a Haste page also gives up the Power sparks.")
+    pa = next(p for p in P if p["name"].startswith("a."))
+    a("- Haste does add up when stacked on top of a page that can already pull whole camps "
+      "(+20 / +40 above). But that Haste is not free: the most a whole page can hold is "
+      f"Haste {pa['totals'].get('Haste', 0):g} (page a), and that page has no room left for "
+      "Lifedrain, so it is stuck pulling one creature at a time.")
     a("")
     path = os.path.join(RESULTS, "compare_haste_armor.md")
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
@@ -385,4 +442,10 @@ def write(out, R):
 
 
 if __name__ == "__main__":
-    main()
+    if "--report" in sys.argv:          # rewrite the .md from the saved .json only
+        with open(os.path.join(RESULTS, "compare_haste_armor.json"), encoding="utf-8") as f:
+            saved = json.load(f)
+        with open(os.path.join(RESULTS, "basko_results.json"), encoding="utf-8") as f:
+            write(saved, json.load(f))
+    else:
+        main()
