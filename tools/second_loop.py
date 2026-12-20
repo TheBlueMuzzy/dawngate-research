@@ -82,7 +82,11 @@ def set_items(eng, names):
     eng.underdog_stat = itm.underdog_stat(list(names), eng.page)
 
 
-def run(setup, target_item, end_s=None):
+def run(setup, target_item, end_s=None, buys=None):
+    """`buys` (item search, tools/item_builds.py): if given, the first recall
+    buys exactly these items in order (components he owns are used) instead
+    of shopping towards `target_item`. `target_item` None = later recalls
+    buy nothing (the vim is kept)."""
     end_s = end_s or KNOBS["loop2_end_s"]
     old = KNOBS["include_money_pigs"]
     KNOBS["include_money_pigs"] = False
@@ -120,9 +124,13 @@ def run(setup, target_item, end_s=None):
         eng.hp = eng.stats().max_hp
         eng.potions = start_pots
         vim_now = KNOBS["starting_vim"] + eng.vim + KNOBS["passive_vim_per_min"] * eng.t / 60.0 - spent
-        new, left = shop(owned, target_item, vim_now)
+        left = vim_now
+        if buys is not None and recalls == 0:
+            for b in buys:
+                owned, left = shop(owned, b, left)
+        elif target_item:
+            owned, left = shop(owned, target_item, left)
         spent += vim_now - left
-        owned = new
         set_items(eng, owned)
         recalls += 1
         log.append({"what": "recall + shop", "t": round(eng.t), "items": list(owned), "vim_left": round(left)})

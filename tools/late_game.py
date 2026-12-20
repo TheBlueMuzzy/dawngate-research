@@ -90,7 +90,9 @@ def run_duel(setup, check, r_policy=None):
     lv = check["level"]
     eng = sim.make_engine(dict(setup, kills0=check["creature_kills"]), level=lv, t=check["game_time_s"])
     eng.flasks_pending = []
-    vim = sum(it.full_cost(n) for n in setup.get("items", []))
+    # check["enemy_vim"] (item search): the same enemy for every build tried;
+    # else the enemy has spent what his items cost
+    vim = check.get("enemy_vim", sum(it.full_cost(n) for n in setup.get("items", [])))
     tgt = make_enemy(lv, vim)
     # an EVEN fight: the enemy's damage is scaled so that Basko with an
     # empty page ends at 0 Health (see calibrate); hp_mult = a tankier enemy
