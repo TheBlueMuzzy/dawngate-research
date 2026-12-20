@@ -6,7 +6,10 @@
 - **Petrus now simulated** (2026-12-19): `setup["shaper"] = "petrus"` (default "basko"; `sim.make_engine` picks the engine). Kit numbers in tools/petrus.py, `sim.PetrusEngine`, assumptions as `petrus_*` knobs in knobs.py, tests in tools/tests/test_petrus.py. `python tools/compare_pages_petrus.py` → results/petrus_pages.json (his own order QEWQQ, own empty-page reference, own duel calibration, extra level-8 mid-game duel). Uses Basko's items and route for now.
   - Petrus ranking (early + late): Lifesteal 3 > Warden 4 > RavHop 5 > Warden HP,PWR 7 > Brawler/Warden 1 > Adv/Hop 2 ≈ AdvRav 6. On early + mid (level 8): the same top 2.
   - Next for Petrus: his own item search; a route check.
-- Salous: still reasoned from the kit, not simulated.
+- **Salous now simulated** (2026-12-19): `setup["shaper"] = "salous"`. Kit in tools/salous.py, `sim.SalousEngine`, `salous_*` knobs, tests in tools/tests/test_salous.py. `python tools/compare_pages_salous.py` → results/salous_pages.json (same 7 pages and columns as Petrus; order WQWEW; own reference + duel calibration; prints each page's early score per time step). Basko's items and route.
+  - Salous ranking (early + late): Warden 4 ≈ Lifesteal 3 > RavHop 5 > Warden HP,PWR 7 ≈ Brawler/Warden 1 > AdvRav 6 ≈ Adv/Hop 2. On early + mid (level 8): Lifesteal 3 first, then RavHop 5 ≈ Warden 4.
+  - His AI uses every ability when ready (no "worth it" cut-offs). Early-score spread across steps ≤ 0.031 (page 7: steady step-size drift, the two fine steps agree within 0.01).
+  - Next for Salous: his own item search; a route check.
 
 ## Earlier resume notes (2026-12-19)
 **Next thing Muzzy wants:** "compare a few pages against each other". He'll send in-game screenshots of loadout pages.

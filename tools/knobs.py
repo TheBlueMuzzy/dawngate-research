@@ -197,6 +197,29 @@ KNOBS = {
     # While flying it can't run: knob petrus_r_airborne_s.
     "petrus_r_knockback_units": 300,
     "petrus_r_airborne_s": 0.5,
+
+    # ------------------------------------------------------------ Salous
+    # (tools/salous.py, sim.SalousEngine) Picked with setup["shaper"] = "salous".
+    # Judgment (Q): the shockwave hits "the first enemy and 2 behind them".
+    # In a camp the creatures stand together, so we assume it reaches this
+    # many of them (every camp has 2-4 creatures). Each one hit can be
+    # lunged at once (a recast) while the 4 s mark lasts.
+    "salous_q_camp_hits": 3,
+    # Spirit Seals (W): how fast the 3 seals break while an enemy is in
+    # contact (one seal every this many seconds). Not in the data: the
+    # seals orbit at radius 255, so a melee fight brushes one past the
+    # enemy about every half turn; 0.5 s -> all 3 gone 1.5 s after the
+    # cast, which refreshes the Haste for another 4 s.
+    "salous_w_seal_break_s": 0.5,
+    # In a gank the seals only touch the target within the orbit radius
+    # (255) - a chased target out past that breaks none.
+    # Absolution (R): an enemy this close counts as "directly adjacent"
+    # (stunned 1.5 s instead of slowed). Melee range 130 + a bit; in the
+    # duel he is always in melee, so it always stuns there.
+    "salous_r_adjacent_units": 200,
+    # R in the jungle? No: a 110-150 s cooldown is worth more saved for the
+    # gank that follows the clear, and the sim's gank starts with R ready.
+    # (Basko and Petrus don't use R on creatures either.)
 }
 
 

@@ -9,9 +9,9 @@ It steps time forward in small slices (KNOBS["dt"], 0.05 s). Each slice:
   4. Every creature that is due swings at Basko.
   5. Basko regenerates.
 
-Which shaper: setup["shaper"] ("basko", the default, or "petrus").
-make_engine() picks the engine class; PetrusEngine (bottom of the engine
-section) swaps in Petrus's kit and keeps everything else (items, passive
+Which shaper: setup["shaper"] ("basko", the default, "petrus" or
+"salous"). make_engine() picks the engine class; PetrusEngine and
+SalousEngine (bottom of the engine section) swap in that shaper's kit and keeps everything else (items, passive
 stones, Hunter bonuses, Lifedrain, Warden...).
 
 All random things use their average (crit, Hunter bonus vim, Consume),
@@ -33,6 +33,7 @@ import math
 import basko as bk
 import gamedata
 import petrus as pt
+import salous as sl
 import items as itm
 from knobs import KNOBS
 
@@ -87,6 +88,8 @@ class Enemy:
         self.burn_until = -1  # Spirit Burn active until
         self.stunned_until = -1.0
         self.move = 0.0       # movement speed (gank target only)
+        # a slow on its running (gank target only): share taken off, until
+        self.slow_pct, self.slow_until = 0.0, -1.0
 
     def stacks(self, name, t):
         s = self.debuff.get(name)
@@ -1019,7 +1022,234 @@ class PetrusEngine(Engine):
         super().step(dt, r_policy, window_end)
 
 
-SHAPER_ENGINES = {"basko": Engine, "petrus": PetrusEngine}
+# ------------------------------------------------------------------ Salous
+class SalousEngine(Engine):
+    """Salous's kit on top of the shared engine (numbers in salous.py).
+
+    What changes from Basko: no Underdog, his own Q/W/E/R, his passive
+    speed, and his own choices. Items, passive stones, Hunter bonuses,
+    Lifedrain, Warden, levelling and the creatures' swings come from Engine.
+
+    Choices (no "is it worth it" cut-offs: every ability is used as soon
+    as it is ready, so a tiny change in timing can't flip a decision):
+      * W first: Haste (faster attacks, shorter cooldowns) and the seals.
+      * Q shockwave (marks up to 3 creatures / the target), then one lunge
+        per marked enemy straight away (the marks last only 4 s).
+      * E on the enemy his attacks are on.
+      * Basic attacks in between, smallest creature first.
+      * R on shapers only, as opener or finisher (both tried, like Basko).
+    Gank chase: Q shockwave from up to 1000, lunge in (that closes the
+    gap), W for its Haste (Haste adds move speed) if still out of reach.
+    """
+    HAS_UNDERDOG = False
+
+    def __init__(self, setup, level=1, t=0.0, xp=0.0):
+        self.w_haste, self.w_haste_until = 0.0, -1.0     # W's Haste bonus
+        self.seals_left, self.seals_until, self.seal_next = 0, -1.0, 1e9
+        self.q_marks, self.q_marks_until = [], -1.0      # lunges still owed
+        self.shaper_hit_at = {}                          # passive: id -> last hit time
+        super().__init__(setup, level=level, t=t, xp=xp)
+
+    # ------------------------------------------------------------ stats
+    def temp(self):
+        tmp = super().temp()
+        if self.w_haste_until > self.t:
+            # the same path as every other Haste: attack speed, cooldowns, speed
+            tmp["haste_flat"] = tmp.get("haste_flat", 0.0) + self.w_haste
+        n = sum(1 for at in self.shaper_hit_at.values() if self.t - at <= sl.PASSIVE_WINDOW_S)
+        if n:
+            tmp["move_pct"] = tmp.get("move_pct", 0) + sl.passive_move_pct(n)
+        return tmp
+
+    def on_damage(self, tgt, dmg, kind, tag, st):
+        # passive: "damaged with an attack or ability" (not items) an enemy shaper
+        if tgt.is_shaper:
+            self.shaper_hit_at[id(tgt)] = self.t
+        super().on_damage(tgt, dmg, kind, tag, st)
+
+    def in_reach(self, e, reach):
+        """In the jungle and the duel the fight is in melee (gap None)."""
+        return self.gap is None or not e.is_shaper or self.gap <= reach
+
+    def area_ok(self, foes):
+        """May area damage land? Tactic one_by_one: not while another
+        creature in the camp is still calm (it would wake up)."""
+        return self.tactic == "all_in" or len(foes) == 1 or all(e.aggro for e in foes)
+
+    # ------------------------------------------------------------ abilities
+    def cast_W(self, st):
+        r = self.ranks["W"]
+        self.used_ability("W", st)
+        self.ready["W"] = self.t + bk.ability_cooldown(sl.cd_value(sl.W_CD, r), st)
+        self.w_haste =sl.W_HASTE[r - 1]
+        self.w_haste_until = self.t + sl.W_DURATION
+        self.seals_left = sl.W_SEALS
+        self.seals_until = self.t + sl.W_DURATION
+        self.seal_next = self.t + KNOBS["salous_w_seal_break_s"]
+
+    def seal_check(self, st):
+        """A seal breaks when an enemy is in contact and its turn has come:
+        damage to every nearby enemy. The last one refreshes the Haste."""
+        t = self.t
+        if self.seals_left <= 0 or t > self.seals_until or t < self.seal_next - 1e-9:
+            return
+        foes = self.alive_enemies()
+        near = [e for e in foes if self.in_reach(e, sl.W_RADIUS)]
+        if not near or not self.area_ok(foes):
+            # Nothing touching, or (tactic one_by_one) calm creatures close
+            # by that the seal's blast would wake: he keeps the seals off
+            # them. The next seal breaks as soon as it can.
+            return
+        r = self.ranks["W"]
+        for e in near:
+            self.ability_hit(e, sl.W_DMG[r - 1] + sl.W_RATIO * st.power, "phys", st, aoe=True)
+        self.seals_left -= 1
+        self.seal_next = t + KNOBS["salous_w_seal_break_s"]
+        if self.seals_left == 0:
+            self.w_haste_until = t + sl.W_DURATION   # "Haste bonus is refreshed"
+
+    def cast_Q1(self, tgt, st, aoe_ok):
+        """The shockwave: the target plus up to 2 behind it (in a camp)."""
+        r = self.ranks["Q"]
+        self.used_ability("Q", st)
+        self.ready["Q"] = self.t + bk.ability_cooldown(sl.cd_value(sl.Q_CD, r), st)
+        hits = [tgt]
+        if self.gap is None and aoe_ok:
+            # creatures already fighting first, then the rest, smallest first
+            others = sorted((e for e in self.alive_enemies() if e is not tgt),
+                            key=lambda e: (not e.aggro, e.hp))
+            hits += others[:max(0, KNOBS["salous_q_camp_hits"] - 1)]
+        for e in hits:
+            self.ability_hit(e, sl.Q_DMG[r - 1] + sl.Q_RATIO * st.power, "phys", st, aoe=True)
+        self.q_marks = [e for e in hits if e.alive]
+        self.q_marks_until = self.t + sl.Q_MARK_S
+
+    def live_marks(self):
+        if self.t > self.q_marks_until:
+            return []
+        return [e for e in self.q_marks if e.alive]
+
+    def cast_Q2(self, tgt, st):
+        """A recast: lunge onto one marked enemy (once per mark)."""
+        r = self.ranks["Q"]
+        self.used_ability("Q", st)
+        self.q_marks = [e for e in self.q_marks if e is not tgt]
+        self.close_gap()
+        self.ability_hit(tgt, sl.Q_LUNGE[r - 1] + sl.Q_LUNGE_RATIO * st.power, "phys", st, single=True)
+
+    def cast_E(self, tgt, st):
+        r = self.ranks["E"]
+        self.used_ability("E", st)
+        self.ready["E"] = self.t + bk.ability_cooldown(sl.cd_value(sl.E_CD, r), st)
+        self.ability_hit(tgt, sl.E_DMG[r - 1] + sl.E_RATIO * st.power, "phys", st, single=True)
+        # root: can't move (gank chase); it still attacks, so next_swing stays
+        tgt.stunned_until = max(tgt.stunned_until, self.t + sl.E_ROOT)
+
+    def r_raw(self, st):
+        r = self.ranks["R"]
+        return sl.R_DMG[r - 1] + sl.R_RATIO * st.power
+
+    def cast_R(self, tgt, st):
+        r = self.ranks["R"]
+        self.used_ability("R", st)
+        self.ready["R"] = self.t + bk.ability_cooldown(sl.cd_value(sl.R_CD, r), st)
+        dist = 0.0 if self.gap is None else self.gap
+        for e in self.alive_enemies():
+            if not self.in_reach(e, sl.R_RANGE):
+                continue
+            self.ability_hit(e, self.r_raw(st), "phys", st, aoe=True)
+            if dist <= KNOBS["salous_r_adjacent_units"]:
+                e.stunned_until = max(e.stunned_until, self.t + sl.R_STUN)
+                e.next_swing = max(e.next_swing, self.t + sl.R_STUN)
+            else:
+                e.slow_pct, e.slow_until = sl.r_slow(dist), self.t + sl.R_SLOW_S
+
+    # ------------------------------------------------------------ choices
+    def choose_and_act(self, st, r_policy=None, window_end=None):
+        t = self.t
+        if t < self.cast_lock:
+            return False
+        foes = self.alive_enemies()
+        if not foes:
+            return False
+        angry = [e for e in foes if e.aggro]
+        tgt = min(angry or foes, key=lambda e: e.hp)          # smallest first
+        aoe_ok = self.area_ok(foes)
+        rk = self.ranks
+        marks = self.live_marks()
+        lunge_to = tgt if tgt in marks else (min(marks, key=lambda e: e.hp) if marks else None)
+        # Tactic one_by_one: the shockwave is aimed so only the target is
+        # hit (cast_Q1 with aoe_ok False), so Q1 is allowed either way.
+        canQ1 = rk["Q"] > 0 and t >= self.ready["Q"]
+        canQ2 = lunge_to is not None
+        canW = rk["W"] > 0 and t >= self.ready["W"] and aoe_ok
+        canE = rk["E"] > 0 and t >= self.ready["E"]
+        canR = rk["R"] > 0 and t >= self.ready["R"] and tgt.is_shaper
+        can_attack = True
+        if self.gap is not None:
+            # Gank chase: each ability needs the target within its range.
+            # A lunge reaches a marked target anywhere the shockwave could.
+            g = self.gap
+            canQ1 = canQ1 and g <= sl.Q_RANGE
+            canQ2 = canQ2 and g <= sl.Q_RANGE
+            canE = canE and g <= sl.E_RANGE
+            canR = canR and g <= sl.R_RANGE
+            can_attack = g <= bk.ATTACK_RANGE
+            if g > bk.ATTACK_RANGE:
+                # Out of reach: shockwave, then lunge in; else W for speed;
+                # R as an opener slows it from up to 680.
+                if canQ1:
+                    self.cast_Q1(tgt, st, aoe_ok)
+                    return True
+                if canQ2:
+                    self.cast_Q2(lunge_to, st)
+                    return True
+                if canW:
+                    self.cast_W(st)
+                    return True
+                if canR and r_policy == "opener":
+                    self.cast_R(tgt, st)
+                    return True
+                return False
+        if canR and r_policy == "opener":
+            self.cast_R(tgt, st)
+            return True
+        if canR and r_policy == "finisher":
+            # cast when R alone would about finish him, or at the window's end
+            est = self.r_raw(st) * 100.0 / (100.0 + max(0.0, tgt.armor - st.pen_flat))
+            low = tgt.hp <= est or tgt.hp / tgt.max_hp <= 0.25
+            late = window_end is not None and t + KNOBS["cast_time_s"] + 0.1 >= window_end
+            if low or late:
+                self.cast_R(tgt, st)
+                return True
+        if canW:
+            self.cast_W(st)
+            return True
+        if canQ1:
+            self.cast_Q1(tgt, st, aoe_ok)
+            return True
+        if canQ2:
+            self.cast_Q2(lunge_to, st)
+            return True
+        if canE:
+            self.cast_E(tgt, st)
+            return True
+        if can_attack and t >= self.attack_ready:
+            self.basic_attack(tgt, st)
+            return True
+        return False
+
+    # ------------------------------------------------------------ one slice
+    def step(self, dt, r_policy=None, window_end=None):
+        # seals break before this slice's choices
+        if self.seals_left > 0:
+            st = self.stats()
+            self._last_max_hp = st.max_hp
+            self.seal_check(st)
+        super().step(dt, r_policy, window_end)
+
+
+SHAPER_ENGINES = {"basko": Engine, "petrus": PetrusEngine, "salous": SalousEngine}
 
 
 def make_engine(setup, level=1, t=0.0, xp=0.0):
@@ -1329,7 +1559,10 @@ def run_gank(setup, level, target_move, r_policy=None):
         # the target runs (not while stunned); W's chain slows it 25%
         if t - start >= reaction and tgt.stunned_until <= t:
             chained = eng.w_until >= t and tgt in eng.w_links
-            eng.gap += tgt.move * (1 - (bk.W_SLOW if chained else 0.0)) * dt
+            speed = tgt.move * (1 - (bk.W_SLOW if chained else 0.0))
+            if tgt.slow_until > t:         # another slow (Salous's R)
+                speed *= 1 - tgt.slow_pct
+            eng.gap += speed * dt
         # Basko walks after it when he is not casting
         if eng.gap > bk.ATTACK_RANGE and t >= eng.cast_lock:
             eng.gap = max(bk.ATTACK_RANGE, eng.gap - st.move * dt)
