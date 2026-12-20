@@ -13,6 +13,7 @@
   - data/suggested_builds.json: game's suggested start Resilience + 3 potions (= 500 vim) and each shaper's suggested build (OpenDawngate wiki). Muzzy: Hunger start felt weak in play.
   - three_loadouts.py now uses those (re-run in flight). His built pages are the yardsticks.
   - Known: run_clear "lowest_hp" is a wrong report field (unused in scores). run_clear returns no dealt_by when he dies.
+- **Re-run with Vanquish + Resilience start + suggested builds (results/three_loadouts.log/json):** his built pages vs best: Warden .246 vs .253 (tie; Armor 9-10 versions lead by a hair), Ravager .249 vs .258 (tie), Adventurer .190 vs .217 (tie by the 0.04 rule, but Petrus .173 vs .230). Told him: keep Warden + Ravager; on Adventurer swap the 6 Armor sparks in the multi-colour sockets to green Power (same stones; Armor 2, LD 4, Power 7.2). 2 Draining stones still in every top page.
 - Next: Muzzy builds them in game and sends "Loadout Statistics" screenshots to check; then each shaper's own items.
 
 
