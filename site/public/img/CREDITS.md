@@ -17,3 +17,8 @@ Collected 2026-12-20. Files were converted to PNG (Pillow) or cropped from sprit
 OpenDawngate (https://opendawngate.com, repo https://github.com/Aisoga) is an unofficial revival project and is not affiliated with EA or Waystone. It took these pictures from the original game files.
 
 `manifest.json` maps each in-game name to its file.
+
+Added 2026-12-20 for the loadout board:
+- `loadout/stone-texture.jpg`: a patch of stone cut from Muzzy's screenshot `images/loadout/muzzy/muzzy_page_hoplite_ravager_v2.png`, mirrored 2 x 2 so it tiles without seams.
+- `loadout/spark-health.png`: the Health spark (red orb, white cross) from the 2014 video frame `images/loadout/yt_sk0cH3-6z3w_2014-09_sparklist.png` (about 26 px, enlarged, so it is soft), set in the socket ring of `spark-power.png`.
+- `loadout/socket-empty.png`: the socket ring of `spark-power.png` with its orb filled dark.

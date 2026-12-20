@@ -417,7 +417,10 @@
   "stat:Lifedrain": "loadout/stat-lifedrain.png",
   "stat:Haste": "loadout/stat-haste.png",
   "stat:Movement Speed": "loadout/stat-movement-speed.png",
-  "board:example": "loadout/board-example-page.png"
+  "board:example": "loadout/board-example-page.png",
+  "stone:texture": "loadout/stone-texture.jpg",
+  "spark:Health": "loadout/spark-health.png",
+  "socket:empty": "loadout/socket-empty.png"
  },
  "camps": {
   "Scarscale the Great (fish buff)": "camps/scarscale-fish-buff.png",

@@ -1507,7 +1507,7 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False, 
             for _ in range(cr["count"]):
                 enemies.append(make_creature(cr["creature_id"], e.t))
         t0 = e.t
-        e.vanquish(enemies, camp["camp"].get("type"))
+        e.vanq_used = e.vanquish(enemies, camp["camp"].get("type")) > 0
         return t0, e.fight(enemies, no_death=not recall)
 
     for c in camps:
@@ -1518,7 +1518,7 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False, 
             min_hp = min(min_hp, eng.hp)
             log.append({"camp": c["place"], "start": t0, "end": eng.t, "hp": eng.hp,
                         "level": eng.level, "walk_s": eng.leg_walk_s,
-                        "quiet_s": eng.quiet_s})
+                        "quiet_s": eng.quiet_s, "vanquish": eng.vanq_used})
             continue
         # Would he survive this camp? Try it on a copy first. If not, recall
         # (channel, back at the fountain, heal) and walk out again.

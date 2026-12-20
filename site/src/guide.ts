@@ -17,13 +17,12 @@ export function nice(id: string) {
 }
 
 // Spells: learned at levels 1, 10, 20. Text from the OpenDawngate wiki.
-export type Spell = { lvl: number; name: string; why: string }
-const V: Spell = { lvl: 1, name: 'Vanquish', why: '330 true damage (+30 per level) to a creature, every 75 s. Use it on the big camps, money pigs and Parasite, on the biggest creature.' }
-const X: Spell = { lvl: 10, name: 'Blink', why: 'Instantly teleport a short distance, every 300 s (the cooldown only starts if it worked). Over walls, onto a target or out of a gank.' }
-const BL: Spell = { lvl: 20, name: 'Blitz', why: '30% faster for 6 s and immune to stuns, roots and slows for 3 s (melee), every 210 s. To chase or escape.' }
-const WI: Spell = { lvl: 20, name: 'Wither', why: 'Target shaper 40% slower, attacks 40% slower and deals 30% less damage for 4 s, every 180 s. To win a duel or peel a diver.' }
-export const SPELLS: Record<ShaperId, Spell[]> = { basko: [V, X, BL, WI], petrus: [V, X, BL, WI], salous: [V, X, BL, WI] }
-export const SPELL_NOTE = 'Your picks: Vanquish, Blink, then Blitz or Wither at 20. Only Vanquish is in the sim.'
+// Muzzy's picks (only Vanquish is in the sim). Same for all three shapers.
+export const SPELLS: { lvl: number; names: string[] }[] = [
+  { lvl: 1, names: ['Vanquish'] },
+  { lvl: 10, names: ['Blink'] },
+  { lvl: 20, names: ['Blitz', 'Wither'] },
+]
 
 // Loadout pages Muzzy built (2026-12-19). Board cells: x right, y down, 0-4.
 // Sparks per row: P = Power, H = Health, A = Armor, . = none.
@@ -65,23 +64,9 @@ export const PAGES: Record<string, Page> = {
     sparks: 'PPPP PPPP APPA PPPP',
   },
 }
-export const SPARK: Record<string, { name: string; col: string; short: string }> = {
-  P: { name: 'Power', col: '#46a758', short: 'Pwr' },
-  H: { name: 'Health', col: '#c8383d', short: 'HP' },
-  A: { name: 'Armor', col: '#c8383d', short: 'Arm' },
-}
-export const STONE_COL: Record<Stone['kind'], string> = { passive: '#8a6d2c', Draining: '#5b4592', Health: '#7a3236', Armor: '#8a5a2a', Power: '#3d6b45' }
+export const SPARK: Record<string, string> = { P: 'Power', H: 'Health', A: 'Armor' }
 
-// Early + mid score (average of the first clear/gank and the level-8 fight) per page per shaper.
-export const SCORE: Record<ShaperId, Record<string, number>> = {
-  basko: { warden: 0.301, ravager: 0.296, adventurer: 0.266 },
-  petrus: { warden: 0.235, ravager: 0.265, adventurer: 0.23 },
-  salous: { warden: 0.195, ravager: 0.184, adventurer: 0.157 },
-}
+// The page each shaper uses: best early + mid score in the sim (Warden and Ravager tie for Basko and Salous).
+// tools/guide_data.py has the same picks for the camp times.
 export const PICK: Record<ShaperId, string> = { basko: 'warden', petrus: 'ravager', salous: 'warden' }
-export const PICKNOTE: Record<ShaperId, string> = {
-  basko: 'Warden and Ravager are a tie for Basko (0.005 apart). Either works; Warden scores a hair higher.',
-  petrus: "Ravager is Petrus's best page: his spin keeps him dealing damage, so Ravager's Power ramps up.",
-  salous: 'Warden and Ravager are a tie for Salous (0.011 apart). Warden scores a hair higher.',
-}
 export const FIRSTBACK: Record<ShaperId, string[]> = { basko: ['Life'], petrus: ['Form'], salous: ['Pride'] }

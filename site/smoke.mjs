@@ -30,8 +30,14 @@ try {
     if (!title?.toLowerCase().includes(shaper)) fail(`${shaper}: header doesn't name the shaper (${title})`)
     const broken = await page.$$eval('img', imgs => imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src))
     if (broken.length) fail(`${shaper}: pictures not loaded: ${broken.join(', ')}`)
-    const routeStops = await page.$$eval('.legs li', l => l.length)
-    if (routeStops < 5) fail(`${shaper}: route list has only ${routeStops} stops`)
+    const routeStops = await page.$$eval('g.pin', l => l.length)
+    if (routeStops < 5) fail(`${shaper}: map has only ${routeStops} stops`)
+    // hover a camp: the pop-up shows its time to kill
+    await page.locator('g.pin').nth(1).hover()
+    const pop = await page.textContent('.mappop').catch(() => '')
+    if (!pop?.includes('Time to kill')) fail(`${shaper}: camp pop-up missing (${pop})`)
+    const cols = await page.$$eval('.lv .h', h => h.length)
+    if (cols !== 21) fail(`${shaper}: level chart has ${cols - 1} level columns, not 20`)
     console.log(`${shaper}: ${await page.$$eval('img', i => i.length)} pictures, ${routeStops} route stops`)
     await page.close()
   }

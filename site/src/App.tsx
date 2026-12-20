@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import data from './data/guide.json'
-import { cap, COL, fam, FIRSTBACK, nice, PAGES, PICK, PICKNOTE, SCORE, SHAPERS, SPARK, SPELLS, SPELL_NOTE, STONE_COL, type ShaperId } from './guide'
+import { cap, COL, fam, FIRSTBACK, PAGES, PICK, SHAPERS, SPARK, SPELLS, type ShaperId } from './guide'
 import { abilityImg, campImg, itemImg, loadoutImg, mapArt, portraitImg, spellImg } from './art'
 
 type Pt = [number, number]
+type CampRun = { id: string; fight_s: number; walk_s: number; start_s: number; level: number; hp: number; vanquish: boolean }
 type ShaperData = {
   route: string[]; lane: string; levels: string[]; abilities: Record<string, string>
+  ability_text: Record<string, { text: string; cooldown: string | null }>
   legs: { from: string; to: string; m: number; pts: Pt[] }[]
   stops: { id: string; x: number; y: number }[]
+  camps: CampRun[]
 }
 type Item = { cost: number; stats: Record<string, number>; from: string[]; passives: string[] }
 const D = data as unknown as {
@@ -17,11 +20,8 @@ const D = data as unknown as {
   items: Record<string, Item>
   builds: { start: { items: string[] }; shapers: Record<ShaperId, { core: string[]; offensive: string[]; defensive: string[] }> }
 }
-const CAMP_ICON: Record<string, string> = {
-  'buff-fish': 'Scarscale the Great (fish buff)', 'buff-fungus': 'The Shroomling Queen (fungus buff)', 'buff-ugger': 'The Ugger Chieftain (ugger buff)',
-  fish: 'Fish (medium)', fungus: 'Fungus (medium)', ugger: 'Ugger (medium)', boar: 'Money pig (large)',
-}
-const SLOT_COL:Record<string, string> = { Q: '#e5484d', W: '#3e8ce0', E: '#46a758', R: '#d9b45a' }
+const SLOT_COL: Record<string, string> = { Q: '#e5484d', W: '#3e8ce0', E: '#46a758', R: '#d9b45a' }
+const LEVELS = 20
 
 function useShaper(): ShaperId {
   const read = () => (SHAPERS.includes(location.hash.slice(1) as ShaperId) ? (location.hash.slice(1) as ShaperId) : 'basko')
@@ -35,10 +35,15 @@ function useShaper(): ShaperId {
 }
 
 // An icon with a text fallback when the picture is missing.
-function Icon({ src, label, size = 40, round, fit }: { src?: string; label: string; size?: number; round?: boolean; fit?: boolean }) {
+function Icon({ src, label, size = 40, fit }: { src?: string; label: string; size?: number; fit?: boolean }) {
   return src
-    ? <img className={'icon' + (round ? ' round' : '') + (fit ? ' fit' : '')}src={src} alt={label} title={label} width={size} height={size} />
-    : <span className={'icon none' + (round ? ' round' : '')} style={{ width: size, height: size }} title={label}>{label.slice(0, 2)}</span>
+    ? <img className={'icon' + (fit ? ' fit' : '')} src={src} alt={label} width={size} height={size} />
+    : <span className="icon none" style={{ width: size, height: size }}>{label.slice(0, 2)}</span>
+}
+
+// Hover (or tap) card.
+function Tip({ tip, children, wide }: { tip: ReactNode; children: ReactNode; wide?: boolean }) {
+  return <span className="tipwrap" tabIndex={0}>{children}<span className={'tip' + (wide ? ' wide' : '')} role="tooltip">{tip}</span></span>
 }
 
 function Header({ sh }: { sh: ShaperId }) {
@@ -60,166 +65,242 @@ function Header({ sh }: { sh: ShaperId }) {
   )
 }
 
+// ---------- Map ----------
+const CAMP_ICON: Record<string, string> = {
+  'buff-fish': 'Scarscale the Great (fish buff)', 'buff-fungus': 'The Shroomling Queen (fungus buff)', 'buff-ugger': 'The Ugger Chieftain (ugger buff)',
+  fish: 'Fish (medium)', fungus: 'Fungus (medium)', ugger: 'Ugger (medium)', boar: 'Money pig (large)',
+}
+const CAMP_SCENE: Record<string, string> = {
+  'buff-fish': 'scene:Scarscale the Great (fish buff)', 'buff-fungus': 'scene:The Shroomling Queen (fungus buff)', 'buff-ugger': 'scene:The Ugger Chieftain (ugger buff)',
+  fish: 'scene:Fish camp', fungus: 'scene:Fungus camp', ugger: 'scene:Ugger camp', boar: 'scene:Money pigs',
+}
+const BUFF: Record<string, string> = { fish: 'Power buff (green)', fungus: 'Haste buff (blue)', ugger: 'Armor buff (orange)' }
+const campKey = (id: string) => (id.startsWith('buff') ? 'buff-' : '') + fam(id)
+const campName = (id: string) => D.camps.find(c => c.id === id)?.name ?? id
+
+// One frame for every shaper, so the map never changes size.
+const FRAME = (() => {
+  const [W, H] = D.image_size
+  const all = SHAPERS.flatMap(s => D.shapers[s].legs.flatMap(l => l.pts))
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1])
+  const x0 = Math.max(0, Math.min(...xs) - 40), x1 = Math.min(W, Math.max(...xs) + 40)
+  const y0 = Math.max(0, Math.min(...ys) - 40), y1 = Math.min(H, Math.max(...ys) + 30)
+  return { x0, y0, w: x1 - x0, h: y1 - y0 }
+})()
+
 function MapView({ sh }: { sh: ShaperId }) {
   const S = D.shapers[sh]
   const [W, H] = D.image_size
-  const all = S.legs.flatMap(l => l.pts)
-  const xs = all.map(p => p[0]), ys = all.map(p => p[1])
-  const x0 = Math.max(0, Math.min(...xs) - 60), x1 = Math.min(W, Math.max(...xs) + 60)
-  const y0 = Math.max(0, Math.min(...ys) - 60), y1 = Math.min(H, Math.max(...ys) + 50)
+  const [hover, setHover] = useState<number | null>(null)
+  useEffect(() => setHover(null), [sh])
   const m = mapArt()
   const last = S.stops.length - 1
+  const { x0, y0, w, h } = FRAME
+  const PH = 24, PW = 50   // pill size in map pixels
+  const pct = (x: number, y: number) => ({ left: `${((x - x0) / w) * 100}%`, top: `${((y - y0) / h) * 100}%` })
+
+  // Pills that would overlap an earlier one move up or down just enough to clear it.
+  const at: Pt[] = []
+  S.stops.forEach((p, i) => {
+    let [x, y] = [p.x, p.y]
+    for (let pass = 0; pass < 4; pass++) {
+      for (let j = 1; j < i; j++) {
+        const [qx, qy] = at[j]
+        if (Math.abs(qx - x) < PW + 2 && Math.abs(qy - y) < PH + 2) y = qy + (y >= qy ? 1 : -1) * (PH + 3)
+      }
+    }
+    at.push([x, y])
+  })
+
+  const stop = hover !== null ? { ...S.stops[hover], x: at[hover][0], y: at[hover][1] } : null
+  const run = hover !== null && hover > 0 && hover < last ? S.camps[hover - 1] : null
   return (
-    <div>
-      <figure>
-        <svg className="map" viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} role="img" aria-label={`Map with ${cap(sh)}'s first jungle clear`}>
-          <image href={m ? m.src : import.meta.env.BASE_URL + 'img/map/route-map.png'} x={0} y={0} width={W} height={H} />
-          <rect x={0} y={0} width={W} height={H} fill="#000" opacity={0.2} />
-          {D.camps.filter(c => c.x >= x0 && c.x <= x1 && c.y >= y0 && c.y <= y1).map(c => {
-            const f = fam(c.id), big = c.id.startsWith('buff') || f === 'boar'
-            return <circle key={c.id} cx={c.x} cy={c.y} r={big ? 9 : 6} fill={COL[f]} opacity={0.45} />
-          })}
-          {S.legs.map((l, i) => {
-            const p = l.pts.map(q => q.join(',')).join(' '), end = i === S.legs.length - 1
-            return <g key={i}>
-              <polyline points={p} fill="none" stroke="#000" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" opacity={0.55} />
-              <polyline points={p} fill="none" stroke={end ? '#e5484d' : '#fff'} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={end ? '7 6' : undefined} />
-            </g>
-          })}
-          {S.stops.map((p, i) => {
-            if (i === 0) return <g key={i}><circle cx={p.x} cy={p.y} r={11} fill="#e5484d" stroke="#fff" strokeWidth={2} /><text x={p.x} y={p.y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill="#fff">GO</text></g>
-            if (i === last) return <g key={i}><circle cx={p.x} cy={p.y} r={11} fill="#111" stroke="#e5484d" strokeWidth={3} /><text x={p.x} y={p.y + 4} textAnchor="middle" fontSize={10} fontWeight={700} fill="#fff">⚔</text></g>
-            return <g key={i}><circle cx={p.x} cy={p.y} r={11} fill={COL[fam(p.id)]} stroke="#fff" strokeWidth={2} /><text x={p.x} y={p.y + 4.5} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#111">{i}</text></g>
-          })}
-        </svg>
-      </figure>
-      <ol className="legs">
-        {S.stops.slice(1).map((p, i) => {
-          const end = i === S.stops.length - 2
-          return <li key={i}><b style={{ background: end ? '#e5484d' : COL[fam(p.id)], color: end ? '#fff' : '#111' }}>{end ? '⚔' : i + 1}</b>{!end && <Icon src={campImg(CAMP_ICON[(p.id.startsWith('buff') ? 'buff-' : '') + fam(p.id)])} label={nice(p.id)} size={30} />}{nice(p.id)}</li>
+    <figure className="mapfig" onPointerLeave={() => setHover(null)}>
+      <svg className="map" viewBox={`${x0} ${y0} ${w} ${h}`} role="img" aria-label={`Map with ${cap(sh)}'s first jungle clear`}>
+        <image href={m ? m.src : import.meta.env.BASE_URL + 'img/map/route-map.png'} x={0} y={0} width={W} height={H} />
+        <rect x={0} y={0} width={W} height={H} fill="#000" opacity={0.25} />
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
+          {at.map(([x, y], i) => <clipPath key={i} id={'ic' + i}><circle cx={x + PW / 2 - PH / 2} cy={y} r={PH / 2 - 2} /></clipPath>)}
+        </defs>
+        {S.legs.map((l, i) => {
+          const p = l.pts.map(q => q.join(',')).join(' '), end = i === S.legs.length - 1
+          return <g key={i}>
+            <polyline points={p} fill="none" stroke="#000" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" opacity={0.55} />
+            <polyline points={p} fill="none" stroke={end ? '#e5484d' : '#fff'} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={end ? '7 6' : undefined} />
+          </g>
         })}
-      </ol>
-    </div>
+        {S.stops.map((p, i) => {
+          if (i === 0 || i === last) {
+            const lab = i === 0 ? 'GO' : '⚔'
+            return <g key={i} className="pin" onPointerEnter={() => setHover(i)} onClick={() => setHover(i)}>
+              <circle cx={p.x} cy={p.y} r={12} fill={i === 0 ? '#e5484d' : '#111'} stroke={i === 0 ? '#fff' : '#e5484d'} strokeWidth={2.5} />
+              <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill="#fff">{lab}</text>
+            </g>
+          }
+          const r = S.camps[i - 1], col = COL[fam(p.id)], icon = campImg(CAMP_ICON[campKey(p.id)])
+          const [px, py] = at[i], left = px - PW / 2, top = py - PH / 2
+          return <g key={i} className={'pin' + (hover === i ? ' on' : '')} onPointerEnter={() => setHover(i)} onClick={() => setHover(i)} tabIndex={0} onFocus={() => setHover(i)}>
+            {py !== p.y && <line x1={p.x} y1={p.y} x2={px} y2={py} stroke="#fff" strokeWidth={1.5} />}
+            {r?.vanquish && <rect x={left - 4} y={top - 4} width={PW + 8} height={PH + 8} rx={(PH + 8) / 2} fill="#ffd34d" filter="url(#glow)" />}
+            <rect x={left} y={top} width={PW} height={PH} rx={PH / 2} fill={col} stroke={r?.vanquish ? '#ffd34d' : '#fff'} strokeWidth={r?.vanquish ? 3 : 1.6} />
+            <text x={left + PH / 2} y={py + 4.5} textAnchor="middle" fontSize={13} fontWeight={700} fill="#111">{i}</text>
+            <circle cx={left + PW - PH / 2} cy={py} r={PH / 2 - 1.5} fill="#111" />
+            {icon && <image href={icon} x={left + PW - PH + 2} y={top + 2} width={PH - 4} height={PH - 4} clipPath={`url(#ic${i})`} />}
+          </g>
+        })}
+      </svg>
+      {stop && (
+        <div className={'mappop' + ((stop.x - x0) / w > 0.6 ? ' flip' : '') + ((stop.y - y0) / h > 0.6 ? ' up' : '')} style={pct(stop.x, stop.y)}>
+          {run ? <>
+            <b>{hover}. {campName(stop.id)}</b>
+            {stop.id.startsWith('buff') && <span className="buff">{BUFF[fam(stop.id)]}</span>}
+            {campImg(CAMP_SCENE[campKey(stop.id)]) && <img src={campImg(CAMP_SCENE[campKey(stop.id)])} alt="" />}
+            <dl>
+              <dt>Time to kill</dt><dd>~{Math.round(run.fight_s)} s</dd>
+              <dt>Walk from last stop</dt><dd>~{Math.round(run.walk_s)} s</dd>
+            </dl>
+            {run.vanquish && <span className="vq"><Icon src={spellImg('Vanquish')} label="Vanquish" size={22} />Use Vanquish here</span>}
+          </> : <b>{hover === 0 ? 'Start at the fountain' : `Gank ${S.lane === 'lane-top' ? 'top' : 'bottom'} lane`}</b>}
+        </div>
+      )}
+      <figcaption><Icon src={spellImg('Vanquish')} label="Vanquish" size={20} /> Gold glow = use Vanquish there. Hover a stop for the camp and its time to kill.</figcaption>
+    </figure>
   )
 }
 
+// ---------- Level-up chart with spells ----------
+function AbilityTip({ sh, k }: { sh: ShaperId; k: string }) {
+  const S = D.shapers[sh], t = S.ability_text[k]
+  return <>
+    <b>{k === 'PASSIVE' ? 'Passive' : k}: {S.abilities[k]}</b>
+    {t?.cooldown && <span className="cd">Cooldown {t.cooldown} s</span>}
+    <span className="txt">{t?.text}</span>
+  </>
+}
+
 function Levels({ sh }: { sh: ShaperId }) {
-  const S = D.shapers[sh], A = S.abilities, L = S.levels
-  const first5 = L.slice(0, 5)
-  const pri = ['Q', 'W', 'E'].sort((a, b) => first5.filter(x => x === b).length - first5.filter(x => x === a).length || first5.indexOf(a) - first5.indexOf(b))
+  const S = D.shapers[sh], L = S.levels
+  const cols = Array.from({ length: LEVELS }, (_, i) => i + 1)
+  const spellAt = (lvl: number) => SPELLS.find(s => s.lvl === lvl)
   return (
     <div className="panel">
       <h2>Level-up order</h2>
       <div className="abil">
-        <Icon src={abilityImg(sh, 'passive')} label={'Passive: ' + A.PASSIVE} size={44} />
-        <span><small>Passive</small>{A.PASSIVE}</span>
+        <Tip tip={<AbilityTip sh={sh} k="PASSIVE" />} wide><Icon src={abilityImg(sh, 'passive')} label="Passive" size={44} /></Tip>
+        <span><small>Passive</small>{S.abilities.PASSIVE}</span>
       </div>
-      <div className="lv">
+      <div className="lv" style={{ gridTemplateColumns: `4.4em repeat(${LEVELS}, minmax(0, 1fr))` }}>
         <span className="h" />
-        {L.map((_, i) => <span key={i} className="h">{i + 1}</span>)}
+        {cols.map(c => <span key={c} className="h">{c}</span>)}
         {['Q', 'W', 'E', 'R'].map(k => [
-          <span key={k} className="k"><Icon src={abilityImg(sh, k)} label={`${k}: ${A[k]}`} size={28} /><b>{k}</b></span>,
-          ...L.map((a, i) => a === k ? <span key={k + i} className="on" style={{ background: SLOT_COL[k] }}>{k}</span> : <span key={k + i} />),
+          <span key={k} className="k">
+            <Tip tip={<AbilityTip sh={sh} k={k} />} wide><Icon src={abilityImg(sh, k)} label={`${k}: ${S.abilities[k]}`} size={30} /></Tip><b>{k}</b>
+          </span>,
+          ...cols.map(c => L[c - 1] === k
+            ? <span key={k + c} className="on" style={{ background: SLOT_COL[k] }}>{k}</span>
+            : <span key={k + c} />),
         ])}
+        <span className="k sp">Spells</span>
+        {cols.map(c => {
+          const s = spellAt(c)
+          if (!s) return <span key={'s' + c} className="spc" />
+          return <span key={'s' + c} className={'spc has' + (c === LEVELS ? ' end' : '')}>
+            {s.names.map(n => <Tip key={n} tip={<b>{n}</b>}><Icon src={spellImg(n)} label={n} size={26} /></Tip>)}
+            <em>{s.names.join(' / ')}</em>
+          </span>
+        })}
       </div>
-      <div className="max">
-        <b>Max:</b>
-        {pri.map((k, i) => <span key={k} className="maxstep">{i > 0 && <i>›</i>}<Icon src={abilityImg(sh, k)} label={k} size={32} /><span>{k} {A[k]}</span></span>)}
-        <span className="maxstep"><i>·</i><Icon src={abilityImg(sh, 'R')} label="R" size={32} /><span>R {A.R} at 6, 11, 16</span></span>
-      </div>
-      <p className="note">Levels 1–5 are the sim's best order out of 126. After 5: ultimate at 6, 11 and 16; the other points max the ability you put most into first (the sim's rule, not yet tested on its own).</p>
     </div>
   )
 }
 
-function Spells({ sh }: { sh: ShaperId }) {
-  const L = SPELLS[sh]
-  const byLvl = [1, 10, 20].map(l => L.filter(s => s.lvl === l))
-  return (
-    <div className="panel">
-      <h2>Spells</h2>
-      <div className="spells">
-        {byLvl.map((g, i) => (
-          <div className="spell" key={i}>
-            <em>Level {g[0].lvl}</em>
-            {g.map((s, j) => (
-              <div key={s.name} className="sp">
-                {j > 0 && <div className="or">or</div>}
-                <div className="sphead"><Icon src={spellImg(s.name)} label={s.name} size={40} /><b>{s.name}</b></div>
-                <p>{s.why}</p>
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-      <p className="note">{SPELL_NOTE}</p>
-    </div>
-  )
-}
-
+// ---------- Loadout ----------
 function Board({ k }: { k: string }) {
   const P = PAGES[k], rows = P.sparks.split(' ')
+  const tex = loadoutImg('stone:texture')
   return (
-    <svg className="page" viewBox="-0.1 -0.1 4.2 4.2" role="img" aria-label={P.name}>
-      <rect x={0} y={0} width={4} height={4} rx={0.08} fill="#1f2a6b" />
-      {P.stones.map((s, i) => (
-        <polygon key={i} points={s.pts.map(p => p.join(',')).join(' ')} fill={STONE_COL[s.kind]} stroke="#c9c6ff" strokeWidth={0.035} strokeLinejoin="round"><title>{s.name}</title></polygon>
-      ))}
+    <svg className="page" viewBox="-0.12 -0.12 4.24 4.24" role="img" aria-label={P.name}>
+      <defs>
+        {tex && <pattern id="stonetex" patternUnits="userSpaceOnUse" width={2} height={0.7}><image href={tex} width={2} height={0.7} preserveAspectRatio="none" /></pattern>}
+        {P.stones.map((s, i) => <clipPath key={i} id={`st-${k}-${i}`}><polygon points={s.pts.map(p => p.join(',')).join(' ')} /></clipPath>)}
+      </defs>
+      <rect x={-0.12} y={-0.12} width={4.24} height={4.24} rx={0.06} fill="#0b0b33" />
+      {P.stones.map((s, i) => {
+        const pts = s.pts.map(p => p.join(',')).join(' ')
+        return <g key={i}>
+          <polygon points={pts} fill={tex ? 'url(#stonetex)' : '#2a2aa8'} />
+          {/* bevel: light inner edge, dark groove between stones */}
+          <polygon points={pts} fill="none" stroke="#9a9aff" strokeOpacity={0.45} strokeWidth={0.07} clipPath={`url(#st-${k}-${i})`} />
+          <polygon points={pts} fill="none" stroke="#0b0b33" strokeWidth={0.05} strokeLinejoin="round"><title>{s.name}</title></polygon>
+        </g>
+      })}
       {rows.map((r, y) => [...r].map((ch, x) => {
         if (ch === '.') return null
-        const S = SPARK[ch], at = P.spot?.[x + ',' + y] ?? [x + 0.5, y + 0.5]
-        const img = loadoutImg('spark:' + S.name)
+        const name = SPARK[ch], at = P.spot?.[x + ',' + y] ?? [x + 0.5, y + 0.5]
+        const img = loadoutImg('spark:' + name)
         return img
-          ? <image key={x + '-' + y} href={img} x={at[0] - 0.27} y={at[1] - 0.27} width={0.54} height={0.54}><title>{S.name} spark</title></image>
-          : <g key={x + '-' + y}><circle cx={at[0]} cy={at[1]} r={0.27} fill={S.col} stroke="#0c0c10" strokeWidth={0.04} /><text x={at[0]} y={at[1] + 0.07} textAnchor="middle" fontSize={0.2} fontWeight={700} fill="#fff">{S.short}</text></g>
+          ? <image key={x + '-' + y} href={img} x={at[0] - 0.3} y={at[1] - 0.3} width={0.6} height={0.6}><title>{name} spark</title></image>
+          : <circle key={x + '-' + y} cx={at[0]} cy={at[1]} r={0.27} fill="#c8383d" />
       }))}
     </svg>
   )
 }
 
 function Loadout({ sh }: { sh: ShaperId }) {
-  const k = PICK[sh], P = PAGES[k], sc = SCORE[sh], mx = Math.max(...Object.values(sc))
-  const kinds = [...new Set(P.stones.map(s => (s.kind === 'passive' ? s.name : s.kind)))]
-  const sparks = [...new Set(P.sparks.replace(/[ .]/g, '').split(''))]
+  const P = PAGES[PICK[sh]]
   return (
     <div>
       <h2>Loadout page</h2>
       <div className="lo">
-        <Board k={k} />
+        <Board k={PICK[sh]} />
         <div>
-          <h3 className="lohead"><Icon src={loadoutImg(P.passive)} label={P.passive} size={56} fit />Use your {P.name}</h3>
+          <h3>{P.passive}</h3>
           <div className="tot">{P.tot.map(t => <span key={t}>{t}</span>)}</div>
-          <div className="parts">
-            {kinds.map(n => <span key={n}><Icon src={loadoutImg(n === P.passive ? n : 'stone:' + n)} label={n} size={32} fit />{n}{n === P.passive ? '' : ' stone'}</span>)}
-            {sparks.map(c => <span key={c}><Icon src={loadoutImg('spark:' + SPARK[c].name)} label={SPARK[c].name} size={28} round />{SPARK[c].name} spark</span>)}
-          </div>
-          <div className="bars">
-            {Object.entries(sc).sort((a, b) => b[1] - a[1]).map(([p, v]) => (
-              <div key={p} className={p === k ? 'best' : ''}>
-                <span>{cap(p)}</span><i style={{ width: `${(v / mx * 100).toFixed(0)}%` }} /><span>{v.toFixed(3)}</span>
-              </div>
-            ))}
-          </div>
-          <p className="note">{PICKNOTE[sh]}</p>
         </div>
       </div>
     </div>
   )
 }
 
+// ---------- Items ----------
+const statLine = (n: string) => {
+  if (n === 'Vitality Potion') return '150 Health over 15 s'
+  const it = D.items[n]
+  return it ? Object.entries(it.stats).map(([a, b]) => `${b} ${a.replace('Health Regen per 5 Seconds', 'Regen/5s').replace('Magic Resistance', 'MR').replace('Defense Penetration', 'Pen')}`).join(', ') : ''
+}
+// Basic item first, the item itself last.
+const lineage = (n: string): string[] => { const f = D.items[n]?.from?.[0]; return f ? [...lineage(f), n] : [n] }
+
 function ItemTile({ n, count }: { n: string; count?: number }) {
   const it = D.items[n]
-  const stats = it ? Object.entries(it.stats).map(([a, b]) => `${b} ${a.replace('Health Regen per 5 Seconds', 'Regen/5s').replace('Magic Resistance', 'MR').replace('Defense Penetration', 'Pen')}`).join(', ') : ''
-  const sub = n === 'Vitality Potion' ? '150 Health over 15 s each' : stats
   return (
-    <div className="item" title={[n, sub, it?.passives.join(', ')].filter(Boolean).join('\n')}>
+    <div className="item" title={[n, statLine(n), it?.passives.join(', ')].filter(Boolean).join('\n')}>
       <span className="iwrap"><Icon src={itemImg(n)} label={n} size={48} />{count && <em>{count}×</em>}</span>
-      <div><b>{n}</b><span className="cost">{it ? it.cost * (count ?? 1) : ''} vim</span><small>{sub}</small></div>
+      <div><b>{n}</b><span className="cost">{it ? it.cost * (count ?? 1) : ''} vim</span><small>{statLine(n)}</small></div>
+    </div>
+  )
+}
+
+function LineageRow({ n, count }: { n: string; count?: number }) {
+  const chain = lineage(n)
+  return (
+    <div className="line">
+      <div className="chain">
+        {chain.slice(0, -1).map(c => (
+          <span key={c} className="part" title={`${c} · ${D.items[c]?.cost} vim · ${statLine(c)}`}>
+            <Icon src={itemImg(c)} label={c} size={30} /><span>{c}</span><i>›</i>
+          </span>
+        ))}
+      </div>
+      <ItemTile n={n} count={count} />
     </div>
   )
 }
 
 function Items({ sh }: { sh: ShaperId }) {
+  const [view, setView] = useState<'lineage' | 'simple'>(() => (localStorage.getItem('itemView') as 'simple') || 'lineage')
+  useEffect(() => localStorage.setItem('itemView', view), [view])
   const b = D.builds.shapers[sh]
   const rows: [string, [string, number?][]][] = [
     ['Start', [...D.builds.start.items.map(n => [n] as [string]), ['Vitality Potion', 3]]],
@@ -230,9 +311,22 @@ function Items({ sh }: { sh: ShaperId }) {
   ]
   return (
     <div>
-      <h2>Item build</h2>
+      <div className="ihead">
+        <h2>Item build</h2>
+        <div className="seg" role="group" aria-label="Item view">
+          <button aria-pressed={view === 'lineage'} onClick={() => setView('lineage')}>Lineage</button>
+          <button aria-pressed={view === 'simple'} onClick={() => setView('simple')}>Simple</button>
+        </div>
+      </div>
       <div className="steps">
-        {rows.map(([t, l]) => <div className="step" key={t}><b>{t}</b><div className="tiles">{l.map(([n, c]) => <ItemTile key={n} n={n} count={c} />)}</div></div>)}
+        {rows.map(([t, l]) => (
+          <div className="step" key={t}>
+            <b>{t}</b>
+            {view === 'simple'
+              ? <div className="tiles">{l.map(([n, c]) => <ItemTile key={n} n={n} count={c} />)}</div>
+              : <div className="lines">{l.map(([n, c]) => <LineageRow key={n} n={n} count={c} />)}</div>}
+          </div>
+        ))}
       </div>
       <p className="note">The game's own suggested build for this shaper. The sim checked the start (Resilience + 3 potions) and the first back; the later items are the game's list, not yet tested here.</p>
     </div>
@@ -247,7 +341,7 @@ export default function App() {
       <main>
         <section className="band" style={{ paddingTop: 0 }}><div className="wrap top">
           <MapView sh={sh} />
-          <div><Levels sh={sh} /><Spells sh={sh} /></div>
+          <div><Levels sh={sh} /></div>
         </div></section>
         <section className="band alt"><div className="wrap grid2">
           <Loadout sh={sh} />
@@ -257,10 +351,9 @@ export default function App() {
       <footer className="band"><div className="wrap">
         <b>Where this comes from</b>
         <ul>
-          <li>Route, level-ups 1–5 and loadout scores: the jungle sim (first clear + gank, level-8 fight), with Vanquish on big camps and the Resilience start.</li>
-          <li>Gaps under 0.04 in the scores are ties.</li>
-          <li>Item lists and spell text: the OpenDawngate wiki (read from the 2014 game files).</li>
-          <li>Game art: Dawngate © Waystone Games / Electronic Arts, gathered from fan archives (see img/CREDITS.md). Guide text © MuzzyMade.</li>
+          <li>Route, times to kill, Vanquish stops, level-ups 1–5 and the loadout pick: the jungle sim (first clear + gank, level-8 fight).</li>
+          <li>Item lists and ability text: the OpenDawngate wiki (read from the 2014 game files).</li>
+          <li>Game art: Dawngate © Waystone Games / Electronic Arts, from fan archives and in-game screenshots (see img/CREDITS.md). Guide text © MuzzyMade.</li>
         </ul>
       </div></footer>
     </>

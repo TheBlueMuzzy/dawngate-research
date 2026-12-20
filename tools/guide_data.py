@@ -55,6 +55,14 @@ names = set(S["start"]["items"]) | {"Vitality Potion", "Life", "Pride", "Form"}
 for b in S["shapers"].values():
     for k in ("core", "offensive", "defensive"):
         names |= set(b[k])
+def with_parts(n):
+    """The item and everything it builds from (for the lineage view)."""
+    yield n
+    for c in db[n]["builds_from"]:
+        yield from with_parts(c)
+
+
+names = {m for n in names for m in with_parts(n)}
 out["items"] = {n: {"cost": db[n]["cost_total"], "stats": db[n]["stats"],
                     "from": db[n]["builds_from"],
                     "passives": [p["name"] for p in db[n].get("passives", [])]} for n in sorted(names)}
@@ -66,7 +74,24 @@ for f in ("shapers_A-K.json", "shapers_L-Z.json"):
     for s in L:
         if isinstance(s, dict) and s.get("name", "").lower() in out["shapers"]:
             abil[s["name"].lower()] = {a["slot"].upper(): a["name"] for a in s["abilities"]}
+            out["shapers"][s["name"].lower()]["ability_text"] = {
+                a["slot"].upper(): {"text": a.get("description") or a.get("summary") or "",
+                                    "cooldown": a.get("cooldown_text")} for a in s["abilities"]}
 for sh in out["shapers"]:
     out["shapers"][sh]["abilities"] = abil[sh]
+
+# Each camp's fight time and Vanquish use on the page the guide recommends
+# (sim run_clear, no recall), for the map pop-ups.
+import three_loadouts as tl  # noqa: E402
+PICK = {"basko": "warden", "petrus": "ravager", "salous": "warden"}   # = site/src/guide.ts PICK
+bases = tl.bases()
+for sh, route in routes.items():
+    _, page = tl.HIS[PICK[sh]]
+    r = sim.run_clear(dict(bases[sh], page=page, passive=(PICK[sh],), order=orders[sh], route=route))
+    out["shapers"][sh]["camps"] = [{"id": x["camp"], "fight_s": round(x["end"] - x["start"], 1),
+                                    "walk_s": round(x["walk_s"], 1), "start_s": round(x["start"], 1),
+                                    "level": x["level"], "hp": round(x["hp"]), "vanquish": x["vanquish"]}
+                                   for x in r["log"]]
+    print(sh, [(c["id"], c["fight_s"], c["vanquish"]) for c in out["shapers"][sh]["camps"]])
 json.dump(out, open(OUT, "w", encoding="utf-8"), default=int)
 print(abil)
