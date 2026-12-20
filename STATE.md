@@ -48,6 +48,7 @@
 2. Which shaper after Basko. Claude's pick: his next favourite jungler.
 
 ## Gaps
+- Petrus early score swings between time steps (Lifesteal 0.385 / 0.386 / 0.305). Cause found 2026-12-19: one camp's fight flips from 10 s to 14 s at the 0.0125 step (an E-spin decision near its threshold), costing about 180 Health. Fix idea: make the spin rule smoother (e.g. compare spin damage with the camp's Health left) instead of a hard cut-off. Gaps under 0.05 in Petrus's early score are ties until then.
 - Where the tall grass is (knob 25%).
 - The gank target doesn't use abilities; no allies or assists.
 - Late game is one duel model.
