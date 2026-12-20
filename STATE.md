@@ -85,6 +85,8 @@
 - Muzzy's screenshots: images/loadout/muzzy/.
 
 ## Ask Muzzy (open)
+- (2026-12-20) Does Salous's fungus-buff start feel right in play (invade risk, laner help)?
+- (2026-12-20) After the first gank, does he go back to base before the money pigs? (second_loop assumes yes.)
 1. Early vs late weighting. Claude's pick: equal.
 2. Which shaper after Basko. Claude's pick: his next favourite jungler.
 
