@@ -74,8 +74,10 @@ def cd_value(cd, rank):
     return cd
 
 
-def base_line(name, level):
-    line = BS[name]
+def base_line(name, level, bs=None):
+    """A base stat at `level`. bs = another shaper's base_stats (Freia);
+    None = Basko's (also Petrus's and Salous's: theirs are the same)."""
+    line = (bs or BS)[name]
     return line["base"] + line["per_level"] * (level - 1)
 
 
@@ -136,22 +138,24 @@ def permanent_flat(page, prof, key):
     return page.get(key, 0.0) + prof["flat"].get(key, 0.0)
 
 
-def compute_stats(level, page, prof, temp):
+def compute_stats(level, page, prof, temp, bs=None):
     """page: loadout totals; prof: item profile (items.py);
-    temp: dict of temporary effects from the fight engine."""
+    temp: dict of temporary effects from the fight engine;
+    bs: another shaper's base_stats (None = Basko's)."""
+    bs = bs or BS
     s = Stats()
     s.level = level
     pct = lambda k: 1 + page.get(k, 0.0) / 100.0
 
-    s.base_hp = base_line("health", level)
+    s.base_hp = base_line("health", level, bs)
     hp = (s.base_hp + permanent_flat(page, prof, "Health") + temp.get("hp_flat_perm", 0)) * pct("Health_pct")
     hp += temp.get("hp_flat", 0.0)
 
-    s.base_armor = base_line("armor", level)
+    s.base_armor = base_line("armor", level, bs)
     armor = (s.base_armor + permanent_flat(page, prof, "Armor") + temp.get("armor_perm", 0)) * pct("Armor_pct")
     armor += temp.get("armor_flat", 0.0)
 
-    s.base_mr = base_line("magic_resistance", level)
+    s.base_mr = base_line("magic_resistance", level, bs)
     mr = (s.base_mr + permanent_flat(page, prof, "MagicResist") + temp.get("mr_perm", 0)) * pct("MagicResist_pct")
     mr += temp.get("mr_flat", 0.0)
 
@@ -192,13 +196,13 @@ def compute_stats(level, page, prof, temp):
     if ud == "Lifedrain":
         ld *= 1 + UNDERDOG_PCT
     s.lifedrain = ld / 100.0
-    s.regen5 = (base_line("health_regen_per_5s", level)
+    s.regen5 = (base_line("health_regen_per_5s", level, bs)
                 + permanent_flat(page, prof, "HealthRegen_per5")) + temp.get("regen_flat", 0.0)
     move_pct = permanent_flat(page, prof, "MoveSpeed_pct") + temp.get("move_pct", 0.0)
-    s.move = (BS["movement_speed"] + 0.5 * haste) * (1 + move_pct / 100.0)
-    s.attack_dmg = base_line("basic_attack_damage", level) + BS["basic_attack_power_ratio"] * power
-    as_growth = 1 + BS["attack_speed_growth_pct_per_level"] / 100.0 * (level - 1)
-    s.attack_interval = BS["base_attack_time_seconds"] / as_growth * 100.0 / (100.0 + AS_RATIO * haste)
+    s.move = (bs["movement_speed"] + 0.5 * haste) * (1 + move_pct / 100.0)
+    s.attack_dmg = base_line("basic_attack_damage", level, bs) + bs["basic_attack_power_ratio"] * power
+    as_growth = 1 + bs["attack_speed_growth_pct_per_level"] / 100.0 * (level - 1)
+    s.attack_interval = bs["base_attack_time_seconds"] / as_growth * 100.0 / (100.0 + bs["attack_speed_per_haste_point"] * haste)
     return s
 
 

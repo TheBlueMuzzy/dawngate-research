@@ -9,9 +9,9 @@ It steps time forward in small slices (KNOBS["dt"], 0.05 s). Each slice:
   4. Every creature that is due swings at Basko.
   5. Basko regenerates.
 
-Which shaper: setup["shaper"] ("basko", the default, "petrus" or
-"salous"). make_engine() picks the engine class; PetrusEngine and
-SalousEngine (bottom of the engine section) swap in that shaper's kit and keeps everything else (items, passive
+Which shaper: setup["shaper"] ("basko", the default, "petrus", "salous"
+or "freia"). make_engine() picks the engine class; PetrusEngine,
+SalousEngine and FreiaEngine (bottom of the engine section) swap in that shaper's kit and keeps everything else (items, passive
 stones, Hunter bonuses, Lifedrain, Warden...).
 
 All random things use their average (crit, Hunter bonus vim, Consume),
@@ -34,6 +34,7 @@ import basko as bk
 import gamedata
 import petrus as pt
 import salous as sl
+import freia as fr
 import items as itm
 from knobs import KNOBS
 
@@ -1351,7 +1352,290 @@ class SalousEngine(Engine):
         super().step(dt, r_policy, window_end)
 
 
-SHAPER_ENGINES = {"basko": Engine, "petrus": PetrusEngine, "salous": SalousEngine}
+# ------------------------------------------------------------------ Freia
+class FreiaEngine(Engine):
+    """Freia's kit on top of the shared engine (numbers in freia.py).
+
+    What changes from Basko: her own base stats and Haste ratios (1 attack
+    speed, 0.2% cooldown a point), no Underdog, Rage + Mounting Fury, her
+    own Q/W/E/R with 50-Rage recasts, and her own choices. Items (her basic
+    attacks go through Engine.basic_attack, so every on-hit item works),
+    passive stones, Hunter bonuses, Lifedrain, Warden, levelling and the
+    creatures' swings come from Engine.
+
+    Lifedrain: the bleed's ticks heal 33% like every other damage over time
+    (Basko's W ticks, Petrus's spin ticks: ability_hit with aoe=True); the
+    Q recast (the bleed's rest at once + the extra hit) is one single-target
+    hit, so it heals in full. W's hit is an area hit (33%).
+
+    Choices (no "is it worth it" cut-offs: every ability as soon as ready):
+      * R first if ready (shapers only; knob freia_r_camp_types for camps).
+      * First casts W, Q, E (W leaps in and hits the whole camp).
+      * Recasts whenever she has 50 Rage and a window is open, in the
+        order of knob freia_recast_priority ("QWE"). Q and E recasts only
+        on the enemy the first cast hit (the "second enemy" use is not
+        modelled).
+      * Basic attacks in between, smallest creature first (as Salous).
+      * R ignores the opener/finisher policy: it is a buff, used at once.
+    Gank chase: W leaps in from up to 600, the W recast dashes in again; E's
+    40% slow and the E recast's 1 s stun slow / stop the target's run
+    (Enemy.slow_pct, stunned_until: the same hooks as Salous's R and E).
+    Escape: an open W recast (50 Rage) for +60% move speed 3 s.
+    """
+    HAS_UNDERDOG = False
+
+    def __init__(self, setup, level=1, t=0.0, xp=0.0):
+        # Rage: 0 at the start of the game; any later engine (gank, duel)
+        # starts where Rage settles out of combat (50).
+        game_start = level == 1 and t == 0.0 and xp == 0.0
+        self.rage = KNOBS["freia_rage_start"] if game_start else float(fr.RAGE_SPLIT)
+        self.fury = []                                   # Mounting Fury stacks: expiry times
+        self.wrath_until = -1.0
+        self.recast_until = {"Q": -1.0, "W": -1.0, "E": -1.0}
+        self.recast_tgt = {"Q": None, "E": None}         # who the first cast hit
+        self.pending_cd = {}                             # knob freia_cd_from_first_cast False
+        self.gouges = []                                 # [target, raw per tick, ticks left, next tick]
+        self.w_speed_until = -1.0
+        self.camp_type = None                            # set at each camp (see vanquish)
+        super().__init__(setup, level=level, t=t, xp=xp)
+
+    # ------------------------------------------------------------ stats
+    def stats(self):
+        return bk.compute_stats(self.level, self.page, self.prof, self.temp(), bs=fr.BS)
+
+    def _raw_armor(self):
+        return bk.base_line("armor", self.level, fr.BS) + bk.permanent_flat(self.page, self.prof, "Armor")
+
+    def fury_stacks(self):
+        return sum(1 for e in self.fury if e > self.t)
+
+    def temp(self):
+        tmp = super().temp()
+        n = self.fury_stacks()
+        if n:
+            per = fr.fury_haste_per_stack(self.level) * (2 if self.wrath_until > self.t else 1)
+            # the same path as every other Haste: attack speed, cooldowns, speed
+            tmp["haste_flat"] = tmp.get("haste_flat", 0.0) + n * per
+        if self.w_speed_until > self.t:
+            tmp["move_pct"] = tmp.get("move_pct", 0) + fr.W_MOVE_PCT
+        return tmp
+
+    # ------------------------------------------------------------ passive
+    def add_fury(self, stacks):
+        t = self.t
+        live = sorted(e for e in self.fury if e > t)
+        live += [t + fr.FURY_S] * stacks
+        if KNOBS["freia_fury_refresh_all"]:
+            live = [t + fr.FURY_S] * len(live)
+        self.fury = live[-fr.FURY_MAX:]                  # the oldest drop off past 6
+
+    def basic_attack(self, tgt, st):
+        bonus = 0.0
+        if self.wrath_until > self.t and self.ranks["R"] > 0:
+            missing = 1 - tgt.hp / tgt.max_hp
+            bonus = fr.r_bonus(self.ranks["R"], st.power, missing)
+        super().basic_attack(tgt, st)              # damage + every on-hit item
+        if bonus > 0 and tgt.alive:
+            # Wrath's bonus: basic attack damage, no second round of procs
+            self.hit(tgt, bonus, "phys", "basic", st=st, procs=False)
+        self.rage = min(fr.RAGE_MAX, self.rage + fr.RAGE_PER_ATTACK)
+        self.add_fury(2 if tgt.is_shaper else 1)
+
+    def tick(self, dt, st):
+        super().tick(dt, st)
+        if self.rage < fr.RAGE_SPLIT:
+            self.rage = min(fr.RAGE_SPLIT, self.rage + KNOBS["freia_rage_regen_per_s"] * dt)
+        elif self.rage > fr.RAGE_SPLIT and not self.in_combat:
+            self.rage = max(fr.RAGE_SPLIT, self.rage - KNOBS["freia_rage_decay_per_s"] * dt)
+
+    # ------------------------------------------------------------ helpers
+    def in_reach(self, e, reach):
+        """In the jungle and the duel the fight is in melee (gap None)."""
+        return self.gap is None or not e.is_shaper or self.gap <= reach
+
+    def area_ok(self, foes):
+        return self.tactic == "all_in" or len(foes) == 1 or all(e.aggro for e in foes)
+
+    def vanquish(self, enemies, camp_type=None):
+        self.camp_type = camp_type                 # R may be allowed on this camp
+        return super().vanquish(enemies, camp_type)
+
+    def first_cast(self, slot, cd_list, st):
+        """Start a first cast: cooldown and the recast window."""
+        self.used_ability(slot, st)
+        cd = fr.ability_cooldown(fr.cd_value(cd_list, self.ranks[slot]), st)
+        window = KNOBS["freia_recast_window_s"]
+        if KNOBS["freia_cd_from_first_cast"]:
+            self.ready[slot] = self.t + cd
+        else:
+            self.ready[slot] = self.t + window + cd   # counted from the window's end...
+            self.pending_cd[slot] = cd                 # ...or from the recast
+        self.recast_until[slot] = self.t + window
+
+    def recast_open(self, slot):
+        if self.rage < fr.RECAST_COST or self.t > self.recast_until[slot]:
+            return False
+        if slot in self.recast_tgt:
+            tgt = self.recast_tgt[slot]
+            return tgt is not None and tgt.alive
+        return True
+
+    def spend_recast(self, slot, st):
+        self.rage -= fr.RECAST_COST
+        self.recast_until[slot] = -1.0
+        self.used_ability(slot, st)
+        if not KNOBS["freia_cd_from_first_cast"]:
+            self.ready[slot] = self.t + self.pending_cd.get(slot, 0.0)
+
+    # ------------------------------------------------------------ abilities
+    def cast_Q1(self, tgt, st):
+        """Gouge: a bleed over 3 s, dealt in ticks (knob freia_q_tick_s)."""
+        self.first_cast("Q", fr.Q_CD, st)
+        n = max(1, round(fr.Q_BLEED_S / KNOBS["freia_q_tick_s"]))
+        per = fr.bleed_total(self.ranks["Q"], st.power) / n
+        self.gouges = [g for g in self.gouges if g[0] is not tgt]
+        self.gouges.append([tgt, per, n, self.t + KNOBS["freia_q_tick_s"]])
+        self.recast_tgt["Q"] = tgt
+
+    def cast_Q2(self, st):
+        """Recast on the Gouged target: the bleed's rest at once + extra."""
+        tgt = self.recast_tgt["Q"]
+        self.spend_recast("Q", st)
+        rest = sum(g[1] * g[2] for g in self.gouges if g[0] is tgt)
+        self.gouges = [g for g in self.gouges if g[0] is not tgt]
+        r = self.ranks["Q"]
+        extra = fr.Q_EXTRA[r - 1] + fr.Q_EXTRA_RATIO * st.power
+        self.ability_hit(tgt, rest + extra, "phys", st, single=True)
+
+    def gouge_ticks(self, st):
+        tick = KNOBS["freia_q_tick_s"]
+        for g in self.gouges:
+            if g[0].alive and g[2] > 0 and self.t >= g[3] - 1e-9:
+                self.ability_hit(g[0], g[1], "phys", st, aoe=True)   # damage over time
+                g[2] -= 1
+                g[3] += tick
+        self.gouges = [g for g in self.gouges if g[0].alive and g[2] > 0]
+
+    def w_hit(self, st):
+        r = self.ranks["W"]
+        for e in self.alive_enemies():
+            self.ability_hit(e, fr.W_DMG[r - 1] + fr.W_RATIO * st.power, "phys", st, aoe=True)
+
+    def cast_W1(self, st):
+        self.first_cast("W", fr.W_CD, st)
+        self.close_gap()                       # leaps onto the target
+        self.w_hit(st)
+
+    def cast_W2(self, st):
+        self.spend_recast("W", st)
+        self.close_gap()                       # dashes again
+        self.w_hit(st)
+        self.w_speed_until = self.t + fr.W_MOVE_S
+
+    def cast_E1(self, tgt, st):
+        self.first_cast("E", fr.E_CD, st)
+        r = self.ranks["E"]
+        self.ability_hit(tgt, fr.E_DMG[r - 1] + fr.E_RATIO * st.power, "phys", st, single=True)
+        tgt.slow_pct, tgt.slow_until = fr.E_SLOW, self.t + fr.E_SLOW_S   # gank chase only
+        self.recast_tgt["E"] = tgt
+
+    def cast_E2(self, st):
+        tgt = self.recast_tgt["E"]
+        self.spend_recast("E", st)
+        if KNOBS["freia_e_recast_damage"]:
+            r = self.ranks["E"]
+            self.ability_hit(tgt, fr.E_DMG[r - 1] + fr.E_RATIO * st.power, "phys", st, single=True)
+        tgt.stunned_until = max(tgt.stunned_until, self.t + fr.E_STUN)
+        tgt.next_swing = max(tgt.next_swing, self.t + fr.E_STUN)
+
+    def cast_R(self, tgt, st):
+        r = self.ranks["R"]
+        self.used_ability("R", st)
+        self.ready["R"] = self.t + fr.ability_cooldown(fr.cd_value(fr.R_CD, r), st)
+        self.wrath_until = self.t + fr.R_DURATION
+        for e in self.alive_enemies():
+            if self.in_reach(e, fr.R_RADIUS):
+                # feared: no swings (a feared runner still runs, so no stun)
+                e.next_swing = max(e.next_swing, self.t + fr.R_FEAR_S)
+
+    def escape_boost(self, st):
+        """Gank escape: an open W recast (50 Rage) for +60% speed, 3 s."""
+        if self.recast_open("W"):
+            self.spend_recast("W", st)
+            self.w_speed_until = self.t + fr.W_MOVE_S
+
+    # ------------------------------------------------------------ choices
+    def choose_and_act(self, st, r_policy=None, window_end=None):
+        t = self.t
+        if t < self.cast_lock:
+            return False
+        foes = self.alive_enemies()
+        if not foes:
+            return False
+        angry = [e for e in foes if e.aggro]
+        tgt = min(angry or foes, key=lambda e: e.hp)          # smallest first
+        aoe_ok = self.area_ok(foes)
+        rk = self.ranks
+        camps_ok = KNOBS["freia_r_camp_types"] or ()
+        can = {
+            "R": rk["R"] > 0 and t >= self.ready["R"] and (tgt.is_shaper or self.camp_type in camps_ok),
+            "W1": rk["W"] > 0 and t >= self.ready["W"] and aoe_ok,
+            "Q1": rk["Q"] > 0 and t >= self.ready["Q"],
+            "E1": rk["E"] > 0 and t >= self.ready["E"],
+            "Q2": self.recast_open("Q"),
+            "W2": self.recast_open("W") and aoe_ok,
+            "E2": self.recast_open("E"),
+        }
+        can_attack = True
+        if self.gap is not None:
+            # Gank chase: each ability needs the target within its range.
+            g = self.gap
+            reach = {"R": fr.R_RADIUS, "W1": fr.W_RANGE, "W2": KNOBS["freia_w_recast_range"],
+                     "Q1": KNOBS["freia_q_range"], "Q2": KNOBS["freia_q_range"],
+                     "E1": fr.E_RANGE, "E2": fr.E_RANGE}
+            can = {k: v and g <= reach[k] for k, v in can.items()}
+            can_attack = g <= bk.ATTACK_RANGE
+            if g > bk.ATTACK_RANGE:
+                # Out of reach: leap in (W), or dash in again (W recast).
+                if can["W1"]:
+                    self.cast_W1(st)
+                    return True
+                if can["W2"]:
+                    self.cast_W2(st)
+                    return True
+        if can["R"]:
+            self.cast_R(tgt, st)
+            return True
+        if can["W1"]:
+            self.cast_W1(st)
+            return True
+        if can["Q1"]:
+            self.cast_Q1(tgt, st)
+            return True
+        if can["E1"]:
+            self.cast_E1(tgt, st)
+            return True
+        for slot in KNOBS["freia_recast_priority"]:
+            if can[slot + "2"]:
+                {"Q": self.cast_Q2, "W": self.cast_W2, "E": self.cast_E2}[slot](st)
+                return True
+        if can_attack and t >= self.attack_ready:
+            self.basic_attack(tgt, st)
+            return True
+        return False
+
+    # ------------------------------------------------------------ one slice
+    def step(self, dt, r_policy=None, window_end=None):
+        # the bleed's ticks land before this slice's choices
+        if self.gouges:
+            st = self.stats()
+            self._last_max_hp = st.max_hp
+            self.gouge_ticks(st)
+        super().step(dt, r_policy, window_end)
+
+
+SHAPER_ENGINES = {"basko": Engine, "petrus": PetrusEngine, "salous": SalousEngine,
+                  "freia": FreiaEngine}
 
 
 def make_engine(setup, level=1, t=0.0, xp=0.0):

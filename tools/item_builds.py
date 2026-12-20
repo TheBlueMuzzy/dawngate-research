@@ -193,7 +193,9 @@ def best_of(rows):
 
 
 # ------------------------------------------------------------ first back
-def first_back(sh, setup, sugg_core0):
+def first_back(sh, setup, sugg_core0, allowed=None):
+    """allowed: only buys made of these items may win (the suggested buy is
+    still scored, as the yardstick)."""
     start = list(setup["items"])
     # the vim at the first recall: the same for every buy (the first clear and
     # gank do not depend on it); read from a run that buys nothing
@@ -201,7 +203,8 @@ def first_back(sh, setup, sugg_core0):
     vim = next(x for x in r["log"] if x["what"] == "recall + shop")["vim_left"]
     sugg_inv, _ = sl.shop(start, sugg_core0, vim)
     sugg_buys = inventory_diff(sugg_inv, start)
-    opts = [b for b, _ in isr.first_back_options(start, vim)]
+    opts = [b for b, _ in isr.first_back_options(start, vim)
+            if allowed is None or all(n in allowed for n in b)]
     if sugg_buys not in opts:
         opts.append(sugg_buys)
     jobs = [(setup, b, dt) for b in opts for dt in STEPS]
@@ -228,7 +231,7 @@ def first_back(sh, setup, sugg_core0):
                      "loop_part": round(float(part), 4), "duel8": round(d, 4),
                      "score": round(float((part + d) / 2.0), 4)})
     rows.sort(key=lambda r: -r["score"])
-    best = rows[0]
+    best = next(r for r in rows if allowed is None or all(n in allowed for n in r["buys"]))
     sugg = next(r for r in rows if r["buys"] == sugg_buys)
     return {"vim_at_first_back": round(vim), "best": best, "suggested": sugg, "top5": rows[:5],
             "rank_of_suggested": rows.index(sugg) + 1, "options": len(rows),
@@ -236,13 +239,15 @@ def first_back(sh, setup, sugg_core0):
 
 
 # ------------------------------------------------------------ core
-def core(sh, setup, sugg):
+def core(sh, setup, sugg, pool=None):
+    """pool: the legendaries the search may pick (default: all of them)."""
     S = sugg["core"]
     first = PhaseJudge(setup, "core", make_checks(setup, KNOBS["duel_checks"][1], S[:1]))
     pair = PhaseJudge(setup, "core", make_checks(setup, KNOBS["duel_checks"][1], S[:2]))
     triple = PhaseJudge(setup, "core", make_checks(setup, KNOBS["duel_checks"][1], S[:3]))
-    leg = isr.LEGENDARY
-    singles = {r["items"][0]: r for r in first.score([[n] for n in leg])}
+    leg = list(pool) if pool else isr.LEGENDARY
+    # the suggested items are scored too (the yardstick), even outside the pool
+    singles = {r["items"][0]: r for r in first.score([[n] for n in dict.fromkeys(leg + S[:3])])}
     combos = [list(ab) for ab in itertools.combinations(leg, 2) if not isr.same_passive_clash(list(ab))]
     pairs = pair.score(combos)
     pairs.sort(key=lambda r: -r["score"])
@@ -260,7 +265,7 @@ def core(sh, setup, sugg):
     s_first = singles[S[0]]
     s_pair = pair.score([S[:2]])[0]
     s_triple = triple.score([S[:3]])[0]
-    best_first = best_of(list(singles.values()))
+    best_first = best_of([singles[n] for n in leg])
     return {
         "first_item": {"best": best_first, "suggested": s_first,
                        **verdict(best_first["items"], s_first["items"], best_first["score"], s_first["score"])},
@@ -273,10 +278,10 @@ def core(sh, setup, sugg):
 
 
 # ------------------------------------------------------------ full
-def grow(judge, build):
+def grow(judge, build, pool=None):
     """Greedy add to 6, then the best single swap while any helps."""
     build = list(build)
-    leg = isr.LEGENDARY
+    leg = list(pool) if pool else isr.LEGENDARY
     while len(build) < 6:
         cands = [build + [n] for n in leg if n not in build and not isr.same_passive_clash(build + [n])]
         build = best_of(judge.score(cands))["items"]
@@ -291,11 +296,12 @@ def grow(judge, build):
         build, current = best["items"], best
 
 
-def full(sh, setup, sugg, best_core3):
+def full(sh, setup, sugg, best_core3, pool=None):
     full_s = sugg["full"]
     judge = PhaseJudge(setup, "full", make_checks(setup, KNOBS["duel_checks"][2], full_s))
-    a = grow(judge, best_core3)
-    b = grow(judge, sugg["core"][:3])
+    a = grow(judge, best_core3, pool)
+    # with a pool the suggested core may hold items outside it: grow only the best core
+    b = a if pool else grow(judge, sugg["core"][:3])
     best = max((a, b), key=lambda r: r["score"])
     s = judge.score([full_s])[0]
     # what each item of the best build adds: take it out and see what is lost

@@ -320,6 +320,56 @@ KNOBS = {
     # R in the jungle? No: a 110-150 s cooldown is worth more saved for the
     # gank that follows the clear, and the sim's gank starts with R ready.
     # (Basko and Petrus don't use R on creatures either.)
+
+    # ------------------------------------------------------------ Freia
+    # (tools/freia.py, sim.FreiaEngine) Picked with setup["shaper"] = "freia".
+    # Rage at the start of the game (0:00). Assumed 0 (Muzzy's brief); any
+    # engine made later (gank, duel) starts at 50, where Rage settles out of
+    # combat (fills up to 50, drains down to 50).
+    "freia_rage_start": 0.0,
+    # "Gradually generates Rage when she has less than 50": the rate is not
+    # in the data. Assumed 5 a second (0 -> 50 in 10 s, about the walk to
+    # the first camp).
+    "freia_rage_regen_per_s": 5.0,
+    # "Loses it gradually if she has more than 50 while out of combat": rate
+    # not in the data. Assumed the same 5 a second.
+    "freia_rage_decay_per_s": 5.0,
+    # How long after a first cast the 50-Rage recast can be used. Not in
+    # the data. Assumed 4 s (the usual recast window of this kind).
+    "freia_recast_window_s": 4.0,
+    # Does the cooldown count from the first cast (True) or from the recast /
+    # the window's end (False)? Not in the data. Assumed from the first cast.
+    "freia_cd_from_first_cast": True,
+    # Which recast gets the Rage first when several are open. Assumed "QWE":
+    # Q's recast is her biggest single hit (the bleed's rest + extra).
+    "freia_recast_priority": "QWE",
+    # Gouge (Q) bleed: ticks this far apart (0.5 s -> 6 ticks of 1/6).
+    # Not in the data. Assumed 0.5 s, like Petrus's spin ticks.
+    "freia_q_tick_s": 0.5,
+    # Gouge's range: the data says only "Melee". Assumed 170, the same as
+    # Crippling Blow's "Melee Range (170)".
+    "freia_q_range": 170,
+    # Crippling Blow recast on the Crippled target: the text names only the
+    # stun. Assumed no second hit of damage (False).
+    "freia_e_recast_damage": False,
+    # Blinding Speed recast "dashing and attacking again": assumed the same
+    # area hit as the first cast and the same 600 reach.
+    "freia_w_recast_range": 600,
+    # Mounting Fury: does a new stack refresh every stack's 3 s (True) or
+    # does each stack keep its own 3 s (False)? Not in the data. Assumed True
+    # (the usual way stacking buffs work).
+    "freia_fury_refresh_all": True,
+    # "5.3 (+0.3 per level)": assumed 5.3 at level 1 (True). False = 5.6 at
+    # level 1.
+    "freia_fury_base_at_level1": True,
+    # Wrath (R) bonus "up to ... depending on the target's missing Health":
+    # assumed a straight line, full bonus at this missing share (1.0 = only
+    # at 0 Health; 0.5 would give the full bonus at half Health).
+    "freia_r_full_bonus_missing": 1.0,
+    # R in the jungle? Assumed no (like Basko/Petrus/Salous: an 80 s
+    # cooldown is kept for the gank). Set to a list of camp types (see
+    # vanquish_camp_types) to use it on those camps when ready.
+    "freia_r_camp_types": None,
 }
 
 

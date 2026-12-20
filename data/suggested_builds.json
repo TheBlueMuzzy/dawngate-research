@@ -4,12 +4,14 @@
     "https://opendawngate.com/wiki/shapers/basko",
     "https://opendawngate.com/wiki/shapers/petrus",
     "https://opendawngate.com/wiki/shapers/salous",
+    "https://opendawngate.com/wiki/shapers/freia",
     "https://github.com/Aisoga/OpenDawngateServer"
   ],
   "start": {"items": ["Resilience"], "consumables": ["Vitality Potion", "Vitality Potion", "Vitality Potion"]},
   "shapers": {
     "basko": {"core": ["Glory", "Rebirth", "Subjugation"], "offensive": ["Adamance", "Betrayal"], "defensive": ["Faith", "Defiance"]},
     "petrus": {"core": ["Adamance", "Stability", "Subjugation"], "offensive": ["Preservation", "Judgement"], "defensive": ["Passion", "Faith"]},
-    "salous": {"core": ["Vengeance", "Passion", "Betrayal"], "offensive": ["Ambition", "Adamance"], "defensive": ["Preservation", "Retribution"]}
+    "salous": {"core": ["Vengeance", "Passion", "Betrayal"], "offensive": ["Ambition", "Adamance"], "defensive": ["Preservation", "Retribution"]},
+    "freia": {"core": ["Adamance", "Ambition", "Ruin"], "offensive": ["Betrayal", "Finesse"], "defensive": ["Rebirth", "Defiance"]}
   }
 }

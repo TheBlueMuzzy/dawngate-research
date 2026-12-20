@@ -1,0 +1,240 @@
+"""
+Freia kit tests. Run from the repo folder:  python -m pytest tools/tests -q
+
+  - the shaper factory picks Freia, with her own base stats
+  - Rage: starts at 0, fills to 50, +5 per basic attack, drains out of combat
+  - recasts only with 50 Rage and inside the window
+  - Q recast = the bleed's rest + the extra hit
+  - Mounting Fury: max 6 stacks, gone after 3 s; Wrath (R) doubles its Haste
+  - Wrath's bonus grows with the target's missing Health
+  - E slows, E recast stuns; on-hit items work on her basic attacks
+  - a full first clear runs and she lives (Warden page, the guide's page)
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+
+import freia as fr  # noqa: E402
+import sim  # noqa: E402
+from knobs import KNOBS  # noqa: E402
+
+
+def setup(order="QWEQQ", items=()):
+    return {"page": {}, "passive": None, "items": list(items), "consumables": [], "order": order,
+            "shaper": "freia"}
+
+
+def creature(hp=100000):
+    c = sim.Enemy("Big", hp, 0, 0, attack=0, interval=1e9)
+    c.aggro = True
+    return c
+
+
+def shaper(hp=100000):
+    return sim.Enemy("Shaper", hp, 0, 0, attack=0, interval=1e9, is_shaper=True)
+
+
+def run(eng, seconds, dt=0.05):
+    end = eng.t + seconds
+    while eng.t < end - 1e-9:
+        eng.step(dt)
+
+
+def only(eng, *slots):
+    """Block every ability but `slots` (first casts) and basic attacks."""
+    for a in "QWER":
+        if a not in slots:
+            eng.ready[a] = 1e9
+    eng.attack_ready = 1e9
+
+
+def test_factory_picks_freia_with_her_stats():
+    eng = sim.make_engine(setup())
+    assert type(eng) is sim.FreiaEngine
+    assert not eng.HAS_UNDERDOG
+    st = eng.stats()
+    assert st.max_hp == 540 and st.armor == 19 and st.attack_dmg == 61
+    assert abs(st.attack_interval - 1.4) < 1e-9 and st.move == 400
+
+
+def test_rage_start_regen_attack_and_decay():
+    eng = sim.make_engine(setup())
+    assert eng.rage == 0                               # 0:00
+    eng.wait(20.0)
+    assert eng.rage == fr.RAGE_SPLIT                   # fills to 50, no further
+    c = creature()
+    eng.enemies = [c]
+    eng.in_combat = True
+    eng.basic_attack(c, eng.stats())
+    assert eng.rage == 55
+    eng.in_combat = False
+    eng.wait(0.5)
+    assert abs(eng.rage - (55 - 0.5 * KNOBS["freia_rage_decay_per_s"])) < 1e-9
+    eng.wait(10.0)
+    assert eng.rage == fr.RAGE_SPLIT                   # drains down to 50 only
+    # a later engine (gank / duel) starts at 50
+    assert sim.make_engine(setup(), level=5).rage == fr.RAGE_SPLIT
+
+
+def test_recast_needs_50_rage_and_the_window():
+    eng = sim.make_engine(setup(order="QWEQQ"), level=1)
+    c = creature()
+    eng.enemies = [c]
+    eng.in_combat = True
+    eng.rage = 40
+    eng.cast_Q1(c, eng.stats())
+    assert not eng.recast_open("Q")                    # 40 Rage: no
+    eng.rage = 50
+    assert eng.recast_open("Q")
+    eng.t += KNOBS["freia_recast_window_s"] + 0.01
+    assert not eng.recast_open("Q")                    # window over
+    # the AI spends it when both hold
+    eng2 = sim.make_engine(setup(order="QWEQQ"), level=1)
+    eng2.enemies = [creature()]
+    eng2.in_combat = True
+    eng2.rage = 50
+    only(eng2, "Q")
+    run(eng2, 1.0)
+    assert eng2.casts["Q"] == 2
+    assert eng2.rage < 5                               # 50 spent (refills slowly below 50)
+
+
+def test_q_recast_is_rest_of_bleed_plus_extra():
+    eng = sim.make_engine(setup(order="QWEQQ"), level=1)
+    tgt = shaper()
+    eng.enemies = [tgt]
+    eng.in_combat = True
+    eng.rage = 0                                       # no recast yet
+    only(eng, "Q")
+    eng.tick = lambda dt, st: None                     # keep Rage at 0
+    run(eng, 1.2)                                      # cast at 0, ticks at 0.5 and 1.0
+    assert eng.casts["Q"] == 1
+    n = round(fr.Q_BLEED_S / KNOBS["freia_q_tick_s"])
+    per = fr.Q_BLEED[0] / n                            # Armor 0, no Power, shaper: no Hunter bonus
+    ticks = n - eng.gouges[0][2]                       # ticks landed so far
+    assert ticks == 2
+    dealt = tgt.max_hp - tgt.hp
+    assert abs(dealt - ticks * per) < 1e-6
+    eng.rage = 50
+    eng.cast_Q2(eng.stats())
+    expected = fr.Q_BLEED[0] + fr.Q_EXTRA[0]           # whole bleed + extra, in total
+    assert abs((tgt.max_hp - tgt.hp) - expected) < 1e-6
+    assert eng.gouges == []                            # the bleed is used up
+    run(eng, 3.0)
+    assert abs((tgt.max_hp - tgt.hp) - expected) < 1e-6
+
+
+def test_fury_caps_at_6_and_expires_after_3s():
+    eng = sim.make_engine(setup(), level=1)
+    base = eng.stats().haste
+    c = creature()
+    eng.enemies = [c]
+    for _ in range(8):
+        eng.basic_attack(c, eng.stats())
+    assert eng.fury_stacks() == fr.FURY_MAX
+    per = fr.fury_haste_per_stack(1)
+    assert abs(per - 5.3) < 1e-9
+    assert abs(eng.stats().haste - (base + 6 * per)) < 1e-9
+    eng.t += fr.FURY_S - 0.01
+    assert eng.fury_stacks() == 6
+    eng.t += 0.02
+    assert eng.fury_stacks() == 0 and eng.stats().haste == base
+    # 2 stacks a hit on a shaper
+    s = shaper()
+    eng.basic_attack(s, eng.stats())
+    assert eng.fury_stacks() == 2
+
+
+def test_wrath_doubles_fury_haste():
+    eng = sim.make_engine(setup(), level=6)
+    s = shaper()
+    eng.enemies = [s]
+    base = eng.stats().haste
+    eng.basic_attack(s, eng.stats())                   # 2 stacks
+    one = eng.stats().haste - base
+    eng.cast_R(s, eng.stats())
+    assert abs((eng.stats().haste - base) - 2 * one) < 1e-9
+    eng.basic_attack(s, eng.stats())                   # stacks refreshed...
+    eng.t += 1.0
+    eng.wrath_until = eng.t - 0.01                     # ...Wrath just ended
+    assert abs((eng.stats().haste - base) - 2 * one) < 1e-9   # 4 stacks x single
+
+
+def test_wrath_bonus_scales_with_missing_health():
+    eng = sim.make_engine(setup(), level=6)
+    assert fr.r_bonus(1, 0, 0.0) == 0
+    assert abs(fr.r_bonus(1, 0, 0.5) - 0.5 * 175) < 1e-9
+    assert abs(fr.r_bonus(1, 0, 1.0) - 175) < 1e-9
+    full = shaper(1000)
+    half = shaper(1000)
+    half.hp = 500
+    eng.enemies = [full, half]
+    eng.wrath_until = eng.t + 8
+    st = eng.stats()
+    eng.basic_attack(full, st)
+    d_full = 1000 - full.hp
+    eng.basic_attack(half, st)
+    d_half = 500 - half.hp
+    assert abs((d_half - d_full) - 0.5 * fr.R_BONUS[0]) < 1e-6
+
+
+def test_fear_stops_swings():
+    eng = sim.make_engine(setup(), level=6)
+    s = shaper()
+    s.next_swing = 0.2
+    eng.enemies = [s]
+    eng.cast_R(s, eng.stats())
+    assert s.next_swing == eng.t + fr.R_FEAR_S
+
+
+def test_e_slows_and_recast_stuns():
+    eng = sim.make_engine(setup(order="EQWEE"), level=1)
+    tgt = shaper()
+    eng.enemies = [tgt]
+    eng.cast_E1(tgt, eng.stats())
+    assert tgt.slow_pct == fr.E_SLOW and tgt.slow_until == eng.t + fr.E_SLOW_S
+    eng.rage = 50
+    assert eng.recast_open("E")
+    hp = tgt.hp
+    eng.cast_E2(eng.stats())
+    assert tgt.stunned_until == eng.t + fr.E_STUN
+    assert tgt.hp == hp                                # the stun alone (knob)
+
+
+def test_on_hit_items_on_her_basic_attacks():
+    # Abolition has Precision (+20 physical on hit), Finesse Exploit Weakness
+    for item, key in (("Abolition", "precision"), ("Finesse", "exploit_weakness")):
+        eng = sim.make_engine(setup(items=[item]), level=1)
+        assert eng.fx.get(key)
+        tgt = shaper()
+        eng.basic_attack(tgt, eng.stats())
+        assert eng.dealt_by.get("item", 0) > 0          # the on-hit landed
+    eng = sim.make_engine(setup(items=["Finesse"]), level=1)
+    tgt = shaper()
+    eng.basic_attack(tgt, eng.stats())
+    assert tgt.stacks("exploit", eng.t) == 1
+
+
+def test_gank_slow_hook_slows_the_runner():
+    """E's slow (and the E recast's stun) enter the gank chase through
+    Enemy.slow_pct / stunned_until: with them the target runs less far."""
+    slowed = sim.run_gank(setup(order="EWQEE"), 3, 380.0)
+    old = (fr.E_SLOW, fr.E_STUN)
+    try:
+        fr.E_SLOW, fr.E_STUN = 0.0, 0.0
+        free = sim.run_gank(setup(order="EWQEE"), 3, 380.0)
+    finally:
+        fr.E_SLOW, fr.E_STUN = old
+    assert slowed["run_units"] < free["run_units"] or slowed["pct"] > free["pct"]
+
+
+def test_full_first_clear_warden_page():
+    import three_loadouts as tl
+    base = tl.bases()["basko"]
+    _, page = tl.HIS["warden"]
+    r = sim.run_clear(dict(base, shaper="freia", page=page, passive=("warden",), order="QWEQQ"))
+    assert not r["died"] and r["camps_done"] == 10
+    assert r["hp_left"] > 0
+    assert r["casts"]["Q"] > 10 and r["casts"]["W"] > 5 and r["casts"]["E"] > 5
