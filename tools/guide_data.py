@@ -1,5 +1,5 @@
-"""Data for the shaper guide page (guide/index.html): map routes in image
-pixels, camps, per-shaper order, items. Writes guide/data.json."""
+"""Data for the guide site (site/, GitHub Pages): map routes in image
+pixels, camps, per-shaper order, items. Writes site/src/data/guide.json."""
 import json
 import os
 import sys
@@ -10,6 +10,7 @@ import basko as bk  # noqa: E402
 import gamedata  # noqa: E402
 
 ROOT = gamedata.ROOT
+OUT = os.path.join(ROOT, "site", "src", "data", "guide.json")
 RO = json.load(open(os.path.join(ROOT, "results", "route_order.json"), encoding="utf-8"))
 pts = terrain.named_points()
 md = json.load(open(terrain.MAPDATA, encoding="utf-8"))
@@ -43,7 +44,7 @@ for sh, route in routes.items():
     out["shapers"][sh] = {"route": route, "lane": lane, "legs": legs,
                           "stops": [{"id": s, "x": px(s)[0], "y": px(s)[1]} for s in stops],
                           "levels": seq}
-json.dump(out, open(os.path.join(ROOT, "guide", "data.json"), "w", encoding="utf-8"), default=int)
+json.dump(out, open(OUT, "w", encoding="utf-8"), default=int)
 for sh, d in out["shapers"].items():
     print(sh, d["lane"], "".join(d["levels"]), [l["m"] for l in d["legs"]])
 
@@ -67,5 +68,5 @@ for f in ("shapers_A-K.json", "shapers_L-Z.json"):
             abil[s["name"].lower()] = {a["slot"].upper(): a["name"] for a in s["abilities"]}
 for sh in out["shapers"]:
     out["shapers"][sh]["abilities"] = abil[sh]
-json.dump(out, open(os.path.join(ROOT, "guide", "data.json"), "w", encoding="utf-8"), default=int)
+json.dump(out, open(OUT, "w", encoding="utf-8"), default=int)
 print(abil)

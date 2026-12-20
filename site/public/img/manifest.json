@@ -1,0 +1,463 @@
+{
+ "items": {
+  "Abolition": "items/abolition.png",
+  "Adamance": "items/adamance.png",
+  "Aggression": "items/aggression.png",
+  "Ambition": "items/ambition.png",
+  "Assimilation": "items/assimilation.png",
+  "Balance": "items/balance.png",
+  "Betrayal": "items/betrayal.png",
+  "Chaos": "items/chaos.png",
+  "Clarity": "items/clarity.png",
+  "Command": "items/command.png",
+  "Conquest": "items/conquest.png",
+  "Consumption": "items/consumption.png",
+  "Control": "items/control.png",
+  "Conviction": "items/conviction.png",
+  "Corruption": "items/corruption.png",
+  "Creation": "items/creation.png",
+  "Decay": "items/decay.png",
+  "Defiance": "items/defiance.png",
+  "Desire": "items/desire.png",
+  "Destruction": "items/destruction.png",
+  "Devotion": "items/devotion.png",
+  "Discipline": "items/discipline.png",
+  "Divinity": "items/divinity.png",
+  "Dominance": "items/dominance.png",
+  "Duress": "items/duress.png",
+  "Empathy": "items/empathy.png",
+  "Energy": "items/energy.png",
+  "Equilibrium": "items/equilibrium.png",
+  "Faith": "items/faith.png",
+  "Fate": "items/fate.png",
+  "Finesse": "items/finesse.png",
+  "Flask of Foresight": "items/flask-of-foresight.png",
+  "Flask of Moxie": "items/flask-of-moxie.png",
+  "Flask of Prowess": "items/flask-of-prowess.png",
+  "Fluidity": "items/fluidity.png",
+  "Force": "items/force.png",
+  "Form": "items/form.png",
+  "Freedom": "items/freedom.png",
+  "Furor": "items/furor.png",
+  "Glory": "items/glory.png",
+  "Grace": "items/grace.png",
+  "Growth": "items/growth.png",
+  "Harmony": "items/harmony.png",
+  "Hope": "items/hope.png",
+  "Hostility": "items/hostility.png",
+  "Hunger": "items/hunger.png",
+  "Impulse": "items/impulse.png",
+  "Inevitability": "items/inevitability.png",
+  "Influence": "items/influence.png",
+  "Insight": "items/insight.png",
+  "Inspiration": "items/inspiration.png",
+  "Integrity": "items/integrity.png",
+  "Judgement": "items/judgement.png",
+  "Justice": "items/justice.png",
+  "Life": "items/life.png",
+  "Might": "items/might.png",
+  "Momentum": "items/momentum.png",
+  "Motion": "items/motion.png",
+  "Oppression": "items/oppression.png",
+  "Order": "items/order.png",
+  "Pain": "items/pain.png",
+  "Passion": "items/passion.png",
+  "Pestilence": "items/pestilence.png",
+  "Potency": "items/potency.png",
+  "Power": "items/power.png",
+  "Preservation": "items/preservation.png",
+  "Pride": "items/pride.png",
+  "Prosperity": "items/prosperity.png",
+  "Purity": "items/purity.png",
+  "Pursuit": "items/pursuit.png",
+  "Rage": "items/rage.png",
+  "Rampancy": "items/rampancy.png",
+  "Rebirth": "items/rebirth.png",
+  "Resilience": "items/resilience.png",
+  "Resolve": "items/resolve.png",
+  "Resonance": "items/resonance.png",
+  "Retribution": "items/retribution.png",
+  "Ruin": "items/ruin.png",
+  "Stability": "items/stability.png",
+  "Strife": "items/strife.png",
+  "Subjugation": "items/subjugation.png",
+  "Supremacy": "items/supremacy.png",
+  "Time": "items/time.png",
+  "Valor": "items/valor.png",
+  "Vengeance": "items/vengeance.png",
+  "Vibrance": "items/vibrance.png",
+  "Vigor": "items/vigor.png",
+  "Vitality Potion": "items/vitality-potion.png",
+  "Voracity": "items/voracity.png",
+  "Will": "items/will.png",
+  "Wisdom": "items/wisdom.png",
+  "Zeal": "items/zeal.png"
+ },
+ "spells": {
+  "Bastion": "spells/bastion.png",
+  "Blink": "spells/blink.png",
+  "Blitz": "spells/blitz.png",
+  "Deflect": "spells/deflect.png",
+  "Dispel": "spells/dispel.png",
+  "Drain": "spells/drain.png",
+  "Exceed": "spells/exceed.png",
+  "Stagger": "spells/stagger.png",
+  "Stasis": "spells/stasis.png",
+  "Tailwind": "spells/tailwind.png",
+  "Vanquish": "spells/vanquish.png",
+  "Wither": "spells/wither.png"
+ },
+ "abilities": {
+  "amarynth": {
+   "passive": "abilities/amarynth-passive.png",
+   "Q": "abilities/amarynth-q.png",
+   "W": "abilities/amarynth-w.png",
+   "E": "abilities/amarynth-e.png",
+   "R": "abilities/amarynth-r.png"
+  },
+  "ashabel": {
+   "passive": "abilities/ashabel-passive.png",
+   "Q": "abilities/ashabel-q.png",
+   "W": "abilities/ashabel-w.png",
+   "E": "abilities/ashabel-e.png",
+   "R": "abilities/ashabel-r.png",
+   "Alternate W": "abilities/ashabel-alternate-w.png",
+   "Alternate E": "abilities/ashabel-alternate-e.png"
+  },
+  "basko": {
+   "passive": "abilities/basko-passive.png",
+   "Q": "abilities/basko-q.png",
+   "W": "abilities/basko-w.png",
+   "E": "abilities/basko-e.png",
+   "R": "abilities/basko-r.png"
+  },
+  "cerulean": {
+   "passive": "abilities/cerulean-passive.png",
+   "Q": "abilities/cerulean-q.png",
+   "W": "abilities/cerulean-w.png",
+   "E": "abilities/cerulean-e.png",
+   "R": "abilities/cerulean-r.png"
+  },
+  "desecrator": {
+   "passive": "abilities/desecrator-passive.png",
+   "Q": "abilities/desecrator-q.png",
+   "W": "abilities/desecrator-w.png",
+   "E": "abilities/desecrator-e.png",
+   "R": "abilities/desecrator-r.png"
+  },
+  "dibs": {
+   "passive": "abilities/dibs-passive.png",
+   "Q": "abilities/dibs-q.png",
+   "W": "abilities/dibs-w.png",
+   "E": "abilities/dibs-e.png",
+   "R": "abilities/dibs-r.png"
+  },
+  "faris": {
+   "passive": "abilities/faris-passive.png",
+   "Q": "abilities/faris-q.png",
+   "W": "abilities/faris-w.png",
+   "E": "abilities/faris-e.png",
+   "R": "abilities/faris-r.png",
+   "Alternate Q": "abilities/faris-alternate-q.png",
+   "Alternate W": "abilities/faris-alternate-w.png"
+  },
+  "fenmore": {
+   "passive": "abilities/fenmore-passive.png",
+   "Q": "abilities/fenmore-q.png",
+   "W": "abilities/fenmore-w.png",
+   "E": "abilities/fenmore-e.png",
+   "R": "abilities/fenmore-r.png"
+  },
+  "flin-sgt-buttersworth": {
+   "passive": "abilities/flin-sgt-buttersworth-passive.png",
+   "Q": "abilities/flin-sgt-buttersworth-q.png",
+   "W": "abilities/flin-sgt-buttersworth-w.png",
+   "E": "abilities/flin-sgt-buttersworth-e.png",
+   "R": "abilities/flin-sgt-buttersworth-r.png"
+  },
+  "freia": {
+   "passive": "abilities/freia-passive.png",
+   "Q": "abilities/freia-q.png",
+   "W": "abilities/freia-w.png",
+   "E": "abilities/freia-e.png",
+   "R": "abilities/freia-r.png"
+  },
+  "kahgen": {
+   "passive": "abilities/kahgen-passive.png",
+   "Q": "abilities/kahgen-q.png",
+   "W": "abilities/kahgen-w.png",
+   "E": "abilities/kahgen-e.png",
+   "R": "abilities/kahgen-r.png"
+  },
+  "kel": {
+   "passive": "abilities/kel-passive.png",
+   "Q": "abilities/kel-q.png",
+   "W": "abilities/kel-w.png",
+   "E": "abilities/kel-e.png",
+   "R": "abilities/kel-r.png"
+  },
+  "kensu": {
+   "passive": "abilities/kensu-passive.png",
+   "Q": "abilities/kensu-q.png",
+   "W": "abilities/kensu-w.png",
+   "E": "abilities/kensu-e.png",
+   "R": "abilities/kensu-r.png"
+  },
+  "kindra": {
+   "passive": "abilities/kindra-passive.png",
+   "Q": "abilities/kindra-q.png",
+   "W": "abilities/kindra-w.png",
+   "E": "abilities/kindra-e.png",
+   "R": "abilities/kindra-r.png"
+  },
+  "king-of-masks": {
+   "passive": "abilities/king-of-masks-passive.png",
+   "Q": "abilities/king-of-masks-q.png",
+   "W": "abilities/king-of-masks-w.png",
+   "E": "abilities/king-of-masks-e.png",
+   "R": "abilities/king-of-masks-r.png"
+  },
+  "lillin": {
+   "passive": "abilities/lillin-passive.png",
+   "Q": "abilities/lillin-q.png",
+   "W": "abilities/lillin-w.png",
+   "E": "abilities/lillin-e.png",
+   "R": "abilities/lillin-r.png"
+  },
+  "marah": {
+   "passive": "abilities/marah-passive.png",
+   "Q": "abilities/marah-q.png",
+   "W": "abilities/marah-w.png",
+   "E": "abilities/marah-e.png",
+   "R": "abilities/marah-r.png"
+  },
+  "mikella": {
+   "passive": "abilities/mikella-passive.png",
+   "Q": "abilities/mikella-q.png",
+   "W": "abilities/mikella-w.png",
+   "E": "abilities/mikella-e.png",
+   "R": "abilities/mikella-r.png"
+  },
+  "mina": {
+   "passive": "abilities/mina-passive.png",
+   "Q": "abilities/mina-q.png",
+   "W": "abilities/mina-w.png",
+   "E": "abilities/mina-e.png",
+   "R": "abilities/mina-r.png",
+   "Alternate R": "abilities/mina-alternate-r.png"
+  },
+  "moya": {
+   "passive": "abilities/moya-passive.png",
+   "Q": "abilities/moya-q.png",
+   "W": "abilities/moya-w.png",
+   "E": "abilities/moya-e.png",
+   "R": "abilities/moya-r.png"
+  },
+  "nissa": {
+   "passive": "abilities/nissa-passive.png",
+   "Q": "abilities/nissa-q.png",
+   "W": "abilities/nissa-w.png",
+   "E": "abilities/nissa-e.png",
+   "R": "abilities/nissa-r.png"
+  },
+  "petrus": {
+   "passive": "abilities/petrus-passive.png",
+   "Q": "abilities/petrus-q.png",
+   "W": "abilities/petrus-w.png",
+   "E": "abilities/petrus-e.png",
+   "R": "abilities/petrus-r.png"
+  },
+  "raina": {
+   "passive": "abilities/raina-passive.png",
+   "Q": "abilities/raina-q.png",
+   "W": "abilities/raina-w.png",
+   "E": "abilities/raina-e.png",
+   "R": "abilities/raina-r.png"
+  },
+  "renzo": {
+   "passive": "abilities/renzo-passive.png",
+   "Q": "abilities/renzo-q.png",
+   "W": "abilities/renzo-w.png",
+   "E": "abilities/renzo-e.png",
+   "R": "abilities/renzo-r.png"
+  },
+  "ronan": {
+   "passive": "abilities/ronan-passive.png",
+   "Q": "abilities/ronan-q.png",
+   "W": "abilities/ronan-w.png",
+   "E": "abilities/ronan-e.png",
+   "R": "abilities/ronan-r.png"
+  },
+  "sakari": {
+   "passive": "abilities/sakari-passive.png",
+   "Q": "abilities/sakari-q.png",
+   "W": "abilities/sakari-w.png",
+   "E": "abilities/sakari-e.png",
+   "R": "abilities/sakari-r.png"
+  },
+  "salous": {
+   "passive": "abilities/salous-passive.png",
+   "Q": "abilities/salous-q.png",
+   "W": "abilities/salous-w.png",
+   "E": "abilities/salous-e.png",
+   "R": "abilities/salous-r.png"
+  },
+  "tess": {
+   "passive": "abilities/tess-passive.png",
+   "Q": "abilities/tess-q.png",
+   "W": "abilities/tess-w.png",
+   "E": "abilities/tess-e.png",
+   "R": "abilities/tess-r.png"
+  },
+  "varion": {
+   "passive": "abilities/varion-passive.png",
+   "Q": "abilities/varion-q.png",
+   "W": "abilities/varion-w.png",
+   "E": "abilities/varion-e.png",
+   "R": "abilities/varion-r.png"
+  },
+  "vex": {
+   "passive": "abilities/vex-passive.png",
+   "Q": "abilities/vex-q.png",
+   "W": "abilities/vex-w.png",
+   "E": "abilities/vex-e.png",
+   "R": "abilities/vex-r.png"
+  },
+  "viridian": {
+   "passive": "abilities/viridian-passive.png",
+   "Q": "abilities/viridian-q.png",
+   "W": "abilities/viridian-w.png",
+   "E": "abilities/viridian-e.png",
+   "R": "abilities/viridian-r.png"
+  },
+  "viyana": {
+   "passive": "abilities/viyana-passive.png",
+   "Q": "abilities/viyana-q.png",
+   "W": "abilities/viyana-w.png",
+   "E": "abilities/viyana-e.png",
+   "R": "abilities/viyana-r.png"
+  },
+  "voluc": {
+   "passive": "abilities/voluc-passive.png",
+   "Q": "abilities/voluc-q.png",
+   "W": "abilities/voluc-w.png",
+   "E": "abilities/voluc-e.png",
+   "R": "abilities/voluc-r.png"
+  },
+  "zalgus": {
+   "passive": "abilities/zalgus-passive.png",
+   "Q": "abilities/zalgus-q.png",
+   "W": "abilities/zalgus-w.png",
+   "E": "abilities/zalgus-e.png",
+   "R": "abilities/zalgus-r.png"
+  },
+  "zeri": {
+   "passive": "abilities/zeri-passive.png",
+   "Q": "abilities/zeri-q.png",
+   "W": "abilities/zeri-w.png",
+   "E": "abilities/zeri-e.png",
+   "R": "abilities/zeri-r.png"
+  }
+ },
+ "portraits": {
+  "amarynth": "portraits/amarynth.png",
+  "ashabel": "portraits/ashabel.png",
+  "basko": "portraits/basko.png",
+  "cerulean": "portraits/cerulean.png",
+  "desecrator": "portraits/desecrator.png",
+  "dibs": "portraits/dibs.png",
+  "faris": "portraits/faris.png",
+  "fenmore": "portraits/fenmore.png",
+  "flin-sgt-buttersworth": "portraits/flin-sgt-buttersworth.png",
+  "freia": "portraits/freia.png",
+  "kahgen": "portraits/kahgen.png",
+  "kel": "portraits/kel.png",
+  "kensu": "portraits/kensu.png",
+  "kindra": "portraits/kindra.png",
+  "king-of-masks": "portraits/king-of-masks.png",
+  "lillin": "portraits/lillin.png",
+  "marah": "portraits/marah.png",
+  "mikella": "portraits/mikella.png",
+  "mina": "portraits/mina.png",
+  "moya": "portraits/moya.png",
+  "nissa": "portraits/nissa.png",
+  "petrus": "portraits/petrus.png",
+  "raina": "portraits/raina.png",
+  "renzo": "portraits/renzo.png",
+  "ronan": "portraits/ronan.png",
+  "sakari": "portraits/sakari.png",
+  "salous": "portraits/salous.png",
+  "tess": "portraits/tess.png",
+  "varion": "portraits/varion.png",
+  "vex": "portraits/vex.png",
+  "viridian": "portraits/viridian.png",
+  "viyana": "portraits/viyana.png",
+  "voluc": "portraits/voluc.png",
+  "zalgus": "portraits/zalgus.png",
+  "zeri": "portraits/zeri.png"
+ },
+ "loadout": {
+  "Adventurer": "loadout/stone-adventurer.png",
+  "Berserker": "loadout/stone-berserker.png",
+  "Brawler": "loadout/stone-brawler.png",
+  "Duelist": "loadout/stone-duelist.png",
+  "Hoplite": "loadout/stone-hoplite.png",
+  "Reaper": "loadout/stone-reaper.png",
+  "Rogue": "loadout/stone-rogue.png",
+  "Scavenger": "loadout/stone-scavenger.png",
+  "Warden": "loadout/stone-warden.png",
+  "spark:Power": "loadout/spark-power.png",
+  "spark:Armor": "loadout/spark-armor.png",
+  "stat:Basic Attack": "loadout/stat-basic-attack.png",
+  "stat:Armor": "loadout/stat-armor.png",
+  "stat:Magic Resistance": "loadout/stat-magic-resistance.png",
+  "stat:Power": "loadout/stat-power.png",
+  "stat:Penetration": "loadout/stat-defense-penetration.png",
+  "stat:Mastery": "loadout/stat-mastery.png",
+  "stat:Lifedrain": "loadout/stat-lifedrain.png",
+  "stat:Haste": "loadout/stat-haste.png",
+  "stat:Movement Speed": "loadout/stat-movement-speed.png",
+  "board:example": "loadout/board-example-page.png"
+ },
+ "camps": {
+  "Scarscale the Great (fish buff)": "camps/scarscale-fish-buff.png",
+  "Fish (medium)": "camps/fish-medium.png",
+  "Fish (small)": "camps/fish-small.png",
+  "The Shroomling Queen (fungus buff)": "camps/shroomling-queen-fungus-buff.png",
+  "Fungus (medium)": "camps/fungus-medium.png",
+  "Fungus (small)": "camps/fungus-small.png",
+  "The Ugger Chieftain (ugger buff)": "camps/ugger-chieftain-buff.png",
+  "Ugger (medium)": "camps/ugger-medium.png",
+  "Ugger (small)": "camps/ugger-small.png",
+  "Money pig (large)": "camps/money-pig-large.png",
+  "Money pig (medium)": "camps/money-pig-medium.png",
+  "Money pig (small)": "camps/money-pig-small.png",
+  "Parasite": "camps/parasite.png",
+  "Spirit Well (minimap icon)": "camps/minimap-spirit-well.png",
+  "Spirit Well, locked (minimap icon)": "camps/minimap-spirit-well-locked.png",
+  "Tower (minimap icon)": "camps/minimap-tower.png",
+  "scene:Scarscale the Great (fish buff)": "camps/scene-scarscale-fish-buff.png",
+  "scene:Fish camp": "camps/scene-fish-camp.png",
+  "scene:The Shroomling Queen (fungus buff)": "camps/scene-shroomling-queen-fungus-buff.png",
+  "scene:Fungus camp": "camps/scene-fungus-camp.png",
+  "scene:The Ugger Chieftain (ugger buff)": "camps/scene-ugger-chieftain-buff.png",
+  "scene:Ugger camp": "camps/scene-ugger-camp.png",
+  "scene:Money pigs": "camps/scene-money-pigs.png"
+ },
+ "map": {
+  "file": "map/render-2048.png",
+  "width": 2048,
+  "height": 2048,
+  "large": {
+   "file": "map/render-4096.webp",
+   "width": 4096,
+   "height": 4096
+  },
+  "minimap": {
+   "file": "map/minimap.png",
+   "width": 512,
+   "height": 512
+  },
+  "orientation": "top-down, Mortal base bottom-left, Spirit base top-right; both images cover the same world square (-262.7..262.7)"
+ }
+}
