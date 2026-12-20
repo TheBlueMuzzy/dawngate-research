@@ -1,0 +1,926 @@
+"""
+The fight engine: Basko clearing jungle camps, and Basko bursting a shaper.
+
+It steps time forward in small slices (KNOBS["dt"], 0.05 s). Each slice:
+  1. Basko casts an ability if one is worth casting, else swings if his
+     attack is ready.
+  2. Unbreakable (W) chains tick once per second.
+  3. Damage over time (item burns, potions) ticks.
+  4. Every creature that is due swings at Basko.
+  5. Basko regenerates.
+
+All random things use their average (crit, Hunter bonus vim, Consume),
+so the same input always gives the same answer.
+
+Ability use in the jungle (Basko pays only cooldowns, so: use everything):
+  * W first - it chains the whole camp, damages them each second and
+    shields him.
+  * Q when it is empowered (another ability in the last 3 s).
+  * E first cast, then E second cast just before Q comes back, so that
+    Q is empowered again.
+  * A plain Q only if no other ability is ready within 1 s.
+  * Basic attacks in between. The target is the creature with the least
+    Health, so small creatures die first and stop hitting.
+"""
+import copy
+import math
+
+import basko as bk
+import gamedata
+import items as itm
+from knobs import KNOBS
+
+HUNTER = gamedata.map_data()["roles"]["Hunter"]["numbers"]
+HUNTER_DMG = 1 + HUNTER["damage_bonus_pct"] / 100.0
+HUNTER_HEAL = HUNTER["heal_pct_creature_max_hp"] / 100.0
+JUNGLE = gamedata.jungle()
+BUFFS = JUNGLE["buffs"]
+PASSIVES = gamedata.passive_stones()
+
+
+def scaled(lo, hi, level):
+    """'5-14 (by level)' -> value at this level, straight line 1..max."""
+    top = KNOBS["scaling_max_level"]
+    f = min(1.0, max(0.0, (level - 1) / (top - 1)))
+    return lo + (hi - lo) * f
+
+
+def creature_level(game_time_s):
+    """Level 1 until 6:00, level 2 at 6:00, +1 each minute after, max 30."""
+    if game_time_s < 360:
+        return 1
+    return min(30, 2 + int((game_time_s - 360) // 60))
+
+
+# ------------------------------------------------------------------ units
+class Enemy:
+    def __init__(self, name, max_hp, armor, mr, attack, interval, is_shaper=False,
+                 vim=0.0, xp=0.0, buff=None, power=0.0):
+        self.name = name
+        self.max_hp = self.hp = max_hp
+        self.armor, self.mr = armor, mr
+        self.attack, self.power = attack, power
+        self.interval = interval
+        self.is_shaper = is_shaper
+        self.vim, self.xp, self.buff = vim, xp, buff
+        self.alive = True
+        self.aggro = False    # creatures only fight back once they are hit
+        self.next_swing = 0.0
+        self.debuff = {}      # name -> (stacks, expires)
+        self.dots = []        # [damage per second, ends, kind]
+        self.burn_until = -1  # Spirit Burn active until
+
+    def stacks(self, name, t):
+        s = self.debuff.get(name)
+        return s[0] if s and s[1] > t else 0
+
+    def add_stack(self, name, t, dur, cap):
+        n = min(cap, self.stacks(name, t) + 1)
+        self.debuff[name] = (n, t + dur)
+
+
+def make_creature(cid, game_time_s):
+    c = JUNGLE["creatures"][cid]
+    lvl = creature_level(game_time_s)
+    g = lambda d: d["base"] + (d["per_level"] or 0) * (lvl - 1)
+    return Enemy(
+        name=c["name"], max_hp=g(c["health"]), armor=g(c["armor"]), mr=g(c["spell_armor"]),
+        attack=c["attack_damage"], power=g(c["power"]), interval=c["attack_interval_s"],
+        vim=g(c["vim"]), xp=g(c["experience"]), buff=c.get("buff"))
+
+
+def make_target(level):
+    """A typical enemy shaper: roster average base stats at that level."""
+    avg, _ = gamedata.roster_average()
+    hp = avg["hp"][0] + avg["hp"][1] * (level - 1) + KNOBS["target_item_health"]
+    ar = avg["armor"][0] + avg["armor"][1] * (level - 1) + KNOBS["target_item_armor"]
+    mr = avg["mr"][0] + avg["mr"][1] * (level - 1) + KNOBS["target_item_mr"]
+    return Enemy("Average shaper", hp, ar, mr, attack=0, interval=1e9, is_shaper=True)
+
+
+# ------------------------------------------------------------------ engine
+class Engine:
+    """Basko's state during fights. `setup` is a dict:
+        page      - loadout totals (page_stats.page_totals)
+        passive   - passive stone id or None
+        items     - list of item names (not consumables)
+        consumables - list of consumable names
+        order     - ability order for levels 1-5, e.g. 'WQEWW'
+        kills0    - creature kills before this sim (for kill-stacking items)
+    """
+
+    def __init__(self, setup, level=1, t=0.0, xp=0.0):
+        self.setup = setup
+        self.page = setup["page"]
+        self.passive = setup.get("passive")
+        self.prof = itm.profile(setup.get("items", []), game_time_s=t)
+        self.fx = self.prof["fx"]
+        self.underdog_stat = itm.underdog_stat(setup.get("items", []), self.page)
+        self.order = setup["order"]
+        self.tactic = setup.get("tactic", "all_in")
+        self.level = level
+        self.xp = xp
+        self.t = t
+        self.kills = setup.get("kills0", 0)
+        self.ranks = bk.ranks_at(self.order, level)
+        # cooldowns (time when ready)
+        self.ready = {"Q": 0.0, "W": 0.0, "E": 0.0, "R": 0.0}
+        self.e2_from, self.e2_until = 1e9, -1.0
+        self.last_other_ability = -99.0
+        self.last_ability = -99.0
+        self.cast_lock = 0.0
+        self.attack_ready = 0.0
+        self.w_until, self.w_next_tick, self.w_links = -1.0, 1e9, []
+        self.shields = []               # [amount, expires, source]
+        self.buffs = {}                 # name -> expires
+        self.haste_burst_until = -1.0   # Haste Buff's +20 after an ability
+        self.surge_until = self.po_until = -1.0
+        self.surge_ready = self.po_ready = 0.0
+        self.underdog_until, self.underdog_ready = -1.0, 0.0
+        self.last_dealt, self.combat_since = -99.0, None
+        self.last_taken = -99.0
+        self.armor_dr_stacks, self.armor_dr_until = 0, -1.0
+        self.rh_stacks, self.rh_until = 0, -1.0
+        self.ex_procs = {}              # item proc name -> next ready time
+        self.aftermath_ready = 0.0
+        self.hellfire_count = 0
+        self.leech_ready = 0.0
+        self.potion_until, self.potions = -1.0, setup.get("consumables", []).count("Vitality Potion")
+        self.moxie_until = self.prowess_until = -1.0
+        self.flasks_pending = [c for c in setup.get("consumables", []) if c.startswith("Flask")]
+        self.cornered_until = -1.0
+        self.ashborn_ready, self.ashborn_until = 0.0, -1.0
+        self.shieldwall_ready, self.shieldwall_until = 0.0, -1.0
+        self.avatar_ready, self.avatar_until = 0.0, -1.0
+        self.laststand_ready = 0.0
+        self.warden_ready = True
+        self.rogue_ready = True
+        self.dmg_dealt = 0.0
+        self.vim = 0.0
+        self.in_combat = False
+        self.out_of_combat_since = 0.0
+        self.travel_bonus = 0.0
+        st = self.stats()
+        self.hp = st.max_hp
+        self.enemies = []
+
+    # ------------------------------------------------------------ stats
+    def temp(self):
+        t, fx = self.t, self.fx
+        tmp = {}
+        pf = pm = hf = 0.0
+        pmult = hmult = mmult = 1.0
+        # kill-stacking items
+        if fx.get("soul_collector"):
+            st = min(30, self.kills)
+            tmp["hp_flat_perm"] = 4 * st
+            tmp["power_perm"] = 0.5 * st
+        if fx.get("soul_master"):
+            extra = max(0, self.kills - (30 if fx.get("soul_collector") else 0))
+            # stack i gives 3 x (1 - 0.005 i) Health: sum over the first k
+            k = min(extra, 200)
+            tmp["hp_flat_perm"] = tmp.get("hp_flat_perm", 0) + 3 * (k - 0.0025 * k * (k - 1))
+            tmp["power_perm"] = tmp.get("power_perm", 0) + 0.25 * (k - 0.0025 * k * (k - 1))
+        if self.buffs.get("power_buff", -1) > t:
+            pf += BUFFS["power_buff"]["numbers"]["flat_power"]
+            pmult *= 1 + BUFFS["power_buff"]["numbers"]["total_power_pct"] / 100.0
+        if self.buffs.get("haste_buff", -1) > t:
+            hf += BUFFS["haste_buff"]["numbers"]["passive_haste"]
+            if self.haste_burst_until > t:
+                hf += BUFFS["haste_buff"]["numbers"]["on_ability_haste"]
+        if self.buffs.get("armor_buff", -1) > t:
+            tmp["armor_flat"] = tmp.get("armor_flat", 0) + BUFFS["armor_buff"]["numbers"]["armor"]
+        if self.prowess_until > t:
+            pf += 15
+            hf += 25
+        if self.moxie_until > t:
+            tmp["hp_flat"] = 90 + 15 * self.level
+        if self.surge_until > t:
+            pmult *= 1 + fx["surge"]
+        if self.po_until > t:
+            pmult *= 1.10
+            hmult *= 1.20
+            mmult *= 1.20
+            tmp["move_pct"] = tmp.get("move_pct", 0) + 10
+        if fx.get("enlightenment"):
+            pmult *= 1 + fx["enlightenment"]
+        if fx.get("juggernaut"):
+            tmp["power_per_hp"] = fx["juggernaut"]
+        if self.passive == "hoplite":
+            tmp["power_per_armor"] = 0.10
+        if self.passive == "ravager" and self.combat_since is not None and t - self.last_dealt <= 3.0:
+            ramp = min(1.0, (t - self.combat_since) / 10.0)
+            pf += scaled(7, 26, self.level) * ramp
+        if fx.get("rising_hunger") and self.rh_until > t:
+            pf += 7 * self.rh_stacks
+            tmp["lifedrain_flat"] = tmp.get("lifedrain_flat", 0) + min(4, self.rh_stacks)
+        missing = 1 - self.hp_frac()
+        if fx.get("last_stand"):
+            pf += 40 * missing
+        if fx.get("desperate_thirst"):
+            hf += 30 * missing
+            tmp["lifedrain_flat"] = tmp.get("lifedrain_flat", 0) + 10 * missing
+        if self.shieldwall_until > t:
+            tmp["armor_flat"] = tmp.get("armor_flat", 0) + 35
+            tmp["mr_flat"] = tmp.get("mr_flat", 0) + 35
+        if self.avatar_until > t:
+            tmp["armor_flat"] = tmp.get("armor_flat", 0) + 0.5 * self._raw_armor()
+        if self.underdog_until > t:
+            tmp["underdog"] = self.underdog_stat
+        if fx.get("wellspring"):
+            tmp["regen_flat"] = 0  # handled in regen()
+        if not self.in_combat:
+            if self.passive == "outrider" and t - self.out_of_combat_since >= KNOBS["outrider_refresh_s"]:
+                tmp["move_pct"] = tmp.get("move_pct", 0) + 10
+            if self.passive == "adventurer":
+                tmp["move_pct"] = tmp.get("move_pct", 0) + 8 * KNOBS["grass_fraction_of_travel"]
+        tmp["power_flat"] = pf
+        tmp["haste_flat"] = hf
+        tmp["power_mult"] = pmult
+        tmp["haste_mult"] = hmult
+        tmp["mastery_mult"] = mmult
+        return tmp
+
+    def _raw_armor(self):
+        return (bk.base_line("armor", self.level) + bk.permanent_flat(self.page, self.prof, "Armor"))
+
+    def stats(self):
+        return bk.compute_stats(self.level, self.page, self.prof, self.temp())
+
+    def hp_frac(self):
+        if not hasattr(self, "hp"):
+            return 1.0
+        return self.hp / max(1.0, self._last_max_hp) if hasattr(self, "_last_max_hp") else 1.0
+
+    # ------------------------------------------------------------ levelling
+    def gain_xp(self, amount):
+        self.xp += amount * (1 + bk.permanent_flat(self.page, self.prof, "Experience_pct") / 100.0)
+        need = KNOBS["xp_to_next_level"]
+        while self.level - 1 < len(need) and self.xp >= need[self.level - 1]:
+            self.xp -= need[self.level - 1]
+            old = self.stats().max_hp
+            self.level += 1
+            self.ranks = bk.ranks_at(self.order, self.level)
+            self.hp += self.stats().max_hp - old
+
+    # ------------------------------------------------------------ damage out
+    def ability_mult(self, st):
+        return 1 + bk.MASTERY_OVERLOAD * st.mastery + self.fx.get("prodigy", 0.0)
+
+    def hit(self, tgt, raw, kind, tag, aoe=False, st=None, procs=True):
+        """Deal `raw` damage of `kind` ('phys', 'magic', 'true') to `tgt`.
+        tag: 'basic', 'ability' or 'item'. Returns damage done."""
+        if not tgt.alive or raw <= 0:
+            return 0.0
+        st = st or self.stats()
+        t = self.t
+        if kind == "phys":
+            d = tgt.armor * (1 - 0.05 * tgt.stacks("sunder_a", t))
+        elif kind == "magic":
+            d = tgt.mr * (1 - 0.05 * tgt.stacks("sunder_m", t))
+            d -= 3 * tgt.stacks("will_thief", t)
+            d -= self.fx.get("despair_aura", 0)
+        else:
+            d = 0.0
+        eff = max(0.0, d * (1 - st.pen_pct) - st.pen_flat) if kind != "true" else 0.0
+        dmg = raw * 100.0 / (100.0 + eff)
+        if not tgt.is_shaper:
+            dmg *= HUNTER_DMG
+        dmg *= 1 + 0.05 * tgt.stacks("exploit", t)
+        if kind == "magic" and tgt.stacks("chaos", t):
+            dmg *= 1.10
+        tgt.hp -= dmg
+        if not tgt.aggro:
+            # "Jungle creatures attack whoever damages them" (patch 29)
+            tgt.aggro = True
+            tgt.next_swing = t + KNOBS["creature_first_swing_s"]
+        self.dmg_dealt += dmg
+        self.last_dealt = t
+        if self.combat_since is None:
+            self.combat_since = t
+        # Lifedrain (33% for area and damage over time)
+        ld = st.lifedrain + (self.fx.get("blood_fever", 0) / 100.0 if tag == "ability" else 0.0)
+        if ld > 0:
+            self.heal(dmg * ld * (0.33 if aoe else 1.0))
+        if procs and tag in ("basic", "ability"):
+            self.on_damage(tgt, dmg, kind, tag, st)
+        if tgt.hp <= 0 and tgt.alive and not getattr(tgt, "immortal", False):
+            self.kill(tgt)
+        return dmg
+
+    def on_damage(self, tgt, dmg, kind, tag, st):
+        t, fx = self.t, self.fx
+        if self.buffs.get("armor_buff", -1) > t:
+            self.armor_dr_stacks = min(10, (self.armor_dr_stacks if self.armor_dr_until > t else 0) + 1)
+            self.armor_dr_until = t + 3
+        if fx.get("life_leech") and t >= self.leech_ready:
+            self.heal(fx["life_leech"] * (2 if tgt.is_shaper else 1))
+            self.leech_ready = t + 0.5
+        if fx.get("sundering"):
+            tgt.add_stack("sunder_a" if kind == "phys" else "sunder_m", t, 4, 4)
+        if fx.get("will_thief") and kind == "magic":
+            tgt.add_stack("will_thief", t, 4, 5)
+        if fx.get("subdue"):
+            tgt.debuff["subdue"] = (1, t + 3)
+        if fx.get("power_lock"):
+            tgt.debuff["power_lock"] = (1, t + 3)
+        if fx.get("target_power_down"):
+            tgt.debuff["power_down"] = (1, t + 3)
+        if fx.get("shock") and t >= self.ex_procs.get("shock", 0):
+            self.ex_procs["shock"] = t + 10
+            self.hit(tgt, 20 + 0.5 * st.power, "magic", "item", st=st)
+        if fx.get("chain_lightning") and t >= self.ex_procs.get("chain", 0):
+            self.ex_procs["chain"] = t + 6
+            for e in self.alive_enemies()[:4]:
+                e.debuff["chaos"] = (1, t + 3)
+                self.hit(e, 75 + 0.10 * dmg, "magic", "item", aoe=True, st=st)
+
+    def on_hit(self, tgt, st, from_q=False, basic_dmg=0.0):
+        """On-hit item effects: basic attacks and empowered Revolt."""
+        t, fx = self.t, self.fx
+        if fx.get("precision"):
+            self.hit(tgt, fx["precision"], "phys", "item", st=st)
+        if fx.get("contempt"):
+            self.hit(tgt, fx["contempt"], "magic", "item", st=st)
+        if fx.get("giant_killer"):
+            bonus_hp = 0.0
+            dmg = 20 + 0.02 * tgt.max_hp + 0.08 * bonus_hp
+            if not tgt.is_shaper:
+                dmg = min(225, dmg)
+            self.hit(tgt, dmg, "phys", "item", st=st)
+        if fx.get("exploit_weakness"):
+            self.hit(tgt, 20, "phys", "item", st=st)
+            tgt.add_stack("exploit", t, 3, 5)
+        for key in ("blaze", "hellfire"):
+            if fx.get(key):
+                live = [d for d in tgt.dots if d[2] == key and d[1] > t]
+                if len(live) < 3:
+                    tgt.dots.append([10.0, t + 3, key])
+                else:
+                    live[0][1] = t + 3
+        if fx.get("hellfire"):
+            self.hellfire_count += 1
+            if self.hellfire_count % 3 == 0:
+                for e in self.alive_enemies():
+                    self.hit(e, 75 + 0.3 * st.power, "magic", "item", aoe=True, st=st)
+        if fx.get("static_discharge"):
+            d = self.hit(tgt, 15 + 0.1 * st.power, "magic", "item", st=st)
+            others = [e for e in self.alive_enemies() if e is not tgt]
+            if others:
+                self.hit(others[0], 0.5 * (basic_dmg + d), "magic", "item", st=st)
+        if fx.get("aftermath") and t - self.last_ability <= 6 and t >= self.aftermath_ready:
+            self.aftermath_ready = t + 3
+            self.hit(tgt, 70 + 1.2 * st.power, "phys", "item", st=st)
+
+    def basic_attack(self, tgt, st):
+        crit_mult = 2.0 + self.fx.get("obliterate", 0)
+        chance = min(1.0, st.mastery / 100.0)
+        raw = st.attack_dmg * (1 + chance * (crit_mult - 1))
+        if self.fx.get("windstrike"):
+            raw *= 1 + 0.25 * 0.5
+        dmg = self.hit(tgt, raw, "phys", "basic", st=st)
+        if self.fx.get("puncture"):
+            self.hit(tgt, 0.10 * raw, "true", "item", st=st)
+        if self.fx.get("collateral"):
+            for e in [e for e in self.alive_enemies() if e is not tgt][:3]:
+                self.hit(e, 0.40 * dmg, "phys", "item", aoe=True, st=st)
+        if self.fx.get("fast_forward"):
+            cut = 0.5 * (1.0 if tgt.is_shaper else 0.5)
+            for a in ("Q", "W", "E"):
+                self.ready[a] -= cut
+        if self.fx.get("rising_hunger"):
+            self.rh_stacks = min(5, (self.rh_stacks if self.rh_until > self.t else 0) + 1)
+            self.rh_until = self.t + 4
+        if self.passive == "duelist":
+            tgt.add_stack("duelist", self.t, 4, 3)
+            per = scaled(5, 14, self.level) + 0.03 * st.power
+            self.hit(tgt, per * tgt.stacks("duelist", self.t), "magic", "item", st=st)
+        if self.passive == "rogue" and tgt.is_shaper and self.rogue_ready and KNOBS["rogue_first_hit"]:
+            self.rogue_ready = False
+            self.hit(tgt, scaled(12, 75, self.level) + 0.10 * st.power, "magic", "item", st=st)
+        self.on_hit(tgt, st, basic_dmg=dmg)
+        self.attack_ready = self.t + st.attack_interval
+
+    def ability_hit(self, tgt, raw, kind, st, aoe=False, single=False):
+        """Ability damage: overload from Mastery, plus Vanguard."""
+        raw = raw * self.ability_mult(st)
+        if self.fx.get("vanguard"):
+            raw += self.fx["vanguard"] * st.armor
+        d = self.hit(tgt, raw, kind, "ability", aoe=aoe, st=st)
+        if self.fx.get("spirit_burn") and tgt.alive and tgt.burn_until <= self.t:
+            total = 0.06 * tgt.max_hp
+            if not tgt.is_shaper:
+                total = min(320, total)
+            tgt.dots.append([total / 3.0, self.t + 3, "burn"])
+            tgt.burn_until = self.t + 3
+        if single and self.fx.get("stormcall") and self.t >= self.ex_procs.get("storm", 0):
+            self.ex_procs["storm"] = self.t + 6
+            self.hit(tgt, 20 + 0.5 * st.power + 0.05 * tgt.max_hp, "magic", "item", st=st)
+        return d
+
+    # ------------------------------------------------------------ abilities
+    def used_ability(self, slot, st):
+        t = self.t
+        self.last_ability = t
+        if slot != "Q":
+            self.last_other_ability = t
+        self.haste_burst_until = t + BUFFS["haste_buff"]["numbers"]["on_ability_duration_s"]
+        if self.fx.get("surge") and t >= self.surge_ready:
+            self.surge_until, self.surge_ready = t + 4, t + 2
+        if self.fx.get("power_overwhelming") and t >= self.po_ready:
+            self.po_until, self.po_ready = t + 3, t + 2.5
+        self.cast_lock = t + KNOBS["cast_time_s"]
+
+    def cast_W(self, st):
+        r = self.ranks["W"]
+        self.used_ability("W", st)
+        self.ready["W"] = self.t + bk.ability_cooldown(bk.cd_value(bk.W_CD, r), st)
+        self.w_until = self.t + bk.W_DURATION
+        self.w_next_tick = self.t + 1.0
+        self.w_links = [e for e in self.alive_enemies()]
+
+    def w_tick(self, st):
+        r = self.ranks["W"]
+        cap = bk.W_SHIELD_CAP[r - 1] + bk.W_SHIELD_CAP_RATIO * st.power
+        for e in list(self.w_links):
+            if not e.alive:
+                continue
+            self.ability_hit(e, bk.W_TICK[r - 1] + bk.W_TICK_RATIO * st.power, "magic", st, aoe=True)
+            amount = bk.W_SHIELD[r - 1] + bk.W_SHIELD_RATIO * st.power
+            if not e.is_shaper:
+                amount *= bk.W_VS_CREATURE
+            current_w = sum(s[0] for s in self.shields if s[2] == "W" and s[1] > self.t)
+            amount = max(0.0, min(amount, cap - current_w))
+            if amount > 0:
+                self.shields.append([amount, self.t + bk.W_SHIELD_LIFE, "W"])
+
+    def cast_E1(self, st):
+        r = self.ranks["E"]
+        self.used_ability("E", st)
+        self.ready["E"] = self.t + bk.ability_cooldown(bk.E_CD, st)
+        self.e2_from = self.t + KNOBS["e_recast_delay_s"]
+        self.e2_until = self.t + KNOBS["e_recast_window_s"]
+        for e in self.alive_enemies():
+            self.ability_hit(e, bk.E_DMG[r - 1] + bk.E_RATIO * st.power, "phys", st, aoe=True)
+
+    def cast_E2(self, st):
+        r = self.ranks["E"]
+        self.used_ability("E", st)
+        self.e2_from, self.e2_until = 1e9, -1.0
+        for e in self.alive_enemies():
+            self.ability_hit(e, bk.E_DMG[r - 1] + bk.E_RATIO * st.power, "phys", st, aoe=True)
+            e.next_swing = max(e.next_swing, self.t + 0.75)   # 0.75 s stun
+
+    def q_empowered(self):
+        return self.t - self.last_other_ability <= 3.0
+
+    def cast_Q(self, tgt, st):
+        r = self.ranks["Q"]
+        emp = self.q_empowered()
+        self.used_ability("Q", st)
+        self.ready["Q"] = self.t + bk.ability_cooldown(bk.Q_CD, st)
+        if emp:
+            self.ability_hit(tgt, bk.Q_EMP[r - 1] + bk.Q_EMP_RATIO * st.power, "phys", st, single=True)
+            if tgt.alive:
+                self.on_hit(tgt, st, from_q=True)
+        else:
+            self.ability_hit(tgt, bk.Q_BASE[r - 1] + bk.Q_RATIO * st.power, "phys", st, single=True)
+
+    def cast_R(self, tgt, st):
+        r = self.ranks["R"]
+        self.used_ability("R", st)
+        self.ready["R"] = self.t + bk.ability_cooldown(bk.R_CD[r - 1], st)
+        frac = tgt.hp / tgt.max_hp
+        m = min(1.0, max(0.0, (1 - frac) / 0.75))
+        lo = bk.R_MIN[r - 1] + bk.R_MIN_RATIO * st.power
+        hi = bk.R_MAX[r - 1] + bk.R_MAX_RATIO * st.power
+        self.ability_hit(tgt, lo + (hi - lo) * m, "phys", st, single=True)
+
+    def choose_and_act(self, st, r_policy=None, window_end=None):
+        """Pick what Basko does this slice. Returns True if he acted."""
+        t = self.t
+        if t < self.cast_lock:
+            return False
+        foes = self.alive_enemies()
+        if not foes:
+            return False
+        # Hit creatures that are already fighting first, smallest first.
+        angry = [e for e in foes if e.aggro]
+        tgt = min(angry or foes, key=lambda e: e.hp)
+        # Tactic "one_by_one": no area abilities while another creature in
+        # the camp is still calm (area damage would wake it up).
+        aoe_ok = self.tactic == "all_in" or len(foes) == 1 or all(e.aggro for e in foes)
+        rk = self.ranks
+        canQ = rk["Q"] > 0 and t >= self.ready["Q"]
+        canW = rk["W"] > 0 and t >= self.ready["W"] and aoe_ok
+        canE1 = rk["E"] > 0 and t >= self.ready["E"] and self.e2_until < t and aoe_ok
+        canE2 = self.e2_from <= t <= self.e2_until and aoe_ok
+        canR = rk["R"] > 0 and t >= self.ready["R"] and tgt.is_shaper
+        if canR and r_policy == "opener":
+            self.cast_R(tgt, st)
+            return True
+        if canR and r_policy == "finisher":
+            low = tgt.hp / tgt.max_hp <= 0.25
+            late = window_end is not None and t + KNOBS["cast_time_s"] + 0.1 >= window_end
+            if low or late:
+                self.cast_R(tgt, st)
+                return True
+        if canW:
+            self.cast_W(st)
+            return True
+        if canQ and self.q_empowered():
+            self.cast_Q(tgt, st)
+            return True
+        if canE1:
+            self.cast_E1(st)
+            return True
+        q_soon = rk["Q"] > 0 and self.ready["Q"] - t <= 0.5
+        if canE2 and (q_soon or self.e2_until - t < 0.3):
+            self.cast_E2(st)
+            return True
+        if canQ:
+            soon = [self.ready["W"] - t if rk["W"] else 99,
+                    self.ready["E"] - t if rk["E"] else 99,
+                    (self.e2_from - t) if self.e2_until >= t else 99]
+            if min(soon) > 1.0 or not aoe_ok:
+                self.cast_Q(tgt, st)
+                return True
+        if t >= self.attack_ready:
+            self.basic_attack(tgt, st)
+            return True
+        return False
+
+    # ------------------------------------------------------------ damage in
+    def heal(self, amount):
+        if amount <= 0:
+            return
+        amount *= 1 + self.fx.get("vital_blessing", 0.0)
+        mx = self._last_max_hp
+        self.hp = min(mx, self.hp + amount)
+
+    def take_hit(self, e, st):
+        t = self.t
+        power = e.power - (10 if e.stacks("power_down", t) or e.stacks("subdue", t) or e.stacks("power_lock", t) else 0)
+        raw = e.attack + max(0.0, power)
+        dmg = raw * 100.0 / (100.0 + max(0.0, st.armor))
+        dmg -= self.fx.get("toughness_flat", 0) * (2 if e.is_shaper else 1)
+        dmg = max(0.0, dmg)
+        dmg *= (1 - self.fx.get("basic_dr", 0)) * (1 - self.fx.get("basic_dr2", 0))
+        if self.armor_dr_until > t:
+            dmg *= 1 - 0.01 * self.armor_dr_stacks
+        if e.stacks("power_lock", t):
+            dmg *= 0.9
+        if self.avatar_until > t:
+            dmg *= 0.9
+        self.take_damage(dmg, st)
+
+    def take_damage(self, dmg, st):
+        t = self.t
+        self.last_taken = t
+        for s in sorted(self.shields, key=lambda s: s[1]):
+            if s[1] <= t or dmg <= 0:
+                continue
+            used = min(s[0], dmg)
+            s[0] -= used
+            dmg -= used
+        self.shields = [s for s in self.shields if s[0] > 1e-9 and s[1] > t]
+        if dmg <= 0:
+            return
+        if self.fx.get("last_stand") and t >= self.laststand_ready and (self.hp - dmg) / st.max_hp < 0.30:
+            self.laststand_ready = t + 60
+            self.shields.append([350.0, t + 5, "laststand"])
+            return self.take_damage(dmg, st)
+        self.hp -= dmg
+        frac = self.hp / st.max_hp
+        if frac < 0.5 and t >= self.underdog_ready:
+            self.underdog_until, self.underdog_ready = t + bk.UNDERDOG_S, t + bk.UNDERDOG_CD
+        if frac < 0.5 and self.fx.get("shield_wall") and t >= self.shieldwall_ready:
+            self.shieldwall_until, self.shieldwall_ready = t + 4, t + 30
+        if frac < 0.5 and self.fx.get("avatar") and t >= self.avatar_ready:
+            self.avatar_until, self.avatar_ready = t + 3, t + 30
+        if frac < 0.30 and self.fx.get("ashborn") and t >= self.ashborn_ready:
+            self.ashborn_until, self.ashborn_ready = t + 5, t + 120
+        if frac < 0.25 and self.fx.get("cornered_beast") and self.cornered_until < t:
+            for a in ("Q", "W", "E"):
+                self.ready[a] = t
+            self.cornered_until = t + 1e9
+
+    # ------------------------------------------------------------ rewards
+    def kill(self, e):
+        e.alive = False
+        e.hp = 0
+        self.kills += 1
+        self.vim += e.vim + (0 if e.is_shaper else KNOBS["hunter_bonus_vim_expected"])
+        if not e.is_shaper:
+            self.heal(HUNTER_HEAL * e.max_hp)
+        c = self.fx.get("consume")
+        if c:
+            self.heal(c[0] * c[1] * 2)       # doubled for melee shapers
+        if e.buff:
+            self.buffs[e.buff] = self.t + BUFFS[e.buff]["duration_s"]
+        self.gain_xp(e.xp)
+
+    def alive_enemies(self):
+        return [e for e in self.enemies if e.alive]
+
+    # ------------------------------------------------------------ one slice
+    def tick(self, dt, st):
+        """Everything that happens over time, in or out of a fight."""
+        t = self.t
+        mx = st.max_hp
+        regen = st.regen5 / 5.0
+        if self.fx.get("wellspring"):
+            regen *= 1 + max(0.0, 1 - self.hp / mx)
+        heal = regen * dt
+        if self.potion_until > t:
+            heal += 10.0 * dt
+        if self.moxie_until > t and self.in_combat:
+            heal += 0.006 * mx * dt
+        if self.ashborn_until > t:
+            heal += 0.30 * mx / 5.0 * dt
+        self.heal(heal)
+        # potion: drink when 150+ Health is missing
+        if self.potions > 0 and self.potion_until <= t and mx - self.hp >= 150:
+            self.potions -= 1
+            self.potion_until = t + 15
+        # Warden: shield after 10 s without taking damage
+        if self.passive == "warden" and t - self.last_taken >= 10 and \
+                not any(s[2] == "warden" and s[1] > t for s in self.shields):
+            self.shields.append([0.07 * mx, 1e9, "warden"])
+        # damage over time on enemies
+        for e in self.alive_enemies():
+            for d in e.dots:
+                if d[1] > t:
+                    self.hit(e, d[0] * dt, "magic", "item", aoe=True, st=st, procs=False)
+        # Glory's aura
+        if self.fx.get("blazing_aura") and self.in_combat:
+            for e in self.alive_enemies():
+                self.hit(e, (20 + 0.015 * mx) * dt, "magic", "item", aoe=True, st=st, procs=False)
+
+    def step(self, dt, r_policy=None, window_end=None):
+        st = self.stats()
+        self._last_max_hp = st.max_hp
+        self.choose_and_act(st, r_policy, window_end)
+        if self.w_until >= self.t >= self.w_next_tick - 1e-9:
+            self.w_tick(self.stats())
+            self.w_next_tick += 1.0
+        st = self.stats()
+        self._last_max_hp = st.max_hp
+        self.tick(dt, st)
+        for e in self.alive_enemies():
+            if e.aggro and e.attack > 0 and self.t >= e.next_swing:
+                self.take_hit(e, st)
+                slow = 1 / 0.7 if e.stacks("subdue", self.t) else 1.0
+                e.next_swing = self.t + e.interval * slow
+        self.t += dt
+
+    # ------------------------------------------------------------ fights
+    def start_fight(self, enemies):
+        self.enemies = enemies
+        self.in_combat = True
+        self.combat_since = None
+        for f in list(self.flasks_pending):
+            if f == "Flask of Moxie":
+                self.moxie_until = self.t + 120
+                self.hp += 90 + 15 * self.level
+            elif f == "Flask of Prowess":
+                self.prowess_until = self.t + 120
+            self.flasks_pending.remove(f)
+
+    def fight(self, enemies, max_s=180.0, no_death=False):
+        """Fight until the camp is dead. With no_death, Basko keeps going
+        below 0 Health (used for the smooth score: the minus number says
+        how much Health he was short)."""
+        self.start_fight(enemies)
+        dt = KNOBS["dt"]
+        end = self.t + max_s
+        while self.alive_enemies() and (self.hp > 0 or no_death) and self.t < end:
+            self.step(dt)
+        self.in_combat = False
+        self.out_of_combat_since = self.t
+        self.combat_since = None
+        return self.hp > 0 and not self.alive_enemies()
+
+    def wait(self, seconds, step=0.25):
+        """Walk or stand around (no enemies) for `seconds`."""
+        end = self.t + seconds
+        while self.t < end - 1e-9:
+            d = min(step, end - self.t)
+            st = self.stats()
+            self._last_max_hp = st.max_hp
+            self.tick(d, st)
+            self.t += d
+
+    def walk(self, metres, step=0.25):
+        """Walk a distance; speed can change on the way (Outrider)."""
+        units = metres * 34.0
+        while units > 1e-6:
+            st = self.stats()
+            self._last_max_hp = st.max_hp
+            d = min(step, units / st.move)
+            self.tick(d, st)
+            units -= st.move * d
+            self.t += d
+
+
+# ---------------------------------------------------------------- the clear
+FOUNTAIN = (-250.0, -250.0)
+SPIRIT_FOUNTAIN = (250.0, 250.0)
+
+
+def side_camps():
+    """The camps on the Mortal (south-west) half: closer to the Mortal
+    fountain than to the Spirit one."""
+    out = []
+    for camp in JUNGLE["camps"]:
+        if camp["id"] == "boar" and not KNOBS["include_money_pigs"]:
+            continue
+        for loc in camp["locations"]:
+            p = (loc["x"], loc["y"])
+            if math.dist(p, FOUNTAIN) < math.dist(p, SPIRIT_FOUNTAIN):
+                out.append({"camp": camp, "place": loc["place_id"], "pos": p,
+                            "spawn_s": _mmss(camp["first_spawn"])})
+    return out
+
+
+def _mmss(s):
+    m, sec = s.split(":")
+    return int(m) * 60 + int(sec)
+
+
+def shortest_route(camps, start=FOUNTAIN):
+    """Exact shortest walk from the fountain through every camp once
+    (Held-Karp; straight lines, terrain ignored)."""
+    n = len(camps)
+    pos = [c["pos"] for c in camps]
+    INF = float("inf")
+    best = {}
+    for i in range(n):
+        best[(1 << i, i)] = (math.dist(start, pos[i]), None)
+    for size in range(2, n + 1):
+        for mask in range(1 << n):
+            if bin(mask).count("1") != size:
+                continue
+            for j in range(n):
+                if not mask & (1 << j):
+                    continue
+                prev = mask ^ (1 << j)
+                cand = (INF, None)
+                for i in range(n):
+                    if prev & (1 << i) and (prev, i) in best:
+                        d = best[(prev, i)][0] + math.dist(pos[i], pos[j])
+                        if d < cand[0]:
+                            cand = (d, i)
+                best[(mask, j)] = cand
+    full = (1 << n) - 1
+    end = min(range(n), key=lambda j: best[(full, j)][0])
+    route, mask, j = [], full, end
+    while j is not None:
+        route.append(j)
+        _, i = best[(mask, j)]
+        mask ^= 1 << j
+        j = i
+    route.reverse()
+    return [camps[i] for i in route], best[(full, end)][0]
+
+
+_ROUTE = None
+
+
+def route():
+    global _ROUTE
+    if _ROUTE is None:
+        _ROUTE = shortest_route(side_camps())
+    return _ROUTE
+
+
+def route_starting_at(place_id):
+    """Walk to `place_id` first, then the shortest way through the rest."""
+    camps = side_camps()
+    first = next(c for c in camps if c["place"] == place_id)
+    rest = [c for c in camps if c is not first]
+    tail, d = shortest_route(rest, start=first["pos"])
+    return [first] + tail, d + math.dist(FOUNTAIN, first["pos"])
+
+
+def set_route(r):
+    global _ROUTE
+    _ROUTE = r
+
+
+_BY_PLACES = {}
+
+
+def camps_for(setup):
+    """The camps in walking order: setup["route"] (list of place ids) if
+    given, else the shortest route from the fountain."""
+    places = setup.get("route")
+    if not places:
+        return route()[0]
+    key = tuple(places)
+    if key not in _BY_PLACES:
+        by_id = {c["place"]: c for c in side_camps()}
+        _BY_PLACES[key] = [by_id[p] for p in places]
+    return _BY_PLACES[key]
+
+
+def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False):
+    """Full clear of one side. Returns a dict of results.
+
+    recall=False (used for scoring): Basko never recalls and cannot die;
+      Health left may end below 0, which says how much he was short.
+    recall=True (the realistic run): before each camp the sim checks on a
+      copy whether he would die there; if so he recalls first."""
+    eng = Engine(setup, level=start_level, t=start_time, xp=start_xp)
+    camps = camps_for(setup)
+    pos = FOUNTAIN
+    first_engage = None
+    log = []
+    recalls = 0
+    min_hp = eng.hp
+
+    def go_and_fight(e, here, camp):
+        e.walk(math.dist(here, camp["pos"]))
+        if e.t < camp["spawn_s"]:
+            e.wait(camp["spawn_s"] - e.t)
+        enemies = []
+        for cr in camp["camp"]["creatures"]:
+            for _ in range(cr["count"]):
+                enemies.append(make_creature(cr["creature_id"], e.t))
+        t0 = e.t
+        return t0, e.fight(enemies, no_death=not recall)
+
+    for c in camps:
+        if not recall:
+            t0, _ = go_and_fight(eng, pos, c)
+            pos = c["pos"]
+            first_engage = t0 if first_engage is None else first_engage
+            min_hp = min(min_hp, eng.hp)
+            log.append({"camp": c["place"], "start": t0, "end": eng.t, "hp": eng.hp,
+                        "level": eng.level})
+            continue
+        # Would he survive this camp? Try it on a copy first. If not, recall
+        # (channel, back at the fountain, heal) and walk out again.
+        trial = copy.deepcopy(eng)
+        _, ok = go_and_fight(trial, pos, c)
+        if not ok and pos != FOUNTAIN:
+            eng.wait(KNOBS["recall_channel_s"])
+            pos = FOUNTAIN
+            eng.wait(KNOBS["fountain_heal_s"])
+            eng.hp = eng.stats().max_hp
+            recalls += 1
+        t0, alive = go_and_fight(eng, pos, c)
+        pos = c["pos"]
+        if first_engage is None:
+            first_engage = t0
+        log.append({"camp": c["place"], "start": t0, "end": eng.t, "hp": eng.hp,
+                    "level": eng.level, "recalls": recalls})
+        if not alive:
+            return {"died": True, "clear_time": eng.t - first_engage, "hp_left": 0.0,
+                    "max_hp": eng._last_max_hp, "level": eng.level, "vim": eng.vim,
+                    "end_time": eng.t, "log": log, "kills": eng.kills, "xp": eng.xp,
+                    "camps_done": len(log) - 1, "recalls": recalls}
+    st = eng.stats()
+    return {"died": False, "clear_time": eng.t - first_engage,
+            "hp_left": eng.hp if not recall else max(0.0, eng.hp),
+            "lowest_hp": min_hp, "max_hp": st.max_hp, "level": eng.level, "vim": eng.vim,
+            "end_time": eng.t, "log": log, "kills": eng.kills, "xp": eng.xp,
+            "camps_done": len(log), "potions_left": eng.potions, "recalls": recalls,
+            "buffs": dict(eng.buffs), "rank_end": dict(eng.ranks)}
+
+
+def realistic_clear(setup, **kw):
+    """The clear with recalls allowed, both tactics; keep the one that
+    loses least: no death first, then fewer recalls, then faster."""
+    out = []
+    for tac in ("all_in", "one_by_one"):
+        r = run_clear(dict(setup, tactic=tac), recall=True, **kw)
+        r["tactic"] = tac
+        out.append(r)
+    return min(out, key=lambda r: (r["died"], r["recalls"], r["clear_time"]))
+
+
+# ---------------------------------------------------------------- the gank
+def run_gank(setup, level, r_policy="finisher"):
+    """Full combo on an average enemy shaper. Basko starts in melee range
+    with everything ready; damage dealt within the window counts."""
+    eng = Engine(setup, level=level)
+    eng.flasks_pending = []        # flasks are for the clear
+    tgt = make_target(level)
+    eng.enemies = [tgt]
+    eng.in_combat = True
+    win = KNOBS["gank_window_s"]
+    end = eng.t + win
+    # The target never dies, so burst keeps counting past 0 Health and
+    # two strong pages can still be told apart.
+    tgt.immortal = True
+    while eng.t < end - 1e-9:
+        eng.step(KNOBS["dt"], r_policy=r_policy, window_end=end)
+    return {"damage": eng.dmg_dealt, "target_hp": tgt.max_hp,
+            "pct": eng.dmg_dealt / tgt.max_hp, "killed": eng.dmg_dealt >= tgt.max_hp}
+
+
+def best_gank(setup, level):
+    """Try R as opener and as finisher; keep the better one."""
+    res = [run_gank(setup, level, p) for p in (("finisher", "opener") if level >= 6 else (None,))]
+    return max(res, key=lambda r: r["damage"])

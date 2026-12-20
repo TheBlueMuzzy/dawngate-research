@@ -1,0 +1,195 @@
+"""
+Basko, The Enforcer: his numbers from data/shapers_A-K.json, and how his
+stats add up at a given level with a loadout page and items.
+
+Order of stat maths (the same for every stat):
+  1. permanent flat  = base + growth x (level - 1) + loadout flat + item flat
+  2. x (1 + loadout % / 100)                      <- "%" stones and sparks
+  3. + temporary flat (jungle buffs, flasks, passives)
+  4. x temporary multipliers (Power Buff +10%, Surge +10%, ...)
+"""
+import itertools
+
+import gamedata
+from knobs import KNOBS
+
+B = gamedata.basko()
+BS = B["base_stats"]
+ABIL = {a["slot"]: a for a in B["abilities"]}
+
+
+def _ranks(slot, i):
+    return ABIL[slot]["rank_values"][i]["values"]
+
+
+# Ability numbers by rank (index 0 = rank 1)
+Q_BASE = _ranks("Q", 0)          # 45..125  (+40% Power)
+Q_EMP = _ranks("Q", 1)           # 65..205  (+80% Power), applies on-hit
+Q_RATIO, Q_EMP_RATIO = 0.40, 0.80
+Q_CD = ABIL["Q"]["cooldown_seconds"]           # 3 s
+
+W_TICK = _ranks("W", 0)          # magic damage per second per linked enemy
+W_TICK_RATIO = 0.175
+W_SHIELD = _ranks("W", 1)        # shield per second per linked enemy
+W_SHIELD_RATIO = 0.20
+W_SHIELD_CAP = _ranks("W", 2)    # max shield (+400% Power)
+W_SHIELD_CAP_RATIO = 4.0
+W_VS_CREATURE = 0.33             # shield is 33% as strong vs creatures
+W_DURATION, W_SHIELD_LIFE = 4.0, 2.0
+W_CD = ABIL["W"]["cooldown_seconds"]           # 14/13/12/11/10
+
+E_DMG = _ranks("E", 0)           # each cast, area, +50% Power
+E_RATIO = 0.50
+E_CD = ABIL["E"]["cooldown_seconds"]           # 10
+
+R_MIN = _ranks("R", 0)           # 150/225/300 (+60%) at full health
+R_MAX = _ranks("R", 1)           # 300/450/600 (+120%) at <=25% health
+R_MIN_RATIO, R_MAX_RATIO = 0.60, 1.20
+R_CD = ABIL["R"]["cooldown_seconds"]
+
+UNDERDOG_PCT = 0.35
+UNDERDOG_S = 5.0
+UNDERDOG_CD = 30.0
+
+AS_RATIO = BS["attack_speed_per_haste_point"]   # 0.6
+CD_RATIO = BS["cdr_pct_per_haste_point"]        # 0.6
+MASTERY_OVERLOAD = 0.005                         # 0.5% per point
+
+
+def cd_value(cd, rank):
+    if isinstance(cd, list):
+        return cd[max(rank, 1) - 1]
+    return cd
+
+
+def base_line(name, level):
+    line = BS[name]
+    return line["base"] + line["per_level"] * (level - 1)
+
+
+# ------------------------------------------------------------- rank orders
+def legal_orders():
+    """Every way to spend levels 1-5 on Q/W/E that keeps each ability's
+    rank at or below (level + 1) // 2. Returned as strings like 'WQEWW'."""
+    out = []
+    for seq in itertools.product("QWE", repeat=5):
+        ranks = {"Q": 0, "W": 0, "E": 0}
+        ok = True
+        for lvl, a in enumerate(seq, start=1):
+            ranks[a] += 1
+            cap = (lvl + 1) // 2 if KNOBS["rank_cap_rule"] else 5
+            if ranks[a] > cap:
+                ok = False
+                break
+        if ok:
+            out.append("".join(seq))
+    return out
+
+
+def ranks_at(order, level):
+    """Ability ranks at `level`. `order` covers levels 1-5; after that the
+    ultimate goes up at 6/11/16 and the basics keep the order's priority
+    (the ability with most points at level 5 is maxed first)."""
+    ranks = {"Q": 0, "W": 0, "E": 0, "R": 0}
+    count5 = {a: order.count(a) for a in "QWE"}
+    prio = sorted("QWE", key=lambda a: (-count5[a], order.index(a) if a in order else 9))
+    for lvl in range(1, level + 1):
+        if lvl <= 5:
+            ranks[order[lvl - 1]] += 1
+            continue
+        if lvl in (6, 11, 16):
+            ranks["R"] += 1
+            continue
+        for a in prio:
+            cap = (lvl + 1) // 2 if KNOBS["rank_cap_rule"] else 5
+            if ranks[a] < 5 and ranks[a] < cap:
+                ranks[a] += 1
+                break
+    return ranks
+
+
+# ------------------------------------------------------------- stat totals
+class Stats:
+    """Plain holder for Basko's current numbers."""
+    __slots__ = ("level", "max_hp", "base_hp", "armor", "base_armor", "mr",
+                 "base_mr", "power", "haste", "cdr", "mastery", "pen_flat",
+                 "pen_pct", "lifedrain", "regen5", "move", "attack_dmg",
+                 "attack_interval")
+
+    def as_dict(self):
+        return {k: getattr(self, k) for k in self.__slots__}
+
+
+def permanent_flat(page, prof, key):
+    return page.get(key, 0.0) + prof["flat"].get(key, 0.0)
+
+
+def compute_stats(level, page, prof, temp):
+    """page: loadout totals; prof: item profile (items.py);
+    temp: dict of temporary effects from the fight engine."""
+    s = Stats()
+    s.level = level
+    pct = lambda k: 1 + page.get(k, 0.0) / 100.0
+
+    s.base_hp = base_line("health", level)
+    hp = (s.base_hp + permanent_flat(page, prof, "Health") + temp.get("hp_flat_perm", 0)) * pct("Health_pct")
+    hp += temp.get("hp_flat", 0.0)
+
+    s.base_armor = base_line("armor", level)
+    armor = (s.base_armor + permanent_flat(page, prof, "Armor") + temp.get("armor_perm", 0)) * pct("Armor_pct")
+    armor += temp.get("armor_flat", 0.0)
+
+    s.base_mr = base_line("magic_resistance", level)
+    mr = (s.base_mr + permanent_flat(page, prof, "MagicResist") + temp.get("mr_perm", 0)) * pct("MagicResist_pct")
+    mr += temp.get("mr_flat", 0.0)
+
+    power = (permanent_flat(page, prof, "Power") + temp.get("power_perm", 0)) * pct("Power_pct")
+    power += temp.get("power_flat", 0.0)
+
+    haste = permanent_flat(page, prof, "Haste") * pct("Haste_pct")
+    haste += temp.get("haste_flat", 0.0)
+
+    mastery = permanent_flat(page, prof, "Mastery") + temp.get("mastery_flat", 0.0)
+
+    # passives that turn one stat into another (use totals so far)
+    power += hp * temp.get("power_per_hp", 0.0)          # Juggernaut
+    power += armor * temp.get("power_per_armor", 0.0)    # Hoplite stone
+
+    # Underdog: +35% of the chosen stat, for 5 s
+    ud = temp.get("underdog")
+    if ud == "Power":
+        power *= 1 + UNDERDOG_PCT
+    elif ud == "Health":
+        hp += (hp - s.base_hp) * UNDERDOG_PCT
+    elif ud == "Armor":
+        armor += (armor - s.base_armor) * UNDERDOG_PCT
+    elif ud == "MagicResist":
+        mr += (mr - s.base_mr) * UNDERDOG_PCT
+    elif ud == "Haste":
+        haste *= 1 + UNDERDOG_PCT
+
+    power *= temp.get("power_mult", 1.0)
+    haste *= temp.get("haste_mult", 1.0)
+    mastery *= temp.get("mastery_mult", 1.0)
+
+    s.max_hp, s.armor, s.mr, s.power, s.haste, s.mastery = hp, armor, mr, power, haste, mastery
+    s.cdr = min(0.9, permanent_flat(page, prof, "CDR_pct") / 100.0)
+    s.pen_flat = permanent_flat(page, prof, "Penetration") + temp.get("pen_flat", 0.0)
+    s.pen_pct = 0.0
+    ld = permanent_flat(page, prof, "Lifedrain_pct") + temp.get("lifedrain_flat", 0.0)
+    if ud == "Lifedrain":
+        ld *= 1 + UNDERDOG_PCT
+    s.lifedrain = ld / 100.0
+    s.regen5 = (base_line("health_regen_per_5s", level)
+                + permanent_flat(page, prof, "HealthRegen_per5")) + temp.get("regen_flat", 0.0)
+    move_pct = permanent_flat(page, prof, "MoveSpeed_pct") + temp.get("move_pct", 0.0)
+    s.move = (BS["movement_speed"] + 0.5 * haste) * (1 + move_pct / 100.0)
+    s.attack_dmg = base_line("basic_attack_damage", level) + BS["basic_attack_power_ratio"] * power
+    as_growth = 1 + BS["attack_speed_growth_pct_per_level"] / 100.0 * (level - 1)
+    s.attack_interval = BS["base_attack_time_seconds"] / as_growth * 100.0 / (100.0 + AS_RATIO * haste)
+    return s
+
+
+def ability_cooldown(base_cd, stats):
+    """Haste: cd x 100 / (100 + 0.6 x Haste); then loadout CDR on top."""
+    return base_cd * 100.0 / (100.0 + CD_RATIO * stats.haste) * (1 - stats.cdr)

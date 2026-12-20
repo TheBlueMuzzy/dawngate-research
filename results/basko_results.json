@@ -1,0 +1,3253 @@
+{
+ "knobs": {
+  "starting_vim": 500,
+  "passive_vim_per_min": 100,
+  "hunter_bonus_vim_expected": 7.5,
+  "xp_to_next_level": [
+   280,
+   380,
+   480,
+   580,
+   680,
+   780,
+   880,
+   980,
+   1080,
+   1180,
+   1280,
+   1380,
+   1480,
+   1580,
+   1680,
+   1780,
+   1880,
+   1980,
+   2080
+  ],
+  "rank_cap_rule": true,
+  "ultimate_level": 6,
+  "include_money_pigs": false,
+  "dt": 0.05,
+  "cast_time_s": 0.25,
+  "e_recast_delay_s": 0.5,
+  "e_recast_window_s": 4.0,
+  "creature_first_swing_s": 0.75,
+  "grass_fraction_of_travel": 0.25,
+  "recall_channel_s": 8.0,
+  "fountain_heal_s": 5.0,
+  "outrider_refresh_s": 5.0,
+  "gank_window_s": 5.0,
+  "gank_levels": [
+   3,
+   6
+  ],
+  "target_item_armor": 0,
+  "target_item_mr": 0,
+  "target_item_health": 0,
+  "rogue_first_hit": true,
+  "scaling_max_level": 20,
+  "underdog_mode": "items_only",
+  "weights": {
+   "clear": 1.0,
+   "hp": 1.0,
+   "burst": 1.0
+  },
+  "core_phase": {
+   "level": 9,
+   "game_time_s": 660,
+   "creature_kills": 90
+  },
+  "full_phase": {
+   "level": 16,
+   "game_time_s": 1500,
+   "creature_kills": 250
+  }
+ },
+ "route": {
+  "camps": [
+   "buff-fish-s",
+   "fish-se",
+   "fish-s",
+   "fungus-ssw",
+   "buff-fungus-sw",
+   "fungus-wsw",
+   "fungus-w",
+   "ugger-w",
+   "buff-ugger-w",
+   "ugger-wnw"
+  ],
+  "walk_m": 877,
+  "first_camp_scores": [
+   [
+    "buff-fish-s",
+    0.0738
+   ],
+   [
+    "buff-fungus-sw",
+    0.0688
+   ],
+   [
+    "fungus-ssw",
+    0.0218
+   ],
+   [
+    "fish-se",
+    0.0179
+   ],
+   [
+    "fish-s",
+    -0.0023
+   ],
+   [
+    "buff-ugger-w",
+    -0.0056
+   ],
+   [
+    "fungus-w",
+    -0.075
+   ],
+   [
+    "ugger-wnw",
+    -0.0779
+   ],
+   [
+    "ugger-w",
+    -0.0842
+   ],
+   [
+    "fungus-wsw",
+    -0.0924
+   ]
+  ]
+ },
+ "reference": {
+  "what": "empty page, Hunger + 1 Vitality Potion, order QEWQQ",
+  "clear_time_s": 201.1,
+  "max_hp_lvl5": 823,
+  "burst_pct": 71.5
+ },
+ "start_order_settle": [
+  {
+   "items": [
+    "Hunger"
+   ],
+   "consumables": [
+    "Vitality Potion"
+   ],
+   "order": "QEWQQ",
+   "best_score": 0.3726
+  },
+  {
+   "items": [
+    "Life"
+   ],
+   "consumables": [
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion"
+   ],
+   "order": "QEWQQ",
+   "best_score": 0.3822
+  },
+  {
+   "items": [
+    "Life"
+   ],
+   "consumables": [
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion"
+   ],
+   "order": "QEQEQ",
+   "best_score": 0.4034
+  },
+  {
+   "items": [],
+   "consumables": [
+    "Flask of Prowess",
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion"
+   ],
+   "order": "QEQEQ",
+   "best_score": 0.3965
+  }
+ ],
+ "order": {
+  "best": "QEQEQ",
+  "ranks_at": {
+   "1": {
+    "Q": 1,
+    "W": 0,
+    "E": 0,
+    "R": 0
+   },
+   "2": {
+    "Q": 1,
+    "W": 0,
+    "E": 1,
+    "R": 0
+   },
+   "3": {
+    "Q": 2,
+    "W": 0,
+    "E": 1,
+    "R": 0
+   },
+   "4": {
+    "Q": 2,
+    "W": 0,
+    "E": 2,
+    "R": 0
+   },
+   "5": {
+    "Q": 3,
+    "W": 0,
+    "E": 2,
+    "R": 0
+   },
+   "6": {
+    "Q": 3,
+    "W": 0,
+    "E": 2,
+    "R": 1
+   }
+  },
+  "top": [
+   [
+    "QEQEQ",
+    0.4034
+   ],
+   [
+    "QEQEE",
+    0.3949
+   ],
+   [
+    "QEQWQ",
+    0.3887
+   ],
+   [
+    "QEWQQ",
+    0.3822
+   ],
+   [
+    "QEQWE",
+    0.38
+   ],
+   [
+    "QEQWW",
+    0.3789
+   ],
+   [
+    "QEQEW",
+    0.377
+   ],
+   [
+    "QEWQE",
+    0.3734
+   ],
+   [
+    "QEWQW",
+    0.3723
+   ],
+   [
+    "QEWWQ",
+    0.3683
+   ]
+  ],
+  "worst": [
+   [
+    "EWEWW",
+    0.0842
+   ],
+   [
+    "WEWEW",
+    0.0818
+   ],
+   [
+    "WEEWW",
+    0.0798
+   ]
+  ],
+  "best_on_final_page": "QEQEQ"
+ },
+ "start": [
+  {
+   "items": [],
+   "consumables": [
+    "Flask of Prowess",
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion"
+   ],
+   "cost": 495,
+   "score": 0.3947,
+   "clear_s": 167.3,
+   "hp_left": 777,
+   "burst_pct": 76.7,
+   "tactic": "all_in"
+  },
+  {
+   "items": [
+    "Hunger"
+   ],
+   "consumables": [
+    "Vitality Potion"
+   ],
+   "cost": 500,
+   "score": 0.3867,
+   "clear_s": 193.7,
+   "hp_left": 823,
+   "burst_pct": 80.4,
+   "tactic": "all_in"
+  },
+  {
+   "items": [
+    "Power"
+   ],
+   "consumables": [
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion"
+   ],
+   "cost": 500,
+   "score": 0.3792,
+   "clear_s": 208.6,
+   "hp_left": 823,
+   "burst_pct": 84.1,
+   "tactic": "one_by_one"
+  },
+  {
+   "items": [
+    "Life"
+   ],
+   "consumables": [
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion"
+   ],
+   "cost": 500,
+   "score": 0.3698,
+   "clear_s": 201.8,
+   "hp_left": 857,
+   "burst_pct": 76.7,
+   "tactic": "all_in"
+  },
+  {
+   "items": [
+    "Resilience"
+   ],
+   "consumables": [
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion"
+   ],
+   "cost": 500,
+   "score": 0.3562,
+   "clear_s": 201.8,
+   "hp_left": 823,
+   "burst_pct": 76.7,
+   "tactic": "all_in"
+  },
+  {
+   "items": [
+    "Time"
+   ],
+   "consumables": [
+    "Vitality Potion",
+    "Vitality Potion"
+   ],
+   "cost": 500,
+   "score": 0.3511,
+   "clear_s": 210.0,
+   "hp_left": 795,
+   "burst_pct": 81.0,
+   "tactic": "one_by_one"
+  },
+  {
+   "items": [],
+   "consumables": [
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion"
+   ],
+   "cost": 200,
+   "score": 0.3373,
+   "clear_s": 201.0,
+   "hp_left": 773,
+   "burst_pct": 76.7,
+   "tactic": "all_in"
+  },
+  {
+   "items": [],
+   "consumables": [
+    "Flask of Moxie",
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion"
+   ],
+   "cost": 485,
+   "score": 0.3361,
+   "clear_s": 201.8,
+   "hp_left": 773,
+   "burst_pct": 76.7,
+   "tactic": "all_in"
+  },
+  {
+   "items": [
+    "Will"
+   ],
+   "consumables": [
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion",
+    "Vitality Potion"
+   ],
+   "cost": 500,
+   "score": 0.3156,
+   "clear_s": 226.3,
+   "hp_left": 823,
+   "burst_pct": 76.7,
+   "tactic": "one_by_one"
+  }
+ ],
+ "empty_page": {
+  "score": -0.1892,
+  "parts": {
+   "clear": -0.1833,
+   "hp": -0.4067,
+   "burst": 0.0225
+  },
+  "clear_time_s": 238.0,
+  "hp_left": -335.0,
+  "max_hp_end": 923.0,
+  "level_end": 5,
+  "tactic": "one_by_one",
+  "vim_from_clear": 907.0,
+  "end_time_s": 328.0,
+  "burst_avg_pct": 73.2,
+  "gank": {
+   "3": {
+    "damage": 399,
+    "pct": 61.6,
+    "target_hp": 648
+   },
+   "6": {
+    "damage": 738,
+    "pct": 84.7,
+    "target_hp": 871
+   }
+  }
+ },
+ "balanced": {
+  "page": [
+   {
+    "n": 1,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 0,
+    "box_top_left_col_row": [
+     1,
+     0
+    ],
+    "outline": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      2.0
+     ],
+     [
+      3.0,
+      2.0
+     ],
+     [
+      3.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 0,
+    "box_top_left_col_row": [
+     1,
+     2
+    ],
+    "outline": [
+     [
+      1.0,
+      2.0
+     ],
+     [
+      4.0,
+      2.0
+     ],
+     [
+      4.0,
+      4.0
+     ],
+     [
+      3.0,
+      4.0
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      1.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 2,
+    "box_top_left_col_row": [
+     0,
+     0
+    ],
+    "outline": [
+     [
+      3.0,
+      2.0
+     ],
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      3.0,
+      1.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 2,
+    "box_top_left_col_row": [
+     0,
+     2
+    ],
+    "outline": [
+     [
+      3.0,
+      4.0
+     ],
+     [
+      0.0,
+      4.0
+     ],
+     [
+      0.0,
+      2.0
+     ],
+     [
+      1.0,
+      2.0
+     ],
+     [
+      1.0,
+      3.0
+     ],
+     [
+      3.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   }
+  ],
+  "totals": {
+   "Lifedrain_pct": 8.0,
+   "Power": 6.400000000000001
+  },
+  "passive": null,
+  "eval": {
+   "score": 0.4034,
+   "parts": {
+    "clear": 0.0247,
+    "hp": 1.0973,
+    "burst": 0.0883
+   },
+   "clear_time_s": 196.1,
+   "hp_left": 903.0,
+   "max_hp_end": 923.0,
+   "level_end": 5,
+   "tactic": "all_in",
+   "vim_from_clear": 907.0,
+   "end_time_s": 286.1,
+   "burst_avg_pct": 77.9,
+   "gank": {
+    "3": {
+     "damage": 428,
+     "pct": 66.1,
+     "target_hp": 648
+    },
+    "6": {
+     "damage": 781,
+     "pct": 89.6,
+     "target_hp": 871
+    }
+   }
+  },
+  "pages_checked": 883,
+  "stat_values_per_point": {
+   "Vim_per5": 0.0,
+   "Power": 0.011667,
+   "Penetration": 0.011591,
+   "Mastery": 0.010762,
+   "Lifedrain_pct": 0.026384,
+   "Health": 0.000405,
+   "HealthRegen_per5": 0.00757,
+   "Armor": 0.004307,
+   "MagicResist": 0.0,
+   "Haste": 0.006741,
+   "CDR_pct": 0.011276,
+   "MoveSpeed_pct": 0.001333,
+   "Experience_pct": 0.00179,
+   "Power_pct": 0.000257,
+   "Health_pct": 0.003738,
+   "Armor_pct": 0.000908,
+   "MagicResist_pct": 0.0,
+   "Haste_pct": 0.0
+  },
+  "passive_values": {
+   "duelist": 0.0605,
+   "rogue": 0.012,
+   "berserker": 0.0,
+   "hoplite": 0.0176,
+   "warden": 0.0,
+   "scavenger": 0.0,
+   "reaper": 0.0,
+   "ravager": -0.0223,
+   "outrider": 0.0052,
+   "adventurer": 0.005,
+   "brawler": 0.0
+  }
+ },
+ "noise": {
+  "dt_0.05": [
+   0.4034,
+   0.3698,
+   0.3444,
+   0.34,
+   0.3392,
+   0.3302,
+   0.3301,
+   0.3296,
+   0.3273,
+   0.3241
+  ],
+  "dt_0.025": [
+   0.4154,
+   0.3745,
+   0.3145,
+   0.3021,
+   0.3413,
+   0.2946,
+   0.3058,
+   0.3443,
+   0.2997,
+   0.3262
+  ],
+  "max_abs_diff": 0.0378
+ },
+ "by_passive": {
+  "None": {
+   "score": 0.4034,
+   "totals": {
+    "Lifedrain_pct": 8.0,
+    "Power": 6.400000000000001
+   },
+   "eval": {
+    "score": 0.4034,
+    "parts": {
+     "clear": 0.0247,
+     "hp": 1.0973,
+     "burst": 0.0883
+    },
+    "clear_time_s": 196.1,
+    "hp_left": 903.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "all_in",
+    "vim_from_clear": 907.0,
+    "end_time_s": 286.1,
+    "burst_avg_pct": 77.9,
+    "gank": {
+     "3": {
+      "damage": 428,
+      "pct": 66.1,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 781,
+      "pct": 89.6,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "ravager": {
+   "score": 0.3444,
+   "totals": {
+    "Penetration": 1.2,
+    "CDR_pct": 0.4,
+    "Lifedrain_pct": 4.0,
+    "Power": 4.3999999999999995,
+    "Armor": 3.0,
+    "Haste": 1.6
+   },
+   "eval": {
+    "score": 0.3444,
+    "parts": {
+     "clear": -0.0516,
+     "hp": 0.9176,
+     "burst": 0.1671
+    },
+    "clear_time_s": 211.5,
+    "hp_left": 755.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 301.5,
+    "burst_avg_pct": 83.5,
+    "gank": {
+     "3": {
+      "damage": 491,
+      "pct": 75.7,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 795,
+      "pct": 91.3,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "hoplite": {
+   "score": 0.2678,
+   "totals": {
+    "Penetration": 1.2,
+    "Armor": 3.6,
+    "Lifedrain_pct": 4.0,
+    "Power": 4.8
+   },
+   "eval": {
+    "score": 0.2678,
+    "parts": {
+     "clear": -0.0804,
+     "hp": 0.765,
+     "burst": 0.1188
+    },
+    "clear_time_s": 217.3,
+    "hp_left": 630.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 307.3,
+    "burst_avg_pct": 80.0,
+    "gank": {
+     "3": {
+      "damage": 439,
+      "pct": 67.7,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 805,
+      "pct": 92.4,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "outrider": {
+   "score": 0.2429,
+   "totals": {
+    "Power": 8.300000000000002,
+    "Armor": 2.0,
+    "Lifedrain_pct": 4.0,
+    "Health": 12.4
+   },
+   "eval": {
+    "score": 0.2429,
+    "parts": {
+     "clear": -0.0822,
+     "hp": 0.703,
+     "burst": 0.1079
+    },
+    "clear_time_s": 217.6,
+    "hp_left": 579.0,
+    "max_hp_end": 935.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 307.6,
+    "burst_avg_pct": 79.3,
+    "gank": {
+     "3": {
+      "damage": 437,
+      "pct": 67.4,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 793,
+      "pct": 91.1,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "rogue": {
+   "score": 0.2385,
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 4.3999999999999995,
+    "Armor": 5.0,
+    "Haste": 1.6
+   },
+   "eval": {
+    "score": 0.2385,
+    "parts": {
+     "clear": -0.12,
+     "hp": 0.6725,
+     "burst": 0.163
+    },
+    "clear_time_s": 225.2,
+    "hp_left": 553.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 315.2,
+    "burst_avg_pct": 83.2,
+    "gank": {
+     "3": {
+      "damage": 489,
+      "pct": 75.4,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 792,
+      "pct": 91.0,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "brawler": {
+   "score": 0.2284,
+   "totals": {
+    "Power": 4.800000000000001,
+    "Armor": 10.0,
+    "Lifedrain_pct": 4.0
+   },
+   "eval": {
+    "score": 0.2284,
+    "parts": {
+     "clear": -0.1251,
+     "hp": 0.7383,
+     "burst": 0.0718
+    },
+    "clear_time_s": 226.3,
+    "hp_left": 608.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 316.3,
+    "burst_avg_pct": 76.7,
+    "gank": {
+     "3": {
+      "damage": 421,
+      "pct": 65.0,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 770,
+      "pct": 88.4,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "berserker": {
+   "score": 0.2255,
+   "totals": {
+    "Power": 4.3999999999999995,
+    "Armor": 9.0,
+    "Lifedrain_pct": 4.0
+   },
+   "eval": {
+    "score": 0.2255,
+    "parts": {
+     "clear": -0.1317,
+     "hp": 0.7405,
+     "burst": 0.0677
+    },
+    "clear_time_s": 227.6,
+    "hp_left": 609.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 317.6,
+    "burst_avg_pct": 76.4,
+    "gank": {
+     "3": {
+      "damage": 419,
+      "pct": 64.7,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 767,
+      "pct": 88.1,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "reaper": {
+   "score": 0.2179,
+   "totals": {
+    "Power": 5.2,
+    "Armor": 4.0,
+    "Lifedrain_pct": 4.0,
+    "HealthRegen_per5": 1.4
+   },
+   "eval": {
+    "score": 0.2179,
+    "parts": {
+     "clear": -0.1203,
+     "hp": 0.6982,
+     "burst": 0.0759
+    },
+    "clear_time_s": 225.3,
+    "hp_left": 575.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 315.3,
+    "burst_avg_pct": 77.0,
+    "gank": {
+     "3": {
+      "damage": 423,
+      "pct": 65.2,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 773,
+      "pct": 88.7,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "adventurer": {
+   "score": 0.2173,
+   "totals": {
+    "Power": 4.8,
+    "Armor": 8.0,
+    "Lifedrain_pct": 4.0
+   },
+   "eval": {
+    "score": 0.2173,
+    "parts": {
+     "clear": -0.1205,
+     "hp": 0.7005,
+     "burst": 0.0718
+    },
+    "clear_time_s": 225.3,
+    "hp_left": 577.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 315.3,
+    "burst_avg_pct": 76.7,
+    "gank": {
+     "3": {
+      "damage": 421,
+      "pct": 65.0,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 770,
+      "pct": 88.4,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "warden": {
+   "score": 0.2127,
+   "totals": {
+    "Power": 3.1999999999999997,
+    "Armor": 10.0,
+    "Lifedrain_pct": 4.0
+   },
+   "eval": {
+    "score": 0.2127,
+    "parts": {
+     "clear": 0.0008,
+     "hp": 0.582,
+     "burst": 0.0554
+    },
+    "clear_time_s": 200.9,
+    "hp_left": 479.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "all_in",
+    "vim_from_clear": 907.0,
+    "end_time_s": 290.9,
+    "burst_avg_pct": 75.5,
+    "gank": {
+     "3": {
+      "damage": 414,
+      "pct": 63.8,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 759,
+      "pct": 87.2,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "duelist": {
+   "score": 0.1959,
+   "totals": {
+    "Power": 6.800000000000001,
+    "CDR_pct": 2.4,
+    "Armor": 5.0
+   },
+   "eval": {
+    "score": 0.1959,
+    "parts": {
+     "clear": -0.0083,
+     "hp": 0.3497,
+     "burst": 0.2464
+    },
+    "clear_time_s": 202.8,
+    "hp_left": 288.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 292.8,
+    "burst_avg_pct": 89.2,
+    "gank": {
+     "3": {
+      "damage": 529,
+      "pct": 81.6,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 843,
+      "pct": 96.8,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "scavenger": {
+   "score": 0.1554,
+   "totals": {
+    "Power": 10.500000000000004,
+    "Armor": 7.8,
+    "Haste": 2.9
+   },
+   "eval": {
+    "score": 0.1554,
+    "parts": {
+     "clear": -0.0387,
+     "hp": 0.3092,
+     "burst": 0.1956
+    },
+    "clear_time_s": 208.9,
+    "hp_left": 254.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 298.9,
+    "burst_avg_pct": 85.5,
+    "gank": {
+     "3": {
+      "damage": 507,
+      "pct": 78.3,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 808,
+      "pct": 92.8,
+      "target_hp": 871
+     }
+    }
+   }
+  }
+ },
+ "top_pages": [
+  {
+   "score": 0.4034,
+   "passive": null,
+   "totals": {
+    "Lifedrain_pct": 8.0,
+    "Power": 6.400000000000001
+   },
+   "eval": {
+    "score": 0.4034,
+    "parts": {
+     "clear": 0.0247,
+     "hp": 1.0973,
+     "burst": 0.0883
+    },
+    "clear_time_s": 196.1,
+    "hp_left": 903.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "all_in",
+    "vim_from_clear": 907.0,
+    "end_time_s": 286.1,
+    "burst_avg_pct": 77.9,
+    "gank": {
+     "3": {
+      "damage": 428,
+      "pct": 66.1,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 781,
+      "pct": 89.6,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  {
+   "score": 0.3698,
+   "passive": null,
+   "totals": {
+    "Lifedrain_pct": 8.0,
+    "Power": 4.8,
+    "Armor": 4.0
+   },
+   "eval": {
+    "score": 0.3698,
+    "parts": {
+     "clear": -0.0033,
+     "hp": 1.0407,
+     "burst": 0.0718
+    },
+    "clear_time_s": 201.8,
+    "hp_left": 857.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "all_in",
+    "vim_from_clear": 907.0,
+    "end_time_s": 291.8,
+    "burst_avg_pct": 76.7,
+    "gank": {
+     "3": {
+      "damage": 421,
+      "pct": 65.0,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 770,
+      "pct": 88.4,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  {
+   "score": 0.3444,
+   "passive": "ravager",
+   "totals": {
+    "Penetration": 1.2,
+    "CDR_pct": 0.4,
+    "Lifedrain_pct": 4.0,
+    "Power": 4.3999999999999995,
+    "Armor": 3.0,
+    "Haste": 1.6
+   },
+   "eval": {
+    "score": 0.3444,
+    "parts": {
+     "clear": -0.0516,
+     "hp": 0.9176,
+     "burst": 0.1671
+    },
+    "clear_time_s": 211.5,
+    "hp_left": 755.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 301.5,
+    "burst_avg_pct": 83.5,
+    "gank": {
+     "3": {
+      "damage": 491,
+      "pct": 75.7,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 795,
+      "pct": 91.3,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  {
+   "score": 0.34,
+   "passive": "ravager",
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 4.8,
+    "HealthRegen_per5": 1.2,
+    "Armor": 5.6
+   },
+   "eval": {
+    "score": 0.34,
+    "parts": {
+     "clear": -0.0711,
+     "hp": 0.9949,
+     "burst": 0.0961
+    },
+    "clear_time_s": 215.4,
+    "hp_left": 819.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 305.4,
+    "burst_avg_pct": 78.4,
+    "gank": {
+     "3": {
+      "damage": 429,
+      "pct": 66.1,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 790,
+      "pct": 90.7,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  {
+   "score": 0.3392,
+   "passive": "ravager",
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 4.8,
+    "Armor": 8.0
+   },
+   "eval": {
+    "score": 0.3392,
+    "parts": {
+     "clear": -0.0711,
+     "hp": 0.9927,
+     "burst": 0.0961
+    },
+    "clear_time_s": 215.4,
+    "hp_left": 817.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 305.4,
+    "burst_avg_pct": 78.4,
+    "gank": {
+     "3": {
+      "damage": 429,
+      "pct": 66.1,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 790,
+      "pct": 90.7,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  {
+   "score": 0.3302,
+   "passive": "ravager",
+   "totals": {
+    "Power": 6.400000000000001,
+    "Armor": 3.0,
+    "Mastery": 0.9,
+    "Lifedrain_pct": 4.0
+   },
+   "eval": {
+    "score": 0.3302,
+    "parts": {
+     "clear": -0.0622,
+     "hp": 0.9329,
+     "burst": 0.1198
+    },
+    "clear_time_s": 213.6,
+    "hp_left": 768.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 303.6,
+    "burst_avg_pct": 80.1,
+    "gank": {
+     "3": {
+      "damage": 439,
+      "pct": 67.7,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 806,
+      "pct": 92.6,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  {
+   "score": 0.3301,
+   "passive": "ravager",
+   "totals": {
+    "Power": 5.6000000000000005,
+    "Armor": 5.0,
+    "Lifedrain_pct": 4.0,
+    "HealthRegen_per5": 1.4
+   },
+   "eval": {
+    "score": 0.3301,
+    "parts": {
+     "clear": -0.0697,
+     "hp": 0.9556,
+     "burst": 0.1043
+    },
+    "clear_time_s": 215.1,
+    "hp_left": 786.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 305.1,
+    "burst_avg_pct": 79.0,
+    "gank": {
+     "3": {
+      "damage": 432,
+      "pct": 66.7,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 795,
+      "pct": 91.3,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  {
+   "score": 0.3296,
+   "passive": "ravager",
+   "totals": {
+    "Power": 5.6000000000000005,
+    "Armor": 7.8,
+    "Lifedrain_pct": 4.0
+   },
+   "eval": {
+    "score": 0.3296,
+    "parts": {
+     "clear": -0.0697,
+     "hp": 0.954,
+     "burst": 0.1043
+    },
+    "clear_time_s": 215.1,
+    "hp_left": 785.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 305.1,
+    "burst_avg_pct": 79.0,
+    "gank": {
+     "3": {
+      "damage": 432,
+      "pct": 66.7,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 795,
+      "pct": 91.3,
+      "target_hp": 871
+     }
+    }
+   }
+  }
+ ],
+ "single_metric": {
+  "clear": {
+   "page": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Power (Square)",
+     "id": "power_square",
+     "version": "green",
+     "stats": "Power 0.7",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      3,
+      0
+     ],
+     "outline": [
+      [
+       3.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Power (Square)",
+     "id": "power_square",
+     "version": "green",
+     "stats": "Power 0.7",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      3,
+      3
+     ],
+     "outline": [
+      [
+       3.0,
+       3.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       3.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Piercing",
+     "id": "piercing",
+     "version": "blue",
+     "stats": "Penetration 1.2",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      3
+     ],
+     "outline": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       3.0,
+       4.0
+      ],
+      [
+       1.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of Power (Triangle)",
+     "id": "power_triangle",
+     "version": "blue",
+     "stats": "Power 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       2.0,
+       2.0
+      ],
+      [
+       0.0,
+       2.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      },
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "stone": "Spiritstone of Power (Triangle)",
+     "id": "power_triangle",
+     "version": "blue",
+     "stats": "Power 2",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       2.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      },
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "stone": "(unnamed) Power + Haste",
+     "id": "s4_power_haste",
+     "version": "one version",
+     "stats": "Power 2.5, Haste 2.5",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      2,
+      0
+     ],
+     "outline": [
+      [
+       2.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       4.0,
+       1.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "stone": "Spiritstone of the Ravager",
+     "id": "ravager",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      0,
+      2
+     ],
+     "outline": [
+      [
+       3.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       1.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "any",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    }
+   ],
+   "totals": {
+    "Power": 11.500000000000002,
+    "Penetration": 1.2,
+    "CDR_pct": 2.4,
+    "Haste": 2.5
+   },
+   "passive": "ravager",
+   "eval_single": {
+    "score": 0.1411,
+    "parts": {
+     "clear": 0.1411,
+     "hp": -0.2321,
+     "burst": 0.1835
+    },
+    "clear_time_s": 172.7,
+    "hp_left": -191.0,
+    "max_hp_end": 958.0,
+    "level_end": 5,
+    "tactic": "all_in",
+    "vim_from_clear": 907.0,
+    "end_time_s": 262.7,
+    "burst_avg_pct": 84.7,
+    "gank": {
+     "3": {
+      "damage": 529,
+      "pct": 81.6,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 764,
+      "pct": 87.8,
+      "target_hp": 871
+     }
+    }
+   },
+   "eval_balanced": {
+    "score": 0.1751,
+    "parts": {
+     "clear": 0.0201,
+     "hp": 0.3218,
+     "burst": 0.1835
+    },
+    "clear_time_s": 197.1,
+    "hp_left": 265.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 287.1,
+    "burst_avg_pct": 84.7,
+    "gank": {
+     "3": {
+      "damage": 529,
+      "pct": 81.6,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 764,
+      "pct": 87.8,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "hp": {
+   "page": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      2,
+      0
+     ],
+     "outline": [
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       3.0,
+       0.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      1,
+      2
+     ],
+     "outline": [
+      [
+       4.0,
+       4.0
+      ],
+      [
+       1.0,
+       4.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       4.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      0,
+      1
+     ],
+     "outline": [
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       1.0
+      ],
+      [
+       2.0,
+       1.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       1.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    }
+   ],
+   "totals": {
+    "Lifedrain_pct": 8.0,
+    "Power": 4.8,
+    "Armor": 4.0
+   },
+   "passive": null,
+   "eval_single": {
+    "score": 1.0778,
+    "parts": {
+     "clear": -0.1251,
+     "hp": 1.0778,
+     "burst": 0.0718
+    },
+    "clear_time_s": 226.3,
+    "hp_left": 887.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 316.3,
+    "burst_avg_pct": 76.7,
+    "gank": {
+     "3": {
+      "damage": 421,
+      "pct": 65.0,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 770,
+      "pct": 88.4,
+      "target_hp": 871
+     }
+    }
+   },
+   "eval_balanced": {
+    "score": 0.3698,
+    "parts": {
+     "clear": -0.0033,
+     "hp": 1.0407,
+     "burst": 0.0718
+    },
+    "clear_time_s": 201.8,
+    "hp_left": 857.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "all_in",
+    "vim_from_clear": 907.0,
+    "end_time_s": 291.8,
+    "burst_avg_pct": 76.7,
+    "gank": {
+     "3": {
+      "damage": 421,
+      "pct": 65.0,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 770,
+      "pct": 88.4,
+      "target_hp": 871
+     }
+    }
+   }
+  },
+  "burst": {
+   "page": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Power (Triangle)",
+     "id": "power_triangle",
+     "version": "blue",
+     "stats": "Power 2",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      0,
+      2
+     ],
+     "outline": [
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      },
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Power (Triangle)",
+     "id": "power_triangle",
+     "version": "blue",
+     "stats": "Power 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      2,
+      2
+     ],
+     "outline": [
+      [
+       4.0,
+       4.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       2.0,
+       2.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      },
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Power (Triangle)",
+     "id": "power_triangle",
+     "version": "blue",
+     "stats": "Power 2",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      2,
+      2
+     ],
+     "outline": [
+      [
+       2.0,
+       2.0
+      ],
+      [
+       4.0,
+       2.0
+      ],
+      [
+       4.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      },
+      {
+       "socket": "blue",
+       "spark": "Blue Spark of Celerity"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of the Duelist",
+     "id": "duelist",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "any",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    }
+   ],
+   "totals": {
+    "Power": 8.800000000000002,
+    "CDR_pct": 2.4
+   },
+   "passive": "duelist",
+   "eval_single": {
+    "score": 0.2696,
+    "parts": {
+     "clear": 0.1178,
+     "hp": -0.282,
+     "burst": 0.2696
+    },
+    "clear_time_s": 177.4,
+    "hp_left": -232.0,
+    "max_hp_end": 958.0,
+    "level_end": 5,
+    "tactic": "all_in",
+    "vim_from_clear": 907.0,
+    "end_time_s": 267.4,
+    "burst_avg_pct": 90.8,
+    "gank": {
+     "3": {
+      "damage": 540,
+      "pct": 83.3,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 857,
+      "pct": 98.4,
+      "target_hp": 871
+     }
+    }
+   },
+   "eval_balanced": {
+    "score": 0.1767,
+    "parts": {
+     "clear": 0.0035,
+     "hp": 0.257,
+     "burst": 0.2696
+    },
+    "clear_time_s": 200.4,
+    "hp_left": 211.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "one_by_one",
+    "vim_from_clear": 907.0,
+    "end_time_s": 290.4,
+    "burst_avg_pct": 90.8,
+    "gank": {
+     "3": {
+      "damage": 540,
+      "pct": 83.3,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 857,
+      "pct": 98.4,
+      "target_hp": 871
+     }
+    }
+   }
+  }
+ },
+ "realistic_clear": {
+  "recalls": 0,
+  "died": false,
+  "clear_time_s": 196.1,
+  "hp_left": 903,
+  "tactic": "all_in"
+ },
+ "realistic_clear_empty_page": {
+  "recalls": 1,
+  "died": false,
+  "clear_time_s": 273.0,
+  "hp_left": 271
+ },
+ "camp_log": [
+  {
+   "camp": "buff-fish-s",
+   "start": 90.0,
+   "end": 124.4,
+   "hp": 490.9,
+   "level": 2
+  },
+  {
+   "camp": "fish-se",
+   "start": 127.4,
+   "end": 140.7,
+   "hp": 581.9,
+   "level": 2
+  },
+  {
+   "camp": "fish-s",
+   "start": 147.4,
+   "end": 160.7,
+   "hp": 643.4,
+   "level": 2
+  },
+  {
+   "camp": "fungus-ssw",
+   "start": 168.5,
+   "end": 180.9,
+   "hp": 671.4,
+   "level": 3
+  },
+  {
+   "camp": "buff-fungus-sw",
+   "start": 183.7,
+   "end": 203.6,
+   "hp": 597.9,
+   "level": 3
+  },
+  {
+   "camp": "fungus-wsw",
+   "start": 205.9,
+   "end": 217.0,
+   "hp": 722.8,
+   "level": 4
+  },
+  {
+   "camp": "fungus-w",
+   "start": 222.0,
+   "end": 233.2,
+   "hp": 795.3,
+   "level": 4
+  },
+  {
+   "camp": "ugger-w",
+   "start": 242.0,
+   "end": 252.1,
+   "hp": 808.6,
+   "level": 4
+  },
+  {
+   "camp": "buff-ugger-w",
+   "start": 258.0,
+   "end": 271.6,
+   "hp": 853.6,
+   "level": 5
+  },
+  {
+   "camp": "ugger-wnw",
+   "start": 276.0,
+   "end": 286.1,
+   "hp": 903.1,
+   "level": 5
+  }
+ ],
+ "start_chosen": {
+  "items": [
+   "Life"
+  ],
+  "consumables": [
+   "Vitality Potion",
+   "Vitality Potion",
+   "Vitality Potion"
+  ],
+  "cost": 500
+ },
+ "first_back": {
+  "vim": 1384,
+  "vim_parts": {
+   "start_leftover": 0,
+   "creatures_and_hunter": 907,
+   "passive_income": 477,
+   "loadout": 0
+  },
+  "at_time_s": 299,
+  "level": 5,
+  "options": [
+   {
+    "buys": [
+     "Life",
+     "Might"
+    ],
+    "cost": 1280,
+    "inventory": [
+     "Life",
+     "Life",
+     "Might"
+    ],
+    "score": 0.5951,
+    "clear_s": 135.3,
+    "hp_left": 1447,
+    "burst_pct": 90.8,
+    "tactic": "all_in"
+   },
+   {
+    "buys": [
+     "Hunger",
+     "Might"
+    ],
+    "cost": 1360,
+    "inventory": [
+     "Life",
+     "Hunger",
+     "Might"
+    ],
+    "score": 0.5917,
+    "clear_s": 129.1,
+    "hp_left": 1347,
+    "burst_pct": 94.0,
+    "tactic": "all_in"
+   },
+   {
+    "buys": [
+     "Time",
+     "Might"
+    ],
+    "cost": 1320,
+    "inventory": [
+     "Life",
+     "Time",
+     "Might"
+    ],
+    "score": 0.5848,
+    "clear_s": 125.2,
+    "hp_left": 1347,
+    "burst_pct": 90.8,
+    "tactic": "all_in"
+   },
+   {
+    "buys": [
+     "Resilience",
+     "Might"
+    ],
+    "cost": 1280,
+    "inventory": [
+     "Life",
+     "Resilience",
+     "Might"
+    ],
+    "score": 0.5642,
+    "clear_s": 135.3,
+    "hp_left": 1347,
+    "burst_pct": 90.8,
+    "tactic": "all_in"
+   },
+   {
+    "buys": [
+     "Will",
+     "Might"
+    ],
+    "cost": 1240,
+    "inventory": [
+     "Life",
+     "Will",
+     "Might"
+    ],
+    "score": 0.5642,
+    "clear_s": 135.3,
+    "hp_left": 1347,
+    "burst_pct": 90.8,
+    "tactic": "all_in"
+   },
+   {
+    "buys": [
+     "Power",
+     "Might"
+    ],
+    "cost": 900,
+    "inventory": [
+     "Life",
+     "Might"
+    ],
+    "score": 0.5642,
+    "clear_s": 135.3,
+    "hp_left": 1347,
+    "burst_pct": 90.8,
+    "tactic": "all_in"
+   },
+   {
+    "buys": [
+     "Might"
+    ],
+    "cost": 900,
+    "inventory": [
+     "Life",
+     "Might"
+    ],
+    "score": 0.5642,
+    "clear_s": 135.3,
+    "hp_left": 1347,
+    "burst_pct": 90.8,
+    "tactic": "all_in"
+   },
+   {
+    "buys": [
+     "Power",
+     "Command"
+    ],
+    "cost": 1200,
+    "inventory": [
+     "Life",
+     "Command"
+    ],
+    "score": 0.5032,
+    "clear_s": 129.1,
+    "hp_left": 1077,
+    "burst_pct": 92.9,
+    "tactic": "all_in"
+   },
+   {
+    "buys": [
+     "Command"
+    ],
+    "cost": 1200,
+    "inventory": [
+     "Life",
+     "Command"
+    ],
+    "score": 0.5032,
+    "clear_s": 129.1,
+    "hp_left": 1077,
+    "burst_pct": 92.9,
+    "tactic": "all_in"
+   },
+   {
+    "buys": [
+     "Pride"
+    ],
+    "cost": 1120,
+    "inventory": [
+     "Pride"
+    ],
+    "score": 0.4775,
+    "clear_s": 147.2,
+    "hp_left": 1277,
+    "burst_pct": 82.0,
+    "tactic": "all_in"
+   }
+  ]
+ },
+ "core": {
+  "singles": [
+   {
+    "item": "Destruction",
+    "score": 0.6912,
+    "clear_s": 122.8,
+    "hp_left": 1285,
+    "burst_pct": 142.7,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Decay",
+    "score": 0.6817,
+    "clear_s": 122.9,
+    "hp_left": 1605,
+    "burst_pct": 120.4,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Dominance",
+    "score": 0.6474,
+    "clear_s": 120.8,
+    "hp_left": 1285,
+    "burst_pct": 131.2,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Vengeance",
+    "score": 0.644,
+    "clear_s": 133.4,
+    "hp_left": 1685,
+    "burst_pct": 111.1,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Finesse",
+    "score": 0.6437,
+    "clear_s": 121.7,
+    "hp_left": 1285,
+    "burst_pct": 130.7,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Conquest",
+    "score": 0.6413,
+    "clear_s": 118.1,
+    "hp_left": 1285,
+    "burst_pct": 128.5,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Judgement",
+    "score": 0.6385,
+    "clear_s": 136.4,
+    "hp_left": 1535,
+    "burst_pct": 120.5,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Divinity",
+    "score": 0.6358,
+    "clear_s": 124.5,
+    "hp_left": 1285,
+    "burst_pct": 130.1,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Strife",
+    "score": 0.6319,
+    "clear_s": 143.0,
+    "hp_left": 1787,
+    "burst_pct": 106.2,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Hostility",
+    "score": 0.6251,
+    "clear_s": 134.1,
+    "hp_left": 1495,
+    "burst_pct": 118.8,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Supremacy",
+    "score": 0.6226,
+    "clear_s": 126.0,
+    "hp_left": 1285,
+    "burst_pct": 127.6,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Justice",
+    "score": 0.6193,
+    "clear_s": 128.3,
+    "hp_left": 1485,
+    "burst_pct": 115.3,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Ruin",
+    "score": 0.6134,
+    "clear_s": 116.1,
+    "hp_left": 1285,
+    "burst_pct": 120.9,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Betrayal",
+    "score": 0.6033,
+    "clear_s": 127.2,
+    "hp_left": 1285,
+    "burst_pct": 123.5,
+    "tactic": "all_in"
+   },
+   {
+    "item": "Wisdom",
+    "score": 0.5876,
+    "clear_s": 126.1,
+    "hp_left": 1285,
+    "burst_pct": 119.2,
+    "tactic": "all_in"
+   }
+  ],
+  "pairs": [
+   {
+    "items": [
+     "Destruction",
+     "Conquest"
+    ],
+    "cost": 5700,
+    "score": 1.0501,
+    "clear_s": 87.5,
+    "hp_left": 1208,
+    "burst_pct": 218.1,
+    "tactic": "all_in"
+   },
+   {
+    "items": [
+     "Destruction",
+     "Decay"
+    ],
+    "cost": 5700,
+    "score": 1.0262,
+    "clear_s": 99.7,
+    "hp_left": 1528,
+    "burst_pct": 197.9,
+    "tactic": "all_in"
+   },
+   {
+    "items": [
+     "Destruction",
+     "Dominance"
+    ],
+    "cost": 6600,
+    "score": 1.0177,
+    "clear_s": 92.6,
+    "hp_left": 1208,
+    "burst_pct": 212.6,
+    "tactic": "all_in"
+   },
+   {
+    "items": [
+     "Destruction",
+     "Divinity"
+    ],
+    "cost": 6300,
+    "score": 1.0065,
+    "clear_s": 94.2,
+    "hp_left": 1208,
+    "burst_pct": 210.7,
+    "tactic": "all_in"
+   },
+   {
+    "items": [
+     "Destruction",
+     "Hostility"
+    ],
+    "cost": 6000,
+    "score": 0.9919,
+    "clear_s": 96.2,
+    "hp_left": 1418,
+    "burst_pct": 194.9,
+    "tactic": "all_in"
+   },
+   {
+    "items": [
+     "Destruction",
+     "Vengeance"
+    ],
+    "cost": 6000,
+    "score": 0.99,
+    "clear_s": 108.2,
+    "hp_left": 1685,
+    "burst_pct": 183.2,
+    "tactic": "one_by_one"
+   },
+   {
+    "items": [
+     "Destruction",
+     "Strife"
+    ],
+    "cost": 5400,
+    "score": 0.974,
+    "clear_s": 108.6,
+    "hp_left": 1787,
+    "burst_pct": 173.1,
+    "tactic": "all_in"
+   },
+   {
+    "items": [
+     "Finesse",
+     "Justice"
+    ],
+    "cost": 6300,
+    "score": 0.9726,
+    "clear_s": 92.9,
+    "hp_left": 1408,
+    "burst_pct": 189.3,
+    "tactic": "all_in"
+   },
+   {
+    "items": [
+     "Decay",
+     "Judgement"
+    ],
+    "cost": 5400,
+    "score": 0.9633,
+    "clear_s": 105.1,
+    "hp_left": 1778,
+    "burst_pct": 169.5,
+    "tactic": "all_in"
+   },
+   {
+    "items": [
+     "Dominance",
+     "Conquest"
+    ],
+    "cost": 6300,
+    "score": 0.9624,
+    "clear_s": 87.9,
+    "hp_left": 1208,
+    "burst_pct": 197.1,
+    "tactic": "all_in"
+   }
+  ]
+ },
+ "full": {
+  "build": [
+   "Destruction",
+   "Resonance",
+   "Judgement",
+   "Justice",
+   "Dominance",
+   "Divinity"
+  ],
+  "eval": {
+   "score": 3.2503,
+   "clear_s": 59.9,
+   "hp_left": 2197,
+   "burst_pct": 585.9,
+   "tactic": "all_in"
+  },
+  "steps": [
+   [
+    "add",
+    "Judgement",
+    1.33
+   ],
+   [
+    "add",
+    "Finesse",
+    1.9174
+   ],
+   [
+    "add",
+    "Dominance",
+    2.4731
+   ],
+   [
+    "add",
+    "Hostility",
+    3.0864
+   ],
+   [
+    "swap",
+    "Conquest -> Resonance",
+    3.1165
+   ],
+   [
+    "swap",
+    "Hostility -> Divinity",
+    3.2173
+   ],
+   [
+    "swap",
+    "Finesse -> Justice",
+    3.2503
+   ]
+  ],
+  "cost": 19200,
+  "drop_one": {
+   "Destruction": {
+    "score": 2.2819,
+    "clear_s": 64.8,
+    "hp_left": 2197,
+    "burst_pct": 392.7,
+    "tactic": "all_in"
+   },
+   "Resonance": {
+    "score": 2.3734,
+    "clear_s": 74.7,
+    "hp_left": 2197,
+    "burst_pct": 413.9,
+    "tactic": "all_in"
+   },
+   "Judgement": {
+    "score": 2.4385,
+    "clear_s": 60.6,
+    "hp_left": 1947,
+    "burst_pct": 432.5,
+    "tactic": "all_in"
+   },
+   "Justice": {
+    "score": 2.2231,
+    "clear_s": 71.3,
+    "hp_left": 1997,
+    "burst_pct": 390.4,
+    "tactic": "all_in"
+   },
+   "Dominance": {
+    "score": 2.3664,
+    "clear_s": 68.5,
+    "hp_left": 2197,
+    "burst_pct": 410.7,
+    "tactic": "one_by_one"
+   },
+   "Divinity": {
+    "score": 2.5109,
+    "clear_s": 66.4,
+    "hp_left": 2197,
+    "burst_pct": 439.2,
+    "tactic": "all_in"
+   }
+  }
+ },
+ "checks": {
+  "underdog_items_only": {
+   "stat_now": "Health",
+   "stat_full_build": "Power",
+   "early": {
+    "score": 0.4034,
+    "parts": {
+     "clear": 0.0247,
+     "hp": 1.0973,
+     "burst": 0.0883
+    },
+    "clear_time_s": 196.1,
+    "hp_left": 903.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "all_in",
+    "vim_from_clear": 907.0,
+    "end_time_s": 286.1,
+    "burst_avg_pct": 77.9,
+    "gank": {
+     "3": {
+      "damage": 428,
+      "pct": 66.1,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 781,
+      "pct": 89.6,
+      "target_hp": 871
+     }
+    }
+   },
+   "full_build": {
+    "score": 3.2503,
+    "clear_s": 59.9,
+    "hp_left": 2197,
+    "burst_pct": 585.9,
+    "tactic": "all_in"
+   }
+  },
+  "underdog_with_loadout": {
+   "stat_now": "Health",
+   "stat_full_build": "Power",
+   "early": {
+    "score": 0.4034,
+    "parts": {
+     "clear": 0.0247,
+     "hp": 1.0973,
+     "burst": 0.0883
+    },
+    "clear_time_s": 196.1,
+    "hp_left": 903.0,
+    "max_hp_end": 923.0,
+    "level_end": 5,
+    "tactic": "all_in",
+    "vim_from_clear": 907.0,
+    "end_time_s": 286.1,
+    "burst_avg_pct": 77.9,
+    "gank": {
+     "3": {
+      "damage": 428,
+      "pct": 66.1,
+      "target_hp": 648
+     },
+     "6": {
+      "damage": 781,
+      "pct": 89.6,
+      "target_hp": 871
+     }
+    }
+   },
+   "full_build": {
+    "score": 3.2503,
+    "clear_s": 59.9,
+    "hp_left": 2197,
+    "burst_pct": 585.9,
+    "tactic": "all_in"
+   }
+  },
+  "starting_vim": {
+   "300": {
+    "items": [],
+    "consumables": [
+     "Vitality Potion",
+     "Vitality Potion",
+     "Vitality Potion",
+     "Vitality Potion",
+     "Vitality Potion"
+    ],
+    "score": 0.3062,
+    "clear_s": 196.1,
+    "hp_left": 760,
+    "burst_pct": 77.9,
+    "tactic": "all_in"
+   },
+   "400": {
+    "items": [],
+    "consumables": [
+     "Flask of Prowess"
+    ],
+    "score": 0.3223,
+    "clear_s": 191.5,
+    "hp_left": 780,
+    "burst_pct": 77.9,
+    "tactic": "one_by_one"
+   },
+   "500": {
+    "items": [
+     "Life"
+    ],
+    "consumables": [
+     "Vitality Potion",
+     "Vitality Potion",
+     "Vitality Potion"
+    ],
+    "score": 0.3643,
+    "clear_s": 196.1,
+    "hp_left": 903,
+    "burst_pct": 77.9,
+    "tactic": "all_in"
+   },
+   "650": {
+    "items": [
+     "Power"
+    ],
+    "consumables": [
+     "Vitality Potion",
+     "Vitality Potion",
+     "Vitality Potion",
+     "Vitality Potion",
+     "Vitality Potion"
+    ],
+    "score": 0.3813,
+    "clear_s": 179.6,
+    "hp_left": 797,
+    "burst_pct": 85.3,
+    "tactic": "all_in"
+   },
+   "800": {
+    "items": [
+     "Power"
+    ],
+    "consumables": [
+     "Flask of Prowess",
+     "Vitality Potion"
+    ],
+    "score": 0.4295,
+    "clear_s": 152.5,
+    "hp_left": 802,
+    "burst_pct": 85.3,
+    "tactic": "all_in"
+   },
+   "1000": {
+    "items": [
+     "Power"
+    ],
+    "consumables": [
+     "Flask of Prowess",
+     "Vitality Potion",
+     "Vitality Potion",
+     "Vitality Potion",
+     "Vitality Potion",
+     "Vitality Potion"
+    ],
+    "score": 0.4295,
+    "clear_s": 152.5,
+    "hp_left": 802,
+    "burst_pct": 85.3,
+    "tactic": "all_in"
+   }
+  },
+  "xp_curve_x0.75": {
+   "ranking_of_top8": [
+    0,
+    2,
+    1,
+    5,
+    6,
+    7,
+    3,
+    4
+   ]
+  },
+  "xp_curve_x1.25": {
+   "ranking_of_top8": [
+    1,
+    0,
+    2,
+    3,
+    4,
+    7,
+    6,
+    5
+   ]
+  },
+  "weights_clear_x2": {
+   "ranking_of_top8": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "weights_hp_x2": {
+   "ranking_of_top8": [
+    0,
+    1,
+    3,
+    4,
+    2,
+    6,
+    7,
+    5
+   ]
+  },
+  "weights_burst_x2": {
+   "ranking_of_top8": [
+    0,
+    2,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ }
+}
