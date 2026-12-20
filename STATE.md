@@ -68,3 +68,8 @@
 - Late game is one duel model.
 - Starting vim, XP curve and income are assumed knobs.
 - The game data files (B:\Dawngate, EA DBPF packages) are not unpacked.
+
+## AdvRav fix + Warden check (2026-12-19)
+- Muzzy deleted page 2 (AdvHop); wants to keep the Adventurer + Ravager idea. Solver's best Adv+Rav page (same for all 3 shapers): Ravager + Adventurer + 1 Draining + 1 small Regeneration stone; Armor 6, LD 2, Power 3.6, Regen 1.4. Picture results/advrav_best.png, numbers results/advrav_best.json (tools/advrav_best.py). Early score vs his page 6: Basko 0.331 vs 0.232, Petrus 0.128 vs 0.067, Salous 0.216 vs 0.109. Still below page 4 (Warden).
+- Muzzy finds Warden the least interesting and expected the 10 s wait to hurt more. Warden alone is worth +0.065 (Basko), +0.104 (Petrus), +0.052 (Salous) early: the shield is back at every camp because walking between camps takes 10+ s. Not modelled: poke in lane, long fights, team fights.
+- His deleted Lifesteal page = images/loadout/muzzy/muzzy_page_full_lifesteal.png (4 Draining stones, Power sparks, Armor in the 4 any sockets).

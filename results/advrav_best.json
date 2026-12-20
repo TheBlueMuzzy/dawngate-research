@@ -1,0 +1,784 @@
+{
+ "basko": {
+  "best_totals": {
+   "Lifedrain_pct": 2.0,
+   "Power": 3.6,
+   "Armor": 6.0,
+   "HealthRegen_per5": 1.4
+  },
+  "rows": [
+   {
+    "n": 1,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 2,
+    "box_top_left_col_row": [
+     0,
+     2
+    ],
+    "outline": [
+     [
+      3.0,
+      4.0
+     ],
+     [
+      0.0,
+      4.0
+     ],
+     [
+      0.0,
+      2.0
+     ],
+     [
+      1.0,
+      2.0
+     ],
+     [
+      1.0,
+      3.0
+     ],
+     [
+      3.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stone": "Spiritstone of Regeneration",
+    "id": "regeneration",
+    "version": "green",
+    "stats": "HealthRegen_per5 1.4",
+    "rotation_quarter_turns_cw": 1,
+    "box_top_left_col_row": [
+     1,
+     1
+    ],
+    "outline": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      2.0,
+      3.0
+     ],
+     [
+      1.0,
+      3.0
+     ],
+     [
+      1.0,
+      2.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stone": "Spiritstone of the Ravager",
+    "id": "ravager",
+    "version": "passive",
+    "stats": "passive",
+    "rotation_quarter_turns_cw": 2,
+    "box_top_left_col_row": [
+     0,
+     0
+    ],
+    "outline": [
+     [
+      3.0,
+      1.0
+     ],
+     [
+      2.0,
+      1.0
+     ],
+     [
+      1.0,
+      2.0
+     ],
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      3.0,
+      0.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stone": "Spiritstone of the Adventurer",
+    "id": "adventurer",
+    "version": "passive",
+    "stats": "passive",
+    "rotation_quarter_turns_cw": 1,
+    "box_top_left_col_row": [
+     2,
+     0
+    ],
+    "outline": [
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      4.0
+     ],
+     [
+      3.0,
+      4.0
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      2.0,
+      3.0
+     ],
+     [
+      2.0,
+      1.0
+     ],
+     [
+      3.0,
+      1.0
+     ],
+     [
+      3.0,
+      0.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     }
+    ]
+   }
+  ],
+  "early": {
+   "his 6 AdvRav": {
+    "score": 0.232,
+    "clear_s": 223.818,
+    "hp_left": 507.514,
+    "dealt": 62.828,
+    "lost": 27.29
+   },
+   "best AdvRav": {
+    "score": 0.331,
+    "clear_s": 227.249,
+    "hp_left": 771.056,
+    "dealt": 62.593,
+    "lost": 27.455
+   },
+   "page 4 Warden": {
+    "score": 0.394,
+    "clear_s": 213.78,
+    "hp_left": 817.273,
+    "dealt": 60.815,
+    "lost": 21.575
+   },
+   "page 4 no Warden": {
+    "score": 0.329,
+    "clear_s": 222.485,
+    "hp_left": 754.671,
+    "dealt": 60.815,
+    "lost": 26.269
+   }
+  }
+ },
+ "petrus": {
+  "best_totals": {
+   "Lifedrain_pct": 2.0,
+   "Power": 3.2,
+   "Armor": 6.0,
+   "HealthRegen_per5": 1.4,
+   "Haste": 0.4
+  },
+  "rows": [
+   {
+    "n": 1,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 2,
+    "box_top_left_col_row": [
+     0,
+     2
+    ],
+    "outline": [
+     [
+      3.0,
+      4.0
+     ],
+     [
+      0.0,
+      4.0
+     ],
+     [
+      0.0,
+      2.0
+     ],
+     [
+      1.0,
+      2.0
+     ],
+     [
+      1.0,
+      3.0
+     ],
+     [
+      3.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stone": "Spiritstone of Regeneration",
+    "id": "regeneration",
+    "version": "blue",
+    "stats": "HealthRegen_per5 1.4",
+    "rotation_quarter_turns_cw": 1,
+    "box_top_left_col_row": [
+     1,
+     1
+    ],
+    "outline": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      2.0,
+      3.0
+     ],
+     [
+      1.0,
+      3.0
+     ],
+     [
+      1.0,
+      2.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "blue",
+      "spark": "Blue Spark of Haste"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stone": "Spiritstone of the Ravager",
+    "id": "ravager",
+    "version": "passive",
+    "stats": "passive",
+    "rotation_quarter_turns_cw": 2,
+    "box_top_left_col_row": [
+     0,
+     0
+    ],
+    "outline": [
+     [
+      3.0,
+      1.0
+     ],
+     [
+      2.0,
+      1.0
+     ],
+     [
+      1.0,
+      2.0
+     ],
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      3.0,
+      0.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stone": "Spiritstone of the Adventurer",
+    "id": "adventurer",
+    "version": "passive",
+    "stats": "passive",
+    "rotation_quarter_turns_cw": 1,
+    "box_top_left_col_row": [
+     2,
+     0
+    ],
+    "outline": [
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      4.0
+     ],
+     [
+      3.0,
+      4.0
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      2.0,
+      3.0
+     ],
+     [
+      2.0,
+      1.0
+     ],
+     [
+      3.0,
+      1.0
+     ],
+     [
+      3.0,
+      0.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     }
+    ]
+   }
+  ],
+  "early": {
+   "his 6 AdvRav": {
+    "score": 0.067,
+    "clear_s": 180.703,
+    "hp_left": -22.681,
+    "dealt": 50.977,
+    "lost": 36.499
+   },
+   "best AdvRav": {
+    "score": 0.128,
+    "clear_s": 181.962,
+    "hp_left": 147.0,
+    "dealt": 50.637,
+    "lost": 36.993
+   },
+   "page 4 Warden": {
+    "score": 0.232,
+    "clear_s": 203.346,
+    "hp_left": 395.733,
+    "dealt": 49.602,
+    "lost": 30.455
+   },
+   "page 4 no Warden": {
+    "score": 0.128,
+    "clear_s": 203.346,
+    "hp_left": 226.109,
+    "dealt": 49.602,
+    "lost": 35.671
+   }
+  }
+ },
+ "salous": {
+  "best_totals": {
+   "Lifedrain_pct": 2.0,
+   "Power": 3.2,
+   "Armor": 6.0,
+   "HealthRegen_per5": 1.4,
+   "Haste": 0.4
+  },
+  "rows": [
+   {
+    "n": 1,
+    "stone": "Spiritstone of Draining",
+    "id": "draining",
+    "version": "one version",
+    "stats": "Lifedrain_pct 2",
+    "rotation_quarter_turns_cw": 2,
+    "box_top_left_col_row": [
+     0,
+     2
+    ],
+    "outline": [
+     [
+      3.0,
+      4.0
+     ],
+     [
+      0.0,
+      4.0
+     ],
+     [
+      0.0,
+      2.0
+     ],
+     [
+      1.0,
+      2.0
+     ],
+     [
+      1.0,
+      3.0
+     ],
+     [
+      3.0,
+      3.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stone": "Spiritstone of Regeneration",
+    "id": "regeneration",
+    "version": "blue",
+    "stats": "HealthRegen_per5 1.4",
+    "rotation_quarter_turns_cw": 1,
+    "box_top_left_col_row": [
+     1,
+     1
+    ],
+    "outline": [
+     [
+      2.0,
+      1.0
+     ],
+     [
+      2.0,
+      3.0
+     ],
+     [
+      1.0,
+      3.0
+     ],
+     [
+      1.0,
+      2.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "blue",
+      "spark": "Blue Spark of Haste"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stone": "Spiritstone of the Ravager",
+    "id": "ravager",
+    "version": "passive",
+    "stats": "passive",
+    "rotation_quarter_turns_cw": 2,
+    "box_top_left_col_row": [
+     0,
+     0
+    ],
+    "outline": [
+     [
+      3.0,
+      1.0
+     ],
+     [
+      2.0,
+      1.0
+     ],
+     [
+      1.0,
+      2.0
+     ],
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      3.0,
+      0.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stone": "Spiritstone of the Adventurer",
+    "id": "adventurer",
+    "version": "passive",
+    "stats": "passive",
+    "rotation_quarter_turns_cw": 1,
+    "box_top_left_col_row": [
+     2,
+     0
+    ],
+    "outline": [
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.0,
+      4.0
+     ],
+     [
+      3.0,
+      4.0
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      2.0,
+      3.0
+     ],
+     [
+      2.0,
+      1.0
+     ],
+     [
+      3.0,
+      1.0
+     ],
+     [
+      3.0,
+      0.0
+     ]
+    ],
+    "sockets": [
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "green",
+      "spark": "Green Spark of Power"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     },
+     {
+      "socket": "any",
+      "spark": "Red Spark of Armor"
+     }
+    ]
+   }
+  ],
+  "early": {
+   "his 6 AdvRav": {
+    "score": 0.109,
+    "clear_s": 247.288,
+    "hp_left": 265.005,
+    "dealt": 65.494,
+    "lost": 34.289
+   },
+   "best AdvRav": {
+    "score": 0.216,
+    "clear_s": 248.641,
+    "hp_left": 547.201,
+    "dealt": 65.034,
+    "lost": 34.829
+   },
+   "page 4 Warden": {
+    "score": 0.306,
+    "clear_s": 263.786,
+    "hp_left": 755.973,
+    "dealt": 63.187,
+    "lost": 27.734
+   },
+   "page 4 no Warden": {
+    "score": 0.254,
+    "clear_s": 263.786,
+    "hp_left": 703.621,
+    "dealt": 63.187,
+    "lost": 33.471
+   }
+  }
+ }
+}
