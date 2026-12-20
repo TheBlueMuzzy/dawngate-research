@@ -106,3 +106,7 @@
 - Stability: every spread ≤ 0.039; the largest (Salous + Adventurer 0.039, Petrus page 1 0.038) come from the clear (known creature swing-timer drift), the gank part moves ≤ 0.003.
 - Doubts: all new numbers are guesses (sight 25 m, spot rate, Binding range 800, escape 600, brush wait 2 s, farming 45 s). The lane partner still hits from 0.5 s whatever the distance (old assumption), which ends Outrider early. Ganks start at full Health. Petrus's level-3 gank is a losing trade, so faster trips make his score slightly worse.
 - Next: solver pages with Duelist / Ravager / Warden, scored early + mid + late.
+
+## Health Regen worth (2026-12-19, tools/stat_values_page4.py, page 4 + Warden, new gank model)
+- Muzzy asked if 3 Regen/5 s is "meh". Score x1000 per point (Regen / Armor / Power / LD% / Health): Basko 1.1 / 1.1 / 6.4 / 2.1 / 0.7 (page 4 already ends the clear near full Health, so all sustain is nearly wasted); Petrus 17.4 / 8.6 / 23.7 / 31.0 / 0.9 (each Regen point = +40 Health by the end of the clear); Salous 9.0 / 3.3 / 6.0 / 20.0 / 0.7 (tankier -> he pulls whole camps, clear 6.6 s faster per point).
+- Rule of thumb: Regen per 5 s x (clear seconds / 5) = Health; 3 per 5 over a 200 s clear = 120 Health (~1.6% Lifedrain for Petrus). Per board cell a Regeneration wedge is close to a Draining stone for Petrus. Regen pays only for a shaper who would otherwise run low.
