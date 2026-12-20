@@ -101,6 +101,54 @@ def test_e_spin_full_damage_over_3_s():
         KNOBS["dt"] = old
 
 
+def test_e_waits_for_w_coming_ready_during_the_spin():
+    # Q, W and E all learnt (level 3). Camp of 4 creatures, plenty of Health.
+    eng = sim.make_engine(setup("petrus", order="QWEQQ"), level=3)
+    camp = [big_creature(2000) for _ in range(4)]
+    eng.enemies = camp
+    st = eng.stats()
+    wait = KNOBS["petrus_e_wait_s"]
+    # W comes ready just inside the spin's length: no spin yet
+    eng.ready["Q"] = eng.t + 100
+    eng.ready["W"] = eng.t + wait - 0.01
+    assert not eng.spin_now(camp, camp[0], st, aoe_ok=True)
+    # W just outside it: spin (the spin ends before W is ready)
+    eng.ready["W"] = eng.t + wait + 0.01
+    assert eng.spin_now(camp, camp[0], st, aoe_ok=True)
+    # Q coming ready doesn't hold the spin (one hit, cheap to push back)
+    eng.ready["Q"] = eng.t + 1.0
+    assert eng.spin_now(camp, camp[0], st, aoe_ok=True)
+
+
+def test_spin_tick_procs_life_leech_despite_rounding():
+    # Ticks are 0.5 s apart, like Life Leech's gate; a rounding speck
+    # (gate 1e-12 s in the future) must not skip the heal.
+    eng = sim.make_engine(setup("petrus", order="EQWEE"), level=1)
+    eng.fx["life_leech"] = 5
+    c = big_creature(100000)
+    eng.enemies = [c]
+    st = eng.stats()
+    eng._last_max_hp = st.max_hp
+    eng.hp = 100.0
+    eng.leech_ready = eng.t + 1e-12
+    eng.spin_tick(st)
+    assert eng.hp == 105.0
+
+
+def test_e_only_when_spin_beats_basic_attacks():
+    eng = sim.make_engine(setup("petrus", order="EQWEE"), level=1)
+    st = eng.stats()
+    eng.ready["Q"] = eng.ready["W"] = 1e9      # not learnt anyway at level 1
+    # one creature, a sliver of Health: attacks finish it as well -> no spin
+    tiny = [big_creature(30)]
+    eng.enemies = tiny
+    assert not eng.spin_now(tiny, tiny[0], st, aoe_ok=True)
+    # four creatures with Health to spare: the spin hits them all -> spin
+    camp = [big_creature(400) for _ in range(4)]
+    eng.enemies = camp
+    assert eng.spin_now(camp, camp[0], st, aoe_ok=True)
+
+
 def test_no_underdog_for_petrus():
     eng = sim.make_engine(setup("petrus"), level=5)
     st = eng.stats()

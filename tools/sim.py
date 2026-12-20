@@ -847,8 +847,9 @@ class PetrusEngine(Engine):
     Choices in the jungle:
       * W first: leap in, hit the camp, stun it 0.75 s.
       * Q on the creature with the most max Health (Q hits a share of it).
-      * E (3 s spin) when Q and W are used, if the camp still has more than
-        two basic attacks of Health left. He lets the spin run its course.
+      * E (3 s spin) when neither Q nor W comes ready within the spin, and
+        the spin would do more than his attacks in the same 3 s (spin_now
+        says why). He lets the spin run its course.
       * Basic attacks in between (none while spinning, knob).
     In a gank or duel: W to close the gap + stun, Q, E, and R as opener or
     finisher (both are tried, the better one kept, like Basko's R).
@@ -911,6 +912,14 @@ class PetrusEngine(Engine):
         """One tick of the spin: a share of the total to everyone near.
         Each enemy shaper hit cuts Q, W and R cooldowns by 0.33 s."""
         r = self.ranks["E"]
+        # Rounding guard: the ticks are 0.5 s apart, the same as Life
+        # Leech's 0.5 s gate (Hunger's heal on hit). Two ticks are exactly
+        # 0.5 s apart, but adding up the time step leaves a speck of rounding
+        # (1e-15 s), so the gate was "not ready yet" on some ticks at some
+        # time steps and not others: about 10 Health a camp, adding up over
+        # the clear. Treat "ready within a microsecond" as ready.
+        if 0.0 < self.leech_ready - self.t < 1e-6:
+            self.leech_ready = self.t
         n_ticks = pt.E_DURATION / KNOBS["petrus_e_tick_s"]
         per = (pt.E_DMG[r - 1] + pt.E_RATIO * st.power) / n_ticks
         for e in self.alive_enemies():
@@ -1001,15 +1010,56 @@ class PetrusEngine(Engine):
         if canQ:
             self.cast_Q(tgt if tgt.is_shaper else big, st)
             return True
-        if canE:
-            left = sum(e.hp for e in foes)
-            if tgt.is_shaper or left > 2 * st.attack_dmg:
-                self.cast_E(st)
-                return True
+        if canE and self.spin_now(foes, tgt, st, aoe_ok):
+            self.cast_E(st)
+            return True
         if can_attack and t >= self.attack_ready:
             self.basic_attack(tgt, st)
             return True
         return False
+
+    def est_dmg(self, raw, e, st):
+        """Rough damage `raw` physical does to `e` after its Armor (and the
+        Hunter bonus vs creatures). Only for choices, not for the real hit."""
+        d = raw * 100.0 / (100.0 + max(0.0, e.armor - st.pen_flat))
+        return d if e.is_shaper else d * HUNTER_DMG
+
+    def spin_now(self, foes, tgt, st, aoe_ok):
+        """Start the E spin now? Two checks, both built so that a tiny
+        change in timing can't flip a whole fight (the old rule did: see
+        STATE.md, Petrus early score swinging with the time step).
+
+        1. Don't spin over W. A spin blocks his other abilities for its
+           3 s (casting one ends it, wasting the rest). If W (leap, area
+           hit, stun: his opener) comes ready within knob petrus_e_wait_s,
+           he attacks and waits for it. The old rule had no wait: W coming
+           ready 0.01 s too late meant spin first and W 3 s late, which
+           reshuffled every cooldown for the rest of the clear (page 3:
+           one camp 10 s -> 14 s, about 180 Health).
+           Why not wait for Q too: Q is one hit on one creature, so pushing
+           it back costs little, while holding the spin costs 3 s of area
+           damage on the whole camp. Tried 2026-12-19: waiting for Q made
+           some camps ~2 s longer and brought back flips at the wait's edge;
+           waiting for W only gives the same clears for any wait 0.5-3 s.
+        2. Worth more than attacks? He can't attack while spinning, so the
+           spin (its damage on each creature it hits, no more than each
+           one's Health left) must beat what his attacks would do in the
+           same 3 s (no more than the Health left). Near the edge both
+           choices do about the same damage, so a flip is cheap.
+        Against a shaper he always spins (each tick also cuts his Q/W/R
+        cooldowns)."""
+        t = self.t
+        wait = KNOBS["petrus_e_wait_s"]
+        rk = self.ranks
+        if rk["W"] > 0 and aoe_ok and self.ready["W"] - t < wait:
+            return False
+        if tgt.is_shaper:
+            return True
+        per = (pt.E_DMG[rk["E"] - 1] + pt.E_RATIO * st.power) * self.ability_mult(st)
+        spin = sum(min(e.hp, self.est_dmg(per, e, st)) for e in foes if self.in_reach(e, pt.E_RADIUS))
+        n_att = pt.E_DURATION / st.attack_interval
+        attacks = min(sum(e.hp for e in foes), n_att * self.est_dmg(st.attack_dmg, tgt, st))
+        return spin > attacks
 
     # ------------------------------------------------------------ one slice
     def step(self, dt, r_policy=None, window_end=None):

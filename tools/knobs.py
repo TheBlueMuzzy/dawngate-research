@@ -189,6 +189,12 @@ KNOBS = {
     # Can he basic-attack while spinning? The data doesn't say; spins of this
     # kind usually replace attacks. False = no attacks during the spin.
     "petrus_e_can_attack": False,
+    # E waits for W: if W comes ready within this many seconds he attacks and
+    # casts W first, because the spin would block it (sim.PetrusEngine.
+    # spin_now says why W and not Q). 3.0 = the spin's length: a spin never
+    # holds W back. A guess at how a player plays; any value 0.5-3 gave the
+    # same clears in the 2026-12-19 check.
+    "petrus_e_wait_s": 3.0,
     # Maridian Education (R): does the launched target hit a wall (+175-425
     # +70% Power)? Depends on where the fight is; duels and ganks assume no.
     "petrus_r_wall_hit": False,
