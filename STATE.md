@@ -1,6 +1,14 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-20): Muzzy has NOTES on the jungle guide artifact — ask for them first, then edit guide/index.html (and tools/guide_data.py for data), copy guide/ to the scratchpad, republish to the same slug.
+## ▶ RESUME HERE (2026-12-20): the guide is now a GitHub Pages site, https://thebluemuzzy.github.io/dawngate-research/ — waiting on Muzzy's look at it (and his old notes on the guide, if any still apply).
+
+## Guide site (2026-12-20, replaces the guide/ artifact)
+- Muzzy: make it a GitHub Pages site with official images (map, items, spells, portraits, ability icons, loadout parts). Repo made PUBLIC on his pick (free plan: Pages needs public).
+- site/ = React + TS + Vite. Content: site/src/guide.ts (pages, spells, scores, picks); data: site/src/data/guide.json from `python tools/guide_data.py`; art list site/src/data/art.json (copy of site/public/img/manifest.json, map -> map/render-1600.jpg). Credits: site/public/img/CREDITS.md.
+- Deploy: push to main -> .github/workflows/pages.yml. The BMUZ push guard needs `npm run smoke` (root package.json -> site/smoke.mjs) via `node ~/.claude/config/bmuz/hooks/smoke-pass.mjs`, commit .planning/smoke-pass. Big pushes: `git -c http.postBuffer=524288000 push`.
+- Official map render covers the same world square as the old map, so the route coords (720 px space) are drawn on it unchanged.
+- Missing art: Ravager spirit stone, Health spark (and other sparks but Power/Armor), stat-stone pictures (drawn as coloured shapes), buff HUD icons. Muzzy could screenshot them in his client.
+- Old artifact (slug 678564ed-2f59-46dd-8bf2-4a9add55b3ec) still exists; not updated any more.
 
 ## Jungle guide page (2026-12-20) — what Muzzy wants now
 - Muzzy: "I don't want to dev the second loop. all I want to do is get a graphic of the map, then i can select a shaper, and it shows me the first jungle path, and the loadout, and the build path, including which spells to take, and order of unlocking and maxing abilities."
