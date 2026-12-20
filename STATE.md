@@ -73,3 +73,13 @@
 - Muzzy deleted page 2 (AdvHop); wants to keep the Adventurer + Ravager idea. Solver's best Adv+Rav page (same for all 3 shapers): Ravager + Adventurer + 1 Draining + 1 small Regeneration stone; Armor 6, LD 2, Power 3.6, Regen 1.4. Picture results/advrav_best.png, numbers results/advrav_best.json (tools/advrav_best.py). Early score vs his page 6: Basko 0.331 vs 0.232, Petrus 0.128 vs 0.067, Salous 0.216 vs 0.109. Still below page 4 (Warden).
 - Muzzy finds Warden the least interesting and expected the 10 s wait to hurt more. Warden alone is worth +0.065 (Basko), +0.104 (Petrus), +0.052 (Salous) early: CORRECTED (Muzzy was right): walks between camps are 2.6-9.8 s in the sim; Warden is up at only 3 of 10 camps (the first camp and the two ugger camps after a section change), plus at the gank start (he walks to lane). Basko page 4: Warden adds about 60 Health to the clear and cuts gank Health lost 26% -> 22%; the gank is most of its value. Not modelled: poke in lane, long fights, team fights.
 - His deleted Lifesteal page = images/loadout/muzzy/muzzy_page_full_lifesteal.png (4 Draining stones, Power sparks, Armor in the 4 any sockets).
+
+## Passive swap on page 4 (2026-12-19, tools/passive_swap.py, early score only)
+- Muzzy asked: does the Warden correction change its value; is a movement passive better? The sim already modelled Warden correctly (only my explanation was wrong; shield up at 4 of 10 camps — the "3 of 10" line above is off by one).
+- Same page-4 stats (Armor 11.3, LD 4, Power 2.4), passive swapped. Early score:
+  - Basko: Warden .394 > Duelist .374 > Ravager .356 > Hoplite .351 > ... Outrider .333, Adventurer .331, none .329.
+  - Petrus: **Duelist .313** > Warden .232 ≈ Hoplite .232 > Ravager .222 > ... none .128, Adventurer .123, Outrider .118.
+  - Salous: **Duelist .361** > Warden .306 ≈ Ravager .306 > Hoplite .292 > ... Outrider .256, Adventurer .255, none .254.
+- Duelist (basic attacks stack a mark, up to 3, +5-14 magic each) works on jungle creatures: about +25% basic-attack damage on long camp fights. Contradicts Muzzy's "Duelist is just for ADCs" assumption — tell him.
+- Movement passives: about 1 s faster clear. Walking is ~57 s of a ~214 s clear; Outrider is off for the first 5 s after each camp; Adventurer only in grass (25% knob). The gank model starts at the reveal distance, so getting to lane sooner is only counted as clear time — a gap.
+- Not yet checked: duels/mid8 with Duelist; a solver page with Duelist + Warden (+ Draining).
