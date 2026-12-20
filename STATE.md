@@ -110,3 +110,9 @@
 ## Health Regen worth (2026-12-19, tools/stat_values_page4.py, page 4 + Warden, new gank model)
 - Muzzy asked if 3 Regen/5 s is "meh". Score x1000 per point (Regen / Armor / Power / LD% / Health): Basko 1.1 / 1.1 / 6.4 / 2.1 / 0.7 (page 4 already ends the clear near full Health, so all sustain is nearly wasted); Petrus 17.4 / 8.6 / 23.7 / 31.0 / 0.9 (each Regen point = +40 Health by the end of the clear); Salous 9.0 / 3.3 / 6.0 / 20.0 / 0.7 (tankier -> he pulls whole camps, clear 6.6 s faster per point).
 - Rule of thumb: Regen per 5 s x (clear seconds / 5) = Health; 3 per 5 over a 200 s clear = 120 Health (~1.6% Lifedrain for Petrus). Per board cell a Regeneration wedge is close to a Draining stone for Petrus. Regen pays only for a shaper who would otherwise run low.
+
+## Ravager pages (2026-12-19)
+- Muzzy on Warden's brush wait: "sometimes it's just straight in based on the fight" — both happen; keep gank_brush_wait_s = 2 and remember Warden's gank value is about half real.
+- Muzzy prefers Ravager (takes less room). His new page 2 "Rav - Drain,Regen,HP,PWR": LD 4, Regen 3, Power 4.4, Health 10.6, Ravager.
+- Scores (early / mid8 / e+mid) vs page 4 Warden: Basko .367/.131/.249 vs .399/.171/.285; Petrus .230/.070/.150 vs .237/.148/.192; Salous .318/.186/.252 vs .310/.143/.227. Weak spot: no Armor, so the duels are weak.
+- Solver's best Ravager-only page (tools/ravager_best.py, results/ravager_best_*.png): always Ravager + 2 Draining, fill differs. Basko: + Health stones (LD 4, Power 4.8, Health 49.9), e+mid .274. Petrus: + Armor stones (LD 4, Power 4.8, Armor 9), early .260 (best Petrus early except Lifesteal), e+mid .174. Salous: + Health + Regen (LD 4, Power 6, Health 23.4, Regen 1.4), e+mid .265 > page 4 .227.
