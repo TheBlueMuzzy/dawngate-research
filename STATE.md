@@ -6,6 +6,8 @@
 - **Ravager** (results/loadout_ravager.png): Ravager + 2 Draining + Health square + 2 Health triangles. Totals Armor 3, Health 35.8, LD 4, Power 4.8. Avg .236; all 25 pages .217-.236 (ties); his page 2 last (.217). One half-cell left empty.
 - **Adventurer** (results/loadout_adventurer.png): Adventurer + 2 Draining + 2 red Power squares, Armor sparks in every any/red socket. Totals Armor 8, LD 4, Power 4.8. Avg .201 (~.04 behind the other two, at the tie line). His old AdvRav page 6: .124 (really worse).
 - Every page's core: 2 Draining (LD 4). Health beat Armor as filler on Warden/Ravager by a hair (ties).
+- Muzzy built them (2026-12-19). Adventurer exact. Warden: 2 Warden "any" sockets got green Penetration sparks (Power 3.6 + Pen 0.6 instead of Power 4.4) -> told him to swap to Power. Ravager: he filled the empty half-cell (2 Health squares w/ Health sparks + Armor stone): Armor 5.8, Health 27.8, LD 4, Power 4 -> avg e+mid .235 vs .236, tie, keep his (tools/check_ravager_variant.py).
+- Lifedrain worth: 4% heals ~460-635 Health over the clear (about 15,000 damage dealt). Ravager page without the Draining stones: Health left after the clear Basko 847 -> 442, Petrus 349 -> -109 (dies / must back), Salous 764 -> 154.
 - Next: Muzzy builds them in game and sends "Loadout Statistics" screenshots to check; then each shaper's own items.
 
 
