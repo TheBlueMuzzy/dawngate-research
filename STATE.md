@@ -1,6 +1,6 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-20): the guide is now a GitHub Pages site, https://thebluemuzzy.github.io/dawngate-research/ — waiting on Muzzy's look at it (and his old notes on the guide, if any still apply).
+## ▶ RESUME HERE (2026-12-20): guide site approved ("This works"), https://thebluemuzzy.github.io/dawngate-research/ ; more shapers get added as Muzzy plays them. Old artifact deleted (his 1.a). NOW: item build search after the first clear (Muzzy: "explore the best possible build to see if it's different from the base suggested builds after the clear"). Start fixed (Resilience + 3 potions); per shaper on the guide's page/route/order: best first back, core, full vs the game's suggested build, same judges. Helper writing tools/item_builds.py -> results/item_builds.json/.log (not pushed, site untouched). Next: report to Muzzy, then maybe show "best found vs game's suggestion" on the site.
 
 ## Guide site (2026-12-20, replaces the guide/ artifact)
 - Muzzy: make it a GitHub Pages site with official images (map, items, spells, portraits, ability icons, loadout parts). Repo made PUBLIC on his pick (free plan: Pages needs public).
