@@ -1,6 +1,17 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-19, six saved pages compared)
+## ▶ RESUME HERE (2026-12-19, end of session) — "Build the 3 Loadouts"
+**When Muzzy says "Build the 3 Loadouts"** (his exact plan, 2026-12-19): he is deleting ALL his saved pages. Give him exactly **three pages to create in the game**: one built around **Warden**, one around **Ravager**, one around **Adventurer**. Each is ONE page shared by his bruiser junglers (Basko, Petrus, Salous), not one per shaper.
+- **Judge them by early + mid** (level 8 duel), equal weight — his bruisers aim for power curve B (data/muzzy_strategy.md). Show late too. Gaps under 0.04 are ties.
+- **What already exists:**
+  - Warden: page 4 = Warden + 2 Draining (Armor 11.3, LD 4, Power 2.4); also "recommended" (Armor 10.6, LD 4, Power 2.8). Best Warden page for Basko and Petrus. Warden's gank value is only about half real (he sometimes waits in the brush, sometimes goes straight in).
+  - Ravager: solver's best Ravager-only pages in results/ravager_best_{basko,petrus,salous}.png (tools/ravager_best.py). Claude's pick for the shared one: Petrus's version (Ravager + 2 Draining + Armor filler: LD 4, Power 4.8, Armor 9). Muzzy hadn't answered "shared vs per shaper" yet; his "one for each passive" plan means shared.
+  - Adventurer: NOT searched yet on its own. Only the Adventurer + Ravager pair exists (results/advrav_best.png). Run the solver with Adventurer required (alone, and maybe with Draining), the same way as tools/ravager_best.py.
+- **How:** for each passive, run the solver per shaper (required passive), take the top few pages from all three shapers, score every candidate for all three with the compare_pages_petrus.py machinery (patch PAGES/SHAPER, see tools/ravager_best.py and the scratch pattern), and pick the page with the best average early+mid across the three. Draw it (draw.draw_page) and check the picture by eye.
+- **Hand him:** per page, the picture path, a stone-by-stone list (stone, colour, where, turn) and the spark in every socket, the in-game totals he should see in "Loadout Statistics" (so he can check his build), and a one-line "use it when". Commit results + tools.
+- After that: each shaper's own items (all three still use Basko's).
+
+## Earlier notes (2026-12-19, six saved pages compared)
 - **New gank model (2026-12-19):** walk to the brush, chance of being seen, chase to the tower, escape, tempo. Rankings unchanged; movement passives still ties. Details at the bottom: "Gank model, approach version". Every table below was made with the old gank model; the new early scores are 0.002–0.013 higher.
 - Muzzy's 6 saved pages (BrawlerWardenHaste, AdventurerHoplite Armor, Lifesteal, Warden AR/Pwr/Drain, RavHop, AdvRav) scored for Basko from their in-game totals: `python tools/compare_six_pages.py` → results/six_pages.json. Improved versions keeping each passive pair: tools/six_pages_improve.py → results/six_pages_extra.json.
 - Ranking (combined early+late): Warden page 4 ≈ recommended (tie) > Lifesteal 3 > RavHop 5 > Brawler/Warden 1 > Adv/Hop 2 ≈ AdvRav 6. The pages with no Lifedrain are about 0.1 worse early: clear +20–30 s, about 300 less Health left.
