@@ -47,6 +47,18 @@ R_MAX = _ranks("R", 1)           # 300/450/600 (+120%) at <=25% health
 R_MIN_RATIO, R_MAX_RATIO = 0.60, 1.20
 R_CD = ABIL["R"]["cooldown_seconds"]
 
+# Ranges in game units (34 units = 1 m), from the kit data:
+#   Q rushes a target up to 300 away; W chains everything within 500 and
+#   breaks past 650; E steps/leaps 250; R throws 1000 and pulls Basko in.
+Q_RANGE = ABIL["Q"]["range_units"][0]        # 300
+W_RANGE = ABIL["W"]["range_units"][0]        # 500
+W_BREAK = 650
+W_SLOW = 0.25
+E_RANGE = ABIL["E"]["range_units"][0]        # 250
+R_RANGE = ABIL["R"]["range_units"][0]        # 1000
+ATTACK_RANGE = BS["attack_range"]            # 130
+MOVE_SPEED = BS["movement_speed"]            # 390
+
 UNDERDOG_PCT = 0.35
 UNDERDOG_S = 5.0
 UNDERDOG_CD = 30.0

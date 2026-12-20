@@ -46,9 +46,18 @@ KNOBS = {
     "e_recast_window_s": 4.0,
     # Creatures swing for the first time this long after the fight starts.
     "creature_first_swing_s": 0.75,
-    # Fraction of travel time spent in tall grass (only the Adventurer
-    # passive cares). Guess from the map picture.
+    # Fraction of walking (between camps and on the way to a lane) spent in
+    # tall grass. Only Adventurer (+8% speed in grass) cares. NOT in the
+    # data: no repo file, map picture or the map data file marks where the
+    # grass is (the map data only says the brush exists). A guess; the
+    # report shows what Adventurer is worth at 0, 25% and 50%.
     "grass_fraction_of_travel": 0.25,
+    # Walk around walls (terrain map, tools/terrain.py) instead of in
+    # straight lines between camps.
+    "use_terrain_paths": True,
+    # The clear ends when Basko reaches the nearest lane middle, ready to
+    # gank (so walking speed on the gank path counts in the clear time).
+    "clear_ends_at_lane": True,
     # If the sim sees Basko would die at the next camp, he recalls first.
     # Channel time is not in the data (guess); the fountain "regains all
     # health in about 5 s" (map data).
@@ -58,9 +67,30 @@ KNOBS = {
     "outrider_refresh_s": 5.0,
 
     # ------------------------------------------------------------ gank burst
-    # The combo window: how long Basko keeps hitting after he lands on the
-    # target. Long enough for W's 4 chain ticks plus a second Q.
+    # The gank is a chase, then a trade. Timeline:
+    #   0 s      Basko steps out of the grass/fog this far from the target
+    #            (units; 34 units = 1 m). His W reaches 500, Q 300, E 250,
+    #            R 1000. Not in the data: a guess at "lane edge to laner".
+    "gank_reveal_gap_units": 500,
+    #   +0.5 s   the target sees him and runs straight away at its own
+    #            movement speed (each of the 34 other shapers in turn,
+    #            weighted equally). W slows it 25%; E's leap stuns 0.75 s.
+    "gank_reaction_s": 0.5,
+    #   5 s      the window closes. Damage dealt in it counts (as a share
+    #            of the target's Health); so does the Health Basko loses.
     "gank_window_s": 5.0,
+    # Enemy shapers near Basko during a lane gank: the target plus its
+    # lane partner (the data says each lane has a Gladiator and a
+    # Tactician). Brawler counts these. The partner fights back for the
+    # whole window; the target only runs.
+    "gank_enemies_near": 2,
+    # The partner's damage: the roster's average basic attack at that
+    # level, plus ability damage (magic) at this multiple of it.
+    # Not in the data; 1.0 = abilities do as much as basic attacks.
+    "enemy_ability_dps_ratio": 1.0,
+    # Gank score = damage dealt (share of target Health) minus this times
+    # Health lost (share of Basko's max Health). 1.0 = an even trade is 0.
+    "gank_hp_weight": 1.0,
     # Levels for the two gank checks.
     "gank_levels": [3, 6],
     # Does the target wear items? The brief says base stats only.
@@ -70,6 +100,12 @@ KNOBS = {
     # Rogue passive: Basko comes out of the fog, so the first basic attack
     # on the target is a Sneak Attack.
     "rogue_first_hit": True,
+    # Reaper (+30 Power for 10 s on a kill or assist): Basko's kill counts
+    # when his damage passes the target's Health inside the window. Assists
+    # (an ally gets the kill) are not given, so Reaper is a lower bound.
+    # Warden: the 7% shield is up when the gank starts (he walked in for
+    # more than 10 s without being hit). Outrider: on until his first hit.
+    # Hoplite: 10% of his Armor as Power, everywhere.
 
     # ---------------------------------------------------- level-scaled text
     # Passive text like "5-14 (by level)" - we stretch it from level 1 to
@@ -83,9 +119,10 @@ KNOBS = {
 
     # ------------------------------------------------------- the objective
     # Balanced score = weighted sum of three gains over the empty page:
-    #   clear: % less time; hp: HP left as % of Basko's max HP; burst: % more
-    #   damage (average of the level 3 and level 6 gank).
-    "weights": {"clear": 1.0, "hp": 1.0, "burst": 1.0},
+    #   clear: % less time (camps + walk to a lane); hp: HP left as % of
+    #   Basko's max HP; gank: better trade (damage dealt minus Health lost)
+    #   as a share of the empty page's damage (levels 3 and 6).
+    "weights": {"clear": 1.0, "hp": 1.0, "gank": 1.0},
 
     # --------------------------------------------------- item phases
     # When the item phases happen, for the item search.

@@ -23,7 +23,7 @@ import itertools
 
 import gamedata
 import items as itm
-from evaluate import parts, score_parts
+from evaluate import gank_summary, parts, score_parts
 from knobs import KNOBS
 from parallel import pmap
 import sim
@@ -52,34 +52,36 @@ class Phase:
             clears.append(r)
         levels = KNOBS["gank_levels"] if self.name == "start" else [self.level]
         ganks = {lv: sim.best_gank(s, lv) for lv in levels}
-        burst = sum(g["pct"] for g in ganks.values()) / len(ganks)
-        return clears, ganks, burst
+        return clears, ganks, gank_summary(ganks)
 
 
 class PhaseRef:
     def __init__(self, phase, setup):
-        clears, ganks, burst = phase.run(setup)
+        clears, ganks, gank = phase.run(setup)
         self.time = min(c["clear_time"] for c in clears)
         self.max_hp = max(c["max_hp"] for c in clears)
-        self.burst = burst
+        self.dealt = gank["pct"]
+        self.trade = gank["net"]
 
 
 def judge(phase, ref, setup, weights=None):
-    clears, ganks, burst = phase.run(setup)
+    clears, ganks, gank = phase.run(setup)
     best = None
     for c in clears:
-        p = parts(c, burst, ref)
+        p = parts(c, gank, ref)
         sc = score_parts(p, weights)
         if best is None or sc > best["score"]:
             best = {"score": sc, "parts": p, "clear": c}
-    best.update(burst=burst, ganks=ganks)
+    best.update(gank=gank, ganks=ganks)
     return best
 
 
 def summary(r):
     c = r["clear"]
+    g = r["gank"]
     return {"score": round(r["score"], 4), "clear_s": round(c["clear_time"], 1),
-            "hp_left": round(c["hp_left"]), "burst_pct": round(100 * r["burst"], 1),
+            "hp_left": round(c["hp_left"]), "gank_dealt_pct": round(100 * g["pct"], 1),
+            "gank_lost_pct": round(100 * g["lost_pct"], 1), "gank_trade": round(100 * g["net"], 1),
             "tactic": c["tactic"]}
 
 

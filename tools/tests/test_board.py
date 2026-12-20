@@ -137,3 +137,62 @@ def test_turning_never_flips():
     a = {m for *_, m in board.all_placements_of(SHAPES["wedge_a"]["outline"], [])}
     b = {m for *_, m in board.all_placements_of(SHAPES["wedge_b"]["outline"], [])}
     assert not (a & b)
+
+
+# ---------------------------------------------------------------- passives
+# Muzzy's answer, checked in the game (2026-12-19): a page may hold several
+# passive stones as long as they fit without overlapping; each passive is
+# owned once, so each can be on the page only once.
+def _passive_placements(pid):
+    out = []
+    for p in board.build_placements({"shapes": {}, "stones": []}, {pid: gamedata.passive_stones()[pid]}):
+        out.append(p)
+    return out
+
+
+def _two_passives_that_fit():
+    ids = sorted(gamedata.passive_stones())
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            for pa in _passive_placements(a):
+                for pb in _passive_placements(b):
+                    if pa.mask & pb.mask == 0:
+                        return pa, pb
+    return None
+
+
+def test_two_different_passives_are_legal_when_they_fit():
+    pair = _two_passives_that_fit()
+    assert pair is not None, "no two passive stones fit together"
+    assert board.page_is_legal(list(pair))
+
+
+def test_two_different_passives_that_overlap_are_refused():
+    ids = sorted(gamedata.passive_stones())
+    a = _passive_placements(ids[0])[0]
+    b = next(p for p in _passive_placements(ids[1]) if p.mask & a.mask)
+    assert not board.page_is_legal([a, b])
+
+
+def test_same_passive_twice_is_refused():
+    for pid in gamedata.passive_stones():
+        pl = _passive_placements(pid)
+        for a in pl:
+            b = next((p for p in pl if p.mask & a.mask == 0), None)
+            if b is not None:
+                assert not board.page_is_legal([a, b]), pid
+                return
+    raise AssertionError("no passive fits twice, test could not run")
+
+
+def test_solver_allows_several_passives_but_each_once():
+    import solver
+    prob = solver.problem()
+    # make every passive worth a lot and stats worth nothing: the exact
+    # solver should pack in as many different passives as fit, each once
+    idx = prob.solve_indices({}, {pid: 1.0 for pid in prob.passive_ids}, "free")
+    chosen = [prob.placements[i] for i in idx]
+    names = [p.passive for p in chosen if p.passive]
+    assert len(names) >= 2
+    assert len(names) == len(set(names))
+    assert board.page_is_legal(chosen, prob.owned)

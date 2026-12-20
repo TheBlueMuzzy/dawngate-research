@@ -185,10 +185,11 @@ def build_placements(stones_json, passives_json):
 
 def page_is_legal(placements, owned=None):
     """True if every stone is on the board and no two overlap, and (if given)
-    no stone is used more times than owned, and at most one passive."""
+    no stone is used more times than owned. A page may hold several passive
+    stones as long as they fit, but each passive only once (each is owned
+    once; Muzzy checked in the game, 2026-12-19)."""
     used = 0
     counts = {}
-    passives = 0
     for p in placements:
         if not inside_board(p.outline):
             return False
@@ -196,9 +197,7 @@ def page_is_legal(placements, owned=None):
             return False
         used |= p.mask
         counts[p.stone_id] = counts.get(p.stone_id, 0) + 1
-        if p.passive:
-            passives += 1
-    if passives > 1:
+    if any(counts[p.stone_id] > 1 for p in placements if p.passive):
         return False
     if owned:
         for sid, n in counts.items():

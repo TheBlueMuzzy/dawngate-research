@@ -9,7 +9,7 @@ The whole pipeline, start to finish:
   4. Best page for the balanced goal (solver.optimise).
   5. Starting items with that page; if the start or the order changes,
      the page is searched again (until nothing changes).
-  6. Best page for each single metric (clear only, Health only, burst only).
+  6. Best page for each single metric (clear only, Health only, gank only).
   7. Items: first back, core, full build.
   8. Checks: Underdog both ways, the realistic clear with recalls, and how
      much the answer depends on the knobs (starting vim, XP curve, weights).
@@ -80,7 +80,10 @@ def page_lines(page, evres, title_extra=""):
         lines.append(f"{r['n']:>2} {r['stone'][:34]:<34} {r['version']:<10}")
         lines.append(f"    {r['stats'][:40]:<40} turn {r['rotation_quarter_turns_cw']} "
                      f"at col {r['box_top_left_col_row'][0]} row {r['box_top_left_col_row'][1]}")
-        lines.append(f"    sparks: {sp[:60]}")
+        sp = f"sparks: {sp}"
+        while sp:
+            lines.append(f"    {sp[:62]}")
+            sp = sp[62:]
     lines.append("")
     lines.append("Page totals: " + solver.fmt_totals(page["totals"])[:70])
     rest = solver.fmt_totals(page["totals"])[70:]
@@ -89,8 +92,10 @@ def page_lines(page, evres, title_extra=""):
         rest = rest[75:]
     if evres:
         c = evres["clear"]
-        lines.append(f"Clear {c['clear_time']:.0f} s, Health left {c['hp_left']:.0f}, "
-                     f"burst {100 * evres['burst']:.0f}% of target Health {title_extra}")
+        g = evres["gank"]
+        lines.append(f"Clear + walk to lane {c['clear_time']:.0f} s, Health left {c['hp_left']:.0f}")
+        lines.append(f"Gank: deals {100 * g['pct']:.0f}% of target Health, "
+                     f"loses {100 * g['lost_pct']:.0f}% of his own {title_extra}")
     return lines
 
 
@@ -107,10 +112,104 @@ def ev_summary(e):
         "tactic": c["tactic"],
         "vim_from_clear": round(c["vim"], 0),
         "end_time_s": round(c["end_time"], 1),
-        "burst_avg_pct": round(100 * e["burst"], 1),
-        "gank": {lv: {"damage": round(x["damage"]), "pct": round(100 * x["pct"], 1),
-                      "target_hp": round(x["target_hp"])} for lv, x in g.items()},
+        "camps_time_s": round(c.get("camps_time", c["clear_time"]), 1),
+        "to_lane_s": round(c.get("to_lane_s", 0.0), 1),
+        "gank_dealt_pct": round(100 * e["gank"]["pct"], 1),
+        "gank_lost_pct": round(100 * e["gank"]["lost_pct"], 1),
+        "gank_trade": round(100 * e["gank"]["net"], 1),
+        "gank_contact_s": round(e["gank"]["contact_s"], 2),
+        "gank_kill_share": round(e["gank"]["kill_share"], 2),
+        "gank": {lv: {"dealt_pct": round(100 * x["pct"], 1), "lost_pct": round(100 * x["lost_pct"], 1),
+                      "contact_s": round(x["contact_s"], 2),
+                      "by_speed": [{"speed": b["speed"], "contact_s": round(b["contact_s"], 2),
+                                    "dealt_pct": round(100 * b["pct"], 1)} for b in x["by_speed"]]}
+                 for lv, x in g.items()},
     }
+
+
+def passive_context(base, page, page_ev, ref):
+    """The numbers behind each passive's value, from the sim's own timings:
+    walking, chasing, fight lengths, armor, kills. Plus each passive
+    switched on/off on the recommended page (same stats, space ignored)."""
+    import terrain
+    pc = {}
+    cur = tuple(page["passive"] or ())
+    pids = sorted(gamedata.passive_stones())
+    sets = [cur] + [tuple(x for x in cur if x != p) if p in cur else tuple(sorted(cur + (p,)))
+                    for p in pids]
+    evs = solver.score_pages(base, [dict(page, passive=s) for s in sets], ref, None)
+    e0 = evs[0]
+    toggles = {}
+    for p, e in zip(pids, evs[1:]):
+        on, off = (e0, e) if p in cur else (e, e0)
+        toggles[p] = {
+            "on_page": p in cur,
+            "score": round(on["score"] - off["score"], 4),
+            "clear_s": round(on["clear"]["clear_time"] - off["clear"]["clear_time"], 1),
+            "hp_left": round(on["clear"]["hp_left"] - off["clear"]["hp_left"]),
+            "gank_dealt_pts": round(100 * (on["gank"]["pct"] - off["gank"]["pct"]), 1),
+            "gank_lost_pts": round(100 * (on["gank"]["lost_pct"] - off["gank"]["lost_pct"]), 1),
+            "contact_s": round(on["gank"]["contact_s"] - off["gank"]["contact_s"], 2),
+            "tactic_on": on["clear"]["tactic"], "tactic_off": off["clear"]["tactic"],
+        }
+    pc["toggle_on_recommended_page"] = toggles
+
+    # Movement: Basko against the roster, and the walks
+    speeds = sim.target_speeds()
+    me = bk.MOVE_SPEED
+    pc["speed"] = {
+        "basko": me,
+        "roster": [{"speed": v, "shapers": round(s * 34)} for v, s in speeds],
+        "slower": round(34 * sum(s for v, s in speeds if v < me)),
+        "same": round(34 * sum(s for v, s in speeds if v == me)),
+        "faster": round(34 * sum(s for v, s in speeds if v > me)),
+    }
+    lanes = []
+    for c in sim.side_camps():
+        ln, m = sim.nearest_lane(c["place"])
+        lanes.append({"camp": c["place"], "lane": ln, "terrain_m": m,
+                      "straight_m": terrain.table()["straight"][c["place"]][ln]})
+    avg_m = sum(x["terrain_m"] for x in lanes) / len(lanes)
+    t_walk = avg_m * 34 / me
+    g = KNOBS["grass_fraction_of_travel"]
+    pc["gank_paths"] = {
+        "camp_to_nearest_lane": lanes, "average_m": round(avg_m, 1),
+        "seconds_at_base_speed": round(t_walk, 1),
+        "outrider_saves_s": round(t_walk - t_walk / 1.10, 2),
+        "adventurer_saves_s": round(t_walk - t_walk / (1 + 0.08 * g), 2),
+        "grass_share_used": g,
+    }
+    clog = page_ev["clear"]["log"]
+    walk_s = sum(r.get("walk_s", 0.0) for r in clog[1:]) + page_ev["clear"].get("to_lane_s", 0.0)
+    pc["clear_walking"] = {
+        "walk_s_between_camps_and_to_lane": round(walk_s, 1),
+        "outrider_saves_s_if_always_on": round(walk_s - walk_s / 1.10, 1),
+        "adventurer_saves_s": round(walk_s - walk_s / (1 + 0.08 * g), 1),
+    }
+    # Warden: camps he reaches after 10+ s without being hit
+    quiet = [r for r in clog if r.get("quiet_s", 0) >= 10]
+    pc["warden"] = {"camps": len(clog), "camps_with_shield_up": len(quiet),
+                    "gank": "shield always up (walked in)"}
+    # Ravager: how long fights last (ramp is 10 s)
+    fights = [r["end"] - r["start"] for r in clog]
+    gk = page_ev["ganks"]
+    pc["ravager"] = {
+        "fight_s": [round(x, 1) for x in fights],
+        "average_fight_s": round(sum(fights) / len(fights), 1),
+        "fights_10s_or_longer": sum(1 for x in fights if x >= 10),
+        "gank_fighting_s": {lv: round(KNOBS["gank_window_s"] - x["contact_s"], 2) for lv, x in gk.items()},
+    }
+    pc["reaper"] = {"kill_share": {lv: round(x["kill_share"], 2) for lv, x in gk.items()},
+                    "note": "kills credited only to Basko inside the 5 s window; assists not counted"}
+    prof = itm.profile(base["items"], 0.0)
+    pc["hoplite"] = {}
+    for lv in (1, 3, 6):
+        arm = bk.compute_stats(lv, page["totals"], prof, {}).armor
+        pc["hoplite"][lv] = {"armor": round(arm, 1), "power_from_hoplite": round(0.10 * arm, 1)}
+    near = KNOBS["gank_enemies_near"]
+    pc["brawler"] = {"enemies_near": near,
+                     "armor_and_mr_bonus": {lv: round(sim.scaled(3, 6, lv) * near, 1) for lv in (3, 6)}}
+    return pc
 
 
 def main():
@@ -143,7 +242,8 @@ def main():
     ref = ev.Reference(base)
     out["reference"] = {"what": "empty page, Hunger + 1 Vitality Potion, order QEWQQ",
                         "clear_time_s": round(ref.time, 1), "max_hp_lvl5": ref.max_hp,
-                        "burst_pct": round(100 * ref.burst, 1)}
+                        "gank_dealt_pct": round(100 * ref.dealt, 1),
+                        "gank_trade": round(100 * ref.trade, 1)}
 
     # ---------------------------------------------------------- 3-5. order, page, start
     page = None
@@ -166,6 +266,13 @@ def main():
         log(f"  best start {best['items']} + {best['consumables']}")
         changed = (best["items"] != base["items"] or best["consumables"] != base["consumables"])
         base["items"], base["consumables"] = best["items"], best["consumables"]
+        # and the order again, now with the page and the start
+        cur = dict(base, page=page["totals"], passive=page["passive"])
+        order2, _, _ = ev.best_order(cur, ref)
+        if order2 != base["order"]:
+            log(f"  order on this page: {order2}")
+            changed = True
+            base["order"] = order2
         combos.append((list(base["items"]), list(base["consumables"]), base["order"]))
         if not changed:
             break
@@ -203,18 +310,9 @@ def main():
     pages_all = [pg for pg, _ in all_tried.values()]
     evs = solver.score_pages(base, pages_all, ref, None)
     rescored = sorted([(e["score"], pg, e) for pg, e in zip(pages_all, evs)], key=lambda x: -x[0])
-    page, page_ev = rescored[0][1], rescored[0][2]
-    final_setup = dict(base, page=page["totals"], passive=page["passive"])
-    # the order table is re-scored on the final page, so it shows what was chosen
-    _, _, order_rows = ev.best_order(final_setup, ref)
-    out["order"]["top"] = [(o, round(s, 4)) for s, o, _ in order_rows[:10]]
-    out["order"]["worst"] = [(o, round(s, 4)) for s, o, _ in order_rows[-3:]]
-    out["order"]["best_on_final_page"] = order_rows[0][1]
-    out["balanced"] = {"page": describe_page(page), "totals": page["totals"],
-                       "passive": page["passive"], "eval": ev_summary(page_ev),
-                       "pages_checked": len(all_tried)}
-    # Noise floor: the same top pages with a finer time step. Score changes
-    # smaller than this are within the sim's own rounding.
+    # The top pages are often closer than the sim's own rounding, so the
+    # final pick among the 10 best uses a time step half as long (more
+    # exact). The gap between the two runs is reported as the noise floor.
     old_dt = KNOBS["dt"]
     KNOBS["dt"] = 0.025
     fine = solver.score_pages(base, [pg for _, pg, _ in rescored[:10]], ref, None)
@@ -222,26 +320,60 @@ def main():
     out["noise"] = {"dt_0.05": [round(s, 4) for s, _, _ in rescored[:10]],
                     "dt_0.025": [round(e["score"], 4) for e in fine],
                     "max_abs_diff": round(max(abs(a[0] - b["score"]) for a, b in zip(rescored[:10], fine)), 4)}
+    pick = max(range(len(fine)), key=lambda i: fine[i]["score"])
+    out["noise"]["picked_index_of_top10"] = pick
+    out["noise"]["fine_top10"] = [{"passive": list(pg["passive"]), "totals": pg["totals"],
+                                   "score_dt_0.025": round(e["score"], 4)}
+                                  for (_, pg, _), e in zip(rescored[:10], fine)]
+    rescored.insert(0, rescored.pop(pick))
+    page, page_ev = rescored[0][1], rescored[0][2]
+    final_setup = dict(base, page=page["totals"], passive=page["passive"])
+    # the order table is re-scored on the final page, so it shows what was chosen
+    _, _, order_rows = ev.best_order(final_setup, ref)
+    out["order"]["top"] = [(o, round(s, 4)) for s, o, _ in order_rows[:10]]
+    out["order"]["worst"] = [(o, round(s, 4)) for s, o, _ in order_rows[-3:]]
+    out["order"]["best_on_final_page"] = order_rows[0][1]
+    if order_rows[0][1] != base["order"]:
+        # the finer pick landed on a page that prefers another order: take it
+        log(f"  final page prefers order {order_rows[0][1]} (was {base['order']})")
+        base["order"] = order_rows[0][1]
+        out["order"]["best"] = base["order"]
+        out["order"]["ranks_at"] = {lv: bk.ranks_at(base["order"], lv) for lv in range(1, 7)}
+        final_setup = dict(base, page=page["totals"], passive=page["passive"])
+        page_ev = ev.evaluate(final_setup, ref)
+        out["empty_page"] = ev_summary(ev.evaluate(dict(base, page={}, passive=None), ref))
+    out["balanced"] = {"page": describe_page(page), "totals": page["totals"],
+                       "passive": page["passive"], "eval": ev_summary(page_ev),
+                       "pages_checked": len(all_tried)}
+    out["melee_burst"] = {lv: round(100 * sim.best_melee_burst(final_setup, lv)["pct"], 1)
+                          for lv in KNOBS["gank_levels"]}
     # values at the final page (what each stat is worth)
     vals = solver.marginal_values(base, page["totals"], page["passive"], ref, None)
-    pvals = solver.passive_values(base, page["totals"], ref, None)
+    pvals = solver.passive_values(base, page["totals"], ref, None, page["passive"])
     out["balanced"]["stat_values_per_point"] = {k: round(v, 6) for k, v in vals.items()}
     out["balanced"]["passive_values"] = {k: round(v, 4) for k, v in pvals.items()}
     # runner-ups: best page with each passive (and none), and different stat mixes
-    by_passive = {}
+    # best page for each set of passives met, and best page holding each passive
+    by_set, by_passive = {}, {}
     for sc, pg, e in rescored:
-        by_passive.setdefault(pg["passive"], (sc, pg, e))
-    out["by_passive"] = {str(k): {"score": round(v[0], 4), "totals": v[1]["totals"],
-                                  "eval": ev_summary(v[2])} for k, v in by_passive.items()}
-    out["top_pages"] = [{"score": round(sc, 4), "passive": pg["passive"], "totals": pg["totals"],
+        by_set.setdefault(solver.fmt_passives(pg["passive"]), (sc, pg, e))
+        for p in pg["passive"] or ():
+            by_passive.setdefault(p, (sc, pg, e))
+    out["by_passive_set"] = {k: {"score": round(v[0], 4), "totals": v[1]["totals"],
+                                 "passive": list(v[1]["passive"]), "eval": ev_summary(v[2])}
+                             for k, v in by_set.items()}
+    out["by_passive"] = {k: {"score": round(v[0], 4), "totals": v[1]["totals"],
+                             "passive": list(v[1]["passive"]), "eval": ev_summary(v[2])}
+                         for k, v in by_passive.items()}
+    out["top_pages"] = [{"score": round(sc, 4), "passive": list(pg["passive"]), "totals": pg["totals"],
                          "eval": ev_summary(e)} for sc, pg, e in rescored[:8]]
     draw.draw_page(page, "Basko Hunter - recommended page (balanced)",
                    os.path.join(RESULTS, "basko_page_balanced.png"), page_lines(page, page_ev))
 
     # ---------------------------------------------------------- 6. single metrics
     singles = {}
-    for metric in ("clear", "hp", "burst"):
-        w = {"clear": 0.0, "hp": 0.0, "burst": 0.0}
+    for metric in ("clear", "hp", "gank"):
+        w = {"clear": 0.0, "hp": 0.0, "gank": 0.0}
         w[metric] = 1.0
         log(f"single metric page: {metric}")
         pg, e, tr, _ = solver.optimise(base, ref, weights=w, log=log)
@@ -322,22 +454,39 @@ def main():
     checks["starting_vim"] = sv
     # XP curve and weights: does the top page stay on top among the best 8?
     top8 = [(pg, sc) for sc, pg, _ in rescored[:8]]
+    checks["baseline_ranking_of_top8"] = None   # filled once rank_pages exists
 
     def rank_pages(weights=None):
+        # same fine time step as the final pick, so "nothing moved" can show
+        dt_was = KNOBS["dt"]
+        KNOBS["dt"] = 0.025
         evs = solver.score_pages(base, [pg for pg, _ in top8], ref, weights)
+        KNOBS["dt"] = dt_was
         sc = [(e["score"], i) for i, e in enumerate(evs)]
         sc.sort(key=lambda x: -x[0])
         return [i for _, i in sc]
+
+    checks["baseline_ranking_of_top8"] = rank_pages()
 
     old_xp = list(KNOBS["xp_to_next_level"])
     for f in (0.75, 1.25):
         KNOBS["xp_to_next_level"] = [x * f for x in old_xp]
         checks[f"xp_curve_x{f}"] = {"ranking_of_top8": rank_pages()}
     KNOBS["xp_to_next_level"] = old_xp
-    for name, w in (("clear_x2", {"clear": 2, "hp": 1, "burst": 1}),
-                    ("hp_x2", {"clear": 1, "hp": 2, "burst": 1}),
-                    ("burst_x2", {"clear": 1, "hp": 1, "burst": 2})):
+    for name, w in (("clear_x2", {"clear": 2, "hp": 1, "gank": 1}),
+                    ("hp_x2", {"clear": 1, "hp": 2, "gank": 1}),
+                    ("gank_x2", {"clear": 1, "hp": 1, "gank": 2})):
         checks[f"weights_{name}"] = {"ranking_of_top8": rank_pages(w)}
+    # the gank and map guesses
+    for kname, values in (("gank_reveal_gap_units", (300, 800)), ("gank_reaction_s", (0.25, 1.0)),
+                          ("enemy_ability_dps_ratio", (0.5, 2.0)), ("gank_enemies_near", (1, 3)),
+                          ("grass_fraction_of_travel", (0.0, 0.5))):
+        old_v = KNOBS[kname]
+        for v in values:
+            KNOBS[kname] = v
+            checks[f"{kname}={v}"] = {"ranking_of_top8": rank_pages()}
+        KNOBS[kname] = old_v
+    out["passive_context"] = passive_context(base, page, page_ev, ref)
     out["checks"] = checks
 
     with open(os.path.join(RESULTS, "basko_results.json"), "w", encoding="utf-8", newline="") as f:

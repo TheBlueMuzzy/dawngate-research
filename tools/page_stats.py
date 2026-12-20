@@ -60,7 +60,5 @@ def page_totals(placements, sparks_per_placement):
 
 
 def passive_of(placements):
-    for p in placements:
-        if p.passive:
-            return p.passive
-    return None
+    """The page's passive stones as a sorted tuple (empty = none)."""
+    return tuple(sorted(p.passive for p in placements if p.passive))

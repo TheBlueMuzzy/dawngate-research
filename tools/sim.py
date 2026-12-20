@@ -52,6 +52,16 @@ def creature_level(game_time_s):
     return min(30, 2 + int((game_time_s - 360) // 60))
 
 
+def passive_set(setup):
+    """setup["passive"] may be None, one id, or a list/tuple of ids."""
+    p = setup.get("passive")
+    if not p:
+        return frozenset()
+    if isinstance(p, str):
+        return frozenset([p])
+    return frozenset(p)
+
+
 # ------------------------------------------------------------------ units
 class Enemy:
     def __init__(self, name, max_hp, armor, mr, attack, interval, is_shaper=False,
@@ -69,6 +79,8 @@ class Enemy:
         self.debuff = {}      # name -> (stacks, expires)
         self.dots = []        # [damage per second, ends, kind]
         self.burn_until = -1  # Spirit Burn active until
+        self.stunned_until = -1.0
+        self.move = 0.0       # movement speed (gank target only)
 
     def stacks(self, name, t):
         s = self.debuff.get(name)
@@ -102,7 +114,8 @@ def make_target(level):
 class Engine:
     """Basko's state during fights. `setup` is a dict:
         page      - loadout totals (page_stats.page_totals)
-        passive   - passive stone id or None
+        passive   - the page's passive stones: a list/tuple of ids, one id,
+                    or None (a page may hold several, each at most once)
         items     - list of item names (not consumables)
         consumables - list of consumable names
         order     - ability order for levels 1-5, e.g. 'WQEWW'
@@ -112,7 +125,7 @@ class Engine:
     def __init__(self, setup, level=1, t=0.0, xp=0.0):
         self.setup = setup
         self.page = setup["page"]
-        self.passive = setup.get("passive")
+        self.passives = passive_set(setup)
         self.prof = itm.profile(setup.get("items", []), game_time_s=t)
         self.fx = self.prof["fx"]
         self.underdog_stat = itm.underdog_stat(setup.get("items", []), self.page)
@@ -160,6 +173,14 @@ class Engine:
         self.in_combat = False
         self.out_of_combat_since = 0.0
         self.travel_bonus = 0.0
+        # Gank-only state (None / 0 during the clear):
+        self.gap = None              # distance to the target in units; None = in melee
+        self.enemy_shapers_near = 0  # Brawler counts these
+        self.grass_share = KNOBS["grass_fraction_of_travel"]   # Adventurer
+        self.last_hit_shaper = -99.0  # Berserker: last time he damaged a shaper
+        self.reaper_until = -1.0
+        self.shaper_kills = 0
+        self.enemies = []
         st = self.stats()
         self.hp = st.max_hp
         self.enemies = []
@@ -206,9 +227,9 @@ class Engine:
             pmult *= 1 + fx["enlightenment"]
         if fx.get("juggernaut"):
             tmp["power_per_hp"] = fx["juggernaut"]
-        if self.passive == "hoplite":
+        if "hoplite" in self.passives:
             tmp["power_per_armor"] = 0.10
-        if self.passive == "ravager" and self.combat_since is not None and t - self.last_dealt <= 3.0:
+        if "ravager" in self.passives and self.combat_since is not None and t - self.last_dealt <= 3.0:
             ramp = min(1.0, (t - self.combat_since) / 10.0)
             pf += scaled(7, 26, self.level) * ramp
         if fx.get("rising_hunger") and self.rh_until > t:
@@ -230,10 +251,23 @@ class Engine:
         if fx.get("wellspring"):
             tmp["regen_flat"] = 0  # handled in regen()
         if not self.in_combat:
-            if self.passive == "outrider" and t - self.out_of_combat_since >= KNOBS["outrider_refresh_s"]:
+            if "outrider" in self.passives and t - self.out_of_combat_since >= KNOBS["outrider_refresh_s"]:
                 tmp["move_pct"] = tmp.get("move_pct", 0) + 10
-            if self.passive == "adventurer":
-                tmp["move_pct"] = tmp.get("move_pct", 0) + 8 * KNOBS["grass_fraction_of_travel"]
+            if "adventurer" in self.passives:
+                # +8% in tall grass, spread over the walk as the grass share
+                tmp["move_pct"] = tmp.get("move_pct", 0) + 8 * self.grass_share
+        # Scavenger: +10% speed while a visible nearby enemy shaper is under 40%
+        if "scavenger" in self.passives and any(
+                e.is_shaper and e.hp / e.max_hp < 0.40 for e in self.alive_enemies()):
+            tmp["move_pct"] = tmp.get("move_pct", 0) + 10
+        # Brawler: 3-6 Armor and MR per nearby enemy shaper
+        if "brawler" in self.passives and self.enemy_shapers_near:
+            b = scaled(3, 6, self.level) * self.enemy_shapers_near
+            tmp["armor_flat"] = tmp.get("armor_flat", 0) + b
+            tmp["mr_flat"] = tmp.get("mr_flat", 0) + b
+        # Reaper: +30 Power for 10 s after a kill or assist on a shaper
+        if "reaper" in self.passives and self.reaper_until > t:
+            pf += 30
         tmp["power_flat"] = pf
         tmp["haste_flat"] = hf
         tmp["power_mult"] = pmult
@@ -304,8 +338,16 @@ class Engine:
             self.heal(dmg * ld * (0.33 if aoe else 1.0))
         if procs and tag in ("basic", "ability"):
             self.on_damage(tgt, dmg, kind, tag, st)
+            if tgt.is_shaper:
+                self.last_hit_shaper = t       # Berserker (not from items)
         if tgt.hp <= 0 and tgt.alive and not getattr(tgt, "immortal", False):
             self.kill(tgt)
+        elif tgt.hp <= 0 and tgt.is_shaper and not getattr(tgt, "credited", False):
+            # The gank target is kept alive so damage keeps counting, but the
+            # moment its Health would hit 0 counts as Basko's kill (Reaper).
+            tgt.credited = True
+            self.shaper_kills += 1
+            self.reaper_until = t + 10
         return dmg
 
     def on_damage(self, tgt, dmg, kind, tag, st):
@@ -391,11 +433,11 @@ class Engine:
         if self.fx.get("rising_hunger"):
             self.rh_stacks = min(5, (self.rh_stacks if self.rh_until > self.t else 0) + 1)
             self.rh_until = self.t + 4
-        if self.passive == "duelist":
+        if "duelist" in self.passives:
             tgt.add_stack("duelist", self.t, 4, 3)
             per = scaled(5, 14, self.level) + 0.03 * st.power
             self.hit(tgt, per * tgt.stacks("duelist", self.t), "magic", "item", st=st)
-        if self.passive == "rogue" and tgt.is_shaper and self.rogue_ready and KNOBS["rogue_first_hit"]:
+        if "rogue" in self.passives and tgt.is_shaper and self.rogue_ready and KNOBS["rogue_first_hit"]:
             self.rogue_ready = False
             self.hit(tgt, scaled(12, 75, self.level) + 0.10 * st.power, "magic", "item", st=st)
         self.on_hit(tgt, st, basic_dmg=dmg)
@@ -454,9 +496,15 @@ class Engine:
             if amount > 0:
                 self.shields.append([amount, self.t + bk.W_SHIELD_LIFE, "W"])
 
+    def close_gap(self):
+        """A dash or pull: Basko ends up in melee range (gank chase only)."""
+        if self.gap is not None:
+            self.gap = min(self.gap, bk.ATTACK_RANGE)
+
     def cast_E1(self, st):
         r = self.ranks["E"]
         self.used_ability("E", st)
+        self.close_gap()        # Onslaught steps forward
         self.ready["E"] = self.t + bk.ability_cooldown(bk.E_CD, st)
         self.e2_from = self.t + KNOBS["e_recast_delay_s"]
         self.e2_until = self.t + KNOBS["e_recast_window_s"]
@@ -467,9 +515,11 @@ class Engine:
         r = self.ranks["E"]
         self.used_ability("E", st)
         self.e2_from, self.e2_until = 1e9, -1.0
+        self.close_gap()        # the second cast leaps
         for e in self.alive_enemies():
             self.ability_hit(e, bk.E_DMG[r - 1] + bk.E_RATIO * st.power, "phys", st, aoe=True)
             e.next_swing = max(e.next_swing, self.t + 0.75)   # 0.75 s stun
+            e.stunned_until = self.t + 0.75
 
     def q_empowered(self):
         return self.t - self.last_other_ability <= 3.0
@@ -479,6 +529,7 @@ class Engine:
         emp = self.q_empowered()
         self.used_ability("Q", st)
         self.ready["Q"] = self.t + bk.ability_cooldown(bk.Q_CD, st)
+        self.close_gap()        # Revolt rushes the target
         if emp:
             self.ability_hit(tgt, bk.Q_EMP[r - 1] + bk.Q_EMP_RATIO * st.power, "phys", st, single=True)
             if tgt.alive:
@@ -490,6 +541,7 @@ class Engine:
         r = self.ranks["R"]
         self.used_ability("R", st)
         self.ready["R"] = self.t + bk.ability_cooldown(bk.R_CD[r - 1], st)
+        self.close_gap()        # Uprising pulls Basko to the target
         frac = tgt.hp / tgt.max_hp
         m = min(1.0, max(0.0, (1 - frac) / 0.75))
         lo = bk.R_MIN[r - 1] + bk.R_MIN_RATIO * st.power
@@ -516,6 +568,36 @@ class Engine:
         canE1 = rk["E"] > 0 and t >= self.ready["E"] and self.e2_until < t and aoe_ok
         canE2 = self.e2_from <= t <= self.e2_until and aoe_ok
         canR = rk["R"] > 0 and t >= self.ready["R"] and tgt.is_shaper
+        can_attack = True
+        if self.gap is not None:
+            # Gank chase: each ability needs the target within its range.
+            g = self.gap
+            canQ = canQ and g <= bk.Q_RANGE
+            canW = canW and g <= bk.W_RANGE
+            canE1 = canE1 and g <= bk.E_RANGE
+            canE2 = canE2 and g <= bk.E_RANGE
+            canR = canR and g <= bk.R_RANGE
+            can_attack = g <= bk.ATTACK_RANGE
+            if g > bk.ATTACK_RANGE:
+                # Out of reach: W first (slow, and it empowers Q), then the
+                # first thing that closes the gap. R closes from 1000 if
+                # nothing else can.
+                if canW:
+                    self.cast_W(st)
+                    return True
+                if canE1:
+                    self.cast_E1(st)
+                    return True
+                if canQ:
+                    self.cast_Q(tgt, st)
+                    return True
+                if canE2:
+                    self.cast_E2(st)
+                    return True
+                if canR and g > bk.Q_RANGE and self.ready["Q"] - t > 0.5:
+                    self.cast_R(tgt, st)
+                    return True
+                return False
         if canR and r_policy == "opener":
             self.cast_R(tgt, st)
             return True
@@ -545,7 +627,7 @@ class Engine:
             if min(soon) > 1.0 or not aoe_ok:
                 self.cast_Q(tgt, st)
                 return True
-        if t >= self.attack_ready:
+        if can_attack and t >= self.attack_ready:
             self.basic_attack(tgt, st)
             return True
         return False
@@ -574,9 +656,17 @@ class Engine:
             dmg *= 0.9
         self.take_damage(dmg, st)
 
+    def take_magic(self, raw, st):
+        """Magic damage from an enemy shaper's abilities (gank only)."""
+        mr = max(0.0, st.mr)
+        self.take_damage(raw * 100.0 / (100.0 + mr), st)
+
     def take_damage(self, dmg, st):
         t = self.t
         self.last_taken = t
+        # Berserker: 5% less damage for 2 s after he damages an enemy shaper
+        if "berserker" in self.passives and t - self.last_hit_shaper <= 2.0:
+            dmg *= 0.95
         for s in sorted(self.shields, key=lambda s: s[1]):
             if s[1] <= t or dmg <= 0:
                 continue
@@ -644,7 +734,7 @@ class Engine:
             self.potions -= 1
             self.potion_until = t + 15
         # Warden: shield after 10 s without taking damage
-        if self.passive == "warden" and t - self.last_taken >= 10 and \
+        if "warden" in self.passives and t - self.last_taken >= 10 and \
                 not any(s[2] == "warden" and s[1] > t for s in self.shields):
             self.shields.append([0.07 * mx, 1e9, "warden"])
         # damage over time on enemies
@@ -748,15 +838,33 @@ def _mmss(s):
     return int(m) * 60 + int(sec)
 
 
-def shortest_route(camps, start=FOUNTAIN):
-    """Exact shortest walk from the fountain through every camp once
-    (Held-Karp; straight lines, terrain ignored)."""
+FOUNTAIN_ID = "fountain-mortal"
+
+
+def walk_m(a, b):
+    """Metres walked between two named places (camp place ids,
+    'fountain-mortal', 'lane-top', 'lane-bottom'): around the walls if
+    KNOBS["use_terrain_paths"], else in a straight line."""
+    import terrain
+    key = "terrain" if KNOBS["use_terrain_paths"] else "straight"
+    return terrain.table()[key][a][b]
+
+
+def nearest_lane(place):
+    """(lane id, metres) of the lane middle closest to walk to."""
+    import terrain
+    return min(((ln, walk_m(place, ln)) for ln in terrain.lane_middles()), key=lambda x: x[1])
+
+
+def shortest_route(camps, start=FOUNTAIN_ID):
+    """Exact shortest walk from `start` through every camp once (Held-Karp),
+    and on to the nearest lane if the clear ends there."""
     n = len(camps)
-    pos = [c["pos"] for c in camps]
+    ids = [c["place"] for c in camps]
     INF = float("inf")
     best = {}
     for i in range(n):
-        best[(1 << i, i)] = (math.dist(start, pos[i]), None)
+        best[(1 << i, i)] = (walk_m(start, ids[i]), None)
     for size in range(2, n + 1):
         for mask in range(1 << n):
             if bin(mask).count("1") != size:
@@ -768,12 +876,13 @@ def shortest_route(camps, start=FOUNTAIN):
                 cand = (INF, None)
                 for i in range(n):
                     if prev & (1 << i) and (prev, i) in best:
-                        d = best[(prev, i)][0] + math.dist(pos[i], pos[j])
+                        d = best[(prev, i)][0] + walk_m(ids[i], ids[j])
                         if d < cand[0]:
                             cand = (d, i)
                 best[(mask, j)] = cand
     full = (1 << n) - 1
-    end = min(range(n), key=lambda j: best[(full, j)][0])
+    tail = (lambda j: nearest_lane(ids[j])[1]) if KNOBS["clear_ends_at_lane"] else (lambda j: 0.0)
+    end = min(range(n), key=lambda j: best[(full, j)][0] + tail(j))
     route, mask, j = [], full, end
     while j is not None:
         route.append(j)
@@ -799,8 +908,8 @@ def route_starting_at(place_id):
     camps = side_camps()
     first = next(c for c in camps if c["place"] == place_id)
     rest = [c for c in camps if c is not first]
-    tail, d = shortest_route(rest, start=first["pos"])
-    return [first] + tail, d + math.dist(FOUNTAIN, first["pos"])
+    tail, d = shortest_route(rest, start=first["place"])
+    return [first] + tail, d + walk_m(FOUNTAIN_ID, first["place"])
 
 
 def set_route(r):
@@ -833,16 +942,20 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False):
       copy whether he would die there; if so he recalls first."""
     eng = Engine(setup, level=start_level, t=start_time, xp=start_xp)
     camps = camps_for(setup)
-    pos = FOUNTAIN
+    pos = FOUNTAIN_ID
     first_engage = None
     log = []
     recalls = 0
     min_hp = eng.hp
 
     def go_and_fight(e, here, camp):
-        e.walk(math.dist(here, camp["pos"]))
+        t_walk = e.t
+        e.walk(walk_m(here, camp["place"]))
+        e.leg_walk_s = e.t - t_walk
         if e.t < camp["spawn_s"]:
             e.wait(camp["spawn_s"] - e.t)
+        # seconds since he last took damage (Warden needs 10)
+        e.quiet_s = e.t - e.last_taken
         enemies = []
         for cr in camp["camp"]["creatures"]:
             for _ in range(cr["count"]):
@@ -853,24 +966,25 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False):
     for c in camps:
         if not recall:
             t0, _ = go_and_fight(eng, pos, c)
-            pos = c["pos"]
+            pos = c["place"]
             first_engage = t0 if first_engage is None else first_engage
             min_hp = min(min_hp, eng.hp)
             log.append({"camp": c["place"], "start": t0, "end": eng.t, "hp": eng.hp,
-                        "level": eng.level})
+                        "level": eng.level, "walk_s": eng.leg_walk_s,
+                        "quiet_s": eng.quiet_s})
             continue
         # Would he survive this camp? Try it on a copy first. If not, recall
         # (channel, back at the fountain, heal) and walk out again.
         trial = copy.deepcopy(eng)
         _, ok = go_and_fight(trial, pos, c)
-        if not ok and pos != FOUNTAIN:
+        if not ok and pos != FOUNTAIN_ID:
             eng.wait(KNOBS["recall_channel_s"])
-            pos = FOUNTAIN
+            pos = FOUNTAIN_ID
             eng.wait(KNOBS["fountain_heal_s"])
             eng.hp = eng.stats().max_hp
             recalls += 1
         t0, alive = go_and_fight(eng, pos, c)
-        pos = c["pos"]
+        pos = c["place"]
         if first_engage is None:
             first_engage = t0
         log.append({"camp": c["place"], "start": t0, "end": eng.t, "hp": eng.hp,
@@ -880,8 +994,15 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False):
                     "max_hp": eng._last_max_hp, "level": eng.level, "vim": eng.vim,
                     "end_time": eng.t, "log": log, "kills": eng.kills, "xp": eng.xp,
                     "camps_done": len(log) - 1, "recalls": recalls}
+    # Walk on to the nearest lane, ready to gank.
+    camps_end = eng.t
+    lane, lane_m = nearest_lane(pos)
+    if KNOBS["clear_ends_at_lane"]:
+        eng.walk(lane_m)
     st = eng.stats()
     return {"died": False, "clear_time": eng.t - first_engage,
+            "camps_time": camps_end - first_engage, "to_lane_s": eng.t - camps_end,
+            "lane": lane, "lane_m": lane_m,
             "hp_left": eng.hp if not recall else max(0.0, eng.hp),
             "lowest_hp": min_hp, "max_hp": st.max_hp, "level": eng.level, "vim": eng.vim,
             "end_time": eng.t, "log": log, "kills": eng.kills, "xp": eng.xp,
@@ -901,16 +1022,16 @@ def realistic_clear(setup, **kw):
 
 
 # ---------------------------------------------------------------- the gank
-def run_gank(setup, level, r_policy="finisher"):
-    """Full combo on an average enemy shaper. Basko starts in melee range
-    with everything ready; damage dealt within the window counts."""
+def run_melee_burst(setup, level, r_policy="finisher"):
+    """The plain combo: Basko already in melee range, the target stands
+    still and does not hit back. Only used to show "burst once in range"
+    next to the real gank."""
     eng = Engine(setup, level=level)
     eng.flasks_pending = []        # flasks are for the clear
     tgt = make_target(level)
     eng.enemies = [tgt]
     eng.in_combat = True
-    win = KNOBS["gank_window_s"]
-    end = eng.t + win
+    end = eng.t + KNOBS["gank_window_s"]
     # The target never dies, so burst keeps counting past 0 Health and
     # two strong pages can still be told apart.
     tgt.immortal = True
@@ -920,7 +1041,113 @@ def run_gank(setup, level, r_policy="finisher"):
             "pct": eng.dmg_dealt / tgt.max_hp, "killed": eng.dmg_dealt >= tgt.max_hp}
 
 
-def best_gank(setup, level):
-    """Try R as opener and as finisher; keep the better one."""
-    res = [run_gank(setup, level, p) for p in (("finisher", "opener") if level >= 6 else (None,))]
+def best_melee_burst(setup, level):
+    res = [run_melee_burst(setup, level, p) for p in (("finisher", "opener") if level >= 6 else (None,))]
     return max(res, key=lambda r: r["damage"])
+
+
+def partner_attack(level):
+    """The target's lane partner: the roster's average basic attack at
+    this level (damage and time between attacks)."""
+    rows = gamedata.roster_combat()
+    dmg = sum(r["ad"][0] + r["ad"][1] * (level - 1) for r in rows) / len(rows)
+    interval = sum(r["interval"] / (1 + r["as_growth_pct"] / 100.0 * (level - 1)) for r in rows) / len(rows)
+    return dmg, interval
+
+
+def target_speeds():
+    """The other 34 shapers' movement speeds, as (speed, share of roster)."""
+    rows = gamedata.roster_combat()
+    counts = {}
+    for r in rows:
+        counts[r["move"]] = counts.get(r["move"], 0) + 1
+    return [(v, n / len(rows)) for v, n in sorted(counts.items())]
+
+
+def run_gank(setup, level, target_move, r_policy=None):
+    """A lane gank, as a chase and then a trade (see knobs.py for the timeline).
+
+    Basko comes out of the grass `gank_reveal_gap_units` from the target,
+    walks in at his own speed, and uses each ability once the target is in
+    its range (Q/E/R close the gap; W slows). The target runs straight away
+    after `gank_reaction_s`. The target's lane partner hits Basko for the
+    whole window. Returns damage dealt (share of target Health), Health
+    lost (share of Basko's max), and when he first reached the target."""
+    eng = Engine(setup, level=level)
+    eng.flasks_pending = []
+    tgt = make_target(level)
+    tgt.immortal = True            # damage keeps counting past 0 Health
+    tgt.move = target_move
+    eng.enemies = [tgt]
+    start = eng.t
+    end = start + KNOBS["gank_window_s"]
+    reaction = KNOBS["gank_reaction_s"]
+    dt = KNOBS["dt"]
+    # He walked here: out of combat for a long time (Outrider on, Warden
+    # shield up, Rogue's Sneak Attack ready), no grass in the lane.
+    eng.in_combat = False
+    eng.out_of_combat_since = start - 60
+    eng.last_taken = start - 60
+    eng.grass_share = 0.0
+    eng.gap = float(KNOBS["gank_reveal_gap_units"])
+    near = KNOBS["gank_enemies_near"]
+    eng.enemy_shapers_near = near
+    p_dmg, p_int = partner_attack(level)
+    partner = Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg, interval=p_int, is_shaper=True)
+    partner.next_swing = start + reaction
+    magic_dps = KNOBS["enemy_ability_dps_ratio"] * p_dmg / p_int
+    eng.tick(0.0, eng.stats())     # Warden's shield appears
+    hp0 = eng.hp
+    contact = None
+    while eng.t < end - 1e-9:
+        eng.step(dt, r_policy=r_policy, window_end=end)
+        t = eng.t
+        if contact is None and eng.gap <= bk.ATTACK_RANGE:     # reached him (walk or dash)
+            contact = t - start
+        if not eng.in_combat and (eng.last_dealt >= start or eng.last_taken >= start):
+            eng.in_combat = True   # Outrider's bonus ends here
+        st = eng.stats()
+        # the target runs (not while stunned); W's chain slows it 25%
+        if t - start >= reaction and tgt.stunned_until <= t:
+            chained = eng.w_until >= t and tgt in eng.w_links
+            eng.gap += tgt.move * (1 - (bk.W_SLOW if chained else 0.0)) * dt
+        # Basko walks after it when he is not casting
+        if eng.gap > bk.ATTACK_RANGE and t >= eng.cast_lock:
+            eng.gap = max(bk.ATTACK_RANGE, eng.gap - st.move * dt)
+        if eng.gap > bk.W_BREAK and eng.w_links:
+            eng.w_links = []       # the chain breaks
+        if contact is None and eng.gap <= bk.ATTACK_RANGE:
+            contact = t - start
+        # the lane partner hits back (when more than one enemy is near)
+        if near >= 2 and t - start >= reaction:
+            if t >= partner.next_swing:
+                eng.take_hit(partner, st)
+                partner.next_swing = t + p_int
+            eng.take_magic(magic_dps * dt * (near - 1), st)
+    mx = eng.stats().max_hp
+    lost = max(0.0, hp0 - eng.hp)
+    pct = eng.dmg_dealt / tgt.max_hp
+    return {"damage": eng.dmg_dealt, "target_hp": tgt.max_hp, "pct": pct,
+            "lost": lost, "lost_pct": lost / mx,
+            "net": pct - KNOBS["gank_hp_weight"] * lost / mx,
+            "contact_s": contact if contact is not None else KNOBS["gank_window_s"],
+            "killed": eng.shaper_kills > 0}
+
+
+def best_gank(setup, level):
+    """The gank against every target speed in the roster (weighted by how
+    many shapers have it). At level 6+ R is tried as opener and finisher
+    for each, keeping the better trade. Returns the roster averages."""
+    out = {"pct": 0.0, "lost_pct": 0.0, "net": 0.0, "contact_s": 0.0, "kill_share": 0.0,
+           "by_speed": []}
+    policies = ("finisher", "opener") if level >= 6 else (None,)
+    for v, share in target_speeds():
+        r = max((run_gank(setup, level, v, p) for p in policies), key=lambda r: r["net"])
+        out["by_speed"].append({"speed": v, "share": share, "pct": r["pct"], "lost_pct": r["lost_pct"],
+                                "net": r["net"], "contact_s": r["contact_s"], "killed": r["killed"]})
+        out["pct"] += share * r["pct"]
+        out["lost_pct"] += share * r["lost_pct"]
+        out["net"] += share * r["net"]
+        out["contact_s"] += share * r["contact_s"]
+        out["kill_share"] += share * (1.0 if r["killed"] else 0.0)
+    return out

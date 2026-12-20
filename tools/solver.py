@@ -12,8 +12,10 @@ Step 2 - best page for those values (exact).
     * one 0/1 switch per placement (stone, colour version, turn, spot)
     * each of the 64 quarters is covered at most once
     * each stone is used at most as many times as owned
-    * at most one passive stone (we solve once with none and once with
-      each passive forced in, so every passive is tried)
+    * any number of passive stones, each at most once (Muzzy's answer,
+      checked in the game, 2026-12-19). A passive is worth its measured
+      bonus. Besides the free solve we also solve with no passive allowed
+      and with each passive forced in, so every passive gets a page.
     * a placement is worth its stone's stats + the best spark in each socket
   The HiGHS solver (scipy) proves the answer is the true best for the
   values - no guessing.
@@ -78,16 +80,20 @@ class PageProblem:
         v_pass = np.array([passive_bonus.get(pid, 0.0) for pid in self.passive_ids])
         return self.S @ v_stat + self.C @ v_sock + self.P @ v_pass
 
-    def solve_indices(self, stat_values, passive_bonus, passive=None):
+    def solve_indices(self, stat_values, passive_bonus, mode="free"):
         """Best page for these values, as placement numbers.
-        passive=None -> no passive stone; 'rogue' -> exactly one Rogue."""
+        mode "free"  -> any passives that pay for their space (each once)
+             "none"  -> no passive stone
+             "rogue" -> Rogue forced in, other passives free."""
         vals = self.placement_values(stat_values, passive_bonus)
-        ub = np.array([0.0 if (p.passive and p.passive != passive) else 1.0
+        ub = np.array([0.0 if (p.passive and mode == "none") else 1.0
                        for p in self.placements])
         cons = [LinearConstraint(self.A_quarter, 0, 1),
-                LinearConstraint(self.A_owned, 0, self.owned_cap)]
-        if passive:
-            row = np.array([1.0 if p.passive == passive else 0.0 for p in self.placements])
+                LinearConstraint(self.A_owned, 0, self.owned_cap),
+                # each passive stone at most once
+                LinearConstraint(self.P.T, 0, 1)]
+        if mode not in ("free", "none"):
+            row = np.array([1.0 if p.passive == mode else 0.0 for p in self.placements])
             cons.append(LinearConstraint(row[None, :], 1, 1))
         # tiny cost per stone: when two pages are worth the same, take the
         # one with fewer stones
@@ -156,11 +162,23 @@ def marginal_values(base_setup, totals, passive, ref, weights, stats=None):
     return vals
 
 
-def passive_values(base_setup, totals, ref, weights):
-    """Score with each passive minus score without (same stat totals)."""
-    pids = [None] + list(gamedata.passive_stones())
-    scores = pmap(_score_only, [(base_setup, totals, p, ref, weights) for p in pids])
-    return {p: s - scores[0] for p, s in zip(pids[1:], scores[1:])}
+def passive_values(base_setup, totals, ref, weights, current=()):
+    """What each passive adds on top of the page's current passives (same
+    stat totals): with it minus without it. For a passive already on the
+    page, that is the loss from taking it off."""
+    current = tuple(sorted(current or ()))
+    pids = sorted(gamedata.passive_stones())
+    sets = [current]
+    for p in pids:
+        if p in current:
+            sets.append(tuple(x for x in current if x != p))
+        else:
+            sets.append(tuple(sorted(current + (p,))))
+    scores = pmap(_score_only, [(base_setup, totals, s, ref, weights) for s in sets])
+    out = {}
+    for p, s in zip(pids, scores[1:]):
+        out[p] = (scores[0] - s) if p in current else (s - scores[0])
+    return out
 
 
 # ------------------------------------------------------------ steps 2-4
@@ -182,13 +200,13 @@ def iterate(prob, base_setup, ref, weights, start_totals, start_passive, tried,
             max_iter=8, log=print):
     """Step 3: values -> exact pages (no passive + each passive) -> best
     page -> new values, until the page stops changing."""
-    totals, passive = dict(start_totals or {}), start_passive
+    totals, passive = dict(start_totals or {}), tuple(start_passive or ())
     history, last_sig, best_so_far, stale = [], None, -1e9, 0
     seen_vals, seen_pvals = [], []
-    pids = [None] + list(gamedata.passive_stones())
+    pids = ["free", "none"] + sorted(gamedata.passive_stones())
     for it in range(max_iter):
         seen_vals.append(marginal_values(base_setup, totals, passive, ref, weights))
-        seen_pvals.append(passive_values(base_setup, totals, ref, weights))
+        seen_pvals.append(passive_values(base_setup, totals, ref, weights, passive))
         # Solve with the AVERAGE of every round's measured values: values
         # measured on one page alone can overshoot and make the solver swap
         # between two pages; the running average settles.
@@ -203,7 +221,7 @@ def iterate(prob, base_setup, ref, weights, start_totals, start_passive, tried,
                         "score": best_ev["score"], "passive": best_page["passive"],
                         "totals": best_page["totals"]})
         log(f"   iteration {it + 1}: score {best_ev['score']:.4f} "
-            f"passive={best_page['passive']} {fmt_totals(best_page['totals'])}")
+            f"passive={fmt_passives(best_page['passive'])} {fmt_totals(best_page['totals'])}")
         if sig == last_sig:
             break                       # the page stopped changing
         if best_ev["score"] > best_so_far + 1e-6:
@@ -221,7 +239,7 @@ def explore(prob, base_setup, ref, weights, vals, pvals, tried, n=40, seed=1):
     """Step 4: nudge every value by a random factor and solve the exact page
     for each nudge, with no passive and with the passives worth most."""
     rng = np.random.default_rng(seed)
-    useful = [None] + [p for p, v in sorted(pvals.items(), key=lambda kv: -kv[1]) if v > 0][:5]
+    useful = ["free", "none"] + [p for p, v in sorted(pvals.items(), key=lambda kv: -kv[1]) if v > 0][:4]
     jobs = []
     for _ in range(n):
         nudged = {k: v * float(np.exp(rng.normal(0, 0.7))) for k, v in vals.items()}
@@ -239,7 +257,7 @@ def optimise(base_setup, ref, weights=None, rounds=5, log=print, seed=1):
     (best page, its evaluation, every page tried, history)."""
     prob = problem()
     tried, history = {}, []
-    start, passive = {}, None
+    start, passive = {}, ()
     best_score = -1e9
     for r in range(rounds):
         log(f"  round {r + 1}: value iteration")
@@ -248,7 +266,7 @@ def optimise(base_setup, ref, weights=None, rounds=5, log=print, seed=1):
         log(f"  round {r + 1}: exploration")
         explore(prob, base_setup, ref, weights, vals, pvals, tried, seed=seed + r)
         page, ev = max(tried.values(), key=lambda pe: pe[1]["score"])
-        log(f"  best so far {ev['score']:.4f} passive={page['passive']} "
+        log(f"  best so far {ev['score']:.4f} passive={fmt_passives(page['passive'])} "
             f"{fmt_totals(page['totals'])} ({len(tried)} pages checked)")
         if ev["score"] <= best_score + 1e-6:
             break
@@ -260,7 +278,11 @@ def optimise(base_setup, ref, weights=None, rounds=5, log=print, seed=1):
 
 def signature(page):
     t = page["totals"]
-    return (page["passive"],) + tuple(sorted((k, round(v, 3)) for k, v in t.items() if abs(v) > 1e-9))
+    return (tuple(page["passive"] or ()),) + tuple(sorted((k, round(v, 3)) for k, v in t.items() if abs(v) > 1e-9))
+
+
+def fmt_passives(p):
+    return "+".join(p) if p else "none"
 
 
 def fmt_totals(t):

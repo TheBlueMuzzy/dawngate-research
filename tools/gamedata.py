@@ -111,6 +111,42 @@ def roster_average():
     return {k: (v[0] / n, v[1] / n) for k, v in tot.items()}, n
 
 
+def _num(v):
+    """'3% attack speed' -> 3.0; numbers pass through; None -> 0."""
+    if v is None:
+        return 0.0
+    if isinstance(v, (int, float)):
+        return float(v)
+    import re
+    m = re.search(r"[-+]?\d+(\.\d+)?", str(v))
+    return float(m.group()) if m else 0.0
+
+
+@lru_cache(None)
+def roster_combat():
+    """Every shaper except Basko: movement speed and basic attack numbers
+    (both file formats). Used for the chase and for the enemy hitting back
+    in a gank."""
+    out = []
+    for s in shapers():
+        if s["name"] == "Basko":
+            continue
+        bs = s["base_stats"]
+        ms = _stat_line(bs, "movement_speed", "Movement Speed")
+        ad = _stat_line(bs, "basic_attack_damage", "Basic attack damage")
+        if "base_attack_time_seconds" in bs:
+            interval = bs["base_attack_time_seconds"]
+            growth = _num(bs.get("attack_speed_growth_pct_per_level"))
+        else:
+            interval = bs["Attack interval (s)"]["base"]
+            growth = _num(bs["Attacks per second"]["per_level"])
+        out.append({"name": s["name"],
+                    "move": ms["base"] if isinstance(ms, dict) else ms,
+                    "ad": (ad["base"], ad["per_level"] or 0.0),
+                    "interval": interval, "as_growth_pct": growth})
+    return out
+
+
 @lru_cache(None)
 def jungle():
     return _load("jungle.json")
