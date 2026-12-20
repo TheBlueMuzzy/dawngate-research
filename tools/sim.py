@@ -212,12 +212,15 @@ class Engine:
         pf = pm = hf = 0.0
         pmult = hmult = mmult = 1.0
         # kill-stacking items
+        # Stacks count kills since the item was bought (soul_kills0, set when it
+        # is bought mid-game in second_loop.set_items; 0 = owned all along).
+        kills = max(0, self.kills - getattr(self, "soul_kills0", 0))
         if fx.get("soul_collector"):
-            st = min(30, self.kills)
+            st = min(30, kills)
             tmp["hp_flat_perm"] = 4 * st
             tmp["power_perm"] = 0.5 * st
         if fx.get("soul_master"):
-            extra = max(0, self.kills - (30 if fx.get("soul_collector") else 0))
+            extra = max(0, kills - (30 if fx.get("soul_collector") else 0))
             # stack i gives 3 x (1 - 0.005 i) Health: sum over the first k
             k = min(extra, 200)
             tmp["hp_flat_perm"] = tmp.get("hp_flat_perm", 0) + 3 * (k - 0.0025 * k * (k - 1))

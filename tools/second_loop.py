@@ -76,9 +76,13 @@ def shop(owned, target, vim):
 
 
 def set_items(eng, names):
+    had_soul = eng.fx.get("soul_collector")
     eng.setup = dict(eng.setup, items=list(names))
     eng.prof = itm.profile(list(names), game_time_s=eng.t)
     eng.fx = eng.prof["fx"]
+    # Soul Collector (Might, Decay) only counts kills made after it is bought.
+    if eng.fx.get("soul_collector") and not had_soul:
+        eng.soul_kills0 = eng.kills
     eng.underdog_stat = itm.underdog_stat(list(names), eng.page)
 
 
