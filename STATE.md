@@ -1,12 +1,14 @@
 # STATE — Dawngate research
 
+## ▶ RESUME HERE (2026-12-20): Muzzy has NOTES on the jungle guide artifact — ask for them first, then edit guide/index.html (and tools/guide_data.py for data), copy guide/ to the scratchpad, republish to the same slug.
+
 ## Jungle guide page (2026-12-20) — what Muzzy wants now
 - Muzzy: "I don't want to dev the second loop. all I want to do is get a graphic of the map, then i can select a shaper, and it shows me the first jungle path, and the loadout, and the build path, including which spells to take, and order of unlocking and maxing abilities."
 - Built: guide/ (index.html + data.json from tools/guide_data.py + map.png). Artifact "Dawngate jungle guide" https://claude.ai/artifact/DnRmFNLzWVg1sd5vkXV6XD (slug 678564ed-2f59-46dd-8bf2-4a9add55b3ec). Publish from a scratchpad copy (publish_files can't read the dev folder).
 - Picks: Basko Warden page, Petrus Ravager, Salous Warden (ties noted). Spells (Muzzy 2026-12-20): Vanquish 1, Blink 10, Blitz or Wither 20 (only Vanquish simulated). Artifact version 1797746875-3081. Items = game's suggested build. Max order after level 5 = sim rule (untested).
 
 
-## ▶ RESUME HERE (2026-12-19, late) — the 3 Loadouts: COMPLETE (Muzzy built all 3, Adventurer swapped to Power sparks)
+## (done) the 3 Loadouts: COMPLETE (Muzzy built all 3, Adventurer swapped to Power sparks)
 - `python tools/three_loadouts.py` (`--score` reuses results/three_loadouts_candidates.pkl). Solver per passive per shaper (passive required, top 8 each), pooled, every page scored for all 3 shapers: early (3 steps) + mid8 duel; winner = best average (early+mid)/2. Table in results/three_loadouts.log, numbers in results/three_loadouts.json.
 - **Warden** (results/loadout_warden.png): Warden + 2 Draining (Power sparks) + green Health square. Totals Health 34.5, LD 4, Power 4.4. Avg e+mid .241. Ties: all 13 Warden pages .197-.241; Armor versions (Armor 10, LD 4, Power 3.2) .239 and his page 4 .235.
 - **Ravager** (results/loadout_ravager.png): Ravager + 2 Draining + Health square + 2 Health triangles. Totals Armor 3, Health 35.8, LD 4, Power 4.8. Avg .236; all 25 pages .217-.236 (ties); his page 2 last (.217). One half-cell left empty.
