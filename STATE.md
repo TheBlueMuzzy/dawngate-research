@@ -1,28 +1,47 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-19)
-- Goal (Muzzy): find the best Loadout pages and item builds for jungle (Hunter) shapers.
-- Data gathered (patch 37.1, the final one): 35 shapers, 92 items, jungle and map, loadout rules, sparks.
-- Stones: `data/stones_final.json` = 38 stat stones (70 counting colour versions), read from Muzzy's screenshots of the OpenDawngate client. 11 passives are in `data/spirit_stones.json`, all with exact shapes.
-- Check images (drawn from the data): `images/loadout/check_all_stones_every_colour.png`, `check_triangles_rebuilt.png`.
-- Muzzy has the game installed (B:\Dawngate, OpenDawngate launcher) and an account. Ask him for in-game screenshots when data is missing; it's faster than the web.
-- The game's own data files are EA "DBPF" compressed packages. Unpacking them was judged a long side project and set aside.
+## ▶ RESUME HERE (2026-12-19, end of session)
+**Next thing Muzzy wants:** "compare a few pages against each other". He'll send in-game screenshots of loadout pages.
+- **How:**
+  1. Decode each screenshot. Stones and turns come from the shapes; sparks from the icons: shield = Armor, sword = Power, clock = CDR (Celerity).
+  2. Check the decode against his "Loadout Statistics" totals.
+  3. Rebuild each page with `build_page()` in tools/muzzy_page_compare.py (see how his pages were done there).
+  4. Score them with tools/late_game.py: early sim + late duels, 3-step average. Mark ties (≈).
+  5. Report a side-by-side table with clear, Health left, gank dealt/lost, and early, late and early+late scores.
+- **Goal (Muzzy):** the best Loadout pages and item builds for jungle (Hunter) shapers. Basko is the test case.
+- **His rules:** no internet for ideas; "analyze everything and determine it yourself" (2026-12-19). Data gathering is done.
+
+## Where things stand
+- Data (patch 37.1, final): 35 shapers, 92 items, jungle + map, loadout rules, 15 sparks.
+- Stones: data/stones_final.json (38 stat stones, 70 colour versions) plus 11 passives in data/spirit_stones.json, all exact shapes, confirmed by Muzzy.
+- Muzzy's in-game rules: several passives allowed if they fit. Every socket MUST hold a spark, or the stone gives nothing. No other spark limit.
+- Tools (tools/, Python, 13 tests in tools/tests):
+  - solver (ILP + sim, objective "early" or "early_late")
+  - sim: clear around terrain walls, chase gank, Hunter bonuses
+  - item search
+  - late_game duels (levels 11/16, even/tank enemy)
+  - compare scripts
+  - Run: `python tools/run_all.py` (or `--quick`). Knobs not in the data are in tools/knobs.py.
+- **Basko results (current answer):**
+  - **Page:** Warden (turn 3 at 0,0; 7 Armor sparks) + 2× Draining (turn 1 at 0,1 and 2,1; Power, Power, Armor in the any socket, Power) + top-right cell (3,0) = a green Armor square with a Power spark (or a red Health square with an Armor spark; a tie). Totals: Armor 10.6, LD 4, Power 2.8. Picture: results/basko_page_main_top4.png.
+  - **Why:** best on early + late (equal weight). 4× Draining is best on early only.
+  - **Order:** Q E W Q Q, R at 6.
+  - **Items:** start Hunger + 1 potion; first back Life + Might; core Destruction + Decay; full Destruction, Divinity, Justice, Resonance, Dominance, Judgement.
+- **Findings Muzzy has seen:**
+  - Lifedrain beats Armor and Haste early. Without Lifedrain, Basko must pull camps one creature at a time (about +25 s).
+  - CDR sparks are nearly worthless.
+  - "Few stats, driven up" is NOT supported (stats add up).
+  - "Armor lasts, early Power falls off" IS supported per point.
+- Reports: results/basko_hunter.md, compare_haste_armor.md, muzzy_page_compare.md, muzzy_page_v2_and_late_game.md.
+- Muzzy's screenshots: images/loadout/muzzy/.
 
 ## Ask Muzzy (open)
-1. Do the stone drawings match the game? The every-colour image now shows all 70 stat stones and all 11 passives in one picture. Muzzy had noticed 9 passives missing from the earlier version.
-2. Should the Hunter work start with all 35 shapers ranked (Claude's pick), or only the ones he plays?
+1. Early vs late weighting. Claude's pick: equal.
+2. Which shaper after Basko. Claude's pick: his next favourite jungler.
 
-## Next
-- Once he answers: plan the loadout solver (fit stones on the 4 × 4 page with 64 quarter-cell triangles, turning but never flipping, then fill sockets with sparks), plus Hunter build scoring.
-- Optional: names for the 12 unnamed stones that have two stats, or a % bonus (hover them in game).
-
-## Update 2026-12-19 19:45: Basko v2 done
-- results/basko_hunter.md. Recommended page: Warden passive + 2× Draining + a blue Power square (Armor 9, Lifedrain 4%, Power 3.2). Near-tie: v1's 4× Draining (Lifedrain 8%, Power 6.4).
-- Order: Q E W Q Q, R at 6. Build: start Hunger + 1 potion; first back Life + Might; core Destruction + Decay; full Destruction, Divinity, Justice, Resonance, Dominance, Judgement.
-- Shown to Muzzy; waiting for his in-game test of both pages. The "in flight" notes above are done.
-- Gaps: where the tall grass is (knob 25%), the target doesn't use abilities, no allies or assists. Knobs not in the data are in tools/knobs.py.
-
-## Update 2026-12-19 20:20: early + late
-- Muzzy's claims were tested (results/muzzy_page_v2_and_late_game.md). "Few stats, driven up" is not supported (stats add up). "Armor lasts, Power falls off" is supported per point.
-- Early + late (equal weight) best: a tie between the solver's #5 and "main top 4". Main top 4 is the Warden page he built with ONE cell changed: the top-right becomes a green Armor square with a Power spark (Armor 10.6, Lifedrain 4, Power 2.8). Recommended to him as the final Basko page.
-- Open: his early/late weighting (Claude's pick: equal), and the next shaper after Basko.
+## Gaps
+- Where the tall grass is (knob 25%).
+- The gank target doesn't use abilities; no allies or assists.
+- Late game is one duel model.
+- Starting vim, XP curve and income are assumed knobs.
+- The game data files (B:\Dawngate, EA DBPF packages) are not unpacked.
