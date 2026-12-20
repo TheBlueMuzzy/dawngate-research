@@ -1,0 +1,52 @@
+[
+ [
+  "improved brawler+warden",
+  {
+   "HealthRegen_per5": 2.8,
+   "CDR_pct": 0.8,
+   "Armor": 14.3
+  },
+  [
+   "brawler",
+   "warden"
+  ]
+ ],
+ [
+  "improved adventurer+hoplite",
+  {
+   "HealthRegen_per5": 2.4,
+   "Armor": 13.6,
+   "Power": 1.2000000000000002
+  },
+  [
+   "adventurer",
+   "hoplite"
+  ]
+ ],
+ [
+  "improved adventurer+ravager",
+  {
+   "Lifedrain_pct": 2.0,
+   "Power": 3.5999999999999996,
+   "Armor": 6.0,
+   "HealthRegen_per5": 1.4
+  },
+  [
+   "adventurer",
+   "ravager"
+  ]
+ ],
+ [
+  "improved ravager+hoplite",
+  {
+   "Lifedrain_pct": 2.0,
+   "Power": 3.5999999999999996,
+   "Armor": 7.8,
+   "Health": 11.0
+  },
+  [
+   "hoplite",
+   "ravager"
+  ]
+ ]
+]

@@ -1,6 +1,11 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-19, end of session)
+## ▶ RESUME HERE (2026-12-19, six saved pages compared)
+- Muzzy's 6 saved pages (BrawlerWardenHaste, AdventurerHoplite Armor, Lifesteal, Warden AR/Pwr/Drain, RavHop, AdvRav) scored for Basko from their in-game totals: `python tools/compare_six_pages.py` → results/six_pages.json. Improved versions keeping each passive pair: tools/six_pages_improve.py → results/six_pages_extra.json.
+- Ranking (combined early+late): Warden page 4 ≈ recommended (tie) > Lifesteal 3 > RavHop 5 > Brawler/Warden 1 > Adv/Hop 2 ≈ AdvRav 6. The pages with no Lifedrain are about 0.1 worse early: clear +20–30 s, about 300 less Health left.
+- Petrus / Salous: the sim models Basko's kit only. Their ranking was reasoned from their kits, NOT simulated. Next step if Muzzy wants it: a kit model per shaper (sim.py is Basko-specific).
+
+## Earlier resume notes (2026-12-19)
 **Next thing Muzzy wants:** "compare a few pages against each other". He'll send in-game screenshots of loadout pages.
 - **How:**
   1. Decode each screenshot. Stones and turns come from the shapes; sparks from the icons: shield = Armor, sword = Power, clock = CDR (Celerity).
