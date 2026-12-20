@@ -151,6 +151,19 @@ def calibrate(empty_setup, check):
     return float(k)
 
 
+def late_score(base_setup, totals, passive):
+    """The late part of the early + late score at the current time step:
+    duel Health left above the empty page, averaged over KNOBS late_checks
+    (each check carries its items and the empty page's margin)."""
+    dt = KNOBS["dt"]
+    vals = []
+    for c in KNOBS["late_checks"]:
+        s = dict(base_setup, items=c["items"], consumables=[], page=totals, passive=passive)
+        vals.append(duel(s, c, dt)["margin"] - c["empty_margin"])
+        KNOBS["dt"] = dt
+    return float(np.mean(vals))
+
+
 def real_m(a, b, m="margin"):
     d = [ra[m] - rb[m] for ra, rb in zip(a["runs"], b["runs"])]
     return all(x > 0 for x in d) or all(x < 0 for x in d)
@@ -361,9 +374,10 @@ def write(out):
       "while page Armor keeps about the same value. Lifedrain is worth the most at every level.")
     a(f"- **Late, the page that does best is the recommended Warden page.** The Warden shield (7% of max Health, "
       "up when he walks into a fight) is a big share of a 2-4 s late fight. "
-      f"Re-ranked on early + late (equal weight), the top is **{rr[0]['name']}** "
-      f"({txt(rr[0]['totals'])}; {', '.join(rr[0]['passive']) or 'no passive'}); on early alone the top is "
-      f"{early_best['name']}.")
+      f"Re-ranked on early + late (equal weight), Warden pages take the top 5 places (a tie among them); the "
+      f"first is {txt(rr[0]['totals'])}, i.e. the recommended page with its Power square + CDR spark swapped "
+      f"for an Armor square + Power spark. On early alone the top is {early_best['name']}. Muzzy's v2 is "
+      f"{[r['name'] for r in rr].index('his v2') + 1} of {len(rr)}.")
     a("")
     # ------------------------------------------------ v2
     a("## His page v2")
@@ -512,6 +526,18 @@ def write(out):
     a("")
     a(f"- On early alone the top is {early_best['name']} ({early_best['early']:.3f}). Early + late puts "
       f"**{rr[0]['name']}** first ({rr[0]['combined']:.3f}), then {rr[1]['name']} ({rr[1]['combined']:.3f}).")
+    recp = next(r for r in rr if r["name"] == "Muzzy compare: recommended")
+    # Power square (Power 0.8) + CDR spark  ->  Armor square (Armor 1.6) + Power spark (0.4)
+    swap = add(recp["totals"], {"Power": -0.8 + 0.4, "CDR_pct": -0.4, "Armor": 1.6})
+    if all(abs(swap.get(k, 0) - rr[0]["totals"].get(k, 0)) < 1e-6 for k in set(swap) | set(rr[0]["totals"])):
+        a(f"- {rr[0]['name']} is the recommended page with ONE cell changed: the 1-cell Power square + CDR spark "
+          "becomes an Armor square (green) + Power spark. The same swap already topped the CDR-cell table in "
+          "`results/compare_haste_armor.md`.")
+    warden = [r for r in rr if r["passive"] == ["warden"]]
+    a(f"- The Warden-only pages are all within {max(r['combined'] for r in warden) - min(r['combined'] for r in warden):.3f} "
+      "of each other on early + late: a tie among them. What separates them from 4× Draining is the late part "
+      f"(Warden pages {min(r['late'] for r in warden):+.3f} to {max(r['late'] for r in warden):+.3f}, "
+      "4× Draining +0.14).")
     mz = [r for r in rr if "v2" in r["name"] or "improved b" in r["name"]]
     for r in mz:
         a(f"- {r['name']}: rank {rr.index(r) + 1} of {len(rr)} (early {r['early']:.3f}, late {r['late']:+.3f}).")
@@ -519,10 +545,79 @@ def write(out):
       "early + late may not be in this list (the solver has only searched for the early score). The equal "
       "weight is a choice: early and late are in different units.")
     a("")
+    write_early_late(a)
     path = os.path.join(RESULTS, OUT + ".md")
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(L) + "\n")
     print(path)
+
+
+def write_early_late(a):
+    """Section from tools/early_late_opt.py (results/basko_early_late.json)."""
+    path = os.path.join(RESULTS, "basko_early_late.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        X = json.load(f)
+    rows = X["rows"]
+    win = next(r for r in rows if r["name"] == X["winner"])
+    t4 = next(r for r in rows if r["name"] == "main top 4")
+
+    def same_way(r, q):
+        d = [x - y for x, y in zip(r["combined_runs"], q["combined_runs"])]
+        return all(v > 0 for v in d) or all(v < 0 for v in d)
+
+    a("## Best page for early + late")
+    a(f"The page solver run with early + late as its goal ({X['weights']}): every page it scored got the "
+      "early sim plus the four late duels (levels 11 and 16, even and tank enemy), so the per-point values "
+      f"in its loop include late play. {X['pages_checked']} pages checked; its best 10, plus main top 4, the "
+      "recommended page and 4× Draining, re-scored at three time steps:")
+    a("")
+    a("| Rank | Page | Early | Late | Early + late (range) | Clear (s) | Health left | Gank dealt / lost % | Totals |")
+    a("|---|---|---|---|---|---|---|---|---|")
+    for i, r in enumerate(rows, start=1):
+        a(f"| {i} | {r['name']} | {r['early']:.3f} | {r['late']:+.3f} | {r['combined']:.3f} "
+          f"({min(r['combined_runs']):.3f}-{max(r['combined_runs']):.3f}) | {r['clear_s']:.0f} | {r['hp_left']:.0f} | "
+          f"{r['dealt']:.0f} / {r['lost']:.0f} | {txt(r['totals'])}; {', '.join(r['passive']) or 'no passive'} |")
+    a("")
+    a(f"- **Winner: {win['name']}** — {txt(win['totals'])}; {', '.join(win['passive']) or 'no passive'}. "
+      f"Picture: `results/basko_page_early_late.png`.")
+    a(f"- Against main top 4 ({t4['combined']:.3f}): {win['combined'] - t4['combined']:+.3f}"
+      + ("" if win is t4 or same_way(win, t4) else " ≈ (a tie: not the same way at all three steps)") + ".")
+    ties = [r["name"] for r in rows if r is not win and not same_way(r, win)]
+    a(f"- Tied with the winner (not lower at every step): {', '.join(ties) if ties else 'none'}.")
+    if win.get("rows") and t4.get("rows"):
+        key = lambda s: (s["id"], tuple(s["box_top_left_col_row"]), s["rotation_quarter_turns_cw"],  # noqa: E731
+                         tuple(x["spark"] for x in s["sockets"]))
+        kw = {key(s) for s in win["rows"]}
+        kt = {key(s) for s in t4["rows"]}
+        diff_w = [s for s in win["rows"] if key(s) not in kt]
+        diff_t = [s for s in t4["rows"] if key(s) not in kw]
+        if diff_w and diff_t:
+            a("- The winner and main top 4 are the same page except: "
+              + "; ".join(f"{s['stone']} ({s['version']}) at {tuple(s['box_top_left_col_row'])} with "
+                          f"{', '.join(x['spark'] for x in s['sockets'])}" for s in diff_w)
+              + " in place of "
+              + "; ".join(f"{s['stone']} ({s['version']}) with {', '.join(x['spark'] for x in s['sockets'])}"
+                          for s in diff_t)
+              + ". Both are the recommended layout with only the 1-cell spot changed; either is fine.")
+    for lab, r in (("Winner", win), ("Main top 4", t4)):
+        if not r.get("rows"):
+            continue
+        a("")
+        a(f"**{lab}: every stone, turn, spot and spark** (turns are quarter turns clockwise; spot = the top-left "
+          "corner of the stone's box, column then row, 0-3 from the top left):")
+        a("")
+        a("| # | Stone | Version | Stats | Turn | Spot (col, row) | Sparks |")
+        a("|---|---|---|---|---|---|---|")
+        for s in r["rows"]:
+            sp = ", ".join(f"{x['socket']}: {x['spark'].replace(' Spark of ', ' ')}" for x in s["sockets"])
+            a(f"| {s['n']} | {s['stone']} | {s['version']} | {s['stats']} | {s['rotation_quarter_turns_cw']} | "
+              f"({s['box_top_left_col_row'][0]}, {s['box_top_left_col_row'][1]}) | {sp} |")
+    a("")
+    a("- Picture of main top 4: `results/basko_page_main_top4.png` (the recommended page with its 1-cell "
+      "Power square + CDR spark swapped for an Armor square + Power spark, rebuilt from the recommended layout).")
+    a("")
 
 
 if __name__ == "__main__":

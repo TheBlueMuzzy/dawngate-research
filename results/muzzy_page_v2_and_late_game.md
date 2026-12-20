@@ -6,7 +6,7 @@ Made by `tools/late_game.py`. Every number is the average of three time steps (0
 - His v2 page rebuilds legally with exactly the in-game totals (Armor 6.7, Lifedrain % 2, Power 4.4; Hoplite + Ravager). Early it ties with improved b: 0.366 vs 0.370 (-0.004).
 - **"Few stats, driven up": not supported.** In the sim stats simply add up: 6 Armor sparks + 6 Power sparks score the same as half of 12 Armor + half of 12 Power (the cross term is about 0). Returns per point stay flat or shrink a little as a stat grows; nothing rewards piling into one stat.
 - **"Armor stays good, early Power falls off": supported, for a page's few points.** Per point, page Power is worth a lot at level 3 and almost nothing at 16 (items bring 250 Power, so 0.4 more is noise), while page Armor keeps about the same value. Lifedrain is worth the most at every level.
-- **Late, the page that does best is the recommended Warden page.** The Warden shield (7% of max Health, up when he walks into a fight) is a big share of a 2-4 s late fight. Re-ranked on early + late (equal weight), the top is **main top 4** (Armor 10.6, Lifedrain % 4, Power 2.8; warden); on early alone the top is Muzzy compare: 4x Draining, any sockets Power.
+- **Late, the page that does best is the recommended Warden page.** The Warden shield (7% of max Health, up when he walks into a fight) is a big share of a 2-4 s late fight. Re-ranked on early + late (equal weight), Warden pages take the top 5 places (a tie among them); the first is Armor 10.6, Lifedrain % 4, Power 2.8, i.e. the recommended page with its Power square + CDR spark swapped for an Armor square + Power spark. On early alone the top is Muzzy compare: 4x Draining, any sockets Power. Muzzy's v2 is 11 of 26.
 
 ## His page v2
 - Read from `images/loadout/muzzy/muzzy_page_hoplite_ravager_v2.png`: Armor wedge (red, 2.4) top left; Armor square (red, 1.3) top right; Hoplite turned, down the middle column; Ravager down the left; Draining L in the bottom right. Red sockets hold Armor sparks (3), every other socket Power (11).
@@ -122,7 +122,53 @@ New knob `early_late_weights` = {'early': 1.0, 'late': 1.0} (equal by default). 
 | 14 | best with passives: outrider | 0.365 (0.362-0.369) | +0.092 | 0.229 | Health 32.8, Lifedrain % 4, Power 7.6; outrider |
 
 - On early alone the top is Muzzy compare: 4x Draining, any sockets Power (0.397). Early + late puts **main top 4** first (0.280), then main top 7 (0.279).
+- main top 4 is the recommended page with ONE cell changed: the 1-cell Power square + CDR spark becomes an Armor square (green) + Power spark. The same swap already topped the CDR-cell table in `results/compare_haste_armor.md`.
+- The Warden-only pages are all within 0.011 of each other on early + late: a tie among them. What separates them from 4× Draining is the late part (Warden pages +0.157 to +0.165, 4× Draining +0.14).
 - Muzzy compare: improved b: passives free to move: rank 9 of 26 (early 0.370, late +0.121).
 - his v2: rank 11 of 26 (early 0.366, late +0.114).
 - Limits: the late check is one duel model with assumed enemy items, and a page that would be best for early + late may not be in this list (the solver has only searched for the early score). The equal weight is a choice: early and late are in different units.
+
+## Best page for early + late
+The page solver run with early + late as its goal ({'early': 1.0, 'late': 1.0}): every page it scored got the early sim plus the four late duels (levels 11 and 16, even and tank enemy), so the per-point values in its loop include late play. 181 pages checked; its best 10, plus main top 4, the recommended page and 4× Draining, re-scored at three time steps:
+
+| Rank | Page | Early | Late | Early + late (range) | Clear (s) | Health left | Gank dealt / lost % | Totals |
+|---|---|---|---|---|---|---|---|---|
+| 1 | solver early+late #5 | 0.395 | +0.166 | 0.280 (0.274-0.284) | 214 | 819 | 61 / 21 | Armor 10, Health 9.2, Lifedrain % 4, Power 2.4; warden |
+| 2 | main top 4 | 0.397 | +0.163 | 0.280 (0.278-0.281) | 213 | 818 | 61 / 22 | Armor 10.6, Lifedrain % 4, Power 2.8; warden |
+| 3 | solver early+late #4 | 0.394 | +0.165 | 0.279 (0.276-0.281) | 214 | 817 | 61 / 22 | Armor 11.3, Lifedrain % 4, Power 2.4; warden |
+| 4 | solver early+late #6 | 0.390 | +0.166 | 0.278 (0.272-0.282) | 214 | 809 | 61 / 22 | Armor 10, Lifedrain % 4, MR 1.3, Power 2.4; warden |
+| 5 | solver early+late #3 | 0.397 | +0.159 | 0.278 (0.275-0.279) | 211 | 808 | 61 / 22 | Armor 9, Lifedrain % 4, Power 3.5; warden |
+| 6 | solver early+late #1 | 0.392 | +0.164 | 0.278 (0.267-0.283) | 212 | 800 | 61 / 22 | Armor 9, Health 11, Lifedrain % 4, Power 2.8; warden |
+| 7 | solver early+late #2 | 0.392 | +0.161 | 0.277 (0.269-0.280) | 212 | 799 | 61 / 22 | Armor 10, Lifedrain % 4, Power 3.2; warden |
+| 8 | recommended | 0.382 | +0.157 | 0.269 (0.262-0.277) | 211 | 776 | 61 / 22 | Armor 9, CDR % 0.4, Lifedrain % 4, Power 3.2; warden |
+| 9 | 4x Draining (Power) | 0.397 | +0.139 | 0.268 (0.268-0.269) | 206 | 823 | 63 / 26 | Lifedrain % 8, Power 6.4; no passive |
+| 10 | solver early+late #7 | 0.389 | +0.144 | 0.267 (0.265-0.268) | 209 | 823 | 62 / 25 | Armor 4, Lifedrain % 8, Power 4.8; no passive |
+| 11 | solver early+late #8 | 0.374 | +0.156 | 0.265 (0.256-0.274) | 211 | 761 | 61 / 22 | Armor 9, Haste 0.8, Lifedrain % 4, Power 2.8; warden |
+| 12 | solver early+late #9 | 0.377 | +0.120 | 0.248 (0.241-0.254) | 224 | 840 | 64 / 26 | Armor 3, Health 23.4, Lifedrain % 4, Mastery 0.8, Power 4.8; ravager |
+| 13 | solver early+late #10 | 0.374 | +0.122 | 0.248 (0.239-0.255) | 222 | 822 | 64 / 27 | Armor 6, Lifedrain % 4, Penetration 1.2, Power 5.2; ravager |
+
+- **Winner: solver early+late #5** — Armor 10, Health 9.2, Lifedrain % 4, Power 2.4; warden. Picture: `results/basko_page_early_late.png`.
+- Against main top 4 (0.280): +0.001 ≈ (a tie: not the same way at all three steps).
+- Tied with the winner (not lower at every step): main top 4, solver early+late #4, solver early+late #3, solver early+late #1, solver early+late #2.
+- The winner and main top 4 are the same page except: Spiritstone of Health (Square) (red) at (3, 0) with Red Spark of Armor in place of Spiritstone of Armor (Square) (green) with Green Spark of Power. Both are the recommended layout with only the 1-cell spot changed; either is fine.
+
+**Winner: every stone, turn, spot and spark** (turns are quarter turns clockwise; spot = the top-left corner of the stone's box, column then row, 0-3 from the top left):
+
+| # | Stone | Version | Stats | Turn | Spot (col, row) | Sparks |
+|---|---|---|---|---|---|---|
+| 1 | Spiritstone of Draining | one version | Lifedrain_pct 2 | 1 | (0, 1) | green: Green Power, green: Green Power, any: Red Armor, green: Green Power |
+| 2 | Spiritstone of Draining | one version | Lifedrain_pct 2 | 1 | (2, 1) | green: Green Power, green: Green Power, any: Red Armor, green: Green Power |
+| 3 | Spiritstone of Health (Square) | red | Health 9.2 | 0 | (3, 0) | red: Red Armor |
+| 4 | Spiritstone of the Warden | passive | passive | 3 | (0, 0) | red: Red Armor, red: Red Armor, any: Red Armor, red: Red Armor, red: Red Armor, red: Red Armor, any: Red Armor |
+
+**Main top 4: every stone, turn, spot and spark** (turns are quarter turns clockwise; spot = the top-left corner of the stone's box, column then row, 0-3 from the top left):
+
+| # | Stone | Version | Stats | Turn | Spot (col, row) | Sparks |
+|---|---|---|---|---|---|---|
+| 1 | Spiritstone of Armor (Square) | green | Armor 1.6 | 0 | (3, 0) | green: Green Power |
+| 2 | Spiritstone of Draining | one version | Lifedrain_pct 2 | 1 | (0, 1) | green: Green Power, green: Green Power, any: Red Armor, green: Green Power |
+| 3 | Spiritstone of Draining | one version | Lifedrain_pct 2 | 1 | (2, 1) | green: Green Power, green: Green Power, any: Red Armor, green: Green Power |
+| 4 | Spiritstone of the Warden | passive | passive | 3 | (0, 0) | red: Red Armor, red: Red Armor, any: Red Armor, red: Red Armor, red: Red Armor, red: Red Armor, any: Red Armor |
+
+- Picture of main top 4: `results/basko_page_main_top4.png` (the recommended page with its 1-cell Power square + CDR spark swapped for an Armor square + Power spark, rebuilt from the recommended layout).
 

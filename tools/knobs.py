@@ -160,6 +160,11 @@ KNOBS = {
     #           above the empty page, averaged over levels 11 and 16 and over
     #           the even and the tank enemy (a 2-3 s burst and a ~2x longer fight)
     "early_late_weights": {"early": 1.0, "late": 1.0},
+    # What the page solver maximises: "early" (the balanced score) or
+    # "early_late" (needs late_checks: the calibrated duels, each with its
+    # items and the empty page's result; tools/early_late_opt.py fills them).
+    "objective": "early",
+    "late_checks": None,
 
     # --------------------------------------------------- item phases
     # When the item phases happen, for the item search.

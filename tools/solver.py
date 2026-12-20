@@ -140,7 +140,15 @@ def problem():
 
 # ------------------------------------------------------------ jobs (run in parallel)
 def score_page(base_setup, totals, passive, ref, weights):
-    return evaluate(dict(base_setup, page=totals, passive=passive), ref, weights)
+    e = evaluate(dict(base_setup, page=totals, passive=passive), ref, weights)
+    # KNOBS "objective" = "early_late": add the late-game duel (tools/late_game.py)
+    if KNOBS.get("objective") == "early_late":
+        import late_game
+        late = late_game.late_score(base_setup, totals, passive)
+        w = KNOBS["early_late_weights"]
+        e = dict(e, early_score=e["score"], late_score=late,
+                 score=(w["early"] * e["score"] + w["late"] * late) / (w["early"] + w["late"]))
+    return e
 
 
 def _score_only(base_setup, totals, passive, ref, weights):

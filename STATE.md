@@ -21,3 +21,8 @@
 - Order: Q E W Q Q, R at 6. Build: start Hunger + 1 potion; first back Life + Might; core Destruction + Decay; full Destruction, Divinity, Justice, Resonance, Dominance, Judgement.
 - Shown to Muzzy; waiting for his in-game test of both pages. The "in flight" notes above are done.
 - Gaps: where the tall grass is (knob 25%), the target doesn't use abilities, no allies or assists. Knobs not in the data are in tools/knobs.py.
+
+## Update 2026-12-19 20:20: early + late
+- Muzzy's claims were tested (results/muzzy_page_v2_and_late_game.md). "Few stats, driven up" is not supported (stats add up). "Armor lasts, Power falls off" is supported per point.
+- Early + late (equal weight) best: a tie between the solver's #5 and "main top 4". Main top 4 is the Warden page he built with ONE cell changed: the top-right becomes a green Armor square with a Power spark (Armor 10.6, Lifedrain 4, Power 2.8). Recommended to him as the final Basko page.
+- Open: his early/late weighting (Claude's pick: equal), and the next shaper after Basko.

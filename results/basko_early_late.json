@@ -1,0 +1,3080 @@
+{
+ "weights": {
+  "early": 1.0,
+  "late": 1.0
+ },
+ "rows": [
+  {
+   "name": "solver early+late #5",
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 2.4,
+    "Armor": 10.0,
+    "Health": 9.2
+   },
+   "passive": [
+    "warden"
+   ],
+   "early": 0.3950934951199316,
+   "late": 0.16558594135652585,
+   "combined": 0.28033971823822873,
+   "combined_runs": [
+    0.27449423066556966,
+    0.2827942903467009,
+    0.2837306337024156
+   ],
+   "early_runs": [
+    0.38349554587849316,
+    0.39988419879665127,
+    0.40190074068465015
+   ],
+   "late_runs": [
+    0.1654929154526461,
+    0.16570438189675055,
+    0.16556052672018098
+   ],
+   "clear_s": 213.78006153843955,
+   "hp_left": 819.2225779524279,
+   "dealt": 60.81539782296721,
+   "lost": 21.472156105822993,
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      0,
+      1
+     ],
+     "outline": [
+      [
+       2.0,
+       1.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      2,
+      1
+     ],
+     "outline": [
+      [
+       4.0,
+       1.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Health (Square)",
+     "id": "health_square",
+     "version": "red",
+     "stats": "Health 9.2",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      3,
+      0
+     ],
+     "outline": [
+      [
+       3.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of the Warden",
+     "id": "warden",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       0.0,
+       3.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       2.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "main top 4",
+   "totals": {
+    "Armor": 10.6,
+    "Power": 2.8,
+    "Lifedrain_pct": 4.0
+   },
+   "passive": [
+    "warden"
+   ],
+   "early": 0.39656553461909433,
+   "late": 0.16293419899132086,
+   "combined": 0.2797498668052076,
+   "combined_runs": [
+    0.2805371896420518,
+    0.2803026971640808,
+    0.27840971360949013
+   ],
+   "early_runs": [
+    0.39826707150250235,
+    0.3975273113741213,
+    0.39390222098065925
+   ],
+   "late_runs": [
+    0.1628073077816013,
+    0.1630780829540403,
+    0.162917206238321
+   ],
+   "clear_s": 212.71756153843992,
+   "hp_left": 817.8487116301794,
+   "dealt": 61.05057395485735,
+   "lost": 21.634192094497948,
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Armor (Square)",
+     "id": "armor_square",
+     "version": "green",
+     "stats": "Armor 1.6",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      3,
+      0
+     ],
+     "outline": [
+      [
+       3.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      0,
+      1
+     ],
+     "outline": [
+      [
+       2.0,
+       1.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      2,
+      1
+     ],
+     "outline": [
+      [
+       4.0,
+       1.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of the Warden",
+     "id": "warden",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       0.0,
+       3.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       2.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "solver early+late #4",
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 2.4,
+    "Armor": 11.3
+   },
+   "passive": [
+    "warden"
+   ],
+   "early": 0.3937272155945928,
+   "late": 0.16470626624464366,
+   "combined": 0.27921674091961823,
+   "combined_runs": [
+    0.27631582224289153,
+    0.2802173872736263,
+    0.28111701324233684
+   ],
+   "early_runs": [
+    0.38806957223866384,
+    0.3955849937924633,
+    0.39752708075265114
+   ],
+   "late_runs": [
+    0.16456207224711916,
+    0.16484978075478923,
+    0.16470694573202257
+   ],
+   "clear_s": 213.78006153843955,
+   "hp_left": 817.2734354736582,
+   "dealt": 60.81539782296721,
+   "lost": 21.574814352705335,
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      0,
+      1
+     ],
+     "outline": [
+      [
+       2.0,
+       1.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      2,
+      1
+     ],
+     "outline": [
+      [
+       4.0,
+       1.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Armor (Square)",
+     "id": "armor_square",
+     "version": "red",
+     "stats": "Armor 1.3",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      3,
+      0
+     ],
+     "outline": [
+      [
+       3.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of the Warden",
+     "id": "warden",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       0.0,
+       3.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       2.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "solver early+late #6",
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 2.4,
+    "Armor": 10.0,
+    "MagicResist": 1.3
+   },
+   "passive": [
+    "warden"
+   ],
+   "early": 0.3902272571017021,
+   "late": 0.16611527741444965,
+   "combined": 0.2781712672580759,
+   "combined_runs": [
+    0.2719995102826447,
+    0.2808226171004343,
+    0.2816916743911486
+   ],
+   "early_runs": [
+    0.3778432025439921,
+    0.3954505957483981,
+    0.3973879730127161
+   ],
+   "late_runs": [
+    0.16615581802129728,
+    0.16619463845247057,
+    0.16599537576958112
+   ],
+   "clear_s": 213.78006153843955,
+   "hp_left": 808.9492446190965,
+   "dealt": 60.81539782296721,
+   "lost": 21.597684292643265,
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       3.0,
+       2.0
+      ],
+      [
+       0.0,
+       2.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      0,
+      2
+     ],
+     "outline": [
+      [
+       3.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       2.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Resistance (Square)",
+     "id": "magic_resistance_square",
+     "version": "red",
+     "stats": "MagicResist 1.3",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      3,
+      3
+     ],
+     "outline": [
+      [
+       3.0,
+       3.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       3.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of the Warden",
+     "id": "warden",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      0
+     ],
+     "outline": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "solver early+late #3",
+   "totals": {
+    "Power": 3.4999999999999996,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0
+   },
+   "passive": [
+    "warden"
+   ],
+   "early": 0.39672295698805043,
+   "late": 0.15889418472518715,
+   "combined": 0.2778085708566188,
+   "combined_runs": [
+    0.2792848608736844,
+    0.27899920623703367,
+    0.27514164545913833
+   ],
+   "early_runs": [
+    0.3993476135668356,
+    0.3991767348865811,
+    0.3916445225107346
+   ],
+   "late_runs": [
+    0.15922210818053317,
+    0.15882167758748622,
+    0.15863876840754207
+   ],
+   "clear_s": 210.88006153844142,
+   "hp_left": 807.60418439482,
+   "dealt": 61.46218188236293,
+   "lost": 21.78101077468811,
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Power (Square)",
+     "id": "power_square",
+     "version": "green",
+     "stats": "Power 0.7",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      0
+     ],
+     "outline": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      2
+     ],
+     "outline": [
+      [
+       1.0,
+       2.0
+      ],
+      [
+       4.0,
+       2.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       3.0,
+       4.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of the Warden",
+     "id": "warden",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      0,
+      1
+     ],
+     "outline": [
+      [
+       3.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "solver early+late #1",
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 2.8,
+    "Armor": 9.0,
+    "Health": 11.0
+   },
+   "passive": [
+    "warden"
+   ],
+   "early": 0.39160681427023863,
+   "late": 0.16382178036163395,
+   "combined": 0.2777142973159363,
+   "combined_runs": [
+    0.2831043113303219,
+    0.28332171867875827,
+    0.2667168619387286
+   ],
+   "early_runs": [
+    0.4024477067512812,
+    0.4027102382205323,
+    0.3696624978389023
+   ],
+   "late_runs": [
+    0.1637609159093626,
+    0.16393319913698423,
+    0.16377122603855496
+   ],
+   "clear_s": 211.561311538441,
+   "hp_left": 799.5557687062134,
+   "dealt": 61.05057395485735,
+   "lost": 21.51464742672592,
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      0,
+      1
+     ],
+     "outline": [
+      [
+       2.0,
+       1.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      2,
+      1
+     ],
+     "outline": [
+      [
+       4.0,
+       1.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Health (Square)",
+     "id": "health_square",
+     "version": "green",
+     "stats": "Health 11",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      3,
+      0
+     ],
+     "outline": [
+      [
+       3.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of the Warden",
+     "id": "warden",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       0.0,
+       3.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       2.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "solver early+late #2",
+   "totals": {
+    "Power": 3.1999999999999997,
+    "Armor": 10.0,
+    "Lifedrain_pct": 4.0
+   },
+   "passive": [
+    "warden"
+   ],
+   "early": 0.3917096359303187,
+   "late": 0.1614279245743758,
+   "combined": 0.27656878025234727,
+   "combined_runs": [
+    0.28026461003391817,
+    0.28010338087912234,
+    0.2693383498440012
+   ],
+   "early_runs": [
+    0.399209883726305,
+    0.3986378097198085,
+    0.3772812143448425
+   ],
+   "late_runs": [
+    0.16131933634153137,
+    0.1615689520384362,
+    0.16139548534315984
+   ],
+   "clear_s": 211.561311538441,
+   "hp_left": 798.8301675901845,
+   "dealt": 61.2857707399206,
+   "lost": 21.678880099232657,
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Power (Square)",
+     "id": "power_square",
+     "version": "red",
+     "stats": "Power 0.8",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      0
+     ],
+     "outline": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      2
+     ],
+     "outline": [
+      [
+       1.0,
+       2.0
+      ],
+      [
+       4.0,
+       2.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       3.0,
+       4.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of the Warden",
+     "id": "warden",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      0,
+      1
+     ],
+     "outline": [
+      [
+       3.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "recommended",
+   "totals": {
+    "Power": 3.1999999999999997,
+    "CDR_pct": 0.4,
+    "Lifedrain_pct": 4.0,
+    "Armor": 9.0
+   },
+   "passive": [
+    "warden"
+   ],
+   "early": 0.3815330846068666,
+   "late": 0.15687037921349664,
+   "combined": 0.2692017319101816,
+   "combined_runs": [
+    0.268223602182354,
+    0.2774388444758359,
+    0.261942749072355
+   ],
+   "early_runs": [
+    0.37933964956349825,
+    0.39984966108305003,
+    0.36540994317405157
+   ],
+   "late_runs": [
+    0.1571075548012098,
+    0.15502802786862172,
+    0.15847555497065838
+   ],
+   "clear_s": 210.88779649779016,
+   "hp_left": 775.9588506547713,
+   "dealt": 61.2857707399206,
+   "lost": 22.026887348189685,
+   "rows": null
+  },
+  {
+   "name": "4x Draining (Power)",
+   "totals": {
+    "Lifedrain_pct": 8.0,
+    "Power": 6.400000000000001
+   },
+   "passive": [],
+   "early": 0.39692384571726197,
+   "late": 0.13938597798025432,
+   "combined": 0.26815491184875817,
+   "combined_runs": [
+    0.2675926399959666,
+    0.26880331940354824,
+    0.2680687761467596
+   ],
+   "early_runs": [
+    0.3956162647219555,
+    0.39655601974111837,
+    0.39859925268871205
+   ],
+   "late_runs": [
+    0.13956901526997773,
+    0.14105061906597807,
+    0.13753829960480712
+   ],
+   "clear_s": 206.10297820510831,
+   "hp_left": 823.0,
+   "dealt": 63.168088534659425,
+   "lost": 25.859622545251966,
+   "rows": null
+  },
+  {
+   "name": "solver early+late #7",
+   "totals": {
+    "Lifedrain_pct": 8.0,
+    "Power": 4.8,
+    "Armor": 4.0
+   },
+   "passive": [],
+   "early": 0.38895297471996937,
+   "late": 0.14444209019578508,
+   "combined": 0.26669753245787725,
+   "combined_runs": [
+    0.2682572084059912,
+    0.2667797131239736,
+    0.26505567584366685
+   ],
+   "early_runs": [
+    0.3892573766634266,
+    0.3866759218573374,
+    0.390925625639144
+   ],
+   "late_runs": [
+    0.14725704014855578,
+    0.14688350439060974,
+    0.13918572604818974
+   ],
+   "clear_s": 209.29464487177438,
+   "hp_left": 823.0,
+   "dealt": 62.22676441190496,
+   "lost": 25.468204728608423,
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       3.0,
+       0.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      2,
+      0
+     ],
+     "outline": [
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       3.0,
+       0.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      1,
+      2
+     ],
+     "outline": [
+      [
+       4.0,
+       4.0
+      ],
+      [
+       1.0,
+       4.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       4.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      0,
+      1
+     ],
+     "outline": [
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       1.0
+      ],
+      [
+       2.0,
+       1.0
+      ],
+      [
+       2.0,
+       2.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       1.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "solver early+late #8",
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 2.8,
+    "Armor": 9.0,
+    "Haste": 0.8
+   },
+   "passive": [
+    "warden"
+   ],
+   "early": 0.3737866582197668,
+   "late": 0.1555838948204045,
+   "combined": 0.2646852765200856,
+   "combined_runs": [
+    0.26450400220791503,
+    0.2738690728240654,
+    0.2556827545282765
+   ],
+   "early_runs": [
+    0.37134785012500204,
+    0.3925074134402546,
+    0.3575047110940437
+   ],
+   "late_runs": [
+    0.15766015429082803,
+    0.15523073220787623,
+    0.1538607979625093
+   ],
+   "clear_s": 211.05794640023146,
+   "hp_left": 761.3903113434932,
+   "dealt": 61.05057395485735,
+   "lost": 22.076904332144366,
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       3.0,
+       2.0
+      ],
+      [
+       0.0,
+       2.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      0,
+      2
+     ],
+     "outline": [
+      [
+       3.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       2.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Haste (Square)",
+     "id": "haste_square",
+     "version": "green",
+     "stats": "Haste 0.8",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      3,
+      3
+     ],
+     "outline": [
+      [
+       3.0,
+       3.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       3.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of the Warden",
+     "id": "warden",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      0
+     ],
+     "outline": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "solver early+late #9",
+   "totals": {
+    "Mastery": 0.8,
+    "Power": 4.8,
+    "Lifedrain_pct": 4.0,
+    "Armor": 3.0,
+    "Health": 23.4
+   },
+   "passive": [
+    "ravager"
+   ],
+   "early": 0.377129296121544,
+   "late": 0.11978200120461602,
+   "combined": 0.24845564866308,
+   "combined_runs": [
+    0.2503081579089872,
+    0.25448852144804013,
+    0.24057026663221276
+   ],
+   "early_runs": [
+    0.37857629332205095,
+    0.3767363164068998,
+    0.3760752786356813
+   ],
+   "late_runs": [
+    0.1220400224959234,
+    0.13224072648918045,
+    0.10506525462874422
+   ],
+   "clear_s": 223.92708064412568,
+   "hp_left": 840.2764634770346,
+   "dealt": 63.623073739054895,
+   "lost": 26.232492428905143,
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Mastery (Wedge)",
+     "id": "mastery_wedge",
+     "version": "green",
+     "stats": "Mastery 0.8",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      2,
+      3
+     ],
+     "outline": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       3.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      0
+     ],
+     "outline": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       3.0,
+       2.0
+      ],
+      [
+       0.0,
+       2.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of Health (Square)",
+     "id": "health_square",
+     "version": "green",
+     "stats": "Health 11",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      3,
+      2
+     ],
+     "outline": [
+      [
+       3.0,
+       2.0
+      ],
+      [
+       4.0,
+       2.0
+      ],
+      [
+       4.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "stone": "Spiritstone of Health (Triangle)",
+     "id": "health_triangle",
+     "version": "green",
+     "stats": "Health 12.4",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      1,
+      3
+     ],
+     "outline": [
+      [
+       3.0,
+       4.0
+      ],
+      [
+       1.0,
+       4.0
+      ],
+      [
+       2.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "stone": "Spiritstone of the Ravager",
+     "id": "ravager",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 2,
+     "box_top_left_col_row": [
+      0,
+      2
+     ],
+     "outline": [
+      [
+       3.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       1.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.0,
+       2.0
+      ],
+      [
+       3.0,
+       2.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "solver early+late #10",
+   "totals": {
+    "Power": 5.2,
+    "Armor": 6.0,
+    "Penetration": 1.2,
+    "Lifedrain_pct": 4.0
+   },
+   "passive": [
+    "ravager"
+   ],
+   "early": 0.3741179543007547,
+   "late": 0.12172067115912925,
+   "combined": 0.24791931272994194,
+   "combined_runs": [
+    0.25014011777105827,
+    0.25454366198292955,
+    0.239074158435838
+   ],
+   "early_runs": [
+    0.37591931358360187,
+    0.37389314059820977,
+    0.3725414087204524
+   ],
+   "late_runs": [
+    0.12436092195851471,
+    0.13519418336764938,
+    0.10560690815122364
+   ],
+   "clear_s": 221.87708064412675,
+   "hp_left": 821.9615111339695,
+   "dealt": 64.15292357559815,
+   "lost": 26.534380657553697,
+   "rows": [
+    {
+     "n": 1,
+     "stone": "Spiritstone of Power (Square)",
+     "id": "power_square",
+     "version": "red",
+     "stats": "Power 0.8",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      0,
+      3
+     ],
+     "outline": [
+      [
+       0.0,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       1.0,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "stone": "Spiritstone of Power (Square)",
+     "id": "power_square",
+     "version": "red",
+     "stats": "Power 0.8",
+     "rotation_quarter_turns_cw": 0,
+     "box_top_left_col_row": [
+      1,
+      3
+     ],
+     "outline": [
+      [
+       1.0,
+       3.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       1.0,
+       4.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "stone": "Spiritstone of Piercing",
+     "id": "piercing",
+     "version": "red",
+     "stats": "Penetration 1.2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      0,
+      1
+     ],
+     "outline": [
+      [
+       1.0,
+       2.0
+      ],
+      [
+       1.0,
+       3.0
+      ],
+      [
+       0.0,
+       3.0
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "red",
+       "spark": "Red Spark of Armor"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 1,
+     "box_top_left_col_row": [
+      2,
+      1
+     ],
+     "outline": [
+      [
+       4.0,
+       1.0
+      ],
+      [
+       4.0,
+       4.0
+      ],
+      [
+       2.0,
+       4.0
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       3.0,
+       3.0
+      ],
+      [
+       3.0,
+       1.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "stone": "Spiritstone of Draining",
+     "id": "draining",
+     "version": "one version",
+     "stats": "Lifedrain_pct 2",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      2,
+      0
+     ],
+     "outline": [
+      [
+       2.0,
+       3.0
+      ],
+      [
+       2.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0
+      ],
+      [
+       4.0,
+       1.0
+      ],
+      [
+       3.0,
+       1.0
+      ],
+      [
+       3.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "stone": "Spiritstone of the Ravager",
+     "id": "ravager",
+     "version": "passive",
+     "stats": "passive",
+     "rotation_quarter_turns_cw": 3,
+     "box_top_left_col_row": [
+      0,
+      0
+     ],
+     "outline": [
+      [
+       1.0,
+       3.0
+      ],
+      [
+       1.0,
+       2.0
+      ],
+      [
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       2.0,
+       0.0
+      ],
+      [
+       2.0,
+       3.0
+      ]
+     ],
+     "sockets": [
+      {
+       "socket": "any",
+       "spark": "Red Spark of Armor"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      },
+      {
+       "socket": "green",
+       "spark": "Green Spark of Power"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "winner": "solver early+late #5",
+ "solver_history": [
+  {
+   "score": 0.2831043113303219,
+   "passive": [
+    "warden"
+   ],
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 2.8,
+    "Armor": 9.0,
+    "Health": 11.0
+   }
+  },
+  {
+   "score": 0.2831043113303219,
+   "passive": [
+    "warden"
+   ],
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 2.8,
+    "Armor": 9.0,
+    "Health": 11.0
+   }
+  },
+  {
+   "score": 0.2831043113303219,
+   "passive": [
+    "warden"
+   ],
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 2.8,
+    "Armor": 9.0,
+    "Health": 11.0
+   }
+  },
+  {
+   "score": 0.2831043113303219,
+   "passive": [
+    "warden"
+   ],
+   "totals": {
+    "Lifedrain_pct": 4.0,
+    "Power": 2.8,
+    "Armor": 9.0,
+    "Health": 11.0
+   }
+  }
+ ],
+ "pages_checked": 181
+}
