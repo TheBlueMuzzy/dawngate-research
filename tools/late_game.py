@@ -88,7 +88,7 @@ def run_duel(setup, check, r_policy=None):
     """One duel. Returns Basko's Health left as a share of his max when the
     enemy dies (below 0 = how far short he was), and how long it took."""
     lv = check["level"]
-    eng = sim.Engine(dict(setup, kills0=check["creature_kills"]), level=lv, t=check["game_time_s"])
+    eng = sim.make_engine(dict(setup, kills0=check["creature_kills"]), level=lv, t=check["game_time_s"])
     eng.flasks_pending = []
     vim = sum(it.full_cost(n) for n in setup.get("items", []))
     tgt = make_enemy(lv, vim)

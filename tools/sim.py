@@ -9,6 +9,11 @@ It steps time forward in small slices (KNOBS["dt"], 0.05 s). Each slice:
   4. Every creature that is due swings at Basko.
   5. Basko regenerates.
 
+Which shaper: setup["shaper"] ("basko", the default, or "petrus").
+make_engine() picks the engine class; PetrusEngine (bottom of the engine
+section) swaps in Petrus's kit and keeps everything else (items, passive
+stones, Hunter bonuses, Lifedrain, Warden...).
+
 All random things use their average (crit, Hunter bonus vim, Consume),
 so the same input always gives the same answer.
 
@@ -27,6 +32,7 @@ import math
 
 import basko as bk
 import gamedata
+import petrus as pt
 import items as itm
 from knobs import KNOBS
 
@@ -121,6 +127,10 @@ class Engine:
         order     - ability order for levels 1-5, e.g. 'WQEWW'
         kills0    - creature kills before this sim (for kill-stacking items)
     """
+
+    # Basko's passive Underdog (35% of one stat below 50% Health). Other
+    # shapers' engines switch it off.
+    HAS_UNDERDOG = True
 
     def __init__(self, setup, level=1, t=0.0, xp=0.0):
         self.setup = setup
@@ -692,7 +702,7 @@ class Engine:
             return self.take_damage(dmg, st)
         self.hp -= dmg
         frac = self.hp / st.max_hp
-        if frac < 0.5 and t >= self.underdog_ready:
+        if self.HAS_UNDERDOG and frac < 0.5 and t >= self.underdog_ready:
             self.underdog_until, self.underdog_ready = t + bk.UNDERDOG_S, t + bk.UNDERDOG_CD
         if frac < 0.5 and self.fx.get("shield_wall") and t >= self.shieldwall_ready:
             self.shieldwall_until, self.shieldwall_ready = t + 4, t + 30
@@ -823,6 +833,203 @@ class Engine:
             self.t += d
 
 
+# ------------------------------------------------------------------ Petrus
+class PetrusEngine(Engine):
+    """Petrus's kit on top of the shared engine (numbers in petrus.py).
+
+    What changes from Basko: no Underdog, his own Q/W/E/R and his own
+    choices. Items, passive stones, Hunter bonuses, Lifedrain, Warden,
+    levelling and the creatures' swings all come from Engine unchanged.
+
+    Choices in the jungle:
+      * W first: leap in, hit the camp, stun it 0.75 s.
+      * Q on the creature with the most max Health (Q hits a share of it).
+      * E (3 s spin) when Q and W are used, if the camp still has more than
+        two basic attacks of Health left. He lets the spin run its course.
+      * Basic attacks in between (none while spinning, knob).
+    In a gank or duel: W to close the gap + stun, Q, E, and R as opener or
+    finisher (both are tried, the better one kept, like Basko's R).
+    """
+    HAS_UNDERDOG = False
+
+    def __init__(self, setup, level=1, t=0.0, xp=0.0):
+        self.spin_until = -1.0        # E spin running until
+        self.spin_next_tick = 1e9
+        super().__init__(setup, level=level, t=t, xp=xp)
+
+    # ------------------------------------------------------------ stats
+    def temp(self):
+        tmp = super().temp()
+        if self.spin_until > self.t:
+            tmp["move_pct"] = tmp.get("move_pct", 0) + pt.E_MOVE_PCT
+        return tmp
+
+    def spinning(self):
+        return self.spin_until > self.t
+
+    # ------------------------------------------------------------ abilities
+    def used_ability(self, slot, st):
+        # "It can also be ended early by casting any other ability."
+        if slot != "E" and self.spinning():
+            self.spin_until = self.t
+            self.spin_next_tick = 1e9
+        super().used_ability(slot, st)
+
+    def in_reach(self, e, reach):
+        """Is enemy `e` within `reach` units? In the jungle and the duel the
+        fight is in melee (gap None), so everything is in reach."""
+        return self.gap is None or not e.is_shaper or self.gap <= reach
+
+    def cast_W(self, st):
+        r = self.ranks["W"]
+        self.used_ability("W", st)
+        self.ready["W"] = self.t + bk.ability_cooldown(pt.cd_value(pt.W_CD, r), st)
+        self.close_gap()          # Force Slam leaps onto the target
+        for e in self.alive_enemies():
+            self.ability_hit(e, pt.W_DMG[r - 1] + pt.W_RATIO * st.power, "phys", st, aoe=True)
+            e.next_swing = max(e.next_swing, self.t + pt.W_STUN)
+            e.stunned_until = max(e.stunned_until, self.t + pt.W_STUN)
+
+    def cast_Q(self, tgt, st):
+        r = self.ranks["Q"]
+        self.used_ability("Q", st)
+        self.ready["Q"] = self.t + bk.ability_cooldown(pt.cd_value(pt.Q_CD, r), st)
+        raw = pt.q_damage(r, st.power, tgt.max_hp, not tgt.is_shaper, KNOBS["petrus_q_cap_on"])
+        self.ability_hit(tgt, raw, "phys", st, single=True)
+
+    def cast_E(self, st):
+        r = self.ranks["E"]
+        self.used_ability("E", st)
+        self.ready["E"] = self.t + bk.ability_cooldown(pt.cd_value(pt.E_CD, r), st)
+        self.spin_until = self.t + pt.E_DURATION
+        self.spin_next_tick = self.t + KNOBS["petrus_e_tick_s"]
+
+    def spin_tick(self, st):
+        """One tick of the spin: a share of the total to everyone near.
+        Each enemy shaper hit cuts Q, W and R cooldowns by 0.33 s."""
+        r = self.ranks["E"]
+        n_ticks = pt.E_DURATION / KNOBS["petrus_e_tick_s"]
+        per = (pt.E_DMG[r - 1] + pt.E_RATIO * st.power) / n_ticks
+        for e in self.alive_enemies():
+            if not self.in_reach(e, pt.E_RADIUS):
+                continue
+            self.ability_hit(e, per, "phys", st, aoe=True)
+            if e.is_shaper:
+                for a in ("Q", "W", "R"):
+                    self.ready[a] -= pt.E_CDR_PER_SHAPER_HIT
+
+    def r_raw(self, st):
+        r = self.ranks["R"]
+        raw = pt.R_DMG[r - 1] + pt.R_RATIO * st.power
+        if KNOBS["petrus_r_wall_hit"]:
+            raw += pt.R_WALL[r - 1] + pt.R_WALL_RATIO * st.power
+        return raw
+
+    def cast_R(self, tgt, st):
+        r = self.ranks["R"]
+        self.used_ability("R", st)
+        self.ready["R"] = self.t + bk.ability_cooldown(pt.cd_value(pt.R_CD, r), st)
+        self.ability_hit(tgt, self.r_raw(st), "phys", st, single=True)
+        # launched away: lands farther off (gank chase only), can't act in the air
+        tgt.stunned_until = max(tgt.stunned_until, self.t + KNOBS["petrus_r_airborne_s"])
+        tgt.next_swing = max(tgt.next_swing, self.t + KNOBS["petrus_r_airborne_s"])
+        if self.gap is not None:
+            self.gap += KNOBS["petrus_r_knockback_units"]
+
+    # ------------------------------------------------------------ choices
+    def choose_and_act(self, st, r_policy=None, window_end=None):
+        t = self.t
+        if t < self.cast_lock:
+            return False
+        foes = self.alive_enemies()
+        if not foes:
+            return False
+        angry = [e for e in foes if e.aggro]
+        tgt = min(angry or foes, key=lambda e: e.hp)          # basic attacks: smallest first
+        big = max(foes, key=lambda e: (e.max_hp, e.hp))        # Q: most max Health
+        aoe_ok = self.tactic == "all_in" or len(foes) == 1 or all(e.aggro for e in foes)
+        rk = self.ranks
+        spinning = self.spinning()
+        canQ = rk["Q"] > 0 and t >= self.ready["Q"]
+        canW = rk["W"] > 0 and t >= self.ready["W"] and aoe_ok
+        canE = rk["E"] > 0 and t >= self.ready["E"] and aoe_ok and not spinning
+        canR = rk["R"] > 0 and t >= self.ready["R"] and tgt.is_shaper
+        can_attack = KNOBS["petrus_e_can_attack"] or not spinning
+        if self.gap is not None:
+            # Gank chase: each ability needs the target within its range.
+            g = self.gap
+            canQ = canQ and g <= pt.Q_RANGE
+            canW = canW and g <= pt.W_RANGE
+            canR = canR and g <= pt.R_RANGE
+            can_attack = can_attack and g <= bk.ATTACK_RANGE
+            if g > bk.ATTACK_RANGE:
+                # Out of reach: leap in with W; else spin (it speeds him up
+                # 15% and hits once he is within 275); else Q if in its range.
+                if canW:
+                    self.cast_W(st)
+                    return True
+                if canE:
+                    self.cast_E(st)
+                    return True
+                if canQ and not spinning:
+                    self.cast_Q(tgt, st)
+                    return True
+                return False
+        if canR and r_policy == "opener":
+            self.cast_R(tgt, st)
+            return True
+        if canR and r_policy == "finisher":
+            # cast when R alone would about finish him, or at the window's end
+            est = self.r_raw(st) * 100.0 / (100.0 + max(0.0, tgt.armor - st.pen_flat))
+            low = tgt.hp <= est or tgt.hp / tgt.max_hp <= 0.25
+            late = window_end is not None and t + KNOBS["cast_time_s"] + 0.1 >= window_end
+            if low or late:
+                self.cast_R(tgt, st)
+                return True
+        if spinning:
+            # let the spin run its course; attack only if the knob allows it
+            if can_attack and t >= self.attack_ready:
+                self.basic_attack(tgt, st)
+                return True
+            return False
+        if canW:
+            self.cast_W(st)
+            return True
+        if canQ:
+            self.cast_Q(tgt if tgt.is_shaper else big, st)
+            return True
+        if canE:
+            left = sum(e.hp for e in foes)
+            if tgt.is_shaper or left > 2 * st.attack_dmg:
+                self.cast_E(st)
+                return True
+        if can_attack and t >= self.attack_ready:
+            self.basic_attack(tgt, st)
+            return True
+        return False
+
+    # ------------------------------------------------------------ one slice
+    def step(self, dt, r_policy=None, window_end=None):
+        # the spin's ticks land before this slice's choices
+        if self.spin_until + 1e-6 >= self.t >= self.spin_next_tick - 1e-9:
+            st = self.stats()
+            self._last_max_hp = st.max_hp
+            self.spin_tick(st)
+            self.spin_next_tick += KNOBS["petrus_e_tick_s"]
+        super().step(dt, r_policy, window_end)
+
+
+SHAPER_ENGINES = {"basko": Engine, "petrus": PetrusEngine}
+
+
+def make_engine(setup, level=1, t=0.0, xp=0.0):
+    """The fight engine for setup["shaper"] (default "basko")."""
+    name = setup.get("shaper", "basko")
+    if name not in SHAPER_ENGINES:
+        raise ValueError(f"no kit model for shaper {name!r}; known: {sorted(SHAPER_ENGINES)}")
+    return SHAPER_ENGINES[name](setup, level=level, t=t, xp=xp)
+
+
 # ---------------------------------------------------------------- the clear
 FOUNTAIN = (-250.0, -250.0)
 SPIRIT_FOUNTAIN = (250.0, 250.0)
@@ -950,7 +1157,7 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False):
       Health left may end below 0, which says how much he was short.
     recall=True (the realistic run): before each camp the sim checks on a
       copy whether he would die there; if so he recalls first."""
-    eng = Engine(setup, level=start_level, t=start_time, xp=start_xp)
+    eng = make_engine(setup, level=start_level, t=start_time, xp=start_xp)
     camps = camps_for(setup)
     pos = FOUNTAIN_ID
     first_engage = None
@@ -1038,7 +1245,7 @@ def run_melee_burst(setup, level, r_policy="finisher"):
     """The plain combo: Basko already in melee range, the target stands
     still and does not hit back. Only used to show "burst once in range"
     next to the real gank."""
-    eng = Engine(setup, level=level)
+    eng = make_engine(setup, level=level)
     eng.flasks_pending = []        # flasks are for the clear
     tgt = make_target(level)
     eng.enemies = [tgt]
@@ -1085,7 +1292,7 @@ def run_gank(setup, level, target_move, r_policy=None):
     after `gank_reaction_s`. The target's lane partner hits Basko for the
     whole window. Returns damage dealt (share of target Health), Health
     lost (share of Basko's max), and when he first reached the target."""
-    eng = Engine(setup, level=level)
+    eng = make_engine(setup, level=level)
     eng.flasks_pending = []
     tgt = make_target(level)
     tgt.immortal = True            # damage keeps counting past 0 Health

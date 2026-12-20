@@ -172,6 +172,31 @@ KNOBS = {
     #   full: about 25:00, Basko level 16, creatures level 20
     "core_phase": {"level": 9, "game_time_s": 660, "creature_kills": 90},
     "full_phase": {"level": 16, "game_time_s": 1500, "creature_kills": 250},
+
+    # ------------------------------------------------------------ Petrus
+    # (tools/petrus.py, sim.PetrusEngine) Picked with setup["shaper"] = "petrus".
+    # Reprimand (Q) "...plus 3-15% of the target's maximum Health (maximum
+    # 100-500 against minions and creatures)". We read the cap as limiting
+    # the max-Health PART ("pct_part"): the bracket follows that part, and a
+    # cap on the whole hit would make rank 1 Q a flat 100 vs every creature.
+    # "total" = the other reading. In a one-side clear (creatures 200-1600
+    # Health) the max-Health part never reaches the cap with "pct_part".
+    "petrus_q_cap_on": "pct_part",
+    # Unyielding Progress (E): the 3 s spin's damage is dealt in ticks this
+    # far apart (0.5 s -> 6 ticks, each 1/6 of the total). Not in the data.
+    # Each tick that hits an enemy shaper cuts his other cooldowns 0.33 s.
+    "petrus_e_tick_s": 0.5,
+    # Can he basic-attack while spinning? The data doesn't say; spins of this
+    # kind usually replace attacks. False = no attacks during the spin.
+    "petrus_e_can_attack": False,
+    # Maridian Education (R): does the launched target hit a wall (+175-425
+    # +70% Power)? Depends on where the fight is; duels and ganks assume no.
+    "petrus_r_wall_hit": False,
+    # How far R launches the target (units; the data gives no number). Only
+    # matters in the gank chase (the target lands this much farther away).
+    # While flying it can't run: knob petrus_r_airborne_s.
+    "petrus_r_knockback_units": 300,
+    "petrus_r_airborne_s": 0.5,
 }
 
 

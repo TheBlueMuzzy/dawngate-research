@@ -3,7 +3,10 @@
 ## ▶ RESUME HERE (2026-12-19, six saved pages compared)
 - Muzzy's 6 saved pages (BrawlerWardenHaste, AdventurerHoplite Armor, Lifesteal, Warden AR/Pwr/Drain, RavHop, AdvRav) scored for Basko from their in-game totals: `python tools/compare_six_pages.py` → results/six_pages.json. Improved versions keeping each passive pair: tools/six_pages_improve.py → results/six_pages_extra.json.
 - Ranking (combined early+late): Warden page 4 ≈ recommended (tie) > Lifesteal 3 > RavHop 5 > Brawler/Warden 1 > Adv/Hop 2 ≈ AdvRav 6. The pages with no Lifedrain are about 0.1 worse early: clear +20–30 s, about 300 less Health left.
-- Petrus / Salous: the sim models Basko's kit only. Their ranking was reasoned from their kits, NOT simulated. Next step if Muzzy wants it: a kit model per shaper (sim.py is Basko-specific).
+- **Petrus now simulated** (2026-12-19): `setup["shaper"] = "petrus"` (default "basko"; `sim.make_engine` picks the engine). Kit numbers in tools/petrus.py, `sim.PetrusEngine`, assumptions as `petrus_*` knobs in knobs.py, tests in tools/tests/test_petrus.py. `python tools/compare_pages_petrus.py` → results/petrus_pages.json (his own order QEWQQ, own empty-page reference, own duel calibration, extra level-8 mid-game duel). Uses Basko's items and route for now.
+  - Petrus ranking (early + late): Lifesteal 3 > Warden 4 > RavHop 5 > Warden HP,PWR 7 > Brawler/Warden 1 > Adv/Hop 2 ≈ AdvRav 6. On early + mid (level 8): the same top 2.
+  - Next for Petrus: his own item search; a route check.
+- Salous: still reasoned from the kit, not simulated.
 
 ## Earlier resume notes (2026-12-19)
 **Next thing Muzzy wants:** "compare a few pages against each other". He'll send in-game screenshots of loadout pages.
