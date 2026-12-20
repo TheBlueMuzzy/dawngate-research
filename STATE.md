@@ -83,3 +83,5 @@
 - Duelist (basic attacks stack a mark, up to 3, +5-14 magic each) works on jungle creatures: about +25% basic-attack damage on long camp fights. Contradicts Muzzy's "Duelist is just for ADCs" assumption — tell him.
 - Movement passives: about 1 s faster clear. Walking is ~57 s of a ~214 s clear; Outrider is off for the first 5 s after each camp; Adventurer only in grass (25% knob). The gank model starts at the reveal distance, so getting to lane sooner is only counted as clear time — a gap.
 - Not yet checked: duels/mid8 with Duelist; a solver page with Duelist + Warden (+ Draining).
+- Ravager on page 4: Basko fastest clear of all passives (201 s vs Warden 214 s); Salous ties Warden; Petrus switches to one-at-a-time pulls (slower, more Health left).
+- IN FLIGHT (2026-12-19): Muzzy: "definitely need to value ganks properly". A helper is building a proper gank model (approach from the last camp, being spotted, chase to tower, move speed counts), then the passive swap is re-run. After that: solver pages with Duelist / Ravager / Warden, scored early + mid + late.
