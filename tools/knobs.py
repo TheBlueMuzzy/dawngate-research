@@ -135,6 +135,32 @@ KNOBS = {
     "page_required_passives": None,
     "page_fixed": None,
 
+    # ------------------------------------------------ late-game duel check
+    # (tools/late_game.py) Basko fights one enemy shaper of his level, face
+    # to face, until it dies. The enemy is the roster average at that level
+    # and has spent the same vim on items as Basko, split like the average
+    # legendary item (per 1000 vim: Health 53, Power 7.3, Armor 4.0, MR 2.4;
+    # other stats ignored). Its basic attacks hit for attack + Power; its
+    # abilities add magic damage per second = enemy_ability_dps_ratio x its
+    # basic attack damage per second. Basko never dies in the duel: Health
+    # below 0 says how far short he was (smooth, like the clear score).
+    # build: "start" = start_chosen items, "core" = best core pair,
+    # "full" = full build, all from results/basko_results.json.
+    "duel_checks": [
+        {"level": 3, "build": "start", "game_time_s": 200, "creature_kills": 30},
+        {"level": 11, "build": "core", "game_time_s": 900, "creature_kills": 150},
+        {"level": 16, "build": "full", "game_time_s": 1500, "creature_kills": 250},
+    ],
+    "duel_late_levels": [11, 16],     # the levels that make up the "late" score
+    "duel_max_s": 40.0,
+    # "Early + late" score used to re-rank pages (tools/late_game.py; the main
+    # pipeline still optimises the early score only):
+    #   early = the balanced score (levels 1-6 clear + ganks)
+    #   late  = Basko's Health left at the end of the duel (share of his max),
+    #           above the empty page, averaged over levels 11 and 16 and over
+    #           the even and the tank enemy (a 2-3 s burst and a ~2x longer fight)
+    "early_late_weights": {"early": 1.0, "late": 1.0},
+
     # --------------------------------------------------- item phases
     # When the item phases happen, for the item search.
     #   core: about 11:00, Basko level 9, creatures level 6

@@ -225,3 +225,14 @@ def test_muzzy_hoplite_ravager_page_rebuilds_and_can_be_pinned():
     finally:
         KNOBS["page_fixed"] = None
         KNOBS["page_required_passives"] = None
+
+
+def test_muzzy_v2_page_rebuilds_with_ingame_totals():
+    """His Hoplite + Ravager page v2 (images/loadout/muzzy/
+    muzzy_page_hoplite_ravager_v2.png): Lifedrain 2, Armor 6.7, Power 4.4."""
+    import late_game
+    import muzzy_page_compare as mpc
+    page = mpc.build_page(late_game.V2_PAGE)
+    for k, v in late_game.V2_INGAME.items():
+        assert abs(page["totals"][k] - v) < 1e-6
+    assert set(page["passive"]) == {"hoplite", "ravager"}

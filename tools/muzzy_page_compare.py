@@ -77,19 +77,27 @@ def cells_mask(cells):
 
 
 def build_his():
-    """His page as solver placements + sparks. Fails loudly if a stone
-    does not fit where the screenshot says it is."""
+    return build_page(HIS_PAGE)
+
+
+def build_page(spec):
+    """A page as solver placements + sparks. spec: (stone key, cells,
+    sparks by socket spot, or None = red sockets Armor, all others Power).
+    Fails loudly if a stone does not fit where the screenshot says it is."""
     prob = solver.problem()
     sparks_by_name = {s["name"]: s for s in gamedata.sparks()}
     placements, sparks = [], []
-    for key, cells, spk in HIS_PAGE:
+    for key, cells, spk in spec:
         mask = cells_mask(cells)
         hits = [p for p in prob.placements if p.key == key and p.mask == mask]
         assert len(hits) == 1, f"{key} does not fit at {cells}"
         p = hits[0]
         row = []
         for (x, y, c) in p.sockets:
-            name = next(n for (sx, sy), n in spk.items() if abs(sx - x) < 0.05 and abs(sy - y) < 0.05)
+            if spk is None:
+                name = "Red Spark of Armor" if c == "red" else "Green Spark of Power"
+            else:
+                name = next(n for (sx, sy), n in spk.items() if abs(sx - x) < 0.05 and abs(sy - y) < 0.05)
             sp = sparks_by_name[name]
             assert c in (sp["colour"], "any"), f"{name} cannot go in a {c} socket"
             row.append(sp)
