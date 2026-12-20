@@ -271,9 +271,12 @@ class Engine:
         if not self.in_combat:
             if "outrider" in self.passives and t - self.out_of_combat_since >= KNOBS["outrider_refresh_s"]:
                 tmp["move_pct"] = tmp.get("move_pct", 0) + 10
-            if "adventurer" in self.passives:
-                # +8% in tall grass, spread over the walk as the grass share
-                tmp["move_pct"] = tmp.get("move_pct", 0) + 8 * self.grass_share
+        if "adventurer" in self.passives:
+            # +8% in tall grass, spread over the walk as the grass share.
+            # In or out of combat ("You gain 8% bonus Movement Speed in tall
+            # grass" - no combat rule); it used to be out of combat only,
+            # which mattered once the gank escape ends in the brush.
+            tmp["move_pct"] = tmp.get("move_pct", 0) + 8 * self.grass_share
         # Scavenger: +10% speed while a visible nearby enemy shaper is under 40%
         if "scavenger" in self.passives and any(
                 e.is_shaper and e.hp / e.max_hp < 0.40 for e in self.alive_enemies()):
@@ -718,6 +721,10 @@ class Engine:
                 self.ready[a] = t
             self.cornered_until = t + 1e9
 
+    def escape_boost(self, st):
+        """Gank escape: use a kit speed-up if one is ready. Basko has none."""
+        return None
+
     # ------------------------------------------------------------ rewards
     def kill(self, e):
         e.alive = False
@@ -907,6 +914,11 @@ class PetrusEngine(Engine):
         self.ready["E"] = self.t + bk.ability_cooldown(pt.cd_value(pt.E_CD, r), st)
         self.spin_until = self.t + pt.E_DURATION
         self.spin_next_tick = self.t + KNOBS["petrus_e_tick_s"]
+
+    def escape_boost(self, st):
+        """Gank escape: spin (E) for its +15% speed if it is ready."""
+        if self.ranks["E"] > 0 and self.t >= self.ready["E"] and not self.spinning():
+            self.cast_E(st)
 
     def spin_tick(self, st):
         """One tick of the spin: a share of the total to everyone near.
@@ -1136,6 +1148,12 @@ class SalousEngine(Engine):
         self.seals_left = sl.W_SEALS
         self.seals_until = self.t + sl.W_DURATION
         self.seal_next = self.t + KNOBS["salous_w_seal_break_s"]
+
+    def escape_boost(self, st):
+        """Gank escape: W for its Haste (Haste adds move speed) if ready.
+        His passive (+8% after damaging a shaper, 5 s) counts on its own."""
+        if self.ranks["W"] > 0 and self.t >= self.ready["W"]:
+            self.cast_W(st)
 
     def seal_check(self, st):
         """A seal breaks when an enemy is in contact and its turn has come:
@@ -1563,8 +1581,9 @@ def target_speeds():
     return [(v, n / len(rows)) for v, n in sorted(counts.items())]
 
 
-def run_gank(setup, level, target_move, r_policy=None):
-    """A lane gank, as a chase and then a trade (see knobs.py for the timeline).
+def run_gank_classic(setup, level, target_move, r_policy=None):
+    """The OLD gank model (KNOBS gank_model = "classic"), kept only to show
+    old scores next to new ones. A lane gank, as a chase and then a trade.
 
     Basko comes out of the grass `gank_reveal_gap_units` from the target,
     walks in at his own speed, and uses each ability once the target is in
@@ -1636,15 +1655,15 @@ def run_gank(setup, level, target_move, r_policy=None):
             "killed": eng.shaper_kills > 0}
 
 
-def best_gank(setup, level):
-    """The gank against every target speed in the roster (weighted by how
+def best_gank_classic(setup, level):
+    """OLD model: the gank against every target speed in the roster (weighted by how
     many shapers have it). At level 6+ R is tried as opener and finisher
     for each, keeping the better trade. Returns the roster averages."""
     out = {"pct": 0.0, "lost_pct": 0.0, "net": 0.0, "contact_s": 0.0, "kill_share": 0.0,
            "by_speed": []}
     policies = ("finisher", "opener") if level >= 6 else (None,)
     for v, share in target_speeds():
-        r = max((run_gank(setup, level, v, p) for p in policies), key=lambda r: r["net"])
+        r = max((run_gank_classic(setup, level, v, p) for p in policies), key=lambda r: r["net"])
         out["by_speed"].append({"speed": v, "share": share, "pct": r["pct"], "lost_pct": r["lost_pct"],
                                 "net": r["net"], "contact_s": r["contact_s"], "killed": r["killed"]})
         out["pct"] += share * r["pct"]
@@ -1652,4 +1671,262 @@ def best_gank(setup, level):
         out["net"] += share * r["net"]
         out["contact_s"] += share * r["contact_s"]
         out["kill_share"] += share * (1.0 if r["killed"] else 0.0)
+    return out
+
+
+# ------------------------------------------------- the gank, approach model
+# KNOBS["gank_model"] = "approach" (the default since 2026-12-19). A gank is:
+#   1. APPROACH - walk from the route's last camp to the nearest lane's
+#      brush (terrain path), wait there a moment. Move speed counts here
+#      (Outrider after 5 s out of combat, Adventurer in the grass share).
+#   2. SPOTTED? - the last stretch of the walk can be seen from the lane.
+#      Longer in sight = more likely the laner backs off. Kept as an
+#      expected value (a share of ganks), so results never depend on dice.
+#   3. CHASE - out of the brush, the target runs for its tower; it is safe
+#      once inside the tower's range (no dives). Damage dealt by then
+#      counts; a kill ends the chase early and is worth a bonus.
+#   4. ESCAPE - back into the brush while the lane partner chases and hits.
+#   5. TEMPO - a faster jungler fits more gank trips into the same minutes.
+# Knobs: gank_* / partner_range_units in knobs.py.
+
+UNITS_PER_M = 34.0
+
+
+def lane_and_tower(setup):
+    """Where the gank happens: the lane nearest the route's last camp, the
+    walk there (metres), and how far the target runs to be safe (units):
+    lane middle -> enemy (Spirit) outer Binding of that lane, minus the
+    tower's range, minus how far toward it the laner already stands."""
+    import terrain
+    last = camps_for(setup)[-1]["place"]
+    lane, metres = nearest_lane(last)
+    mid = terrain.table()["points"][lane]
+    side = lane.split("-", 1)[1]                      # "top" or "bottom"
+    tower = next(b for b in gamedata.map_data()["map"]["bindings_positions"]
+                 if b["team"] == "Spirit" and b["lane"] == side and b["tier"] == "outer")
+    to_tower = math.dist(mid, (tower["x"], tower["y"])) * UNITS_PER_M
+    flee = (to_tower - KNOBS["gank_laner_from_middle_m"] * UNITS_PER_M
+            - KNOBS["gank_tower_range_units"])
+    return {"lane": lane, "walk_m": metres, "last_camp": last, "flee_units": max(0.0, flee)}
+
+
+def gank_approach(setup, level):
+    """Step 1 + 2: the walk from the last camp to the lane brush.
+
+    He has just finished the camp, so Outrider is off for the first 5 s
+    (knob outrider_refresh_s) and his last hit taken was at the start of
+    the walk (Warden counts from there). Returns the walk time, the seconds
+    he was in sight (the last `gank_exposed_m` metres, minus the grass
+    share: in tall grass he is hidden) and the chance he was seen."""
+    geo = lane_and_tower(setup)
+    eng = make_engine(setup, level=level)
+    eng.flasks_pending = []
+    eng.in_combat = False
+    eng.out_of_combat_since = eng.t
+    eng.last_taken = eng.t
+    near_m = min(geo["walk_m"], KNOBS["gank_exposed_m"])
+    eng.walk(geo["walk_m"] - near_m)
+    t_near = eng.t
+    eng.walk(near_m)
+    exposed_s = (eng.t - t_near) * (1 - eng.grass_share)
+    p_seen = 1 - math.exp(-KNOBS["gank_spot_rate_per_s"] * exposed_s)
+    return dict(geo, walk_s=eng.t, exposed_s=exposed_s, p_seen=p_seen)
+
+
+def partner_move():
+    """The lane partner's speed: the roster average."""
+    return sum(v * share for v, share in target_speeds())
+
+
+def run_gank(setup, level, target_move, r_policy=None, approach=None):
+    """One gank against a target of speed `target_move`.
+
+    gank_model "classic": the old 5 s window (run_gank_classic).
+    gank_model "approach": steps 3 + 4 above (the walk, step 1, comes in
+    as `approach`; best_gank does it once per level).
+    Returns damage dealt (share of the target's Health, capped at 100%),
+    Health lost in chase + escape (share of his max), whether the target
+    died, and the value of this gank if it was not spotted (`net`)."""
+    if KNOBS["gank_model"] == "classic":
+        return run_gank_classic(setup, level, target_move, r_policy)
+    ap = approach or gank_approach(setup, level)
+    eng = make_engine(setup, level=level)
+    eng.flasks_pending = []
+    tgt = make_target(level)
+    tgt.immortal = True            # we watch its Health ourselves (kill = Health <= 0)
+    tgt.move = target_move
+    eng.enemies = [tgt]
+    start = eng.t
+    reaction = KNOBS["gank_reaction_s"]
+    dt = KNOBS["dt"]
+    # Walked here, then waited in the brush: this many quiet seconds decide
+    # whether Outrider (5 s) and Warden's shield (10 s) are on. No grass in
+    # the lane itself.
+    quiet = ap["walk_s"] + KNOBS["gank_brush_wait_s"]
+    eng.in_combat = False
+    eng.out_of_combat_since = start - quiet
+    eng.last_taken = start - quiet
+    eng.grass_share = 0.0
+    reveal = float(KNOBS["gank_reveal_gap_units"])
+    eng.gap = reveal
+    near = KNOBS["gank_enemies_near"]
+    eng.enemy_shapers_near = near
+    p_dmg, p_int = partner_attack(level)
+    partner = Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg, interval=p_int, is_shaper=True)
+    partner.next_swing = start + reaction
+    magic_dps = KNOBS["enemy_ability_dps_ratio"] * p_dmg / p_int
+    st = eng.stats()
+    eng._last_max_hp = st.max_hp
+    eng.tick(0.0, st)              # Warden's shield appears (if 10 s quiet)
+    hp0 = eng.hp
+    flee = ap["flee_units"]
+    run = 0.0                      # how far the target has run toward its tower
+    end = start + KNOBS["gank_max_s"]
+    contact = None
+    outcome = "time"
+    # ---- 3. CHASE: until the target is dead, safe at its tower, or time is up
+    while eng.t < end - 1e-9:
+        t = eng.t
+        # When will it reach the tower at its current pace? R's "finisher"
+        # rule fires just before that (it used to fire at the fixed 5 s).
+        pace = max(1.0, tgt.move)
+        safe_at = min(end, t + max(0.0, flee - run) / pace + max(0.0, start + reaction - t))
+        eng.step(dt, r_policy=r_policy, window_end=safe_at)
+        t = eng.t
+        if contact is None and eng.gap <= bk.ATTACK_RANGE:     # reached him (walk or dash)
+            contact = t - start
+        if not eng.in_combat and (eng.last_dealt >= start or eng.last_taken >= start):
+            eng.in_combat = True   # Outrider's bonus ends here
+        st = eng.stats()
+        # the target runs (not while stunned); W's chain slows it 25%
+        if t - start >= reaction and tgt.stunned_until <= t:
+            chained = eng.w_until >= t and tgt in eng.w_links
+            speed = tgt.move * (1 - (bk.W_SLOW if chained else 0.0))
+            if tgt.slow_until > t:         # another slow (Salous's R)
+                speed *= 1 - tgt.slow_pct
+            eng.gap += speed * dt
+            run += speed * dt
+        # he runs after it when he is not casting (his speed: Outrider,
+        # Salous's passive, Petrus's spin, Scavenger all count here)
+        if eng.gap > bk.ATTACK_RANGE and t >= eng.cast_lock:
+            eng.gap = max(bk.ATTACK_RANGE, eng.gap - st.move * dt)
+        if eng.gap > bk.W_BREAK and eng.w_links:
+            eng.w_links = []       # the chain breaks
+        if contact is None and eng.gap <= bk.ATTACK_RANGE:
+            contact = t - start
+        # the lane partner hits back (when more than one enemy is near)
+        if near >= 2 and t - start >= reaction:
+            if t >= partner.next_swing:
+                eng.take_hit(partner, st)
+                partner.next_swing = t + p_int
+            eng.take_magic(magic_dps * dt * (near - 1), st)
+        if tgt.hp <= 0:
+            outcome = "kill"
+            break
+        if run >= flee:
+            outcome = "safe"
+            break
+    chase_s = eng.t - start
+    dealt = min(1.0, eng.dmg_dealt / tgt.max_hp)
+    killed = outcome == "kill"
+    hp_after_chase = eng.hp
+    # 4. ESCAPE: sideways off the lane to the jungle edge, then into the brush
+    esc = escape(eng, KNOBS["gank_escape_to_fog_units"] + KNOBS["gank_brush_depth_units"],
+                 partner, p_int, magic_dps, near - 1)
+    mx = eng.stats().max_hp
+    lost = max(0.0, hp0 - eng.hp)
+    lost_pct = lost / mx
+    value = dealt + KNOBS["gank_kill_bonus"] * (1.0 if killed else 0.0) - KNOBS["gank_hp_weight"] * lost_pct
+    return {"damage": eng.dmg_dealt, "target_hp": tgt.max_hp, "pct": dealt,
+            "lost": lost, "lost_pct": lost_pct,
+            "chase_lost_pct": max(0.0, hp0 - hp_after_chase) / mx,
+            "escape_lost_pct": max(0.0, hp_after_chase - eng.hp) / mx,
+            "net": value, "killed": killed, "outcome": outcome,
+            "contact_s": contact if contact is not None else chase_s,
+            "chase_s": chase_s, "escape_s": esc["escape_s"], "escaped": esc["escaped"],
+            "run_units": run}
+
+
+def escape(eng, distance, partner, p_int, magic_dps, partners):
+    """Step 4: walk `distance` units back into the brush while the lane
+    partner chases at the roster's average speed and hits him whenever it
+    is within `partner_range_units`. He starts next to it (it was hitting
+    him in the chase). Kit speed-ups are used first (Petrus's spin,
+    Salous's W: Engine.escape_boost). The last `gank_brush_depth_units`
+    are tall grass (Adventurer +8%); in there he is out of sight and safe.
+    Outrider comes back after 5 s without dealing or taking damage."""
+    dt = KNOBS["dt"]
+    rng = KNOBS["partner_range_units"]
+    brush = KNOBS["gank_brush_depth_units"]
+    v_p = partner_move()
+    eng.enemies = []               # the target is dead or under its tower
+    eng.gap = None
+    eng.enemy_shapers_near = max(0, partners)   # Brawler: only the partner now
+    eng.in_combat = True
+    st = eng.stats()
+    eng._last_max_hp = st.max_hp
+    eng.escape_boost(st)
+    t0 = eng.t
+    left = distance
+    p_gap = 0.0                    # how far the partner is behind him
+    p_still_until = -1.0           # the partner stands still while it swings
+    while left > 1e-9 and eng.t - t0 < KNOBS["gank_escape_max_s"] - 1e-9:
+        t = eng.t
+        eng.grass_share = 1.0 if left <= brush else 0.0
+        quiet_since = max(eng.last_dealt, eng.last_taken)
+        eng.in_combat = t - quiet_since < KNOBS["outrider_refresh_s"]
+        eng.out_of_combat_since = quiet_since
+        st = eng.stats()
+        eng._last_max_hp = st.max_hp
+        eng.tick(dt, st)
+        moved = st.move * dt if t >= eng.cast_lock else 0.0
+        left -= moved
+        # the partner keeps up if it is as fast (except while it swings);
+        # it never gets ahead of him
+        p_moved = v_p * dt if t >= p_still_until else 0.0
+        p_gap = max(0.0, p_gap + moved - p_moved)
+        if partners >= 1 and p_gap <= rng:
+            if t >= partner.next_swing:
+                eng.take_hit(partner, st)
+                partner.next_swing = t + p_int
+                p_still_until = t + KNOBS["partner_attack_windup_s"]
+            eng.take_magic(magic_dps * dt * partners, st)
+        eng.t += dt
+    return {"escape_s": eng.t - t0, "escaped": left <= 1e-9}
+
+
+def best_gank(setup, level):
+    """The gank against every target speed in the roster (weighted by how
+    many shapers have it); at level 6+ R as opener and as finisher, the
+    better kept. Approach model: adds the walk (once per level), the chance
+    of being seen, the expected value per gank (`ev`), and the length of a
+    whole gank trip (`cycle_s`, for tempo)."""
+    if KNOBS["gank_model"] == "classic":
+        return best_gank_classic(setup, level)
+    ap = gank_approach(setup, level)
+    keys = ("pct", "lost_pct", "chase_lost_pct", "escape_lost_pct", "net", "contact_s",
+            "chase_s", "escape_s")
+    out = {k: 0.0 for k in keys}
+    out.update(kill_share=0.0, escaped_share=0.0, by_speed=[])
+    policies = ("finisher", "opener") if level >= 6 else (None,)
+    for v, share in target_speeds():
+        r = max((run_gank(setup, level, v, p, approach=ap) for p in policies), key=lambda r: r["net"])
+        out["by_speed"].append(dict({k: r[k] for k in keys}, speed=v, share=share,
+                                    killed=r["killed"], outcome=r["outcome"]))
+        for k in keys:
+            out[k] += share * r[k]
+        out["kill_share"] += share * (1.0 if r["killed"] else 0.0)
+        out["escaped_share"] += share * (1.0 if r["escaped"] else 0.0)
+    p = ap["p_seen"]
+    # Expected value of one gank: seen -> the laner backs off (gank_seen_value);
+    # not seen -> the fight above.
+    out["p_seen"] = p
+    out["ev"] = (1 - p) * out["net"] + p * KNOBS["gank_seen_value"]
+    out["ev_dealt"] = (1 - p) * out["pct"]
+    out["approach_s"] = ap["walk_s"]
+    out["exposed_s"] = ap["exposed_s"]
+    # One trip: walk there, wait, chase, escape, walk back (taken as long as
+    # the walk there), plus the farming between ganks.
+    out["cycle_s"] = (2 * ap["walk_s"] + KNOBS["gank_brush_wait_s"] + out["chase_s"]
+                      + out["escape_s"] + KNOBS["gank_cycle_farm_s"])
     return out

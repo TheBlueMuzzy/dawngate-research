@@ -93,6 +93,7 @@ def one_run(setup, ref, dt):
                      "casts": c.get("casts", {}), "dealt_by": c.get("dealt_by", {})})
     best = max(rows, key=lambda r: r["score"])
     return dict(best, dealt=100 * m["gank"]["pct"], lost=100 * m["gank"]["lost_pct"],
+                gank=m["gank"], gank_part=ev.gank_part(m["gank"], ref),
                 tactics={r["tactic"]: {"clear_s": r["clear_s"], "hp_left": r["hp_left"],
                                        "score": r["score"]} for r in rows})
 

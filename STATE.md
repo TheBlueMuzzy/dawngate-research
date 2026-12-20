@@ -1,6 +1,7 @@
 # STATE — Dawngate research
 
 ## ▶ RESUME HERE (2026-12-19, six saved pages compared)
+- **New gank model (2026-12-19):** walk to the brush, chance of being seen, chase to the tower, escape, tempo. Rankings unchanged; movement passives still ties. Details at the bottom: "Gank model, approach version". Every table below was made with the old gank model; the new early scores are 0.002–0.013 higher.
 - Muzzy's 6 saved pages (BrawlerWardenHaste, AdventurerHoplite Armor, Lifesteal, Warden AR/Pwr/Drain, RavHop, AdvRav) scored for Basko from their in-game totals: `python tools/compare_six_pages.py` → results/six_pages.json. Improved versions keeping each passive pair: tools/six_pages_improve.py → results/six_pages_extra.json.
 - Ranking (combined early+late): Warden page 4 ≈ recommended (tie) > Lifesteal 3 > RavHop 5 > Brawler/Warden 1 > Adv/Hop 2 ≈ AdvRav 6. The pages with no Lifedrain are about 0.1 worse early: clear +20–30 s, about 300 less Health left.
 - **Petrus now simulated** (2026-12-19): `setup["shaper"] = "petrus"` (default "basko"; `sim.make_engine` picks the engine). Kit numbers in tools/petrus.py, `sim.PetrusEngine`, assumptions as `petrus_*` knobs in knobs.py, tests in tools/tests/test_petrus.py. `python tools/compare_pages_petrus.py` → results/petrus_pages.json (his own order EQWQQ since the spin fix (was QEWQQ), own empty-page reference, own duel calibration, extra level-8 mid-game duel). Uses Basko's items and route for now.
@@ -81,7 +82,27 @@
   - Petrus: **Duelist .313** > Warden .232 ≈ Hoplite .232 > Ravager .222 > ... none .128, Adventurer .123, Outrider .118.
   - Salous: **Duelist .361** > Warden .306 ≈ Ravager .306 > Hoplite .292 > ... Outrider .256, Adventurer .255, none .254.
 - Duelist (basic attacks stack a mark, up to 3, +5-14 magic each) works on jungle creatures: about +25% basic-attack damage on long camp fights. Contradicts Muzzy's "Duelist is just for ADCs" assumption — tell him.
-- Movement passives: about 1 s faster clear. Walking is ~57 s of a ~214 s clear; Outrider is off for the first 5 s after each camp; Adventurer only in grass (25% knob). The gank model starts at the reveal distance, so getting to lane sooner is only counted as clear time — a gap.
+- Movement passives: about 1 s faster clear. Walking is ~57 s of a ~214 s clear; Outrider is off for the first 5 s after each camp; Adventurer only in grass (25% knob). The gank model starts at the reveal distance, so getting to lane sooner is only counted as clear time — a gap. (Closed 2026-12-19: see "Gank model, approach version" below.)
 - Not yet checked: duels/mid8 with Duelist; a solver page with Duelist + Warden (+ Draining).
 - Ravager on page 4: Basko fastest clear of all passives (201 s vs Warden 214 s); Salous ties Warden; Petrus switches to one-at-a-time pulls (slower, more Health left).
-- IN FLIGHT (2026-12-19): Muzzy: "definitely need to value ganks properly". A helper is building a proper gank model (approach from the last camp, being spotted, chase to tower, move speed counts), then the passive swap is re-run. After that: solver pages with Duelist / Ravager / Warden, scored early + mid + late.
+
+## Gank model, approach version (2026-12-19, now the default)
+- Muzzy: "definitely need to value ganks properly". Built in tools/sim.py (`gank_approach`, `run_gank`, `escape`, `best_gank`), scored in tools/evaluate.py (`gank_part`). Knobs: `gank_*`, `partner_range_units`, `partner_attack_windup_s` in knobs.py. Old model kept as `KNOBS["gank_model"] = "classic"` (`run_gank_classic`, `best_gank_classic`). Tests: tools/tests/test_gank.py.
+- **Audit (why Outrider/Adventurer did nothing):** move speed WAS applied in the old chase, but (1) every kit closes the 500-unit start gap with a dash (Basko Q/E/R, Petrus W leap, Salous Q lunge), so Outrider only got him there ~0.1 s sooner; (2) the target could never get away (fixed 5 s window, no tower), so speed never decided anything; (3) the walk to lane, being seen and the escape weren't in the gank at all. Real bug fixed: Adventurer only worked out of combat; its text has no combat rule (it now works in grass any time — no change to clears).
+- **The model:**
+  1. Approach: walk last camp → nearest lane (terrain path, ~103 m, ~9 s). Outrider off the first 5 s; Adventurer in the grass share. Then 2 s wait in the brush (knob). Outrider/Warden at the gank start now depend on walk + wait (Warden needs 10 s: 9.0 + 2 = 11).
+  2. Seen: the last 25 m in sight (minus grass) → P(seen) = 1 − exp(−0.15/s × seconds). ~22% today; seen = laner backs off, worth 0.
+  3. Chase: target runs from the lane middle to its outer Binding; safe at 800 units (knob; data has no Binding range) → ~1360 units, ~4-6 s. Damage capped at 100%; a kill ends it, +0.5 bonus.
+  4. Escape: 600 units to the jungle edge + 300 into the brush (Adventurer counts there), partner chases at the roster average speed, hits within 300, stops 0.25 s per swing. Petrus spins (+15%), Salous casts W (Haste) if ready.
+  5. Value per gank = dealt + kill bonus − Health lost (chase + escape); EV = P(not seen) × value. Tempo: × (reference trip / this trip); trip = 2 × walk + wait + chase + escape + 45 s farming.
+- **Passive swap, old → new early score** (tools/passive_swap.py → results/passive_swap.json):
+  - Basko: Warden .394→.399, Duelist .374→.380, Ravager .356→.362, Hoplite .351→.357, Rogue .343→.348, Brawler .336→.345, Berserker .335→.344, Outrider .333→.342, Adventurer .331→.340, none .329→.335.
+  - Petrus: Duelist .313→.318, Warden .232→.237, Hoplite .232→.237, Ravager .222→.227, ... none .128→.132, Adventurer .123→.129, Outrider .118→.122.
+  - Salous: Duelist .361→.364, Warden .306→.310, Ravager .306→.309, Hoplite .292→.294, ... Outrider .256→.261, Adventurer .255→.261, none .254→.257.
+  - Same order as before for all 3 shapers. Outrider/Adventurer now beat "none" by +0.004–0.007 (was +0.002–0.004): ties.
+- **Muzzy's claim measured:** move speed now counts, but it is small. Outrider: walk 9.00 → 8.63 s, seen 21.7% → 20.0%, trip 72.8 → 72.1 s; chase damage unchanged (damage is limited by cooldowns, and the target reaches its tower at ITS speed); escape unchanged (in combat). With knobs set to favour speed (50 m in sight, 2× spot rate, 20 s farming, 50% grass, longer escape) Outrider is still only +0.006. Kit speed matters more: Salous's passive is worth EV +0.034 → +0.118 per gank (dealt 54% → 61%); Petrus's spin barely (chase 4.92 → 4.87 s).
+- **Warden now hinges on the brush wait:** wait 0.5 s instead of 2 → Warden's gank value drops to 0 (score −0.026 Basko, −0.032 Salous, −0.036 Petrus). Ask Muzzy how long he waits in the brush.
+- Page rankings (six pages, Petrus 7, Salous 7): unchanged; every early score up 0.002–0.013. "lost" in those tables is now chase + escape (~42% vs ~21% before).
+- Stability: every spread ≤ 0.039; the largest (Salous + Adventurer 0.039, Petrus page 1 0.038) come from the clear (known creature swing-timer drift), the gank part moves ≤ 0.003.
+- Doubts: all new numbers are guesses (sight 25 m, spot rate, Binding range 800, escape 600, brush wait 2 s, farming 45 s). The lane partner still hits from 0.5 s whatever the distance (old assumption), which ends Outrider early. Ganks start at full Health. Petrus's level-3 gank is a losing trade, so faster trips make his score slightly worse.
+- Next: solver pages with Duelist / Ravager / Warden, scored early + mid + late.

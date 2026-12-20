@@ -6,16 +6,22 @@ The three metrics
            nearest lane, ready to gank (lower is better). Walking goes
            around walls (tools/terrain.py).
   hp     - Health left after the clear (higher is better)
-  gank   - the level 3 and level 6 lane ganks (sim.best_gank): a chase from
-           the grass, then a trade while the target's lane partner hits
-           back. Gank trade = damage dealt (share of the target's Health)
-           minus Health lost (share of Basko's max Health), averaged over
-           every target speed in the roster and both levels.
+  gank   - the level 3 and level 6 lane ganks (sim.best_gank), averaged
+           over every target speed in the roster and both levels.
+           Approach model (KNOBS gank_model = "approach", the default):
+             value of one gank if not seen = damage dealt (share of the
+               target's Health, capped at 100%) + kill bonus if it dies
+               - Health lost in chase + escape (share of his max Health)
+             expected value (ev) = P(not seen) x value + P(seen) x seen value
+             tempo = reference gank trip time / this page's trip time
+           Classic model (the old one): trade = damage dealt - Health lost
+           in a fixed 5 s window, no walk, no tower, no escape.
 
 The balanced score (each part is a gain, so they can be added):
   clear part = (reference time - time) / reference time
   hp part    = Health left / Basko's level-5 max Health with no loadout
-  gank part  = (trade - reference trade) / reference damage dealt
+  gank part  = approach: (ev x tempo - reference ev) / reference expected damage
+               classic:  (trade - reference trade) / reference damage dealt
   score      = weighted average, weights in KNOBS["weights"]
 The reference is fixed by the pipeline (empty page, provisional start).
 Dying during the clear costs the whole clear part and all of the hp part.
@@ -26,10 +32,11 @@ from knobs import KNOBS
 
 
 def gank_summary(ganks):
-    """Average the per-level gank results."""
+    """Average the per-level gank results (every number they share)."""
     n = len(ganks)
-    return {k: sum(g[k] for g in ganks.values()) / n
-            for k in ("pct", "lost_pct", "net", "contact_s", "kill_share")}
+    first = next(iter(ganks.values()))
+    keys = [k for k, v in first.items() if isinstance(v, (int, float)) and not isinstance(v, bool)]
+    return {k: sum(g[k] for g in ganks.values()) / n for k in keys}
 
 
 def metrics(setup):
@@ -43,6 +50,19 @@ def metrics(setup):
     return {"clears": clears, "ganks": ganks, "gank": gank_summary(ganks)}
 
 
+def set_gank_ref(ref, gank):
+    """The empty page's gank numbers, the yardstick for the gank part.
+    Classic: its trade and damage. Approach: its expected value, expected
+    damage (P(not seen) x damage) and gank trip time."""
+    ref.dealt = gank["pct"]
+    ref.trade = gank["net"]
+    ref.model = KNOBS["gank_model"]
+    if ref.model != "classic":
+        ref.ev = gank["ev"]
+        ref.ev_dealt = gank["ev_dealt"]
+        ref.cycle = gank["cycle_s"]
+
+
 class Reference:
     def __init__(self, setup):
         empty = dict(setup, page={}, passive=None)
@@ -50,12 +70,22 @@ class Reference:
         ok = [c for c in m["clears"] if not c["died"]]
         self.time = min(c["clear_time"] for c in ok) if ok else 360.0
         self.max_hp = bk.base_line("health", 5)
-        self.dealt = m["gank"]["pct"]
-        self.trade = m["gank"]["net"]
+        set_gank_ref(self, m["gank"])
+
+
+def gank_part(gank, ref):
+    """The gank part of the score (see the top of this file)."""
+    if getattr(ref, "model", "classic") == "classic" or "ev" not in gank:
+        return (gank["net"] - ref.trade) / ref.dealt
+    # Tempo: a shorter trip (walk + chase + escape + farming between ganks)
+    # means more ganks in the same minutes. Why a ratio of trip times: the
+    # number of ganks in a stretch of game is that stretch / trip time.
+    tempo = ref.cycle / gank["cycle_s"] if KNOBS["gank_tempo"] else 1.0
+    return (gank["ev"] * tempo - ref.ev) / ref.ev_dealt
 
 
 def parts(clear, gank, ref):
-    g = (gank["net"] - ref.trade) / ref.dealt
+    g = gank_part(gank, ref)
     if clear["died"]:
         left = 10 - clear["camps_done"]
         return {"clear": -1.0 - 0.1 * left, "hp": 0.0, "gank": g}

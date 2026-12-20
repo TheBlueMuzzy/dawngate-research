@@ -97,14 +97,96 @@ KNOBS = {
     "target_item_armor": 0,
     "target_item_mr": 0,
     "target_item_health": 0,
+    # ------------------------------------------- the gank, approach model
+    # (2026-12-19, sim.run_gank / sim.gank_approach / evaluate.parts)
+    # Which gank model scores the early game:
+    #   "approach" = walk to the lane brush, maybe get spotted, chase the
+    #                target until it reaches its tower, then escape from its
+    #                lane partner; value per gank x ganks per minute.
+    #   "classic"  = the old one: start 500 from the target, fixed 5 s
+    #                window, no tower, no walk, no escape (kept only to show
+    #                old scores next to new ones).
+    # Why the change: in the classic model Outrider/Adventurer changed
+    # nothing, because every kit closes the 500 gap with a dash (Basko Q/E/R,
+    # Petrus W leap, Salous Q lunge) and the target could never get away.
+    "gank_model": "approach",
+    # APPROACH: the walk from the last camp of the route to the nearest lane
+    # middle (terrain path). Outrider is off for its first 5 s (he just left
+    # a camp); Adventurer counts in the grass share of the walk.
+    # Then he waits in the lane brush this long for the laner to step up.
+    # Guess. It also decides Warden: the shield needs 10 s without damage,
+    # so walk + wait must reach 10 s (the walk is about 8-9 s).
+    "gank_brush_wait_s": 2.0,
+    # SPOTTED: only the last stretch of the walk, near the lane, can be seen
+    # by the laner or a ward (each shaper has a free ward every 3 min - map
+    # data). Time in that stretch outside the grass = "exposed" seconds.
+    # No sight ranges in the data; 25 m is a guess at "the jungle edge a
+    # laner can see".
+    "gank_exposed_m": 25.0,
+    # Chance per exposed second that the laner notices and backs off.
+    # P(seen) = 1 - exp(-rate x exposed seconds): an expected value, no dice.
+    # Guess: 0.15 -> about 1 in 6 ganks seen with 1.6 s exposed.
+    "gank_spot_rate_per_s": 0.15,
+    # What a spotted gank is worth (share of a target's Health): the laner
+    # backs off, nobody fights. 0 = nothing gained, nothing lost (the lost
+    # farm of the laner is ignored).
+    "gank_seen_value": 0.0,
+    # CHASE: the target stands at the lane middle (early waves meet there)
+    # this many metres toward its own tower (0 = at the middle) ...
+    "gank_laner_from_middle_m": 0.0,
+    # ... and runs to its outer Binding (tower). Once it is this close to
+    # the Binding it is safe and the chase ends (no tower dives). The data
+    # gives no Binding range (attack_range_units: null); the base tower's
+    # is 1309. 800 is a guess (lane towers are shorter-ranged than the base
+    # tower in most MOBAs). From the lane middle that leaves ~1300-1400
+    # units of running: about 3.5 s at 380 speed.
+    "gank_tower_range_units": 800,
+    # The chase can't last longer than this (long stuns + slows).
+    "gank_max_s": 8.0,
+    # A kill is worth this much more than its damage (share of a target's
+    # Health): the laner is gone for the respawn, gives kill vim, and loses
+    # the wave. Guess. Damage is capped at 100% of the target's Health.
+    "gank_kill_bonus": 0.5,
+    # ESCAPE: after the chase he walks off the lane to the nearest jungle
+    # edge (the jungle lines both sides of a lane, so this is sideways, not
+    # back down the whole chase), then into the brush (as deep as
+    # `gank_brush_depth_units`), while the lane partner chases him.
+    # 600 units (~18 m) to the jungle edge is a guess (no lane widths in
+    # the data). A first try walked back the full chase (~2000 units, 5 s
+    # of being hit): too long, the escape cost more than the whole chase.
+    "gank_escape_to_fog_units": 600,
+    # The partner runs at the roster's average speed and hits him while
+    # it is within this range (melee ~130, ranged ~500: a mix). Guess.
+    "partner_range_units": 300,
+    # Each basic attack stops the chasing partner this long (the swing's
+    # wind-up), so a chaser that keeps attacking falls behind. Guess,
+    # the same as Basko's cast_time_s.
+    "partner_attack_windup_s": 0.25,
+    # The last part of the escape is inside the brush (tall grass, so
+    # Adventurer's +8% counts there); out of sight there, the partner stops.
+    "gank_brush_depth_units": 300,
+    # The partner gives up after this long anyway.
+    "gank_escape_max_s": 6.0,
+    # TEMPO: ganks per minute. One gank "cycle" = walk to lane + brush wait
+    # + chase + escape + walk back + this much farming in between (one or
+    # two camps and their walks, ~30 s each - a guess). A faster jungler
+    # fits more cycles in the same minutes: gank value is multiplied by
+    # (reference cycle / this page's cycle). The clear part of the score
+    # already counts the first arrival (clear ends at the lane), so tempo
+    # here is only the "more ganks later" part - no double counting.
+    "gank_cycle_farm_s": 45.0,
+    "gank_tempo": True,
+
     # Rogue passive: Basko comes out of the fog, so the first basic attack
     # on the target is a Sneak Attack.
     "rogue_first_hit": True,
     # Reaper (+30 Power for 10 s on a kill or assist): Basko's kill counts
     # when his damage passes the target's Health inside the window. Assists
     # (an ally gets the kill) are not given, so Reaper is a lower bound.
-    # Warden: the 7% shield is up when the gank starts (he walked in for
-    # more than 10 s without being hit). Outrider: on until his first hit.
+    # Warden: classic model - the 7% shield is always up at the gank start;
+    # approach model - only if walk + brush wait reach 10 s.
+    # Outrider: on until his first hit (approach model: only if the walk +
+    # wait gave it 5 s to come back after the last camp).
     # Hoplite: 10% of his Armor as Power, everywhere.
 
     # ---------------------------------------------------- level-scaled text

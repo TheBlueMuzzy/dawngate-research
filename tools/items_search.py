@@ -23,7 +23,7 @@ import itertools
 
 import gamedata
 import items as itm
-from evaluate import gank_summary, parts, score_parts
+from evaluate import gank_summary, parts, score_parts, set_gank_ref
 from knobs import KNOBS
 from parallel import pmap
 import sim
@@ -60,8 +60,7 @@ class PhaseRef:
         clears, ganks, gank = phase.run(setup)
         self.time = min(c["clear_time"] for c in clears)
         self.max_hp = max(c["max_hp"] for c in clears)
-        self.dealt = gank["pct"]
-        self.trade = gank["net"]
+        set_gank_ref(self, gank)
 
 
 def judge(phase, ref, setup, weights=None):
