@@ -43,7 +43,8 @@ try {
   }
   await browser.close()
 } finally {
-  if (process.platform === 'win32') execSync(`taskkill /pid ${server.pid} /T /F`, { stdio: 'ignore' })
+  // the server may already be gone; a failed kill must not hide the real error
+  if (process.platform === 'win32') { try { execSync(`taskkill /pid ${server.pid} /T /F`, { stdio: 'ignore' }) } catch { /* already gone */ } }
   else server.kill()
 }
 console.log(failed ? 'Smoke test FAILED' : 'Smoke test passed')
