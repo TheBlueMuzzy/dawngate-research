@@ -3,7 +3,7 @@
 ## Jungle guide page (2026-12-20) — what Muzzy wants now
 - Muzzy: "I don't want to dev the second loop. all I want to do is get a graphic of the map, then i can select a shaper, and it shows me the first jungle path, and the loadout, and the build path, including which spells to take, and order of unlocking and maxing abilities."
 - Built: guide/ (index.html + data.json from tools/guide_data.py + map.png). Artifact "Dawngate jungle guide" https://claude.ai/artifact/DnRmFNLzWVg1sd5vkXV6XD (slug 678564ed-2f59-46dd-8bf2-4a9add55b3ec). Publish from a scratchpad copy (publish_files can't read the dev folder).
-- Picks: Basko Warden page, Petrus Ravager, Salous Warden (ties noted). Spells: Vanquish 1, Exceed 10, Blitz 20 (judgement, not simulated). Items = game's suggested build. Max order after level 5 = sim rule (untested).
+- Picks: Basko Warden page, Petrus Ravager, Salous Warden (ties noted). Spells (Muzzy 2026-12-20): Vanquish 1, Blink 10, Blitz or Wither 20 (only Vanquish simulated). Artifact version 1797746875-3081. Items = game's suggested build. Max order after level 5 = sim rule (untested).
 
 
 ## ▶ RESUME HERE (2026-12-19, late) — the 3 Loadouts: COMPLETE (Muzzy built all 3, Adventurer swapped to Power sparks)
