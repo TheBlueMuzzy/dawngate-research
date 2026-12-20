@@ -85,11 +85,11 @@
 - Muzzy's screenshots: images/loadout/muzzy/.
 
 ## Ask Muzzy (open)
-- (2026-12-20) Does Salous's fungus-buff start feel right in play (invade risk, laner help)?
 1. Early vs late weighting. Claude's pick: equal.
 2. Which shaper after Basko. Claude's pick: his next favourite jungler.
 
 ## Decided by Muzzy (2026-12-19)
+- (2026-12-20) Starts: "salous could start green or blue. basically no one starts orange really." Route searches: only green (fish/Power) or blue (fungus/Haste) buff as first camp. Salous keeps blue (sim .295 vs green .255).
 - (2026-12-20) After the first gank he goes BACK to base before the money pigs (second_loop.py already does this).
 - Wording (2026-12-20): call creature/minion kills "Farm" in reports, never "kills" (kills = enemy shapers). The sim's "kills"/"creature_kills" are jungle creatures only (no lane minions).
 - **No team-fight simulator.** Too many unknowns (every shaper's items and choices). Don't propose it again unless he asks.
