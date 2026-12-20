@@ -1,6 +1,6 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-19, late) — the 3 Loadouts are built
+## ▶ RESUME HERE (2026-12-19, late) — the 3 Loadouts: COMPLETE (Muzzy built all 3, Adventurer swapped to Power sparks)
 - `python tools/three_loadouts.py` (`--score` reuses results/three_loadouts_candidates.pkl). Solver per passive per shaper (passive required, top 8 each), pooled, every page scored for all 3 shapers: early (3 steps) + mid8 duel; winner = best average (early+mid)/2. Table in results/three_loadouts.log, numbers in results/three_loadouts.json.
 - **Warden** (results/loadout_warden.png): Warden + 2 Draining (Power sparks) + green Health square. Totals Health 34.5, LD 4, Power 4.4. Avg e+mid .241. Ties: all 13 Warden pages .197-.241; Armor versions (Armor 10, LD 4, Power 3.2) .239 and his page 4 .235.
 - **Ravager** (results/loadout_ravager.png): Ravager + 2 Draining + Health square + 2 Health triangles. Totals Armor 3, Health 35.8, LD 4, Power 4.8. Avg .236; all 25 pages .217-.236 (ties); his page 2 last (.217). One half-cell left empty.
@@ -15,7 +15,9 @@
   - Known: run_clear "lowest_hp" is a wrong report field (unused in scores). run_clear returns no dealt_by when he dies.
 - **Re-run with Vanquish + Resilience start + suggested builds (results/three_loadouts.log/json):** his built pages vs best: Warden .246 vs .253 (tie; Armor 9-10 versions lead by a hair), Ravager .249 vs .258 (tie), Adventurer .190 vs .217 (tie by the 0.04 rule, but Petrus .173 vs .230). Told him: keep Warden + Ravager; on Adventurer swap the 6 Armor sparks in the multi-colour sockets to green Power (same stones; Armor 2, LD 4, Power 7.2). 2 Draining stones still in every top page.
 - Vanquish rule now Muzzy's (2026-12-19): big camps only (buff, money pigs, Parasite), biggest creature (knob vanquish_camp_types). Re-scored: Warden his .244 vs .246, Ravager .248 vs .259, Adventurer .189 vs .218 (Power-spark swap page). Same advice. Asked: does he take the money pigs in his first clear? (route has none.)
-- Next: Muzzy builds them in game and sends "Loadout Statistics" screenshots to check; then each shaper's own items.
+- Money pigs (Muzzy 2026-12-19): NOT in the first clear (too tough without a leash, which is unlikely); taken after the first clear + gank. The sim's 10-camp route is right as is.
+- Next: each shaper's own ability order + route check (all use Basko's route); later, the money pigs after the gank (second loop).
+- (old) Next: Muzzy builds them in game and sends "Loadout Statistics" screenshots to check; then each shaper's own items.
 
 
 ## (done, see above) "Build the 3 Loadouts" plan
