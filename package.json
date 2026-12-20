@@ -1,0 +1,7 @@
+{
+  "name": "dawngate-research",
+  "private": true,
+  "scripts": {
+    "smoke": "node site/smoke.mjs"
+  }
+}
