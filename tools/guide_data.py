@@ -79,7 +79,12 @@ IT = json.load(open(os.path.join(ROOT, "results", "freia_item_test.json"), encod
 sim_builds["freia"]["full"] = IT["rows"][0]["items"]
 # Defence row, only if needed (Muzzy's list; tools/freia_defence.py says which item to sell)
 DF = json.load(open(os.path.join(ROOT, "results", "freia_defence.json"), encoding="utf-8"))
-sim_builds["freia"]["defence"] = [{"item": n, "sell": d["sell"], "when": d["when"]} for n, d in DF["items"].items()]
+# Muzzy (2026-12-21): "Alt Final ... the item you sell, and what you buy instead ... with a statement:
+# If you need MR (magic resist). If you need AR (Armor), etc"
+NEED = {"Equilibrium": "If you need AR (Armor)", "Stability": "If you need MR (Magic Resist)",
+        "Momentum": "If you face lots of CC (stuns, roots)", "Rebirth": "If you keep getting burst down"}
+sim_builds["freia"]["defence"] = [{"item": n, "sell": d["sell"], "when": d["when"], "need": NEED[n]}
+                                  for n, d in DF["items"].items()]
 names |= set(DF["items"])
 for k in ("first_back", "core", "full"):
     names |= set(sim_builds["freia"][k])

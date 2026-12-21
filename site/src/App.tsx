@@ -19,7 +19,7 @@ const D = data as unknown as {
   shapers: Record<ShaperId, ShaperData>
   items: Record<string, Item>
   builds: { start: { items: string[] }; shapers: Record<ShaperId, { core: string[]; offensive: string[]; defensive: string[] }> }
-  builds_sim: Partial<Record<ShaperId, { first_back: string[]; core: string[]; full: string[]; defence?: { item: string; sell: string; when: string }[] }>>
+  builds_sim: Partial<Record<ShaperId, { first_back: string[]; core: string[]; full: string[]; defence?: { item: string; sell: string; when: string; need: string }[] }>>
 }
 const SLOT_COL: Record<string, string> = { Q: '#e5484d', W: '#3e8ce0', E: '#46a758', R: '#d9b45a' }
 const LEVELS = 20
@@ -265,14 +265,21 @@ function Loadout({ sh }: { sh: ShaperId }) {
 
 // ---------- Items ----------
 // Key stats in their in-game colours (Muzzy 2026-12-21: "Haste = blue text, power = green text, etc.").
-// Power green, Haste blue, Health red (Dawngate's item colours); Armor orange, MR purple (his HUD screenshot).
+// Colours sampled from his in-game item tooltips (styles.css .st-*); MR purple is from his HUD (no tooltip yet).
 // The number in front of the stat word ("30 Haste") or right after it ("Power 10.3") takes the colour too.
-const STAT_RE = /((?:\+?\d[\d.]*%?\s)?(?:Magic Resistance|MR|Power|Haste|Health|Armor)(?:\s\d[\d.]*%?)?)/g
-const STAT_CLASS = (s: string) => /Magic Resistance|MR/.test(s) ? 'st-mr' : /Power/.test(s) ? 'st-power'
+// "Health Regen" / "Regen" is listed before "Health" so regen gets its own lighter red.
+// A Power ratio like "(+120%)" or "(+75% of Power)" is green, as in the game.
+const STAT_WORDS = 'Health Regen per 5 Seconds|Health Regen|Regen/5s|Regen|Magic Resist(?:ance)?|MR|Lifedrain(?: [(]%[)])?'
+  + '|Movement Speed|Movespeed|Mastery|Power|Haste|Health|Armor'
+const STAT_RE = new RegExp(`([(][+]\\d[\\d.]*%[^)]*[)]|(?:[+]?\\d[\\d.]*%?\\s)?(?:${STAT_WORDS})(?:\\s\\d[\\d.]*%?)?)`, 'g')
+const STAT_CLASS = (s: string) => s.startsWith('(') ? 'st-power'
+  : /Regen/.test(s) ? 'st-regen' : /Magic Resist|MR/.test(s) ? 'st-mr' : /Lifedrain/.test(s) ? 'st-lifedrain'
+  : /Movement Speed|Movespeed/.test(s) ? 'st-move' : /Mastery/.test(s) ? 'st-mastery' : /Power/.test(s) ? 'st-power'
   : /Haste/.test(s) ? 'st-haste' : /Health/.test(s) ? 'st-health' : 'st-armor'
 export function tint(text: string): ReactNode {
   return text.split(STAT_RE).map((p, i) => (i % 2 ? <span key={i} className={STAT_CLASS(p)}>{p}</span> : p))
 }
+const KIND_LABEL: Record<string, string> = { unique: 'Unique Passive', stacking: 'Stackable Passive', use: 'Active' }
 const statLine = (n: string) => {
   if (n === 'Vitality Potion') return '150 Health over 15 s'
   const it = D.items[n]
@@ -292,7 +299,8 @@ function ItemTile({ n, count }: { n: string; count?: number }) {
         <b>{n}</b>
         <span className="cd">{it?.cost} vim{it?.from.length ? ' · from ' + it.from.join(' + ') : ''}</span>
         <span className="txt">{tint(statLine(n))}</span>
-        {it?.effects?.map(e => <span key={e.name} className="txt"><em className="eff">{e.name}{e.kind === 'use' ? ' (use)' : ''}:</em> {tint(e.text)}</span>)}
+        {/* as in the game's tooltip: "Unique Passive - Name: text" */}
+        {it?.effects?.map(e => <span key={e.name} className="txt"><em className="kind">{KIND_LABEL[e.kind] ?? 'Passive'}</em> - <em className="eff">{e.name}</em>: {tint(e.text)}</span>)}
       </span>
     </div>
   )
@@ -343,15 +351,18 @@ function Items({ sh }: { sh: ShaperId }) {
               : <div className="lines">{l.map(([n, c]) => <LineageRow key={n} n={n} count={c} />)}</div>}
           </div>
         ))}
-        {/* Defence (only if needed): swap one non-core item for it; the sim says which one to sell */}
+        {/* Alt final (only if needed): sell one full-build item, buy this one instead; the sim says which to sell.
+            No lineage here: it's just item A for item B (Muzzy 2026-12-21). */}
         {pick === 'sim' && s?.defence && (
           <div className="step">
-            <b>Defence<small className="if">only if needed</small></b>
-            <div className="defs">
+            <b>Alt final<small className="if">only if needed</small></b>
+            <div className="swaps">
               {s.defence.map(d => (
-                <div className="def" key={d.item}>
+                <div className="swap" key={d.item}>
+                  <ItemTile n={d.sell} />
+                  <i className="arrow">›</i>
                   <ItemTile n={d.item} />
-                  <p><span className="sell">sell {d.sell}</span> {tint(d.when)}</p>
+                  <p><b>{d.need}</b>{tint(d.when)}</p>
                 </div>
               ))}
             </div>
