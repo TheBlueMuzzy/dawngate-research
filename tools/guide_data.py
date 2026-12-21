@@ -168,9 +168,12 @@ _tabs = [
              "slowest kill."},
     {"id": "burst", "name": "Burst", "first_back": _INV(_PB["first_back"]),
      "full": _PB["pick"]["order"], "defence": _alt({a: v["sell"] for a, v in _PB["alt"].items()}),
+     # Muzzy (2026-12-21): Decay out ("it takes 3 seconds for the dmg to come through ... a great dmg item for
+     # when you're tanky"), Conquest in (Aftermath). Sim: kill at 16 3.3 s vs 2.7 s with Decay (Decay's edge
+     # was its kill stacks + Pen, not the burn), told him.
      "note": "Nuke: Potency's lightning on your Q, then Armor cut by Destruction, Judgement and Rage so the combo "
-             "hits harder. Kills a level-16 enemy in about 2.7 s (combo + 2-3 basic attacks). Power 254 but only "
-             "2268 Health: get in, kill, get out."},
+             "hits harder, and Conquest makes the basic attack after each ability hit hard. Kills a level-16 enemy "
+             "in about 3.3 s (combo + 2-3 basic attacks). Power 239 but only 1948 Health: get in, kill, get out."},
 ]
 for t in _tabs:
     t["core"] = t["full"][:3]
