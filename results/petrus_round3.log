@@ -1,0 +1,18 @@
+armor    ['Decay', 'Justice', 'Ambition', 'Adamance', 'Defiance', 'Subjugation'] +1.606 (duel16 +0.142) {'ttk': 6.13, 'dps': 426, 'glory_dps': 0, 'glory_share': 0.0}
+scaling  ['Strife', 'Judgement', 'Justice', 'Prosperity', 'Subjugation', 'Decay'] +1.575 (duel16 +0.228) {'ttk': 5.68, 'dps': 459, 'glory_dps': 0, 'glory_share': 0.0}
+burst    ['Potency', 'Destruction', 'Decay', 'Strife', 'Judgement', 'Justice'] +1.566 (duel16 +0.067) {'ttk': 3.85, 'dps': 743, 'glory_dps': 0, 'glory_share': 0.0}
+== 1 Glory
+  armor    Glory for Subjugation  +1.567 vs +1.606 (-0.039)  duel {'ttk': 5.55, 'dps': 458, 'glory_dps': 42, 'glory_share': 0.092}  aura per enemy 40/s (HP 3518, enemy MR 81)
+  scaling  Glory for Decay        +1.561 vs +1.575 (-0.014)  duel {'ttk': 6.46, 'dps': 403, 'glory_dps': 46, 'glory_share': 0.114}  aura per enemy 42/s (HP 3757, enemy MR 81)
+  burst    Glory for Strife       +1.587 vs +1.566 (+0.021)  duel {'ttk': 3.85, 'dps': 750, 'glory_dps': 50, 'glory_share': 0.066}  aura per enemy 35/s (HP 2868, enemy MR 81)
+  search Glory tank (Glory + Strife + Prosperity, tank / Haste pool)
+  GLORY TANK ['Strife', 'Glory', 'Justice', 'Prosperity', 'Rebirth', 'Subjugation'] +1.570 (duel16 +0.235) {'ttk': 7.58, 'dps': 338, 'glory_dps': 43, 'glory_share': 0.128} stats25 {'max_hp': 3907, 'armor': 206, 'mr': 108, 'power': 100, 'haste': 80}
+== 2 Judgement
+  scaling  with Judgement +1.575; best without: Rampancy +1.553, Vengeance +1.536, Rebirth +1.533, Stability +1.486
+  burst    with Judgement +1.566; best without: Hostility +1.528, Corruption +1.520, Ruin +1.517, Preservation +1.514
+== 3 Adamance timing
+  as is                  Adamance #1 +1.540  #2 +1.540  #3 +1.540  #4 +1.606  #5 +1.606  #6 +1.606  | best ['Decay', 'Justice', 'Ambition', 'Adamance', 'Defiance', 'Subjugation'] armor25 216
+  Glory for Ambition     Adamance #1 +1.516  #2 +1.516  #3 +1.516  #4 +1.517  #5 +1.517  #6 +1.517  | best ['Decay', 'Justice', 'Glory', 'Adamance', 'Defiance', 'Subjugation'] armor25 231
+  Equilibrium for Ambition Adamance #1 +1.512  #2 +1.512  #3 +1.512  #4 +1.548  #5 +1.548  #6 +1.548  | best ['Decay', 'Justice', 'Equilibrium', 'Adamance', 'Defiance', 'Subjugation'] armor25 271
+  Vengeance for Ambition Adamance #1 +1.513  #2 +1.513  #3 +1.513  #4 +1.528  #5 +1.528  #6 +1.528  | best ['Decay', 'Justice', 'Vengeance', 'Adamance', 'Defiance', 'Subjugation'] armor25 221
+  Hope for Ambition      Adamance #1 +1.500  #2 +1.500  #3 +1.500  #4 +1.212  #5 +1.212  #6 +1.212  | best ['Adamance', 'Decay', 'Justice', 'Hope', 'Defiance', 'Subjugation'] armor25 251

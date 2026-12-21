@@ -1,0 +1,1145 @@
+{
+ "note": "Petrus tabs, round 3 (Muzzy, 2026-12-21):\n 1 Glory: \"good if I'm tanky with high haste because I can spam my abilities to\n   stay near them (the jump stun), and keep burning them ... good in team fights\n   because it hits everyone around me ... good for split pushing ... figure out\n   how much DPS it adds based on the build\". -> Glory swapped into each tab's\n   build (best slot), its damage per second in the level-16 duel and per enemy\n   standing in the aura at 25:00, and a \"Glory tank\" tab searched (Glory +\n   Strife + Prosperity required, pool = tank / Haste items).\n 2 Judgement: \"if i have things that do magic damage AND that triggers\n   Judgement, then okay. If not ... it only shreds armor. you figure it out\" ->\n   Judgement swapped for each pool item in Scaling and Burst.\n 3 Adamance: \"better once I have more armor, so it can come later\" -> Adamance\n   at every buy position in Armor Bruiser, and with one more Armor item.\nSame judges as petrus_tabs (gank + duel after the first back, buy-time stacks).\n\n    python tools/petrus_round3.py -> results/petrus_round3.json + .log",
+ "picks": {
+  "armor": [
+   "Decay",
+   "Justice",
+   "Ambition",
+   "Adamance",
+   "Defiance",
+   "Subjugation"
+  ],
+  "scaling": [
+   "Strife",
+   "Judgement",
+   "Justice",
+   "Prosperity",
+   "Subjugation",
+   "Decay"
+  ],
+  "burst": [
+   "Potency",
+   "Destruction",
+   "Decay",
+   "Strife",
+   "Judgement",
+   "Justice"
+  ]
+ },
+ "base": {
+  "armor": {
+   "order": [
+    "Decay",
+    "Justice",
+    "Ambition",
+    "Adamance",
+    "Defiance",
+    "Subjugation"
+   ],
+   "core": 1.7082,
+   "full": 1.5037,
+   "duel16": 0.1417,
+   "score": 1.6059
+  },
+  "scaling": {
+   "order": [
+    "Strife",
+    "Judgement",
+    "Justice",
+    "Prosperity",
+    "Subjugation",
+    "Decay"
+   ],
+   "core": 1.617,
+   "full": 1.5322,
+   "duel16": 0.2281,
+   "score": 1.5746
+  },
+  "burst": {
+   "order": [
+    "Potency",
+    "Destruction",
+    "Decay",
+    "Strife",
+    "Judgement",
+    "Justice"
+   ],
+   "core": 1.6685,
+   "full": 1.4638,
+   "duel16": 0.067,
+   "score": 1.5661
+  }
+ },
+ "glory": {
+  "armor": {
+   "sell": "Subjugation",
+   "row": {
+    "order": [
+     "Decay",
+     "Justice",
+     "Ambition",
+     "Adamance",
+     "Defiance",
+     "Glory"
+    ],
+    "core": 1.7082,
+    "full": 1.4262,
+    "duel16": 0.0412,
+    "score": 1.5672
+   },
+   "duel": {
+    "ttk": 5.55,
+    "dps": 458,
+    "glory_dps": 42,
+    "glory_share": 0.092
+   },
+   "aura_per_enemy_dps": 40,
+   "stats25": {
+    "max_hp": 3518,
+    "armor": 201,
+    "mr": 48,
+    "power": 139,
+    "haste": 45
+   }
+  },
+  "scaling": {
+   "sell": "Decay",
+   "row": {
+    "order": [
+     "Strife",
+     "Judgement",
+     "Justice",
+     "Prosperity",
+     "Subjugation",
+     "Glory"
+    ],
+    "core": 1.617,
+    "full": 1.5043,
+    "duel16": 0.2169,
+    "score": 1.5606
+   },
+   "duel": {
+    "ttk": 6.46,
+    "dps": 403,
+    "glory_dps": 46,
+    "glory_share": 0.114
+   },
+   "aura_per_enemy_dps": 42,
+   "stats25": {
+    "max_hp": 3757,
+    "armor": 206,
+    "mr": 108,
+    "power": 140,
+    "haste": 45
+   }
+  },
+  "burst": {
+   "sell": "Strife",
+   "row": {
+    "order": [
+     "Potency",
+     "Destruction",
+     "Decay",
+     "Glory",
+     "Judgement",
+     "Justice"
+    ],
+    "core": 1.6685,
+    "full": 1.5053,
+    "duel16": 0.1328,
+    "score": 1.5869
+   },
+   "duel": {
+    "ttk": 3.85,
+    "dps": 750,
+    "glory_dps": 50,
+    "glory_share": 0.066
+   },
+   "aura_per_enemy_dps": 35,
+   "stats25": {
+    "max_hp": 2868,
+    "armor": 116,
+    "mr": 48,
+    "power": 189,
+    "haste": 50
+   }
+  }
+ },
+ "glory_tank": {
+  "pick": {
+   "order": [
+    "Strife",
+    "Glory",
+    "Justice",
+    "Prosperity",
+    "Rebirth",
+    "Subjugation"
+   ],
+   "core": {
+    "items": [
+     "Strife",
+     "Glory",
+     "Justice"
+    ],
+    "gank": 2.6602,
+    "duel": 0.5618,
+    "score": 1.611
+   },
+   "full": {
+    "items": [
+     "Strife",
+     "Glory",
+     "Justice",
+     "Prosperity",
+     "Rebirth",
+     "Subjugation"
+    ],
+    "gank": 2.8217,
+    "duel": 0.2349,
+    "score": 1.5283
+   },
+   "score": 1.5696
+  },
+  "duel": {
+   "ttk": 7.58,
+   "dps": 338,
+   "glory_dps": 43,
+   "glory_share": 0.128
+  },
+  "stats25": {
+   "max_hp": 3907,
+   "armor": 206,
+   "mr": 108,
+   "power": 100,
+   "haste": 80
+  },
+  "orders": [
+   {
+    "order": [
+     "Strife",
+     "Glory",
+     "Justice",
+     "Prosperity",
+     "Rebirth",
+     "Subjugation"
+    ],
+    "core": {
+     "items": [
+      "Strife",
+      "Glory",
+      "Justice"
+     ],
+     "gank": 2.6602,
+     "duel": 0.5618,
+     "score": 1.611
+    },
+    "full": {
+     "items": [
+      "Strife",
+      "Glory",
+      "Justice",
+      "Prosperity",
+      "Rebirth",
+      "Subjugation"
+     ],
+     "gank": 2.8217,
+     "duel": 0.2349,
+     "score": 1.5283
+    },
+    "score": 1.5696
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Subjugation",
+     "Prosperity",
+     "Glory",
+     "Rebirth"
+    ],
+    "core": {
+     "items": [
+      "Strife",
+      "Justice",
+      "Subjugation"
+     ],
+     "gank": 2.6756,
+     "duel": 0.5308,
+     "score": 1.6032
+    },
+    "full": {
+     "items": [
+      "Strife",
+      "Justice",
+      "Subjugation",
+      "Prosperity",
+      "Glory",
+      "Rebirth"
+     ],
+     "gank": 2.8217,
+     "duel": 0.2349,
+     "score": 1.5283
+    },
+    "score": 1.5657
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Rebirth",
+     "Prosperity",
+     "Glory",
+     "Subjugation"
+    ],
+    "core": {
+     "items": [
+      "Strife",
+      "Justice",
+      "Rebirth"
+     ],
+     "gank": 2.6717,
+     "duel": 0.4197,
+     "score": 1.5457
+    },
+    "full": {
+     "items": [
+      "Strife",
+      "Justice",
+      "Rebirth",
+      "Prosperity",
+      "Glory",
+      "Subjugation"
+     ],
+     "gank": 2.8217,
+     "duel": 0.2349,
+     "score": 1.5283
+    },
+    "score": 1.537
+   },
+   {
+    "order": [
+     "Strife",
+     "Prosperity",
+     "Justice",
+     "Glory",
+     "Rebirth",
+     "Subjugation"
+    ],
+    "core": {
+     "items": [
+      "Strife",
+      "Prosperity",
+      "Justice"
+     ],
+     "gank": 2.4811,
+     "duel": 0.4837,
+     "score": 1.4824
+    },
+    "full": {
+     "items": [
+      "Strife",
+      "Prosperity",
+      "Justice",
+      "Glory",
+      "Rebirth",
+      "Subjugation"
+     ],
+     "gank": 2.8217,
+     "duel": 0.2813,
+     "score": 1.5515
+    },
+    "score": 1.517
+   },
+   {
+    "order": [
+     "Strife",
+     "Glory",
+     "Subjugation",
+     "Prosperity",
+     "Justice",
+     "Rebirth"
+    ],
+    "core": {
+     "items": [
+      "Strife",
+      "Glory",
+      "Subjugation"
+     ],
+     "gank": 1.4822,
+     "duel": 0.5518,
+     "score": 1.017
+    },
+    "full": {
+     "items": [
+      "Strife",
+      "Glory",
+      "Subjugation",
+      "Prosperity",
+      "Justice",
+      "Rebirth"
+     ],
+     "gank": 2.8217,
+     "duel": 0.2504,
+     "score": 1.5361
+    },
+    "score": 1.2765
+   }
+  ]
+ },
+ "judgement": {
+  "scaling": [
+   {
+    "order": [
+     "Strife",
+     "Rampancy",
+     "Justice",
+     "Prosperity",
+     "Subjugation",
+     "Decay"
+    ],
+    "core": 1.6166,
+    "full": 1.4892,
+    "duel16": 0.1934,
+    "score": 1.5529
+   },
+   {
+    "order": [
+     "Strife",
+     "Vengeance",
+     "Justice",
+     "Prosperity",
+     "Subjugation",
+     "Decay"
+    ],
+    "core": 1.5918,
+    "full": 1.4798,
+    "duel16": 0.1729,
+    "score": 1.5358
+   },
+   {
+    "order": [
+     "Strife",
+     "Rebirth",
+     "Justice",
+     "Prosperity",
+     "Subjugation",
+     "Decay"
+    ],
+    "core": 1.5457,
+    "full": 1.5197,
+    "duel16": 0.2102,
+    "score": 1.5327
+   },
+   {
+    "order": [
+     "Strife",
+     "Stability",
+     "Justice",
+     "Prosperity",
+     "Subjugation",
+     "Decay"
+    ],
+    "core": 1.5344,
+    "full": 1.4374,
+    "duel16": 0.0829,
+    "score": 1.4859
+   },
+   {
+    "order": [
+     "Strife",
+     "Defiance",
+     "Justice",
+     "Prosperity",
+     "Subjugation",
+     "Decay"
+    ],
+    "core": 1.492,
+    "full": 1.4324,
+    "duel16": 0.1091,
+    "score": 1.4622
+   },
+   {
+    "order": [
+     "Strife",
+     "Faith",
+     "Justice",
+     "Prosperity",
+     "Subjugation",
+     "Decay"
+    ],
+    "core": 1.458,
+    "full": 1.4398,
+    "duel16": 0.1262,
+    "score": 1.4489
+   }
+  ],
+  "burst": [
+   {
+    "order": [
+     "Potency",
+     "Destruction",
+     "Decay",
+     "Strife",
+     "Hostility",
+     "Justice"
+    ],
+    "core": 1.6685,
+    "full": 1.3874,
+    "duel16": -0.0804,
+    "score": 1.528
+   },
+   {
+    "order": [
+     "Potency",
+     "Destruction",
+     "Decay",
+     "Strife",
+     "Corruption",
+     "Justice"
+    ],
+    "core": 1.6685,
+    "full": 1.3712,
+    "duel16": -0.1806,
+    "score": 1.5198
+   },
+   {
+    "order": [
+     "Potency",
+     "Destruction",
+     "Decay",
+     "Strife",
+     "Ruin",
+     "Justice"
+    ],
+    "core": 1.6685,
+    "full": 1.3658,
+    "duel16": -0.1826,
+    "score": 1.5171
+   },
+   {
+    "order": [
+     "Potency",
+     "Destruction",
+     "Decay",
+     "Strife",
+     "Preservation",
+     "Justice"
+    ],
+    "core": 1.6685,
+    "full": 1.3598,
+    "duel16": -0.1437,
+    "score": 1.5141
+   },
+   {
+    "order": [
+     "Potency",
+     "Destruction",
+     "Decay",
+     "Strife",
+     "Conquest",
+     "Justice"
+    ],
+    "core": 1.6685,
+    "full": 1.3594,
+    "duel16": -0.2434,
+    "score": 1.5139
+   },
+   {
+    "order": [
+     "Potency",
+     "Destruction",
+     "Decay",
+     "Strife",
+     "Divinity",
+     "Justice"
+    ],
+    "core": 1.6685,
+    "full": 1.3588,
+    "duel16": -0.1271,
+    "score": 1.5137
+   }
+  ]
+ },
+ "adamance": {
+  "as is": {
+   "by_position": [
+    {
+     "order": [
+      "Adamance",
+      "Decay",
+      "Justice",
+      "Ambition",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.5037,
+     "duel16": 0.1417,
+     "score": 1.5402,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Adamance",
+      "Justice",
+      "Ambition",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.5037,
+     "duel16": 0.1417,
+     "score": 1.5402,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Adamance",
+      "Ambition",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.5037,
+     "duel16": 0.1417,
+     "score": 1.5402,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Ambition",
+      "Adamance",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.7082,
+     "full": 1.5037,
+     "duel16": 0.1417,
+     "score": 1.6059,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Ambition",
+      "Defiance",
+      "Adamance",
+      "Subjugation"
+     ],
+     "core": 1.7082,
+     "full": 1.5037,
+     "duel16": 0.1417,
+     "score": 1.6059,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Ambition",
+      "Defiance",
+      "Subjugation",
+      "Adamance"
+     ],
+     "core": 1.7082,
+     "full": 1.5037,
+     "duel16": 0.1417,
+     "score": 1.6059,
+     "armor_when_bought": null
+    }
+   ],
+   "best": {
+    "order": [
+     "Decay",
+     "Justice",
+     "Ambition",
+     "Adamance",
+     "Defiance",
+     "Subjugation"
+    ],
+    "core": 1.7082,
+    "full": 1.5037,
+    "duel16": 0.1417,
+    "score": 1.6059,
+    "armor_when_bought": null
+   },
+   "stats25": {
+    "max_hp": 3118,
+    "armor": 216,
+    "mr": 83,
+    "power": 139,
+    "haste": 70
+   }
+  },
+  "Glory for Ambition": {
+   "by_position": [
+    {
+     "order": [
+      "Adamance",
+      "Decay",
+      "Justice",
+      "Glory",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.4563,
+     "duel16": 0.1535,
+     "score": 1.5165,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Adamance",
+      "Justice",
+      "Glory",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.4563,
+     "duel16": 0.1535,
+     "score": 1.5165,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Adamance",
+      "Glory",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.4563,
+     "duel16": 0.1535,
+     "score": 1.5165,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Glory",
+      "Adamance",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5775,
+     "full": 1.4563,
+     "duel16": 0.1535,
+     "score": 1.5169,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Glory",
+      "Defiance",
+      "Adamance",
+      "Subjugation"
+     ],
+     "core": 1.5775,
+     "full": 1.4563,
+     "duel16": 0.1535,
+     "score": 1.5169,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Glory",
+      "Defiance",
+      "Subjugation",
+      "Adamance"
+     ],
+     "core": 1.5775,
+     "full": 1.4563,
+     "duel16": 0.1535,
+     "score": 1.5169,
+     "armor_when_bought": null
+    }
+   ],
+   "best": {
+    "order": [
+     "Decay",
+     "Justice",
+     "Glory",
+     "Adamance",
+     "Defiance",
+     "Subjugation"
+    ],
+    "core": 1.5775,
+    "full": 1.4563,
+    "duel16": 0.1535,
+    "score": 1.5169,
+    "armor_when_bought": null
+   },
+   "stats25": {
+    "max_hp": 3518,
+    "armor": 231,
+    "mr": 83,
+    "power": 114,
+    "haste": 45
+   }
+  },
+  "Equilibrium for Ambition": {
+   "by_position": [
+    {
+     "order": [
+      "Adamance",
+      "Decay",
+      "Justice",
+      "Equilibrium",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.4483,
+     "duel16": 0.092,
+     "score": 1.5125,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Adamance",
+      "Justice",
+      "Equilibrium",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.4483,
+     "duel16": 0.092,
+     "score": 1.5125,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Adamance",
+      "Equilibrium",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.4483,
+     "duel16": 0.092,
+     "score": 1.5125,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Equilibrium",
+      "Adamance",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.6478,
+     "full": 1.4483,
+     "duel16": 0.092,
+     "score": 1.548,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Equilibrium",
+      "Defiance",
+      "Adamance",
+      "Subjugation"
+     ],
+     "core": 1.6478,
+     "full": 1.4483,
+     "duel16": 0.092,
+     "score": 1.548,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Equilibrium",
+      "Defiance",
+      "Subjugation",
+      "Adamance"
+     ],
+     "core": 1.6478,
+     "full": 1.4483,
+     "duel16": 0.092,
+     "score": 1.548,
+     "armor_when_bought": null
+    }
+   ],
+   "best": {
+    "order": [
+     "Decay",
+     "Justice",
+     "Equilibrium",
+     "Adamance",
+     "Defiance",
+     "Subjugation"
+    ],
+    "core": 1.6478,
+    "full": 1.4483,
+    "duel16": 0.092,
+    "score": 1.548,
+    "armor_when_bought": null
+   },
+   "stats25": {
+    "max_hp": 3118,
+    "armor": 271,
+    "mr": 83,
+    "power": 114,
+    "haste": 75
+   }
+  },
+  "Vengeance for Ambition": {
+   "by_position": [
+    {
+     "order": [
+      "Adamance",
+      "Decay",
+      "Justice",
+      "Vengeance",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.4499,
+     "duel16": 0.1164,
+     "score": 1.5133,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Adamance",
+      "Justice",
+      "Vengeance",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.4499,
+     "duel16": 0.1164,
+     "score": 1.5133,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Adamance",
+      "Vengeance",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.4499,
+     "duel16": 0.1164,
+     "score": 1.5133,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Vengeance",
+      "Adamance",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.6066,
+     "full": 1.4499,
+     "duel16": 0.1164,
+     "score": 1.5282,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Vengeance",
+      "Defiance",
+      "Adamance",
+      "Subjugation"
+     ],
+     "core": 1.6066,
+     "full": 1.4499,
+     "duel16": 0.1164,
+     "score": 1.5282,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Vengeance",
+      "Defiance",
+      "Subjugation",
+      "Adamance"
+     ],
+     "core": 1.6066,
+     "full": 1.4499,
+     "duel16": 0.1164,
+     "score": 1.5282,
+     "armor_when_bought": null
+    }
+   ],
+   "best": {
+    "order": [
+     "Decay",
+     "Justice",
+     "Vengeance",
+     "Adamance",
+     "Defiance",
+     "Subjugation"
+    ],
+    "core": 1.6066,
+    "full": 1.4499,
+    "duel16": 0.1164,
+    "score": 1.5282,
+    "armor_when_bought": null
+   },
+   "stats25": {
+    "max_hp": 3518,
+    "armor": 221,
+    "mr": 83,
+    "power": 134,
+    "haste": 45
+   }
+  },
+  "Hope for Ambition": {
+   "by_position": [
+    {
+     "order": [
+      "Adamance",
+      "Decay",
+      "Justice",
+      "Hope",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.424,
+     "duel16": 0.0925,
+     "score": 1.5004,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Adamance",
+      "Justice",
+      "Hope",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.424,
+     "duel16": 0.0925,
+     "score": 1.5004,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Adamance",
+      "Hope",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.5767,
+     "full": 1.424,
+     "duel16": 0.0925,
+     "score": 1.5004,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Hope",
+      "Adamance",
+      "Defiance",
+      "Subjugation"
+     ],
+     "core": 1.0006,
+     "full": 1.424,
+     "duel16": 0.0925,
+     "score": 1.2123,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Hope",
+      "Defiance",
+      "Adamance",
+      "Subjugation"
+     ],
+     "core": 1.0006,
+     "full": 1.424,
+     "duel16": 0.0925,
+     "score": 1.2123,
+     "armor_when_bought": null
+    },
+    {
+     "order": [
+      "Decay",
+      "Justice",
+      "Hope",
+      "Defiance",
+      "Subjugation",
+      "Adamance"
+     ],
+     "core": 1.0006,
+     "full": 1.424,
+     "duel16": 0.0925,
+     "score": 1.2123,
+     "armor_when_bought": null
+    }
+   ],
+   "best": {
+    "order": [
+     "Adamance",
+     "Decay",
+     "Justice",
+     "Hope",
+     "Defiance",
+     "Subjugation"
+    ],
+    "core": 1.5767,
+    "full": 1.424,
+    "duel16": 0.0925,
+    "score": 1.5004,
+    "armor_when_bought": null
+   },
+   "stats25": {
+    "max_hp": 3118,
+    "armor": 251,
+    "mr": 123,
+    "power": 114,
+    "haste": 45
+   }
+  }
+ }
+}
