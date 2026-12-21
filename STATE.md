@@ -1,6 +1,16 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-21, latest): Petrus build identity, WAITING on Muzzy's pick (site NOT changed yet)
+## ▶ RESUME HERE (2026-12-21, latest): Petrus = 3 build tabs (Armor Bruiser / Scaling / Burst), numbers done, WAITING on Muzzy; site NOT changed
+- Muzzy: "we need a few build tabs for Petrus. Armor Bruiser, Scaling, and Burst"; "i don't care about 'clears' after the first legendary ... just the FIRST clear"; still modifying (don't put live yet). Alt: Faith = MR item (roaming, shield ticks up), Stability = vs high CC; Subjugation strong (AR+MR+Haste) but needs an HP item; Adamance needs HP + good overall Armor; Defiance = HP item for the armor build.
+- Sim: Adamance Lockdown modelled (ASSUMED a new stack refreshes the 4 s; test in tests/test_buy_times.py); Power Lock -10% now also on magic damage. 72 tests pass.
+- tools/petrus_tabs.py (judge after first back = gank + duel only, weights clear 0 / hp 0) -> results/petrus_tabs.json/.log; tools/petrus_tabs_detail.py -> results/petrus_tabs_detail.json/.log (stats at 25:00, kill time, alt swaps).
+  - Armor Bruiser: Decay > Justice > Ambition > Adamance > Defiance > Subjugation (1.606); first back Hunger + Might; 25:00 HP 3118 AR 216 MR 83 Power 139 Haste 70; kill 6.1 s at 16; Alt: Faith sells Subjugation, Stability sells Ambition.
+  - Scaling: Strife > Judgement > Justice > Prosperity > Subjugation > Decay (1.575); first back Power + Might; HP 3593 AR 166 MR 108 Power 174; kill 5.7 s; best duel16 (+.228); Alt: Faith sells Decay, Stability sells Justice.
+  - Burst: Potency > Destruction > Decay > Strife > Judgement > Justice (search order had Potency 5th, .007 tie, moved into the core = his nuke item); first back Time + Might; HP 2883 AR 76 MR 48 Power 233; kill 3.9 s at 16 (fastest), weakest duel; Alt: Faith/Stability both sell Destruction (and score higher: the duel likes tankiness).
+  - All three tie on the score (1.57-1.61). Glory dropped out everywhere once clears stopped counting. Judgement picked in Scaling/Burst though Muzzy says it needs a teammate (sim duel is 1v1).
+- Site: needs build tabs per shaper (guide_data.py + App.tsx) once he OKs the builds.
+
+## (earlier) Petrus build identity (superseded by the 3 tabs above)
 - Muzzy: Petrus Sim's pick "feels like it's confused about what it wants to be" (tank + nuke mixed). He wants the tank with incidental / % damage: Decay early, Glory next (farm fast), Strife + Prosperity early (they charge up), Justice (cooldowns), an MR item; Judgement only good with a teammate; Potency = nuke build.
 - SIM FIX: Prosperity counted fully stacked from 10:00 whatever the buy time, Strife counted every kill. Now setup keys bought_at / soul_kills0 / soul_master_kills0 (items.profile, sim.Engine.temp); old behaviour without them; tests/test_buy_times.py (71 pass).
 - tools/petrus_identity.py -> results/petrus_identity.json/.log. First back Life + Might at 5:00 (both build into the tank build). Buy times: Decay ~8:20, 2nd ~12:10, 3rd ~15:50, 4th ~18:20, 5th ~22:00, 6th ~25:00.

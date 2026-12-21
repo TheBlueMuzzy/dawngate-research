@@ -34,3 +34,19 @@ def test_without_buy_times_nothing_changes():
     eng = sim.make_engine(dict(SETUP, items=["Strife"]), level=10)
     eng.kills = 40
     assert abs(eng.temp()["hp_flat_perm"] - 3 * (40 - 0.0025 * 40 * 39)) < 1e-9
+
+
+def test_lockdown_slows_the_attacker_after_5_physical_hits():
+    """Adamance Lockdown (2026-12-21): 5 physical hits from shapers within 4 s
+    of each other -> nearby enemies -40% attack speed for 3 s."""
+    eng = sim.make_engine(dict(SETUP, items=["Adamance"]), level=10)
+    e = sim.Enemy("x", 5000, 0, 0, attack=50, interval=1.0, is_shaper=True)
+    eng.enemies = [e]
+    st = eng.stats()
+    for i in range(4):
+        eng.t = float(i)
+        eng.take_hit(e, st)
+    assert e.stacks("lockdown", eng.t) == 0
+    eng.t = 4.0
+    eng.take_hit(e, st)
+    assert e.stacks("lockdown", 4.5) == 1 and e.stacks("lockdown", 7.5) == 0

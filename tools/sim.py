@@ -698,11 +698,28 @@ class Engine:
         if self.avatar_until > t:
             dmg *= 0.9
         self.take_damage(dmg, st)
+        # Adamance Lockdown: each physical hit from a shaper = a stack for 4 s
+        # (ASSUMED: a new stack refreshes the 4 s); at 5 nearby enemies lose
+        # 40% attack speed (and 30% move speed) for 3 s.
+        if self.fx.get("lockdown") and e.is_shaper:
+            n = getattr(self, "lock_stacks", 0) if getattr(self, "lock_stack_until", -1) > t else 0
+            n += 1
+            self.lock_stack_until = t + 4
+            if n >= 5:
+                n = 0
+                for o in self.alive_enemies():
+                    o.debuff["lockdown"] = (1, t + 3)
+            self.lock_stacks = n
 
     def take_magic(self, raw, st):
         """Magic damage from an enemy shaper's abilities (gank only)."""
         mr = max(0.0, st.mr)
-        self.take_damage(raw * 100.0 / (100.0 + mr), st)
+        dmg = raw * 100.0 / (100.0 + mr)
+        # Power Lock (Subjugation): "all damage they deal" -10%, magic too
+        # (1v1 duel/gank: the locked enemy is the one casting)
+        if any(o.stacks("power_lock", self.t) for o in self.alive_enemies()):
+            dmg *= 0.9
+        self.take_damage(dmg, st)
 
     def take_damage(self, dmg, st):
         t = self.t
@@ -838,6 +855,8 @@ class Engine:
             if e.aggro and e.attack > 0 and self.t >= e.next_swing:
                 self.take_hit(e, st)
                 slow = 1 / 0.7 if e.stacks("subdue", self.t) else 1.0
+                if e.stacks("lockdown", self.t):
+                    slow = 1 / 0.6
                 e.next_swing = self.t + e.interval * slow
         self.t += dt
 

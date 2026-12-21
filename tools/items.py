@@ -67,13 +67,14 @@ FX = {
     "Inner Peace": ("target_power_down", 10),
     "Subdue": ("subdue", True),
     "Power Lock": ("power_lock", True),
+    "Lockdown": ("lockdown", True),
 }
 
 IGNORED = [
     "Transfusion", "Devotion Aura", "Symbiosis", "Plague Host", "Commanding Presence",
     "Zephyr Aura", "Brilliance", "Tenacity", "Swift Recovery", "Unshakable",
     "Frost I", "Frost II", "Relentless", "Mortal Strike", "Spirit Walk",
-    "Zealous Charge", "Eagle Eye", "Netherbind", "Lockdown", "Life Link",
+    "Zealous Charge", "Eagle Eye", "Netherbind", "Life Link",
     "Undying Storm", "Fervor", "Arcane Aegis", "Mage Slayer", "Unstoppable",
     "Furious Assault",
 ]

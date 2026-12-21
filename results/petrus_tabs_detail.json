@@ -1,0 +1,172 @@
+{
+ "armor": {
+  "order": [
+   "Decay",
+   "Justice",
+   "Ambition",
+   "Adamance",
+   "Defiance",
+   "Subjugation"
+  ],
+  "stats_25": {
+   "max_hp": 3118,
+   "armor": 216,
+   "mr": 83,
+   "power": 139,
+   "haste": 70
+  },
+  "ttk_11": 4.15,
+  "ttk_16": 6.13,
+  "full": {
+   "items": [
+    "Decay",
+    "Justice",
+    "Ambition",
+    "Adamance",
+    "Defiance",
+    "Subjugation"
+   ],
+   "gank": 2.8657,
+   "duel": 0.1417,
+   "score": 1.5037
+  },
+  "alt": {
+   "Faith": {
+    "sell": "Subjugation",
+    "score": 1.4274,
+    "duel": 0.0496,
+    "all": {
+     "Decay": 0.7708,
+     "Justice": 1.4221,
+     "Ambition": 1.4259,
+     "Subjugation": 1.4274
+    }
+   },
+   "Stability": {
+    "sell": "Ambition",
+    "score": 1.4295,
+    "duel": 0.0645,
+    "all": {
+     "Decay": 0.8407,
+     "Justice": 1.4289,
+     "Ambition": 1.4295,
+     "Subjugation": 1.4221
+    }
+   }
+  }
+ },
+ "scaling": {
+  "order": [
+   "Strife",
+   "Judgement",
+   "Justice",
+   "Prosperity",
+   "Subjugation",
+   "Decay"
+  ],
+  "stats_25": {
+   "max_hp": 3593,
+   "armor": 166,
+   "mr": 108,
+   "power": 174,
+   "haste": 45
+  },
+  "ttk_11": 3.88,
+  "ttk_16": 5.68,
+  "full": {
+   "items": [
+    "Strife",
+    "Judgement",
+    "Justice",
+    "Prosperity",
+    "Subjugation",
+    "Decay"
+   ],
+   "gank": 2.8364,
+   "duel": 0.2281,
+   "score": 1.5322
+  },
+  "alt": {
+   "Faith": {
+    "sell": "Decay",
+    "score": 1.4621,
+    "duel": 0.1664,
+    "all": {
+     "Judgement": 1.4398,
+     "Justice": 1.4413,
+     "Subjugation": 1.4129,
+     "Decay": 1.4621
+    }
+   },
+   "Stability": {
+    "sell": "Justice",
+    "score": 1.4795,
+    "duel": 0.1933,
+    "all": {
+     "Judgement": 1.4374,
+     "Justice": 1.4795,
+     "Subjugation": 1.4386,
+     "Decay": 1.4369
+    }
+   }
+  }
+ },
+ "burst": {
+  "order": [
+   "Potency",
+   "Destruction",
+   "Decay",
+   "Strife",
+   "Judgement",
+   "Justice"
+  ],
+  "stats_25": {
+   "max_hp": 2883,
+   "armor": 76,
+   "mr": 48,
+   "power": 233,
+   "haste": 50
+  },
+  "ttk_11": 3.35,
+  "ttk_16": 3.85,
+  "full": {
+   "items": [
+    "Potency",
+    "Destruction",
+    "Decay",
+    "Strife",
+    "Judgement",
+    "Justice"
+   ],
+   "gank": 2.8607,
+   "duel": 0.067,
+   "score": 1.4638
+  },
+  "alt": {
+   "Faith": {
+    "sell": "Destruction",
+    "score": 1.5129,
+    "duel": 0.1308,
+    "all": {
+     "Destruction": 1.5129,
+     "Decay": 1.4824,
+     "Strife": 1.4893,
+     "Judgement": 1.473,
+     "Justice": 1.4194
+    }
+   },
+   "Stability": {
+    "sell": "Destruction",
+    "score": 1.507,
+    "duel": 0.0876,
+    "all": {
+     "Destruction": 1.507,
+     "Decay": 1.4732,
+     "Strife": 1.4775,
+     "Judgement": 1.4628,
+     "Justice": 1.4332
+    }
+   }
+  }
+ }
+}
