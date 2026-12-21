@@ -327,7 +327,7 @@ function Items({ sh }: { sh: ShaperId }) {
   const start: [string, number?][] = [...D.builds.start.items.map(n => [n] as [string]), ['Vitality Potion', 3]]
   const one = (l: string[]) => l.map(n => [n] as [string])
   const rows: [string, [string, number?][]][] = pick === 'sim' && s
-    ? [['Start', start], ['First back', one(s.first_back)], ['Core', one(s.core)], ['Full build', one(s.full)]]
+    ? [['Start', start], ['First back', one(s.first_back)], ['Core', one(s.core)], ['Full build', one(s.full.filter(n => !s.core.includes(n)))]]   // only what's added after the core (Muzzy 2026-12-21)
     : [['Start', start], ['First back', one(FIRSTBACK[sh])], ['Core', one(b.core)], ['Then offence', one(b.offensive)], ['Or defence', one(b.defensive)]]
   return (
     <div>
