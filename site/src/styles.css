@@ -111,3 +111,10 @@ footer ul{margin:6px 0 0;padding-left:18px}
 /* item hover pop-up (same .tip as the abilities); right-hand items open leftwards */
 .item .tip .eff{font-style:normal;font-weight:700;color:var(--ink)}
 .line>.item:last-child .tip,.tiles>.item:nth-child(n+2):last-child .tip{left:auto;right:0}
+/* key stats in their in-game colours (App.tsx tint) */
+.st-power{color:#5fd35a}.st-haste{color:#5aa9ff}.st-health{color:#ff6b6b}.st-armor{color:#f0943a}.st-mr{color:#c08bff}
+/* defence row: each item with "sell X" and when to buy it */
+.step b .if{display:block;font-weight:400;color:var(--dim);font-size:12.5px}
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.def p{margin:6px 4px 0;font-size:13px;line-height:1.35;color:var(--dim)}
+.def .sell{color:var(--gold);font-weight:700}

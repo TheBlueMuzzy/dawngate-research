@@ -19,7 +19,7 @@ const D = data as unknown as {
   shapers: Record<ShaperId, ShaperData>
   items: Record<string, Item>
   builds: { start: { items: string[] }; shapers: Record<ShaperId, { core: string[]; offensive: string[]; defensive: string[] }> }
-  builds_sim: Partial<Record<ShaperId, { first_back: string[]; core: string[]; full: string[] }>>
+  builds_sim: Partial<Record<ShaperId, { first_back: string[]; core: string[]; full: string[]; defence?: { item: string; sell: string; when: string }[] }>>
 }
 const SLOT_COL: Record<string, string> = { Q: '#e5484d', W: '#3e8ce0', E: '#46a758', R: '#d9b45a' }
 const LEVELS = 20
@@ -176,7 +176,7 @@ function AbilityTip({ sh, k }: { sh: ShaperId; k: string }) {
   return <>
     <b>{k === 'PASSIVE' ? 'Passive' : k}: {S.abilities[k]}</b>
     {t?.cooldown && <span className="cd">Cooldown {t.cooldown} s</span>}
-    <span className="txt">{t?.text}</span>
+    <span className="txt">{tint(t?.text ?? '')}</span>
   </>
 }
 
@@ -256,7 +256,7 @@ function Loadout({ sh }: { sh: ShaperId }) {
         <Board k={PICK[sh]} />
         <div>
           <h3>{P.passive}</h3>
-          <div className="tot">{P.tot.map(t => <span key={t}>{t}</span>)}</div>
+          <div className="tot">{P.tot.map(t => <span key={t}>{tint(t)}</span>)}</div>
         </div>
       </div>
     </div>
@@ -264,6 +264,15 @@ function Loadout({ sh }: { sh: ShaperId }) {
 }
 
 // ---------- Items ----------
+// Key stats in their in-game colours (Muzzy 2026-12-21: "Haste = blue text, power = green text, etc.").
+// Power green, Haste blue, Health red (Dawngate's item colours); Armor orange, MR purple (his HUD screenshot).
+// The number in front of the stat word ("30 Haste") or right after it ("Power 10.3") takes the colour too.
+const STAT_RE = /((?:\+?\d[\d.]*%?\s)?(?:Magic Resistance|MR|Power|Haste|Health|Armor)(?:\s\d[\d.]*%?)?)/g
+const STAT_CLASS = (s: string) => /Magic Resistance|MR/.test(s) ? 'st-mr' : /Power/.test(s) ? 'st-power'
+  : /Haste/.test(s) ? 'st-haste' : /Health/.test(s) ? 'st-health' : 'st-armor'
+export function tint(text: string): ReactNode {
+  return text.split(STAT_RE).map((p, i) => (i % 2 ? <span key={i} className={STAT_CLASS(p)}>{p}</span> : p))
+}
 const statLine = (n: string) => {
   if (n === 'Vitality Potion') return '150 Health over 15 s'
   const it = D.items[n]
@@ -278,12 +287,12 @@ function ItemTile({ n, count }: { n: string; count?: number }) {
     // hover (or tab to) an item: the same pop-up as the ability icons, with the item's full text
     <div className="item tipwrap" tabIndex={0}>
       <span className="iwrap"><Icon src={itemImg(n)} label={n} size={48} />{count && <em>{count}×</em>}</span>
-      <div><b>{n}</b><span className="cost">{it ? it.cost * (count ?? 1) : ''} vim</span><small>{statLine(n)}</small></div>
+      <div><b>{n}</b><span className="cost">{it ? it.cost * (count ?? 1) : ''} vim</span><small>{tint(statLine(n))}</small></div>
       <span className="tip wide" role="tooltip">
         <b>{n}</b>
         <span className="cd">{it?.cost} vim{it?.from.length ? ' · from ' + it.from.join(' + ') : ''}</span>
-        <span className="txt">{statLine(n)}</span>
-        {it?.effects?.map(e => <span key={e.name} className="txt"><em className="eff">{e.name}{e.kind === 'use' ? ' (use)' : ''}:</em> {e.text}</span>)}
+        <span className="txt">{tint(statLine(n))}</span>
+        {it?.effects?.map(e => <span key={e.name} className="txt"><em className="eff">{e.name}{e.kind === 'use' ? ' (use)' : ''}:</em> {tint(e.text)}</span>)}
       </span>
     </div>
   )
@@ -334,6 +343,20 @@ function Items({ sh }: { sh: ShaperId }) {
               : <div className="lines">{l.map(([n, c]) => <LineageRow key={n} n={n} count={c} />)}</div>}
           </div>
         ))}
+        {/* Defence (only if needed): swap one non-core item for it; the sim says which one to sell */}
+        {pick === 'sim' && s?.defence && (
+          <div className="step">
+            <b>Defence<small className="if">only if needed</small></b>
+            <div className="defs">
+              {s.defence.map(d => (
+                <div className="def" key={d.item}>
+                  <ItemTile n={d.item} />
+                  <p><span className="sell">sell {d.sell}</span> {tint(d.when)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
       <p className="note">{pick === 'sim' && s
         ? sh === 'freia'

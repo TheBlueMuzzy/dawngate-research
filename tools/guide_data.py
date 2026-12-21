@@ -77,6 +77,10 @@ sim_builds["freia"] = {k: FR["pick"][k] for k in ("first_back", "core", "full")}
 # last 3 (tools/freia_item_test.py). Full build = core + the best 3 from that test.
 IT = json.load(open(os.path.join(ROOT, "results", "freia_item_test.json"), encoding="utf-8"))
 sim_builds["freia"]["full"] = IT["rows"][0]["items"]
+# Defence row, only if needed (Muzzy's list; tools/freia_defence.py says which item to sell)
+DF = json.load(open(os.path.join(ROOT, "results", "freia_defence.json"), encoding="utf-8"))
+sim_builds["freia"]["defence"] = [{"item": n, "sell": d["sell"], "when": d["when"]} for n, d in DF["items"].items()]
+names |= set(DF["items"])
 for k in ("first_back", "core", "full"):
     names |= set(sim_builds["freia"][k])
 out["builds_sim"] = sim_builds
