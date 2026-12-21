@@ -1,6 +1,12 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-20, later): FREIA added (4th shaper), live on the site. Next: Muzzy plays her and reports; open questions below.
+## ▶ RESUME HERE (2026-12-21): Freia is finished and live on the guide site (https://thebluemuzzy.github.io/dawngate-research/#freia):
+- Page: his Duelist page. Route: start at the green buff. Levels: Q E W Q Q, then max Q > W > E (his call; the sim calls W vs E a tie).
+- Items (Sim's pick): Hunger + Clarity at the first back. Core: Voracity > Ambition > Creation. Full: + Justice, Finesse, Betrayal.
+- "Alt final (only if needed)" row: sell > buy + "If you need …".
+- Stat colours sampled from his in-game tooltips; item hover pop-ups; items 3 a row.
+- WAITING ON MUZZY: (1) test the other 3 shapers' max orders too (their levels 6-18 still come from an untested shortcut)? (2) a tooltip screenshot of an item with Magic Resist (Stability, Betrayal or Momentum) to sample the MR colour (now a guess, #c08bff). Then: how the Justice build plays, or the next shaper.
+- Every site change: `python tools/guide_data.py`, smoke pass (`node ~/.claude/config/bmuz/hooks/smoke-pass.mjs`, commit .planning/smoke-pass), push = deploy. The round-by-round detail is in the bullets below.
 - Muzzy's rule for her: "she has to have an attack speed and on-hit focused build. so not the traditional freia build. sustain, not burst." And: "I think Duelist loadout is likely the best option" (his page: Duelist + 2 stones, 13 Power sparks, Power 10.3; screenshot decoded into site/src/guide.ts PAGES.duelist; the screenshot says 4 stones, only 3 shapes visible; bottom-left square may be 2).
 - Kit: tools/freia.py, sim.FreiaEngine, freia_* knobs (all assumed: Rage +5/s below 50, recast window 4 s, recast priority Q>W>E, Fury refresh-all, Wrath bonus linear in missing Health, Wrath on shapers only), tests/test_freia.py. basko.py compute_stats/base_line take bs= for other base stats. Not modelled: recasts on a 2nd enemy, fear making targets run, W recast as a pure escape.
 - Search: `python tools/freia_pipeline.py` (~30 s) -> results/freia.json/.log. POOL = 17 legendaries with on-hit / Lifedrain / Haste+Regen (no pure Power, no ability-proc items like Conquest/Decay/Justice). item_builds.py first_back/core/full got optional allowed=/pool= args (other shapers unchanged).
