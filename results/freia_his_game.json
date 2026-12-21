@@ -61,6 +61,19 @@
    "score": 0.6482,
    "duel": 0.1153,
    "phase": 1.1812
+  },
+  "Judgement for Justice": {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Judgement",
+    "Zeal",
+    "Rebirth"
+   ],
+   "score": 0.6974,
+   "duel": 0.1836,
+   "phase": 1.2112
   }
  }
 }

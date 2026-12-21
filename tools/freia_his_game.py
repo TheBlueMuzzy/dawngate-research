@@ -27,6 +27,8 @@ FULLS = {
     "site now": ["Voracity", "Ambition", "Creation", "Zeal", "Justice", "Finesse"],
     "Rebirth for Finesse": ["Voracity", "Ambition", "Creation", "Zeal", "Justice", "Rebirth"],
     "Rebirth for Justice": ["Voracity", "Ambition", "Creation", "Zeal", "Finesse", "Rebirth"],
+    # Muzzy (2026-12-21): "judgement 4, zeal 5 i think is smarter and less greedy"
+    "Judgement for Justice": ["Voracity", "Ambition", "Creation", "Judgement", "Zeal", "Rebirth"],
 }
 
 

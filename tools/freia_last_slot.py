@@ -29,7 +29,9 @@ WANTED = ("Haste", "Power", "Health")
 # purchase clarity in first back, but then don't build out of it. so this will help").
 # Then his game (2026-12-21): Rebirth instead of Finesse "worked out well"; the sim agrees
 # (.670 vs .640, tools/freia_his_game.py).
-PICK = BASE[:3] + ["Zeal", "Justice", "Rebirth"]
+# Then (Muzzy): "judgement 4, zeal 5 i think is smarter and less greedy": Judgement replaces
+# Justice (sim .697 vs .670, freia_his_game.py) and is bought before Zeal.
+PICK = BASE[:3] + ["Judgement", "Zeal", "Rebirth"]
 
 
 def main():
