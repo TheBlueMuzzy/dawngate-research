@@ -43,13 +43,16 @@ def main():
     setup = dict(ib.tl.bases()["basko"], shaper="freia", order=R["order"], route=R["route"],
                  page={"Power": 10.3}, passive=("duelist",), max_order="QWE")   # = guide_data MAX_ORDER
     judge = ib.PhaseJudge(setup, "full", ib.make_checks(setup, KNOBS["duel_checks"][2], t.TRADITIONAL))
-    builds = [full] + [core + [d if x == out else x for x in rest] for d in DEFENCE for out in rest]
+    # an item already in the full build (Rebirth since 2026-12-21) has no swap row
+    swap = {d: w for d, w in DEFENCE.items() if d not in full}
+    ALREADY.update({d: "already in the full build" for d in DEFENCE if d in full})
+    builds = [full] + [core + [d if x == out else x for x in rest] for d in swap for out in rest]
     rows = judge.score(builds)
     base = rows[0]
     res = {"full": full, "full_score": base["score"], "items": {}}
     print(f"full build {' > '.join(full)}: {base['score']:+.3f} (duel16 {base['duel']:+.3f})")
     k = 1
-    for d, when in DEFENCE.items():
+    for d, when in swap.items():
         swaps = []
         for out in rest:
             r = rows[k]

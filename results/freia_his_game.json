@@ -1,0 +1,66 @@
+{
+ "note": "Muzzy's game with Freia (2026-12-21): \"i didn't get finesse this game, and\ninstead went for rebirth, and it worked out well. I also went zeal 3rd item\nand it was better than creation that early.\"\n\nChecks both against the sim:\n  core (3 items, judged like item_builds' core triple): Creation vs Zeal 3rd\n  full (6 items, judged like freia_last_slot): Finesse vs Rebirth, with Zeal\n  bought 3rd and Creation moved to the full build.\n\n    python tools/freia_his_game.py   -> results/freia_his_game.json",
+ "core": {
+  "site now (Creation 3rd)": {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation"
+   ],
+   "score": 0.6249,
+   "duel": 0.2944,
+   "phase": 0.9553
+  },
+  "his game (Zeal 3rd)": {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Zeal"
+   ],
+   "score": 0.5597,
+   "duel": 0.187,
+   "phase": 0.9324
+  }
+ },
+ "full": {
+  "site now": {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Justice",
+    "Finesse"
+   ],
+   "score": 0.6401,
+   "duel": 0.1251,
+   "phase": 1.155
+  },
+  "Rebirth for Finesse": {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Justice",
+    "Rebirth"
+   ],
+   "score": 0.6701,
+   "duel": 0.1161,
+   "phase": 1.2242
+  },
+  "Rebirth for Justice": {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Finesse",
+    "Rebirth"
+   ],
+   "score": 0.6482,
+   "duel": 0.1153,
+   "phase": 1.1812
+  }
+ }
+}

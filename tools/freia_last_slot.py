@@ -27,7 +27,9 @@ WANTED = ("Haste", "Power", "Health")
 # guide_data.py and freia_defence.py read the full build from "pick".
 # Zeal builds from Clarity (first back), so it's finished first after the core (Muzzy: "you have me
 # purchase clarity in first back, but then don't build out of it. so this will help").
-PICK = BASE[:3] + ["Zeal", "Justice", "Finesse"]
+# Then his game (2026-12-21): Rebirth instead of Finesse "worked out well"; the sim agrees
+# (.670 vs .640, tools/freia_his_game.py).
+PICK = BASE[:3] + ["Zeal", "Justice", "Rebirth"]
 
 
 def main():
