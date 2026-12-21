@@ -839,7 +839,8 @@ class Engine:
         # Glory's aura
         if self.fx.get("blazing_aura") and self.in_combat:
             for e in self.alive_enemies():
-                self.hit(e, (20 + 0.015 * mx) * dt, "magic", "item", aoe=True, st=st, procs=False)
+                d = self.hit(e, (20 + 0.015 * mx) * dt, "magic", "item", aoe=True, st=st, procs=False)
+                self.glory_dealt = getattr(self, "glory_dealt", 0.0) + (d or 0.0)   # bookkeeping
 
     def step(self, dt, r_policy=None, window_end=None):
         st = self.stats()
