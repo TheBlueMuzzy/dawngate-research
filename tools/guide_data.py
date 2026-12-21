@@ -85,6 +85,10 @@ sim_builds["basko"]["full"] = json.load(open(os.path.join(ROOT, "results", "bask
 # Muzzy (2026-12-21): Subjugation 3rd for survivability, Betrayal 6th (tools/basko_third.py; core .668 vs .762)
 _B3 = json.load(open(os.path.join(ROOT, "results", "basko_third.json"), encoding="utf-8"))["pick"]
 sim_builds["basko"]["core"], sim_builds["basko"]["full"] = _B3["core"], _B3["full"]
+# Muzzy's own build (2026-12-21, tools/basko_his_build.py): Command first back, Justice > Ambition >
+# Subjugation > Rebirth > Conquest > Finesse (6th searched). Overrides the above.
+_HB = json.load(open(os.path.join(ROOT, "results", "basko_his_build.json"), encoding="utf-8"))["pick"]
+sim_builds["basko"]["core"], sim_builds["basko"]["full"] = _HB["core"], _HB["full"]
 for k in ("first_back", "core", "full"):
     names |= set(sim_builds["basko"][k])
 # Freia's Sim's pick = the on-hit / sustain build (Muzzy 2026-12-20)
@@ -119,8 +123,10 @@ for k in ("first_back", "core", "full"):
 # things that don't build into the core or final build"). tools/first_back_in_build.py.
 FB = json.load(open(os.path.join(ROOT, "results", "first_back_in_build.json"), encoding="utf-8"))
 for sh in ("basko", "petrus", "salous"):
-    sim_builds[sh]["first_back"] = FB[sh]["best"]["buys"]
-    names |= set(FB[sh]["best"]["buys"])
+    # show what he HOLDS after the shop, not the steps: "Power, Command" = Power completed into Command
+    sim_builds[sh]["first_back"] = [n for n in FB[sh]["best"]["inventory"] if n not in ("Resilience",)]
+    names |= set(sim_builds[sh]["first_back"])
+sim_builds["basko"]["first_back"] = _HB["first_back"]   # Muzzy: Command (Hunger doesn't fit: 249 vim left)
 
 
 def _parts(n):

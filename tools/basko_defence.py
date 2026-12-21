@@ -34,10 +34,11 @@ def main():
     BC = json.load(open(os.path.join(ib.RESULTS, "basko_cooldown.json"), encoding="utf-8"))["pick"]
     # full build = the cooldown build with Muzzy's last-slot swap (tools/basko_last_slot.py PICK)
     # then Muzzy's buy order (tools/basko_third.py: Subjugation 3rd, Betrayal 6th)
-    full = json.load(open(os.path.join(ib.RESULTS, "basko_third.json"), encoding="utf-8"))["pick"]["full"]
+    full = json.load(open(os.path.join(ib.RESULTS, "basko_his_build.json"), encoding="utf-8"))["pick"]["full"]   # his build (basko_his_build.py)
     # Rebirth is never sold: it is the Health the defence items rely on (Muzzy 2026-12-21);
     # the swaps sell a damage item (Finesse / Betrayal). Selling Rebirth scored at most .03 higher (a tie).
-    core, rest = full[:3], [x for x in full[3:] if x != "Rebirth"]
+    # Conquest is never sold either: Muzzy asked for it by name (2026-12-21). Selling it scored .01-.03 higher (a tie).
+    core, rest = full[:3], [x for x in full[3:] if x not in ("Rebirth", "Conquest")]
     setup = dict(ib.setups()["basko"], max_order=BC["max_order"])   # = guide_data MAX_ORDER
     _, builds = ib.tl.suggested()
     judge = ib.PhaseJudge(setup, "full", ib.make_checks(setup, KNOBS["duel_checks"][2], builds["basko"]["full"]))
