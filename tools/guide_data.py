@@ -82,12 +82,15 @@ sim_builds["freia"] = {k: FR["pick"][k] for k in ("first_back", "core", "full")}
 # last 3 (tools/freia_item_test.py). Full build = core + the best 3 from that test.
 IT = json.load(open(os.path.join(ROOT, "results", "freia_item_test.json"), encoding="utf-8"))
 sim_builds["freia"]["full"] = IT["rows"][0]["items"]
+# Round 7 (2026-12-21): Muzzy swapped Betrayal for Zeal (tools/freia_last_slot.py "pick").
+sim_builds["freia"]["full"] = json.load(open(os.path.join(ROOT, "results", "freia_last_slot.json"), encoding="utf-8"))["pick"]
 # Defence row, only if needed (Muzzy's list; tools/freia_defence.py says which item to sell)
 DF = json.load(open(os.path.join(ROOT, "results", "freia_defence.json"), encoding="utf-8"))
 # Muzzy (2026-12-21): "Alt Final ... the item you sell, and what you buy instead ... with a statement:
 # If you need MR (magic resist). If you need AR (Armor), etc"
 NEED = {"Equilibrium": "If you need AR (Armor)", "Stability": "If you need MR (Magic Resist)",
-        "Momentum": "If you face lots of CC (stuns, roots)", "Rebirth": "If you keep getting burst down"}
+        "Momentum": "If you face lots of CC (stuns, roots)", "Rebirth": "If you keep getting burst down",
+        "Betrayal": "If you need MR but want to keep your damage"}
 sim_builds["freia"]["defence"] = [{"item": n, "sell": d["sell"], "when": d["when"], "need": NEED[n]}
                                   for n, d in DF["items"].items()]
 names |= set(DF["items"])

@@ -22,6 +22,12 @@ from freia_item_test import ITEMS, TRADITIONAL, haste  # noqa: E402
 
 BASE = ["Voracity", "Ambition", "Creation", "Justice", "Finesse"]
 WANTED = ("Haste", "Power", "Health")
+# Muzzy's pick (2026-12-21): "replace it with Zeal. I like the hp + haste and reduced cooldown
+# approach." The sim scores Zeal lowest here (.587 vs Betrayal .693): his game-feel call.
+# guide_data.py and freia_defence.py read the full build from "pick".
+# Zeal builds from Clarity (first back), so it's finished first after the core (Muzzy: "you have me
+# purchase clarity in first back, but then don't build out of it. so this will help").
+PICK = BASE[:3] + ["Zeal", "Justice", "Finesse"]
 
 
 def main():
@@ -39,7 +45,7 @@ def main():
     out.sort(key=lambda x: -x["score"])
     for x in out:
         print(f"{x['score']:+.3f} (duel16 {x['duel16']:+.3f}) Haste {x['haste']:3d}  {x['last']:14s} {x['stats']}", flush=True)
-    json.dump({"note": __doc__.strip(), "base": BASE, "rows": out},
+    json.dump({"note": __doc__.strip(), "base": BASE, "pick": PICK, "rows": out},
               open(os.path.join(ib.RESULTS, "freia_last_slot.json"), "w", encoding="utf-8", newline=""), indent=1)
     parallel.shutdown()
 

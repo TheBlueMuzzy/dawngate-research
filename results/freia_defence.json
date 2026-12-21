@@ -3,114 +3,137 @@
   "Voracity",
   "Ambition",
   "Creation",
+  "Zeal",
   "Justice",
-  "Finesse",
-  "Betrayal"
+  "Finesse"
  ],
- "full_score": 0.7086,
+ "full_score": 0.6401,
  "items": {
   "Equilibrium": {
    "when": "heavy physical damage (basic-attack carries): Armor 80, and its hits cut the enemy's attack speed 30%",
-   "sell": "Finesse",
-   "cost": 0.0403,
+   "sell": "Zeal",
+   "cost": 0.0431,
    "swaps": [
     {
+     "sell": "Zeal",
+     "score": 0.6832,
+     "duel16": 0.2496,
+     "cost": 0.04310000000000003
+    },
+    {
      "sell": "Justice",
-     "score": 0.7061,
-     "duel16": 0.3265,
-     "cost": -0.0025000000000000577
+     "score": 0.617,
+     "duel16": 0.1305,
+     "cost": -0.02310000000000001
     },
     {
      "sell": "Finesse",
-     "score": 0.7489,
-     "duel16": 0.3664,
-     "cost": 0.0403
-    },
-    {
-     "sell": "Betrayal",
-     "score": 0.6912,
-     "duel16": 0.2441,
-     "cost": -0.01739999999999997
+     "score": 0.6505,
+     "duel16": 0.1481,
+     "cost": 0.010399999999999965
     }
    ]
   },
   "Stability": {
    "when": "heavy magic damage or lots of stuns: Health, Magic Resist, shorter disables",
-   "sell": "Betrayal",
-   "cost": 0.012,
+   "sell": "Zeal",
+   "cost": 0.0699,
    "swaps": [
     {
+     "sell": "Zeal",
+     "score": 0.71,
+     "duel16": 0.2572,
+     "cost": 0.06989999999999996
+    },
+    {
      "sell": "Justice",
-     "score": 0.6771,
-     "duel16": 0.2187,
-     "cost": -0.03149999999999997
+     "score": 0.5887,
+     "duel16": 0.0222,
+     "cost": -0.0514
     },
     {
      "sell": "Finesse",
-     "score": 0.7132,
-     "duel16": 0.2475,
-     "cost": 0.0045999999999999375
-    },
-    {
-     "sell": "Betrayal",
-     "score": 0.7206,
-     "duel16": 0.2565,
-     "cost": 0.01200000000000001
+     "score": 0.6161,
+     "duel16": 0.0313,
+     "cost": -0.02400000000000002
     }
    ]
   },
   "Momentum": {
    "when": "lots of stuns and roots (high-CC teams): blocks one disable every 30 s, shorter disables",
-   "sell": "Finesse",
-   "cost": -0.0163,
+   "sell": "Zeal",
+   "cost": 0.0335,
    "swaps": [
     {
+     "sell": "Zeal",
+     "score": 0.6736,
+     "duel16": 0.222,
+     "cost": 0.033499999999999974
+    },
+    {
      "sell": "Justice",
-     "score": 0.6651,
-     "duel16": 0.2466,
-     "cost": -0.04349999999999998
+     "score": 0.5782,
+     "duel16": 0.0495,
+     "cost": -0.061899999999999955
     },
     {
      "sell": "Finesse",
-     "score": 0.6923,
-     "duel16": 0.2543,
-     "cost": -0.01629999999999998
-    },
-    {
-     "sell": "Betrayal",
-     "score": 0.6824,
-     "duel16": 0.2214,
-     "cost": -0.0262
+     "score": 0.5868,
+     "duel16": 0.0197,
+     "cost": -0.053300000000000014
     }
    ]
   },
   "Rebirth": {
    "when": "you keep getting burst down: heals 30% of max Health when you drop low (120 s)",
-   "sell": "Finesse",
-   "cost": 0.0655,
+   "sell": "Zeal",
+   "cost": 0.0836,
    "swaps": [
     {
+     "sell": "Zeal",
+     "score": 0.7237,
+     "duel16": 0.253,
+     "cost": 0.08360000000000001
+    },
+    {
      "sell": "Justice",
-     "score": 0.7192,
-     "duel16": 0.2739,
-     "cost": 0.010599999999999943
+     "score": 0.6482,
+     "duel16": 0.1153,
+     "cost": 0.008099999999999996
     },
     {
      "sell": "Finesse",
-     "score": 0.7741,
-     "duel16": 0.3385,
-     "cost": 0.0655
+     "score": 0.6701,
+     "duel16": 0.1161,
+     "cost": 0.030000000000000027
+    }
+   ]
+  },
+  "Betrayal": {
+   "when": "heavy magic damage and you want to keep your damage: Magic Resist + Power, and it steals the enemy's Magic Resist",
+   "sell": "Zeal",
+   "cost": 0.0518,
+   "swaps": [
+    {
+     "sell": "Zeal",
+     "score": 0.6919,
+     "duel16": 0.2689,
+     "cost": 0.05179999999999996
     },
     {
-     "sell": "Betrayal",
-     "score": 0.7219,
-     "duel16": 0.2271,
-     "cost": 0.013299999999999979
+     "sell": "Justice",
+     "score": 0.6053,
+     "duel16": 0.1059,
+     "cost": -0.03480000000000005
+    },
+    {
+     "sell": "Finesse",
+     "score": 0.656,
+     "duel16": 0.1618,
+     "cost": 0.015900000000000025
     }
    ]
   }
  },
- "already": {
-  "Betrayal": "already in the full build (Magic Resist + it steals the enemy's)"
- }
+ "already": {}
 }

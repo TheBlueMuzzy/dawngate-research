@@ -103,6 +103,27 @@ def test_recast_needs_50_rage_and_the_window():
     assert eng2.rage < 5                               # 50 spent (refills slowly below 50)
 
 
+def test_first_cast_waits_while_its_recast_is_open():
+    # During the recast window the button IS the recast: a cooldown cut (Zeal's
+    # Fast Forward) must not let a new first cast replace it (2026-12-21: Zeal
+    # scored worse WITH its passive, .587 vs .655, because Q1 kept eating the recast).
+    eng = sim.make_engine(setup(order="QWEQQ"), level=1)
+    c = creature()
+    eng.enemies = [c]
+    eng.in_combat = True
+    eng.rage = 40                                      # no recast yet
+    only(eng, "Q")
+    eng.ready["Q"] = 0.0
+    run(eng, 0.1)
+    assert eng.casts["Q"] == 1
+    eng.ready["Q"] = eng.t                             # cut to "ready" inside the window
+    run(eng, 0.5)
+    assert eng.casts["Q"] == 1                         # no new Q1 while the window is open
+    eng.rage = 50
+    run(eng, 0.05)
+    assert eng.casts["Q"] == 2 and eng.recast_until["Q"] < 0   # the recast went off
+
+
 def test_q_recast_is_rest_of_bleed_plus_extra():
     eng = sim.make_engine(setup(order="QWEQQ"), level=1)
     tgt = shaper()

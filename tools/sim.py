@@ -1578,11 +1578,14 @@ class FreiaEngine(Engine):
         aoe_ok = self.area_ok(foes)
         rk = self.ranks
         camps_ok = KNOBS["freia_r_camp_types"] or ()
+        # While a slot's recast window is open its button is the recast: no new
+        # first cast, even if a cooldown cut (Zeal's Fast Forward) made it "ready".
+        free = {s: t > self.recast_until[s] for s in "QWE"}
         can = {
             "R": rk["R"] > 0 and t >= self.ready["R"] and (tgt.is_shaper or self.camp_type in camps_ok),
-            "W1": rk["W"] > 0 and t >= self.ready["W"] and aoe_ok,
-            "Q1": rk["Q"] > 0 and t >= self.ready["Q"],
-            "E1": rk["E"] > 0 and t >= self.ready["E"],
+            "W1": rk["W"] > 0 and t >= self.ready["W"] and free["W"] and aoe_ok,
+            "Q1": rk["Q"] > 0 and t >= self.ready["Q"] and free["Q"],
+            "E1": rk["E"] > 0 and t >= self.ready["E"] and free["E"],
             "Q2": self.recast_open("Q"),
             "W2": self.recast_open("W") and aoe_ok,
             "E2": self.recast_open("E"),

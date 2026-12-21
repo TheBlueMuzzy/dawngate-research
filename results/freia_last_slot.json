@@ -7,6 +7,14 @@
   "Justice",
   "Finesse"
  ],
+ "pick": [
+  "Voracity",
+  "Ambition",
+  "Creation",
+  "Zeal",
+  "Justice",
+  "Finesse"
+ ],
  "rows": [
   {
    "last": "Prosperity",
@@ -16,9 +24,9 @@
     "Magic Resistance": 15
    },
    "haste": 105,
-   "score": 0.7943,
-   "phase": 1.2233,
-   "duel16": 0.3652
+   "score": 0.7953,
+   "phase": 1.225,
+   "duel16": 0.3656
   },
   {
    "last": "Valor",
@@ -27,21 +35,9 @@
     "Power": 30
    },
    "haste": 105,
-   "score": 0.7645,
-   "phase": 1.1049,
-   "duel16": 0.4242
-  },
-  {
-   "last": "Subjugation",
-   "stats": {
-    "Armor": 55,
-    "Magic Resistance": 35,
-    "Haste": 25
-   },
-   "haste": 130,
-   "score": 0.7487,
-   "phase": 1.1116,
-   "duel16": 0.3858
+   "score": 0.7644,
+   "phase": 1.1043,
+   "duel16": 0.4246
   },
   {
    "last": "Passion",
@@ -51,9 +47,52 @@
     "Lifedrain (%)": 10
    },
    "haste": 105,
-   "score": 0.7403,
-   "phase": 1.1066,
-   "duel16": 0.3739
+   "score": 0.755,
+   "phase": 1.1063,
+   "duel16": 0.4037
+  },
+  {
+   "last": "Subjugation",
+   "stats": {
+    "Armor": 55,
+    "Magic Resistance": 35,
+    "Haste": 25
+   },
+   "haste": 130,
+   "score": 0.734,
+   "phase": 1.115,
+   "duel16": 0.3529
+  },
+  {
+   "last": "Defiance",
+   "stats": {
+    "Health": 900
+   },
+   "haste": 105,
+   "score": 0.7313,
+   "phase": 1.2618,
+   "duel16": 0.2008
+  },
+  {
+   "last": "Rampancy",
+   "stats": {
+    "Health": 550
+   },
+   "haste": 105,
+   "score": 0.7255,
+   "phase": 1.2041,
+   "duel16": 0.247
+  },
+  {
+   "last": "Strife",
+   "stats": {
+    "Health": 250,
+    "Power": 30
+   },
+   "haste": 105,
+   "score": 0.7247,
+   "phase": 1.2056,
+   "duel16": 0.2437
   },
   {
    "last": "Rebirth",
@@ -63,53 +102,9 @@
     "Haste": 35
    },
    "haste": 140,
-   "score": 0.7398,
-   "phase": 1.1928,
-   "duel16": 0.2869
-  },
-  {
-   "last": "Rampancy",
-   "stats": {
-    "Health": 550
-   },
-   "haste": 105,
-   "score": 0.7239,
-   "phase": 1.2011,
-   "duel16": 0.2467
-  },
-  {
-   "last": "Strife",
-   "stats": {
-    "Health": 250,
-    "Power": 30
-   },
-   "haste": 105,
-   "score": 0.7234,
-   "phase": 1.2034,
-   "duel16": 0.2435
-  },
-  {
-   "last": "Stability",
-   "stats": {
-    "Health": 300,
-    "Magic Resistance": 30,
-    "Haste": 20
-   },
-   "haste": 125,
-   "score": 0.7232,
-   "phase": 1.1632,
-   "duel16": 0.2833
-  },
-  {
-   "last": "Glory",
-   "stats": {
-    "Health": 400,
-    "Armor": 40
-   },
-   "haste": 105,
-   "score": 0.7151,
-   "phase": 1.18,
-   "duel16": 0.2502
+   "score": 0.7237,
+   "phase": 1.1944,
+   "duel16": 0.253
   },
   {
    "last": "Retribution",
@@ -119,9 +114,32 @@
     "Power": 10
    },
    "haste": 105,
-   "score": 0.7149,
-   "phase": 1.1455,
-   "duel16": 0.2842
+   "score": 0.7179,
+   "phase": 1.1467,
+   "duel16": 0.2891
+  },
+  {
+   "last": "Glory",
+   "stats": {
+    "Health": 400,
+    "Armor": 40
+   },
+   "haste": 105,
+   "score": 0.7164,
+   "phase": 1.1824,
+   "duel16": 0.2505
+  },
+  {
+   "last": "Oppression",
+   "stats": {
+    "Health": 200,
+    "Magic Resistance": 35,
+    "Power": 25
+   },
+   "haste": 105,
+   "score": 0.716,
+   "phase": 1.1418,
+   "duel16": 0.2903
   },
   {
    "last": "Assimilation",
@@ -131,9 +149,21 @@
     "Lifedrain (%)": 10
    },
    "haste": 105,
-   "score": 0.7147,
-   "phase": 1.1066,
-   "duel16": 0.3228
+   "score": 0.7152,
+   "phase": 1.1074,
+   "duel16": 0.3231
+  },
+  {
+   "last": "Stability",
+   "stats": {
+    "Health": 300,
+    "Magic Resistance": 30,
+    "Haste": 20
+   },
+   "haste": 125,
+   "score": 0.71,
+   "phase": 1.1627,
+   "duel16": 0.2572
   },
   {
    "last": "Vengeance",
@@ -144,8 +174,8 @@
    },
    "haste": 105,
    "score": 0.7093,
-   "phase": 1.1822,
-   "duel16": 0.2363
+   "phase": 1.182,
+   "duel16": 0.2365
   },
   {
    "last": "Inevitability",
@@ -154,33 +184,9 @@
     "Power": 30
    },
    "haste": 105,
-   "score": 0.7046,
-   "phase": 1.1976,
-   "duel16": 0.2116
-  },
-  {
-   "last": "Vibrance",
-   "stats": {
-    "Health": 400,
-    "Health Regen per 5 Seconds": 45,
-    "Haste": 25
-   },
-   "haste": 130,
-   "score": 0.7018,
-   "phase": 1.1859,
-   "duel16": 0.2177
-  },
-  {
-   "last": "Oppression",
-   "stats": {
-    "Health": 200,
-    "Magic Resistance": 35,
-    "Power": 25
-   },
-   "haste": 105,
-   "score": 0.697,
-   "phase": 1.1423,
-   "duel16": 0.2518
+   "score": 0.7045,
+   "phase": 1.197,
+   "duel16": 0.2119
   },
   {
    "last": "Decay",
@@ -190,21 +196,9 @@
     "Defense Penetration": 10
    },
    "haste": 105,
-   "score": 0.6936,
-   "phase": 1.1719,
-   "duel16": 0.2154
-  },
-  {
-   "last": "Betrayal",
-   "stats": {
-    "Magic Resistance": 35,
-    "Power": 30,
-    "Haste": 20
-   },
-   "haste": 125,
-   "score": 0.6931,
-   "phase": 1.1149,
-   "duel16": 0.2714
+   "score": 0.6938,
+   "phase": 1.1718,
+   "duel16": 0.2157
   },
   {
    "last": "Judgement",
@@ -214,9 +208,32 @@
     "Defense Penetration": 15
    },
    "haste": 105,
-   "score": 0.6922,
-   "phase": 1.1562,
-   "duel16": 0.2283
+   "score": 0.6924,
+   "phase": 1.1564,
+   "duel16": 0.2285
+  },
+  {
+   "last": "Betrayal",
+   "stats": {
+    "Magic Resistance": 35,
+    "Power": 30,
+    "Haste": 20
+   },
+   "haste": 125,
+   "score": 0.6919,
+   "phase": 1.1149,
+   "duel16": 0.2689
+  },
+  {
+   "last": "Faith",
+   "stats": {
+    "Health": 325,
+    "Magic Resistance": 50
+   },
+   "haste": 105,
+   "score": 0.6901,
+   "phase": 1.1566,
+   "duel16": 0.2236
   },
   {
    "last": "Resonance",
@@ -225,32 +242,21 @@
     "Mastery": 25
    },
    "haste": 150,
-   "score": 0.6918,
-   "phase": 1.1404,
-   "duel16": 0.2431
+   "score": 0.6883,
+   "phase": 1.1405,
+   "duel16": 0.2361
   },
   {
-   "last": "Equilibrium",
+   "last": "Vibrance",
    "stats": {
-    "Armor": 80,
-    "Haste": 30
+    "Health": 400,
+    "Health Regen per 5 Seconds": 45,
+    "Haste": 25
    },
-   "haste": 135,
-   "score": 0.6913,
-   "phase": 1.1157,
-   "duel16": 0.2668
-  },
-  {
-   "last": "Influence",
-   "stats": {
-    "Health": 335,
-    "Haste": 35,
-    "Movement Speed (%)": 5
-   },
-   "haste": 140,
-   "score": 0.6891,
-   "phase": 1.1979,
-   "duel16": 0.1802
+   "haste": 130,
+   "score": 0.6855,
+   "phase": 1.1894,
+   "duel16": 0.1815
   },
   {
    "last": "Pestilence",
@@ -260,19 +266,19 @@
    },
    "haste": 105,
    "score": 0.6835,
-   "phase": 1.1797,
-   "duel16": 0.1874
+   "phase": 1.1794,
+   "duel16": 0.1877
   },
   {
-   "last": "Faith",
+   "last": "Equilibrium",
    "stats": {
-    "Health": 325,
-    "Magic Resistance": 50
+    "Armor": 80,
+    "Haste": 30
    },
-   "haste": 105,
-   "score": 0.6834,
-   "phase": 1.155,
-   "duel16": 0.2119
+   "haste": 135,
+   "score": 0.6832,
+   "phase": 1.1167,
+   "duel16": 0.2496
   },
   {
    "last": "Momentum",
@@ -282,20 +288,21 @@
     "Haste": 25
    },
    "haste": 130,
-   "score": 0.6772,
-   "phase": 1.1179,
-   "duel16": 0.2364
+   "score": 0.6736,
+   "phase": 1.1251,
+   "duel16": 0.222
   },
   {
-   "last": "Ruin",
+   "last": "Influence",
    "stats": {
+    "Health": 335,
     "Haste": 35,
-    "Power": 25
+    "Movement Speed (%)": 5
    },
    "haste": 140,
-   "score": 0.6753,
-   "phase": 1.1279,
-   "duel16": 0.2227
+   "score": 0.6685,
+   "phase": 1.1975,
+   "duel16": 0.1395
   },
   {
    "last": "Hostility",
@@ -305,9 +312,20 @@
     "Mastery": 10
    },
    "haste": 105,
-   "score": 0.6678,
-   "phase": 1.1492,
-   "duel16": 0.1865
+   "score": 0.6683,
+   "phase": 1.1499,
+   "duel16": 0.1867
+  },
+  {
+   "last": "Ruin",
+   "stats": {
+    "Haste": 35,
+    "Power": 25
+   },
+   "haste": 140,
+   "score": 0.6675,
+   "phase": 1.1279,
+   "duel16": 0.2071
   },
   {
    "last": "Dominance",
@@ -316,31 +334,9 @@
     "Mastery": 20
    },
    "haste": 105,
-   "score": 0.6665,
+   "score": 0.6666,
    "phase": 1.1149,
-   "duel16": 0.2182
-  },
-  {
-   "last": "Fate",
-   "stats": {
-    "Health": 200,
-    "Haste": 50
-   },
-   "haste": 155,
-   "score": 0.6635,
-   "phase": 1.1686,
-   "duel16": 0.1585
-  },
-  {
-   "last": "Harmony",
-   "stats": {
-    "Health": 325,
-    "Haste": 20
-   },
-   "haste": 125,
-   "score": 0.6605,
-   "phase": 1.167,
-   "duel16": 0.154
+   "duel16": 0.2183
   },
   {
    "last": "Preservation",
@@ -349,20 +345,9 @@
     "Power": 35
    },
    "haste": 105,
-   "score": 0.654,
-   "phase": 1.1052,
-   "duel16": 0.2028
-  },
-  {
-   "last": "Furor",
-   "stats": {
-    "Health": 125,
-    "Haste": 30
-   },
-   "haste": 135,
-   "score": 0.65,
-   "phase": 1.1462,
-   "duel16": 0.1539
+   "score": 0.6536,
+   "phase": 1.1042,
+   "duel16": 0.203
   },
   {
    "last": "Adamance",
@@ -371,32 +356,20 @@
     "Power": 35
    },
    "haste": 105,
-   "score": 0.6499,
-   "phase": 1.1063,
-   "duel16": 0.1935
+   "score": 0.6483,
+   "phase": 1.1029,
+   "duel16": 0.1937
   },
   {
-   "last": "Grace",
+   "last": "Fate",
    "stats": {
     "Health": 200,
-    "Haste": 35
+    "Haste": 50
    },
-   "haste": 140,
-   "score": 0.6479,
-   "phase": 1.1543,
-   "duel16": 0.1415
-  },
-  {
-   "last": "Fluidity",
-   "stats": {
-    "Haste": 35,
-    "Power": 15,
-    "Movement Speed (%)": 10
-   },
-   "haste": 140,
-   "score": 0.6478,
-   "phase": 1.1621,
-   "duel16": 0.1334
+   "haste": 155,
+   "score": 0.647,
+   "phase": 1.1698,
+   "duel16": 0.1243
   },
   {
    "last": "Conquest",
@@ -406,9 +379,9 @@
     "Movement Speed (%)": 5
    },
    "haste": 130,
-   "score": 0.6472,
-   "phase": 1.1425,
-   "duel16": 0.152
+   "score": 0.6447,
+   "phase": 1.1431,
+   "duel16": 0.1462
   },
   {
    "last": "Potency",
@@ -418,19 +391,54 @@
     "Power": 10
    },
    "haste": 135,
-   "score": 0.6472,
-   "phase": 1.1284,
-   "duel16": 0.1659
+   "score": 0.6433,
+   "phase": 1.128,
+   "duel16": 0.1585
   },
   {
-   "last": "Defiance",
+   "last": "Furor",
    "stats": {
-    "Health": 900
+    "Health": 125,
+    "Haste": 30
    },
-   "haste": 105,
-   "score": 0.6445,
-   "phase": 1.2601,
-   "duel16": 0.0288
+   "haste": 135,
+   "score": 0.6428,
+   "phase": 1.1474,
+   "duel16": 0.1383
+  },
+  {
+   "last": "Fluidity",
+   "stats": {
+    "Haste": 35,
+    "Power": 15,
+    "Movement Speed (%)": 10
+   },
+   "haste": 140,
+   "score": 0.6422,
+   "phase": 1.1599,
+   "duel16": 0.1244
+  },
+  {
+   "last": "Harmony",
+   "stats": {
+    "Health": 325,
+    "Haste": 20
+   },
+   "haste": 125,
+   "score": 0.6412,
+   "phase": 1.1665,
+   "duel16": 0.1159
+  },
+  {
+   "last": "Zeal",
+   "stats": {
+    "Health": 200,
+    "Haste": 40
+   },
+   "haste": 145,
+   "score": 0.6401,
+   "phase": 1.155,
+   "duel16": 0.1251
   },
   {
    "last": "Destruction",
@@ -438,20 +446,9 @@
     "Power": 60
    },
    "haste": 105,
-   "score": 0.6385,
+   "score": 0.6384,
    "phase": 1.1171,
-   "duel16": 0.1599
-  },
-  {
-   "last": "Chaos",
-   "stats": {
-    "Haste": 40,
-    "Mastery": 15
-   },
-   "haste": 145,
-   "score": 0.6311,
-   "phase": 1.1346,
-   "duel16": 0.1276
+   "duel16": 0.1597
   },
   {
    "last": "Corruption",
@@ -460,9 +457,31 @@
     "Power": 20
    },
    "haste": 145,
-   "score": 0.6307,
-   "phase": 1.1304,
-   "duel16": 0.131
+   "score": 0.6282,
+   "phase": 1.1321,
+   "duel16": 0.1242
+  },
+  {
+   "last": "Chaos",
+   "stats": {
+    "Haste": 40,
+    "Mastery": 15
+   },
+   "haste": 145,
+   "score": 0.6279,
+   "phase": 1.135,
+   "duel16": 0.1207
+  },
+  {
+   "last": "Grace",
+   "stats": {
+    "Health": 200,
+    "Haste": 35
+   },
+   "haste": 140,
+   "score": 0.6274,
+   "phase": 1.1559,
+   "duel16": 0.0988
   },
   {
    "last": "Insight",
@@ -470,9 +489,9 @@
     "Haste": 35
    },
    "haste": 140,
-   "score": 0.6266,
-   "phase": 1.1292,
-   "duel16": 0.124
+   "score": 0.6242,
+   "phase": 1.1304,
+   "duel16": 0.1179
   },
   {
    "last": "Impulse",
@@ -482,9 +501,9 @@
     "Movement Speed (%)": 5
    },
    "haste": 135,
-   "score": 0.6248,
-   "phase": 1.1385,
-   "duel16": 0.1112
+   "score": 0.6224,
+   "phase": 1.1396,
+   "duel16": 0.1053
   },
   {
    "last": "Divinity",
@@ -494,19 +513,8 @@
    },
    "haste": 105,
    "score": 0.6223,
-   "phase": 1.1095,
-   "duel16": 0.135
-  },
-  {
-   "last": "Pursuit",
-   "stats": {
-    "Power": 45,
-    "Haste": 25
-   },
-   "haste": 130,
-   "score": 0.6207,
-   "phase": 1.118,
-   "duel16": 0.1234
+   "phase": 1.1094,
+   "duel16": 0.1352
   },
   {
    "last": "Supremacy",
@@ -514,9 +522,9 @@
     "Power": 90
    },
    "haste": 105,
-   "score": 0.6189,
-   "phase": 1.1086,
-   "duel16": 0.1291
+   "score": 0.6193,
+   "phase": 1.1093,
+   "duel16": 0.1293
   },
   {
    "last": "Pain",
@@ -525,9 +533,20 @@
     "Mastery": 20
    },
    "haste": 105,
-   "score": 0.6157,
-   "phase": 1.1077,
-   "duel16": 0.1236
+   "score": 0.6167,
+   "phase": 1.1096,
+   "duel16": 0.1239
+  },
+  {
+   "last": "Pursuit",
+   "stats": {
+    "Power": 45,
+    "Haste": 25
+   },
+   "haste": 130,
+   "score": 0.6166,
+   "phase": 1.1175,
+   "duel16": 0.1157
   },
   {
    "last": "Wisdom",
@@ -535,19 +554,9 @@
     "Power": 60
    },
    "haste": 105,
-   "score": 0.6127,
-   "phase": 1.1102,
-   "duel16": 0.1152
-  },
-  {
-   "last": "Duress",
-   "stats": {
-    "Haste": 35
-   },
-   "haste": 140,
-   "score": 0.5995,
-   "phase": 1.1169,
-   "duel16": 0.0822
+   "score": 0.6129,
+   "phase": 1.1104,
+   "duel16": 0.1155
   },
   {
    "last": "Devotion",
@@ -556,9 +565,9 @@
     "Armor": 15
    },
    "haste": 105,
-   "score": 0.5982,
-   "phase": 1.149,
-   "duel16": 0.0475
+   "score": 0.5993,
+   "phase": 1.1507,
+   "duel16": 0.048
   },
   {
    "last": "Rage",
@@ -566,20 +575,19 @@
     "Power": 40
    },
    "haste": 105,
-   "score": 0.5889,
-   "phase": 1.1019,
-   "duel16": 0.076
+   "score": 0.5886,
+   "phase": 1.101,
+   "duel16": 0.0763
   },
   {
-   "last": "Zeal",
+   "last": "Duress",
    "stats": {
-    "Health": 200,
-    "Haste": 40
+    "Haste": 35
    },
-   "haste": 145,
-   "score": 0.5867,
-   "phase": 1.1519,
-   "duel16": 0.0216
+   "haste": 140,
+   "score": 0.5771,
+   "phase": 1.1185,
+   "duel16": 0.0358
   }
  ]
 }
