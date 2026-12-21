@@ -45,7 +45,11 @@ def main():
     out["sixth"] = [{"item": c, **r} for c, r in sixth]
     # Command alone at the first back: 1449 vim, Command 1200, Hunger 460 does not fit (Hunger next back).
     # 6th = the best-scoring one (Finesse .994 vs the site's previous build 1.010: a tie).
-    out["pick"] = {"first_back": ["Command"], "core": HIS[:3], "full": HIS + [sixth[0][0]]}
+    # 6th = Momentum, Muzzy's call (2026-12-21: "i don't need more clear. i need mobility, cc reduction,
+    # surviveability ... I'm an engager and clean up shaper at that point"). The sim can't see Tenacity /
+    # Unshakable (its enemies never stun) and its late judge favours clear + short duels; Momentum .917 vs
+    # Finesse .994 / Judgement 1.019 (tools/basko_sixth.py) is NOT a verdict on his role.
+    out["pick"] = {"first_back": ["Command"], "core": HIS[:3], "full": HIS + ["Momentum"]}
     json.dump(out, open(os.path.join(ib.RESULTS, "basko_his_build.json"), "w", encoding="utf-8"), indent=1, default=str)
     parallel.shutdown()
 

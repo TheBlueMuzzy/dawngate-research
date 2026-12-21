@@ -373,7 +373,7 @@ function Items({ sh }: { sh: ShaperId }) {
         ? sh === 'freia'
           ? "On-hit / Haste / sustain build: every item gives two of Haste, an on-hit effect or Lifedrain. Core = the first 3 items in buy order; full build = the core + the best 3 from Muzzy's list (Impulse, Zeal, Justice, Ruin, Finesse, Betrayal, Fate, Resonance)."
           : sh === 'basko'
-          ? "Cooldown bruiser build: Haste items with Health, Armor or MR. Q is only empowered after W or E, so faster W and E = more empowered Qs (and Haste is his attack speed too). Justice gives +20% Haste after every ability; Conquest makes the next basic attack after an ability hit hard; Finesse fires on every empowered Q. Order (Muzzy's): Subjugation for Haste + defences, then Rebirth so the defences have Health behind them. Command at the first back (Hunger doesn't fit yet: buy it next back toward Ambition)."
+          ? "Cooldown bruiser build: Haste items with Health, Armor or MR. Q is only empowered after W or E, so faster W and E = more empowered Qs (and Haste is his attack speed too). Justice gives +20% Haste after every ability; Conquest makes the next basic attack after an ability hit hard. Momentum last: by full build you engage and clean up, so it is about surviving the fight (shorter stuns, one blocked stun every 30 s), not clear speed. Order (Muzzy's): Subjugation for Haste + defences, then Rebirth so the defences have Health behind them. Command at the first back (Hunger doesn't fit yet: buy it next back toward Ambition)."
           : "The sim's best items after the first clear on this page and route (not yet tried in a game). Core = the first 3 items in buy order; full build = the best 6."
         : "The game's own suggested build for this shaper."}</p>
     </div>

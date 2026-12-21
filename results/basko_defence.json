@@ -5,46 +5,33 @@
   "Subjugation",
   "Rebirth",
   "Conquest",
-  "Finesse"
+  "Momentum"
  ],
- "full_score": 0.9939,
+ "full_score": 0.9168,
  "items": {
   "Equilibrium": {
    "when": "heavy physical damage (basic-attack carries): Armor 80, and its hits cut the enemy's attack speed 30%",
-   "sell": "Finesse",
-   "cost": -0.0664,
+   "sell": "Momentum",
+   "cost": 0.0107,
    "swaps": [
     {
-     "sell": "Finesse",
+     "sell": "Momentum",
      "score": 0.9275,
      "duel16": 0.2492,
-     "cost": -0.06640000000000001
+     "cost": 0.010700000000000043
     }
    ]
   },
   "Stability": {
    "when": "heavy magic damage or lots of stuns: Health, Magic Resist, shorter disables",
-   "sell": "Finesse",
-   "cost": -0.0449,
+   "sell": "Momentum",
+   "cost": 0.0322,
    "swaps": [
     {
-     "sell": "Finesse",
+     "sell": "Momentum",
      "score": 0.949,
      "duel16": 0.2414,
-     "cost": -0.04490000000000005
-    }
-   ]
-  },
-  "Momentum": {
-   "when": "lots of stuns and roots (high-CC teams): blocks one disable every 30 s, shorter disables",
-   "sell": "Finesse",
-   "cost": -0.0771,
-   "swaps": [
-    {
-     "sell": "Finesse",
-     "score": 0.9168,
-     "duel16": 0.2241,
-     "cost": -0.07710000000000006
+     "cost": 0.032200000000000006
     }
    ]
   }
