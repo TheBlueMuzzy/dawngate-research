@@ -1,0 +1,90 @@
+{
+ "note": "Basko: Equilibrium 3rd instead of Betrayal (Muzzy 2026-12-21: \"I think\nequilibrium 3rd feels better than Betrayal for surviveability.\"). Core\n(level 11) and full (level 16) judged like basko_cooldown (yardstick = the\ngame's suggested build). Writes the site's Basko core + full (PICK).\n\n    python tools/basko_third.py   -> results/basko_third.json",
+ "core": {
+  "betrayal": {
+   "items": [
+    "Justice",
+    "Ambition",
+    "Betrayal"
+   ],
+   "clear_s": 98.5333,
+   "hp_left": 1442.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 8.8,
+   "gank_trade": 141.2,
+   "duel": 0.2907,
+   "phase_score": 1.2335,
+   "score": 0.7621
+  },
+  "equilibrium": {
+   "items": [
+    "Justice",
+    "Ambition",
+    "Equilibrium"
+   ],
+   "clear_s": 115.9,
+   "hp_left": 1494.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 9.8667,
+   "gank_trade": 140.1333,
+   "duel": 0.0342,
+   "phase_score": 1.2061,
+   "score": 0.6202
+  },
+  "gap": -0.1419
+ },
+ "full": {
+  "betrayal": {
+   "items": [
+    "Justice",
+    "Ambition",
+    "Betrayal",
+    "Finesse",
+    "Rebirth",
+    "Subjugation"
+   ],
+   "clear_s": 86.8667,
+   "hp_left": 2382.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 2.5,
+   "gank_trade": 147.5,
+   "duel": 0.4277,
+   "phase_score": 1.5931,
+   "score": 1.0104
+  },
+  "equilibrium": {
+   "items": [
+    "Justice",
+    "Ambition",
+    "Equilibrium",
+    "Finesse",
+    "Rebirth",
+    "Subjugation"
+   ],
+   "clear_s": 94.2,
+   "hp_left": 2382.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 2.6,
+   "gank_trade": 147.4,
+   "duel": 0.2999,
+   "phase_score": 1.5837,
+   "score": 0.9418
+  },
+  "gap": -0.0686
+ },
+ "pick": {
+  "core": [
+   "Justice",
+   "Ambition",
+   "Betrayal"
+  ],
+  "full": [
+   "Justice",
+   "Ambition",
+   "Betrayal",
+   "Finesse",
+   "Rebirth",
+   "Subjugation"
+  ]
+ }
+}
