@@ -202,6 +202,7 @@ class Engine:
         self.dmg_taken = 0.0          # damage taken after Armor/MR, before shields
         self.dealt_by = {}            # damage dealt by tag: basic / ability / item
         self.casts = {"Q": 0, "W": 0, "E": 0, "R": 0}
+        self.q_emp = 0                # Basko: empowered Revolts (another ability in the last 3 s)
         st = self.stats()
         self.hp = st.max_hp
         self.enemies = []
@@ -558,6 +559,7 @@ class Engine:
     def cast_Q(self, tgt, st):
         r = self.ranks["Q"]
         emp = self.q_empowered()
+        self.q_emp += emp
         self.used_ability("Q", st)
         self.ready["Q"] = self.t + bk.ability_cooldown(bk.Q_CD, st)
         self.close_gap()        # Revolt rushes the target

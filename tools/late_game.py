@@ -119,7 +119,8 @@ def run_duel(setup, check, r_policy=None):
     mx = eng.stats().max_hp
     margin = eng.hp / mx - (tgt.hp / tgt.max_hp if tgt.alive else 0.0)
     return {"margin": margin, "ttk": eng.t - start, "won": (not tgt.alive) and eng.hp > 0,
-            "max_hp": mx, "enemy_hp": tgt.max_hp}
+            "max_hp": mx, "enemy_hp": tgt.max_hp,
+            "casts": dict(eng.casts), "q_emp": getattr(eng, "q_emp", 0)}
 
 
 def duel(setup, check, dt):

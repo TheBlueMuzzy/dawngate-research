@@ -1,6 +1,13 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-21, later): Freia is live on the guide site (https://thebluemuzzy.github.io/dawngate-research/#freia), nothing in flight:
+## ▶ RESUME HERE (2026-12-21, latest): Basko cooldown bruiser sim done, NOT on the site yet (waiting on Muzzy's pick)
+- Muzzy: "get his cooldowns low so he can cycle his abilities better. that Q is empowered after weaving in other abilities. bruiser with cooldowns." `python tools/basko_cooldown.py` (~30 s) -> results/basko_cooldown.json/.log. Pool = 21 Haste legendaries with a bruiser stat or a cast payoff.
+- Result: first back Hunger + Clarity; core Justice > Ambition > Betrayal; full + Finesse > Creation > Subjugation (Haste 150; cooldowns at 16: Q 1.6, W 6.3 (5.3 maxing W 2nd), E 5.3). Max order Q>W>E = W>Q>E = Q>E>W (all tie).
+- vs today's Sim's pick (Decay > Vengeance > Prosperity > Creation > Rebirth > Strife): full 1.015 vs 1.129 (not a tie) but the gap is ALL "Health left after the clear" (2282 vs 4453, Health stacking); cooldown build clears 18 s faster (87 vs 105 s), wins the level-16 duel bigger (+.48 vs +.39), kills in 4.5 s vs 6.8 s. Decay hybrids (Decay+Justice+Ambition...) ~1.00, no better.
+- Sim change: Engine.q_emp counts empowered Revolts; late_game.run_duel returns casts + q_emp (bookkeeping only, 68 tests pass).
+- Open: Fast Forward (Zeal) is "basic attacks" only in the sim; whether Basko's empowered Q ("applies on-hit") triggers it is unknown. Underdog stays Power on this build (Power vim 4370 vs Haste 4200).
+
+## (earlier) RESUME (2026-12-21, later): Freia is live on the guide site (https://thebluemuzzy.github.io/dawngate-research/#freia), nothing in flight:
 - Page: his Duelist page (sparks now measured from his screenshot, tools/spark_finder.py). Route: start at the green buff. Levels: Q E W Q Q, then max Q > W > E.
 - Items (Sim's pick): Hunger + Clarity at the first back. Core: Voracity > Ambition > Creation (his 1.b). Full build row shows only the 3 added: Justice > Zeal (builds from Clarity) > Rebirth (his calls, from the game he played 2026-12-21; source = tools/freia_last_slot.py PICK).
 - "Alt final (only if needed)": sell Zeal for Equilibrium / Stability / Momentum / Betrayal (he OK'd "sell Zeal").

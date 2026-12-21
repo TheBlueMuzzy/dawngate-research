@@ -1,0 +1,621 @@
+{
+ "note": "Basko as a cooldown bruiser (Muzzy, 2026-12-21: \"get his cooldowns low so\nhe can cycle his abilities better. that Q is empowered after weaving in other\nabilities. bruiser with cooldowns.\").\n\n    python tools/basko_cooldown.py   -> results/basko_cooldown.json + .log\n\nWhy Haste is the clever lever for Basko:\n  * Revolt (Q) is 3 s and never gets shorter by rank; it is only EMPOWERED\n    (65-205 +80% Power, applies on-hit) if W or E was used in the 3 s before.\n    So the strong Q comes as often as W and E come back: Haste on W (14-10 s)\n    and E (10 s, two casts) is what buys more strong Qs.\n  * Haste is also his attack speed (0.6 a point), so one stat does both.\n  * Underdog: below 50% Health he gets +35% of the stat he spent most vim on.\n    A Haste build turns it into +35% Haste exactly when he is fighting.\n  * Item passives that ride on casting: Justice (+20% Haste after each\n    ability), Conquest (next basic after an ability hits hard), on-hit items\n    fire on every empowered Q too (Ruin, Finesse, Betrayal...).\n\nSame steps and judges as tools/item_builds.py (first back, core, full; gaps\nunder 0.04 are ties), with Basko's guide page / route / order, but the search\nmay only pick from POOL (Haste + a bruiser stat). Yardsticks scored by the\nsame judges: the game's suggested build and the current Sim's pick (the\nopen search: Decay > Vengeance > Prosperity ...). Then: which ability to max\nafter level 5 with the new build (the guide still uses the untested shortcut).",
+ "pool": {
+  "Justice": "Health 200, Power 30, Haste 20 + Power Overwhelming (+20% Haste for 3 s after each ability)",
+  "Zeal": "Health 200, Haste 40 + Fast Forward (basic attacks cut cooldowns 0.5 s, half vs creatures)",
+  "Fate": "Health 200, Haste 50 + shrapnel on basic attacks",
+  "Rebirth": "Health 400, Regen 25, Haste 35 + Ashborn (heal when low)",
+  "Creation": "Health 300, Regen 30, Haste 30 + 30% more healing",
+  "Vibrance": "Health 400, Regen 45, Haste 25 (more Regen when hurt)",
+  "Grace": "Health 200, Haste 35",
+  "Influence": "Health 335, Haste 35, 5% move",
+  "Harmony": "Health 325, Haste 20",
+  "Furor": "Health 125, Haste 30 + Windstrike",
+  "Equilibrium": "Armor 80, Haste 30 + Subdue",
+  "Subjugation": "Armor 55, MR 35, Haste 25 + Power Lock",
+  "Ambition": "Power 25, Haste 25, Armor 25, Lifedrain 10% (+ more when hurt)",
+  "Stability": "Health 300, MR 30, Haste 20",
+  "Momentum": "MR 25, Power 25, Haste 25",
+  "Betrayal": "MR 35, Power 30, Haste 20 + Contempt (on-hit)",
+  "Conquest": "Power 30, Haste 25 + Aftermath (basic after an ability +70 +120% Power)",
+  "Ruin": "Power 25, Haste 35 + Giant Killer (on-hit)",
+  "Finesse": "Power 30, Haste 30 + Exploit Weakness (on-hit)",
+  "Pursuit": "Power 45, Haste 25",
+  "Corruption": "Power 20, Haste 40"
+ },
+ "tie_gap": 0.04,
+ "setup": {
+  "order": "QEWQQ",
+  "route": [
+   "buff-fish-s",
+   "fish-se",
+   "fish-s",
+   "fungus-ssw",
+   "buff-fungus-sw",
+   "fungus-wsw",
+   "fungus-w",
+   "ugger-w",
+   "ugger-wnw",
+   "buff-ugger-w"
+  ]
+ },
+ "page": "warden",
+ "first_back": {
+  "vim_at_first_back": 1449,
+  "best": {
+   "buys": [
+    "Hunger",
+    "Clarity"
+   ],
+   "inventory": [
+    "Resilience",
+    "Hunger",
+    "Clarity"
+   ],
+   "cost": 1360,
+   "farm_by_10": 68.7,
+   "level_by_10": 8.0,
+   "xp_by_10": 4444,
+   "vim_by_10": 3619,
+   "health_10": 1088,
+   "loop_part": 0.0889,
+   "duel8": 0.2702,
+   "score": 0.1796
+  },
+  "suggested": {
+   "buys": [
+    "Life"
+   ],
+   "inventory": [
+    "Resilience",
+    "Life"
+   ],
+   "cost": 380,
+   "farm_by_10": 62.0,
+   "level_by_10": 7.67,
+   "xp_by_10": 4066,
+   "vim_by_10": 3451,
+   "health_10": 1115,
+   "loop_part": 0.0278,
+   "duel8": 0.0001,
+   "score": 0.014
+  },
+  "top5": [
+   {
+    "buys": [
+     "Hunger",
+     "Clarity"
+    ],
+    "inventory": [
+     "Resilience",
+     "Hunger",
+     "Clarity"
+    ],
+    "cost": 1360,
+    "farm_by_10": 68.7,
+    "level_by_10": 8.0,
+    "xp_by_10": 4444,
+    "vim_by_10": 3619,
+    "health_10": 1088,
+    "loop_part": 0.0889,
+    "duel8": 0.2702,
+    "score": 0.1796
+   },
+   {
+    "buys": [
+     "Hunger",
+     "Motion"
+    ],
+    "inventory": [
+     "Resilience",
+     "Hunger",
+     "Motion"
+    ],
+    "cost": 1360,
+    "farm_by_10": 68.7,
+    "level_by_10": 8.0,
+    "xp_by_10": 4444,
+    "vim_by_10": 3621,
+    "health_10": 1088,
+    "loop_part": 0.0891,
+    "duel8": 0.2414,
+    "score": 0.1652
+   },
+   {
+    "buys": [
+     "Power",
+     "Command"
+    ],
+    "inventory": [
+     "Resilience",
+     "Command"
+    ],
+    "cost": 1200,
+    "farm_by_10": 72.7,
+    "level_by_10": 8.0,
+    "xp_by_10": 4592,
+    "vim_by_10": 3709,
+    "health_10": 1088,
+    "loop_part": 0.1097,
+    "duel8": 0.215,
+    "score": 0.1624
+   },
+   {
+    "buys": [
+     "Command"
+    ],
+    "inventory": [
+     "Resilience",
+     "Command"
+    ],
+    "cost": 1200,
+    "farm_by_10": 72.7,
+    "level_by_10": 8.0,
+    "xp_by_10": 4592,
+    "vim_by_10": 3709,
+    "health_10": 1088,
+    "loop_part": 0.1097,
+    "duel8": 0.215,
+    "score": 0.1624
+   },
+   {
+    "buys": [
+     "Time",
+     "Hunger"
+    ],
+    "inventory": [
+     "Resilience",
+     "Time",
+     "Hunger"
+    ],
+    "cost": 880,
+    "farm_by_10": 66.0,
+    "level_by_10": 8.0,
+    "xp_by_10": 4352,
+    "vim_by_10": 3569,
+    "health_10": 1088,
+    "loop_part": 0.0765,
+    "duel8": 0.2331,
+    "score": 0.1548
+   }
+  ],
+  "rank_of_suggested": 47,
+  "options": 55,
+  "verdict": "different",
+  "gap": 0.1656
+ },
+ "core": {
+  "first_item": {
+   "best": {
+    "items": [
+     "Conquest"
+    ],
+    "clear_s": 127.8667,
+    "hp_left": 1306.0,
+    "gank_dealt_pct": 91.9667,
+    "gank_lost_pct": 38.1,
+    "gank_trade": 64.1667,
+    "duel": 0.1064,
+    "phase_score": 0.6727,
+    "score": 0.3895
+   },
+   "suggested": {
+    "items": [
+     "Glory"
+    ],
+    "clear_s": 154.4333,
+    "hp_left": 1717.6667,
+    "gank_dealt_pct": 78.1,
+    "gank_lost_pct": 24.6333,
+    "gank_trade": 53.5,
+    "duel": 0.0069,
+    "phase_score": 0.6578,
+    "score": 0.3324
+   },
+   "verdict": "different",
+   "gap": 0.0571
+  },
+  "pair": {
+   "best": {
+    "items": [
+     "Justice",
+     "Ambition"
+    ],
+    "clear_s": 117.4333,
+    "hp_left": 1520.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 11.9667,
+    "gank_trade": 138.0333,
+    "duel": 0.1046,
+    "phase_score": 1.1596,
+    "score": 0.6321
+   },
+   "suggested": {
+    "items": [
+     "Glory",
+     "Rebirth"
+    ],
+    "clear_s": 139.1667,
+    "hp_left": 2120.0,
+    "gank_dealt_pct": 81.4333,
+    "gank_lost_pct": 16.8667,
+    "gank_trade": 64.5667,
+    "duel": 0.0674,
+    "phase_score": 0.8533,
+    "score": 0.4604
+   },
+   "top5": [
+    {
+     "items": [
+      "Justice",
+      "Ambition"
+     ],
+     "clear_s": 117.4333,
+     "hp_left": 1520.0,
+     "gank_dealt_pct": 100.0,
+     "gank_lost_pct": 11.9667,
+     "gank_trade": 138.0333,
+     "duel": 0.1046,
+     "phase_score": 1.1596,
+     "score": 0.6321
+    },
+    {
+     "items": [
+      "Finesse",
+      "Rebirth"
+     ],
+     "clear_s": 123.8667,
+     "hp_left": 1720.0,
+     "gank_dealt_pct": 98.4333,
+     "gank_lost_pct": 20.8667,
+     "gank_trade": 122.6667,
+     "duel": 0.1417,
+     "phase_score": 1.1139,
+     "score": 0.6278
+    },
+    {
+     "items": [
+      "Conquest",
+      "Justice"
+     ],
+     "clear_s": 104.2,
+     "hp_left": 1442.0,
+     "gank_dealt_pct": 100.0,
+     "gank_lost_pct": 16.1667,
+     "gank_trade": 133.8333,
+     "duel": 0.0664,
+     "phase_score": 1.1668,
+     "score": 0.6166
+    },
+    {
+     "items": [
+      "Ruin",
+      "Rebirth"
+     ],
+     "clear_s": 120.5667,
+     "hp_left": 1720.0,
+     "gank_dealt_pct": 99.3333,
+     "gank_lost_pct": 20.1667,
+     "gank_trade": 126.2333,
+     "duel": 0.0665,
+     "phase_score": 1.1438,
+     "score": 0.6051
+    },
+    {
+     "items": [
+      "Justice",
+      "Finesse"
+     ],
+     "clear_s": 106.0333,
+     "hp_left": 1442.0,
+     "gank_dealt_pct": 100.0,
+     "gank_lost_pct": 17.3333,
+     "gank_trade": 132.6667,
+     "duel": 0.0525,
+     "phase_score": 1.1388,
+     "score": 0.5957
+    }
+   ],
+   "rank_of_suggested": 34,
+   "verdict": "different",
+   "gap": 0.1717
+  },
+  "triple": {
+   "best": {
+    "items": [
+     "Justice",
+     "Ambition",
+     "Betrayal"
+    ],
+    "clear_s": 97.9333,
+    "hp_left": 1442.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 9.0667,
+    "gank_trade": 140.9333,
+    "duel": 0.2893,
+    "phase_score": 1.2097,
+    "score": 0.7495
+   },
+   "suggested": {
+    "items": [
+     "Glory",
+     "Rebirth",
+     "Subjugation"
+    ],
+    "clear_s": 130.9333,
+    "hp_left": 2120.0,
+    "gank_dealt_pct": 90.2667,
+    "gank_lost_pct": 10.7333,
+    "gank_trade": 86.4,
+    "duel": 0.0716,
+    "phase_score": 0.9935,
+    "score": 0.5325
+   },
+   "verdict": "different",
+   "gap": 0.217
+  }
+ },
+ "full": {
+  "best": {
+   "items": [
+    "Justice",
+    "Ambition",
+    "Betrayal",
+    "Finesse",
+    "Creation",
+    "Subjugation"
+   ],
+   "clear_s": 86.6,
+   "hp_left": 2282.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 1.7667,
+   "gank_trade": 148.2333,
+   "duel": 0.4826,
+   "phase_score": 1.5474,
+   "score": 1.015
+  },
+  "suggested": {
+   "items": [
+    "Glory",
+    "Rebirth",
+    "Subjugation",
+    "Adamance",
+    "Betrayal",
+    "Faith"
+   ],
+   "clear_s": 114.4333,
+   "hp_left": 2906.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 0.7333,
+   "gank_trade": 149.2667,
+   "duel": 0.1308,
+   "phase_score": 1.5745,
+   "score": 0.8526
+  },
+  "from_best_core": {
+   "items": [
+    "Justice",
+    "Ambition",
+    "Betrayal",
+    "Finesse",
+    "Creation",
+    "Subjugation"
+   ],
+   "clear_s": 86.6,
+   "hp_left": 2282.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 1.7667,
+   "gank_trade": 148.2333,
+   "duel": 0.4826,
+   "phase_score": 1.5474,
+   "score": 1.015
+  },
+  "from_suggested_core": {
+   "items": [
+    "Justice",
+    "Ambition",
+    "Betrayal",
+    "Finesse",
+    "Creation",
+    "Subjugation"
+   ],
+   "clear_s": 86.6,
+   "hp_left": 2282.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 1.7667,
+   "gank_trade": 148.2333,
+   "duel": 0.4826,
+   "phase_score": 1.5474,
+   "score": 1.015
+  },
+  "each_item_adds": {
+   "Justice": 0.2424,
+   "Ambition": 0.3005,
+   "Betrayal": 0.2824,
+   "Finesse": 0.3103,
+   "Creation": 0.1652,
+   "Subjugation": 0.1609
+  },
+  "verdict": "different",
+  "gap": 0.1624
+ },
+ "sim_today_full": {
+  "items": [
+   "Decay",
+   "Vengeance",
+   "Prosperity",
+   "Creation",
+   "Rebirth",
+   "Strife"
+  ],
+  "clear_s": 104.5333,
+  "hp_left": 4453.0,
+  "gank_dealt_pct": 100.0,
+  "gank_lost_pct": 1.2333,
+  "gank_trade": 148.7667,
+  "duel": 0.3862,
+  "phase_score": 1.872,
+  "score": 1.1291
+ },
+ "rhythm": {
+  "cooldown": {
+   "haste": 150,
+   "cooldowns_16": {
+    "Q": 1.58,
+    "W": 6.32,
+    "E": 5.26
+   },
+   "duel_s": 4.5,
+   "q_casts": 3,
+   "q_empowered": 3,
+   "empowered_q_per_10s": 6.7,
+   "abilities_per_10s": 15.64
+  },
+  "game": {
+   "haste": 80,
+   "cooldowns_16": {
+    "Q": 2.03,
+    "W": 8.11,
+    "E": 6.76
+   },
+   "duel_s": 8.8,
+   "q_casts": 4,
+   "q_empowered": 4,
+   "empowered_q_per_10s": 4.57,
+   "abilities_per_10s": 11.43
+  },
+  "sim today": {
+   "haste": 65,
+   "cooldowns_16": {
+    "Q": 2.16,
+    "W": 8.63,
+    "E": 7.19
+   },
+   "duel_s": 6.8,
+   "q_casts": 4,
+   "q_empowered": 4,
+   "empowered_q_per_10s": 5.88,
+   "abilities_per_10s": 11.76
+  },
+  "cooldown, best max order": {
+   "haste": 150,
+   "cooldowns_16": {
+    "Q": 1.58,
+    "W": 5.26,
+    "E": 5.26
+   },
+   "duel_s": 4.5,
+   "q_casts": 3,
+   "q_empowered": 3,
+   "empowered_q_per_10s": 6.7,
+   "abilities_per_10s": 15.64
+  }
+ },
+ "max_orders": [
+  {
+   "max_order": "QWE",
+   "score": 0.8942,
+   "core": {
+    "phase": 1.2101,
+    "duel": 0.305,
+    "score": 0.7575
+   },
+   "full": {
+    "phase": 1.5546,
+    "duel": 0.5075,
+    "score": 1.031
+   }
+  },
+  {
+   "max_order": "WQE",
+   "score": 0.8928,
+   "core": {
+    "phase": 1.2042,
+    "duel": 0.3052,
+    "score": 0.7547
+   },
+   "full": {
+    "phase": 1.5546,
+    "duel": 0.5075,
+    "score": 1.031
+   }
+  },
+  {
+   "max_order": "QEW",
+   "score": 0.8822,
+   "core": {
+    "phase": 1.2097,
+    "duel": 0.2893,
+    "score": 0.7495
+   },
+   "full": {
+    "phase": 1.5474,
+    "duel": 0.4826,
+    "score": 1.015
+   }
+  },
+  {
+   "max_order": "WEQ",
+   "score": 0.8797,
+   "core": {
+    "phase": 1.2042,
+    "duel": 0.3052,
+    "score": 0.7547
+   },
+   "full": {
+    "phase": 1.5531,
+    "duel": 0.4562,
+    "score": 1.0047
+   }
+  },
+  {
+   "max_order": "EQW",
+   "score": 0.8666,
+   "core": {
+    "phase": 1.2122,
+    "duel": 0.2241,
+    "score": 0.7182
+   },
+   "full": {
+    "phase": 1.5474,
+    "duel": 0.4826,
+    "score": 1.015
+   }
+  },
+  {
+   "max_order": "EWQ",
+   "score": 0.8614,
+   "core": {
+    "phase": 1.2122,
+    "duel": 0.2241,
+    "score": 0.7182
+   },
+   "full": {
+    "phase": 1.5531,
+    "duel": 0.4562,
+    "score": 1.0047
+   }
+  }
+ ],
+ "pick": {
+  "first_back": [
+   "Hunger",
+   "Clarity"
+  ],
+  "core": [
+   "Justice",
+   "Ambition",
+   "Betrayal"
+  ],
+  "full": [
+   "Justice",
+   "Ambition",
+   "Betrayal",
+   "Finesse",
+   "Creation",
+   "Subjugation"
+  ],
+  "max_order": "QWE"
+ },
+ "runtime_s": 30
+}
