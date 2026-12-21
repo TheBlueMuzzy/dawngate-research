@@ -1,5 +1,13 @@
 # STATE — Dawngate research
 
+## ▶ RESUME HERE (2026-12-21, latest): Petrus build identity, WAITING on Muzzy's pick (site NOT changed yet)
+- Muzzy: Petrus Sim's pick "feels like it's confused about what it wants to be" (tank + nuke mixed). He wants the tank with incidental / % damage: Decay early, Glory next (farm fast), Strife + Prosperity early (they charge up), Justice (cooldowns), an MR item; Judgement only good with a teammate; Potency = nuke build.
+- SIM FIX: Prosperity counted fully stacked from 10:00 whatever the buy time, Strife counted every kill. Now setup keys bought_at / soul_kills0 / soul_master_kills0 (items.profile, sim.Engine.temp); old behaviour without them; tests/test_buy_times.py (71 pass).
+- tools/petrus_identity.py -> results/petrus_identity.json/.log. First back Life + Might at 5:00 (both build into the tank build). Buy times: Decay ~8:20, 2nd ~12:10, 3rd ~15:50, 4th ~18:20, 5th ~22:00, 6th ~25:00.
+- Scores (all TIE, .974-1.026): T5 Prosperity first 1.026, site today 1.021, T7 Decay>Prosperity 1.018, T3 Strife first 1.010, T2 Decay>Glory>Prosperity>Strife 1.008, T4 1.008, T1 Glory>Strife>Prosperity .976, T6 Justice 3rd .974 (fastest clear 100 s vs 108, weakest full). Faith vs Stability as the MR item: tie (Faith by a hair).
+- Facts for him: Prosperity = 1 stack a minute, 10 stacks = 10 min (not 5). Decay's own stacks are Might's (already stacking since the first back), so Decay's timing doesn't change stacking; Strife's Soul Master starts at its buy.
+- My recommendation sent: first back Life + Might; core Decay > Glory > Prosperity; full + Strife > Justice > Faith (T2). Asked: (1) OK to put it live? (2) MR item Faith or Stability?
+
 ## ▶ RESUME HERE (2026-12-21, end of session): Basko's Sim's pick = Muzzy's cooldown-engager build, LIVE; nothing in flight
 - Live now (https://thebluemuzzy.github.io/dawngate-research/#basko, Sim's pick): first back Command; core Justice > Ambition > Subjugation; full + Rebirth > Conquest > Momentum; Alt final: Conquest > Faith (MR), Momentum > Glory (AR) (Muzzy: "stability is out ... if I need more tankiness, we remove conquest and put in something with HIGH MR and HP. if i need more armor, i should swap out momentum with some HIGH ARMOR and HP item"; tools/basko_alt.py: MR items tie, Faith = most MR + HP; AR: Glory = most Armor + HP, Vengeance .995 vs Glory .935 told once, Prosperity only 20 Armor); max Q > W > E. Source: results/basko_his_build.json "pick" + results/basko_alt.json; guide_data.py.
 - Page re-checked with his items (tools/basko_page_check.py): Warden .315 early+mid > Ravager .286 (tie) > Duelist .265 > Adventurer .260; late Ravager/Duelist +.17 vs Warden +.14. Warden kept.

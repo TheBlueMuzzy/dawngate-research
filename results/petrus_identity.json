@@ -1,0 +1,845 @@
+{
+ "note": "Petrus: one build identity, with buy ORDER that matters (Muzzy, 2026-12-21).\n\nMuzzy: the Sim's pick (Decay > Judgement > Prosperity > Glory > Strife >\nJustice, core Decay > Potency > Prosperity) \"feels like it's confused about\nwhat it wants to be\". Petrus is either a full tank with incidental / %\ndamage (Decay, Glory) or a nuke (Potency). He wants the tank one: Decay early\nso it stacks, Glory next to farm fast, Strife and Prosperity early because\nthey charge up, Justice for cooldowns (he runs out of abilities and just\nauto-attacks), a good MR item. Judgement only shines with a teammate.\n\nWhat was missing in the sim: Prosperity counted as fully stacked from 10:00\nwhatever the buy time, and Strife's stacks counted every kill of the game.\nNow (setup keys, old behaviour without them):\n  bought_at[\"Prosperity\"]  Endless Bounty = 1 stack a minute since then (max 10)\n  soul_kills0              kills when Might was bought (Soul Collector, max 30)\n  soul_master_kills0       kills when Strife was bought (Soul Master)\nBuy times come from a vim curve: the second loop (first back, 10:00) for\nPetrus with Life + Might, then a straight line to the full 6 items at 25:00\n(the full phase's own assumption). Kills: second loop up to 10:00, then the\nknobs' phase anchors (11:00 90, 15:00 150, 25:00 250) -- kept monotonic.\n\nJudges (same as item_builds): core = first 3 at 11:00 + level-11 duel,\nfull = all 6 at 25:00 + level-16 duel. Score = (core + full) / 2.\n\n    python tools/petrus_identity.py   -> results/petrus_identity.json + .log",
+ "first_back": [
+  "Life",
+  "Might"
+ ],
+ "vim_curve": [
+  [
+   0,
+   0
+  ],
+  [
+   300,
+   1280
+  ],
+  [
+   600,
+   3421.0
+  ],
+  [
+   1500,
+   17100
+  ]
+ ],
+ "kill_curve": [
+  [
+   0,
+   0
+  ],
+  [
+   600,
+   80
+  ],
+  [
+   660,
+   90
+  ],
+  [
+   900,
+   150
+  ],
+  [
+   1500,
+   250
+  ]
+ ],
+ "builds": {
+  "T1 Decay > Glory > Strife > Prosperity": {
+   "items": [
+    "Decay",
+    "Glory",
+    "Strife",
+    "Prosperity",
+    "Justice",
+    "Faith"
+   ],
+   "bought_at_min": {
+    "Decay": 8.3,
+    "Glory": 12.2,
+    "Strife": 14.8,
+    "Prosperity": 18.4,
+    "Justice": 22.0,
+    "Faith": 25.0
+   },
+   "prosperity_stacks_25": 6,
+   "core": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Strife"
+    ],
+    "clear_s": 107.6667,
+    "hp_left": 2206.0,
+    "gank_dealt_pct": 93.7,
+    "gank_lost_pct": 19.3333,
+    "gank_trade": 115.5667,
+    "duel": 0.526,
+    "phase_score": 1.3961,
+    "score": 0.961
+   },
+   "full": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Strife",
+     "Prosperity",
+     "Justice",
+     "Faith"
+    ],
+    "clear_s": 102.4667,
+    "hp_left": 4137.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.2,
+    "gank_trade": 141.8,
+    "duel": 0.1643,
+    "phase_score": 1.8167,
+    "score": 0.9905
+   },
+   "score": 0.9758
+  },
+  "T2 Decay > Glory > Prosperity > Strife": {
+   "items": [
+    "Decay",
+    "Glory",
+    "Prosperity",
+    "Strife",
+    "Justice",
+    "Faith"
+   ],
+   "bought_at_min": {
+    "Decay": 8.3,
+    "Glory": 12.2,
+    "Prosperity": 15.8,
+    "Strife": 18.4,
+    "Justice": 22.0,
+    "Faith": 25.0
+   },
+   "prosperity_stacks_25": 9,
+   "core": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Prosperity"
+    ],
+    "clear_s": 108.3333,
+    "hp_left": 2406.0,
+    "gank_dealt_pct": 93.1,
+    "gank_lost_pct": 18.8667,
+    "gank_trade": 115.4333,
+    "duel": 0.6077,
+    "phase_score": 1.4336,
+    "score": 1.0206
+   },
+   "full": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Prosperity",
+     "Strife",
+     "Justice",
+     "Faith"
+    ],
+    "clear_s": 102.0,
+    "hp_left": 4164.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.4,
+    "gank_trade": 141.6,
+    "duel": 0.1708,
+    "phase_score": 1.8208,
+    "score": 0.9958
+   },
+   "score": 1.0082
+  },
+  "T3 Strife > Decay > Glory > Prosperity": {
+   "items": [
+    "Strife",
+    "Decay",
+    "Glory",
+    "Prosperity",
+    "Justice",
+    "Faith"
+   ],
+   "bought_at_min": {
+    "Strife": 7.6,
+    "Decay": 11.8,
+    "Glory": 14.8,
+    "Prosperity": 18.4,
+    "Justice": 22.0,
+    "Faith": 25.0
+   },
+   "prosperity_stacks_25": 6,
+   "core": {
+    "items": [
+     "Strife",
+     "Decay",
+     "Glory"
+    ],
+    "clear_s": 106.9333,
+    "hp_left": 2357.0,
+    "gank_dealt_pct": 93.9667,
+    "gank_lost_pct": 18.6,
+    "gank_trade": 116.5333,
+    "duel": 0.5752,
+    "phase_score": 1.4428,
+    "score": 1.009
+   },
+   "full": {
+    "items": [
+     "Strife",
+     "Decay",
+     "Glory",
+     "Prosperity",
+     "Justice",
+     "Faith"
+    ],
+    "clear_s": 102.0,
+    "hp_left": 4171.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.0333,
+    "gank_trade": 141.9667,
+    "duel": 0.196,
+    "phase_score": 1.8251,
+    "score": 1.0106
+   },
+   "score": 1.0098
+  },
+  "T4 Decay > Strife > Glory > Prosperity": {
+   "items": [
+    "Decay",
+    "Strife",
+    "Glory",
+    "Prosperity",
+    "Justice",
+    "Faith"
+   ],
+   "bought_at_min": {
+    "Decay": 8.3,
+    "Strife": 11.8,
+    "Glory": 14.8,
+    "Prosperity": 18.4,
+    "Justice": 22.0,
+    "Faith": 25.0
+   },
+   "prosperity_stacks_25": 6,
+   "core": {
+    "items": [
+     "Decay",
+     "Strife",
+     "Glory"
+    ],
+    "clear_s": 107.6667,
+    "hp_left": 2256.0,
+    "gank_dealt_pct": 93.7,
+    "gank_lost_pct": 19.3333,
+    "gank_trade": 115.5667,
+    "duel": 0.5599,
+    "phase_score": 1.4088,
+    "score": 0.9843
+   },
+   "full": {
+    "items": [
+     "Decay",
+     "Strife",
+     "Glory",
+     "Prosperity",
+     "Justice",
+     "Faith"
+    ],
+    "clear_s": 102.0333,
+    "hp_left": 4167.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.0667,
+    "gank_trade": 141.9333,
+    "duel": 0.1919,
+    "phase_score": 1.8239,
+    "score": 1.0079
+   },
+   "score": 0.9961
+  },
+  "T5 Prosperity > Decay > Glory > Strife": {
+   "items": [
+    "Prosperity",
+    "Decay",
+    "Glory",
+    "Strife",
+    "Justice",
+    "Faith"
+   ],
+   "bought_at_min": {
+    "Prosperity": 9.7,
+    "Decay": 12.8,
+    "Glory": 15.8,
+    "Strife": 18.4,
+    "Justice": 22.0,
+    "Faith": 25.0
+   },
+   "prosperity_stacks_25": 10,
+   "core": {
+    "items": [
+     "Prosperity",
+     "Decay",
+     "Glory"
+    ],
+    "clear_s": 108.2667,
+    "hp_left": 2431.0,
+    "gank_dealt_pct": 93.1,
+    "gank_lost_pct": 18.8667,
+    "gank_trade": 115.4333,
+    "duel": 0.6532,
+    "phase_score": 1.4401,
+    "score": 1.0467
+   },
+   "full": {
+    "items": [
+     "Prosperity",
+     "Decay",
+     "Glory",
+     "Strife",
+     "Justice",
+     "Faith"
+    ],
+    "clear_s": 101.9333,
+    "hp_left": 4189.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.4,
+    "gank_trade": 141.6,
+    "duel": 0.1851,
+    "phase_score": 1.8255,
+    "score": 1.0053
+   },
+   "score": 1.026
+  },
+  "T6 Decay > Glory > Justice (cooldowns sooner)": {
+   "items": [
+    "Decay",
+    "Glory",
+    "Justice",
+    "Strife",
+    "Prosperity",
+    "Faith"
+   ],
+   "bought_at_min": {
+    "Decay": 8.3,
+    "Glory": 12.2,
+    "Justice": 15.8,
+    "Strife": 18.4,
+    "Prosperity": 22.0,
+    "Faith": 25.0
+   },
+   "prosperity_stacks_25": 2,
+   "core": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Justice"
+    ],
+    "clear_s": 99.7667,
+    "hp_left": 2156.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 18.7667,
+    "gank_trade": 131.2333,
+    "duel": 0.554,
+    "phase_score": 1.5193,
+    "score": 1.0366
+   },
+   "full": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Justice",
+     "Strife",
+     "Prosperity",
+     "Faith"
+    ],
+    "clear_s": 102.1,
+    "hp_left": 3989.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.4,
+    "gank_trade": 141.6,
+    "duel": 0.0348,
+    "phase_score": 1.7877,
+    "score": 0.9112
+   },
+   "score": 0.9739
+  },
+  "T7 Decay > Prosperity > Glory > Strife": {
+   "items": [
+    "Decay",
+    "Prosperity",
+    "Glory",
+    "Strife",
+    "Justice",
+    "Faith"
+   ],
+   "bought_at_min": {
+    "Decay": 8.3,
+    "Prosperity": 12.8,
+    "Glory": 15.8,
+    "Strife": 18.4,
+    "Justice": 22.0,
+    "Faith": 25.0
+   },
+   "prosperity_stacks_25": 10,
+   "core": {
+    "items": [
+     "Decay",
+     "Prosperity",
+     "Glory"
+    ],
+    "clear_s": 108.3333,
+    "hp_left": 2406.0,
+    "gank_dealt_pct": 93.1,
+    "gank_lost_pct": 18.8667,
+    "gank_trade": 115.4333,
+    "duel": 0.627,
+    "phase_score": 1.4336,
+    "score": 1.0303
+   },
+   "full": {
+    "items": [
+     "Decay",
+     "Prosperity",
+     "Glory",
+     "Strife",
+     "Justice",
+     "Faith"
+    ],
+    "clear_s": 101.9333,
+    "hp_left": 4189.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.4,
+    "gank_trade": 141.6,
+    "duel": 0.1851,
+    "phase_score": 1.8255,
+    "score": 1.0053
+   },
+   "score": 1.0178
+  },
+  "Site today (Sim's pick)": {
+   "items": [
+    "Decay",
+    "Judgement",
+    "Prosperity",
+    "Glory",
+    "Strife",
+    "Justice"
+   ],
+   "bought_at_min": {
+    "Decay": 8.3,
+    "Judgement": 12.2,
+    "Prosperity": 15.8,
+    "Glory": 18.7,
+    "Strife": 21.4,
+    "Justice": 25.0
+   },
+   "prosperity_stacks_25": 9,
+   "core": {
+    "items": [
+     "Decay",
+     "Judgement",
+     "Prosperity"
+    ],
+    "clear_s": 108.1333,
+    "hp_left": 2256.0,
+    "gank_dealt_pct": 92.6,
+    "gank_lost_pct": 18.6667,
+    "gank_trade": 115.1,
+    "duel": 0.5663,
+    "phase_score": 1.4046,
+    "score": 0.9854
+   },
+   "full": {
+    "items": [
+     "Decay",
+     "Judgement",
+     "Prosperity",
+     "Glory",
+     "Strife",
+     "Justice"
+    ],
+    "clear_s": 98.0333,
+    "hp_left": 4036.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 7.9,
+    "gank_trade": 142.1,
+    "duel": 0.2918,
+    "phase_score": 1.8198,
+    "score": 1.0558
+   },
+   "score": 1.0206
+  },
+  "T1s Decay > Glory > Strife > Prosperity (Stability)": {
+   "items": [
+    "Decay",
+    "Glory",
+    "Strife",
+    "Prosperity",
+    "Justice",
+    "Stability"
+   ],
+   "bought_at_min": {
+    "Decay": 8.3,
+    "Glory": 12.2,
+    "Strife": 14.8,
+    "Prosperity": 18.4,
+    "Justice": 22.0,
+    "Stability": 24.7
+   },
+   "prosperity_stacks_25": 6,
+   "core": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Strife"
+    ],
+    "clear_s": 107.6667,
+    "hp_left": 2206.0,
+    "gank_dealt_pct": 93.7,
+    "gank_lost_pct": 19.3333,
+    "gank_trade": 115.5667,
+    "duel": 0.526,
+    "phase_score": 1.3961,
+    "score": 0.961
+   },
+   "full": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Strife",
+     "Prosperity",
+     "Justice",
+     "Stability"
+    ],
+    "clear_s": 97.5667,
+    "hp_left": 4112.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.3333,
+    "gank_trade": 141.6667,
+    "duel": 0.1484,
+    "phase_score": 1.8328,
+    "score": 0.9906
+   },
+   "score": 0.9758
+  },
+  "T2s Decay > Glory > Prosperity > Strife (Stability)": {
+   "items": [
+    "Decay",
+    "Glory",
+    "Prosperity",
+    "Strife",
+    "Justice",
+    "Stability"
+   ],
+   "bought_at_min": {
+    "Decay": 8.3,
+    "Glory": 12.2,
+    "Prosperity": 15.8,
+    "Strife": 18.4,
+    "Justice": 22.0,
+    "Stability": 24.7
+   },
+   "prosperity_stacks_25": 9,
+   "core": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Prosperity"
+    ],
+    "clear_s": 108.3333,
+    "hp_left": 2406.0,
+    "gank_dealt_pct": 93.1,
+    "gank_lost_pct": 18.8667,
+    "gank_trade": 115.4333,
+    "duel": 0.6077,
+    "phase_score": 1.4336,
+    "score": 1.0206
+   },
+   "full": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Prosperity",
+     "Strife",
+     "Justice",
+     "Stability"
+    ],
+    "clear_s": 98.0667,
+    "hp_left": 4139.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.9667,
+    "gank_trade": 141.0333,
+    "duel": 0.1395,
+    "phase_score": 1.832,
+    "score": 0.9858
+   },
+   "score": 1.0032
+  },
+  "T3s Strife > Decay > Glory > Prosperity (Stability)": {
+   "items": [
+    "Strife",
+    "Decay",
+    "Glory",
+    "Prosperity",
+    "Justice",
+    "Stability"
+   ],
+   "bought_at_min": {
+    "Strife": 7.6,
+    "Decay": 11.8,
+    "Glory": 14.8,
+    "Prosperity": 18.4,
+    "Justice": 22.0,
+    "Stability": 24.7
+   },
+   "prosperity_stacks_25": 6,
+   "core": {
+    "items": [
+     "Strife",
+     "Decay",
+     "Glory"
+    ],
+    "clear_s": 106.9333,
+    "hp_left": 2357.0,
+    "gank_dealt_pct": 93.9667,
+    "gank_lost_pct": 18.6,
+    "gank_trade": 116.5333,
+    "duel": 0.5752,
+    "phase_score": 1.4428,
+    "score": 1.009
+   },
+   "full": {
+    "items": [
+     "Strife",
+     "Decay",
+     "Glory",
+     "Prosperity",
+     "Justice",
+     "Stability"
+    ],
+    "clear_s": 96.9333,
+    "hp_left": 4146.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.1667,
+    "gank_trade": 141.8333,
+    "duel": 0.1708,
+    "phase_score": 1.8418,
+    "score": 1.0063
+   },
+   "score": 1.0076
+  },
+  "T4s Decay > Strife > Glory > Prosperity (Stability)": {
+   "items": [
+    "Decay",
+    "Strife",
+    "Glory",
+    "Prosperity",
+    "Justice",
+    "Stability"
+   ],
+   "bought_at_min": {
+    "Decay": 8.3,
+    "Strife": 11.8,
+    "Glory": 14.8,
+    "Prosperity": 18.4,
+    "Justice": 22.0,
+    "Stability": 24.7
+   },
+   "prosperity_stacks_25": 6,
+   "core": {
+    "items": [
+     "Decay",
+     "Strife",
+     "Glory"
+    ],
+    "clear_s": 107.6667,
+    "hp_left": 2256.0,
+    "gank_dealt_pct": 93.7,
+    "gank_lost_pct": 19.3333,
+    "gank_trade": 115.5667,
+    "duel": 0.5599,
+    "phase_score": 1.4088,
+    "score": 0.9843
+   },
+   "full": {
+    "items": [
+     "Decay",
+     "Strife",
+     "Glory",
+     "Prosperity",
+     "Justice",
+     "Stability"
+    ],
+    "clear_s": 97.0667,
+    "hp_left": 4142.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.2333,
+    "gank_trade": 141.7667,
+    "duel": 0.1663,
+    "phase_score": 1.8405,
+    "score": 1.0034
+   },
+   "score": 0.9939
+  },
+  "T5s Prosperity > Decay > Glory > Strife (Stability)": {
+   "items": [
+    "Prosperity",
+    "Decay",
+    "Glory",
+    "Strife",
+    "Justice",
+    "Stability"
+   ],
+   "bought_at_min": {
+    "Prosperity": 9.7,
+    "Decay": 12.8,
+    "Glory": 15.8,
+    "Strife": 18.4,
+    "Justice": 22.0,
+    "Stability": 24.7
+   },
+   "prosperity_stacks_25": 10,
+   "core": {
+    "items": [
+     "Prosperity",
+     "Decay",
+     "Glory"
+    ],
+    "clear_s": 108.2667,
+    "hp_left": 2431.0,
+    "gank_dealt_pct": 93.1,
+    "gank_lost_pct": 18.8667,
+    "gank_trade": 115.4333,
+    "duel": 0.6532,
+    "phase_score": 1.4401,
+    "score": 1.0467
+   },
+   "full": {
+    "items": [
+     "Prosperity",
+     "Decay",
+     "Glory",
+     "Strife",
+     "Justice",
+     "Stability"
+    ],
+    "clear_s": 98.0667,
+    "hp_left": 4164.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.9667,
+    "gank_trade": 141.0333,
+    "duel": 0.1623,
+    "phase_score": 1.8367,
+    "score": 0.9995
+   },
+   "score": 1.0231
+  },
+  "T6s Decay > Glory > Justice (cooldowns sooner) (Stability)": {
+   "items": [
+    "Decay",
+    "Glory",
+    "Justice",
+    "Strife",
+    "Prosperity",
+    "Stability"
+   ],
+   "bought_at_min": {
+    "Decay": 8.3,
+    "Glory": 12.2,
+    "Justice": 15.8,
+    "Strife": 18.4,
+    "Prosperity": 22.0,
+    "Stability": 24.7
+   },
+   "prosperity_stacks_25": 2,
+   "core": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Justice"
+    ],
+    "clear_s": 99.7667,
+    "hp_left": 2156.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 18.7667,
+    "gank_trade": 131.2333,
+    "duel": 0.554,
+    "phase_score": 1.5193,
+    "score": 1.0366
+   },
+   "full": {
+    "items": [
+     "Decay",
+     "Glory",
+     "Justice",
+     "Strife",
+     "Prosperity",
+     "Stability"
+    ],
+    "clear_s": 98.2333,
+    "hp_left": 3964.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.9667,
+    "gank_trade": 141.0333,
+    "duel": 0.0247,
+    "phase_score": 1.7988,
+    "score": 0.9118
+   },
+   "score": 0.9742
+  },
+  "T7s Decay > Prosperity > Glory > Strife (Stability)": {
+   "items": [
+    "Decay",
+    "Prosperity",
+    "Glory",
+    "Strife",
+    "Justice",
+    "Stability"
+   ],
+   "bought_at_min": {
+    "Decay": 8.3,
+    "Prosperity": 12.8,
+    "Glory": 15.8,
+    "Strife": 18.4,
+    "Justice": 22.0,
+    "Stability": 24.7
+   },
+   "prosperity_stacks_25": 10,
+   "core": {
+    "items": [
+     "Decay",
+     "Prosperity",
+     "Glory"
+    ],
+    "clear_s": 108.3333,
+    "hp_left": 2406.0,
+    "gank_dealt_pct": 93.1,
+    "gank_lost_pct": 18.8667,
+    "gank_trade": 115.4333,
+    "duel": 0.627,
+    "phase_score": 1.4336,
+    "score": 1.0303
+   },
+   "full": {
+    "items": [
+     "Decay",
+     "Prosperity",
+     "Glory",
+     "Strife",
+     "Justice",
+     "Stability"
+    ],
+    "clear_s": 98.0667,
+    "hp_left": 4164.0,
+    "gank_dealt_pct": 100.0,
+    "gank_lost_pct": 8.9667,
+    "gank_trade": 141.0333,
+    "duel": 0.1623,
+    "phase_score": 1.8367,
+    "score": 0.9995
+   },
+   "score": 1.0149
+  }
+ },
+ "best": "T5 Prosperity > Decay > Glory > Strife"
+}

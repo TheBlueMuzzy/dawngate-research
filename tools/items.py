@@ -100,7 +100,10 @@ def components(name):
     return out
 
 
-def profile(names, game_time_s=0):
+def profile(names, game_time_s=0, bought_at=None):
+    """bought_at: {item name: game time (s) it was bought}. Only Endless
+    Bounty reads it (one stack a minute since Prosperity was bought).
+    Without it every item counts as owned since 0:00 (the old behaviour)."""
     flat = {}
     fx = {}
     seen_passives = set()
@@ -133,7 +136,8 @@ def profile(names, game_time_s=0):
     # Kill-stacking items (Soul Collector, Soul Master) are counted live by
     # the fight engine, from setup["kills0"] plus kills during the sim.
     if fx.get("endless_bounty"):
-        st = min(10, int(game_time_s // 60))
+        since = (bought_at or {}).get("Prosperity", 0)
+        st = max(0, min(10, int((game_time_s - since) // 60)))
         flat["Health"] = flat.get("Health", 0) + 25 * st
         flat["Armor"] = flat.get("Armor", 0) + 3 * st
         flat["MagicResist"] = flat.get("MagicResist", 0) + 2 * st

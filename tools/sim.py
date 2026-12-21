@@ -140,7 +140,7 @@ class Engine:
         self.setup = setup
         self.page = setup["page"]
         self.passives = passive_set(setup)
-        self.prof = itm.profile(setup.get("items", []), game_time_s=t)
+        self.prof = itm.profile(setup.get("items", []), game_time_s=t, bought_at=setup.get("bought_at"))
         self.fx = self.prof["fx"]
         self.underdog_stat = itm.underdog_stat(setup.get("items", []), self.page)
         self.order = setup["order"]
@@ -216,13 +216,23 @@ class Engine:
         # kill-stacking items
         # Stacks count kills since the item was bought (soul_kills0, set when it
         # is bought mid-game in second_loop.set_items; 0 = owned all along).
-        kills = max(0, self.kills - getattr(self, "soul_kills0", 0))
+        # Buy-time model (tools/petrus_identity.py): setup["soul_kills0"] = kills when
+        # Might was bought, setup["soul_master_kills0"] = kills when Strife was bought.
+        kills = max(0, self.kills - getattr(self, "soul_kills0", self.setup.get("soul_kills0", 0)))
         if fx.get("soul_collector"):
             st = min(30, kills)
             tmp["hp_flat_perm"] = 4 * st
             tmp["power_perm"] = 0.5 * st
+        sm0 = self.setup.get("soul_master_kills0")
+        if fx.get("soul_master") and sm0 is not None and not fx.get("soul_collector"):
+            # Might's stacks earned before it became Strife carry forward
+            st = min(30, max(0, sm0 - self.setup.get("soul_kills0", 0)))
+            tmp["hp_flat_perm"] = 4 * st
+            tmp["power_perm"] = 0.5 * st
         if fx.get("soul_master"):
             extra = max(0, kills - (30 if fx.get("soul_collector") else 0))
+            if sm0 is not None:
+                extra = max(0, self.kills - sm0)
             # stack i gives 3 x (1 - 0.005 i) Health: sum over the first k
             k = min(extra, 200)
             tmp["hp_flat_perm"] = tmp.get("hp_flat_perm", 0) + 3 * (k - 0.0025 * k * (k - 1))
