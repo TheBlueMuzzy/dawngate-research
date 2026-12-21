@@ -270,5 +270,119 @@
    "power": 239,
    "haste": 55
   }
- }
+ },
+ "conquest_position": [
+  {
+   "order": [
+    "Conquest",
+    "Potency",
+    "Destruction",
+    "Divinity",
+    "Judgement",
+    "Rage"
+   ],
+   "burst11": 0.8277,
+   "burst16": 0.9418,
+   "ttk11": 3.88,
+   "ttk16": 3.33,
+   "margin16": -0.3159,
+   "score": 0.8372
+  },
+  {
+   "order": [
+    "Potency",
+    "Conquest",
+    "Destruction",
+    "Divinity",
+    "Judgement",
+    "Rage"
+   ],
+   "burst11": 0.8277,
+   "burst16": 0.9418,
+   "ttk11": 3.88,
+   "ttk16": 3.33,
+   "margin16": -0.3159,
+   "score": 0.8372
+  },
+  {
+   "order": [
+    "Potency",
+    "Destruction",
+    "Conquest",
+    "Divinity",
+    "Judgement",
+    "Rage"
+   ],
+   "burst11": 0.8277,
+   "burst16": 0.9418,
+   "ttk11": 3.88,
+   "ttk16": 3.33,
+   "margin16": -0.3159,
+   "score": 0.8372
+  },
+  {
+   "order": [
+    "Potency",
+    "Destruction",
+    "Divinity",
+    "Conquest",
+    "Judgement",
+    "Rage"
+   ],
+   "burst11": 1.0,
+   "burst16": 0.9418,
+   "ttk11": 2.85,
+   "ttk16": 3.33,
+   "margin16": -0.3159,
+   "score": 0.9761
+  },
+  {
+   "order": [
+    "Potency",
+    "Destruction",
+    "Divinity",
+    "Judgement",
+    "Conquest",
+    "Rage"
+   ],
+   "burst11": 1.0,
+   "burst16": 0.9418,
+   "ttk11": 2.85,
+   "ttk16": 3.33,
+   "margin16": -0.3159,
+   "score": 0.9761
+  },
+  {
+   "order": [
+    "Potency",
+    "Destruction",
+    "Divinity",
+    "Judgement",
+    "Rage",
+    "Conquest"
+   ],
+   "burst11": 1.0,
+   "burst16": 0.9418,
+   "ttk11": 2.85,
+   "ttk16": 3.33,
+   "margin16": -0.3159,
+   "score": 0.9761
+  },
+  {
+   "order": [
+    "Conquest",
+    "Potency",
+    "Judgement",
+    "Destruction",
+    "Divinity",
+    "Rage"
+   ],
+   "burst11": 0.7396,
+   "burst16": 0.9418,
+   "ttk11": 3.88,
+   "ttk16": 3.33,
+   "margin16": -0.3159,
+   "score": 0.8372
+  }
+ ]
 }
