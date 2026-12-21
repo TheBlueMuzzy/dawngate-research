@@ -5,8 +5,8 @@
   "Glory",
   "Justice",
   "Prosperity",
-  "Decay",
-  "Subjugation"
+  "Rebirth",
+  "Decay"
  ],
  "base": {
   "order": [
@@ -24,14 +24,14 @@
  },
  "alt": {
   "Faith": {
-   "sell": "Subjugation",
+   "sell": "Rebirth",
    "order": [
     "Strife",
     "Glory",
     "Justice",
     "Prosperity",
-    "Decay",
-    "Faith"
+    "Faith",
+    "Decay"
    ],
    "core": 1.611,
    "full": 1.402,
@@ -39,14 +39,14 @@
    "score": 1.5065
   },
   "Stability": {
-   "sell": "Subjugation",
+   "sell": "Rebirth",
    "order": [
     "Strife",
     "Glory",
     "Justice",
     "Prosperity",
-    "Decay",
-    "Stability"
+    "Stability",
+    "Decay"
    ],
    "core": 1.611,
    "full": 1.4049,
@@ -178,6 +178,22 @@
    "dps": 375,
    "glory_dps": 44,
    "glory_share": 0.119
+  }
+ },
+ "muzzy_decay_for_subjugation": {
+  "note": "Muzzy 2026-12-21: remove subjugation for decay",
+  "stats25": {
+   "max_hp": 4143,
+   "armor": 151,
+   "mr": 73,
+   "power": 134,
+   "haste": 55
+  },
+  "duel": {
+   "ttk": 6.54,
+   "dps": 385,
+   "glory_dps": 48,
+   "glory_share": 0.124
   }
  }
 }

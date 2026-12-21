@@ -163,19 +163,22 @@ _tabs = [
     {"id": "scaling", "name": "Scaling", "first_back": _INV(_PS["first_back"]),
      "full": _PS["order"], "defence": _alt({a: v["sell"] for a, v in _PS["alt"].items()}),
      # Muzzy (2026-12-21): "decay is solid in the scaling build as well. % damage is always considered scaling"
-     # -> Decay for Rebirth (best slot, 1.555 vs 1.570 tie; kill 6.7 s vs 7.6 s; Haste 45 vs 80), told him.
+     # -> sim's best slot was Rebirth's; Muzzy (2.b): "remove subjugation for decay" (same score, keeps Rebirth's
+     # Haste). Strife > Glory > Justice > Prosperity > Rebirth > Decay: Health 4143, Haste 55, kill 6.5 s.
      "note": "Glory tank: Strife and Prosperity early so they charge up (Prosperity: +1 stack a minute, full after "
              "10 minutes). Glory burns everyone near you (about 40 damage a second per enemy at 25:00) and Decay "
              "burns 6% of their max Health with each ability: % damage that grows with the fight. Stay on them "
-             "with your jump stun. Health 3743 at 25:00 and the best 1v1 survival."},
+             "with your jump stun. Health 4143 at 25:00, the most of any tab; Rebirth heals you when you drop low."},
     {"id": "burst", "name": "Burst", "first_back": _INV(_PB["first_back"]),
      "full": _PB["pick"]["order"], "defence": _alt({a: v["sell"] for a, v in _PB["alt"].items()}),
      # Muzzy (2026-12-21): Decay out ("it takes 3 seconds for the dmg to come through ... a great dmg item for
      # when you're tanky"), Conquest in (Aftermath). Sim: kill at 16 3.3 s vs 2.7 s with Decay (Decay's edge
-     # was its kill stacks + Pen, not the burn), told him.
-     "note": "Nuke: Potency's lightning on your Q, then Armor cut by Destruction, Judgement and Rage so the combo "
-             "hits harder, and Conquest makes the basic attack after each ability hit hard. Kills a level-16 enemy "
-             "in about 3.3 s (combo + 2-3 basic attacks). Power 239 but only 1948 Health: get in, kill, get out."},
+     # was its kill stacks + Pen, not the burn), told him. Conquest 3rd (Muzzy 1.b; sim: level-11 kill 3.9 s
+     # vs 2.85 s bought later, told him). Alt sells Divinity (Conquest kept: his pick).
+     "note": "Nuke: Potency's lightning on your Q, Conquest early so the basic attack after each ability hits hard, "
+             "then Armor cut by Destruction, Judgement and Rage so the combo hits harder. Weave a basic attack "
+             "between abilities. Kills a level-16 enemy in about 3.3 s. Power 239 but only 1948 Health: get in, "
+             "kill, get out."},
 ]
 for t in _tabs:
     t["core"] = t["full"][:3]

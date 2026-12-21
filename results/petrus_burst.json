@@ -20,17 +20,17 @@
   "order": [
    "Potency",
    "Destruction",
+   "Conquest",
    "Divinity",
    "Judgement",
-   "Rage",
-   "Conquest"
+   "Rage"
   ],
-  "burst11": 1.0,
+  "burst11": 0.8277,
   "burst16": 0.9418,
-  "ttk11": 2.85,
+  "ttk11": 3.88,
   "ttk16": 3.33,
   "margin16": -0.3159,
-  "score": 0.9761
+  "score": 0.8372
  },
  "orders": [
   {
@@ -159,38 +159,38 @@
  },
  "alt": {
   "Faith": {
-   "sell": "Conquest",
+   "sell": "Divinity",
    "order": [
     "Potency",
     "Destruction",
-    "Divinity",
+    "Conquest",
+    "Faith",
     "Judgement",
-    "Rage",
-    "Faith"
+    "Rage"
    ],
-   "burst11": 1.0,
-   "burst16": 0.9025,
-   "ttk11": 2.85,
-   "ttk16": 3.83,
-   "margin16": -0.0386,
-   "score": 0.9173
+   "burst11": 0.8277,
+   "burst16": 0.76,
+   "ttk11": 3.88,
+   "ttk16": 3.85,
+   "margin16": -0.0337,
+   "score": 0.7767
   },
   "Stability": {
-   "sell": "Conquest",
+   "sell": "Divinity",
    "order": [
     "Potency",
     "Destruction",
-    "Divinity",
+    "Conquest",
+    "Stability",
     "Judgement",
-    "Rage",
-    "Stability"
+    "Rage"
    ],
-   "burst11": 1.0,
-   "burst16": 0.9025,
-   "ttk11": 2.85,
-   "ttk16": 3.83,
-   "margin16": -0.1115,
-   "score": 0.9173
+   "burst11": 0.8277,
+   "burst16": 0.76,
+   "ttk11": 3.88,
+   "ttk16": 3.85,
+   "margin16": -0.1067,
+   "score": 0.7767
   }
  },
  "muzzy_conquest": {
@@ -384,5 +384,6 @@
    "margin16": -0.3159,
    "score": 0.8372
   }
- ]
+ ],
+ "muzzy_conquest_3rd": "Muzzy 2026-12-21: 1.b (Conquest 3rd)"
 }
