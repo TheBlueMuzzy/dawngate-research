@@ -328,9 +328,9 @@ KNOBS = {
     # combat (fills up to 50, drains down to 50).
     "freia_rage_start": 0.0,
     # "Gradually generates Rage when she has less than 50": the rate is not
-    # in the data. Assumed 5 a second (0 -> 50 in 10 s, about the walk to
-    # the first camp).
-    "freia_rage_regen_per_s": 5.0,
+    # in the data. MEASURED by Muzzy in game (2026-12-20): "it's like 1 per
+    # second" (was assumed 5).
+    "freia_rage_regen_per_s": 1.0,
     # "Loses it gradually if she has more than 50 while out of combat": rate
     # not in the data. Assumed the same 5 a second.
     "freia_rage_decay_per_s": 5.0,

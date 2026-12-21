@@ -31,21 +31,21 @@
  "tie_gap": 0.04,
  "order_route": {
   "orders_first_pass": {
-   "EWWEW": 0.4333,
-   "WEWEW": 0.4316,
-   "QEWQQ": 0.4277,
-   "QEWQW": 0.424,
-   "QEWWW": 0.4236,
-   "QEWWQ": 0.4223,
-   "EWEWW": 0.4209,
-   "QEWQE": 0.4163,
-   "QEWEW": 0.4154,
-   "WEEWW": 0.4151,
-   "EQWQQ": 0.415,
-   "QEWWE": 0.4149,
-   "QEWEQ": 0.4147,
-   "QWEQQ": 0.4129,
-   "QWEQW": 0.4122
+   "EWWEW": 0.4328,
+   "WEWEW": 0.4311,
+   "EWEWW": 0.426,
+   "WEEWW": 0.4251,
+   "QEWQQ": 0.4149,
+   "EQWQQ": 0.4144,
+   "QEWQW": 0.4139,
+   "QEWWW": 0.4137,
+   "QEWWQ": 0.4137,
+   "EQWQW": 0.4122,
+   "EQWWW": 0.4077,
+   "EQWWQ": 0.4076,
+   "QEWWE": 0.4062,
+   "QWEWW": 0.4052,
+   "QEWQE": 0.4051
   },
   "rows": [
    {
@@ -63,26 +63,26 @@
      "buff-ugger-w"
     ],
     "first_camp": "buff-fish-s",
-    "score": 0.4330823015111296,
-    "clear_s": 208.01681817895818,
-    "hp_left": 826.000449830829,
+    "score": 0.4332703387656778,
+    "clear_s": 209.14659153209954,
+    "hp_left": 817.9932787977174,
     "per_page": [
-     0.42,
-     0.412,
-     0.3928,
-     0.5076
+     0.4214,
+     0.4153,
+     0.3956,
+     0.5008
     ],
     "per_page_clear_s": [
-     218.8,
-     212.0,
-     214.0,
-     187.3
+     221.4,
+     213.2,
+     215.5,
+     186.4
     ],
     "per_page_hp_left": [
      892,
      888,
      860,
-     664
+     632
     ]
    },
    {
@@ -100,30 +100,30 @@
      "buff-ugger-w"
     ],
     "first_camp": "buff-fish-s",
-    "score": 0.43241164578990754,
-    "clear_s": 208.3907101803928,
-    "hp_left": 825.8276693933291,
+    "score": 0.43205474132795774,
+    "clear_s": 210.02750857385067,
+    "hp_left": 818.4692420584213,
     "per_page": [
-     0.4175,
-     0.4124,
-     0.3904,
-     0.5094
+     0.4205,
+     0.4152,
+     0.3902,
+     0.5024
     ],
     "per_page_clear_s": [
-     220.2,
-     211.7,
-     215.5,
-     186.2
+     222.6,
+     213.3,
+     219.0,
+     185.2
     ],
     "per_page_hp_left": [
-     891,
+     894,
      888,
      860,
-     664
+     632
     ]
    },
    {
-    "order": "QEWWW",
+    "order": "EWEWW",
     "route": [
      "buff-fish-s",
      "fish-se",
@@ -137,26 +137,63 @@
      "buff-ugger-w"
     ],
     "first_camp": "buff-fish-s",
-    "score": 0.41668994813764393,
-    "clear_s": 193.5247168746139,
-    "hp_left": 835.3509697648881,
+    "score": 0.42431387007503296,
+    "clear_s": 211.81512426132272,
+    "hp_left": 822.6695699525375,
     "per_page": [
-     0.4322,
-     0.4214,
-     0.4032,
-     0.41
+     0.4103,
+     0.4057,
+     0.3798,
+     0.5014
     ],
     "per_page_clear_s": [
-     202.9,
-     195.5,
-     197.6,
-     178.0
+     224.8,
+     215.1,
+     220.2,
+     187.1
     ],
     "per_page_hp_left": [
      894,
-     885,
-     860,
-     702
+     888,
+     856,
+     653
+    ]
+   },
+   {
+    "order": "WEEWW",
+    "route": [
+     "buff-fish-s",
+     "fish-se",
+     "fish-s",
+     "fungus-ssw",
+     "buff-fungus-sw",
+     "fungus-wsw",
+     "fungus-w",
+     "ugger-w",
+     "ugger-wnw",
+     "buff-ugger-w"
+    ],
+    "first_camp": "buff-fish-s",
+    "score": 0.4238850078948135,
+    "clear_s": 212.0858411192853,
+    "hp_left": 822.6695699525375,
+    "per_page": [
+     0.4091,
+     0.4054,
+     0.3778,
+     0.5032
+    ],
+    "per_page_clear_s": [
+     225.6,
+     215.3,
+     221.4,
+     186.0
+    ],
+    "per_page_hp_left": [
+     894,
+     888,
+     856,
+     653
     ]
    },
    {
@@ -174,63 +211,26 @@
      "buff-ugger-w"
     ],
     "first_camp": "buff-fish-s",
-    "score": 0.4143722122393489,
-    "clear_s": 192.7625925641648,
-    "hp_left": 823.6495611698499,
+    "score": 0.41502889592814707,
+    "clear_s": 196.90898749916153,
+    "hp_left": 829.6174912490142,
     "per_page": [
-     0.4305,
-     0.3994,
-     0.405,
-     0.4226
+     0.4347,
+     0.4209,
+     0.395,
+     0.4094
     ],
     "per_page_clear_s": [
-     200.7,
-     197.9,
-     195.9,
-     176.5
+     205.3,
+     199.6,
+     200.3,
+     182.5
     ],
     "per_page_hp_left": [
-     878,
-     837,
-     854,
-     725
-    ]
-   },
-   {
-    "order": "QEWQW",
-    "route": [
-     "buff-fish-s",
-     "fish-se",
-     "fish-s",
-     "fungus-ssw",
-     "buff-fungus-sw",
-     "fungus-wsw",
-     "fungus-w",
-     "ugger-w",
-     "ugger-wnw",
-     "buff-ugger-w"
-    ],
-    "first_camp": "buff-fish-s",
-    "score": 0.4126443367891871,
-    "clear_s": 191.93712030932076,
-    "hp_left": 819.7122358333527,
-    "per_page": [
-     0.4244,
-     0.3997,
-     0.4052,
-     0.4213
-    ],
-    "per_page_clear_s": [
-     199.2,
-     197.4,
-     194.6,
-     176.5
-    ],
-    "per_page_hp_left": [
-     861,
-     840,
-     853,
-     725
+     894,
+     885,
+     835,
+     705
     ]
    },
    {
@@ -248,26 +248,26 @@
      "fish-se"
     ],
     "first_camp": "buff-fungus-sw",
-    "score": 0.4043374197531315,
-    "clear_s": 225.42380601914624,
-    "hp_left": 848.1623349496947,
+    "score": 0.3978834841161631,
+    "clear_s": 232.20505276711518,
+    "hp_left": 845.1174254587328,
     "per_page": [
-     0.365,
-     0.3938,
+     0.3546,
+     0.387,
      0.3671,
-     0.4915
+     0.4828
     ],
     "per_page_clear_s": [
-     238.3,
-     218.7,
-     232.3,
-     212.3
+     244.9,
+     235.1,
+     236.1,
+     212.8
     ],
     "per_page_hp_left": [
-     892,
-     853,
-     859,
-     788
+     877,
+     888,
+     860,
+     756
     ]
    },
    {
@@ -285,26 +285,100 @@
      "fish-se"
     ],
     "first_camp": "buff-fungus-sw",
-    "score": 0.3997188890869554,
-    "clear_s": 226.55448541330372,
-    "hp_left": 841.342989107214,
+    "score": 0.39743111128425335,
+    "clear_s": 229.55121683061677,
+    "hp_left": 833.4529795958707,
     "per_page": [
-     0.3656,
-     0.3926,
-     0.3678,
-     0.4728
+     0.3551,
+     0.397,
+     0.369,
+     0.4686
     ],
     "per_page_clear_s": [
-     238.0,
-     228.0,
-     231.9,
-     208.4
+     245.1,
+     228.9,
+     234.6,
+     209.6
     ],
     "per_page_hp_left": [
-     892,
+     879,
      888,
      859,
-     726
+     708
+    ]
+   },
+   {
+    "order": "EWEWW",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.3893313495318836,
+    "clear_s": 232.91238084410517,
+    "hp_left": 844.1176122909211,
+    "per_page": [
+     0.3517,
+     0.3789,
+     0.3606,
+     0.4661
+    ],
+    "per_page_clear_s": [
+     244.6,
+     235.8,
+     235.7,
+     215.5
+    ],
+    "per_page_hp_left": [
+     886,
+     888,
+     860,
+     742
+    ]
+   },
+   {
+    "order": "WEEWW",
+    "route": [
+     "buff-fungus-sw",
+     "fungus-w",
+     "buff-ugger-w",
+     "ugger-wnw",
+     "ugger-w",
+     "fungus-wsw",
+     "fungus-ssw",
+     "fish-s",
+     "buff-fish-s",
+     "fish-se"
+    ],
+    "first_camp": "buff-fungus-sw",
+    "score": 0.3880481224178399,
+    "clear_s": 230.95298004700027,
+    "hp_left": 833.2372283026324,
+    "per_page": [
+     0.3489,
+     0.3879,
+     0.3625,
+     0.4529
+    ],
+    "per_page_clear_s": [
+     245.9,
+     230.2,
+     234.6,
+     213.2
+    ],
+    "per_page_hp_left": [
+     885,
+     888,
+     860,
+     700
     ]
    },
    {
@@ -322,100 +396,26 @@
      "fish-se"
     ],
     "first_camp": "buff-fungus-sw",
-    "score": 0.39103184479364256,
-    "clear_s": 212.13951241496557,
-    "hp_left": 869.2296447184614,
+    "score": 0.38329942066550937,
+    "clear_s": 219.50261640539813,
+    "hp_left": 866.0712719961052,
     "per_page": [
-     0.3592,
-     0.3971,
-     0.3822,
-     0.4257
+     0.3589,
+     0.3906,
+     0.3701,
+     0.4137
     ],
     "per_page_clear_s": [
-     229.7,
-     211.8,
-     209.9,
-     197.2
+     233.5,
+     219.1,
+     220.8,
+     204.7
     ],
     "per_page_hp_left": [
      894,
      888,
      860,
-     835
-    ]
-   },
-   {
-    "order": "QEWQW",
-    "route": [
-     "buff-fungus-sw",
-     "fungus-w",
-     "buff-ugger-w",
-     "ugger-wnw",
-     "ugger-w",
-     "fungus-wsw",
-     "fungus-ssw",
-     "fish-s",
-     "buff-fish-s",
-     "fish-se"
-    ],
-    "first_camp": "buff-fungus-sw",
-    "score": 0.3875477712030277,
-    "clear_s": 212.73637216864043,
-    "hp_left": 866.8331212719985,
-    "per_page": [
-     0.3592,
-     0.3955,
-     0.3803,
-     0.4152
-    ],
-    "per_page_clear_s": [
-     228.7,
-     211.8,
-     210.1,
-     200.4
-    ],
-    "per_page_hp_left": [
-     894,
-     888,
-     860,
-     825
-    ]
-   },
-   {
-    "order": "QEWWW",
-    "route": [
-     "buff-fungus-sw",
-     "fungus-w",
-     "buff-ugger-w",
-     "ugger-wnw",
-     "ugger-w",
-     "fungus-wsw",
-     "fungus-ssw",
-     "fish-s",
-     "buff-fish-s",
-     "fish-se"
-    ],
-    "first_camp": "buff-fungus-sw",
-    "score": 0.38110868307364326,
-    "clear_s": 215.7154617956135,
-    "hp_left": 862.1553833610079,
-    "per_page": [
-     0.3538,
-     0.3962,
-     0.3696,
-     0.4048
-    ],
-    "per_page_clear_s": [
-     232.1,
-     211.5,
-     215.6,
-     203.6
-    ],
-    "per_page_hp_left": [
-     894,
-     888,
-     855,
-     811
+     822
     ]
    }
   ],
@@ -434,26 +434,26 @@
     "buff-ugger-w"
    ],
    "first_camp": "buff-fish-s",
-   "score": 0.4330823015111296,
-   "clear_s": 208.01681817895818,
-   "hp_left": 826.000449830829,
+   "score": 0.4332703387656778,
+   "clear_s": 209.14659153209954,
+   "hp_left": 817.9932787977174,
    "per_page": [
-    0.42,
-    0.412,
-    0.3928,
-    0.5076
+    0.4214,
+    0.4153,
+    0.3956,
+    0.5008
    ],
    "per_page_clear_s": [
-    218.8,
-    212.0,
-    214.0,
-    187.3
+    221.4,
+    213.2,
+    215.5,
+    186.4
    ],
    "per_page_hp_left": [
     892,
     888,
     860,
-    664
+    632
    ]
   },
   "chosen": {
@@ -471,43 +471,30 @@
     "buff-ugger-w"
    ],
    "first_camp": "buff-fish-s",
-   "score": 0.4143722122393489,
-   "clear_s": 192.7625925641648,
-   "hp_left": 823.6495611698499,
+   "score": 0.41502889592814707,
+   "clear_s": 196.90898749916153,
+   "hp_left": 829.6174912490142,
    "per_page": [
-    0.4305,
-    0.3994,
-    0.405,
-    0.4226
+    0.4347,
+    0.4209,
+    0.395,
+    0.4094
    ],
    "per_page_clear_s": [
-    200.7,
-    197.9,
-    195.9,
-    176.5
+    205.3,
+    199.6,
+    200.3,
+    182.5
    ],
    "per_page_hp_left": [
-    878,
-    837,
-    854,
-    725
+    894,
+    885,
+    835,
+    705
    ]
   }
  },
  "pages_suggested_items": [
-  {
-   "name": "his Duelist page (all Power)",
-   "passive": "duelist",
-   "totals": {
-    "Power": 10.3
-   },
-   "early": 0.4226,
-   "mid8": 0.2075,
-   "late": 0.1161,
-   "early_mid": 0.3151,
-   "clear_s": 176.5,
-   "hp_left": 725
-  },
   {
    "name": "his built Ravager page",
    "passive": "ravager",
@@ -517,12 +504,25 @@
     "Lifedrain_pct": 4.0,
     "Power": 4.0
    },
-   "early": 0.3994,
-   "mid8": 0.1958,
-   "late": 0.1299,
-   "early_mid": 0.2976,
-   "clear_s": 197.9,
-   "hp_left": 837
+   "early": 0.4209,
+   "mid8": 0.213,
+   "late": 0.1497,
+   "early_mid": 0.3169,
+   "clear_s": 199.6,
+   "hp_left": 885
+  },
+  {
+   "name": "his Duelist page (all Power)",
+   "passive": "duelist",
+   "totals": {
+    "Power": 10.3
+   },
+   "early": 0.4094,
+   "mid8": 0.1969,
+   "late": 0.1303,
+   "early_mid": 0.3031,
+   "clear_s": 182.5,
+   "hp_left": 705
   },
   {
    "name": "his built Warden page",
@@ -532,12 +532,12 @@
     "Lifedrain_pct": 4.0,
     "Power": 4.4
    },
-   "early": 0.4305,
-   "mid8": 0.155,
-   "late": 0.1353,
-   "early_mid": 0.2928,
-   "clear_s": 200.7,
-   "hp_left": 878
+   "early": 0.4347,
+   "mid8": 0.163,
+   "late": 0.1533,
+   "early_mid": 0.2988,
+   "clear_s": 205.3,
+   "hp_left": 894
   },
   {
    "name": "his built Adventurer page (Power sparks)",
@@ -547,17 +547,17 @@
     "Lifedrain_pct": 4.0,
     "Power": 7.2
    },
-   "early": 0.405,
-   "mid8": 0.1684,
-   "late": 0.0972,
-   "early_mid": 0.2867,
-   "clear_s": 195.9,
-   "hp_left": 854
+   "early": 0.395,
+   "mid8": 0.16,
+   "late": 0.1005,
+   "early_mid": 0.2775,
+   "clear_s": 200.3,
+   "hp_left": 835
   }
  ],
  "items": {
   "first_back": {
-   "vim_at_first_back": 1405,
+   "vim_at_first_back": 1446,
    "best": {
     "buys": [
      "Hunger",
@@ -569,14 +569,14 @@
      "Clarity"
     ],
     "cost": 1360,
-    "farm_by_10": 80.0,
-    "level_by_10": 8.67,
-    "xp_by_10": 5039,
-    "vim_by_10": 3921,
-    "health_10": 1137,
-    "loop_part": 0.2791,
-    "duel8": 0.1561,
-    "score": 0.2176
+    "farm_by_10": 74.0,
+    "level_by_10": 8.0,
+    "xp_by_10": 4635,
+    "vim_by_10": 3730,
+    "health_10": 1128,
+    "loop_part": 0.1629,
+    "duel8": 0.1286,
+    "score": 0.1457
    },
    "suggested": {
     "buys": [
@@ -586,14 +586,14 @@
      "Form"
     ],
     "cost": 1120,
-    "farm_by_10": 78.7,
+    "farm_by_10": 74.0,
     "level_by_10": 8.0,
-    "xp_by_10": 4844,
-    "vim_by_10": 3842,
-    "health_10": 610,
-    "loop_part": 0.1147,
+    "xp_by_10": 4638,
+    "vim_by_10": 3737,
+    "health_10": 1075,
+    "loop_part": 0.1482,
     "duel8": 0.0,
-    "score": 0.0573
+    "score": 0.0741
    },
    "top5": [
     {
@@ -607,71 +607,14 @@
       "Clarity"
      ],
      "cost": 1360,
-     "farm_by_10": 80.0,
-     "level_by_10": 8.67,
-     "xp_by_10": 5039,
-     "vim_by_10": 3921,
-     "health_10": 1137,
-     "loop_part": 0.2791,
-     "duel8": 0.1561,
-     "score": 0.2176
-    },
-    {
-     "buys": [
-      "Hunger",
-      "Desire"
-     ],
-     "inventory": [
-      "Resilience",
-      "Desire"
-     ],
-     "cost": 1200,
-     "farm_by_10": 78.7,
-     "level_by_10": 8.33,
-     "xp_by_10": 4870,
-     "vim_by_10": 3849,
-     "health_10": 1127,
-     "loop_part": 0.2656,
-     "duel8": 0.058,
-     "score": 0.1618
-    },
-    {
-     "buys": [
-      "Desire"
-     ],
-     "inventory": [
-      "Resilience",
-      "Desire"
-     ],
-     "cost": 1200,
-     "farm_by_10": 78.7,
-     "level_by_10": 8.33,
-     "xp_by_10": 4870,
-     "vim_by_10": 3849,
-     "health_10": 1127,
-     "loop_part": 0.2656,
-     "duel8": 0.058,
-     "score": 0.1618
-    },
-    {
-     "buys": [
-      "Time",
-      "Hunger"
-     ],
-     "inventory": [
-      "Resilience",
-      "Time",
-      "Hunger"
-     ],
-     "cost": 880,
-     "farm_by_10": 78.7,
-     "level_by_10": 8.33,
-     "xp_by_10": 4870,
-     "vim_by_10": 3847,
-     "health_10": 1101,
-     "loop_part": 0.2578,
-     "duel8": 0.0383,
-     "score": 0.1481
+     "farm_by_10": 74.0,
+     "level_by_10": 8.0,
+     "xp_by_10": 4635,
+     "vim_by_10": 3730,
+     "health_10": 1128,
+     "loop_part": 0.1629,
+     "duel8": 0.1286,
+     "score": 0.1457
     },
     {
      "buys": [
@@ -684,172 +627,229 @@
       "Clarity"
      ],
      "cost": 1280,
-     "farm_by_10": 80.0,
-     "level_by_10": 8.33,
-     "xp_by_10": 5016,
-     "vim_by_10": 3915,
-     "health_10": 934,
-     "loop_part": 0.202,
-     "duel8": 0.0671,
-     "score": 0.1345
+     "farm_by_10": 72.7,
+     "level_by_10": 8.0,
+     "xp_by_10": 4589,
+     "vim_by_10": 3707,
+     "health_10": 1215,
+     "loop_part": 0.1538,
+     "duel8": 0.0529,
+     "score": 0.1034
+    },
+    {
+     "buys": [
+      "Will",
+      "Clarity"
+     ],
+     "inventory": [
+      "Resilience",
+      "Will",
+      "Clarity"
+     ],
+     "cost": 1240,
+     "farm_by_10": 72.7,
+     "level_by_10": 8.0,
+     "xp_by_10": 4589,
+     "vim_by_10": 3707,
+     "health_10": 1093,
+     "loop_part": 0.1469,
+     "duel8": 0.0423,
+     "score": 0.0946
+    },
+    {
+     "buys": [
+      "Time",
+      "Hunger"
+     ],
+     "inventory": [
+      "Resilience",
+      "Time",
+      "Hunger"
+     ],
+     "cost": 880,
+     "farm_by_10": 70.0,
+     "level_by_10": 8.0,
+     "xp_by_10": 4492,
+     "vim_by_10": 3647,
+     "health_10": 1128,
+     "loop_part": 0.1442,
+     "duel8": 0.0224,
+     "score": 0.0833
+    },
+    {
+     "buys": [
+      "Form"
+     ],
+     "inventory": [
+      "Form"
+     ],
+     "cost": 1120,
+     "farm_by_10": 74.0,
+     "level_by_10": 8.0,
+     "xp_by_10": 4638,
+     "vim_by_10": 3737,
+     "health_10": 1075,
+     "loop_part": 0.1482,
+     "duel8": 0.0,
+     "score": 0.0741
     }
    ],
-   "rank_of_suggested": 11,
+   "rank_of_suggested": 5,
    "options": 25,
    "verdict": "different",
-   "gap": 0.1603
+   "gap": 0.0716
   },
   "core": {
    "first_item": {
     "best": {
      "items": [
-      "Ambition"
+      "Voracity"
      ],
-     "clear_s": 132.9,
-     "hp_left": 1340.0,
+     "clear_s": 138.6667,
+     "hp_left": 1368.0,
      "gank_dealt_pct": 100.0,
-     "gank_lost_pct": 31.5667,
-     "gank_trade": 118.4333,
-     "duel": 0.2492,
-     "phase_score": 0.7352,
-     "score": 0.4922
+     "gank_lost_pct": 32.3,
+     "gank_trade": 117.7,
+     "duel": 0.2797,
+     "phase_score": 0.8093,
+     "score": 0.5445
     },
     "suggested": {
      "items": [
       "Adamance"
      ],
-     "clear_s": 142.3,
-     "hp_left": 1299.3333,
-     "gank_dealt_pct": 100.0,
-     "gank_lost_pct": 38.5667,
-     "gank_trade": 111.4333,
+     "clear_s": 150.4,
+     "hp_left": 1368.0,
+     "gank_dealt_pct": 98.8,
+     "gank_lost_pct": 37.5,
+     "gank_trade": 91.2,
      "duel": 0.0,
-     "phase_score": 0.6692,
-     "score": 0.3346
+     "phase_score": 0.6577,
+     "score": 0.3288
     },
     "verdict": "different",
-    "gap": 0.1576
+    "gap": 0.2157
    },
    "pair": {
     "best": {
      "items": [
-      "Ambition",
-      "Voracity"
+      "Voracity",
+      "Ambition"
      ],
-     "clear_s": 112.3667,
-     "hp_left": 1313.3333,
+     "clear_s": 121.8667,
+     "hp_left": 1368.0,
      "gank_dealt_pct": 100.0,
-     "gank_lost_pct": 16.2667,
-     "gank_trade": 133.7333,
-     "duel": 0.2704,
-     "phase_score": 0.8389,
-     "score": 0.5546
+     "gank_lost_pct": 14.0333,
+     "gank_trade": 135.9667,
+     "duel": 0.1809,
+     "phase_score": 0.9382,
+     "score": 0.5596
     },
     "suggested": {
      "items": [
       "Adamance",
       "Ambition"
      ],
-     "clear_s": 118.9667,
-     "hp_left": 1340.0,
+     "clear_s": 129.8667,
+     "hp_left": 1368.0,
      "gank_dealt_pct": 100.0,
-     "gank_lost_pct": 23.0,
-     "gank_trade": 127.0,
-     "duel": 0.0457,
-     "phase_score": 0.8039,
-     "score": 0.4248
+     "gank_lost_pct": 19.9333,
+     "gank_trade": 130.0667,
+     "duel": 0.0317,
+     "phase_score": 0.8961,
+     "score": 0.4639
     },
     "top5": [
      {
       "items": [
-       "Ambition",
-       "Voracity"
+       "Voracity",
+       "Ambition"
       ],
-      "clear_s": 112.3667,
-      "hp_left": 1313.3333,
+      "clear_s": 121.8667,
+      "hp_left": 1368.0,
       "gank_dealt_pct": 100.0,
-      "gank_lost_pct": 16.2667,
-      "gank_trade": 133.7333,
-      "duel": 0.2704,
-      "phase_score": 0.8389,
-      "score": 0.5546
-     },
-     {
-      "items": [
-       "Ambition",
-       "Betrayal"
-      ],
-      "clear_s": 111.8667,
-      "hp_left": 1286.6667,
-      "gank_dealt_pct": 100.0,
-      "gank_lost_pct": 21.7,
-      "gank_trade": 128.3,
-      "duel": 0.2692,
-      "phase_score": 0.8196,
-      "score": 0.5444
-     },
-     {
-      "items": [
-       "Ambition",
-       "Creation"
-      ],
-      "clear_s": 122.8,
-      "hp_left": 1640.0,
-      "gank_dealt_pct": 100.0,
-      "gank_lost_pct": 17.5333,
-      "gank_trade": 132.4667,
-      "duel": 0.1401,
-      "phase_score": 0.9021,
-      "score": 0.5211
-     },
-     {
-      "items": [
-       "Ambition",
-       "Finesse"
-      ],
-      "clear_s": 108.4,
-      "hp_left": 1260.0,
-      "gank_dealt_pct": 100.0,
-      "gank_lost_pct": 22.6,
-      "gank_trade": 127.4,
-      "duel": 0.2071,
-      "phase_score": 0.8205,
-      "score": 0.5138
+      "gank_lost_pct": 14.0333,
+      "gank_trade": 135.9667,
+      "duel": 0.1809,
+      "phase_score": 0.9382,
+      "score": 0.5596
      },
      {
       "items": [
        "Ambition",
        "Ruin"
       ],
-      "clear_s": 107.0667,
-      "hp_left": 1260.0,
+      "clear_s": 114.0,
+      "hp_left": 1341.3333,
       "gank_dealt_pct": 100.0,
-      "gank_lost_pct": 22.8333,
-      "gank_trade": 127.1667,
-      "duel": 0.2029,
-      "phase_score": 0.8241,
-      "score": 0.5135
+      "gank_lost_pct": 19.6667,
+      "gank_trade": 130.3333,
+      "duel": 0.1627,
+      "phase_score": 0.9371,
+      "score": 0.5499
+     },
+     {
+      "items": [
+       "Ambition",
+       "Finesse"
+      ],
+      "clear_s": 116.1,
+      "hp_left": 1368.0,
+      "gank_dealt_pct": 100.0,
+      "gank_lost_pct": 19.4,
+      "gank_trade": 130.6,
+      "duel": 0.1563,
+      "phase_score": 0.9389,
+      "score": 0.5476
+     },
+     {
+      "items": [
+       "Ambition",
+       "Betrayal"
+      ],
+      "clear_s": 117.3333,
+      "hp_left": 1368.0,
+      "gank_dealt_pct": 100.0,
+      "gank_lost_pct": 18.3333,
+      "gank_trade": 131.6667,
+      "duel": 0.1434,
+      "phase_score": 0.9367,
+      "score": 0.54
+     },
+     {
+      "items": [
+       "Ambition",
+       "Resonance"
+      ],
+      "clear_s": 106.2,
+      "hp_left": 1288.0,
+      "gank_dealt_pct": 100.0,
+      "gank_lost_pct": 21.6667,
+      "gank_trade": 128.3333,
+      "duel": 0.1249,
+      "phase_score": 0.9301,
+      "score": 0.5275
      }
     ],
-    "rank_of_suggested": 13,
+    "rank_of_suggested": 12,
     "verdict": "different",
-    "gap": 0.1298
+    "gap": 0.0957
    },
    "triple": {
     "best": {
      "items": [
-      "Ambition",
       "Voracity",
+      "Ambition",
       "Creation"
      ],
-     "clear_s": 105.7333,
-     "hp_left": 1560.0,
+     "clear_s": 111.8,
+     "hp_left": 1614.6667,
      "gank_dealt_pct": 100.0,
-     "gank_lost_pct": 7.5333,
-     "gank_trade": 142.4667,
-     "duel": 0.3007,
-     "phase_score": 0.9646,
-     "score": 0.6326
+     "gank_lost_pct": 7.2667,
+     "gank_trade": 142.7333,
+     "duel": 0.2382,
+     "phase_score": 1.0649,
+     "score": 0.6515
     },
     "suggested": {
      "items": [
@@ -857,37 +857,37 @@
       "Ambition",
       "Ruin"
      ],
-     "clear_s": 99.1667,
-     "hp_left": 1260.0,
+     "clear_s": 106.5,
+     "hp_left": 1288.0,
      "gank_dealt_pct": 100.0,
-     "gank_lost_pct": 13.0,
-     "gank_trade": 137.0,
-     "duel": 0.0321,
-     "phase_score": 0.8891,
-     "score": 0.4606
+     "gank_lost_pct": 10.2667,
+     "gank_trade": 139.7333,
+     "duel": 0.0496,
+     "phase_score": 0.9904,
+     "score": 0.52
     },
     "verdict": "different",
-    "gap": 0.172
+    "gap": 0.1315
    }
   },
   "full": {
    "best": {
     "items": [
-     "Ambition",
      "Voracity",
+     "Ambition",
      "Creation",
-     "Betrayal",
      "Finesse",
-     "Ruin"
+     "Ruin",
+     "Betrayal"
     ],
-    "clear_s": 78.0,
-    "hp_left": 2120.0,
+    "clear_s": 80.0667,
+    "hp_left": 2148.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 2.8667,
-    "gank_trade": 147.1333,
-    "duel": 0.2608,
-    "phase_score": 0.8925,
-    "score": 0.5766
+    "gank_lost_pct": 2.8,
+    "gank_trade": 147.2,
+    "duel": 0.2895,
+    "phase_score": 1.2041,
+    "score": 0.7468
    },
    "suggested": {
     "items": [
@@ -898,77 +898,64 @@
      "Finesse",
      "Rebirth"
     ],
-    "clear_s": 78.8333,
-    "hp_left": 2220.0,
+    "clear_s": 82.3667,
+    "hp_left": 2248.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 2.6333,
-    "gank_trade": 147.3667,
-    "duel": 0.0704,
-    "phase_score": 0.9118,
-    "score": 0.4911
+    "gank_lost_pct": 2.5667,
+    "gank_trade": 147.4333,
+    "duel": 0.0707,
+    "phase_score": 1.222,
+    "score": 0.6464
    },
    "from_best_core": {
     "items": [
-     "Ambition",
      "Voracity",
+     "Ambition",
      "Creation",
-     "Betrayal",
      "Finesse",
-     "Ruin"
+     "Ruin",
+     "Betrayal"
     ],
-    "clear_s": 78.0,
-    "hp_left": 2120.0,
+    "clear_s": 80.0667,
+    "hp_left": 2148.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 2.8667,
-    "gank_trade": 147.1333,
-    "duel": 0.2608,
-    "phase_score": 0.8925,
-    "score": 0.5766
+    "gank_lost_pct": 2.8,
+    "gank_trade": 147.2,
+    "duel": 0.2895,
+    "phase_score": 1.2041,
+    "score": 0.7468
    },
    "from_suggested_core": {
     "items": [
-     "Ambition",
      "Voracity",
+     "Ambition",
      "Creation",
-     "Betrayal",
      "Finesse",
-     "Ruin"
+     "Ruin",
+     "Betrayal"
     ],
-    "clear_s": 78.0,
-    "hp_left": 2120.0,
+    "clear_s": 80.0667,
+    "hp_left": 2148.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 2.8667,
-    "gank_trade": 147.1333,
-    "duel": 0.2608,
-    "phase_score": 0.8925,
-    "score": 0.5766
+    "gank_lost_pct": 2.8,
+    "gank_trade": 147.2,
+    "duel": 0.2895,
+    "phase_score": 1.2041,
+    "score": 0.7468
    },
    "each_item_adds": {
-    "Ambition": 0.3947,
-    "Voracity": 0.2518,
-    "Creation": 0.2341,
-    "Betrayal": 0.2003,
-    "Finesse": 0.1804,
-    "Ruin": 0.1695
+    "Voracity": 0.2285,
+    "Ambition": 0.4265,
+    "Creation": 0.1778,
+    "Finesse": 0.2229,
+    "Ruin": 0.1756,
+    "Betrayal": 0.1722
    },
    "verdict": "different",
-   "gap": 0.0855
+   "gap": 0.1004
   }
  },
  "pages_sustain_items": [
-  {
-   "name": "his Duelist page (all Power)",
-   "passive": "duelist",
-   "totals": {
-    "Power": 10.3
-   },
-   "early": 0.4226,
-   "mid8": 0.2712,
-   "late": 0.1697,
-   "early_mid": 0.3469,
-   "clear_s": 176.5,
-   "hp_left": 725
-  },
   {
    "name": "his built Warden page",
    "passive": "warden",
@@ -977,12 +964,12 @@
     "Lifedrain_pct": 4.0,
     "Power": 4.4
    },
-   "early": 0.4305,
-   "mid8": 0.1884,
-   "late": 0.1063,
-   "early_mid": 0.3094,
-   "clear_s": 200.7,
-   "hp_left": 878
+   "early": 0.4347,
+   "mid8": 0.1911,
+   "late": 0.1213,
+   "early_mid": 0.3129,
+   "clear_s": 205.3,
+   "hp_left": 894
   },
   {
    "name": "his built Ravager page",
@@ -993,12 +980,25 @@
     "Lifedrain_pct": 4.0,
     "Power": 4.0
    },
-   "early": 0.3994,
-   "mid8": 0.1921,
-   "late": 0.0587,
-   "early_mid": 0.2957,
-   "clear_s": 197.9,
-   "hp_left": 837
+   "early": 0.4209,
+   "mid8": 0.1685,
+   "late": 0.0888,
+   "early_mid": 0.2947,
+   "clear_s": 199.6,
+   "hp_left": 885
+  },
+  {
+   "name": "his Duelist page (all Power)",
+   "passive": "duelist",
+   "totals": {
+    "Power": 10.3
+   },
+   "early": 0.4094,
+   "mid8": 0.1438,
+   "late": 0.1647,
+   "early_mid": 0.2766,
+   "clear_s": 182.5,
+   "hp_left": 705
   },
   {
    "name": "his built Adventurer page (Power sparks)",
@@ -1008,12 +1008,12 @@
     "Lifedrain_pct": 4.0,
     "Power": 7.2
    },
-   "early": 0.405,
-   "mid8": 0.1402,
-   "late": 0.0273,
-   "early_mid": 0.2726,
-   "clear_s": 195.9,
-   "hp_left": 854
+   "early": 0.395,
+   "mid8": 0.1099,
+   "late": 0.0409,
+   "early_mid": 0.2524,
+   "clear_s": 200.3,
+   "hp_left": 835
   }
  ],
  "pick": {
@@ -1036,18 +1036,18 @@
    "Clarity"
   ],
   "core": [
-   "Ambition",
    "Voracity",
+   "Ambition",
    "Creation"
   ],
   "full": [
-   "Ambition",
    "Voracity",
+   "Ambition",
    "Creation",
-   "Betrayal",
    "Finesse",
-   "Ruin"
+   "Ruin",
+   "Betrayal"
   ]
  },
- "runtime_s": 28
+ "runtime_s": 26
 }

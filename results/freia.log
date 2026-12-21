@@ -1,44 +1,44 @@
 === 1. ability order + route (3 built pages)
-  orders tried 126; top [('EWWEW', 0.433), ('WEWEW', 0.432), ('QEWQQ', 0.428), ('QEWQW', 0.424), ('QEWWW', 0.424)]
-   EWWEW from buff-fish-s     0.433 clear 208s hp 826 pages [0.42, 0.412, 0.3928, 0.5076]
-   WEWEW from buff-fish-s     0.432 clear 208s hp 826 pages [0.4175, 0.4124, 0.3904, 0.5094]
-   QEWWW from buff-fish-s     0.417 clear 194s hp 835 pages [0.4322, 0.4214, 0.4032, 0.41]
-   QEWQQ from buff-fish-s     0.414 clear 193s hp 824 pages [0.4305, 0.3994, 0.405, 0.4226]
-   QEWQW from buff-fish-s     0.413 clear 192s hp 820 pages [0.4244, 0.3997, 0.4052, 0.4213]
-   EWWEW from buff-fungus-sw  0.404 clear 225s hp 848 pages [0.365, 0.3938, 0.3671, 0.4915]
-   WEWEW from buff-fungus-sw  0.400 clear 227s hp 841 pages [0.3656, 0.3926, 0.3678, 0.4728]
-   QEWQQ from buff-fungus-sw  0.391 clear 212s hp 869 pages [0.3592, 0.3971, 0.3822, 0.4257]
+  orders tried 126; top [('EWWEW', 0.433), ('WEWEW', 0.431), ('EWEWW', 0.426), ('WEEWW', 0.425), ('QEWQQ', 0.415)]
+   EWWEW from buff-fish-s     0.433 clear 209s hp 818 pages [0.4214, 0.4153, 0.3956, 0.5008]
+   WEWEW from buff-fish-s     0.432 clear 210s hp 818 pages [0.4205, 0.4152, 0.3902, 0.5024]
+   EWEWW from buff-fish-s     0.424 clear 212s hp 823 pages [0.4103, 0.4057, 0.3798, 0.5014]
+   WEEWW from buff-fish-s     0.424 clear 212s hp 823 pages [0.4091, 0.4054, 0.3778, 0.5032]
+   QEWQQ from buff-fish-s     0.415 clear 197s hp 830 pages [0.4347, 0.4209, 0.395, 0.4094]
+   EWWEW from buff-fungus-sw  0.398 clear 232s hp 845 pages [0.3546, 0.387, 0.3671, 0.4828]
+   WEWEW from buff-fungus-sw  0.397 clear 230s hp 833 pages [0.3551, 0.397, 0.369, 0.4686]
+   EWEWW from buff-fungus-sw  0.389 clear 233s hp 844 pages [0.3517, 0.3789, 0.3606, 0.4661]
   best EWWEW ties QEWQQ; using QEWQQ (see CHOSEN_ORDER)
   -> QEWQQ from buff-fish-s
 
 === 2. page (game's suggested items in the duels)
-   duelist    e+mid 0.315  early 0.423  mid8 +0.207  late +0.116  clear 176s  Health left 725
-   ravager    e+mid 0.298  early 0.399  mid8 +0.196  late +0.130  clear 198s  Health left 837
-   warden     e+mid 0.293  early 0.430  mid8 +0.155  late +0.135  clear 201s  Health left 878
-   adventurer e+mid 0.287  early 0.405  mid8 +0.168  late +0.097  clear 196s  Health left 854
-  -> duelist  (tie with ravager, warden, adventurer)
+   ravager    e+mid 0.317  early 0.421  mid8 +0.213  late +0.150  clear 200s  Health left 885
+   duelist    e+mid 0.303  early 0.409  mid8 +0.197  late +0.130  clear 182s  Health left 705
+   warden     e+mid 0.299  early 0.435  mid8 +0.163  late +0.153  clear 205s  Health left 894
+   adventurer e+mid 0.278  early 0.395  mid8 +0.160  late +0.101  clear 200s  Health left 835
+  -> ravager  (tie with duelist, warden, adventurer)
 
 === 3. items (pool only; suggested = the traditional build, as yardstick)
-    first back best      Hunger > Clarity             score +0.218 (loop +0.279, duel8 +0.156) Farm 80.0, level 8.67, Health 1137 at 10:00
-    first back suggested Form                         score +0.057 (loop +0.115, duel8 +0.000) Farm 78.7, level 8.00, Health 610 at 10:00
-    1st legendary best      Ambition                                 score +0.492 (phase 0.735, duel11 +0.249) clear 132.9 s, Health 1340
-    1st legendary suggested Adamance                                 score +0.335 (phase 0.669, duel11 +0.000) clear 142.3 s, Health 1299
-    -> different (gap +0.158)
-    core (2)      best      Ambition > Voracity                      score +0.555 (phase 0.839, duel11 +0.270) clear 112.4 s, Health 1313
-    core (2)      suggested Adamance > Ambition                      score +0.425 (phase 0.804, duel11 +0.046) clear 119.0 s, Health 1340
-    -> different (gap +0.130)
-    core (3)      best      Ambition > Voracity > Creation           score +0.633 (phase 0.965, duel11 +0.301) clear 105.7 s, Health 1560
-    core (3)      suggested Adamance > Ambition > Ruin               score +0.461 (phase 0.889, duel11 +0.032) clear 99.2 s, Health 1260
-    -> different (gap +0.172)
-    full best      Ambition > Voracity > Creation > Betrayal > Finesse > Ruin   score +0.577 (phase 0.892, duel16 +0.261)
-    full suggested Adamance > Ambition > Ruin > Betrayal > Finesse > Rebirth    score +0.491 (phase 0.912, duel16 +0.070)
-    -> different (gap +0.086); each item adds {'Ambition': 0.3947, 'Voracity': 0.2518, 'Creation': 0.2341, 'Betrayal': 0.2003, 'Finesse': 0.1804, 'Ruin': 0.1695}
+    first back best      Hunger > Clarity             score +0.146 (loop +0.163, duel8 +0.129) Farm 74.0, level 8.00, Health 1128 at 10:00
+    first back suggested Form                         score +0.074 (loop +0.148, duel8 +0.000) Farm 74.0, level 8.00, Health 1075 at 10:00
+    1st legendary best      Voracity                                 score +0.544 (phase 0.809, duel11 +0.280) clear 138.7 s, Health 1368
+    1st legendary suggested Adamance                                 score +0.329 (phase 0.658, duel11 +0.000) clear 150.4 s, Health 1368
+    -> different (gap +0.216)
+    core (2)      best      Voracity > Ambition                      score +0.560 (phase 0.938, duel11 +0.181) clear 121.9 s, Health 1368
+    core (2)      suggested Adamance > Ambition                      score +0.464 (phase 0.896, duel11 +0.032) clear 129.9 s, Health 1368
+    -> different (gap +0.096)
+    core (3)      best      Voracity > Ambition > Creation           score +0.651 (phase 1.065, duel11 +0.238) clear 111.8 s, Health 1615
+    core (3)      suggested Adamance > Ambition > Ruin               score +0.520 (phase 0.990, duel11 +0.050) clear 106.5 s, Health 1288
+    -> different (gap +0.132)
+    full best      Voracity > Ambition > Creation > Finesse > Ruin > Betrayal   score +0.747 (phase 1.204, duel16 +0.289)
+    full suggested Adamance > Ambition > Ruin > Betrayal > Finesse > Rebirth    score +0.646 (phase 1.222, duel16 +0.071)
+    -> different (gap +0.100); each item adds {'Voracity': 0.2285, 'Ambition': 0.4265, 'Creation': 0.1778, 'Finesse': 0.2229, 'Ruin': 0.1756, 'Betrayal': 0.1722}
 
 === 4. page again, with the sim's sustain build in the duels
-   duelist    e+mid 0.347  early 0.423  mid8 +0.271  late +0.170  clear 176s  Health left 725
-   warden     e+mid 0.309  early 0.430  mid8 +0.188  late +0.106  clear 201s  Health left 878
-   ravager    e+mid 0.296  early 0.399  mid8 +0.192  late +0.059  clear 198s  Health left 837
-   adventurer e+mid 0.273  early 0.405  mid8 +0.140  late +0.027  clear 196s  Health left 854
-  -> best duelist (step 2 said duelist); pick duelist
+   warden     e+mid 0.313  early 0.435  mid8 +0.191  late +0.121  clear 205s  Health left 894
+   ravager    e+mid 0.295  early 0.421  mid8 +0.169  late +0.089  clear 200s  Health left 885
+   duelist    e+mid 0.277  early 0.409  mid8 +0.144  late +0.165  clear 182s  Health left 705
+   adventurer e+mid 0.252  early 0.395  mid8 +0.110  late +0.041  clear 200s  Health left 835
+  -> best warden (step 2 said ravager); pick duelist (Muzzy's Duelist page, tied)
 
-runtime 28 s
+runtime 26 s

@@ -62,7 +62,9 @@ def test_factory_picks_freia_with_her_stats():
 def test_rage_start_regen_attack_and_decay():
     eng = sim.make_engine(setup())
     assert eng.rage == 0                               # 0:00
-    eng.wait(20.0)
+    eng.wait(10.0)
+    assert abs(eng.rage - 10.0 * KNOBS["freia_rage_regen_per_s"]) < 1e-6   # fills at the knob's rate
+    eng.wait(60.0)
     assert eng.rage == fr.RAGE_SPLIT                   # fills to 50, no further
     c = creature()
     eng.enemies = [c]
