@@ -1,0 +1,214 @@
+{
+ "note": "Basko 6th slot (Muzzy 2026-12-21: \"I don't think finesse is the right call.\nI think momentum is better there. or maybe somethign with HP, power, and haste\nif there is a thing?\"). Only Justice has all three (already in the build), so\nthe Health + Power legendaries are scored too, next to Momentum and Finesse.\nSame full judge as basko_his_build. Momentum's anti-CC (Tenacity, Unshakable)\nis NOT in the sim (its enemies never stun).\n\n    python tools/basko_sixth.py   -> results/basko_sixth.json",
+ "rows": [
+  {
+   "item": "Judgement",
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Judgement"
+   ],
+   "clear_s": 86.0667,
+   "hp_left": 2632.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 3.6,
+   "gank_trade": 146.4,
+   "duel": 0.3923,
+   "phase_score": 1.646,
+   "score": 1.0192
+  },
+  {
+   "item": "Strife",
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Strife"
+   ],
+   "clear_s": 88.2667,
+   "hp_left": 2933.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 3.3333,
+   "gank_trade": 146.6667,
+   "duel": 0.3232,
+   "phase_score": 1.6965,
+   "score": 1.0099
+  },
+  {
+   "item": "Vengeance",
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Vengeance"
+   ],
+   "clear_s": 88.0333,
+   "hp_left": 2782.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 3.4333,
+   "gank_trade": 146.5667,
+   "duel": 0.3225,
+   "phase_score": 1.6678,
+   "score": 0.9951
+  },
+  {
+   "item": "Finesse",
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Finesse"
+   ],
+   "clear_s": 83.3,
+   "hp_left": 2382.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 3.4,
+   "gank_trade": 146.6,
+   "duel": 0.3665,
+   "phase_score": 1.6213,
+   "score": 0.9939
+  },
+  {
+   "item": "Hostility",
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Hostility"
+   ],
+   "clear_s": 86.2667,
+   "hp_left": 2592.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 3.6,
+   "gank_trade": 146.4,
+   "duel": 0.3482,
+   "phase_score": 1.6382,
+   "score": 0.9932
+  },
+  {
+   "item": "Decay",
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Decay"
+   ],
+   "clear_s": 85.9,
+   "hp_left": 2702.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 3.4333,
+   "gank_trade": 146.5667,
+   "duel": 0.3168,
+   "phase_score": 1.6604,
+   "score": 0.9886
+  },
+  {
+   "item": "Inevitability",
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Inevitability"
+   ],
+   "clear_s": 91.0667,
+   "hp_left": 2882.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 2.7333,
+   "gank_trade": 147.2667,
+   "duel": 0.2471,
+   "phase_score": 1.6844,
+   "score": 0.9658
+  },
+  {
+   "item": "Pestilence",
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Pestilence"
+   ],
+   "clear_s": 90.6667,
+   "hp_left": 2782.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 3.3,
+   "gank_trade": 146.7,
+   "duel": 0.261,
+   "phase_score": 1.6629,
+   "score": 0.962
+  },
+  {
+   "item": "Oppression",
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Oppression"
+   ],
+   "clear_s": 92.3667,
+   "hp_left": 2582.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 2.1667,
+   "gank_trade": 147.8333,
+   "duel": 0.2597,
+   "phase_score": 1.6316,
+   "score": 0.9456
+  },
+  {
+   "item": "Retribution",
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Retribution"
+   ],
+   "clear_s": 94.8,
+   "hp_left": 2632.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 3.3,
+   "gank_trade": 146.7,
+   "duel": 0.245,
+   "phase_score": 1.626,
+   "score": 0.9355
+  },
+  {
+   "item": "Momentum",
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Momentum"
+   ],
+   "clear_s": 88.7667,
+   "hp_left": 2382.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 2.8333,
+   "gank_trade": 147.1667,
+   "duel": 0.2241,
+   "phase_score": 1.6094,
+   "score": 0.9168
+  }
+ ]
+}
