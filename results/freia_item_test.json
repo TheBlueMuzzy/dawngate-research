@@ -1,0 +1,928 @@
+{
+ "note": "Muzzy's item ideas for Freia (2026-12-21). He likes the core (Voracity,\nAmbition, Creation). On the last 3:\n  \"fate is situational - it's used when I need to split push. resonance\n  doesn't feel as good as something like Impulse - that extra dash on attack\n  feels good to stick to enemies running away. or zeal, so my attacks reduce\n  the cd of my other abilities, specifically my dash or slow. or justice,\n  that increases my haste by 20% and gives a little health. or ruin, which\n  does % max hp dmg which is good agianst tanks. ... you should test them.\"\n\nEvery mix of 3 from CANDIDATES after the core, judged like the full build\n(level 16, 25:00: clear + gank chase + level-16 duel, even and tank enemy,\n3 time steps); the duel enemy is set so the game's build ends it even.\nImpulse's dash is modelled in Freia's gank chase (knob zealous_charge_range).\n\n    python tools/freia_item_test.py   -> results/freia_item_test.json",
+ "rows": [
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Finesse",
+    "Betrayal"
+   ],
+   "haste": 125,
+   "score": 0.7086,
+   "phase": 1.1415,
+   "duel16": 0.2757,
+   "clear_s": 75.0667,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Betrayal",
+    "Resonance"
+   ],
+   "haste": 140,
+   "score": 0.7013,
+   "phase": 1.1621,
+   "duel16": 0.2404,
+   "clear_s": 68.4,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Finesse",
+    "Resonance"
+   ],
+   "haste": 150,
+   "score": 0.6945,
+   "phase": 1.1686,
+   "duel16": 0.2205,
+   "clear_s": 65.9667,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Betrayal",
+    "Fate"
+   ],
+   "haste": 145,
+   "score": 0.6943,
+   "phase": 1.1925,
+   "duel16": 0.196,
+   "clear_s": 71.3667,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Ruin",
+    "Finesse"
+   ],
+   "haste": 140,
+   "score": 0.6927,
+   "phase": 1.1539,
+   "duel16": 0.2314,
+   "clear_s": 72.3333,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Ruin",
+    "Betrayal"
+   ],
+   "haste": 130,
+   "score": 0.6867,
+   "phase": 1.1473,
+   "duel16": 0.2261,
+   "clear_s": 74.7333,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Ruin",
+    "Finesse",
+    "Betrayal"
+   ],
+   "haste": 140,
+   "score": 0.6803,
+   "phase": 1.1031,
+   "duel16": 0.2575,
+   "clear_s": 77.0333,
+   "hp_left": 2120.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Ruin",
+    "Resonance"
+   ],
+   "haste": 155,
+   "score": 0.6792,
+   "phase": 1.1705,
+   "duel16": 0.1879,
+   "clear_s": 65.8333,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Finesse",
+    "Fate"
+   ],
+   "haste": 155,
+   "score": 0.6735,
+   "phase": 1.1941,
+   "duel16": 0.1528,
+   "clear_s": 71.6,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Finesse",
+    "Betrayal",
+    "Fate"
+   ],
+   "haste": 155,
+   "score": 0.6731,
+   "phase": 1.149,
+   "duel16": 0.1972,
+   "clear_s": 75.4333,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Ruin",
+    "Fate"
+   ],
+   "haste": 160,
+   "score": 0.6692,
+   "phase": 1.2014,
+   "duel16": 0.137,
+   "clear_s": 67.5667,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Justice",
+    "Finesse"
+   ],
+   "haste": 145,
+   "score": 0.6681,
+   "phase": 1.1855,
+   "duel16": 0.1508,
+   "clear_s": 74.8,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Justice",
+    "Betrayal"
+   ],
+   "haste": 135,
+   "score": 0.6661,
+   "phase": 1.1731,
+   "duel16": 0.1592,
+   "clear_s": 80.1667,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Finesse",
+    "Betrayal",
+    "Resonance"
+   ],
+   "haste": 150,
+   "score": 0.6514,
+   "phase": 1.1176,
+   "duel16": 0.1852,
+   "clear_s": 70.6333,
+   "hp_left": 2120.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Fate",
+    "Resonance"
+   ],
+   "haste": 170,
+   "score": 0.6511,
+   "phase": 1.2101,
+   "duel16": 0.0921,
+   "clear_s": 64.5667,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Ruin",
+    "Betrayal",
+    "Fate"
+   ],
+   "haste": 160,
+   "score": 0.6478,
+   "phase": 1.1503,
+   "duel16": 0.1452,
+   "clear_s": 75.6667,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Justice",
+    "Betrayal"
+   ],
+   "haste": 125,
+   "score": 0.6453,
+   "phase": 1.1519,
+   "duel16": 0.1388,
+   "clear_s": 78.1667,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Ruin",
+    "Betrayal",
+    "Resonance"
+   ],
+   "haste": 155,
+   "score": 0.6433,
+   "phase": 1.1197,
+   "duel16": 0.167,
+   "clear_s": 70.7667,
+   "hp_left": 2120.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Justice",
+    "Resonance"
+   ],
+   "haste": 160,
+   "score": 0.6349,
+   "phase": 1.2006,
+   "duel16": 0.0691,
+   "clear_s": 68.0,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Ruin",
+    "Finesse",
+    "Resonance"
+   ],
+   "haste": 165,
+   "score": 0.6316,
+   "phase": 1.1218,
+   "duel16": 0.1414,
+   "clear_s": 70.7333,
+   "hp_left": 2120.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Betrayal",
+    "Fate",
+    "Resonance"
+   ],
+   "haste": 170,
+   "score": 0.6249,
+   "phase": 1.162,
+   "duel16": 0.0877,
+   "clear_s": 71.1,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Justice",
+    "Ruin"
+   ],
+   "haste": 150,
+   "score": 0.6234,
+   "phase": 1.1873,
+   "duel16": 0.0596,
+   "clear_s": 74.9,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Justice",
+    "Finesse"
+   ],
+   "haste": 135,
+   "score": 0.6193,
+   "phase": 1.1576,
+   "duel16": 0.0809,
+   "clear_s": 76.1,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Finesse",
+    "Betrayal"
+   ],
+   "haste": 145,
+   "score": 0.615,
+   "phase": 1.1293,
+   "duel16": 0.1008,
+   "clear_s": 84.6,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Ruin",
+    "Finesse",
+    "Fate"
+   ],
+   "haste": 170,
+   "score": 0.6144,
+   "phase": 1.1592,
+   "duel16": 0.0696,
+   "clear_s": 72.1333,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Ruin",
+    "Fate",
+    "Resonance"
+   ],
+   "haste": 185,
+   "score": 0.6075,
+   "phase": 1.1714,
+   "duel16": 0.0436,
+   "clear_s": 68.1333,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Betrayal",
+    "Resonance"
+   ],
+   "haste": 160,
+   "score": 0.6057,
+   "phase": 1.144,
+   "duel16": 0.0673,
+   "clear_s": 79.1667,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Ruin",
+    "Betrayal"
+   ],
+   "haste": 150,
+   "score": 0.5971,
+   "phase": 1.1289,
+   "duel16": 0.0653,
+   "clear_s": 85.0,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Betrayal",
+    "Resonance"
+   ],
+   "haste": 150,
+   "score": 0.596,
+   "phase": 1.128,
+   "duel16": 0.0641,
+   "clear_s": 75.1,
+   "hp_left": 2120.0
+  },
+  {
+   "items": [
+    "Adamance",
+    "Ambition",
+    "Ruin",
+    "Betrayal",
+    "Finesse",
+    "Rebirth"
+   ],
+   "haste": 145,
+   "score": 0.5949,
+   "phase": 1.1215,
+   "duel16": 0.0682,
+   "clear_s": 78.5,
+   "hp_left": 2220.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Finesse",
+    "Fate",
+    "Resonance"
+   ],
+   "haste": 180,
+   "score": 0.5935,
+   "phase": 1.1655,
+   "duel16": 0.0215,
+   "clear_s": 70.4667,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Justice",
+    "Resonance"
+   ],
+   "haste": 150,
+   "score": 0.591,
+   "phase": 1.178,
+   "duel16": 0.0041,
+   "clear_s": 67.1667,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Finesse",
+    "Resonance"
+   ],
+   "haste": 170,
+   "score": 0.5885,
+   "phase": 1.1501,
+   "duel16": 0.027,
+   "clear_s": 77.2667,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Justice",
+    "Ruin"
+   ],
+   "haste": 140,
+   "score": 0.5863,
+   "phase": 1.1585,
+   "duel16": 0.0141,
+   "clear_s": 76.7667,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Ruin",
+    "Betrayal"
+   ],
+   "haste": 140,
+   "score": 0.5774,
+   "phase": 1.1135,
+   "duel16": 0.0412,
+   "clear_s": 80.7333,
+   "hp_left": 2120.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Justice",
+    "Fate"
+   ],
+   "haste": 165,
+   "score": 0.5745,
+   "phase": 1.2205,
+   "duel16": -0.0716,
+   "clear_s": 78.9,
+   "hp_left": 2720.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Justice",
+    "Fate"
+   ],
+   "haste": 155,
+   "score": 0.5734,
+   "phase": 1.1982,
+   "duel16": -0.0514,
+   "clear_s": 77.0333,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Finesse",
+    "Betrayal"
+   ],
+   "haste": 135,
+   "score": 0.5734,
+   "phase": 1.1078,
+   "duel16": 0.0391,
+   "clear_s": 82.0667,
+   "hp_left": 2120.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Ruin",
+    "Finesse"
+   ],
+   "haste": 160,
+   "score": 0.5734,
+   "phase": 1.1384,
+   "duel16": 0.0084,
+   "clear_s": 81.6667,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Finesse",
+    "Resonance"
+   ],
+   "haste": 160,
+   "score": 0.5585,
+   "phase": 1.1302,
+   "duel16": -0.0131,
+   "clear_s": 75.5333,
+   "hp_left": 2120.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Ruin",
+    "Finesse"
+   ],
+   "haste": 150,
+   "score": 0.5506,
+   "phase": 1.1162,
+   "duel16": -0.015,
+   "clear_s": 80.8667,
+   "hp_left": 2120.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Ruin",
+    "Resonance"
+   ],
+   "haste": 165,
+   "score": 0.5467,
+   "phase": 1.1302,
+   "duel16": -0.0368,
+   "clear_s": 75.0667,
+   "hp_left": 2120.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Finesse",
+    "Fate"
+   ],
+   "haste": 165,
+   "score": 0.5435,
+   "phase": 1.1714,
+   "duel16": -0.0844,
+   "clear_s": 72.9,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Ruin",
+    "Resonance"
+   ],
+   "haste": 175,
+   "score": 0.5434,
+   "phase": 1.1542,
+   "duel16": -0.0673,
+   "clear_s": 75.9,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Finesse",
+    "Fate"
+   ],
+   "haste": 175,
+   "score": 0.5254,
+   "phase": 1.1784,
+   "duel16": -0.1276,
+   "clear_s": 83.3,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Betrayal",
+    "Fate"
+   ],
+   "haste": 165,
+   "score": 0.5214,
+   "phase": 1.1705,
+   "duel16": -0.1278,
+   "clear_s": 84.3333,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Zeal",
+    "Finesse"
+   ],
+   "haste": 155,
+   "score": 0.5195,
+   "phase": 1.1465,
+   "duel16": -0.1074,
+   "clear_s": 86.3,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Betrayal",
+    "Fate"
+   ],
+   "haste": 155,
+   "score": 0.5055,
+   "phase": 1.1625,
+   "duel16": -0.1514,
+   "clear_s": 78.0,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Ruin",
+    "Fate"
+   ],
+   "haste": 170,
+   "score": 0.4913,
+   "phase": 1.1696,
+   "duel16": -0.187,
+   "clear_s": 74.6,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Zeal",
+    "Justice"
+   ],
+   "haste": 145,
+   "score": 0.4795,
+   "phase": 1.1919,
+   "duel16": -0.2329,
+   "clear_s": 79.9333,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Ruin",
+    "Fate"
+   ],
+   "haste": 180,
+   "score": 0.4783,
+   "phase": 1.1723,
+   "duel16": -0.2156,
+   "clear_s": 82.5333,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Zeal",
+    "Fate",
+    "Resonance"
+   ],
+   "haste": 190,
+   "score": 0.4686,
+   "phase": 1.1862,
+   "duel16": -0.249,
+   "clear_s": 76.0667,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Fate",
+    "Resonance"
+   ],
+   "haste": 180,
+   "score": 0.4593,
+   "phase": 1.1782,
+   "duel16": -0.2597,
+   "clear_s": 71.8667,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Zeal",
+    "Betrayal"
+   ],
+   "haste": 145,
+   "score": 0.4199,
+   "phase": 1.1381,
+   "duel16": -0.2983,
+   "clear_s": 89.0333,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Zeal",
+    "Fate"
+   ],
+   "haste": 175,
+   "score": 0.3946,
+   "phase": 1.181,
+   "duel16": -0.3919,
+   "clear_s": 83.9,
+   "hp_left": 2520.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Zeal",
+    "Resonance"
+   ],
+   "haste": 170,
+   "score": 0.3774,
+   "phase": 1.1605,
+   "duel16": -0.4056,
+   "clear_s": 79.7333,
+   "hp_left": 2320.0
+  },
+  {
+   "items": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Impulse",
+    "Zeal",
+    "Ruin"
+   ],
+   "haste": 160,
+   "score": 0.3675,
+   "phase": 1.1486,
+   "duel16": -0.4137,
+   "clear_s": 85.9667,
+   "hp_left": 2320.0
+  }
+ ],
+ "tie_with_best": 11,
+ "share_in_ties": {
+  "Impulse": 0,
+  "Zeal": 0,
+  "Justice": 9,
+  "Ruin": 5,
+  "Finesse": 6,
+  "Betrayal": 6,
+  "Fate": 4,
+  "Resonance": 3
+ }
+}

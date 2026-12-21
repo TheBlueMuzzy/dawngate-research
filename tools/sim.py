@@ -1397,6 +1397,7 @@ class FreiaEngine(Engine):
         self.gouges = []                                 # [target, raw per tick, ticks left, next tick]
         self.w_speed_until = -1.0
         self.camp_type = None                            # set at each camp (see vanquish)
+        self.charge_ready = 0.0                          # Impulse's Zealous Charge (item dash)
         super().__init__(setup, level=level, t=t, xp=xp)
 
     # ------------------------------------------------------------ stats
@@ -1596,6 +1597,14 @@ class FreiaEngine(Engine):
             can = {k: v and g <= reach[k] for k, v in can.items()}
             can_attack = g <= bk.ATTACK_RANGE
             if g > bk.ATTACK_RANGE:
+                # Impulse (Zealous Charge): an attack order out of melee range
+                # dashes her to the enemy shaper; 20 s cooldown. Used first,
+                # so W stays for damage. Range not in the data: knob.
+                if ("Impulse" in self.setup.get("items", []) and self.t >= self.charge_ready
+                        and g <= KNOBS["zealous_charge_range"]):
+                    self.close_gap()
+                    self.charge_ready = self.t + 20.0
+                    return True
                 # Out of reach: leap in (W), or dash in again (W recast).
                 if can["W1"]:
                     self.cast_W1(st)

@@ -337,7 +337,7 @@ function Items({ sh }: { sh: ShaperId }) {
       </div>
       <p className="note">{pick === 'sim' && s
         ? sh === 'freia'
-          ? "On-hit / Haste / sustain build: every item gives two of Haste, an on-hit effect or Lifedrain. Core = the first 3 items in buy order; full build = the sim's best 6 under that rule (not yet tried in a game)."
+          ? "On-hit / Haste / sustain build: every item gives two of Haste, an on-hit effect or Lifedrain. Core = the first 3 items in buy order; full build = the core + the best 3 from Muzzy's list (Impulse, Zeal, Justice, Ruin, Finesse, Betrayal, Fate, Resonance)."
           : "The sim's best items after the first clear on this page and route (not yet tried in a game). Core = the first 3 items in buy order; full build = the best 6."
         : "The game's own suggested build for this shaper."}</p>
     </div>

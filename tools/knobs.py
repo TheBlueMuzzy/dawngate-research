@@ -370,6 +370,9 @@ KNOBS = {
     # cooldown is kept for the gank). Set to a list of camp types (see
     # vanquish_camp_types) to use it on those camps when ready.
     "freia_r_camp_types": None,
+    # Impulse's Zealous Charge dash (Freia's gank chase only). The item text
+    # gives no range. Assumed 600, like her W leap.
+    "zealous_charge_range": 600.0,
 }
 
 

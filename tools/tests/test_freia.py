@@ -240,3 +240,26 @@ def test_full_first_clear_warden_page():
     assert not r["died"] and r["camps_done"] == 10
     assert r["hp_left"] > 0
     assert r["casts"]["Q"] > 10 and r["casts"]["W"] > 5 and r["casts"]["E"] > 5
+
+
+def test_impulse_dash_closes_the_gap_before_w():
+    """Impulse's Zealous Charge: out of melee range in a chase, she dashes in
+    (W kept for later); 20 s before it works again."""
+    import basko as bk
+    eng = sim.make_engine(setup(items=("Impulse",)), level=11)
+    target = shaper()
+    eng.enemies = [target]
+    eng.in_combat = True
+    eng.gap = 500.0
+    w_ready = eng.ready["W"]
+    assert eng.choose_and_act(eng.stats())
+    assert eng.gap <= bk.ATTACK_RANGE
+    assert eng.ready["W"] == w_ready              # W not spent
+    eng.gap = 500.0
+    eng.choose_and_act(eng.stats())               # dash on cooldown: W leaps instead
+    assert eng.ready["W"] > w_ready
+    # without the item, W is the gap closer
+    plain = sim.make_engine(setup(), level=11)
+    plain.enemies, plain.in_combat, plain.gap = [shaper()], True, 500.0
+    plain.choose_and_act(plain.stats())
+    assert plain.ready["W"] > plain.t

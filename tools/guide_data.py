@@ -73,6 +73,10 @@ if os.path.exists(IB):
 sim_builds["freia"] = {k: FR["pick"][k] for k in ("first_back", "core", "full")}
 # Full build = the search's best (Haste 140). Muzzy picked it (2026-12-20, "140") over the
 # 180-Haste build from tools/freia_haste_check.py (Fate, Resonance, Finesse: faster but weaker fights).
+# Round 3 (2026-12-21): Muzzy kept the core and asked to test Impulse, Zeal, Justice, Ruin for the
+# last 3 (tools/freia_item_test.py). Full build = core + the best 3 from that test.
+IT = json.load(open(os.path.join(ROOT, "results", "freia_item_test.json"), encoding="utf-8"))
+sim_builds["freia"]["full"] = IT["rows"][0]["items"]
 for k in ("first_back", "core", "full"):
     names |= set(sim_builds["freia"][k])
 out["builds_sim"] = sim_builds
