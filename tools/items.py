@@ -68,6 +68,7 @@ FX = {
     "Subdue": ("subdue", True),
     "Power Lock": ("power_lock", True),
     "Lockdown": ("lockdown", True),
+    "Furious Assault": ("furious_assault", True),
 }
 
 IGNORED = [
@@ -76,7 +77,6 @@ IGNORED = [
     "Frost I", "Frost II", "Relentless", "Mortal Strike", "Spirit Walk",
     "Zealous Charge", "Eagle Eye", "Netherbind", "Life Link",
     "Undying Storm", "Fervor", "Arcane Aegis", "Mage Slayer", "Unstoppable",
-    "Furious Assault",
 ]
 # Why Furious Assault (Rage) is ignored: it pierces 50% of the target's
 # BONUS defences. Creatures and our item-less gank target have none.

@@ -75,6 +75,7 @@ def make_enemy(level, vim):
                   avg["armor"][0] + avg["armor"][1] * (level - 1) + items["Armor"],
                   avg["mr"][0] + avg["mr"][1] * (level - 1) + items["MagicResist"],
                   attack=atk, interval=interval, is_shaper=True, power=items["Power"])
+    e.bonus_armor, e.bonus_mr = items["Armor"], items["MagicResist"]   # Rage pierces these
     e.aggro = True
     return e
 
@@ -113,14 +114,20 @@ def run_duel(setup, check, r_policy=None):
     tgt.next_swing = start
     magic_dps = KNOBS["enemy_ability_dps_ratio"] * (tgt.attack + tgt.power) / tgt.interval
     dt = KNOBS["dt"]
+    hp_at_3 = None
     while tgt.alive and eng.t < start + KNOBS["duel_max_s"]:
         eng.step(dt, r_policy=r_policy)
         eng.take_magic(magic_dps * dt, eng.stats())
+        if hp_at_3 is None and eng.t - start >= 3.0:
+            hp_at_3 = tgt.hp      # bookkeeping: burst = Health taken in the first 3 s
+    if hp_at_3 is None:
+        hp_at_3 = max(0.0, tgt.hp) if tgt.alive else 0.0
     mx = eng.stats().max_hp
     margin = eng.hp / mx - (tgt.hp / tgt.max_hp if tgt.alive else 0.0)
     return {"margin": margin, "ttk": eng.t - start, "won": (not tgt.alive) and eng.hp > 0,
             "max_hp": mx, "enemy_hp": tgt.max_hp,
             "casts": dict(eng.casts), "q_emp": getattr(eng, "q_emp", 0),
+            "burst3": 1 - max(0.0, hp_at_3) / tgt.max_hp,
             "dealt": eng.dmg_dealt, "dealt_by": dict(eng.dealt_by), "glory": getattr(eng, "glory_dealt", 0.0)}
 
 

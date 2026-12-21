@@ -1,0 +1,196 @@
+{
+ "note": "Petrus Burst tab, re-searched on Muzzy's definition (2026-12-21):\n\"the burst build should be high dmg output on hit with my Q and items that\nreduce their resistances so the hit is stronger.\" No Glory (\"glory is\nliterally a slow burn\"). Judgement stays (\"yes. fits my 2\").\n\nJudge = kill speed: time to kill the duel enemy (R as opener: the combo + the\nautos in between), at level 11 with the first 3 items and at level 16 with\nall 6; score = mean of 3 s / kill time (1.0 = a kill in 3 s). First tried:\nHealth taken in the first 3 s, but every candidate killed inside 3 s (the\nmeasure maxed out at 1.0), so kill time it is; burst3 still reported. The even\nenemy of the item search (same for every build). Duel survival and kill time\nare reported, not scored. Rage's Furious Assault now modelled (pierces 50% of\nthe duel enemy's item Armor/MR).\n\n    python tools/petrus_burst.py -> results/petrus_burst.json + .log",
+ "old": {
+  "order": [
+   "Potency",
+   "Destruction",
+   "Decay",
+   "Strife",
+   "Judgement",
+   "Justice"
+  ],
+  "burst11": 0.9778,
+  "burst16": 0.818,
+  "ttk11": 3.35,
+  "ttk16": 3.85,
+  "margin16": 0.0407,
+  "score": 0.8372
+ },
+ "pick": {
+  "order": [
+   "Potency",
+   "Destruction",
+   "Divinity",
+   "Judgement",
+   "Rage",
+   "Decay"
+  ],
+  "burst11": 1.0,
+  "burst16": 1.0,
+  "ttk11": 2.85,
+  "ttk16": 2.68,
+  "margin16": 0.1654,
+  "score": 1.0846
+ },
+ "orders": [
+  {
+   "order": [
+    "Potency",
+    "Destruction",
+    "Divinity",
+    "Judgement",
+    "Rage",
+    "Decay"
+   ],
+   "burst11": 1.0,
+   "burst16": 1.0,
+   "ttk11": 2.85,
+   "ttk16": 2.68,
+   "margin16": 0.1654,
+   "score": 1.0846
+  },
+  {
+   "order": [
+    "Judgement",
+    "Destruction",
+    "Decay",
+    "Potency",
+    "Rage",
+    "Divinity"
+   ],
+   "burst11": 1.0,
+   "burst16": 1.0,
+   "ttk11": 2.85,
+   "ttk16": 2.68,
+   "margin16": 0.1654,
+   "score": 1.0846
+  },
+  {
+   "order": [
+    "Judgement",
+    "Destruction",
+    "Divinity",
+    "Potency",
+    "Rage",
+    "Decay"
+   ],
+   "burst11": 1.0,
+   "burst16": 1.0,
+   "ttk11": 2.85,
+   "ttk16": 2.68,
+   "margin16": 0.1654,
+   "score": 1.0846
+  },
+  {
+   "order": [
+    "Destruction",
+    "Decay",
+    "Divinity",
+    "Potency",
+    "Judgement",
+    "Rage"
+   ],
+   "burst11": 1.0,
+   "burst16": 1.0,
+   "ttk11": 2.85,
+   "ttk16": 2.68,
+   "margin16": 0.1654,
+   "score": 1.0846
+  },
+  {
+   "order": [
+    "Potency",
+    "Judgement",
+    "Destruction",
+    "Rage",
+    "Decay",
+    "Divinity"
+   ],
+   "burst11": 0.9969,
+   "burst16": 1.0,
+   "ttk11": 3.35,
+   "ttk16": 2.68,
+   "margin16": 0.1654,
+   "score": 1.0062
+  },
+  {
+   "order": [
+    "Potency",
+    "Destruction",
+    "Decay",
+    "Judgement",
+    "Rage",
+    "Divinity"
+   ],
+   "burst11": 0.9778,
+   "burst16": 1.0,
+   "ttk11": 3.35,
+   "ttk16": 2.68,
+   "margin16": 0.1654,
+   "score": 1.0062
+  }
+ ],
+ "stats25": {
+  "max_hp": 2268,
+  "armor": 76,
+  "mr": 48,
+  "power": 254,
+  "haste": 30
+ },
+ "first_back": {
+  "buys": [
+   "Power",
+   "Time"
+  ],
+  "inventory": [
+   "Resilience",
+   "Power",
+   "Time"
+  ],
+  "cost": 800,
+  "farm_by_10": 80.0,
+  "level_by_10": 9.0,
+  "xp_by_10": 5060,
+  "vim_by_10": 3921,
+  "health_10": 1123,
+  "loop_part": 0.0048,
+  "duel8": -0.1563,
+  "score": -0.0757
+ },
+ "alt": {
+  "Faith": {
+   "sell": "Decay",
+   "order": [
+    "Potency",
+    "Destruction",
+    "Divinity",
+    "Judgement",
+    "Rage",
+    "Faith"
+   ],
+   "burst11": 1.0,
+   "burst16": 0.9025,
+   "ttk11": 2.85,
+   "ttk16": 3.83,
+   "margin16": -0.0386,
+   "score": 0.9173
+  },
+  "Stability": {
+   "sell": "Decay",
+   "order": [
+    "Potency",
+    "Destruction",
+    "Divinity",
+    "Judgement",
+    "Rage",
+    "Stability"
+   ],
+   "burst11": 1.0,
+   "burst16": 0.9025,
+   "ttk11": 2.85,
+   "ttk16": 3.83,
+   "margin16": -0.1115,
+   "score": 0.9173
+  }
+ }
+}

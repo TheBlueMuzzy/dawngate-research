@@ -354,6 +354,10 @@ class Engine:
             d -= self.fx.get("despair_aura", 0)
         else:
             d = 0.0
+        # Rage, Furious Assault: basics + abilities pierce 50% of the target's
+        # BONUS defences (item Armor/MR; only the duel enemy has any: bonus_armor/bonus_mr)
+        if self.fx.get("furious_assault") and tag in ("basic", "ability") and kind != "true":
+            d -= 0.5 * getattr(tgt, "bonus_armor" if kind == "phys" else "bonus_mr", 0.0)
         eff = max(0.0, d * (1 - st.pen_pct) - st.pen_flat) if kind != "true" else 0.0
         dmg = raw * 100.0 / (100.0 + eff)
         if not tgt.is_shaper:
