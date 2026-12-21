@@ -114,7 +114,8 @@ names |= set(DF["items"])
 # Basko's Alt final row, same as Freia's (Muzzy 2026-12-21: "it's a Sim section like you did for Freia")
 BD = json.load(open(os.path.join(ROOT, "results", "basko_defence.json"), encoding="utf-8"))
 sim_builds["basko"]["defence"] = [{"item": n, "sell": d["sell"], "when": d["when"], "need": NEED[n]}
-                                  for n, d in BD["items"].items()]
+                                  for n, d in BD["items"].items() if n == "Stability"]
+# Muzzy (2026-12-21): "momentum ends up being good, but yeah. i think alt is stability" -> Stability only.
 # (Stability was left out while it replaced Subjugation; since 2026-12-21 the swaps sell Finesse/Betrayal.)
 names |= set(BD["items"])
 for k in ("first_back", "core", "full"):
