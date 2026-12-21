@@ -1601,7 +1601,7 @@ class FreiaEngine(Engine):
                 # dashes her to the enemy shaper; 20 s cooldown. Used first,
                 # so W stays for damage. Range not in the data: knob.
                 if ("Impulse" in self.setup.get("items", []) and self.t >= self.charge_ready
-                        and g <= KNOBS["zealous_charge_range"]):
+                        and g <= self.setup.get("zealous_charge_range", KNOBS["zealous_charge_range"])):
                     self.close_gap()
                     self.charge_ready = self.t + 20.0
                     return True
