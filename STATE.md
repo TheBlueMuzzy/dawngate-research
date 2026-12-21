@@ -17,6 +17,12 @@
 - OpenDawngateServer repo: told Muzzy it helped only a little (no item/ability scripts inside); findings in the (earlier) section below.
 - Gotcha: a `npx vite preview` started as a background task survives TaskStop on Windows and holds Vite's one-preview-per-project lock -> smoke test fails. Stop it with `node ~/.claude/config/bmuz/scripts/stop-servers.mjs <port>` (now said in hook GE4).
 
+## (2026-12-21) Muzzy's first watched practice match (Petrus, This PC, Starter page)
+- How to read a match: Start-Client's built-in This PC server writes B:\Dawngate\logs\hosts\<match>\dgsim.log (every buy with gold + stats, first 200 damage hits) and, at the end, seatStats + matchTimeline (gold/xp/level per minute per seat) into B:\Dawngate\data\accounts.db (tables matches.timeline, match_seats.stats). The match_record setting in B:\Dawngate\v1.2\Start-Server.ini (now on) is NOT read by that server. Loadouts don't carry over from opendawngate.com.
+- Match 1: won, 32/3/5, 42 min, level 20. Buys (match clock): Resilience 0:08, first back 4:33 (1364 gold) Might + Life, Strife 7:06, Glory 11:08, Justice 15:29, Decay 18:41, Rampancy 26:37, Stability 28:51; later swapped Stability -> Faith (34:56), kept Rampancy. Muzzy: "this final build felt really strong"; Rampancy = Power 1.5% max HP (~68 Power at 4552 HP).
+- Damage taken 37,426: physical 25,794 (69%), magic 11,632 (31%); from shapers 24,906. Level gap (Muzzy flagged it): him vs enemy average +4 at 10:00 (10 vs 6.2), +6 at 20:00 (17 vs 11), +5.6 at 30:00 -> the "felt strong" is inflated by levels.
+- Open: run his build + MR swaps (Stability->Faith, Rampancy->Retribution/Faith) through the sim at equal levels.
+
 ## (earlier) Petrus = 3 build tabs (Armor Bruiser / Scaling / Burst), numbers done
 - Muzzy: "we need a few build tabs for Petrus. Armor Bruiser, Scaling, and Burst"; "i don't care about 'clears' after the first legendary ... just the FIRST clear"; still modifying (don't put live yet). Alt: Faith = MR item (roaming, shield ticks up), Stability = vs high CC; Subjugation strong (AR+MR+Haste) but needs an HP item; Adamance needs HP + good overall Armor; Defiance = HP item for the armor build.
 - Sim: Adamance Lockdown modelled (ASSUMED a new stack refreshes the 4 s; test in tests/test_buy_times.py); Power Lock -10% now also on magic damage. 72 tests pass.
