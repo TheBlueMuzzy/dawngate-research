@@ -5,7 +5,7 @@
   "Glory",
   "Justice",
   "Prosperity",
-  "Rebirth",
+  "Decay",
   "Subjugation"
  ],
  "base": {
@@ -30,13 +30,13 @@
     "Glory",
     "Justice",
     "Prosperity",
-    "Rebirth",
+    "Decay",
     "Faith"
    ],
    "core": 1.611,
-   "full": 1.4409,
-   "duel16": 0.1671,
-   "score": 1.5259
+   "full": 1.402,
+   "duel16": 0.0834,
+   "score": 1.5065
   },
   "Stability": {
    "sell": "Subjugation",
@@ -45,13 +45,13 @@
     "Glory",
     "Justice",
     "Prosperity",
-    "Rebirth",
+    "Decay",
     "Stability"
    ],
    "core": 1.611,
-   "full": 1.4593,
-   "duel16": 0.1334,
-   "score": 1.5352
+   "full": 1.4049,
+   "duel16": 0.0544,
+   "score": 1.508
   }
  },
  "first_back": {
@@ -73,5 +73,111 @@
   "loop_part": 0.015,
   "duel8": 0.235,
   "score": 0.125
+ },
+ "muzzy_decay": {
+  "note": "Muzzy 2026-12-21: decay is solid in the scaling build as well. % damage is always considered scaling",
+  "before": {
+   "order": [
+    "Strife",
+    "Glory",
+    "Justice",
+    "Prosperity",
+    "Rebirth",
+    "Subjugation"
+   ],
+   "core": 1.611,
+   "full": 1.5283,
+   "duel16": 0.2349,
+   "score": 1.5696
+  },
+  "swaps": [
+   {
+    "order": [
+     "Strife",
+     "Glory",
+     "Justice",
+     "Prosperity",
+     "Decay",
+     "Subjugation"
+    ],
+    "core": 1.611,
+    "full": 1.4999,
+    "duel16": 0.2118,
+    "score": 1.5554
+   },
+   {
+    "order": [
+     "Strife",
+     "Glory",
+     "Justice",
+     "Prosperity",
+     "Rebirth",
+     "Decay"
+    ],
+    "core": 1.611,
+    "full": 1.4984,
+    "duel16": 0.1947,
+    "score": 1.5547
+   },
+   {
+    "order": [
+     "Strife",
+     "Glory",
+     "Decay",
+     "Prosperity",
+     "Rebirth",
+     "Subjugation"
+    ],
+    "core": 1.4219,
+    "full": 1.523,
+    "duel16": 0.2779,
+    "score": 1.4724
+   }
+  ],
+  "alt": {
+   "Faith": {
+    "sell": "Subjugation",
+    "order": [
+     "Strife",
+     "Glory",
+     "Justice",
+     "Prosperity",
+     "Decay",
+     "Faith"
+    ],
+    "core": 1.611,
+    "full": 1.402,
+    "duel16": 0.0834,
+    "score": 1.5065
+   },
+   "Stability": {
+    "sell": "Subjugation",
+    "order": [
+     "Strife",
+     "Glory",
+     "Justice",
+     "Prosperity",
+     "Decay",
+     "Stability"
+    ],
+    "core": 1.611,
+    "full": 1.4049,
+    "duel16": 0.0544,
+    "score": 1.508
+   }
+  },
+  "stats25": {
+   "max_hp": 3743,
+   "armor": 206,
+   "mr": 108,
+   "power": 134,
+   "haste": 45
+  },
+  "duel": {
+   "ttk": 6.67,
+   "dps": 375,
+   "glory_dps": 44,
+   "glory_share": 0.119
+  }
  }
 }
