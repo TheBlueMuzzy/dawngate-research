@@ -4,108 +4,83 @@
   "Ambition",
   "Betrayal",
   "Finesse",
-  "Creation",
+  "Rebirth",
   "Subjugation"
  ],
- "full_score": 1.0385,
+ "full_score": 1.0104,
  "items": {
   "Equilibrium": {
    "when": "heavy physical damage (basic-attack carries): Armor 80, and its hits cut the enemy's attack speed 30%",
    "sell": "Subjugation",
-   "cost": -0.0295,
+   "cost": -0.0231,
    "swaps": [
     {
      "sell": "Finesse",
-     "score": 0.9284,
-     "duel16": 0.291,
-     "cost": -0.11009999999999998
+     "score": 0.9625,
+     "duel16": 0.3432,
+     "cost": -0.04789999999999994
     },
     {
-     "sell": "Creation",
+     "sell": "Rebirth",
      "score": 0.9839,
      "duel16": 0.4375,
-     "cost": -0.05459999999999998
+     "cost": -0.026499999999999968
     },
     {
      "sell": "Subjugation",
-     "score": 1.009,
-     "duel16": 0.4468,
-     "cost": -0.02950000000000008
+     "score": 0.9873,
+     "duel16": 0.3846,
+     "cost": -0.02310000000000001
     }
    ]
   },
   "Stability": {
    "when": "heavy magic damage or lots of stuns: Health, Magic Resist, shorter disables",
    "sell": "Subjugation",
-   "cost": -0.0481,
+   "cost": -0.0013,
    "swaps": [
     {
      "sell": "Finesse",
-     "score": 0.9032,
-     "duel16": 0.1957,
-     "cost": -0.13529999999999998
+     "score": 0.9779,
+     "duel16": 0.3212,
+     "cost": -0.03249999999999997
     },
     {
-     "sell": "Creation",
+     "sell": "Rebirth",
      "score": 0.9794,
      "duel16": 0.3855,
-     "cost": -0.05909999999999993
+     "cost": -0.030999999999999917
     },
     {
      "sell": "Subjugation",
-     "score": 0.9904,
-     "duel16": 0.355,
-     "cost": -0.04810000000000003
+     "score": 1.0091,
+     "duel16": 0.3645,
+     "cost": -0.0012999999999998568
     }
    ]
   },
   "Momentum": {
    "when": "lots of stuns and roots (high-CC teams): blocks one disable every 30 s, shorter disables",
-   "sell": "Creation",
-   "cost": -0.0743,
+   "sell": "Subjugation",
+   "cost": -0.0311,
    "swaps": [
     {
      "sell": "Finesse",
-     "score": 0.9,
-     "duel16": 0.2344,
-     "cost": -0.13849999999999996
+     "score": 0.9306,
+     "duel16": 0.2707,
+     "cost": -0.07979999999999998
     },
     {
-     "sell": "Creation",
+     "sell": "Rebirth",
      "score": 0.9642,
      "duel16": 0.4059,
-     "cost": -0.07430000000000003
+     "cost": -0.04620000000000002
     },
     {
      "sell": "Subjugation",
-     "score": 0.9597,
-     "duel16": 0.3467,
-     "cost": -0.07879999999999998
-    }
-   ]
-  },
-  "Rebirth": {
-   "when": "you keep getting burst down: heals 30% of max Health when you drop low (120 s)",
-   "sell": "Subjugation",
-   "cost": -0.0228,
-   "swaps": [
-    {
-     "sell": "Finesse",
-     "score": 1.0052,
+     "score": 0.9793,
      "duel16": 0.3709,
-     "cost": -0.033299999999999885
-    },
-    {
-     "sell": "Creation",
-     "score": 1.0104,
-     "duel16": 0.4277,
-     "cost": -0.028100000000000014
-    },
-    {
-     "sell": "Subjugation",
-     "score": 1.0157,
-     "duel16": 0.387,
-     "cost": -0.02279999999999993
+     "cost": -0.031100000000000017
     }
    ]
   }

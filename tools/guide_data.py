@@ -80,6 +80,8 @@ if os.path.exists(IB):
 # cycle his abilities better ... bruiser with cooldowns"; "update the basko page"). tools/basko_cooldown.py.
 BC = json.load(open(os.path.join(ROOT, "results", "basko_cooldown.json"), encoding="utf-8"))
 sim_builds["basko"] = {k: BC["pick"][k] for k in ("first_back", "core", "full")}
+# Muzzy (2026-12-21): Creation out, "another haste defense or haste health item in it's place" -> Rebirth
+sim_builds["basko"]["full"] = json.load(open(os.path.join(ROOT, "results", "basko_last_slot.json"), encoding="utf-8"))["pick"]
 for k in ("first_back", "core", "full"):
     names |= set(sim_builds["basko"][k])
 # Freia's Sim's pick = the on-hit / sustain build (Muzzy 2026-12-20)
@@ -111,6 +113,28 @@ sim_builds["basko"]["defence"] = [{"item": n, "sell": d["sell"], "when": d["when
 names |= set(BD["items"])
 for k in ("first_back", "core", "full"):
     names |= set(sim_builds["freia"][k])
+# First back = only pieces of the shaper's own core / full build (Muzzy 2026-12-21: "don't make me buy
+# things that don't build into the core or final build"). tools/first_back_in_build.py.
+FB = json.load(open(os.path.join(ROOT, "results", "first_back_in_build.json"), encoding="utf-8"))
+for sh in ("basko", "petrus", "salous"):
+    sim_builds[sh]["first_back"] = FB[sh]["best"]["buys"]
+    names |= set(FB[sh]["best"]["buys"])
+
+
+def _parts(n):
+    o = set()
+    for p in db[n]["builds_from"]:
+        o |= {p} | _parts(p)
+    return o
+
+
+# Guard: refuse to write the site if a Sim's-pick first-back item builds into nothing in that build.
+for sh, b in sim_builds.items():
+    used = set().union(*(_parts(n) for n in set(b["core"]) | set(b["full"])))
+    orphans = [n for n in b["first_back"] if n not in used]
+    if orphans:
+        raise SystemExit(f"{sh}: first back {orphans} builds into nothing in the core/full build "
+                         f"(Muzzy's rule). Re-run tools/first_back_in_build.py.")
 out["builds_sim"] = sim_builds
 
 

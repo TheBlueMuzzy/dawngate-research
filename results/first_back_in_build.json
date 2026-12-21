@@ -1,0 +1,407 @@
+{
+ "note": "First back = only pieces of the shaper's own core / full build (Muzzy\n2026-12-21: \"again, you built clarity, but nothing uses it in the final build.\ndon't make me buy things that don't build into the core or final build.\").\n\nFor each shaper whose Sim's pick comes from item_builds / basko_cooldown\n(Basko, Petrus, Salous), the first-back search (item_builds.first_back, same\njudges) is re-run with `allowed` = every item the site's core + full items are\nbuilt from. Freia's pick already passes. guide_data.py reads the result and\nrefuses to write the site if any first-back item builds into nothing.\n\n    python tools/first_back_in_build.py   -> results/first_back_in_build.json",
+ "basko": {
+  "allowed": [
+   "Abolition",
+   "Balance",
+   "Command",
+   "Desire",
+   "Discipline",
+   "Growth",
+   "Hunger",
+   "Life",
+   "Power",
+   "Resilience",
+   "Time",
+   "Will"
+  ],
+  "old": [
+   "Hunger",
+   "Clarity"
+  ],
+  "best": {
+   "buys": [
+    "Power",
+    "Command"
+   ],
+   "inventory": [
+    "Resilience",
+    "Command"
+   ],
+   "cost": 1200,
+   "farm_by_10": 72.7,
+   "level_by_10": 8.0,
+   "xp_by_10": 4592,
+   "vim_by_10": 3710,
+   "health_10": 1086,
+   "loop_part": 0.1089,
+   "duel8": 0.2633,
+   "score": 0.1861
+  },
+  "top5_any": [
+   {
+    "buys": [
+     "Power",
+     "Command"
+    ],
+    "inventory": [
+     "Resilience",
+     "Command"
+    ],
+    "cost": 1200,
+    "farm_by_10": 72.7,
+    "level_by_10": 8.0,
+    "xp_by_10": 4592,
+    "vim_by_10": 3710,
+    "health_10": 1086,
+    "loop_part": 0.1089,
+    "duel8": 0.2633,
+    "score": 0.1861
+   },
+   {
+    "buys": [
+     "Command"
+    ],
+    "inventory": [
+     "Resilience",
+     "Command"
+    ],
+    "cost": 1200,
+    "farm_by_10": 72.7,
+    "level_by_10": 8.0,
+    "xp_by_10": 4592,
+    "vim_by_10": 3710,
+    "health_10": 1086,
+    "loop_part": 0.1089,
+    "duel8": 0.2633,
+    "score": 0.1861
+   },
+   {
+    "buys": [
+     "Hunger",
+     "Desire"
+    ],
+    "inventory": [
+     "Resilience",
+     "Desire"
+    ],
+    "cost": 1200,
+    "farm_by_10": 65.0,
+    "level_by_10": 8.0,
+    "xp_by_10": 4289,
+    "vim_by_10": 3539,
+    "health_10": 1088,
+    "loop_part": 0.0684,
+    "duel8": 0.2446,
+    "score": 0.1565
+   },
+   {
+    "buys": [
+     "Desire"
+    ],
+    "inventory": [
+     "Resilience",
+     "Desire"
+    ],
+    "cost": 1200,
+    "farm_by_10": 65.0,
+    "level_by_10": 8.0,
+    "xp_by_10": 4289,
+    "vim_by_10": 3539,
+    "health_10": 1088,
+    "loop_part": 0.0684,
+    "duel8": 0.2446,
+    "score": 0.1565
+   },
+   {
+    "buys": [
+     "Power",
+     "Hunger"
+    ],
+    "inventory": [
+     "Resilience",
+     "Power",
+     "Hunger"
+    ],
+    "cost": 840,
+    "farm_by_10": 66.0,
+    "level_by_10": 8.0,
+    "xp_by_10": 4353,
+    "vim_by_10": 3566,
+    "health_10": 1088,
+    "loop_part": 0.0763,
+    "duel8": 0.2292,
+    "score": 0.1528
+   }
+  ]
+ },
+ "petrus": {
+  "allowed": [
+   "Aggression",
+   "Command",
+   "Energy",
+   "Life",
+   "Might",
+   "Power",
+   "Pride",
+   "Time",
+   "Vigor"
+  ],
+  "old": [
+   "Hunger",
+   "Might"
+  ],
+  "best": {
+   "buys": [
+    "Time",
+    "Might"
+   ],
+   "inventory": [
+    "Resilience",
+    "Time",
+    "Might"
+   ],
+   "cost": 1320,
+   "farm_by_10": 80.7,
+   "level_by_10": 9.0,
+   "xp_by_10": 5134,
+   "vim_by_10": 3956,
+   "health_10": 1423,
+   "loop_part": 0.0215,
+   "duel8": 0.2299,
+   "score": 0.1257
+  },
+  "top5_any": [
+   {
+    "buys": [
+     "Time",
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Time",
+     "Might"
+    ],
+    "cost": 1320,
+    "farm_by_10": 80.7,
+    "level_by_10": 9.0,
+    "xp_by_10": 5134,
+    "vim_by_10": 3956,
+    "health_10": 1423,
+    "loop_part": 0.0215,
+    "duel8": 0.2299,
+    "score": 0.1257
+   },
+   {
+    "buys": [
+     "Life",
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Life",
+     "Might"
+    ],
+    "cost": 1280,
+    "farm_by_10": 80.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 5060,
+    "vim_by_10": 3921,
+    "health_10": 1528,
+    "loop_part": 0.015,
+    "duel8": 0.235,
+    "score": 0.125
+   },
+   {
+    "buys": [
+     "Power",
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Might"
+    ],
+    "cost": 900,
+    "farm_by_10": 80.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 5060,
+    "vim_by_10": 3921,
+    "health_10": 1416,
+    "loop_part": 0.0122,
+    "duel8": 0.1694,
+    "score": 0.0908
+   },
+   {
+    "buys": [
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Might"
+    ],
+    "cost": 900,
+    "farm_by_10": 80.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 5060,
+    "vim_by_10": 3921,
+    "health_10": 1416,
+    "loop_part": 0.0122,
+    "duel8": 0.1694,
+    "score": 0.0908
+   },
+   {
+    "buys": [
+     "Power",
+     "Vigor"
+    ],
+    "inventory": [
+     "Resilience",
+     "Power",
+     "Vigor"
+    ],
+    "cost": 1280,
+    "farm_by_10": 80.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 5066,
+    "vim_by_10": 3923,
+    "health_10": 1482,
+    "loop_part": 0.0098,
+    "duel8": 0.0573,
+    "score": 0.0336
+   }
+  ]
+ },
+ "salous": {
+  "allowed": [
+   "Growth",
+   "Life",
+   "Might",
+   "Power",
+   "Pride",
+   "Vigor"
+  ],
+  "old": [
+   "Hunger",
+   "Might"
+  ],
+  "best": {
+   "buys": [
+    "Life",
+    "Might"
+   ],
+   "inventory": [
+    "Resilience",
+    "Life",
+    "Might"
+   ],
+   "cost": 1280,
+   "farm_by_10": 63.0,
+   "level_by_10": 8.0,
+   "xp_by_10": 4130,
+   "vim_by_10": 3488,
+   "health_10": 1458,
+   "loop_part": 0.062,
+   "duel8": 0.3426,
+   "score": 0.2023
+  },
+  "top5_any": [
+   {
+    "buys": [
+     "Life",
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Life",
+     "Might"
+    ],
+    "cost": 1280,
+    "farm_by_10": 63.0,
+    "level_by_10": 8.0,
+    "xp_by_10": 4130,
+    "vim_by_10": 3488,
+    "health_10": 1458,
+    "loop_part": 0.062,
+    "duel8": 0.3426,
+    "score": 0.2023
+   },
+   {
+    "buys": [
+     "Power",
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Might"
+    ],
+    "cost": 900,
+    "farm_by_10": 63.0,
+    "level_by_10": 8.0,
+    "xp_by_10": 4130,
+    "vim_by_10": 3488,
+    "health_10": 1357,
+    "loop_part": 0.0616,
+    "duel8": 0.2788,
+    "score": 0.1702
+   },
+   {
+    "buys": [
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Might"
+    ],
+    "cost": 900,
+    "farm_by_10": 63.0,
+    "level_by_10": 8.0,
+    "xp_by_10": 4130,
+    "vim_by_10": 3488,
+    "health_10": 1357,
+    "loop_part": 0.0616,
+    "duel8": 0.2788,
+    "score": 0.1702
+   },
+   {
+    "buys": [
+     "Power",
+     "Vigor"
+    ],
+    "inventory": [
+     "Resilience",
+     "Power",
+     "Vigor"
+    ],
+    "cost": 1280,
+    "farm_by_10": 61.0,
+    "level_by_10": 8.0,
+    "xp_by_10": 4202,
+    "vim_by_10": 3510,
+    "health_10": 1426,
+    "loop_part": 0.0672,
+    "duel8": 0.2725,
+    "score": 0.1698
+   },
+   {
+    "buys": [
+     "Life",
+     "Power"
+    ],
+    "inventory": [
+     "Resilience",
+     "Life",
+     "Power"
+    ],
+    "cost": 760,
+    "farm_by_10": 61.0,
+    "level_by_10": 8.0,
+    "xp_by_10": 4202,
+    "vim_by_10": 3510,
+    "health_10": 1162,
+    "loop_part": 0.0627,
+    "duel8": 0.1108,
+    "score": 0.0867
+   }
+  ]
+ }
+}

@@ -32,7 +32,8 @@ DEFENCE = {
 
 def main():
     BC = json.load(open(os.path.join(ib.RESULTS, "basko_cooldown.json"), encoding="utf-8"))["pick"]
-    full = BC["full"]
+    # full build = the cooldown build with Muzzy's last-slot swap (tools/basko_last_slot.py PICK)
+    full = json.load(open(os.path.join(ib.RESULTS, "basko_last_slot.json"), encoding="utf-8"))["pick"]
     core, rest = full[:3], full[3:]
     setup = dict(ib.setups()["basko"], max_order=BC["max_order"])   # = guide_data MAX_ORDER
     _, builds = ib.tl.suggested()
