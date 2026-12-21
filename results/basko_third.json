@@ -1,5 +1,5 @@
 {
- "note": "Basko: Equilibrium 3rd instead of Betrayal (Muzzy 2026-12-21: \"I think\nequilibrium 3rd feels better than Betrayal for surviveability.\"). Core\n(level 11) and full (level 16) judged like basko_cooldown (yardstick = the\ngame's suggested build). Writes the site's Basko core + full (PICK).\n\n    python tools/basko_third.py   -> results/basko_third.json",
+ "note": "Basko: Subjugation 3rd instead of Betrayal (Muzzy 2026-12-21: \"I think\nequilibrium 3rd feels better than Betrayal for surviveability.\" then \"sorry,\ni meant subjugation.\"). Subjugation is already in the full build, so this\nis a buy-order change: Subjugation 3rd, Betrayal moves to 6th (same 6 items;\nthe full judge ignores order). Equilibrium 3rd is also scored (first reading). Core\n(level 11) and full (level 16) judged like basko_cooldown (yardstick = the\ngame's suggested build). Writes the site's Basko core + full (PICK).\n\n    python tools/basko_third.py   -> results/basko_third.json",
  "core": {
   "betrayal": {
    "items": [
@@ -31,7 +31,22 @@
    "phase_score": 1.2061,
    "score": 0.6202
   },
-  "gap": -0.1419
+  "subjugation": {
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation"
+   ],
+   "clear_s": 117.7,
+   "hp_left": 1494.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 8.7667,
+   "gank_trade": 141.2333,
+   "duel": 0.1302,
+   "phase_score": 1.2066,
+   "score": 0.6684
+  },
+  "gap": -0.0937
  },
  "full": {
   "betrayal": {
@@ -70,21 +85,39 @@
    "phase_score": 1.5837,
    "score": 0.9418
   },
-  "gap": -0.0686
+  "subjugation": {
+   "items": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Finesse",
+    "Rebirth",
+    "Betrayal"
+   ],
+   "clear_s": 86.8667,
+   "hp_left": 2382.0,
+   "gank_dealt_pct": 100.0,
+   "gank_lost_pct": 2.5,
+   "gank_trade": 147.5,
+   "duel": 0.4277,
+   "phase_score": 1.5931,
+   "score": 1.0104
+  },
+  "gap": 0.0
  },
  "pick": {
   "core": [
    "Justice",
    "Ambition",
-   "Betrayal"
+   "Subjugation"
   ],
   "full": [
    "Justice",
    "Ambition",
-   "Betrayal",
-   "Finesse",
+   "Subjugation",
    "Rebirth",
-   "Subjugation"
+   "Finesse",
+   "Betrayal"
   ]
  }
 }

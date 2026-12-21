@@ -2,17 +2,17 @@
  "full": [
   "Justice",
   "Ambition",
-  "Betrayal",
-  "Finesse",
+  "Subjugation",
   "Rebirth",
-  "Subjugation"
+  "Finesse",
+  "Betrayal"
  ],
  "full_score": 1.0104,
  "items": {
   "Equilibrium": {
    "when": "heavy physical damage (basic-attack carries): Armor 80, and its hits cut the enemy's attack speed 30%",
-   "sell": "Subjugation",
-   "cost": -0.0231,
+   "sell": "Finesse",
+   "cost": -0.0479,
    "swaps": [
     {
      "sell": "Finesse",
@@ -21,23 +21,17 @@
      "cost": -0.04789999999999994
     },
     {
-     "sell": "Rebirth",
-     "score": 0.9839,
-     "duel16": 0.4375,
-     "cost": -0.026499999999999968
-    },
-    {
-     "sell": "Subjugation",
-     "score": 0.9873,
-     "duel16": 0.3846,
-     "cost": -0.02310000000000001
+     "sell": "Betrayal",
+     "score": 0.9418,
+     "duel16": 0.2999,
+     "cost": -0.0686
     }
    ]
   },
   "Stability": {
    "when": "heavy magic damage or lots of stuns: Health, Magic Resist, shorter disables",
-   "sell": "Subjugation",
-   "cost": -0.0013,
+   "sell": "Finesse",
+   "cost": -0.0325,
    "swaps": [
     {
      "sell": "Finesse",
@@ -46,23 +40,17 @@
      "cost": -0.03249999999999997
     },
     {
-     "sell": "Rebirth",
-     "score": 0.9794,
-     "duel16": 0.3855,
-     "cost": -0.030999999999999917
-    },
-    {
-     "sell": "Subjugation",
-     "score": 1.0091,
-     "duel16": 0.3645,
-     "cost": -0.0012999999999998568
+     "sell": "Betrayal",
+     "score": 0.9599,
+     "duel16": 0.28,
+     "cost": -0.05049999999999999
     }
    ]
   },
   "Momentum": {
    "when": "lots of stuns and roots (high-CC teams): blocks one disable every 30 s, shorter disables",
-   "sell": "Subjugation",
-   "cost": -0.0311,
+   "sell": "Betrayal",
+   "cost": -0.066,
    "swaps": [
     {
      "sell": "Finesse",
@@ -71,16 +59,10 @@
      "cost": -0.07979999999999998
     },
     {
-     "sell": "Rebirth",
-     "score": 0.9642,
-     "duel16": 0.4059,
-     "cost": -0.04620000000000002
-    },
-    {
-     "sell": "Subjugation",
-     "score": 0.9793,
-     "duel16": 0.3709,
-     "cost": -0.031100000000000017
+     "sell": "Betrayal",
+     "score": 0.9444,
+     "duel16": 0.3048,
+     "cost": -0.06599999999999995
     }
    ]
   }

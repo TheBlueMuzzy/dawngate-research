@@ -33,13 +33,16 @@ DEFENCE = {
 def main():
     BC = json.load(open(os.path.join(ib.RESULTS, "basko_cooldown.json"), encoding="utf-8"))["pick"]
     # full build = the cooldown build with Muzzy's last-slot swap (tools/basko_last_slot.py PICK)
-    full = json.load(open(os.path.join(ib.RESULTS, "basko_last_slot.json"), encoding="utf-8"))["pick"]
-    core, rest = full[:3], full[3:]
+    # then Muzzy's buy order (tools/basko_third.py: Subjugation 3rd, Betrayal 6th)
+    full = json.load(open(os.path.join(ib.RESULTS, "basko_third.json"), encoding="utf-8"))["pick"]["full"]
+    # Rebirth is never sold: it is the Health the defence items rely on (Muzzy 2026-12-21);
+    # the swaps sell a damage item (Finesse / Betrayal). Selling Rebirth scored at most .03 higher (a tie).
+    core, rest = full[:3], [x for x in full[3:] if x != "Rebirth"]
     setup = dict(ib.setups()["basko"], max_order=BC["max_order"])   # = guide_data MAX_ORDER
     _, builds = ib.tl.suggested()
     judge = ib.PhaseJudge(setup, "full", ib.make_checks(setup, KNOBS["duel_checks"][2], builds["basko"]["full"]))
     swap = {d: w for d, w in DEFENCE.items() if d not in full}
-    tries = [full] + [core + [d if x == out else x for x in rest] for d in swap for out in rest]
+    tries = [full] + [[d if x == out else x for x in full] for d in swap for out in rest]
     rows = judge.score(tries)
     base = rows[0]
     res = {"full": full, "full_score": base["score"], "items": {}}

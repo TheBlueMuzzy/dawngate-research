@@ -82,6 +82,9 @@ BC = json.load(open(os.path.join(ROOT, "results", "basko_cooldown.json"), encodi
 sim_builds["basko"] = {k: BC["pick"][k] for k in ("first_back", "core", "full")}
 # Muzzy (2026-12-21): Creation out, "another haste defense or haste health item in it's place" -> Rebirth
 sim_builds["basko"]["full"] = json.load(open(os.path.join(ROOT, "results", "basko_last_slot.json"), encoding="utf-8"))["pick"]
+# Muzzy (2026-12-21): Subjugation 3rd for survivability, Betrayal 6th (tools/basko_third.py; core .668 vs .762)
+_B3 = json.load(open(os.path.join(ROOT, "results", "basko_third.json"), encoding="utf-8"))["pick"]
+sim_builds["basko"]["core"], sim_builds["basko"]["full"] = _B3["core"], _B3["full"]
 for k in ("first_back", "core", "full"):
     names |= set(sim_builds["basko"][k])
 # Freia's Sim's pick = the on-hit / sustain build (Muzzy 2026-12-20)
@@ -107,9 +110,8 @@ names |= set(DF["items"])
 # Basko's Alt final row, same as Freia's (Muzzy 2026-12-21: "it's a Sim section like you did for Freia")
 BD = json.load(open(os.path.join(ROOT, "results", "basko_defence.json"), encoding="utf-8"))
 sim_builds["basko"]["defence"] = [{"item": n, "sell": d["sell"], "when": d["when"], "need": NEED[n]}
-                                  for n, d in BD["items"].items() if n != "Stability"]
-# Stability left out for Basko: it would replace Subjugation, which already has MORE MR (35 vs 30);
-# its only extra is shorter stuns, which Momentum covers too.
+                                  for n, d in BD["items"].items()]
+# (Stability was left out while it replaced Subjugation; since 2026-12-21 the swaps sell Finesse/Betrayal.)
 names |= set(BD["items"])
 for k in ("first_back", "core", "full"):
     names |= set(sim_builds["freia"][k])
