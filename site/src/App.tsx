@@ -12,6 +12,7 @@ type ShaperData = {
   stops: { id: string; x: number; y: number }[]
   camps: CampRun[]
 }
+type SimBuild = { first_back: string[]; core: string[]; full: string[]; defence?: { item: string; sell: string; when: string; need: string }[] }
 type Item = { cost: number; stats: Record<string, number>; from: string[]; passives: string[]; effects?: { name: string; kind: string; text: string }[] }
 const D = data as unknown as {
   image_size: [number, number]
@@ -20,7 +21,7 @@ const D = data as unknown as {
   items: Record<string, Item>
   builds: { start: { items: string[] }; shapers: Record<ShaperId, { core: string[]; offensive: string[]; defensive: string[] }> }
   passive_text?: Record<string, string>
-  builds_sim: Partial<Record<ShaperId, { first_back: string[]; core: string[]; full: string[]; defence?: { item: string; sell: string; when: string; need: string }[] }>>
+  builds_sim: Partial<Record<ShaperId, SimBuild & { tabs?: (SimBuild & { id: string; name: string; note: string })[] }>>
 }
 const SLOT_COL: Record<string, string> = { Q: '#e5484d', W: '#3e8ce0', E: '#46a758', R: '#d9b45a' }
 const LEVELS = 20
@@ -328,7 +329,13 @@ function Items({ sh }: { sh: ShaperId }) {
   useEffect(() => localStorage.setItem('itemView', view), [view])
   const [pick, setPick] = useState<'game' | 'sim'>(() => (localStorage.getItem('itemPick') as 'sim') || 'game')
   useEffect(() => localStorage.setItem('itemPick', pick), [pick])
-  const b = D.builds.shapers[sh], s = D.builds_sim?.[sh]
+  // Build tabs (Petrus, Muzzy 2026-12-21: "Armor Bruiser, Scaling, and Burst"): one Sim's pick per tab
+  const [tabId, setTabId] = useState<string>(() => localStorage.getItem('buildTab-' + sh) || '')
+  useEffect(() => { if (tabId) localStorage.setItem('buildTab-' + sh, tabId) }, [tabId, sh])
+  const b = D.builds.shapers[sh], s0 = D.builds_sim?.[sh]
+  const tabs = s0?.tabs
+  const tab = tabs ? (tabs.find(t => t.id === tabId) ?? tabs[0]) : undefined
+  const s = tab ?? s0
   const start: [string, number?][] = [...D.builds.start.items.map(n => [n] as [string]), ['Vitality Potion', 3]]
   const one = (l: string[]) => l.map(n => [n] as [string])
   const rows: [string, [string, number?][]][] = pick === 'sim' && s
@@ -347,6 +354,11 @@ function Items({ sh }: { sh: ShaperId }) {
           <button aria-pressed={view === 'simple'} onClick={() => setView('simple')}>Simple</button>
         </div>
       </div>
+      {pick === 'sim' && tabs && tab && (
+        <div className="seg buildtabs" role="group" aria-label="Build">
+          {tabs.map(t => <button key={t.id} aria-pressed={t.id === tab.id} onClick={() => setTabId(t.id)}>{t.name}</button>)}
+        </div>
+      )}
       <div className="steps">
         {rows.map(([t, l]) => (
           <div className="step" key={t}>
@@ -375,7 +387,8 @@ function Items({ sh }: { sh: ShaperId }) {
         )}
       </div>
       <p className="note">{pick === 'sim' && s
-        ? sh === 'freia'
+        ? tab ? tab.note
+        : sh === 'freia'
           ? "On-hit / Haste / sustain build: every item gives two of Haste, an on-hit effect or Lifedrain. Core = the first 3 items in buy order; full build = the core + the best 3 from Muzzy's list (Impulse, Zeal, Justice, Ruin, Finesse, Betrayal, Fate, Resonance)."
           : sh === 'basko'
           ? "Cooldown bruiser build: Haste items with Health, Armor or MR. Q is only empowered after W or E, so faster W and E = more empowered Qs (and Haste is his attack speed too). Justice gives +20% Haste after every ability; Conquest makes the next basic attack after an ability hit hard. Momentum last: by full build you engage and clean up, so it is about surviving the fight (shorter stuns, one blocked stun every 30 s), not clear speed. Order (Muzzy's): Subjugation for Haste + defences, then Rebirth so the defences have Health behind them. Command at the first back (Hunger doesn't fit yet: buy it next back toward Ambition)."

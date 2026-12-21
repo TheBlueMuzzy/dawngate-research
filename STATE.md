@@ -1,6 +1,10 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-21, latest): Petrus = 3 build tabs (Armor Bruiser / Scaling / Burst), numbers done, WAITING on Muzzy; site NOT changed
+## ▶ RESUME HERE (2026-12-21, latest): Petrus 3 build tabs LIVE (Muzzy "1a")
+- Site: Sim's pick on Petrus has a tab switch Armor Bruiser | Scaling | Burst (guide_data.py builds_sim.petrus.tabs[] with id/name/first_back/core/full/defence/note; App.tsx Items: tab state in localStorage buildTab-<shaper>, .buildtabs; top-level petrus fields = Armor tab). First-back guard checks every tab. Checked by screenshot desktop + 390 px phone (no sideways scroll).
+- Next: Muzzy plays the tabs and reports. Other shapers can get tabs the same way (add "tabs" to their builds_sim entry).
+
+## (earlier) Petrus = 3 build tabs (Armor Bruiser / Scaling / Burst), numbers done
 - Muzzy: "we need a few build tabs for Petrus. Armor Bruiser, Scaling, and Burst"; "i don't care about 'clears' after the first legendary ... just the FIRST clear"; still modifying (don't put live yet). Alt: Faith = MR item (roaming, shield ticks up), Stability = vs high CC; Subjugation strong (AR+MR+Haste) but needs an HP item; Adamance needs HP + good overall Armor; Defiance = HP item for the armor build.
 - Sim: Adamance Lockdown modelled (ASSUMED a new stack refreshes the 4 s; test in tests/test_buy_times.py); Power Lock -10% now also on magic damage. 72 tests pass.
 - tools/petrus_tabs.py (judge after first back = gank + duel only, weights clear 0 / hp 0) -> results/petrus_tabs.json/.log; tools/petrus_tabs_detail.py -> results/petrus_tabs_detail.json/.log (stats at 25:00, kill time, alt swaps).

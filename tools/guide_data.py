@@ -135,6 +135,48 @@ for sh in ("basko", "petrus", "salous"):
     names |= set(sim_builds[sh]["first_back"])
 sim_builds["basko"]["first_back"] = _HB["first_back"]   # Muzzy: Command (Hunger doesn't fit: 249 vim left)
 
+# Petrus: three build tabs (Muzzy 2026-12-21: "I think we need a few build tabs for Petrus. Armor Bruiser,
+# Scaling, and Burst"; put live "1a"). Sources: tools/petrus_tabs.py + petrus_tabs_detail.py (Armor),
+# petrus_round3.py + petrus_scaling_alt.py (Scaling = Glory tank: "glory fits a tanky build best"),
+# petrus_burst.py (Burst: "high dmg output on hit with my Q and items that reduce their resistances").
+# Alt final, Muzzy: "faith is generally good for a roaming shaper because it gives the shield time to tick up.
+# stability is the option against high CC enemy teams."
+_R = lambda f: json.load(open(os.path.join(ROOT, "results", f), encoding="utf-8"))  # noqa: E731
+_PT, _PD, _PS, _PB = _R("petrus_tabs.json"), _R("petrus_tabs_detail.json"), _R("petrus_scaling_alt.json"), _R("petrus_burst.json")
+_INV = lambda fb: [n for n in fb["inventory"] if n != "Resilience"]  # noqa: E731
+_ALT = {"Faith": ("If you need MR (Magic Resist)",
+                  "heavy magic damage, or roaming: Magic Resist 50, Health 325, and a magic shield that builds while you roam"),
+        "Stability": ("If you face lots of CC (stuns, roots)",
+                      "30% shorter stuns and a speed burst after each one; Magic Resist 30, Health 300, Haste 20")}
+
+
+def _alt(sells):
+    return [{"item": a, "sell": s, "need": _ALT[a][0], "when": _ALT[a][1]} for a, s in sells.items()]
+
+
+_tabs = [
+    {"id": "armor", "name": "Armor Bruiser", "first_back": _INV(_PT["tabs"]["armor"]["first_back"]),
+     "full": _PD["armor"]["order"], "defence": _alt({a: v["sell"] for a, v in _PD["armor"]["alt"].items()}),
+     "note": "Armor bruiser: Adamance and Defiance with Decay, Justice and Ambition first. Adamance comes 4th: "
+             "it is better once you have more Armor (bought 1st-3rd it scored lower). Lockdown (Adamance) slows "
+             "everyone near you after 5 physical hits. Health 3118, Armor 216 at 25:00."},
+    {"id": "scaling", "name": "Scaling", "first_back": _INV(_PS["first_back"]),
+     "full": _PS["order"], "defence": _alt({a: v["sell"] for a, v in _PS["alt"].items()}),
+     "note": "Glory tank: Strife and Prosperity early so they charge up (Prosperity: +1 stack a minute, full after "
+             "10 minutes). Glory burns everyone near you (about 40 damage a second per enemy at 25:00), so stay "
+             "on them: Haste 80 keeps your jump stun coming back. Most Health (3907) and the best 1v1 survival; "
+             "slowest kill."},
+    {"id": "burst", "name": "Burst", "first_back": _INV(_PB["first_back"]),
+     "full": _PB["pick"]["order"], "defence": _alt({a: v["sell"] for a, v in _PB["alt"].items()}),
+     "note": "Nuke: Potency's lightning on your Q, then Armor cut by Destruction, Judgement and Rage so the combo "
+             "hits harder. Kills a level-16 enemy in about 2.7 s (combo + 2-3 basic attacks). Power 254 but only "
+             "2268 Health: get in, kill, get out."},
+]
+for t in _tabs:
+    t["core"] = t["full"][:3]
+    names |= set(t["first_back"]) | set(t["full"]) | {d["item"] for d in t["defence"]}
+sim_builds["petrus"] = dict({k: _tabs[0][k] for k in ("first_back", "core", "full", "defence")}, tabs=_tabs)
+
 
 def _parts(n):
     o = set()
@@ -144,12 +186,13 @@ def _parts(n):
 
 
 # Guard: refuse to write the site if a Sim's-pick first-back item builds into nothing in that build.
-for sh, b in sim_builds.items():
-    used = set().union(*(_parts(n) for n in set(b["core"]) | set(b["full"])))
-    orphans = [n for n in b["first_back"] if n not in used]
-    if orphans:
-        raise SystemExit(f"{sh}: first back {orphans} builds into nothing in the core/full build "
-                         f"(Muzzy's rule). Re-run tools/first_back_in_build.py.")
+for sh, b0 in sim_builds.items():
+    for b in [b0] + b0.get("tabs", []):
+        used = set().union(*(_parts(n) for n in set(b["core"]) | set(b["full"])))
+        orphans = [n for n in b["first_back"] if n not in used]
+        if orphans:
+            raise SystemExit(f"{sh} {b.get('name', '')}: first back {orphans} builds into nothing in the core/full "
+                             f"build (Muzzy's rule). Re-run tools/first_back_in_build.py.")
 out["builds_sim"] = sim_builds
 # Passive stones' in-game text, shown next to the loadout picture (Muzzy 2026-12-21: "the passive stones in
 # the Loadout have an ability. that ability should be present in the empty space next to the loadout image")
