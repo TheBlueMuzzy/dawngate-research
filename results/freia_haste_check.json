@@ -1,0 +1,97 @@
+[
+ {
+  "name": "sim's best (strict pool)",
+  "items": [
+   "Ambition",
+   "Voracity",
+   "Creation",
+   "Betrayal",
+   "Finesse",
+   "Ruin"
+  ],
+  "Haste": 140,
+  "Lifedrain": 20,
+  "Power": 160,
+  "Health": 300,
+  "attacks_per_s_16": 2.36,
+  "score": 0.5766,
+  "phase": 0.8925,
+  "duel16": 0.2608
+ },
+ {
+  "name": "traditional (game)",
+  "items": [
+   "Adamance",
+   "Ambition",
+   "Ruin",
+   "Betrayal",
+   "Finesse",
+   "Rebirth"
+  ],
+  "Haste": 145,
+  "Lifedrain": 10,
+  "Power": 145,
+  "Health": 400,
+  "attacks_per_s_16": 2.41,
+  "score": 0.4911,
+  "phase": 0.9118,
+  "duel16": 0.0704
+ },
+ {
+  "name": "Haste + sustain",
+  "items": [
+   "Ambition",
+   "Voracity",
+   "Creation",
+   "Fate",
+   "Resonance",
+   "Zeal"
+  ],
+  "Haste": 190,
+  "Lifedrain": 20,
+  "Power": 75,
+  "Health": 700,
+  "attacks_per_s_16": 2.85,
+  "score": 0.3512,
+  "phase": 0.9834,
+  "duel16": -0.2811
+ },
+ {
+  "name": "Haste + sustain, keep Finesse",
+  "items": [
+   "Ambition",
+   "Voracity",
+   "Creation",
+   "Fate",
+   "Resonance",
+   "Finesse"
+  ],
+  "Haste": 180,
+  "Lifedrain": 20,
+  "Power": 105,
+  "Health": 500,
+  "attacks_per_s_16": 2.75,
+  "score": 0.5067,
+  "phase": 0.9547,
+  "duel16": 0.0588
+ },
+ {
+  "name": "most Haste",
+  "items": [
+   "Fate",
+   "Resonance",
+   "Zeal",
+   "Insight",
+   "Ruin",
+   "Ambition"
+  ],
+  "Haste": 230,
+  "Lifedrain": 10,
+  "Power": 50,
+  "Health": 400,
+  "attacks_per_s_16": 3.24,
+  "score": 0.0753,
+  "phase": 0.9243,
+  "duel16": -0.7737
+ }
+]

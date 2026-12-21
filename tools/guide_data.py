@@ -71,6 +71,12 @@ if os.path.exists(IB):
             names |= set(sim_builds[sh][k])
 # Freia's Sim's pick = the on-hit / sustain build (Muzzy 2026-12-20)
 sim_builds["freia"] = {k: FR["pick"][k] for k in ("first_back", "core", "full")}
+# Full build: Muzzy wants her "fulllll onhit/haste/sustain ... attack crazy fast" (2026-12-20).
+# The search's best (Haste 140) is no faster than the game's; tools/freia_haste_check.py shows the
+# fastest build that still ties the game's build: 180 Haste, same core, then Fate, Resonance, Finesse.
+FAST = "Haste + sustain, keep Finesse"
+HC = json.load(open(os.path.join(ROOT, "results", "freia_haste_check.json"), encoding="utf-8"))
+sim_builds["freia"]["full"] = next(r["items"] for r in HC if r["name"] == FAST)
 for k in ("first_back", "core", "full"):
     names |= set(sim_builds["freia"][k])
 out["builds_sim"] = sim_builds
@@ -86,7 +92,11 @@ def with_parts(n):
 names = {m for n in names for m in with_parts(n)}
 out["items"] = {n: {"cost": db[n]["cost_total"], "stats": db[n]["stats"],
                     "from": db[n]["builds_from"],
-                    "passives": [p["name"] for p in db[n].get("passives", [])]} for n in sorted(names)}
+                    "passives": [p["name"] for p in db[n].get("passives", [])],
+                    # full text for the hover pop-up (Muzzy 2026-12-20)
+                    "effects": [{"name": p["name"], "kind": p.get("type", ""), "text": p["text"]}
+                                for p in db[n].get("passives", []) + db[n].get("actives", [])]}
+                for n in sorted(names)}
 out["builds"] = S
 abil = {}
 for f in ("shapers_A-K.json", "shapers_L-Z.json"):

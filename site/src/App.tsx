@@ -12,7 +12,7 @@ type ShaperData = {
   stops: { id: string; x: number; y: number }[]
   camps: CampRun[]
 }
-type Item = { cost: number; stats: Record<string, number>; from: string[]; passives: string[] }
+type Item = { cost: number; stats: Record<string, number>; from: string[]; passives: string[]; effects?: { name: string; kind: string; text: string }[] }
 const D = data as unknown as {
   image_size: [number, number]
   camps: { id: string; x: number; y: number; name: string }[]
@@ -275,9 +275,16 @@ const lineage = (n: string): string[] => { const f = D.items[n]?.from?.[0]; retu
 function ItemTile({ n, count }: { n: string; count?: number }) {
   const it = D.items[n]
   return (
-    <div className="item" title={[n, statLine(n), it?.passives.join(', ')].filter(Boolean).join('\n')}>
+    // hover (or tab to) an item: the same pop-up as the ability icons, with the item's full text
+    <div className="item tipwrap" tabIndex={0}>
       <span className="iwrap"><Icon src={itemImg(n)} label={n} size={48} />{count && <em>{count}×</em>}</span>
       <div><b>{n}</b><span className="cost">{it ? it.cost * (count ?? 1) : ''} vim</span><small>{statLine(n)}</small></div>
+      <span className="tip wide" role="tooltip">
+        <b>{n}</b>
+        <span className="cd">{it?.cost} vim{it?.from.length ? ' · from ' + it.from.join(' + ') : ''}</span>
+        <span className="txt">{statLine(n)}</span>
+        {it?.effects?.map(e => <span key={e.name} className="txt"><em className="eff">{e.name}{e.kind === 'use' ? ' (use)' : ''}:</em> {e.text}</span>)}
+      </span>
     </div>
   )
 }
@@ -329,7 +336,9 @@ function Items({ sh }: { sh: ShaperId }) {
         ))}
       </div>
       <p className="note">{pick === 'sim' && s
-        ? "The sim's best items after the first clear on this page and route (not yet tried in a game). Core = the first 3 items in buy order; full build = the best 6."
+        ? sh === 'freia'
+          ? "On-hit / Haste / sustain build: every item gives two of Haste, an on-hit effect or Lifedrain. Core = the sim's best 3 in buy order; full build = the fastest-attacking 6 that still match the game's build in a fight (not yet tried in a game)."
+          : "The sim's best items after the first clear on this page and route (not yet tried in a game). Core = the first 3 items in buy order; full build = the best 6."
         : "The game's own suggested build for this shaper."}</p>
     </div>
   )

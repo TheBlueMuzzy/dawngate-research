@@ -63,14 +63,16 @@ export const PAGES: Record<string, Page> = {
     ],
     sparks: 'PPPP PPPP APPA PPPP',
   },
-  // Muzzy's Duelist page (his screenshot 2026-12-20), Freia. Sockets are not one per cell here,
+  // Muzzy's Duelist page (his screenshots 2026-12-20), Freia: Duelist + 3 triangles. Sockets are not one per cell here,
   // so every spark has its own spot (measured from the screenshot).
   duelist: {
     name: 'Duelist page', passive: 'Duelist', tot: ['Power 10.3'],
     stones: [
       st('Duelist', [[0, 0], [4, 0], [4, 4], [2, 4], [2, 2]], 'passive'),
       st('Power', [[0, 0], [2, 2], [0, 2]], 'Power'),
-      st('Power', [[0, 2], [2, 2], [2, 4], [0, 4]], 'Power'),
+      // bottom-left 2x2 = two big triangles, split from its bottom-left corner up to the centre (Muzzy)
+      st('Power', [[0, 2], [2, 2], [0, 4]], 'Power'),
+      st('Power', [[2, 2], [2, 4], [0, 4]], 'Power'),
     ],
     sparks: 'PPP. P.PP PPP. PPPP',
     spot: {

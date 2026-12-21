@@ -24,21 +24,21 @@
     1st legendary best      Ambition                                 score +0.492 (phase 0.735, duel11 +0.249) clear 132.9 s, Health 1340
     1st legendary suggested Adamance                                 score +0.335 (phase 0.669, duel11 +0.000) clear 142.3 s, Health 1299
     -> different (gap +0.158)
-    core (2)      best      Rebirth > Vengeance                      score +0.588 (phase 1.015, duel11 +0.160) clear 114.9 s, Health 2140
+    core (2)      best      Ambition > Voracity                      score +0.555 (phase 0.839, duel11 +0.270) clear 112.4 s, Health 1313
     core (2)      suggested Adamance > Ambition                      score +0.425 (phase 0.804, duel11 +0.046) clear 119.0 s, Health 1340
-    -> different (gap +0.163)
-    core (3)      best      Rebirth > Vengeance > Ambition           score +0.665 (phase 1.086, duel11 +0.245) clear 99.7 s, Health 2060
+    -> different (gap +0.130)
+    core (3)      best      Ambition > Voracity > Creation           score +0.633 (phase 0.965, duel11 +0.301) clear 105.7 s, Health 1560
     core (3)      suggested Adamance > Ambition > Ruin               score +0.461 (phase 0.889, duel11 +0.032) clear 99.2 s, Health 1260
-    -> different (gap +0.205)
-    full best      Rebirth > Vengeance > Ambition > Creation > Betrayal > Voracity score +0.674 (phase 1.020, duel16 +0.327)
+    -> different (gap +0.172)
+    full best      Ambition > Voracity > Creation > Betrayal > Finesse > Ruin   score +0.577 (phase 0.892, duel16 +0.261)
     full suggested Adamance > Ambition > Ruin > Betrayal > Finesse > Rebirth    score +0.491 (phase 0.912, duel16 +0.070)
-    -> different (gap +0.183); each item adds {'Rebirth': 0.2752, 'Vengeance': 0.2026, 'Ambition': 0.2529, 'Creation': 0.2318, 'Betrayal': 0.2419, 'Voracity': 0.2077}
+    -> different (gap +0.086); each item adds {'Ambition': 0.3947, 'Voracity': 0.2518, 'Creation': 0.2341, 'Betrayal': 0.2003, 'Finesse': 0.1804, 'Ruin': 0.1695}
 
 === 4. page again, with the sim's sustain build in the duels
-   warden     e+mid 0.279  early 0.430  mid8 +0.128  late +0.059  clear 201s  Health left 878
-   duelist    e+mid 0.279  early 0.423  mid8 +0.136  late +0.135  clear 176s  Health left 725
-   ravager    e+mid 0.261  early 0.399  mid8 +0.122  late +0.093  clear 198s  Health left 837
-   adventurer e+mid 0.252  early 0.405  mid8 +0.098  late +0.063  clear 196s  Health left 854
-  -> warden (step 2 said duelist)
+   duelist    e+mid 0.347  early 0.423  mid8 +0.271  late +0.170  clear 176s  Health left 725
+   warden     e+mid 0.309  early 0.430  mid8 +0.188  late +0.106  clear 201s  Health left 878
+   ravager    e+mid 0.296  early 0.399  mid8 +0.192  late +0.059  clear 198s  Health left 837
+   adventurer e+mid 0.273  early 0.405  mid8 +0.140  late +0.027  clear 196s  Health left 854
+  -> best duelist (step 2 said duelist); pick duelist
 
 runtime 28 s

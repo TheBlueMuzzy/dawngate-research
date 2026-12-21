@@ -56,12 +56,28 @@ TOP_ORDERS = 5
 CHOSEN_ORDER = "QEWQQ"
 START_CAMPS = ("buff-fish-s", "buff-fungus-sw")   # green or blue buff first (Muzzy 2026-12-20)
 
-# The legendaries Freia may buy. Each one has an on-hit effect (her basic
-# attacks do something extra), Lifedrain, or Haste + Health regen (Haste =
-# attack speed here). Left out on purpose: pure Power items (burst), items
-# whose extra comes from abilities (Conquest's Aftermath, Decay's Spirit Burn,
-# Justice), and team auras with no self-sustain (Harmony).
+# The legendaries Freia may buy. Run 2 (Muzzy, 2026-12-20: "go fulllll
+# onhit/haste/sustain, so that she attack crazy fast and heal through
+# damage"): every item must give at least TWO of
+#   Haste (= attack speed), an on-hit effect, healing from her hits (Lifedrain).
+# Run 1's looser pool (any one of them, or Haste + Regen) is kept below as
+# OLD_POOL; it picked Vengeance, Rebirth, Creation (tanky / regen).
+# Creation stays: Haste + "+30% Lifedrain" (Vital Blessing).
 POOL = {
+    "Ruin": "Haste 35 + on-hit Giant Killer (+% max Health)",
+    "Finesse": "Haste 30 + on-hit Exploit Weakness (+20, up to +25% damage)",
+    "Fate": "Haste 50 + on-hit Collateral Damage (shrapnel to 3 nearby)",
+    "Zeal": "Haste 40 + on-hit Fast Forward (cooldowns -0.5 s a hit)",
+    "Furor": "Haste 30 + on-hit Windstrike (25% extra half hit)",
+    "Insight": "Haste 35 + on-hit Puncture (+10% true)",
+    "Resonance": "Haste 45 + on-hit Static Discharge (arcs)",
+    "Betrayal": "Haste 20 + on-hit Contempt (+40 magic)",
+    "Duress": "Haste 35 + on-hit Netherbind (shapers only, not simulated)",
+    "Ambition": "Haste 25 + Lifedrain 10% (+ more when hurt)",
+    "Voracity": "on-hit Rising Hunger (Power + Lifedrain) + Lifedrain 10%",
+    "Creation": "Haste 30 + Vital Blessing (+30% Lifedrain and healing)",
+}
+OLD_POOL = {
     # on-hit
     "Ruin": "on-hit: Giant Killer (+% max Health), Haste 35",
     "Finesse": "on-hit: Exploit Weakness (+20, up to +25% damage), Haste 30",
