@@ -1,7 +1,7 @@
 # STATE — Dawngate research
 
 ## ▶ RESUME HERE (2026-12-21, end of session): Basko's Sim's pick = Muzzy's cooldown-engager build, LIVE; nothing in flight
-- Live now (https://thebluemuzzy.github.io/dawngate-research/#basko, Sim's pick): first back Command; core Justice > Ambition > Subjugation; full + Rebirth > Conquest > Momentum; Alt final only Momentum > Stability (MR); max Q > W > E. Source: results/basko_his_build.json "pick" (tools/basko_his_build.py) + results/basko_defence.json; guide_data.py.
+- Live now (https://thebluemuzzy.github.io/dawngate-research/#basko, Sim's pick): first back Command; core Justice > Ambition > Subjugation; full + Rebirth > Conquest > Momentum; Alt final: Conquest > Faith (MR), Momentum > Glory (AR) (Muzzy: "stability is out ... if I need more tankiness, we remove conquest and put in something with HIGH MR and HP. if i need more armor, i should swap out momentum with some HIGH ARMOR and HP item"; tools/basko_alt.py: MR items tie, Faith = most MR + HP; AR: Glory = most Armor + HP, Vengeance .995 vs Glory .935 told once, Prosperity only 20 Armor); max Q > W > E. Source: results/basko_his_build.json "pick" + results/basko_alt.json; guide_data.py.
 - Petrus / Salous first backs changed too (Time + Might, Life + Might) by the "builds into the build" rule below.
 - Next: Muzzy plays the build and reports; or the next shaper. Open nothing. Every site change: `python tools/guide_data.py`, smoke pass (own command, NOT in the same line as git push: the push guard reads the whole line), push = deploy.
 - History of this session's rounds, oldest last below. Site details: MAX_ORDER basko = QWE; own note under the build in App.tsx.

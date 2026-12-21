@@ -112,12 +112,18 @@ sim_builds["freia"]["defence"] = [{"item": n, "sell": d["sell"], "when": d["when
                                   for n, d in DF["items"].items()]
 names |= set(DF["items"])
 # Basko's Alt final row, same as Freia's (Muzzy 2026-12-21: "it's a Sim section like you did for Freia")
-BD = json.load(open(os.path.join(ROOT, "results", "basko_defence.json"), encoding="utf-8"))
-sim_builds["basko"]["defence"] = [{"item": n, "sell": d["sell"], "when": d["when"], "need": NEED[n]}
-                                  for n, d in BD["items"].items() if n == "Stability"]
-# Muzzy (2026-12-21): "momentum ends up being good, but yeah. i think alt is stability" -> Stability only.
-# (Stability was left out while it replaced Subjugation; since 2026-12-21 the swaps sell Finesse/Betrayal.)
-names |= set(BD["items"])
+# Muzzy (2026-12-21): "i think stability is out honestly. i think if I need more tankiness, we remove conquest
+# and put in something with HIGH MR and HP. if i need more armor, i should swap out momentum with some HIGH
+# ARMOR and HP item." tools/basko_alt.py scored every Health + MR / Health + Armor legendary:
+#   MR (sell Conquest): Faith .867, Retribution .866, Oppression .883 (tie) -> Faith, the most MR + Health.
+#   AR (sell Momentum): Prosperity 1.026 (only 20 Armor; its lead is farming), Vengeance .995 (30 Armor + Power),
+#   Glory .935 -> Glory, the most Armor + Health, as asked (Vengeance's edge is damage, not tankiness).
+BD = json.load(open(os.path.join(ROOT, "results", "basko_alt.json"), encoding="utf-8"))["kinds"]
+ALT_PICK = {"MR": ("Faith", "heavy magic damage: Magic Resist 50, Health 325"),
+            "AR": ("Glory", "heavy physical damage: Armor 40, Health 400, and it burns nearby enemies")}
+sim_builds["basko"]["defence"] = [{"item": ALT_PICK[k][0], "sell": BD[k]["sell"], "when": ALT_PICK[k][1],
+                                   "need": BD[k]["need"]} for k in ("MR", "AR")]
+names |= {"Faith", "Glory"}
 for k in ("first_back", "core", "full"):
     names |= set(sim_builds["freia"][k])
 # First back = only pieces of the shaper's own core / full build (Muzzy 2026-12-21: "don't make me buy
