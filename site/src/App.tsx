@@ -19,6 +19,7 @@ const D = data as unknown as {
   shapers: Record<ShaperId, ShaperData>
   items: Record<string, Item>
   builds: { start: { items: string[] }; shapers: Record<ShaperId, { core: string[]; offensive: string[]; defensive: string[] }> }
+  passive_text?: Record<string, string>
   builds_sim: Partial<Record<ShaperId, { first_back: string[]; core: string[]; full: string[]; defence?: { item: string; sell: string; when: string; need: string }[] }>>
 }
 const SLOT_COL: Record<string, string> = { Q: '#e5484d', W: '#3e8ce0', E: '#46a758', R: '#d9b45a' }
@@ -256,6 +257,10 @@ function Loadout({ sh }: { sh: ShaperId }) {
         <Board k={PICK[sh]} />
         <div>
           <h3>{P.passive}</h3>
+          {/* the passive stone's ability, as the game's tooltip words it (Muzzy 2026-12-21) */}
+          {D.passive_text?.[P.passive] && (
+            <p className="ptxt"><em className="kind">Unique Passive</em> - <em className="eff">{P.passive}</em>: {tint(D.passive_text[P.passive])}</p>
+          )}
           <div className="tot">{P.tot.map(t => <span key={t}>{tint(t)}</span>)}</div>
         </div>
       </div>

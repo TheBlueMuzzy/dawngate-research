@@ -1,0 +1,59 @@
+{
+ "note": "Basko: is the Warden page still the pick with his cooldown-engager items?\n(Muzzy 2026-12-21: \"did you run the numbers on this?\" about the loadout card.)\nThe page was chosen with the game's suggested items. Same test as the 3\nLoadouts / freia_pipeline.page_pick: early (first clear + gank, items don't\nmatter yet) + mid (level-8 duel), equal weight; late (level 11 + 16 duels)\nreported too. Builds = the site's Basko Sim's pick (results/basko_his_build.json).\n\n    python tools/basko_page_check.py   -> results/basko_page_check.json",
+ "builds": {
+  "start": [
+   "Resilience"
+  ],
+  "mid": [
+   "Resilience",
+   "Command"
+  ],
+  "core": [
+   "Justice",
+   "Ambition",
+   "Subjugation"
+  ],
+  "full": [
+   "Justice",
+   "Ambition",
+   "Subjugation",
+   "Rebirth",
+   "Conquest",
+   "Momentum"
+  ]
+ },
+ "rows": [
+  {
+   "page": "his built Warden page",
+   "passive": "warden",
+   "early": 0.4235,
+   "mid8": 0.2056,
+   "late": 0.1396,
+   "early_mid": 0.3146
+  },
+  {
+   "page": "his built Ravager page",
+   "passive": "ravager",
+   "early": 0.3993,
+   "mid8": 0.1722,
+   "late": 0.1718,
+   "early_mid": 0.2857
+  },
+  {
+   "page": "his Duelist page (all Power)",
+   "passive": "duelist",
+   "early": 0.2987,
+   "mid8": 0.2315,
+   "late": 0.1742,
+   "early_mid": 0.2651
+  },
+  {
+   "page": "his built Adventurer page (Power sparks)",
+   "passive": "adventurer",
+   "early": 0.3916,
+   "mid8": 0.1284,
+   "late": 0.1275,
+   "early_mid": 0.26
+  }
+ ]
+}

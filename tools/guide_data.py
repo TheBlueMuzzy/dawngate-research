@@ -151,6 +151,12 @@ for sh, b in sim_builds.items():
         raise SystemExit(f"{sh}: first back {orphans} builds into nothing in the core/full build "
                          f"(Muzzy's rule). Re-run tools/first_back_in_build.py.")
 out["builds_sim"] = sim_builds
+# Passive stones' in-game text, shown next to the loadout picture (Muzzy 2026-12-21: "the passive stones in
+# the Loadout have an ability. that ability should be present in the empty space next to the loadout image")
+out["passive_text"] = {s["passive"]["label"].split(" - ")[-1]: s["passive"]["text_final"]
+                       for s in json.load(open(os.path.join(ROOT, "data", "spirit_stones.json"),
+                                               encoding="utf-8"))["spirit_stones"]
+                       if s.get("category") == "Passive" and s.get("passive")}
 
 
 def with_parts(n):
