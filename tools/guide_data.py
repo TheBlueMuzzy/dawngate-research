@@ -34,7 +34,9 @@ routes["freia"], orders["freia"] = FR["pick"]["route"], FR["pick"]["order"]
 # Which ability to max after level 5. Freia: Q > W > E (Muzzy 2026-12-21: "her dash is so much more
 # important to reduce CD"); the sim calls Q>E>W vs Q>W>E a tie (tools/freia_max_order.py: .742 vs .734).
 # Others: basko.ranks_at's default (most points at level 5 first, untested).
-MAX_ORDER = {"freia": "QWE"}
+# Basko: Q > W > E with the cooldown build (tools/basko_cooldown.py: QWE .894 = WQE .893 = QEW .882, a tie;
+# maxing W 2nd makes W and E both 5.3 s at level 16, the steadiest weave for the empowered Q).
+MAX_ORDER = {"freia": "QWE", "basko": "QWE"}
 out ={"image_size": terrain.size(), "camps": camps, "shapers": {}}
 for sh, route in routes.items():
     stops = [sim.FOUNTAIN_ID] + route
@@ -74,6 +76,12 @@ if os.path.exists(IB):
                           "full": r["full"]["best"]["items"]}
         for k in ("first_back", "core", "full"):
             names |= set(sim_builds[sh][k])
+# Basko's Sim's pick = the cooldown bruiser build (Muzzy 2026-12-21: "get his cooldowns low so he can
+# cycle his abilities better ... bruiser with cooldowns"; "update the basko page"). tools/basko_cooldown.py.
+BC = json.load(open(os.path.join(ROOT, "results", "basko_cooldown.json"), encoding="utf-8"))
+sim_builds["basko"] = {k: BC["pick"][k] for k in ("first_back", "core", "full")}
+for k in ("first_back", "core", "full"):
+    names |= set(sim_builds["basko"][k])
 # Freia's Sim's pick = the on-hit / sustain build (Muzzy 2026-12-20)
 sim_builds["freia"] = {k: FR["pick"][k] for k in ("first_back", "core", "full")}
 # Full build = the search's best (Haste 140). Muzzy picked it (2026-12-20, "140") over the
@@ -94,6 +102,13 @@ NEED = {"Equilibrium": "If you need AR (Armor)", "Stability": "If you need MR (M
 sim_builds["freia"]["defence"] = [{"item": n, "sell": d["sell"], "when": d["when"], "need": NEED[n]}
                                   for n, d in DF["items"].items()]
 names |= set(DF["items"])
+# Basko's Alt final row, same as Freia's (Muzzy 2026-12-21: "it's a Sim section like you did for Freia")
+BD = json.load(open(os.path.join(ROOT, "results", "basko_defence.json"), encoding="utf-8"))
+sim_builds["basko"]["defence"] = [{"item": n, "sell": d["sell"], "when": d["when"], "need": NEED[n]}
+                                  for n, d in BD["items"].items() if n != "Stability"]
+# Stability left out for Basko: it would replace Subjugation, which already has MORE MR (35 vs 30);
+# its only extra is shorter stuns, which Momentum covers too.
+names |= set(BD["items"])
 for k in ("first_back", "core", "full"):
     names |= set(sim_builds["freia"][k])
 out["builds_sim"] = sim_builds

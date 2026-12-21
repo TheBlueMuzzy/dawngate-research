@@ -372,6 +372,8 @@ function Items({ sh }: { sh: ShaperId }) {
       <p className="note">{pick === 'sim' && s
         ? sh === 'freia'
           ? "On-hit / Haste / sustain build: every item gives two of Haste, an on-hit effect or Lifedrain. Core = the first 3 items in buy order; full build = the core + the best 3 from Muzzy's list (Impulse, Zeal, Justice, Ruin, Finesse, Betrayal, Fate, Resonance)."
+          : sh === 'basko'
+          ? "Cooldown bruiser build: Haste items with Health, Armor or MR. Q is only empowered after W or E, so faster W and E = more empowered Qs (and Haste is his attack speed too). Justice gives +20% Haste after every ability; Betrayal and Finesse fire on every empowered Q. Core = the first 3 items in buy order; full build = the core + 3 more."
           : "The sim's best items after the first clear on this page and route (not yet tried in a game). Core = the first 3 items in buy order; full build = the best 6."
         : "The game's own suggested build for this shaper."}</p>
     </div>

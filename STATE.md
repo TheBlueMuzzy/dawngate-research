@@ -1,6 +1,8 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-21, latest): Basko cooldown bruiser sim done, NOT on the site yet (waiting on Muzzy's pick)
+## ▶ RESUME HERE (2026-12-21, latest): Basko cooldown bruiser build is LIVE as Basko's Sim's pick (Muzzy: "update the basko page", "it's a Sim section like you did for Freia")
+- Site: guide_data.py reads results/basko_cooldown.json (Sim's pick) + results/basko_defence.json (Alt final: Subjugation > Equilibrium (AR), Creation > Momentum (CC), Subjugation > Rebirth (burst); Stability left out: it would replace Subjugation, which has MORE MR). MAX_ORDER basko = QWE (levels 6-18 on the site changed). Own note under the build in App.tsx.
+- Muzzy on Zeal: "Unless his attack speed is high enough, I don't think zeal works" (agrees with the sim: Zeal not picked). Fast Forward-on-Q question dropped.
 - Muzzy: "get his cooldowns low so he can cycle his abilities better. that Q is empowered after weaving in other abilities. bruiser with cooldowns." `python tools/basko_cooldown.py` (~30 s) -> results/basko_cooldown.json/.log. Pool = 21 Haste legendaries with a bruiser stat or a cast payoff.
 - Result: first back Hunger + Clarity; core Justice > Ambition > Betrayal; full + Finesse > Creation > Subjugation (Haste 150; cooldowns at 16: Q 1.6, W 6.3 (5.3 maxing W 2nd), E 5.3). Max order Q>W>E = W>Q>E = Q>E>W (all tie).
 - vs today's Sim's pick (Decay > Vengeance > Prosperity > Creation > Rebirth > Strife): full 1.015 vs 1.129 (not a tie) but the gap is ALL "Health left after the clear" (2282 vs 4453, Health stacking); cooldown build clears 18 s faster (87 vs 105 s), wins the level-16 duel bigger (+.48 vs +.39), kills in 4.5 s vs 6.8 s. Decay hybrids (Decay+Justice+Ambition...) ~1.00, no better.
