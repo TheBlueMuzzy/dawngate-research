@@ -95,9 +95,8 @@ figcaption{display:flex;gap:8px;align-items:center;padding:10px 14px;color:var(-
 @media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
 .lines{display:grid;gap:8px}
 .line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr) 1.2em) minmax(0,1fr);align-items:center;gap:6px}
-/* final items line up in the last column; shorter lineages start further right */
-.line>.item:only-child{grid-column:5}
-.line>.item:first-child:nth-last-child(3){grid-column:3}
+/* one column per tier: basic left, advanced middle, legendary right (Muzzy 2026-12-21).
+   lineage() always starts at the basic item, so plain left-to-right placement does it */
 .arrow{font-style:normal;color:var(--dim);font-size:22px;text-align:center}
 @media(max-width:700px){.lines{gap:22px}.line{grid-template-columns:minmax(0,1fr)}.line>.item{grid-column:auto!important}.arrow{transform:rotate(90deg);line-height:1}}
 .side{display:grid;gap:16px}
@@ -115,7 +114,7 @@ footer ul{margin:6px 0 0;padding-left:18px}
 /* as in the game's tooltip: "Unique Passive" lavender, the passive's name pale yellow */
 .item .tip .kind{font-style:normal;color:#9696fa}
 .item .tip .eff{font-style:normal;font-weight:700;color:#f4f493}
-.line>.item:last-child .tip,.tiles>.item:nth-child(n+2):last-child .tip{left:auto;right:0}
+.line>.item:nth-child(5) .tip,.tiles>.item:nth-child(n+2):last-child .tip{left:auto;right:0}
 /* key stats in their in-game colours (App.tsx tint), sampled from Muzzy's tooltip screenshots 2026-12-21.
    Haste is the game's #5555fe lifted a little (#7070ff) so it stays readable on the dark pop-up.
    MR: no tooltip sample yet (purple from his HUD). */
