@@ -2,7 +2,11 @@
 
 ## ▶ RESUME HERE (2026-12-21, latest): Petrus 3 build tabs LIVE (Muzzy "1a")
 - Site: Sim's pick on Petrus has a tab switch Armor Bruiser | Scaling | Burst (guide_data.py builds_sim.petrus.tabs[] with id/name/first_back/core/full/defence/note; App.tsx Items: tab state in localStorage buildTab-<shaper>, .buildtabs; top-level petrus fields = Armor tab). First-back guard checks every tab. Checked by screenshot desktop + 390 px phone (no sideways scroll).
-- Next: Muzzy plays the tabs and reports. Other shapers can get tabs the same way (add "tabs" to their builds_sim entry).
+- Next: Muzzy plays the tabs and reports. Other shapers can get tabs the same way (add "tabs" to their builds_sim entry). Nothing in flight.
+- Tabs (sources): Armor Bruiser Hunger + Might; Decay > Justice > Ambition > Adamance > Defiance > Subjugation (petrus_tabs_detail.json). Scaling = Glory tank: Life + Might; Strife > Glory > Justice > Prosperity > Rebirth > Subjugation (petrus_scaling_alt.json). Burst: Power + Time; Potency > Destruction > Divinity > Judgement > Rage > Decay (petrus_burst.json). Alt final everywhere = Faith (MR) / Stability (CC).
+- Petrus judge after the first back = gank + duel only (Muzzy: "it's just the FIRST clear that really matters"); Burst judged on kill time. Sim now models buy-time stacking (Prosperity, Strife), Lockdown, Rage's pierce, Power Lock on magic.
+- OpenDawngateServer repo: told Muzzy it helped only a little (no item/ability scripts inside); findings in the (earlier) section below.
+- Gotcha: a `npx vite preview` started as a background task survives TaskStop on Windows and holds Vite's one-preview-per-project lock -> smoke test fails. Stop it with `node ~/.claude/config/bmuz/scripts/stop-servers.mjs <port>` (now said in hook GE4).
 
 ## (earlier) Petrus = 3 build tabs (Armor Bruiser / Scaling / Burst), numbers done
 - Muzzy: "we need a few build tabs for Petrus. Armor Bruiser, Scaling, and Burst"; "i don't care about 'clears' after the first legendary ... just the FIRST clear"; still modifying (don't put live yet). Alt: Faith = MR item (roaming, shield ticks up), Stability = vs high CC; Subjugation strong (AR+MR+Haste) but needs an HP item; Adamance needs HP + good overall Armor; Defiance = HP item for the armor build.
@@ -31,7 +35,7 @@
 - Facts for him: Prosperity = 1 stack a minute, 10 stacks = 10 min (not 5). Decay's own stacks are Might's (already stacking since the first back), so Decay's timing doesn't change stacking; Strife's Soul Master starts at its buy.
 - My recommendation sent: first back Life + Might; core Decay > Glory > Prosperity; full + Strife > Justice > Faith (T2). Asked: (1) OK to put it live? (2) MR item Faith or Stability?
 
-## ▶ RESUME HERE (2026-12-21, end of session): Basko's Sim's pick = Muzzy's cooldown-engager build, LIVE; nothing in flight
+## (earlier) RESUME (2026-12-21, end of session): Basko's Sim's pick = Muzzy's cooldown-engager build, LIVE; nothing in flight
 - Live now (https://thebluemuzzy.github.io/dawngate-research/#basko, Sim's pick): first back Command; core Justice > Ambition > Subjugation; full + Rebirth > Conquest > Momentum; Alt final: Conquest > Faith (MR), Momentum > Glory (AR) (Muzzy: "stability is out ... if I need more tankiness, we remove conquest and put in something with HIGH MR and HP. if i need more armor, i should swap out momentum with some HIGH ARMOR and HP item"; tools/basko_alt.py: MR items tie, Faith = most MR + HP; AR: Glory = most Armor + HP, Vengeance .995 vs Glory .935 told once, Prosperity only 20 Armor); max Q > W > E. Source: results/basko_his_build.json "pick" + results/basko_alt.json; guide_data.py.
 - Page re-checked with his items (tools/basko_page_check.py): Warden .315 early+mid > Ravager .286 (tie) > Duelist .265 > Adventurer .260; late Ravager/Duelist +.17 vs Warden +.14. Warden kept.
 - Loadout card now shows the passive stone's ability text (Muzzy: "that ability should be present in the empty space next to the loadout image"): guide.json passive_text from data/spirit_stones.json, App.tsx .ptxt.
