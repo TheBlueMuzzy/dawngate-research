@@ -89,7 +89,10 @@ figcaption{display:flex;gap:8px;align-items:center;padding:10px 14px;color:var(-
 .step{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;align-items:start}
 .step>b{font-size:14px;color:var(--dim);font-weight:600;padding-top:12px}
 @media(max-width:520px){.step{grid-template-columns:minmax(0,1fr);gap:4px}.step>b{padding-top:0}}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+/* at most 3 items a row, so a 6-item build is two rows of 3 (Muzzy); narrower screens drop to 2 or 1 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
 .lines{display:grid;gap:8px}
 .line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr) 1.2em) minmax(0,1fr);align-items:center;gap:6px}
 /* final items line up in the last column; shorter lineages start further right */

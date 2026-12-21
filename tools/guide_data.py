@@ -31,6 +31,10 @@ orders = {"basko": "QEWQQ", "petrus": "EQWQQ", "salous": "WQWEW"}
 # Freia: her own search (tools/freia_pipeline.py -> results/freia.json)
 FR = json.load(open(os.path.join(ROOT, "results", "freia.json"), encoding="utf-8"))
 routes["freia"], orders["freia"] = FR["pick"]["route"], FR["pick"]["order"]
+# Which ability to max after level 5. Freia: Q > W > E (Muzzy 2026-12-21: "her dash is so much more
+# important to reduce CD"); the sim calls Q>E>W vs Q>W>E a tie (tools/freia_max_order.py: .742 vs .734).
+# Others: basko.ranks_at's default (most points at level 5 first, untested).
+MAX_ORDER = {"freia": "QWE"}
 out ={"image_size": terrain.size(), "camps": camps, "shapers": {}}
 for sh, route in routes.items():
     stops = [sim.FOUNTAIN_ID] + route
@@ -42,7 +46,8 @@ for sh, route in routes.items():
         legs.append({"from": a, "to": b, "m": round(m), "pts": path[::4] + [path[-1]]})
     seq = []
     for lvl in range(1, 19):
-        r0, r1 = bk.ranks_at(orders[sh], lvl - 1), bk.ranks_at(orders[sh], lvl)
+        mo = MAX_ORDER.get(sh)
+        r0, r1 = bk.ranks_at(orders[sh], lvl - 1, mo), bk.ranks_at(orders[sh], lvl, mo)
         seq.append(next(a for a in "QWER" if r1[a] > r0[a]))
     out["shapers"][sh] = {"route": route, "lane": lane, "legs": legs,
                           "stops": [{"id": s, "x": px(s)[0], "y": px(s)[1]} for s in stops],

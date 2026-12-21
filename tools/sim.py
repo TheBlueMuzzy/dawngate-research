@@ -149,7 +149,7 @@ class Engine:
         self.xp = xp
         self.t = t
         self.kills = setup.get("kills0", 0)
-        self.ranks = bk.ranks_at(self.order, level)
+        self.ranks = bk.ranks_at(self.order, level, setup.get("max_order"))
         # cooldowns (time when ready)
         self.ready = {"Q": 0.0, "W": 0.0, "E": 0.0, "R": 0.0}
         self.e2_from, self.e2_until = 1e9, -1.0
@@ -321,7 +321,7 @@ class Engine:
             self.xp -= need[self.level - 1]
             old = self.stats().max_hp
             self.level += 1
-            self.ranks = bk.ranks_at(self.order, self.level)
+            self.ranks = bk.ranks_at(self.order, self.level, self.setup.get("max_order"))
             self.hp += self.stats().max_hp - old
 
     # ------------------------------------------------------------ damage out

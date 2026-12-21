@@ -100,13 +100,15 @@ def legal_orders():
     return out
 
 
-def ranks_at(order, level):
+def ranks_at(order, level, max_order=None):
     """Ability ranks at `level`. `order` covers levels 1-5; after that the
-    ultimate goes up at 6/11/16 and the basics keep the order's priority
-    (the ability with most points at level 5 is maxed first)."""
+    ultimate goes up at 6/11/16 and the basics follow `max_order` (e.g. "QWE"
+    = max Q, then W, then E). Without it: the ability with most points at
+    level 5 first, ties broken by which was taken first (a shortcut, untested)."""
     ranks = {"Q": 0, "W": 0, "E": 0, "R": 0}
     count5 = {a: order.count(a) for a in "QWE"}
-    prio = sorted("QWE", key=lambda a: (-count5[a], order.index(a) if a in order else 9))
+    prio = list(max_order) if max_order else \
+        sorted("QWE", key=lambda a: (-count5[a], order.index(a) if a in order else 9))
     for lvl in range(1, level + 1):
         if lvl <= 5:
             ranks[order[lvl - 1]] += 1

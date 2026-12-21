@@ -1,0 +1,89 @@
+{
+ "note": "Which ability Freia maxes after level 5 (Muzzy, 2026-12-21: \"i don't\nunderstand why you have freia maxing E second. her dash is so much more\nimportant to reduce CD\").\n\nUntil now the guide's levels 6-18 came from a shortcut in basko.ranks_at\n(most points at level 5 first, ties by which was taken first), never tested:\nQEWQQ gave Q > E > W only because E was taken before W.\n\nHere: levels 1-5 stay QEWQQ; every max order of Q/W/E is scored with the\nsame judges and the same yardstick (the current Q > E > W):\n  core  level 9-11 (clear + gank at 11:00, level-11 duel), site core items\n  full  level 16 (clear + gank at 25:00, level-16 duel), site full build\nScore = mean of the two (each = (phase + duel) / 2, as in item_builds).\nGaps under 0.04 are ties.\n\n    python tools/freia_max_order.py   -> results/freia_max_order.json",
+ "rows": [
+  {
+   "max_order": "QEW",
+   "score": 0.7419205858848841,
+   "core": {
+    "phase": 0.9734000000000002,
+    "duel": 0.5770832848657673,
+    "score": 0.7752416424328837
+   },
+   "full": {
+    "phase": 1.1414666666666664,
+    "duel": 0.2757323920071024,
+    "score": 0.7085995293368844
+   }
+  },
+  {
+   "max_order": "QWE",
+   "score": 0.7340389676412427,
+   "core": {
+    "phase": 0.9780333333333333,
+    "duel": 0.5748310914556062,
+    "score": 0.7764322123944698
+   },
+   "full": {
+    "phase": 1.1382666666666668,
+    "duel": 0.24502477910936418,
+    "score": 0.6916457228880155
+   }
+  },
+  {
+   "max_order": "WEQ",
+   "score": 0.7108646837158854,
+   "core": {
+    "phase": 0.9796999999999999,
+    "duel": 0.462515491804345,
+    "score": 0.7211077459021724
+   },
+   "full": {
+    "phase": 1.1361,
+    "duel": 0.26514324305919673,
+    "score": 0.7006216215295984
+   }
+  },
+  {
+   "max_order": "WQE",
+   "score": 0.706376734395094,
+   "core": {
+    "phase": 0.9796999999999999,
+    "duel": 0.462515491804345,
+    "score": 0.7211077459021724
+   },
+   "full": {
+    "phase": 1.1382666666666668,
+    "duel": 0.24502477910936418,
+    "score": 0.6916457228880155
+   }
+  },
+  {
+   "max_order": "EQW",
+   "score": 0.705313056268127,
+   "core": {
+    "phase": 0.9652666666666666,
+    "duel": 0.43878649973207257,
+    "score": 0.7020265831993696
+   },
+   "full": {
+    "phase": 1.1414666666666664,
+    "duel": 0.2757323920071024,
+    "score": 0.7085995293368844
+   }
+  },
+  {
+   "max_order": "EWQ",
+   "score": 0.7013241023644841,
+   "core": {
+    "phase": 0.9652666666666666,
+    "duel": 0.43878649973207257,
+    "score": 0.7020265831993696
+   },
+   "full": {
+    "phase": 1.1361,
+    "duel": 0.26514324305919673,
+    "score": 0.7006216215295984
+   }
+  }
+ ]
+}
