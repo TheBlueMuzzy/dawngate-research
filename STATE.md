@@ -1,6 +1,11 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-21, latest): Petrus 3 build tabs LIVE (Muzzy "1a")
+## ▶ RESUME HERE (2026-12-21, end of session): Petrus 3 build tabs LIVE, nothing in flight
+- LIVE NOW (https://thebluemuzzy.github.io/dawngate-research/#petrus, Sim's pick, all Muzzy-approved):
+  - Armor Bruiser: Hunger + Might; Decay > Justice > Ambition > Adamance > Defiance > Subjugation; Alt Faith sells Subjugation, Stability sells Ambition.
+  - Scaling (Glory tank): Life + Might; Strife > Glory > Justice > Prosperity > Rebirth > Decay; Alt Faith/Stability sell Rebirth.
+  - Burst: Power + Time; Potency > Destruction > Conquest > Divinity > Judgement > Rage; Alt Faith/Stability sell Divinity.
+- Next action: wait for Muzzy's in-game report on the tabs; no open questions. The bullets below are the history of how each build got here (older build lines below are superseded by the three above).
 - Site: Sim's pick on Petrus has a tab switch Armor Bruiser | Scaling | Burst (guide_data.py builds_sim.petrus.tabs[] with id/name/first_back/core/full/defence/note; App.tsx Items: tab state in localStorage buildTab-<shaper>, .buildtabs; top-level petrus fields = Armor tab). First-back guard checks every tab. Checked by screenshot desktop + 390 px phone (no sideways scroll).
 - Burst CHANGED (Muzzy): "i don't see Decay being a burst item. it takes 3 seconds for the dmg to come through. this is a great dmg item for when you're tanky. change it out with the item that causes your next attack after using an ability to deal increased damage" -> Conquest. Burst = Potency > Destruction > Divinity > Judgement > Rage > Conquest; Alt Faith/Stability both sell Conquest. Sim: kill 16 3.33 s vs 2.68 s with Decay, Health 1948 vs 2268, duel margin -.32 vs +.17 (Decay's edge = Soul Collector stacks +15 Power/+120 Health + 10 Pen, not the burn). Told him; live anyway (his call). results/petrus_burst.json "muzzy_conquest".
 - Scaling CHANGED (Muzzy): "decay is solid in the scaling build as well. % damage is always considered scaling" -> Decay for Rebirth (best slot: 1.555 vs now 1.570 tie; for Subjugation 1.555; for Justice 1.472). Scaling = Strife > Glory > Justice > Prosperity > Decay > Subjugation; Alt Faith/Stability sell Subjugation. Kill 6.67 s (was 7.58), Haste 45 (was 80), Health 3743. results/petrus_scaling_alt.json "muzzy_decay".
