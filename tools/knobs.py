@@ -610,6 +610,29 @@ KNOBS.update({
     "parasite_safe_hp_share": 0.25,
     # Where he walks after the take (the lane middle is 109-119 m away).
     "parasite_walk_out_to": "lane-top",
+    # Stage-1 solo fights (step d): the Parasite ignores stuns / knockups /
+    # fear (GAME FILES: modifier_Parasite_Passive makes it immune). False keeps
+    # step (d)'s stage-1 table as it was (stuns pushed its next swing); the
+    # stage 2/3 team fights (step d2) are immune whatever this says.
+    "parasite_cc_immune": False,
+    # Sim 2.0 (d2), stage 2/3 team fights (tools/parasite.py team_fight).
+    # Players in one zone attack (Breath 5 m, an orb 4 m): the target + the
+    # ones next to him. Our six are all melee, so they crowd the Parasite's
+    # front (its basic reaches 8 m in a 280-degree cone; a melee basic is
+    # 3.8 m): a 5 m circle on one of them covers about one neighbour. My call.
+    "parasite_zone_crowd": 2,
+    # Breath ticks a player in the zone takes (of 8, 0.5 s apart): 8 = he
+    # stands and keeps hitting; a player who steps out at once takes ~2.
+    "parasite_breath_ticks": 8,
+    # Orbs show a danger circle 2 s before they land: True = everyone steps
+    # out (no orb damage), False = nobody does.
+    "parasite_orb_dodge": False,
+    # Seconds from the 4th basic to the special (the files: "the next think";
+    # the brain's think rate is not in them). My guess.
+    "parasite_special_after_basic_s": 0.5,
+    # Who stands nearest (and so takes every basic and the fire): "tankiest"
+    # (most Health x Armor) or a shaper name.
+    "parasite_front": "tankiest",
 })
 
 

@@ -10,41 +10,130 @@
     "jungle": "data/jungle.json 'parasite' (CA + CRD numbers, audit_jungle.md: MATCH)",
     "TER": "tools/terrain.py, shortest path round walls from the Parasite point (-3.4, 3.2)"
   },
-  "position_m": [-3.4, 3.2],
+  "position_m": [
+    -3.4,
+    3.2
+  ],
   "position_source": "map_vim section 1 (MARK, LOG director)",
-
   "aggro_range_m": 27.0,
   "tether_range_m": 27.1,
   "aggro_source": "NPC aggroRange 27, tetherRange 27.1 (2014 data; map_vim section 3). Data only for step (e); no path modelling yet.",
   "aggro_on_sight": false,
   "aggro_on_sight_source": "The fan server Muzzy plays on turns aggro-on-sight OFF: .scratch/ods/repo/gms/engine/experiment.cpp:1045 objective_aggro_on_sight defaults to 0 ('D14: the parasite fights only its attackers'), applied in engine/agents.cpp:1425; his host files dgsim_agents_parasite.lua:5-6 and dgsim_paramap.lua:9 agree. So on his server it does NOT attack passers-by; the 27 m matters only if the host turns that option on (review sim2d-review, 2026-12-22).",
-
   "levels": {
-    "first_level_up_s": [330, 930, 1530],
+    "first_level_up_s": [
+      330,
+      930,
+      1530
+    ],
     "every_s": 30,
-    "max_level": [20, 20, 30],
+    "max_level": [
+      20,
+      20,
+      30
+    ],
     "levels_in_combat": false,
     "source": "NPC levelIncreaseDurationFirstSecs 330/930/1530, levelIncreaseDurationSecs 30, levelIncreaseMaxLevel 20/20/30, levelIncreaseInCombat false (its level is fixed while it fights); map_vim section 3 'Level'"
   },
-
   "stages": [
-    {"stage": 1, "from_s": 300, "to_s": 900,
-     "health": [4000, 225], "armor": [20, 2], "mr": [33, 1], "power": [0, 2],
-     "vim": [150, 5], "xp": [300, 15], "basic": 50, "fire_per_stack": 10,
-     "source": "map_vim section 3 table (CA, CRD, DIS); power from jungle.json stage 1 (CA)"},
-    {"stage": 2, "from_s": 900, "to_s": 1500,
-     "health": [8500, 325], "armor": [60, 4], "mr": [53, 2], "power": [30, 2.4],
-     "vim": [250, 5], "xp": [600, 15], "basic": 85, "fire_per_stack": 20,
-     "not_modelled": "Breath (Persistent Fire) 8 x 60 + 0.1 Power, 5 m zone, cd 3 s; team buff +25 Power, 3% max HP regen, 120 s",
-     "source": "map_vim section 3; jungle.json stage 2. Data only: stage-2 fights are not judged."},
-    {"stage": 3, "from_s": 1500, "to_s": null,
-     "health": [15000, 165], "armor": [140, 0], "mr": [95, 0], "power": [78, 2.8],
-     "vim": [350, 0], "xp": [900, 0], "basic": 120, "fire_per_stack": 30,
-     "not_modelled": "Breath 8 x 100; Orb Launcher 450 + 0.25 Power, 4 m zone, cd 6 s; team buff +50 Power, 180 s; 1 Large Strider per wave for 4:00",
-     "source": "map_vim section 3; jungle.json stage 3. Data only."}
+    {
+      "stage": 1,
+      "from_s": 300,
+      "to_s": 900,
+      "health": [
+        4000,
+        225
+      ],
+      "armor": [
+        20,
+        2
+      ],
+      "mr": [
+        33,
+        1
+      ],
+      "power": [
+        0,
+        2
+      ],
+      "vim": [
+        150,
+        5
+      ],
+      "xp": [
+        300,
+        15
+      ],
+      "basic": 50,
+      "fire_per_stack": 10,
+      "source": "map_vim section 3 table (CA, CRD, DIS); power from jungle.json stage 1 (CA)"
+    },
+    {
+      "stage": 2,
+      "from_s": 900,
+      "to_s": 1500,
+      "health": [
+        8500,
+        325
+      ],
+      "armor": [
+        60,
+        4
+      ],
+      "mr": [
+        53,
+        2
+      ],
+      "power": [
+        30,
+        2.4
+      ],
+      "vim": [
+        250,
+        5
+      ],
+      "xp": [
+        600,
+        15
+      ],
+      "basic": 85,
+      "fire_per_stack": 20,
+      "source": "map_vim section 3; jungle.json stage 2. Fights: Sim 2.0 step (d2), tools/parasite.py team_fight."
+    },
+    {
+      "stage": 3,
+      "from_s": 1500,
+      "to_s": null,
+      "health": [
+        15000,
+        165
+      ],
+      "armor": [
+        140,
+        0
+      ],
+      "mr": [
+        95,
+        0
+      ],
+      "power": [
+        78,
+        2.8
+      ],
+      "vim": [
+        350,
+        0
+      ],
+      "xp": [
+        900,
+        0
+      ],
+      "basic": 120,
+      "fire_per_stack": 30,
+      "source": "map_vim section 3; jungle.json stage 3. Fights: Sim 2.0 step (d2), tools/parasite.py team_fight."
+    }
   ],
   "stat_note": "[base, per level]: value = base + per_level x (level - 1), like make_creature (sim.py). Checks (map_vim section 3): 5:00 = 4000 HP, 8:00 = 5350, 10:00 = 6250, 14:30 = 8275; vim 150 at 5:00 ... 245 at 14:30.",
-
   "basic_attack": {
     "interval_s": 1.6,
     "power_ratio": 1.0,
@@ -54,7 +143,6 @@
     "wind_up_s": 0.15,
     "source": "DIS_basic: cooldown 1.6, range 8, damage 50/85/120, damageCoefficient 1, descriptors IsPhysicalDamage|IsBasic, timeToHit 0.15; RangedBasic range 30 m (map_vim). The jungler stands in melee, so only the melee basic is used. Wind-up not modelled (creatures have none either)."
   },
-
   "fire": {
     "stack_s": 3.0,
     "max_stacks": 30,
@@ -64,31 +152,163 @@
     "first_hit_rule": "DIS_basic: the stack count is read BEFORE the hit; only if it was above 0 does the hit add magic = (stacks after this hit) x per-stack. So the first hit on a clean target adds no fire damage; the 2nd adds 2 x 10, the 3rd 3 x 10 ...",
     "source": "DIS_fire duration 3, maxStackCount 30, IsMagicalDamage; DIS_basic magicDamagePerStack 10/20/30"
   },
-
   "mortal_strike": {
     "heal_cut": 0.5,
     "while": "the jungler carries fire stacks",
     "source": "DIS_fire Activate: RequestModifier modifier_StatusEffect_MortalStrike on the target, MarkForDelete when the fire ends; DIS_ms reductionValue 0.5 on HealingReduction. map_vim said 'not found in the scripts': it IS there, inside the fire debuff. It cuts regen and lifesteal too: fan server gms/core/damage/regen.h:9,25 (regen x (1 - HealingReduction)), pipeline.h:290 ('Mortal Strike reduces lifesteal too'). Knob parasite_mortal_strike."
   },
-
   "reward": {
     "vim_to": "every teammate (the jungler's share = the same number; team total = 5x)",
     "xp_to": "shared nearby (solo = all of it)",
     "respawn_s": 300,
     "death_vision_s": 8,
-    "source": "map_vim section 3 (CRD 'team', DIS RankUpTimer, DIS Parasite_Death)"
+    "source": "map_vim section 3 (CRD 'team', DIS RankUpTimer, DIS Parasite_Death)",
+    "xp_share_each": [
+      1.0,
+      0.65,
+      0.43,
+      0.33,
+      0.26
+    ],
+    "xp_share_source": "map_vim section 4 'Jungle creature ... XP split near (15.79 m): 100/65/43/33/26% each' (RT, CRD); the Parasite keeps the classic experience rule (fan server gms/core/mods/economy_rules.h:16-18). Applied to everyone in the take.",
+    "buffs": {
+      "2": {
+        "name": "modifier_Parasite_MinorBuff",
+        "power": 25,
+        "regen_max_hp_share_per5": 0.03,
+        "duration_s": 120
+      },
+      "3": {
+        "name": "modifier_Parasite_MajorBuff",
+        "power": 50,
+        "regen_max_hp_share_per5": 0.03,
+        "duration_s": 180
+      },
+      "to": "every LIVING player of the killing team",
+      "source": "DIS modifier_Parasite_MinorBuff.txt duration 120 (pc 6), bonusDamage 25 (pc 51), bonusRegenPercent 0.03 (pc 53); MajorBuff.txt duration 180, bonusDamage 50, bonusRegenPercent 0.03 (main.1: Power +bonusDamage; HealthRegen + 3% of max Health, recomputed when max Health changes). HealthRegen is per 5 s (fan server gms/core/damage/regen.h:4-7). The brief's 'Major = +50 Power' missed the regen: it has the same 3%. Fan server probes dgsim_d14_parasite.lua:17-20, dgsim_d14c_para.lua:7 (Minor on the team after a stage-2 kill, Major after a stage 3)."
+    },
+    "empowered_minions": {
+      "stage": 3,
+      "duration_s": 240,
+      "what": "the killing team's two lane spawners send 1 Large Strider per wave for 4:00",
+      "source": "DIS modifier_Parasite_EmpoweredMinions.txt durationRankThree 240 (pc 13), SpawnPoint_<team>_Empowered3 overrides; fan server probe dgsim_d14_parasite.lua:17-23."
+    }
   },
-
   "hunter": {
     "applies": true,
     "source": "DIS_hunter: the +10% damage, the 2.5% max-Health heal on a kill and the bonus-vim roll all check nGameObject.IsCreep(target). The fan server settles it: gms/core/stats/gold.h:70 IsCreep is true for NPC types 3, 6, 7, 8 ('the buff creatures, the parasite'); economy_rules.h:17 'The parasite (objective major 8)'. So Hunter applies. Knob parasite_hunter."
   },
-
   "walk_m_to_parasite": {
-    "fountain-mortal": 388.8, "buff-fish-s": 214.9, "fish-se": 180.0, "fish-s": 174.2,
-    "fungus-ssw": 133.8, "buff-fungus-sw": 128.2, "fungus-wsw": 115.0, "fungus-w": 64.4,
-    "ugger-w": 176.5, "ugger-wnw": 246.5, "buff-ugger-w": 189.8, "boar-nw": 239.6, "boar-se": 249.1,
-    "lane-top": 109.2, "lane-bottom": 119.3,
+    "fountain-mortal": 388.8,
+    "buff-fish-s": 214.9,
+    "fish-se": 180.0,
+    "fish-s": 174.2,
+    "fungus-ssw": 133.8,
+    "buff-fungus-sw": 128.2,
+    "fungus-wsw": 115.0,
+    "fungus-w": 64.4,
+    "ugger-w": 176.5,
+    "ugger-wnw": 246.5,
+    "buff-ugger-w": 189.8,
+    "boar-nw": 239.6,
+    "boar-se": 249.1,
+    "lane-top": 109.2,
+    "lane-bottom": 119.3,
     "source": "TER (tools/terrain.py dijkstra from the Parasite point, 2026-12-22). Checks map_vim section 1: buff-fungus-sw 128 m, lanes 109-119 m. map_vim's 372 m is from the respawn points; this is from the fountain centre like the rest of the sim."
+  },
+  "breath": {
+    "what": "Breath (ability_Parasite_PersistentFire), stage 2 and 3: a fire zone on the ground where its target stood; 8 ticks of magic damage to every enemy player inside, no fire stacks.",
+    "damage": [
+      null,
+      60,
+      100
+    ],
+    "power_ratio": 0.1,
+    "kind": "magic",
+    "radius_m": 5,
+    "ticks": 8,
+    "first_tick_s": 0.15,
+    "tick_s": 0.5,
+    "agent_free_s": 2.15,
+    "cooldown_s": 3,
+    "range_m": 30,
+    "source": "DIS ability_Parasite_PersistentFire.txt: cooldown 3 (pc 6), range 30 (pc 23), radius 5 (pc 28), IsMagicalDamage (pc 37), numTicks 8 (pc 64), agentReleaseTicks 3 (pc 68), timeToBreath 0.15 (pc 70), damageRank2 60 / damageRank3 100 (pc 74-76), damageCoefficient 0.1 (pc 78); Tick (main.1): wait 0.15, then per tick GetObjectsInRadius(targetPosition, radius, EnemyPlayers) -> TakeDamage(damageRankN, 0.1) (pc 86-144), wait 0.5 (pc 149), ReleaseAgent when ticksFired == 3 (pc 188-194) -> ticks at 0.15, 0.65 ... 3.65 s, the Parasite free again at 2.15 s. It never requests its fireMod (GreaterFire)."
+  },
+  "orbs": {
+    "what": "Orb Launcher (ability_Parasite_OrbLauncher), stage 3 only: one orb at EVERY enemy player within 30 m of the map centre, landing where he stood when it was cast; 4 m zone, magic, a player inside two orbs' zones takes both.",
+    "damage": 450,
+    "power_ratio": 0.25,
+    "kind": "magic",
+    "radius_m": 4,
+    "land_s": 2.0,
+    "agent_free_s": 2.0,
+    "cooldown_s": 6,
+    "range_from_centre_m": 30,
+    "source": "DIS ability_Parasite_OrbLauncher.txt: cooldown 6 (pc 14), IsAoE|IsMagicalDamage (pc 18-25), rangeCheck 30 (pc 88), aoeRadius 4 (pc 96), damage 450 (pc 100), damageCoefficient 0.25 (pc 102), lobDuration 1 (pc 84); Activate: targets = GetObjectsInRadius(centre (0,0,0), 30, EnemyPlayers) (main.0 pc 46-60), one position per target (pc 73-105), wait 1 s (pc 129-133), one lobbed piercing projectile per position (pc 145-186, 1 s flight), ReleaseAgent after all land (pc 187-192); on landing (main.2) every enemy player within 4 m takes 450 + 0.25 Power. Never requests its fireMod (GreaterFire)."
+  },
+  "greater_fire": {
+    "applied": false,
+    "what": "modifier_Parasite_GreaterFire (a second burn) exists in the files but NOTHING applies it: Breath and Orbs store it as 'fireMod' and never call RequestModifier; only the basics request a modifier (modifier_Parasite_Fire). The fan server has no code for it either. Data only (step (d) notes called it a second burn: wrong).",
+    "tick_s": 0.5,
+    "damage_per_stack": [
+      0,
+      1,
+      1
+    ],
+    "power_ratio_per_stack": 0.1,
+    "max_stacks": 30,
+    "duration": [
+      0
+    ],
+    "mortal_strike": false,
+    "source": "DIS modifier_Parasite_GreaterFire.txt: duration {0} (pc 5-8), maxStackCount 30 (pc 25), tickRate 0.5 (pc 62), damagePerStack {0,1,1} (pc 64-69), damageCoefficient 0.1 (pc 71); Tick: stacks x damagePerStack + 0.1 x Power x stacks, only while the Parasite is alive, in combat and within 60 m (main.1); Activate only makes the visual (main.0, no Mortal Strike). grep RequestModifier over every ability_/modifier_Parasite_* file: only modifier_Parasite_Fire (by the basics) and the Passive's own modifiers. fireMod usage: PersistentFire.txt:84-86, OrbLauncher.txt:94-96 (set, never read)."
+  },
+  "pattern": {
+    "what": "Stage 1: basics only. Stage 2: four basics, then Breath, again and again. Stage 3: four basics, then Orbs, four basics, then Breath, in turn (Orbs first). The counter starts at 0 when it is first hit. Ranged basic (same damage and fire, 30 m) only when nobody is within 8 m in front of it (our six shapers are all melee, so never).",
+    "basics_per_special": 4,
+    "stage3_first": "orbs",
+    "special_after_basic_s": 0.5,
+    "special_after_basic_source": "my guess (UNSURE): the files say the special comes at the next think once the 4th basic is done; the think rate of the NPC brain is not in the files. Knob parasite_special_after_basic_s.",
+    "source": "DIS condition_Parasite_EnemyInMelee/EnemyInRanged: attackMax 4 on the blackboard attackCounter; condition_Parasite_EnemyInRangedExcludeMelee: rank 3 alternates through stageThreeAlternate and resets attackCounter to 0; condition_Parasite_AggroOnDamage: counter 0 when it first takes player damage; MeleeBasic/RangedBasic count only at rank > 1. Fan server: gms/tests/test_brain.cpp:342-410 (ParasiteModel), :439-460 (NpcParasiteStageTwoRhythm: M M M M Breath; ranged the same), :462-474 (NpcParasiteStageThreeAlternates: M x4, Orbs, M x4, Breath, ...); gms/engine/lua/dgsim_npct.lua:7-8."
+  },
+  "targeting": {
+    "basic": "the NEAREST enemy player within 8 m (280 degree cone in front); nobody there -> ranged basic on the nearest within 30 m",
+    "breath": "a RANDOM enemy player within 30 m of the map centre and more than 2 m from it; the pick is math.random(1, n+1), so 1 time in n+1 it falls back to its current target (the nearest) -> the nearest player is twice as likely",
+    "orbs": "every enemy player within 30 m of the map centre (one orb each)",
+    "who_it_fights": "only its attackers: no gambit runs without someone on its aggro list (fan server); damage taken puts the attacker on the list; it does not switch to whoever hits hardest - the basic always goes to the nearest",
+    "source": "DIS condition_Parasite_EnemyInMelee (meleeRangeCheck 8, coneAngle 280, GetObjectsInCone sorted by Distance, first one), condition_Parasite_EnemyInRanged (rangeCheck 30, nearest), condition_Parasite_EnemyInRangedExcludeMelee (meleeCutoff 2, rangeCheck 30 round the centre, math.random(1, count + 1) pc 99-103). Fan server gms/core/agents/brain.h:241-262 (the condition's own target is the request's target; the parasite's: 'the nearest enemy player in melee, the nearest within 30 of the map's origin, a random one beyond melee'; no gambit without a best target), aggro.h:49-56 (objective type: no aggro on sight)."
+  },
+  "stage_change": {
+    "transform_s": 1.33,
+    "new_object_untargetable_s": 1.33,
+    "respawn_untargetable_s": [
+      2,
+      5,
+      5
+    ],
+    "what": "The stage change starts 1.33 s before 15:00 / 25:00 (untargetable 1.33 s), makes a NEW full-Health object, which is untargetable another 1.33 s (targetable at 15:01.3 / 25:01.3). It WAITS (checks every 0.2 s) while the Parasite is dead, not ready, or IN COMBAT: a fight that has started keeps its stage to the end. A stage change that falls due while it is dead happens at the respawn.",
+    "source": "DIS modifier_Parasite_Passive_RankUpTimer.txt: rankOneTime 300 / rankTwoTime 900 / rankThreeTime 1500, spawnTime 1.33 (pc 25-35); Tick main.2 pc 148-153 timeToWait = rankTime - now - spawnTime, pc 199-227 loop every 0.2 s until IsAlive AND readyForTrans AND NOT IsInCombat, pc 228-346 untargetable, wait spawnTime, CreateObject(State2/State3), MarkForDelete. modifier_Parasite_Passive.txt: rankOne/Two/ThreeSpawnTime 2/5/5 and rankTwo/ThreeTransTime 1.33 (pc 25-35); main.1 waits those untargetable, then sets readyForTrans. Fan server probe gms/engine/lua/dgsim_d14c_para.lua:3-8 (stage-up due while dead -> still dead; new stage-2 object at the respawn)."
+  },
+  "respawn": {
+    "respawn_s": 300,
+    "level": "by MATCH TIME, like the first spawn (not half level): the Parasite's NPC data has levelIncreaseOnlyOnSpawn false, and the fan server sets every NPC's level from the match clock once a second with the game's own NPC_UpdateLevelForMatchTime (not while it fights); a new stage object gets its level from the clock when it is made.",
+    "source": "DIS ability_Parasite_Death.txt: respawnTime 300, readyForTrans false at death, ResurrectObject after the wait (same object, full Health). NPC Objective_SpiritMonster_State1-3: levelIncreaseOnlyOnSpawn false, levelIncreaseInCombat false. Fan server gms/engine/match.cpp:273-286 (SehUpdateLevels once a second), gms/engine/game.h:1093-1096 (NPC_UpdateLevelForMatchTime 0x00881170: by match seconds, vetoed in combat); probe dgsim_d14_parasite.lua:31-32 (B6: resurrected at kill + 300 s, same id, HP = max)."
+  },
+  "leash": {
+    "regen_out_of_combat_per5": 2000,
+    "what": "When its aggro list empties (everyone left beyond 27 m or died) it gains +2000 Health regen per 5 s (400 a second) until hit again: a take cannot be done in pieces.",
+    "source": "DIS modifier_Parasite_Passive.txt:519-523 (HasTargetsOnAggroList false -> AddAttributeModifier HealthRegen 2000), OnTookDamage removes it; fan server probe dgsim_d14_parasite.lua:12-16."
+  },
+  "cc_immune": {
+    "immune": [
+      "Stunned",
+      "Rooted",
+      "Fear",
+      "Knockback",
+      "Silence",
+      "Slow"
+    ],
+    "immobilized": true,
+    "source": "DIS modifier_Parasite_Passive.txt:351-405 (Activate: Immobilized, ImmuneToSlow, ImmuneToStunned, ImmuneToRooted, ImmuneToFear, ImmuneToSilence, ImmuneToKnockback). Step (d)'s stage-1 fights let stuns/knockups/fear push its next swing (knob parasite_cc_immune, default False there to keep the stage-1 table; the team fights are immune by construction). Whether an ATTACK-SPEED slow (Subjugation, Desecrator W) counts as a slow: UNSURE, kept."
   }
 }

@@ -124,15 +124,15 @@ Cell = take vim/min / farm vim/min at that minute; "-" = no win.
 ## The Parasite's later phases (Muzzy 2026-12-22: "keep in mind that there are multiple phases to the parasite")
 - Step (d) judges **stage 1 only** (5:00-15:00). Stages 2 (15:00-25:00) and 3 (25:00+) are in data/parasite.json as numbers only; no fight uses them.
 - Missing for stages 2 and 3 (all in the game scripts, .scratch/dg_scripts/dis):
-  - Breath (`ability_Parasite_PersistentFire`, stage 2+) and Orb Launcher (`ability_Parasite_OrbLauncher`, stage 3) both put on a SECOND burn,
-    `modifier_Parasite_GreaterFire` - not in our notes before today: ticks every 0.5 s, up to 30 stacks, damage per stack + 0.1 x Power. Its duration and per-stack damage are set in code (not read yet).
+  - Breath (`ability_Parasite_PersistentFire`, stage 2+) and Orb Launcher (`ability_Parasite_OrbLauncher`, stage 3).
+    ~~Both put on a second burn, `modifier_Parasite_GreaterFire`~~ - WRONG (step d2, read in full): both store it as `fireMod` and never request it; nothing applies it. See "Stages 2 and 3".
   - Its fire stacks hit harder (20 / 30 per stack) and its basic 85 / 120.
   - Ranged basic (`ability_Parasite_RangedBasic`, 30 m) when nobody is in melee.
-  - The team reward: Minor buff (stage 2: +25 Power, regen, 120 s), Major buff (stage 3: +50 Power, 180 s), Large Striders (stage 3, 4:00).
+  - The team reward: Minor buff (stage 2: +25 Power, regen, 120 s), Major buff (stage 3: +50 Power, the same 3% regen, 180 s), Large Striders (stage 3, 4:00).
   - The stage change waits while it is in a fight (RankUpTimer `IsInCombat` loop), and a stage 2/3 take is a team fight, not a solo one.
 - Evidence for the fire reading: the game's own bots back off at **more than 4 fire stacks** (`condition_Bot_TooMuchParasiteFire`, maxFireStacks 4) - the designers expected the pile to build up.
-- Its attack pattern (fan server `gms/engine/lua/dgsim_npct.lua:7-8`, `gms/tests/test_brain.cpp:443-456`): stage 2 = four basics, then Breath; stage 3 = four basics, then Orbs and Breath in turn; ranged basics when nobody is in melee.
-- Plan: a step (d2) for stages 2 and 3 (team takes, not solo), before or after step (e) - Muzzy's call.
+- Its attack pattern (fan server `gms/engine/lua/dgsim_npct.lua:7-8`, `gms/tests/test_brain.cpp:439-474`): stage 2 = four basics, then Breath; stage 3 = four basics, then Orbs and Breath in turn; ranged basics when nobody is in melee.
+- Plan: a step (d2) for stages 2 and 3 (team takes, not solo), before or after step (e) - Muzzy's call. DONE: see "Stages 2 and 3" below.
 
 ## UNSURE list
 - ~~Fire refresh~~: SETTLED from the files (2026-12-22, Muzzy: "something you can derive from the files"), four sources agree:
@@ -142,13 +142,14 @@ Cell = take vim/min / farm vim/min at that minute; "-" = no win.
   4. the game's own bots back off past 4 fire stacks (`condition_Bot_TooMuchParasiteFire`).
   The `--no-refresh` run stays only as a "what if" (knob `parasite_fire_refresh`).
 - ~~Hunter on the Parasite~~ and ~~Mortal Strike on regen~~: settled by the review from the fan server's code (see above).
-- **Level after a respawn**: not modelled (a take only uses the first spawn's clock level). Wiki: half level; fan server: by match time.
+- ~~Level after a respawn~~: SETTLED in step (d2) - by match time, not half (see "Stages 2 and 3"; `respawn()` in tools/parasite.py).
 - Potions refill for free on a back (same rule as the second loop; small).
 - **Wind-up**: its 0.15 s hit delay is not modelled (creatures have none either); its first swing comes like a camp's (knob `creature_first_swing_s`).
 - **Items at a minute** (my set-up): the second loop's buys (it only backs when forced) and "spend it all on a back" are the two ends; a real player is in between.
 - **"Safe" = 25% Health left**: my call.
 - **Ultimates**: only Freia's and Desecrator's are used on it (Basko's, Petrus's, Salous's and Viridian's R are coded for shapers). A real Petrus/Basko R on the Parasite is untested.
-- Stage 2/3 attacks (breath, orbs) and the team buff: data only, not in fights.
+- ~~Stage 2/3 attacks (breath, orbs) and the team buff: data only, not in fights.~~ Built in step (d2) (team fights; the buff is reported, not yet put on the engines).
+- **Stuns on the Parasite** (found in step d2): the files make it immune (modifier_Parasite_Passive), but this stage-1 table lets stuns / knockups / fear push its next swing. Knob `parasite_cc_immune` (default False keeps this table); the effect of turning it on is in "Stages 2 and 3".
 
 ## What a logged real Parasite take should check
 - (Refresh is settled from the files, see above; no need to check it in game.) If a damage log is ever handy: does the magic number on each swing = stacks x 10?
@@ -159,3 +160,20 @@ Cell = take vim/min / farm vim/min at that minute; "-" = no win.
 - Its Health at the take's start time (5:30 = 4225, 8:00 = 5350, 10:00 = 6250) and the vim each teammate gets (150 + 5 per level).
 - The fight time: e.g. Freia (Duelist, QEWQQ) at ~7:00 after a back with Hunger + Clarity: sim says ~19 s, ending at ~26% Health;
   Basko at ~8:00 after a back with Pride: sim says he dies after ~27 s with the Parasite at ~33%.
+
+## Stages 2 and 3 (step d2, 2026-12-22)
+Branch `dev/sim2-c`. Numbers: `data/parasite.json` (new keys breath, orbs, greater_fire, pattern, targeting, stage_change, respawn, leash, cc_immune, reward.buffs).
+Scripts = `.scratch/dg_scripts/dis/`; fan server = `.scratch/ods/repo/gms/`.
+
+### What the files settled
+- **GreaterFire is never applied.** Breath and Orbs store `modifier_Parasite_GreaterFire` as `fireMod` and never request it (PersistentFire.txt:84-86, OrbLauncher.txt:94-96); the only fire any attack puts on is the basics' `modifier_Parasite_Fire`. No fan-server code for it. So no second burn, no extra Mortal Strike (its numbers stay as data: 0.5 s ticks, 0/1/1 per stack + 0.1 Power per stack, 30 stacks).
+- **Breath** (stage 2+): a fire zone where its target stood, 5 m, 8 ticks 0.5 s apart (0.15 s ... 3.65 s), each 60 / 100 + 0.1 Power magic to every player inside; the Parasite is free again after 2.15 s (PersistentFire.txt pc 6-78, Tick pc 86-194).
+- **Orbs** (stage 3): one orb at EVERY enemy player within 30 m of the map centre, landing 2 s later where he stood, 4 m, 450 + 0.25 Power magic to everyone inside (two orbs' zones = hit twice) (OrbLauncher.txt pc 14-102, main.0, main.2).
+- **Pattern**: stage 2 = 4 basics, Breath, again; stage 3 = 4 basics, Orbs, 4 basics, Breath, in turn, Orbs first; counter reset when first hit (conditions EnemyInMelee/EnemyInRanged attackMax 4, EnemyInRangedExcludeMelee, AggroOnDamage; fan server test_brain.cpp:342-474).
+- **Who it hits**: basics (and so all the fire and Mortal Strike) = the NEAREST player within 8 m (condition_Parasite_EnemyInMelee: cone 280, sorted by distance); nobody in melee -> ranged basic (same damage + fire, 30 m) on the nearest. Breath = a RANDOM player within 30 m of the centre, the nearest twice as likely (math.random(1, n+1) falls back to its current target). It does NOT switch to whoever hits hardest; it fights only once someone hit it (fan server brain.h:241-262, aggro.h:49-56).
+- **Stage change waits for the fight**: it starts 1.33 s before 15:00 / 25:00 and checks every 0.2 s for alive AND ready AND NOT in combat (RankUpTimer.txt Tick pc 148-227); then a NEW full-Health object, untargetable 1.33 s more (Passive rankTwo/ThreeTransTime). So a take arriving 14:58.7-15:01.3 waits and meets stage 2; one that started before keeps stage 1 to the end (`stage_for_fight`).
+- **Respawn**: 300 s after the kill, same object, full Health (ability_Parasite_Death respawnTime 300, ResurrectObject), untargetable 2 / 5 / 5 s (Passive rank spawn times); a stage change due meanwhile happens then. **Level = by match time, not half**: NPC data `levelIncreaseOnlyOnSpawn false`, and the fan server sets every NPC's level from the clock once a second with the game's own function (match.cpp:273-286, game.h:1093-1096) (`respawn()`).
+- **Leash**: when everyone leaves it gets +2000 Health regen per 5 s (400/s) until hit again (Passive.txt:519-523): no taking it in pieces.
+- **Immune to stuns, roots, fear, knockback, silence, slows** (Passive.txt:351-405). Step (d)'s stage-1 fights ignored that (see UNSURE above and below).
+- **Buffs**: Minor (stage 2) +25 Power, Major (stage 3) +50 Power, BOTH + 3% max Health regen per 5 s, 120 / 180 s, on every LIVING player of the team (MinorBuff/MajorBuff.txt; regen units: fan server regen.h:4-7). Large Striders: 240 s (EmpoweredMinions.txt).
+- **XP**: the creature split, 100 / 65 / 43 / 33 / 26% EACH for 1-5 near (map_vim section 4; fan server economy_rules.h:16-18 keeps classic experience for the Parasite).

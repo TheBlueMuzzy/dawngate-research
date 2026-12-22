@@ -128,8 +128,25 @@ class Parasite(sim.Enemy):
         self.fire_per_stack = s["fire_per_stack"]
         self.hunter_ok = KNOBS["parasite_hunter"]
         self.is_parasite = True
+        self._cc_immune = KNOBS["parasite_cc_immune"]
+
+    # The game files make it immune to stuns, knockups and fear (data
+    # "cc_immune"). With knob parasite_cc_immune on, a kit's push of its next
+    # swing is ignored; its own reschedule after a swing always counts.
+    @property
+    def next_swing(self):
+        return self._next_swing
+
+    @next_swing.setter
+    def next_swing(self, v):
+        if (getattr(self, "_cc_immune", False) and getattr(self, "_next_swing", 0.0) > 0
+                and not getattr(self, "_own_swing", False)):
+            return                                # a stun / knockup / fear push: ignored
+        self._own_swing = False
+        self._next_swing = v
 
     def swing_at(self, eng, st):
+        self._own_swing = True                    # the engine reschedules right after this
         t = eng.t
         burning = fire_stacks(eng, t) > 0         # read before the hit (game files)
         before = eng.dmg_taken
@@ -182,6 +199,8 @@ def parasite_take(setup=None, minute=None, start_health=None, items=None, level=
         t_w = eng.t
         eng.wait(DATA["stages"][0]["from_s"] - eng.t)    # stand at the pit until 5:00
         wait_s = eng.t - t_w
+    if stage_for_fight(eng.t)[0] >= 2:
+        return _solo_from_team(eng, walk_in, wait_s, hp_start, prep_s, to_place, max_s)
     eng.parasite_fire, eng.parasite_fire_peak = [], 0
     eng.parasite_phys = eng.parasite_fire_dmg = 0.0
     eng.heal_cut_until = -1.0
@@ -226,6 +245,338 @@ def parasite_take(setup=None, minute=None, start_health=None, items=None, level=
     out["vim_per_min"] = out["vim"] / out["take_s"] * 60.0 if won else 0.0
     out["safe"] = bool(won and out["hp_share"] >= KNOBS["parasite_safe_hp_share"])
     out["engine"] = eng
+    return out
+
+
+# ------------------------------------------------------------ stages 2 and 3 (step d2)
+SC = DATA["stage_change"]
+BREATH, ORBS, PATTERN = DATA["breath"], DATA["orbs"], DATA["pattern"]
+
+
+def stage_for_fight(t_s):
+    """(stage, when it can be hit) for a take that reaches the Parasite at
+    t_s. The stage change starts 1.33 s before 15:00 / 25:00 and the new
+    object is untargetable 1.33 s more, so a take arriving in that window
+    waits for 15:01.3 / 25:01.3 and meets the new stage. A fight that has
+    already started keeps its stage to the end (the change waits while it is
+    in combat: RankUpTimer), so a take arriving before the window fights
+    the old stage however long it lasts."""
+    for st in DATA["stages"][1:]:
+        a = st["from_s"] - SC["transform_s"]
+        b = st["from_s"] + SC["new_object_untargetable_s"]
+        if a <= t_s < b:
+            return st["stage"], b
+    return stage_at(t_s), t_s
+
+
+def respawn(kill_t, stage):
+    """After a kill at kill_t (stage `stage`): when it can be hit again, its
+    stage and level. Back 300 s later (same object, full Health), then its
+    spawn animation (untargetable 2 / 5 / 5 s). If a stage change fell due
+    while it was dead it happens now: 1.33 s change + 1.33 s new object.
+    Level by MATCH TIME (data "respawn"), not half."""
+    alive = kill_t + DATA["respawn"]["respawn_s"]
+    t = alive + SC["respawn_untargetable_s"][stage - 1]
+    due = stage_at(alive)
+    if due > stage:
+        stage = due
+        t += SC["transform_s"] + SC["new_object_untargetable_s"]
+    return {"alive_t": alive, "targetable_t": t, "stage": stage, "level": level_at(t)}
+
+
+def front_index(engs, alive):
+    """Who stands nearest the Parasite (takes every basic and the fire)."""
+    who = KNOBS["parasite_front"]
+    idx = [i for i in alive]
+    if who != "tankiest":
+        named = [i for i in idx if engs[i].setup.get("shaper") == who]
+        if named:
+            return named[0]
+    def tank(i):
+        st = engs[i].stats()
+        return engs[i].hp * (1 + max(0.0, st.armor) / 100.0)
+    return max(idx, key=tank)
+
+
+def zone_share(i, front, n):
+    """Expected share of one Breath that member i stands in (data
+    "targeting"): the Breath picks one of the n at random, the nearest twice
+    as likely (math.random(1, n+1) falls back to its current target); the
+    zone also covers parasite_zone_crowd - 1 others. Expected value, not one
+    random roll."""
+    if n <= 1:
+        return 1.0
+    q = (2.0 if i == front else 1.0) / (n + 1)
+    c = min(KNOBS["parasite_zone_crowd"], n)
+    return q + (1 - q) * (c - 1) / (n - 1)
+
+
+def _end_fight(eng):
+    """The tail of Engine.fight (and the kits' own fight() resets)."""
+    eng.in_combat = False
+    eng.out_of_combat_since = eng.t
+    eng.combat_since = None
+    eng.fight_camp_type = None
+    if hasattr(eng, "camp_type"):
+        eng.camp_type = None
+    if hasattr(eng, "e_pending"):
+        eng.e_pending = []
+    if hasattr(eng, "r_clouds"):
+        eng.r_clouds, eng.r_next_tick = [], 1e9
+    if hasattr(eng, "w_emp_until"):
+        eng.w_emp_until = min(eng.w_emp_until, eng.t)
+
+
+def team_fight(engs, jungler=0, max_s=300.0):
+    """One Parasite fight for 1-5 shapers (any stage). `engs` are standing at
+    the Parasite (they are changed: pass copies). The first one to arrive
+    waits for the rest; a take arriving in a stage change waits for the new
+    stage (stage_for_fight).
+
+    Each member's own engine fights it (his kit, items, heals); they step
+    together, 0.05 s at a time. The Parasite acts on its own clock (data
+    "pattern", "targeting"):
+      * basics (and the fire) on the nearest member (knob parasite_front);
+      * stage 2/3: after 4 basics a special: stage 2 Breath, stage 3 Orbs and
+        Breath in turn (Orbs first);
+      * Breath: 8 ticks of magic on whoever is in its 5 m zone (expected
+        share, zone_share; knob parasite_breath_ticks);
+      * Orbs: one at every member; each member takes parasite_zone_crowd
+        orbs (his and his neighbours'), none with parasite_orb_dodge;
+      * immune to stuns / knockups / fear (its own clock ignores them).
+    Only the jungler (index `jungler`) has Vanquish and Hunter.
+    Returns a dict (see the end)."""
+    n0 = len(engs)
+    t0 = max(e.t for e in engs)
+    stage, t_start = stage_for_fight(t0)
+    for e in engs:
+        if e.t < t_start:
+            e.wait(t_start - e.t)
+    p = Parasite(t_start)
+    basic = p.attack
+    p.attack = 0.0                     # the members' engines never swing it; this loop does
+    xp_total, p.xp = p.xp, 0.0         # XP is shared below, not all to the killer
+    ba = DATA["basic_attack"]
+    private = []
+    for i, e in enumerate(engs):
+        e.parasite_fire, e.parasite_fire_peak = [], 0
+        e.parasite_phys = e.parasite_fire_dmg = 0.0
+        e.parasite_zone = 0.0
+        e.heal_cut_until = -1.0
+        e.quiet_s = e.t - e.last_taken
+        e.fight_camp_type = "parasite"
+        if hasattr(e, "camp_type"):
+            e.camp_type = "parasite"       # Freia / Desecrator: R allowed (knobs *_r_camp_types)
+        e.start_fight([p])
+        private.append({"dots": [], "burn_until": -1, "hunter_ok": KNOBS["parasite_hunter"] if i == jungler else False})
+    alive = list(range(n0))
+    hp0 = [e.hp for e in engs]
+    vim0 = [e.vim for e in engs]
+    dealt0 = [e.dmg_dealt for e in engs]
+    lvl0 = [e.level for e in engs]
+
+    def enter(i):
+        p.dots, p.burn_until, p.hunter_ok = private[i]["dots"], private[i]["burn_until"], private[i]["hunter_ok"]
+
+    def leave(i):
+        private[i]["dots"], private[i]["burn_until"] = p.dots, p.burn_until
+
+    j = engs[jungler]
+    enter(jungler)
+    j.vanquish([p], "parasite")
+    leave(jungler)
+    dt = KNOBS["dt"]
+    t = t_start
+    end = t_start + max_s
+    p.aggro = True
+    next_basic = t_start + KNOBS["creature_first_swing_s"]
+    last_basic, agent_free, counter, alternate = -1e9, t_start, 0, False
+    ready = {"breath": -1e9, "orbs": -1e9}
+    events = []                        # (time, kind, raw, shares {i: share}) zone damage to come
+    log = []
+    front = front_index(engs, alive)
+
+    def zone_hit(raw, shares):
+        for i, sh in shares.items():
+            if i in alive and sh > 0:
+                e = engs[i]
+                st = e.stats()
+                before = e.dmg_taken
+                e.take_magic(raw * sh, st)
+                e.parasite_zone += e.dmg_taken - before
+
+    while p.alive and alive and t < end - 1e-9:
+        # ---- the Parasite, at t
+        for ev in [ev for ev in events if ev[0] <= t + 1e-9]:
+            events.remove(ev)
+            zone_hit(ev[2], ev[3])
+        if t >= agent_free - 1e-9:
+            special_due = stage >= 2 and counter >= PATTERN["basics_per_special"] and \
+                t >= last_basic + KNOBS["parasite_special_after_basic_s"] - 1e-9
+            if special_due:
+                kind = "breath" if stage == 2 or alternate else "orbs"
+                if t >= ready[kind] - 1e-9:
+                    alternate = (kind == "orbs")
+                    counter = 0
+                    n = len(alive)
+                    if kind == "breath":
+                        raw = BREATH["damage"][stage - 1] + BREATH["power_ratio"] * p.power
+                        shares = {i: zone_share(i, front, n) for i in alive}
+                        for k in range(min(BREATH["ticks"], KNOBS["parasite_breath_ticks"])):
+                            events.append((t + BREATH["first_tick_s"] + k * BREATH["tick_s"], "breath", raw, shares))
+                        agent_free = t + BREATH["agent_free_s"]
+                    else:
+                        raw = ORBS["damage"] + ORBS["power_ratio"] * p.power
+                        hits = 0 if KNOBS["parasite_orb_dodge"] else min(KNOBS["parasite_zone_crowd"], n)
+                        events.append((t + ORBS["land_s"], "orbs", raw, {i: hits for i in alive}))
+                        agent_free = t + ORBS["agent_free_s"]
+                    ready[kind] = t + (BREATH if kind == "breath" else ORBS)["cooldown_s"]
+                    log.append((round(t, 2), kind))
+            elif t >= next_basic - 1e-9 and (stage == 1 or counter < PATTERN["basics_per_special"]):
+                e = engs[front]
+                st = e.stats()
+                p.attack = basic
+                p.swing_at(e, st)          # the basic + the fire, on the nearest member
+                p.attack = 0.0
+                if stage >= 2:
+                    counter += 1
+                last_basic = t
+                slow = 1 / 0.7 if p.stacks("subdue", t) else 1.0
+                if p.stacks("lockdown", t):
+                    slow = 1 / 0.6
+                aslow = p.stacks("atk_slow", t)
+                if aslow:
+                    slow *= 1 / (1 - aslow)
+                next_basic = t + ba["interval_s"] * slow
+                log.append((round(t, 2), "basic", front))
+        # ---- the members, t -> t + dt
+        for i in list(alive):
+            e = engs[i]
+            if e.hp <= 0:
+                continue
+            enter(i)
+            if i == jungler and KNOBS.get("vanquish_mid_fight", True) and KNOBS["vanquish"] and e.t >= e.vanq_ready:
+                e.vanquish([p], "parasite")
+            if p.alive:
+                e.step(dt)
+            else:
+                e.t += dt
+            leave(i)
+        t += dt
+        for i in list(alive):
+            if engs[i].hp <= 0:
+                alive.remove(i)
+                log.append((round(t, 2), "dies", i))
+                if i == front and alive:
+                    front = front_index(engs, alive)
+    for i in range(n0):
+        engs[i].t = max(engs[i].t, t)
+        _end_fight(engs[i])
+    won = not p.alive
+    killer = None
+    members = []
+    share = DATA["reward"]["xp_share_each"]
+    for i, e in enumerate(engs):
+        st = e.stats()
+        got_vim = e.vim - vim0[i]
+        if won and i in alive and got_vim > 0:
+            killer = i
+        members.append({
+            "shaper": e.setup.get("shaper"), "level": lvl0[i], "items": list(e.setup.get("items", [])),
+            "alive": i in alive, "hp_start": hp0[i], "hp_left": max(0.0, e.hp), "max_hp": st.max_hp,
+            "hp_share": max(0.0, e.hp) / st.max_hp, "dealt": e.dmg_dealt - dealt0[i],
+            "taken_phys": e.parasite_phys, "taken_fire": e.parasite_fire_dmg, "taken_zone": e.parasite_zone,
+            "fire_peak": e.parasite_fire_peak, "front": False, "vim": 0.0, "xp": 0.0})
+    if won:
+        n_near = len(alive)
+        xp_each = xp_total * share[min(n_near, len(share)) - 1]
+        for i in alive:
+            e, m = engs[i], members[i]
+            if i != killer:
+                e.vim += p.vim                    # every teammate gets it (the killer got it in kill())
+            m["vim"] = e.vim - vim0[i]
+            e.gain_xp(xp_each)
+            m["xp"] = xp_each
+            m["level_after"] = e.level
+    front_names = sorted({x[2] for x in log if x[1] == "basic"})
+    for i in front_names:
+        members[i]["front"] = True
+    buff = DATA["reward"]["buffs"].get(str(stage)) if won else None
+    return {
+        "won": won, "stage": stage, "parasite_level": p.level, "parasite_hp": p.max_hp,
+        "parasite_hp_left_share": max(0.0, p.hp) / p.max_hp, "arrive_t": t0, "start_t": t_start,
+        "fight_s": t - t_start, "n": n0, "deaths": n0 - len(alive), "members": members,
+        "vim_each": p.vim if won else 0.0, "team_vim": p.vim * 5 if won else 0.0,
+        "xp_total": xp_total if won else 0.0, "buff": buff,
+        "strider": DATA["reward"]["empowered_minions"] if (won and stage == 3) else None,
+        "safe": bool(won and len(alive) == n0 and
+                     min(m["hp_share"] for m in members) >= KNOBS["parasite_safe_hp_share"]),
+        "log": log, "killer": killer,
+    }
+
+
+def _solo_from_team(eng, walk_in, wait_s, hp_start, prep_s, to_place, max_s):
+    """parasite_take for stage 2/3 (or a take arriving in a stage change):
+    the team fight with one member, in parasite_take's dict."""
+    lvl0, vim0 = eng.level, eng.vim
+    r = team_fight([eng], jungler=0, max_s=max_s)
+    m = r["members"][0]
+    won = r["won"]
+    out = {
+        "won": won, "start_t": r["start_t"], "walk_in_s": walk_in, "fight_s": r["fight_s"],
+        "hp_start": hp_start, "hp_left": m["hp_left"], "max_hp": m["max_hp"], "hp_share": m["hp_share"],
+        "parasite_level": r["parasite_level"], "parasite_hp": r["parasite_hp"],
+        "parasite_hp_left_share": r["parasite_hp_left_share"], "stage": r["stage"],
+        "level_before": lvl0, "level_after": eng.level, "fire_peak": m["fire_peak"],
+        "taken_phys": m["taken_phys"], "taken_fire": m["taken_fire"], "taken_zone": m["taken_zone"],
+        "vanquish": None, "r_casts": None, "dealt": m["dealt"], "items": m["items"],
+        "vim": eng.vim - vim0 if won else 0.0, "team_vim": r["team_vim"], "xp": m["xp"], "buff": r["buff"],
+        "walk_out_s": 0.0, "wait_s": wait_s + (r["start_t"] - r["arrive_t"]), "prep_s": prep_s,
+    }
+    if won:
+        t1 = eng.t
+        eng.walk(WALK_M[to_place])
+        out["walk_out_s"] = eng.t - t1
+    out["take_s"] = prep_s + walk_in + out["wait_s"] + out["fight_s"] + out["walk_out_s"]
+    out["vim_per_min"] = out["vim"] / out["take_s"] * 60.0 if won else 0.0
+    out["safe"] = bool(won and out["hp_share"] >= KNOBS["parasite_safe_hp_share"])
+    out["engine"] = eng
+    return out
+
+
+def buff_vim(stage):
+    """A cheap vim reading of the team buff: its Power at the shop's price of
+    Power (items.VIM_PER_POINT, 38 vim a point), per player, while it lasts.
+    The regen (3% max Health per 5 s) has no shop price in that table: left
+    out. Rented for 120 / 180 s, so it is NOT the same as owning items."""
+    import items as itm
+    b = DATA["reward"]["buffs"][str(stage)]
+    return b["power"] * itm.VIM_PER_POINT["Power"]
+
+
+def parasite_team_take(members, minute, max_s=300.0):
+    """A take by a group at `minute` (any stage). members: list of
+    (shaper, engine) or shaper names. A name = that shaper as the farm model
+    has him at `minute`, after a back (full Health, all vim spent on
+    build_list: the step (d) 'back' rule). The FIRST one is the jungler
+    (Vanquish, Hunter). Everyone walks from the fountain; the fight starts
+    when the last one arrives. Returns team_fight's dict + 'take_s'."""
+    engs = []
+    for m in members:
+        if isinstance(m, str):
+            eng, _, _ = farm_state(m, minute)
+            engs.append(fresh_back(m, eng))
+        else:
+            engs.append(copy.deepcopy(m))
+    prep = KNOBS["recall_channel_s"] + KNOBS["loop2_shop_s"]
+    t_from = min(e.t for e in engs) - prep
+    for e in engs:
+        e.walk(WALK_M["fountain-mortal"])
+        if stage_at(e.t) is None:
+            e.wait(DATA["stages"][0]["from_s"] - e.t)
+    out = team_fight(engs, jungler=0, max_s=max_s)
+    out["take_s"] = max(e.t for e in engs) - t_from
+    out["engines"] = engs
     return out
 
 
