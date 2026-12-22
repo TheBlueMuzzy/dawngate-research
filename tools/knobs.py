@@ -509,7 +509,9 @@ KNOBS = {
     # a share than the other build's (else the old order decides).
     "sim2_clarity_margin": 0.05,
     # Finalists re-judged on the grid under the other Haste model (best by mean).
-    "sim2_other_model_n": 15,
+    # 10 (was 15): keeps each goal's run inside one 10-minute foreground run
+    # now that studies add finalists; the pick is always included.
+    "sim2_other_model_n": 10,
     # Gap-flag field: the finalists + this many stage-2 builds spread over its ranking.
     "sim2_field_extra": 30,
     # The vim curve: an item is "on" it when (stats at vim rates + measured

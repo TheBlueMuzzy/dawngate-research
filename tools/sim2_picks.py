@@ -782,7 +782,7 @@ def write_picks_md(allres):
         if tg:
             L.append(f"- **These {len(tg)} builds are equally good** (mean within {s2.TIE} of the best):")
             for g in tg:
-                L.append(f"  - {fmt(g['order'])}: mean {g['mean']:+.3f}, worst {g['worst']:+.3f}, top share "
+                L.append(f"  - {fmt(g['order'])}: mean {g['mean']:+.3f}, worst {g.get('worst', float('nan')):+.3f}, top share "
                          f"{g['top_share']:.0%}; {g.get('identity', '?')} ({g['clarity']:.0%}); {g['flags']} flags")
         L.append(f"- **Pick:** {fmt(p['order'])}" + (f", because {r['pick_reason']}" if r.get("pick_reason") else ""))
         L.append(f"  - mean {p['mean']:+.3f}, worst {p['worst']:+.3f}, top share {p['top_share']:.0%}"
