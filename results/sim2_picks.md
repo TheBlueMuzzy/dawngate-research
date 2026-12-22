@@ -18,94 +18,71 @@ Nothing here is live: the site and `tools/guide_data.py` are unchanged. The same
 ## Armor Bruiser (Petrus)
 
 - Judge: {'duel': 1.0, 'gank': 1.0, 'reach': 0.25}. First back for the vim curve: Might.
-- **These 28 builds are equally good** (mean within 0.04 of the best):
-  - Decay > Ambition > Justice > Faith > Adamance > Defiance: mean +0.071, worst -0.106, top share 96%; Reprimand (Q) bruiser (37%); 0 flags
-  - Decay > Ambition > Justice > Hope > Adamance > Defiance: mean +0.059, worst -0.117, top share 94%; Reprimand (Q) bruiser (37%); 0 flags
-  - Decay > Ambition > Justice > Adamance > Faith > Defiance: mean +0.061, worst -0.129, top share 87%; Reprimand (Q) bruiser (37%); 0 flags
-  - Decay > Glory > Ambition > Subjugation > Adamance > Defiance: mean +0.062, worst -0.138, top share 85%; ability-combo bruiser (34%); 0 flags
-  - Decay > Ambition > Justice > Adamance > Hope > Defiance: mean +0.052, worst -0.138, top share 84%; Reprimand (Q) bruiser (37%); 0 flags
-  - Decay > Glory > Ambition > Adamance > Subjugation > Defiance: mean +0.062, worst -0.134, top share 83%; ability-combo bruiser (34%); 0 flags
-  - Decay > Passion > Justice > Subjugation > Defiance > Adamance: mean +0.051, worst -0.159, top share 78%; Reprimand (Q) bruiser (37%); 0 flags
-  - Decay > Ambition > Glory > Adamance > Subjugation > Defiance: mean +0.056, worst -0.141, top share 74%; ability-combo bruiser (34%); 0 flags
-  - Decay > Ambition > Glory > Subjugation > Adamance > Defiance: mean +0.055, worst -0.146, top share 74%; ability-combo bruiser (34%); 0 flags
-  - Decay > Ambition > Justice > Defiance > Adamance > Faith: mean +0.054, worst -0.159, top share 74%; Reprimand (Q) bruiser (37%); 0 flags
-  - Decay > Ambition > Justice > Adamance > Subjugation > Defiance: mean +0.052, worst -0.145, top share 71%; Reprimand (Q) bruiser (36%); 0 flags
-  - Decay > Glory > Ambition > Justice > Adamance > Defiance: mean +0.051, worst -0.124, top share 71%; Reprimand (Q) skirmisher (37%); 0 flags
-  - Decay > Glory > Ambition > Adamance > Defiance > Subjugation: mean +0.052, worst -0.137, top share 71%; ability-combo bruiser (34%); 0 flags
-  - Decay > Ambition > Justice > Passion > Adamance > Defiance: mean +0.051, worst -0.159, top share 71%; Reprimand (Q) bruiser (38%); 0 flags
-  - Decay > Glory > Ambition > Defiance > Adamance > Subjugation: mean +0.051, worst -0.117, top share 71%; ability-combo bruiser (34%); 0 flags
-  - Decay > Ambition > Faith > Justice > Adamance > Defiance: mean +0.053, worst -0.138, top share 69%; Reprimand (Q) bruiser (37%); 0 flags
-  - Decay > Ambition > Justice > Faith > Defiance > Adamance: mean +0.051, worst -0.165, top share 63%; Reprimand (Q) bruiser (37%); 0 flags
-  - Decay > Faith > Equilibrium > Justice > Adamance > Defiance: mean +0.034, worst -0.188, top share 63%; Reprimand (Q) bruiser (36%); 0 flags
-  - Decay > Ambition > Justice > Defiance > Faith > Adamance: mean +0.044, worst -0.183, top share 60%; Reprimand (Q) bruiser (37%); 0 flags
-  - Decay > Glory > Faith > Justice > Adamance > Defiance: mean +0.045, worst -0.163, top share 60%; ability-combo bruiser (35%); 0 flags
-  - Decay > Ambition > Justice > Subjugation > Adamance > Defiance: mean +0.043, worst -0.174, top share 60%; Reprimand (Q) bruiser (36%); 0 flags
-  - Decay > Glory > Ambition > Vengeance > Adamance > Defiance: mean +0.041, worst -0.132, top share 52%; Reprimand (Q) bruiser (35%); 0 flags
-  - Decay > Glory > Ambition > Subjugation > Defiance > Adamance: mean +0.039, worst -0.175, top share 49%; ability-combo bruiser (34%); 0 flags
-  - Decay > Justice > Ambition > Adamance > Defiance > Subjugation: mean +0.039, worst -0.174, top share 48%; Reprimand (Q) bruiser (36%); 0 flags
-  - Decay > Glory > Ambition > Equilibrium > Adamance > Defiance: mean +0.043, worst -0.180, top share 47%; ability-combo bruiser (34%); 0 flags
-  - Decay > Glory > Ambition > Passion > Adamance > Defiance: mean +0.041, worst -0.144, top share 44%; Reprimand (Q) bruiser (36%); 0 flags
-  - Decay > Faith > Glory > Justice > Adamance > Defiance: mean +0.035, worst -0.187, top share 43%; ability-combo bruiser (35%); 0 flags
-  - Decay > Glory > Ambition > Faith > Adamance > Defiance: mean +0.059, worst -0.097, top share 82%; ability-combo tank (33%); 0 flags
-- **Pick:** Decay > Ambition > Justice > Faith > Adamance > Defiance, because a clearer identity ('Reprimand (Q) bruiser', 37% of its damage from one source) than 1 others (at most 33%); the highest top share (96%) of the 27 equally clear ones
-  - mean +0.071, worst -0.106, top share 96%; build efficiency 0.85 (vim curve)
-  - plays as: **Reprimand (Q) bruiser** (37% of its damage from one source)
-  - power spikes: 11:59 (#2) +0.00, 22:00 (#5) +0.09; best vs the field at 22:00 (+0.13)
+- **These 15 builds are equally good** (mean within 0.04 of the best):
+  - Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance: mean +0.096, worst -0.107, top share 100%; ability-combo bruiser (33%); 0 flags
+  - Decay > Vengeance > Ambition > Adamance > Subjugation > Defiance: mean +0.083, worst -0.146, top share 96%; ability-combo bruiser (33%); 0 flags
+  - Decay > Ambition > Justice > Faith > Adamance > Defiance: mean +0.085, worst -0.100, top share 88%; Reprimand (Q) bruiser (36%); 0 flags
+  - Decay > Vengeance > Ambition > Equilibrium > Adamance > Defiance: mean +0.077, worst -0.156, top share 87%; ability-combo bruiser (35%); 0 flags
+  - Decay > Vengeance > Ambition > Glory > Adamance > Defiance: mean +0.070, worst -0.141, top share 85%; ability-combo bruiser (34%); 0 flags
+  - Decay > Vengeance > Ambition > Passion > Adamance > Defiance: mean +0.073, worst -0.146, top share 83%; Reprimand (Q) bruiser (36%); 0 flags
+  - Decay > Vengeance > Ambition > Adamance > Defiance > Subjugation: mean +0.072, worst -0.156, top share 79%; ability-combo bruiser (33%); 0 flags
+  - Decay > Vengeance > Ambition > Adamance > Hope > Defiance: mean +0.069, worst -0.143, top share 77%; ability-combo bruiser (35%); 0 flags
+  - Decay > Vengeance > Ambition > Adamance > Equilibrium > Defiance: mean +0.070, worst -0.178, top share 73%; ability-combo bruiser (35%); 0 flags
+  - Decay > Vengeance > Ambition > Faith > Adamance > Defiance: mean +0.072, worst -0.117, top share 72%; ability-combo bruiser (34%); 0 flags
+  - Decay > Vengeance > Ambition > Justice > Adamance > Defiance: mean +0.071, worst -0.137, top share 91%; ability-combo bruiser (25%); 0 flags
+  - Decay > Glory > Ambition > Subjugation > Adamance > Defiance: mean +0.071, worst -0.130, top share 71%; ability-combo bruiser (34%); 1 flags
+  - Decay > Glory > Ambition > Adamance > Subjugation > Defiance: mean +0.073, worst -0.127, top share 71%; ability-combo bruiser (34%); 1 flags
+  - Decay > Ambition > Glory > Adamance > Subjugation > Defiance: mean +0.070, worst -0.131, top share 69%; ability-combo bruiser (34%); 1 flags
+  - Decay > Ambition > Glory > Subjugation > Adamance > Defiance: mean +0.068, worst -0.134, top share 62%; ability-combo bruiser (34%); 1 flags
+- **Pick:** Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance, because fewer gap flags (0) than 4 of the 14 others; a clearer identity ('ability-combo bruiser', 33% of its damage from one source) than 1 others (at most 25%); the highest top share (100%) of the 10 equally clear ones
+  - mean +0.096, worst -0.107, top share 100%; build efficiency 0.84 (vim curve)
+  - plays as: **ability-combo bruiser** (33% of its damage from one source)
+  - power spikes: 12:19 (#2) +0.18, 22:00 (#5) +0.08; best vs the field at 12:19 (+0.22)
   - gap flags: none
-  - under the other Haste model ('ratio'): pick **changes** to Decay > Ambition > Justice > Hope > Adamance > Defiance (mean +0.055, top share 93%)
-  - judge weights: the pick stays under 5 of 9 what-ifs (each judge x0.5, x2, off); it changes under: duel x2 -> Decay > Glory > Ambition > Subjugation > Adamance > Defiance; gank x0.5 -> Decay > Glory > Ambition > Subjugation > Adamance > Defiance; gank off -> Decay > Faith > Equilibrium > Justice > Adamance > Defiance (our pick leaves the tie group); reach x2 -> Decay > Ambition > Justice > Hope > Adamance > Defiance
-- **Glory: with vs without** (whole grid; 14 finalists with it, 14 without)
-  - best with Glory: Decay > Glory > Ambition > Subjugation > Adamance > Defiance: mean +0.062, worst -0.138, top share 85%; ability-combo bruiser; flags none
-  - best without: Decay > Ambition > Justice > Faith > Adamance > Defiance: mean +0.071, worst -0.106, top share 96%; Reprimand (Q) bruiser; flags none
-  - mean gap -0.010 (a tie); the best with Glory beats the best without in 59% of games (clearly, by more than 0.04: 0%; clearly loses: 0%); where it sits when it wins: slot 2 94%, slot 3 6%
-- **Vim curve check:** under the curve in the pick: Justice, Faith, Adamance, Defiance; over the curve, not in the pick: none
+  - under the other Haste model ('ratio'): pick the same
+  - judge weights: the pick stays under 8 of 9 what-ifs (each judge x0.5, x2, off); it changes under: gank off -> Decay > Faith > Equilibrium > Justice > Adamance > Defiance
+- **Glory: with vs without** (whole grid; 5 finalists with it, 13 without)
+  - best with Glory: Decay > Vengeance > Ambition > Glory > Adamance > Defiance: mean +0.070, worst -0.141, top share 85%; ability-combo bruiser; flags none
+  - best without: Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance: mean +0.096, worst -0.107, top share 100%; ability-combo bruiser; flags none
+  - mean gap -0.025 (a tie); the best with Glory beats the best without in 8% of games (clearly, by more than 0.04: 0%; clearly loses: 2%); where it sits when it wins: slot 2 100%
+- **Vim curve check:** under the curve in the pick: Subjugation, Adamance, Defiance; over the curve, not in the pick: none
 - **Live tab:** Decay > Justice > Ambition > Adamance > Defiance > Subjugation
-  - mean +0.039, worst -0.174, top share 48%
-  - vs pick: different items; mean gap +0.032 (a tie)
-- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Faith** 100%, **Adamance** 100%, **Defiance** 100%; best other: Hope 97%, Subjugation 93%
+  - mean +0.052, worst -0.155, top share 26%
+  - vs pick: different items; mean gap +0.044 (not a tie)
+- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Subjugation** 100%, **Adamance** 100%, **Defiance** 100%; best other: Justice 97%, Equilibrium 93%
 - Slots 4-6 (exact position):
-  - 4th: not confident (equal: Faith, Adamance, Hope, Defiance, Passion): Faith tops 100%; Adamance tops 100% (10 builds with this core)
-    - Faith wins most: no clear pattern (spread over the games)
+  - 4th: not confident (equal: Subjugation, Adamance, Justice, Equilibrium, Passion, Glory, Faith): Subjugation tops 100%; Adamance tops 98% (10 builds with this core)
+    - Subjugation wins most: no clear pattern (spread over the games)
     - Adamance wins most: no clear pattern (spread over the games)
-  - 5th: not confident (equal: Faith, Adamance, Hope, Subjugation): Faith tops 100%; Adamance tops 100% (10 builds with this core)
-    - Faith wins most: no clear pattern (spread over the games)
+  - 5th: not confident (equal: Adamance, Subjugation, Hope, Defiance, Equilibrium): Adamance tops 100%; Subjugation tops 98% (10 builds with this core)
     - Adamance wins most: no clear pattern (spread over the games)
-  - 6th: Defiance or Faith: the order between them is a tie (each tops 100%)
-- Pick after each buy (on-time game): #1 7:46 lv7 +0.11, #2 11:59 lv9 +0.12, #3 15:39 lv11 +0.03, #4 18:39 lv12 +0.02, #5 22:00 lv14 +0.11, #6 25:20 lv16 +0.05
-- Live after each buy: #1 7:46 lv7 +0.11, #2 12:39 lv10 +0.05, #3 15:39 lv11 +0.03, #4 18:59 lv12 -0.02, #5 22:20 lv14 +0.06, #6 25:40 lv16 +0.05
-- Stage 1 vs stage 2: 514800 builds ranked; 190 judged by the full sim; rank correlation +0.61 over all judged, +0.46 inside the top 150; stage-2 winner was stage-1 rank 352 (inside the cut).
-- Run time: {'pairs': 23.1, 'stage1': 1.3, 'stage2': 40.8, 'grid': 211.5, 'playstyle': 56.7, 'other_haste_model': 80.4, 'total': 414.4}
+    - Subjugation wins most: no clear pattern (spread over the games)
+  - 6th: Defiance or Subjugation: the order between them is a tie (each tops 100%)
+- Pick after each buy (on-time game): #1 7:46 lv7 +0.11, #2 12:19 lv9 +0.30, #3 15:19 lv11 +0.05, #4 18:39 lv12 +0.02, #5 22:00 lv14 +0.09, #6 25:20 lv16 +0.08
+- Live after each buy: #1 7:46 lv7 +0.11, #2 12:39 lv10 +0.07, #3 15:39 lv11 +0.05, #4 18:59 lv12 +0.01, #5 22:20 lv14 +0.06, #6 25:40 lv16 +0.06
+- Stage 1 vs stage 2: 514800 builds ranked; 1086 judged by the full sim; rank correlation +0.80 over all judged, +0.80 inside the top 1045; stage-2 winner was stage-1 rank 2342 (inside the cut).
+- Run time: {'pairs': 0.0, 'stage1': 1.3, 'stage2': 1.7, 'grid': 1.1, 'playstyle': 74.5, 'other_haste_model': 146.0, 'total': 225.3}
 
 | Finalist | Mean | Worst | Top share | Efficiency | Plays as | Spikes | Gap flags |
 |---|---|---|---|---|---|---|---|
-| Decay > Ambition > Justice > Faith > Adamance > Defiance | +0.071 | -0.106 | 96% | 0.85 | Reprimand (Q) bruiser (37%) | 11:59 (#2) +0.00, 22:00 (#5) +0.09; best vs the field at 22:00 (+0.13) | - |
-| Decay > Glory > Ambition > Adamance > Subjugation > Defiance | +0.062 | -0.134 | 83% | 0.83 | ability-combo bruiser (34%) | 11:59 (#2) +0.03, 21:40 (#5) +0.11; best vs the field at 21:40 (+0.11) | - |
-| Decay > Glory > Ambition > Subjugation > Adamance > Defiance | +0.062 | -0.138 | 85% | 0.83 | ability-combo bruiser (34%) | 11:59 (#2) +0.03, 21:40 (#5) +0.04; best vs the field at 21:40 (+0.11) | - |
-| Decay > Ambition > Justice > Adamance > Faith > Defiance | +0.061 | -0.129 | 87% | 0.85 | Reprimand (Q) bruiser (37%) | 11:59 (#2) +0.00, 22:00 (#5) +0.13; best vs the field at 22:00 (+0.13) | - |
-| Decay > Ambition > Justice > Hope > Adamance > Defiance | +0.059 | -0.117 | 94% | 0.80 | Reprimand (Q) bruiser (37%) | 11:59 (#2) +0.00, 22:20 (#5) +0.05; best vs the field at 22:20 (+0.08) | - |
-| Decay > Glory > Ambition > Faith > Adamance > Defiance | +0.059 | -0.097 | 82% | 0.84 | ability-combo tank (33%) | 11:59 (#2) +0.03, 21:20 (#5) +0.09; best vs the field at 21:20 (+0.05) | - |
-| Decay > Ambition > Glory > Adamance > Subjugation > Defiance | +0.056 | -0.141 | 74% | 0.83 | ability-combo bruiser (34%) | 11:59 (#2) +0.00, 21:40 (#5) +0.11; best vs the field at 21:40 (+0.11) | - |
-| Decay > Ambition > Glory > Subjugation > Adamance > Defiance | +0.055 | -0.146 | 74% | 0.83 | ability-combo bruiser (34%) | 18:19 (#4) +0.01, 21:40 (#5) +0.04; best vs the field at 21:40 (+0.11) | - |
-| Decay > Ambition > Justice > Defiance > Adamance > Faith | +0.054 | -0.159 | 74% | 0.85 | Reprimand (Q) bruiser (37%) | 11:59 (#2) +0.00, 18:59 (#4) +0.04; best vs the field at 18:59 (+0.09) | - |
-| Decay > Ambition > Faith > Justice > Adamance > Defiance | +0.053 | -0.138 | 69% | 0.85 | Reprimand (Q) bruiser (37%) | 11:59 (#2) +0.00, 22:00 (#5) +0.09; best vs the field at 22:00 (+0.13) | - |
-| Decay > Ambition > Justice > Adamance > Hope > Defiance | +0.052 | -0.138 | 84% | 0.80 | Reprimand (Q) bruiser (37%) | 11:59 (#2) +0.00, 22:20 (#5) +0.08; best vs the field at 22:20 (+0.08) | - |
-| Decay > Ambition > Justice > Adamance > Subjugation > Defiance | +0.052 | -0.145 | 71% | 0.84 | Reprimand (Q) bruiser (36%) | 11:59 (#2) +0.00, 22:20 (#5) +0.07; best vs the field at 22:20 (+0.07) | - |
-| Decay > Glory > Ambition > Adamance > Defiance > Subjugation | +0.052 | -0.137 | 71% | 0.83 | ability-combo bruiser (34%) | 11:59 (#2) +0.03, 25:00 (#6) +0.10; best vs the field at 25:00 (+0.07) | - |
-| Decay > Glory > Ambition > Defiance > Adamance > Subjugation | +0.051 | -0.117 | 71% | 0.83 | ability-combo bruiser (34%) | 21:40 (#5) +0.06, 25:00 (#6) +0.10; best vs the field at 25:00 (+0.07) | - |
-| Decay > Ambition > Justice > Faith > Defiance > Adamance | +0.051 | -0.165 | 63% | 0.85 | Reprimand (Q) bruiser (37%) | 11:59 (#2) +0.00, 22:00 (#5) +0.03; best vs the field at 22:00 (+0.07) | - |
-| Decay > Passion > Justice > Subjugation > Defiance > Adamance | +0.051 | -0.159 | 78% | 0.83 | Reprimand (Q) bruiser (37%) | 19:19 (#4) +0.05, 22:40 (#5) +0.02; best vs the field at 22:40 (+0.08) | - |
-| Decay > Glory > Ambition > Justice > Adamance > Defiance | +0.051 | -0.124 | 71% | 0.85 | Reprimand (Q) skirmisher (37%) | 11:59 (#2) +0.03; best vs the field at 18:39 (+0.05) | - |
-| Decay > Ambition > Justice > Passion > Adamance > Defiance | +0.051 | -0.159 | 71% | 0.86 | Reprimand (Q) bruiser (38%) | 11:59 (#2) +0.00, 22:20 (#5) +0.02; best vs the field at 22:20 (+0.06) | - |
-| Decay > Glory > Faith > Justice > Adamance > Defiance | +0.045 | -0.163 | 60% | 0.83 | ability-combo bruiser (35%) | 11:59 (#2) +0.03, 22:00 (#5) +0.01; best vs the field at 22:00 (+0.07) | - |
-| Decay > Ambition > Justice > Defiance > Faith > Adamance | +0.044 | -0.183 | 60% | 0.85 | Reprimand (Q) bruiser (37%) | 11:59 (#2) +0.00, 18:59 (#4) +0.04; best vs the field at 18:59 (+0.09) | - |
-| Decay > Ambition > Justice > Subjugation > Adamance > Defiance | +0.043 | -0.174 | 60% | 0.84 | Reprimand (Q) bruiser (36%) | 11:59 (#2) +0.00, 22:20 (#5) +0.06; best vs the field at 22:20 (+0.07) | - |
-| Decay > Glory > Ambition > Equilibrium > Adamance > Defiance | +0.043 | -0.180 | 47% | 0.86 | ability-combo bruiser (34%) | 11:59 (#2) +0.03, 21:20 (#5) +0.04; best vs the field at 21:20 (+0.08) | - |
-| Decay > Glory > Ambition > Vengeance > Adamance > Defiance | +0.041 | -0.132 | 52% | 0.85 | Reprimand (Q) bruiser (35%) | 11:59 (#2) +0.03, 25:00 (#6) +0.01; best vs the field at 11:59 (+0.03) | - |
-| Decay > Glory > Ambition > Passion > Adamance > Defiance | +0.041 | -0.144 | 44% | 0.86 | Reprimand (Q) bruiser (36%) | 11:59 (#2) +0.03, 25:00 (#6) +0.06; best vs the field at 25:00 (+0.05) | - |
-| Decay > Justice > Ambition > Adamance > Defiance > Subjugation (live) | +0.039 | -0.174 | 48% | 0.84 | Reprimand (Q) bruiser (36%) | 15:39 (#3) +0.01, 22:20 (#5) +0.07; best vs the field at 22:20 (+0.07) | - |
-| Decay > Glory > Ambition > Subjugation > Defiance > Adamance | +0.039 | -0.175 | 49% | 0.83 | ability-combo bruiser (34%) | 11:59 (#2) +0.03, 25:00 (#6) +0.21; best vs the field at 25:00 (+0.07) | - |
-| Decay > Faith > Glory > Justice > Adamance > Defiance | +0.035 | -0.187 | 43% | 0.83 | ability-combo bruiser (35%) | 14:59 (#3) +0.03, 22:00 (#5) +0.01; best vs the field at 22:00 (+0.07) | - |
-| Decay > Faith > Equilibrium > Justice > Adamance > Defiance | +0.034 | -0.188 | 63% | 0.84 | Reprimand (Q) bruiser (36%) | 14:59 (#3) +0.00, 18:39 (#4) +0.05; best vs the field at 18:39 (+0.12) | - |
+| Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance | +0.096 | -0.107 | 100% | 0.84 | ability-combo bruiser (33%) | 12:19 (#2) +0.18, 22:00 (#5) +0.08; best vs the field at 12:19 (+0.22) | - |
+| Decay > Ambition > Justice > Faith > Adamance > Defiance | +0.085 | -0.100 | 88% | 0.85 | Reprimand (Q) bruiser (36%) | 7:46 (#1) +0.06, 22:00 (#5) +0.09; best vs the field at 22:00 (+0.22) | - |
+| Decay > Vengeance > Ambition > Adamance > Subjugation > Defiance | +0.083 | -0.146 | 96% | 0.84 | ability-combo bruiser (33%) | 12:19 (#2) +0.18, 22:00 (#5) +0.08; best vs the field at 12:19 (+0.22) | - |
+| Decay > Vengeance > Ambition > Equilibrium > Adamance > Defiance | +0.077 | -0.156 | 87% | 0.87 | ability-combo bruiser (35%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
+| Decay > Vengeance > Ambition > Passion > Adamance > Defiance | +0.073 | -0.146 | 83% | 0.87 | Reprimand (Q) bruiser (36%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
+| Decay > Glory > Ambition > Adamance > Subjugation > Defiance | +0.073 | -0.127 | 71% | 0.83 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 21:40 (#5) +0.06; best vs the field at 21:40 (+0.18) | lead_from_armor_mr_x1.5 |
+| Decay > Vengeance > Ambition > Adamance > Defiance > Subjugation | +0.072 | -0.156 | 79% | 0.84 | ability-combo bruiser (33%) | 12:19 (#2) +0.18, 25:20 (#6) +0.09; best vs the field at 12:19 (+0.22) | - |
+| Decay > Vengeance > Ambition > Faith > Adamance > Defiance | +0.072 | -0.117 | 72% | 0.85 | ability-combo bruiser (34%) | 12:19 (#2) +0.18, 21:40 (#5) +0.12; best vs the field at 12:19 (+0.22) | - |
+| Decay > Vengeance > Ambition > Justice > Adamance > Defiance | +0.071 | -0.137 | 91% | 0.85 | ability-combo bruiser (25%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
+| Decay > Glory > Ambition > Subjugation > Adamance > Defiance | +0.071 | -0.130 | 71% | 0.83 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 21:40 (#5) +0.04; best vs the field at 18:19 (+0.19) | lead_from_armor_mr_x1.5 |
+| Decay > Vengeance > Ambition > Adamance > Equilibrium > Defiance | +0.070 | -0.178 | 73% | 0.87 | ability-combo bruiser (35%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
+| Decay > Vengeance > Ambition > Glory > Adamance > Defiance | +0.070 | -0.141 | 85% | 0.85 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
+| Decay > Ambition > Glory > Adamance > Subjugation > Defiance | +0.070 | -0.131 | 69% | 0.83 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 21:40 (#5) +0.06; best vs the field at 21:40 (+0.18) | lead_from_armor_mr_x1.5 |
+| Decay > Vengeance > Ambition > Adamance > Hope > Defiance | +0.069 | -0.143 | 77% | 0.81 | ability-combo bruiser (35%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
+| Decay > Ambition > Glory > Subjugation > Adamance > Defiance | +0.068 | -0.134 | 62% | 0.83 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 21:40 (#5) +0.04; best vs the field at 18:19 (+0.19) | lead_from_armor_mr_x1.5 |
+| Decay > Justice > Ambition > Adamance > Defiance > Subjugation (live) | +0.052 | -0.155 | 26% | 0.84 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 22:20 (#5) +0.05; best vs the field at 22:20 (+0.16) | - |
+| Decay > Faith > Equilibrium > Justice > Adamance > Defiance | +0.047 | -0.186 | 47% | 0.84 | Reprimand (Q) bruiser (36%) | 7:46 (#1) +0.06, 18:39 (#4) +0.03; best vs the field at 18:39 (+0.23) | - |
+| Decay > Ambition > Equilibrium > Passion > Adamance > Defiance | +0.041 | -0.265 | 37% | 0.87 | Reprimand (Q) bruiser (36%) | 7:46 (#1) +0.06, 18:19 (#4) +0.03; best vs the field at 18:19 (+0.23) | - |
 
 Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / price):
 
@@ -133,64 +110,61 @@ Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / pr
 ## Scaling (Petrus)
 
 - Judge: {'duel': 1.0, 'gank': 1.0, 'reach': 0.25}. First back for the vim curve: Might, Life.
-- **These 13 builds are equally good** (mean within 0.04 of the best):
-  - Strife > Subjugation > Judgement > Decay > Faith > Rebirth: mean +0.031, worst -0.157, top share 100%; Reprimand (Q) bruiser (39%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Faith > Stability: mean +0.028, worst -0.168, top share 100%; Reprimand (Q) tank (38%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Rebirth > Faith: mean +0.027, worst -0.148, top share 100%; Reprimand (Q) bruiser (39%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Faith > Justice: mean +0.033, worst -0.161, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Rampancy > Faith: mean +0.033, worst -0.153, top share 100%; ability-combo tank (30%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Justice > Faith: mean +0.028, worst -0.163, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Judgement > Justice > Faith > Decay: mean +0.025, worst -0.162, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Judgement > Justice > Faith > Rampancy: mean +0.022, worst -0.162, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Judgement > Justice > Decay > Faith: mean +0.022, worst -0.160, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Justice > Rampancy: mean +0.022, worst -0.158, top share 100%; ability-combo skirmisher (33%); 0 flags
-  - Strife > Subjugation > Judgement > Justice > Rampancy > Faith: mean +0.019, worst -0.161, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Judgement > Justice > Faith > Vengeance: mean +0.019, worst -0.162, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Justice > Stability: mean +0.017, worst -0.174, top share 100%; ability-combo bruiser (30%); 0 flags
-- **Pick:** Strife > Subjugation > Judgement > Decay > Faith > Rebirth, because a clearer identity ('Reprimand (Q) bruiser', 39% of its damage from one source) than 10 others (at most 33%); the highest mean (+0.031) of the equally clear ones with the top share (100%)
-  - mean +0.031, worst -0.157, top share 100%; build efficiency 0.87 (vim curve)
-  - plays as: **Reprimand (Q) bruiser** (39% of its damage from one source)
-  - power spikes: 17:59 (#4) +0.07, 21:00 (#5) +0.04; best vs the field at 21:00 (+0.08)
+- **These 12 builds are equally good** (mean within 0.04 of the best):
+  - Strife > Subjugation > Judgement > Decay > Faith > Justice: mean +0.054, worst -0.135, top share 100%; ability-combo bruiser (30%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Faith > Rampancy: mean +0.053, worst -0.128, top share 100%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Rampancy > Faith: mean +0.051, worst -0.129, top share 100%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Faith > Rebirth: mean +0.051, worst -0.130, top share 100%; ability-combo bruiser (28%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Faith > Vengeance: mean +0.051, worst -0.132, top share 100%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Judgement > Rampancy > Decay > Faith: mean +0.050, worst -0.122, top share 100%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Justice > Faith: mean +0.048, worst -0.135, top share 100%; ability-combo bruiser (30%); 0 flags
+  - Strife > Subjugation > Judgement > Rampancy > Justice > Faith: mean +0.046, worst -0.127, top share 100%; ability-combo bruiser (30%); 0 flags
+  - Strife > Subjugation > Judgement > Justice > Faith > Decay: mean +0.046, worst -0.145, top share 100%; ability-combo bruiser (30%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Vengeance > Faith: mean +0.045, worst -0.135, top share 100%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Judgement > Justice > Faith > Rampancy: mean +0.044, worst -0.145, top share 100%; ability-combo bruiser (30%); 0 flags
+  - Strife > Subjugation > Decay > Judgement > Faith > Rampancy: mean +0.040, worst -0.159, top share 91%; ability-combo tank (29%); 0 flags
+- **Pick:** Strife > Subjugation > Judgement > Decay > Faith > Justice, because the highest mean (+0.054) of the equally clear ones with the top share (100%)
+  - mean +0.054, worst -0.135, top share 100%; build efficiency 0.86 (vim curve)
+  - plays as: **ability-combo bruiser** (30% of its damage from one source)
+  - power spikes: 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 21:00 (+0.09)
   - gap flags: none
-  - the old rule (highest top share) would pick Strife > Subjugation > Judgement > Decay > Faith > Justice
-  - under the other Haste model ('ratio'): pick **changes** to Strife > Subjugation > Judgement > Decay > Faith > Stability (mean +0.026, top share 100%)
-  - judge weights: the pick stays under 8 of 9 what-ifs (each judge x0.5, x2, off); it changes under: duel off -> Strife > Subjugation > Judgement > Decay > Rebirth > Faith
-- **Vim curve check:** under the curve in the pick: Strife, Subjugation, Faith; over the curve, not in the pick: none
+  - under the other Haste model ('ratio'): pick the same
+  - judge weights: the pick stays under 3 of 9 what-ifs (each judge x0.5, x2, off); it changes under: duel x2 -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy; duel off -> Strife > Subjugation > Judgement > Justice > Faith > Rampancy; gank x0.5 -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy; gank off -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy; reach x0.5 -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy; reach off -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy
+- **Vim curve check:** under the curve in the pick: Strife, Subjugation, Faith, Justice; over the curve, not in the pick: none
 - **Live tab:** Strife > Subjugation > Justice > Decay > Rampancy > Faith
-  - mean -0.007, worst -0.209, top share 46%
-  - vs pick: different items; mean gap +0.038 (a tie)
-- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Decay** 100%, **Faith** 100%, **Rebirth** 100%; best other: Vengeance 100%, Rampancy 100%
+  - mean +0.010, worst -0.191, top share 53%
+  - vs pick: different items; mean gap +0.044 (not a tie)
+- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Decay** 100%, **Faith** 100%, **Justice** 100%; best other: Rampancy 100%, Rebirth 100%
 - Slots 4-6 (exact position):
-  - 4th: not confident (equal: Justice, Decay): Justice tops 100%; Decay tops 100% (13 builds with this core)
+  - 4th: not confident (equal: Justice, Rampancy, Decay): Justice tops 100%; Rampancy tops 100% (11 builds with this core)
     - Justice wins most: no clear pattern (spread over the games)
-    - Decay wins most: no clear pattern (spread over the games)
-  - 5th: not confident (equal: Rampancy, Faith, Rebirth, Decay, Justice): Rampancy tops 100%; Faith tops 100% (13 builds with this core)
     - Rampancy wins most: no clear pattern (spread over the games)
-    - Faith wins most: no clear pattern (spread over the games)
-  - 6th: not confident (equal: Vengeance, Rampancy, Faith, Rebirth, Decay, Stability, Justice): Vengeance tops 100%; Rampancy tops 100% (13 builds with this core)
-    - Vengeance wins most: no clear pattern (spread over the games)
+  - 5th: not confident (equal: Rampancy, Justice, Faith, Vengeance, Decay): Rampancy tops 100%; Justice tops 100% (11 builds with this core)
     - Rampancy wins most: no clear pattern (spread over the games)
-- Pick after each buy (on-time game): #1 7:03 lv7 -0.11, #2 11:59 lv9 -0.07, #3 14:59 lv10 +0.02, #4 17:59 lv12 +0.08, #5 21:00 lv13 +0.12, #6 24:40 lv15 +0.11
-- Live after each buy: #1 7:03 lv7 -0.11, #2 11:59 lv9 -0.07, #3 15:39 lv11 +0.01, #4 18:39 lv12 +0.03, #5 21:20 lv14 +0.07, #6 24:20 lv15 +0.11
-- Stage 1 vs stage 2: 5712 builds ranked; 187 judged by the full sim; rank correlation +0.57 over all judged, +0.43 inside the top 150; stage-2 winner was stage-1 rank 28 (inside the cut).
-- Run time: {'pairs': 9.0, 'stage1': 0.0, 'stage2': 37.5, 'grid': 113.6, 'playstyle': 43.8, 'other_haste_model': 81.6, 'total': 285.8}
+    - Justice wins most: no clear pattern (spread over the games)
+  - 6th: not confident (equal: Rampancy, Justice, Rebirth, Faith, Vengeance, Decay): Rampancy tops 100%; Justice tops 100% (11 builds with this core)
+    - Rampancy wins most: no clear pattern (spread over the games)
+    - Justice wins most: no clear pattern (spread over the games)
+- Pick after each buy (on-time game): #1 7:03 lv7 -0.04, #2 11:59 lv9 -0.06, #3 14:59 lv10 +0.06, #4 17:59 lv12 +0.09, #5 21:00 lv13 +0.13, #6 24:40 lv15 +0.14
+- Live after each buy: #1 7:03 lv7 -0.04, #2 11:59 lv9 -0.06, #3 15:39 lv11 +0.01, #4 18:39 lv12 +0.03, #5 21:20 lv14 +0.08, #6 24:20 lv15 +0.13
+- Stage 1 vs stage 2: 5712 builds ranked; 602 judged by the full sim; rank correlation +0.43 over all judged, +0.40 inside the top 562; stage-2 winner was stage-1 rank 64 (inside the cut).
+- Run time: {'pairs': 0.0, 'stage1': 0.0, 'stage2': 137.9, 'grid': 189.2, 'playstyle': 65.5, 'other_haste_model': 144.4, 'total': 537.2}
 
 | Finalist | Mean | Worst | Top share | Efficiency | Plays as | Spikes | Gap flags |
 |---|---|---|---|---|---|---|---|
-| Strife > Subjugation > Judgement > Decay > Faith > Justice | +0.033 | -0.161 | 100% | 0.86 | ability-combo bruiser (30%) | 17:59 (#4) +0.07, 21:00 (#5) +0.04; best vs the field at 21:00 (+0.08) | - |
-| Strife > Subjugation > Judgement > Decay > Rampancy > Faith | +0.033 | -0.153 | 100% | 0.86 | ability-combo tank (30%) | 17:59 (#4) +0.07, 20:40 (#5) +0.02; best vs the field at 20:40 (+0.07) | - |
-| Strife > Subjugation > Judgement > Decay > Faith > Rebirth | +0.031 | -0.157 | 100% | 0.87 | Reprimand (Q) bruiser (39%) | 17:59 (#4) +0.07, 21:00 (#5) +0.04; best vs the field at 21:00 (+0.08) | - |
-| Strife > Subjugation > Judgement > Decay > Faith > Stability | +0.028 | -0.168 | 100% | 0.82 | Reprimand (Q) tank (38%) | 17:59 (#4) +0.07, 21:00 (#5) +0.04; best vs the field at 21:00 (+0.08) | - |
-| Strife > Subjugation > Judgement > Decay > Justice > Faith | +0.028 | -0.163 | 100% | 0.86 | ability-combo bruiser (30%) | 17:59 (#4) +0.07, 24:40 (#6) +0.03; best vs the field at 17:59 (+0.07) | - |
-| Strife > Subjugation > Judgement > Decay > Rebirth > Faith | +0.027 | -0.148 | 100% | 0.87 | Reprimand (Q) bruiser (39%) | 17:59 (#4) +0.07, 21:40 (#5) +0.02; best vs the field at 17:59 (+0.07) | - |
-| Strife > Subjugation > Judgement > Justice > Faith > Decay | +0.025 | -0.162 | 100% | 0.86 | ability-combo bruiser (30%) | 21:40 (#5) +0.10; best vs the field at 21:40 (+0.10) | - |
-| Strife > Subjugation > Judgement > Justice > Faith > Rampancy | +0.022 | -0.162 | 100% | 0.86 | ability-combo bruiser (30%) | 21:40 (#5) +0.10; best vs the field at 21:40 (+0.10) | - |
-| Strife > Subjugation > Judgement > Justice > Decay > Faith | +0.022 | -0.160 | 100% | 0.86 | ability-combo bruiser (30%) | 21:40 (#5) +0.06, 24:40 (#6) +0.03; best vs the field at 24:40 (+0.06) | - |
-| Strife > Subjugation > Judgement > Decay > Justice > Rampancy | +0.022 | -0.158 | 100% | 0.87 | ability-combo skirmisher (33%) | 17:59 (#4) +0.07, 21:40 (#5) +0.02; best vs the field at 17:59 (+0.07) | - |
-| Strife > Subjugation > Judgement > Justice > Rampancy > Faith | +0.019 | -0.161 | 100% | 0.86 | ability-combo bruiser (30%) | 21:20 (#5) +0.03, 24:20 (#6) +0.06; best vs the field at 24:20 (+0.06) | - |
-| Strife > Subjugation > Judgement > Justice > Faith > Vengeance | +0.019 | -0.162 | 100% | 0.86 | ability-combo bruiser (30%) | 21:40 (#5) +0.10; best vs the field at 21:40 (+0.10) | - |
-| Strife > Subjugation > Judgement > Decay > Justice > Stability | +0.017 | -0.174 | 100% | 0.82 | ability-combo bruiser (30%) | 17:59 (#4) +0.07, 21:40 (#5) +0.02; best vs the field at 17:59 (+0.07) | - |
-| Strife > Subjugation > Justice > Decay > Rampancy > Faith (live) | -0.007 | -0.209 | 46% | 0.82 | ability-combo bruiser (32%) | 15:39 (#3) +0.08, 24:20 (#6) +0.04; best vs the field at 24:20 (+0.04) | - |
+| Strife > Subjugation > Judgement > Decay > Faith > Justice | +0.054 | -0.135 | 100% | 0.86 | ability-combo bruiser (30%) | 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 21:00 (+0.09) | - |
+| Strife > Subjugation > Judgement > Decay > Faith > Rampancy | +0.053 | -0.128 | 100% | 0.86 | ability-combo tank (29%) | 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 21:00 (+0.09) | - |
+| Strife > Subjugation > Judgement > Decay > Rampancy > Faith | +0.051 | -0.129 | 100% | 0.86 | ability-combo tank (29%) | 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 20:40 (+0.09) | - |
+| Strife > Subjugation > Judgement > Decay > Faith > Rebirth | +0.051 | -0.130 | 100% | 0.87 | ability-combo bruiser (28%) | 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 21:00 (+0.09) | - |
+| Strife > Subjugation > Judgement > Decay > Faith > Vengeance | +0.051 | -0.132 | 100% | 0.86 | ability-combo tank (29%) | 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 21:00 (+0.09) | - |
+| Strife > Subjugation > Judgement > Rampancy > Decay > Faith | +0.050 | -0.122 | 100% | 0.86 | ability-combo tank (29%) | 14:59 (#3) +0.04, 20:40 (#5) +0.04; best vs the field at 20:40 (+0.09) | - |
+| Strife > Subjugation > Judgement > Decay > Justice > Faith | +0.048 | -0.135 | 100% | 0.86 | ability-combo bruiser (30%) | 17:59 (#4) +0.04, 24:40 (#6) +0.04; best vs the field at 17:59 (+0.07) | - |
+| Strife > Subjugation > Judgement > Rampancy > Justice > Faith | +0.046 | -0.127 | 100% | 0.86 | ability-combo bruiser (30%) | 14:59 (#3) +0.04, 24:20 (#6) +0.02; best vs the field at 21:20 (+0.06) | - |
+| Strife > Subjugation > Judgement > Justice > Faith > Decay | +0.046 | -0.145 | 100% | 0.86 | ability-combo bruiser (30%) | 14:59 (#3) +0.04, 21:40 (#5) +0.07; best vs the field at 21:40 (+0.07) | - |
+| Strife > Subjugation > Judgement > Decay > Vengeance > Faith | +0.045 | -0.135 | 100% | 0.86 | ability-combo tank (29%) | 17:59 (#4) +0.04, 24:20 (#6) +0.04; best vs the field at 17:59 (+0.07) | - |
+| Strife > Subjugation > Judgement > Justice > Faith > Rampancy | +0.044 | -0.145 | 100% | 0.86 | ability-combo bruiser (30%) | 14:59 (#3) +0.04, 21:40 (#5) +0.07; best vs the field at 21:40 (+0.07) | - |
+| Strife > Subjugation > Decay > Judgement > Faith > Rampancy | +0.040 | -0.159 | 91% | 0.86 | ability-combo tank (29%) | 17:59 (#4) +0.07, 21:00 (#5) +0.03; best vs the field at 21:00 (+0.09) | - |
+| Strife > Subjugation > Justice > Decay > Rampancy > Faith (live) | +0.010 | -0.191 | 53% | 0.82 | ability-combo bruiser (32%) | 15:39 (#3) +0.08, 24:20 (#6) +0.05; best vs the field at 24:20 (+0.05) | - |
 
 Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / price):
 
