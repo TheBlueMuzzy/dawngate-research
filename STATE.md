@@ -1,6 +1,10 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, night): step (d) PARASITE building on dev/sim2-c (helper sim2d-builder)
+## ▶ RESUME HERE (2026-12-22, night): step (d) PARASITE built (e642082, a874fc7, 188 tests) — independent review running (helper sim2d-review, diff c7779d3..a874fc7)
+- Builder headline (notes/sim2/STEP_D.md): scripts show fire stacks REFRESH + Mortal Strike IS in (map_vim wrong). With refresh: Basko + Salous never solo it, Viridian barely, Petrus safe ~8-10:00, Freia safe 6:00, Desecrator safe 8:00. Without refresh everyone safe ~5-6:00 -> the fire reading decides it. Solo take vim/min ~ farming; team gets 5x.
+- NEXT: act on the review findings, fix, then hand-off to Muzzy.
+
+## (earlier) step (d) brief
 - Doing: step (d) building. Brief: Parasite data + enemy (stage 1 full), solo-take judge for all 6 shapers at 5/6/7/8/10/12/14 min, `parasite_take()` hook for step (e), tools/tests/test_parasite.py, notes/sim2/STEP_D.md. No build searches, site untouched. If the helper died: read its commits on dev/sim2-c + STEP_D.md, finish from there. After it lands: independent audit helper, fix, hand-off.
 
 ## (earlier) step (c) DONE on dev/sim2-c — then: /develop Sim 2.0 step (d) PARASITE (same branch)
