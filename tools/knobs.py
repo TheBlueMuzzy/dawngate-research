@@ -281,6 +281,13 @@ KNOBS = {
     # Skillshots (Vex Q/E, Desecrator Q/E, Zeri Q, Amarynth E/R) land.
     # False = only targeted abilities, auras and basics land (a what-if).
     "enemy_skillshots_land": True,
+    # Step e1b: who the enemy team can be (data/enemy_pools.json):
+    # "bots" (his 2026 bot matches), "human2014" (2014 human games) or
+    # "both" (half each). Used by enemy_pools.gank_value when no pool is given.
+    "enemy_pool": "both",
+    # Step e1b: how the enemy behaves (data/enemy_behaviour.json):
+    # "human" | "passive" | "aggressive" | "e1" (step e1's rule).
+    "enemy_preset": "human",
     # Enemy Freia's Rage at the start of a gank: where it settles out of
     # combat (as our Freia's engine, freia.RAGE_SPLIT).
     "freia_enemy_rage_start": 50,

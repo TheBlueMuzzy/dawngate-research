@@ -1,0 +1,225 @@
+"""
+Sim 2.0 step (e1b) tests: enemy pools, the new kits, behaviour presets,
+the comp sampler and the gank value. Run from the repo folder:
+    python -m pytest tools/tests -q
+
+  - both pools load; every shaper who can stand in a lane has a kit
+  - kit numbers match the data files (spot checks)
+  - presets change behaviour as their data says (vision starts the gank
+    farther back; "fight when it pays" runs when it is losing)
+  - the sampler is deterministic and meets its coverage
+  - step e1's numbers are unchanged with the new options left out
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = os.path.dirname(HERE)
+sys.path.insert(0, TOOLS)
+
+import enemy_kits as ek  # noqa: E402
+import enemy_pools as ep  # noqa: E402
+import search2  # noqa: E402
+import sim  # noqa: E402
+
+DATA = os.path.join(os.path.dirname(TOOLS), "data")
+
+
+def _raw(name):
+    rows = []
+    for fn in ("shapers_A-K.json", "shapers_L-Z.json"):
+        with open(os.path.join(DATA, fn), encoding="utf-8") as fh:
+            rows += json.load(fh)
+    return next(r for r in rows if r["name"] == name)
+
+
+def _ranks(name, slot):
+    return next(a for a in _raw(name)["abilities"] if a["slot"] == slot)["ranks"]
+
+
+# ------------------------------------------------------------ pools
+def test_pools_load_and_every_lane_shaper_has_a_kit():
+    d = ep.load_pools()
+    kits = ek.all_kits()
+    for pool in ("bots", "human2014"):
+        for s in ep.lane_shapers(pool, d):
+            assert s in kits, s
+            assert 0.0 <= d["shapers"][s]["phys"] <= 1.0
+    assert d["pools"]["bots"]["jungle"] == ["Freia"]          # the bots' jungler in every logged draft
+    assert "Freia" not in ep.lane_shapers("bots", d)
+
+
+def test_bot_lanes_are_one_carry_and_one_tactician():
+    d = ep.load_pools()
+    g = set(d["pools"]["bots"]["gladiators"])
+    for c in ep.enumerate_comps("bots", d):
+        for lane in c["lanes"]:
+            assert sum(1 for s in lane if s in g) == 1
+    assert len(ep.enumerate_comps("bots", d)) == 90
+    assert len(ep.enumerate_comps("human2014", d)) == 486
+
+
+def test_bot_comps_are_never_magic_heavy():
+    assert all(c["mix"] != "magic-heavy" for c in ep.enumerate_comps("bots"))
+
+
+# ------------------------------------------------------------ kit numbers
+def test_nissa_numbers_from_data():
+    sp = ek.all_kits()["Nissa"].SPEC
+    q = _ranks("Nissa", "Q")
+    assert sp["Q"]["dmg"] == q["physical_damage"]
+    assert sp["Q"]["cd"] == q["cooldown_s"]
+    assert round(sp["Q"]["range"]) == q["range"][0]
+    assert sp["R"]["dmg"] == _ranks("Nissa", "R")["physical_damage"]
+    e = _ranks("Nissa", "E")
+    assert [round(x * 100) for x in sp["E"]["zone"]["slow"]] == e["slow_pct"]
+    # 8 ticks of damagePerTick = the shaper file's total
+    assert [round(x * 8) for x in sp["E"]["zone"]["per_tick"]] == e["physical_damage_total"]
+
+
+def test_raina_and_viyana_numbers_from_data():
+    sp = ek.all_kits()["Raina"].SPEC
+    assert sp["Q"]["cd"] == _ranks("Raina", "Q")["cooldown_s"]
+    assert sp["E"]["cd"] == _ranks("Raina", "E")["cooldown_s"]
+    assert round(sp["R"]["range"]) == _ranks("Raina", "R")["range"][0]
+    assert sp["R"]["cd"] == _ranks("Raina", "R")["cooldown_s"]
+    vy = ek.all_kits()["Viyana"].SPEC
+    assert vy["Q"]["cd"] == _ranks("Viyana", "Q")["cooldown_s"]
+    assert vy["R"]["cd"] == _ranks("Viyana", "R")["cooldown_s"]
+    assert vy["R"]["lock"] == _ranks("Viyana", "R")["duration_s"][0]
+
+
+def test_every_new_kit_runs_a_gank():
+    import enemy_kits_more as ekm
+    s = search2.shaper_setup("basko")
+    for name in ekm.KITS_MORE:
+        r = ek.gank_result(s, name, 3)
+        assert r["outcome"] in ("kill", "safe", "died", "time")
+
+
+# ------------------------------------------------------------ presets
+def test_presets_load_with_a_why_for_every_value():
+    with open(os.path.join(DATA, "enemy_behaviour.json"), encoding="utf-8") as fh:
+        d = json.load(fh)
+    for name in ("human", "passive", "aggressive"):
+        for k, v in d["presets"][name].items():
+            if k == "what":
+                continue
+            assert "value" in v and v.get("why"), (name, k)
+    assert ek.behaviour(None) is None and ek.behaviour("e1") is None
+    assert ek.behaviour("human")["accuracy"] < 1.0
+
+
+def test_vision_starts_the_gank_farther_back():
+    s = search2.shaper_setup("basko")
+    kw = dict(preset="human", partner="Desecrator", partner_mode="leave", seed=3)
+    seen = ek.run_kit_gank(s, 3, "Vex", **kw, seen=True)
+    blind = ek.run_kit_gank(s, 3, "Vex", **kw, seen=False)
+    assert seen["ward_seen"] and not blind["ward_seen"]
+    assert seen["contact_s"] > blind["contact_s"]
+    assert seen["pct"] < blind["pct"]
+
+
+def _fight(level=3, enemy="Vex", preset="human"):
+    eng = sim.make_engine(search2.shaper_setup("basko"), level=level)
+    eng.flasks_pending = []
+    tgt = ek.make_enemy(enemy, level)
+    tgt.immortal = True
+    tgt.beh = ek.behaviour(preset)
+    import random
+    tgt.rng = random.Random(0)
+    eng.enemies = [tgt]
+    eng.in_combat = True
+    eng.gap = 120.0
+    eng._last_max_hp = eng.stats().max_hp
+    f = ek.Fight(eng, tgt, "gank")
+    f.t0, f.hp0, f.flee, f.closer_used = eng.t - 2.0, eng.hp, 1200.0, False
+    return eng, tgt, f
+
+
+def test_fight_only_when_it_pays_runs_when_losing():
+    eng, tgt, f = _fight()
+    # losing: it took a lot, he took nothing -> it runs (not cornered: far from caught)
+    eng.dmg_dealt = 0.6 * tgt.base_max_hp
+    tgt.hp = 0.4 * tgt.base_max_hp
+    f.run = 0.0
+    assert not tgt.fight_pays(f)
+    # winning: he is nearly dead and it is untouched -> it fights
+    eng.dmg_dealt = 1.0
+    tgt.hp = tgt.base_max_hp
+    eng.hp = 0.1 * eng.stats().max_hp
+    assert tgt.fight_pays(f)
+    assert tgt.wants_fight(f)
+
+
+def test_human_holds_its_dash_for_his_gap_closer():
+    eng, tgt, f = _fight(enemy="Amarynth")
+    tgt.hp = tgt.base_max_hp
+    eng.gap = 100.0
+    assert not tgt.wants_dash(f)           # close, but he has not used his closer
+    f.closer_used = True
+    assert tgt.wants_dash(f)
+    _, tgt2, f2 = _fight(enemy="Amarynth", preset="passive")
+    f2.eng.gap = 600.0
+    assert tgt2.wants_dash(f2)             # passive dashes early (inside 700)
+
+
+def test_same_seed_same_gank_and_partner_modes_differ():
+    s = search2.shaper_setup("freia")
+    a = ek.run_kit_gank(s, 6, "Vex", preset="human", partner="Desecrator", seed=5)
+    b = ek.run_kit_gank(s, 6, "Vex", preset="human", partner="Desecrator", seed=5)
+    assert a == b
+    help_ = ek.run_kit_gank(s, 6, "Vex", preset="human", partner="Desecrator", seed=5, seen=False,
+                            partner_mode="help")
+    leave = ek.run_kit_gank(s, 6, "Vex", preset="human", partner="Desecrator", seed=5, seen=False,
+                            partner_mode="leave")
+    assert help_["partner_casts"] and not leave["partner_casts"]
+
+
+# ------------------------------------------------------------ sampler
+def test_sampler_is_deterministic_and_covers():
+    for pool in ("bots", "human2014", "both"):
+        a = ep.sample_comps(pool, 40, seed=1)
+        b = ep.sample_comps(pool, 40, seed=1)
+        assert a == b
+        cv = ep.coverage(a, pool)
+        assert min(cv["shapers"].values()) >= ep.MIN_PER_SHAPER, pool
+        assert min(cv["pairs"].values()) >= 1, pool           # every lane pair at least once
+    assert ep.sample_comps("human2014", 40, seed=1) != ep.sample_comps("human2014", 40, seed=2)
+
+
+def test_sampler_follows_the_damage_mix_weights():
+    cv = ep.coverage(ep.sample_comps("human2014", 40, seed=1), "human2014")
+    assert cv["mix"] == {"physical-heavy": 14, "mixed": 16, "magic-heavy": 10}     # .35 / .40 / .25
+
+
+def test_gank_value_on_one_lane_and_a_comp():
+    s = search2.shaper_setup("basko")
+    v = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="passive", seeds=1)
+    assert v["n"] == 1 and v["sd"] == 0.0
+    assert v["by_comp"][0]["lanes"][0]["target"] in ("Vex", "Desecrator")
+    for k in ("net", "kill", "died", "hp_end", "ev", "p_seen"):
+        assert k in v
+
+
+# ------------------------------------------------------------ old results unchanged
+# Step e1's kit ganks before e1b (from .scratch/dawngate-e1b/base_kits.json,
+# made on the code before this step): no preset, no partner = these.
+GOLDEN_E1_KITS = {   # (jungler, level, enemy): (net, pct, hp_end, outcome)
+    ("basko", 3, "Vex"): (-0.23316685175985985, 0.6823652993455571, 0.08446784889458306, "safe"),
+    ("basko", 6, "Amarynth"): (-0.6771963963331622, 0.0489248599205019, 0.273878743746336, "safe"),
+    ("basko", 6, "Zeri"): (0.17711241308108738, 0.9531895529868644, 0.22392286009422308, "safe"),
+    ("freia", 3, "Zeri"): (0.584838303405129, 1.0, 0.08483830340512896, "kill"),
+    ("freia", 6, "Vex"): (0.7233968228611924, 1.0, 0.22339682286119242, "kill"),
+    ("freia", 6, "Amarynth"): (-0.6294354923426032, 0.08513068306611025, 0.28543382459128647, "safe"),
+}
+
+
+def test_e1_kit_ganks_unchanged_without_preset_or_partner():
+    for (sh, lv, en), want in GOLDEN_E1_KITS.items():
+        r = ek.gank_result(search2.shaper_setup(sh), en, lv, hold=False)
+        assert (r["net"], r["pct"], r["hp_end"], r["outcome"]) == want, (sh, lv, en)
+        r2 = ek.gank_result(search2.shaper_setup(sh), en, lv, hold=False, preset="e1")
+        assert r2["net"] == want[0]
+        assert "preset" not in r                     # no new keys on the old path
