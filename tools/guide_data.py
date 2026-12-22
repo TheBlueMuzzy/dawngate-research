@@ -179,6 +179,17 @@ _tabs = [
              "then Armor cut by Destruction, Judgement and Rage so the combo hits harder. Weave a basic attack "
              "between abilities. Kills a level-16 enemy in about 3.3 s. Power 239 but only 1948 Health: get in, "
              "kill, get out."},
+    # Muzzy (2026-12-21, after two watched practice matches): his match-1 build felt strong; Glory out ("I'm not
+    # near enemies long enough for it to matter"), "subj is good enough. update the page so I can use that build".
+    # tools/petrus_no_glory.py: Subjugation in Glory's slot 1.531 vs 1.493 (tie), best duel survival (+.130),
+    # 25:00 Health 3643, Armor 131, MR 133, Haste 45; kill at 16 7.25 s.
+    {"id": "muzzy", "name": "Muzzy's Build", "first_back": ["Might", "Life"],
+     "full": ["Strife", "Subjugation", "Justice", "Decay", "Rampancy", "Faith"],
+     "defence": _alt({"Stability": "Faith"}),
+     "note": "Tested in real practice matches. Strife charges up from your first back; Subjugation cuts the "
+             "damage of whoever you hit, so you don't need to stay on them; Rampancy turns all your Health into "
+             "Power (1.5% of max Health). Last item: Faith against magic damage, Stability against stuns. "
+             "Health 3643, Armor 131, Magic Resist 133 at 25:00."},
 ]
 for t in _tabs:
     t["core"] = t["full"][:3]
