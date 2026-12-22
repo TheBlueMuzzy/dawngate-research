@@ -25,6 +25,7 @@ How each ability is modelled (assumptions are freia_* knobs in knobs.py):
            double Mounting Fury Haste and bonus damage on her basic attacks,
            bigger the more Health the target is missing.
 """
+import basko as bk
 import gamedata
 from knobs import KNOBS
 
@@ -93,9 +94,9 @@ def cd_value(cd_list, rank):
 
 
 def ability_cooldown(base_cd, stats):
-    """Her Haste cuts cooldowns 0.2% a point: cd x 100 / (100 + 0.2 x Haste);
-    loadout CDR on top (the same shape as basko.ability_cooldown)."""
-    return base_cd * 100.0 / (100.0 + CD_RATIO * stats.haste) * (1 - stats.cdr)
+    """Her Haste cuts cooldowns 0.2% a point (stats.cdr_coef from her base
+    stats): the one shared helper, basko.haste_cooldown."""
+    return bk.haste_cooldown(base_cd, stats)
 
 
 def fury_haste_per_stack(level):

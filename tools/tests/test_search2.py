@@ -229,3 +229,59 @@ def test_magic_share_really_shifts_the_duel():
     finally:
         KNOBS.clear()
         KNOBS.update(old)
+
+
+# ------------------------------------------------------------ the Haste model (one helper)
+import basko as bk  # noqa: E402
+import freia as fr  # noqa: E402
+
+
+def _stats(haste, cdr=0.0, coef=0.6):
+    s = bk.Stats()
+    s.haste, s.cdr, s.cdr_coef = haste, cdr, coef
+    return s
+
+
+@pytest.fixture
+def haste_knobs():
+    old = {k: KNOBS.get(k) for k in ("haste_model", "haste_cut_cap", "haste_cap_attacks", "fastest_attack_s")}
+    yield KNOBS
+    KNOBS.update(old)
+
+
+def test_haste_flat_pct(haste_knobs):
+    KNOBS["haste_model"], KNOBS["haste_cut_cap"] = "flat_pct", None
+    assert bk.haste_cooldown(10.0, _stats(50)) == pytest.approx(7.0)          # 50 Haste x 0.6 = 30% off
+    assert bk.haste_cooldown(10.0, _stats(50, coef=0.2)) == pytest.approx(9.0)  # Freia's 0.2
+    assert bk.haste_cooldown(10.0, _stats(20, cdr=0.1)) == pytest.approx(7.8)   # CDR adds to the same total
+
+
+def test_haste_ratio(haste_knobs):
+    KNOBS["haste_model"], KNOBS["haste_cut_cap"] = "ratio", None
+    assert bk.haste_cooldown(10.0, _stats(50)) == pytest.approx(10.0 * 100 / 130)
+    assert bk.haste_cooldown(10.0, _stats(50, cdr=0.1)) == pytest.approx(10.0 * 100 / 130 * 0.9)
+
+
+def test_haste_cap_in_both_models(haste_knobs):
+    KNOBS["haste_cut_cap"] = 0.4
+    KNOBS["haste_model"] = "flat_pct"
+    assert bk.haste_cooldown(10.0, _stats(66)) == pytest.approx(10.0 * (1 - 0.396))   # just under the cap
+    assert bk.haste_cooldown(10.0, _stats(100)) == pytest.approx(6.0)                 # capped at 40% off
+    assert bk.haste_cooldown(10.0, _stats(30, cdr=0.5)) == pytest.approx(6.0)         # CDR counts toward it
+    KNOBS["haste_model"] = "ratio"
+    assert bk.haste_cooldown(10.0, _stats(500)) == pytest.approx(6.0)
+    assert bk.haste_cooldown(10.0, _stats(50)) == pytest.approx(10.0 * 100 / 130)     # under the cap: unchanged
+
+
+def test_freia_uses_the_same_helper(haste_knobs):
+    KNOBS["haste_model"], KNOBS["haste_cut_cap"] = "flat_pct", 0.4
+    s = _stats(100, coef=fr.CD_RATIO)
+    assert fr.ability_cooldown(10.0, s) == bk.haste_cooldown(10.0, s) == pytest.approx(8.0)
+
+
+def test_attack_interval_ratio_shape_and_floor(haste_knobs):
+    KNOBS["haste_cap_attacks"], KNOBS["fastest_attack_s"] = False, 0.4
+    assert bk.haste_attack_interval(1.4, 0.6, 50) == pytest.approx(1.4 / 1.3)
+    assert bk.haste_attack_interval(1.0, 0.6, 1000) == 0.4                         # the 0.4 s floor
+    KNOBS["haste_cap_attacks"], KNOBS["haste_cut_cap"] = True, 0.4
+    assert bk.haste_attack_interval(1.4, 0.6, 200) == pytest.approx(1.4 * 0.6)

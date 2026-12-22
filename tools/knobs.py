@@ -61,6 +61,20 @@ KNOBS = {
     # GAME FILES (AttributeTuning basicAttackCooldownMinimum): the fastest
     # basic attack, whatever the Haste.
     "fastest_attack_s": 0.4,
+    # Sim 2.0 (b): how Haste cuts COOLDOWNS (basko.haste_cooldown, the one
+    # helper every shaper uses). The formula is in the engine binary, not in
+    # any script. "flat_pct" (default, 2026-12-22): coef x Haste % off, plus
+    # loadout/item CDR in the same total (UNSURE), e.g. 50 Haste on a 0.6
+    # shaper = 30% (data/shapers_*.json cdr_pct_per_haste_point; wiki +
+    # Reddit summary found by Muzzy). "ratio": the old cd x 100 / (100 +
+    # coef x Haste) x (1 - CDR). Muzzy will measure it in a test match.
+    "haste_model": "flat_pct",
+    # Engine hasteMultiplierCap: at most this share cut off a cooldown, in
+    # both models (a 0.6 shaper reaches it at ~67 Haste). None = no cap.
+    "haste_cut_cap": 0.4,
+    # Also cap the basic-attack interval cut (False: attack speed keeps the
+    # ratio shape with only the 0.4 s floor above).
+    "haste_cap_attacks": False,
     # GAME FILES (Artificer ability wind-ups): how long each Petrus cast locks
     # him (Q 0.2, W 0.4 jump, R 0.15); E has none listed, so the default.
     "petrus_cast_time_s": {"Q": 0.2, "W": 0.4, "E": 0.25, "R": 0.15},
