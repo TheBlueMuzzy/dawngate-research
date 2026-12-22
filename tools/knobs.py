@@ -153,12 +153,9 @@ KNOBS = {
     # this many metres toward its own tower (0 = at the middle) ...
     "gank_laner_from_middle_m": 0.0,
     # ... and runs to its outer Binding (tower). Once it is this close to
-    # the Binding it is safe and the chase ends (no tower dives). The data
-    # gives no Binding range (attack_range_units: null); the base tower's
-    # is 1309. 800 is a guess (lane towers are shorter-ranged than the base
-    # tower in most MOBAs). From the lane middle that leaves ~1300-1400
-    # units of running: about 3.5 s at 380 speed.
-    "gank_tower_range_units": 800,
+    # the Binding it is safe and the chase ends (no tower dives). Game files:
+    # the lane Binding's range is 28 m = 952 units (was a guess of 800).
+    "gank_tower_range_units": 952,
     # The chase can't last longer than this (long stuns + slows).
     "gank_max_s": 8.0,
     # A kill is worth this much more than its damage (share of a target's
