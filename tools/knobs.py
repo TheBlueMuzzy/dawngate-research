@@ -280,7 +280,8 @@ KNOBS = {
     # Health) the max-Health part never reaches the cap with "pct_part".
     "petrus_q_cap_on": "pct_part",
     # Unyielding Progress (E): the 3 s spin's damage is dealt in ticks this
-    # far apart (0.5 s -> 6 ticks, each 1/6 of the total). Not in the data.
+    # far apart (0.5 s -> 6 ticks, each 1/6 of the total; the first at the
+    # cast). Game files: tickRate 0.5, 40/55/70/85/100 +30% Power a tick.
     # Each tick that hits an enemy shaper cuts his other cooldowns 0.33 s.
     "petrus_e_tick_s": 0.5,
     # Can he basic-attack while spinning? The data doesn't say; spins of this

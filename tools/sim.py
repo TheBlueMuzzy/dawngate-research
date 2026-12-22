@@ -993,6 +993,10 @@ class PetrusEngine(Engine):
         self.used_ability("E", st)
         self.ready["E"] = self.t + bk.ability_cooldown(pt.cd_value(pt.E_CD, r), st)
         self.spin_until = self.t + pt.E_DURATION
+        # Game files (modifier_Artificer_E_Spin Activate): the first hit lands
+        # at the cast, then one every 0.5 s: 0, 0.5 ... 2.5 = 6 hits.
+        self._last_max_hp = st.max_hp
+        self.spin_tick(st)
         self.spin_next_tick = self.t + KNOBS["petrus_e_tick_s"]
 
     def escape_boost(self, st):
@@ -1161,7 +1165,7 @@ class PetrusEngine(Engine):
     # ------------------------------------------------------------ one slice
     def step(self, dt, r_policy=None, window_end=None):
         # the spin's ticks land before this slice's choices
-        if self.spin_until + 1e-6 >= self.t >= self.spin_next_tick - 1e-9:
+        if self.spin_until - 1e-6 > self.t >= self.spin_next_tick - 1e-9:
             st = self.stats()
             self._last_max_hp = st.max_hp
             self.spin_tick(st)
