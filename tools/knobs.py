@@ -376,7 +376,7 @@ KNOBS = {
     "freia_r_camp_types": None,
     # Impulse's Zealous Charge dash (Freia's gank chase only). The item text
     # gives no range. Assumed 600, like her W leap.
-    "zealous_charge_range": 600.0,
+    "zealous_charge_range": 450.0,   # game files: 13.24 x 34
 }
 
 

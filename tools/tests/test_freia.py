@@ -271,16 +271,16 @@ def test_impulse_dash_closes_the_gap_before_w():
     target = shaper()
     eng.enemies = [target]
     eng.in_combat = True
-    eng.gap = 500.0
+    eng.gap = 400.0   # game files: Impulse reach 450
     w_ready = eng.ready["W"]
     assert eng.choose_and_act(eng.stats())
     assert eng.gap <= bk.ATTACK_RANGE
     assert eng.ready["W"] == w_ready              # W not spent
-    eng.gap = 500.0
+    eng.gap = 400.0
     eng.choose_and_act(eng.stats())               # dash on cooldown: W leaps instead
     assert eng.ready["W"] > w_ready
     # without the item, W is the gap closer
     plain = sim.make_engine(setup(), level=11)
-    plain.enemies, plain.in_combat, plain.gap = [shaper()], True, 500.0
+    plain.enemies, plain.in_combat, plain.gap = [shaper()], True, 400.0
     plain.choose_and_act(plain.stats())
     assert plain.ready["W"] > plain.t

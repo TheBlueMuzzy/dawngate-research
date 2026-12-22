@@ -181,6 +181,11 @@ class Engine:
         self.ashborn_ready, self.ashborn_until = 0.0, -1.0
         self.shieldwall_ready, self.shieldwall_until = 0.0, -1.0
         self.avatar_ready, self.avatar_until = 0.0, -1.0
+        self.avatar_ext = 0               # Hope: +1 s per hit dealt, max 3
+        self.wt_stacks, self.wt_until = 0, -1.0   # Will Thief stacks on us (+3 MR each)
+        # Faith (Arcane Aegis), game files: charges all the time, so a fight
+        # starts with the full 375 magic-only shield.
+        self.aegis, self.aegis_t = 375.0, 0.0
         self.laststand_ready = 0.0
         self.warden_ready = True
         self.rogue_ready = True
@@ -272,7 +277,7 @@ class Engine:
             pf += scaled(7, 26, self.level) * ramp
         if fx.get("rising_hunger") and self.rh_until > t:
             pf += 7 * self.rh_stacks
-            tmp["lifedrain_flat"] = tmp.get("lifedrain_flat", 0) + min(4, self.rh_stacks)
+            tmp["lifedrain_flat"] = tmp.get("lifedrain_flat", 0) + self.rh_stacks   # game files: 5 stacks = 5% (tooltip says 4)
         missing = 1 - self.hp_frac()
         if fx.get("last_stand"):
             pf += 40 * missing
@@ -283,7 +288,12 @@ class Engine:
             tmp["armor_flat"] = tmp.get("armor_flat", 0) + 35
             tmp["mr_flat"] = tmp.get("mr_flat", 0) + 35
         if self.avatar_until > t:
+            # Hope (Avatar), game files: +50% Armor AND +50% MR
             tmp["armor_flat"] = tmp.get("armor_flat", 0) + 0.5 * self._raw_armor()
+            tmp["mr_flat"] = tmp.get("mr_flat", 0) + 0.5 * self._raw_mr()
+        if fx.get("will_thief") and self.wt_until > t:
+            # Will Thief, game files: +3 MR to us per stack
+            tmp["mr_flat"] = tmp.get("mr_flat", 0) + 3 * self.wt_stacks
         if self.underdog_until > t:
             tmp["underdog"] = self.underdog_stat
         if fx.get("wellspring"):
@@ -318,6 +328,9 @@ class Engine:
 
     def _raw_armor(self):
         return (bk.base_line("armor", self.level) + bk.permanent_flat(self.page, self.prof, "Armor"))
+
+    def _raw_mr(self):
+        return (bk.base_line("magic_resistance", self.level) + bk.permanent_flat(self.page, self.prof, "MagicResist"))
 
     def stats(self):
         s = bk.compute_stats(self.level, self.page, self.prof, self.temp())
@@ -408,6 +421,10 @@ class Engine:
 
     def on_damage(self, tgt, dmg, kind, tag, st):
         t, fx = self.t, self.fx
+        # Hope (Avatar), game files: each non-item hit we deal adds 1 s, up to 3 times
+        if self.avatar_until > t and self.avatar_ext < 3:
+            self.avatar_until += 1.0
+            self.avatar_ext += 1
         if self.buffs.get("armor_buff", -1) > t:
             self.armor_dr_stacks = min(10, (self.armor_dr_stacks if self.armor_dr_until > t else 0) + 1)
             self.armor_dr_until = t + 3
@@ -416,8 +433,11 @@ class Engine:
             self.leech_ready = t + 0.5
         if fx.get("sundering"):
             tgt.add_stack("sunder_a" if kind == "phys" else "sunder_m", t, 4, 4)
-        if fx.get("will_thief") and kind == "magic":
+        if fx.get("will_thief"):
+            # game files: any non-item damage (physical too) steals 3 MR a stack
             tgt.add_stack("will_thief", t, 4, 5)
+            self.wt_stacks = min(5, (self.wt_stacks if self.wt_until > t else 0) + 1)
+            self.wt_until = t + 4
         if fx.get("subdue"):
             tgt.debuff["subdue"] = (1, t + 3)
         if fx.get("power_lock"):
@@ -433,7 +453,7 @@ class Engine:
                 e.debuff["chaos"] = (1, t + 3)
                 self.hit(e, 75 + 0.10 * dmg, "magic", "item", aoe=True, st=st)
 
-    def on_hit(self, tgt, st, from_q=False, basic_dmg=0.0):
+    def on_hit(self, tgt, st, from_q=False, basic_dmg=0.0, shard=False):
         """On-hit item effects: basic attacks and empowered Revolt."""
         t, fx = self.t, self.fx
         if fx.get("precision"):
@@ -442,9 +462,9 @@ class Engine:
             self.hit(tgt, fx["contempt"], "magic", "item", st=st)
         if fx.get("giant_killer"):
             bonus_hp = 0.0
-            dmg = 20 + 0.02 * tgt.max_hp + 0.08 * bonus_hp
-            if not tgt.is_shaper:
-                dmg = min(225, dmg)
+            # game files: the 225 cap (non-shapers) is on the 2% part only
+            pct = 0.02 * tgt.max_hp if tgt.is_shaper else min(225, 0.02 * tgt.max_hp)
+            dmg = 20 + pct + 0.08 * bonus_hp
             self.hit(tgt, dmg, "phys", "item", st=st)
         if fx.get("exploit_weakness"):
             self.hit(tgt, 20, "phys", "item", st=st)
@@ -461,15 +481,15 @@ class Engine:
             if self.hellfire_count % 3 == 0:
                 for e in self.alive_enemies():
                     self.hit(e, 75 + 0.3 * st.power, "magic", "item", aoe=True, st=st)
-        if fx.get("static_discharge"):
+        if fx.get("static_discharge") and not shard:
             d = self.hit(tgt, 15 + 0.1 * st.power, "magic", "item", st=st)
             others = [e for e in self.alive_enemies() if e is not tgt]
             if others:
-                self.hit(others[0], 0.5 * (basic_dmg + d), "magic", "item", st=st)
+                self.hit(others[0], 0.5 * basic_dmg, "magic", "item", st=st)   # game files: half the basic only
         # Conquest (Aftermath), game files: a cast while the 3 s timer is free
         # arms the next basic for 6 s and starts the timer AT THE CAST
         # (used_ability); the basic uses it up.
-        if fx.get("aftermath") and getattr(self, "aftermath_until", -1.0) >= t:
+        if fx.get("aftermath") and not shard and getattr(self, "aftermath_until", -1.0) >= t:
             self.aftermath_until = -1.0
             self.hit(tgt, 70 + 1.2 * st.power, "phys", "item", st=st)
 
@@ -481,17 +501,8 @@ class Engine:
             raw *= 1 + 0.25 * 0.5
         dmg = self.hit(tgt, raw, "phys", "basic", st=st)
         if self.fx.get("puncture"):
-            self.hit(tgt, 0.10 * raw, "true", "item", st=st)
-        if self.fx.get("collateral"):
-            for e in [e for e in self.alive_enemies() if e is not tgt][:3]:
-                self.hit(e, 0.40 * dmg, "phys", "item", aoe=True, st=st)
-        if self.fx.get("fast_forward"):
-            cut = 0.5 * (1.0 if tgt.is_shaper else 0.5)
-            for a in ("Q", "W", "E"):
-                self.ready[a] -= cut
-        if self.fx.get("rising_hunger"):
-            self.rh_stacks = min(5, (self.rh_stacks if self.rh_until > self.t else 0) + 1)
-            self.rh_until = self.t + 4
+            self.hit(tgt, 0.10 * st.attack_dmg, "true", "item", st=st)   # game files: the stat, no crit/Furor
+        self._basic_landed(tgt, st)
         if "duelist" in self.passives:
             tgt.add_stack("duelist", self.t, 4, 3)
             per = scaled(5, 14, self.level) + 0.03 * st.power
@@ -500,13 +511,34 @@ class Engine:
             self.rogue_ready = False
             self.hit(tgt, scaled(12, 75, self.level) + 0.10 * st.power, "magic", "item", st=st)
         self.on_hit(tgt, st, basic_dmg=dmg)
+        # Fate (Collateral Damage), game files: up to 3 other enemies near the
+        # target each get a shard of 40% of the hit. A shard IS a basic attack
+        # (IsBasic, can't crit): Lifedrain at the area rate, and on-hit items
+        # fire on it (Resonance and Conquest's empowered hit excepted).
+        if self.fx.get("collateral"):
+            for e in [e for e in self.alive_enemies() if e is not tgt][:3]:
+                d = self.hit(e, 0.40 * dmg, "phys", "basic", aoe=True, st=st)
+                self._basic_landed(e, st)
+                self.on_hit(e, st, basic_dmg=d, shard=True)
         self.attack_ready = self.t + st.attack_interval
 
-    def ability_hit(self, tgt, raw, kind, st, aoe=False, single=False):
+    def _basic_landed(self, tgt, st):
+        """On-hit effects every basic attack (Fate shards too) applies."""
+        if self.fx.get("fast_forward"):
+            cut = 0.5 * (1.0 if tgt.is_shaper else 0.5)
+            for a in ("Q", "W", "E", "R"):   # game files: R too
+                if a in self.ready:
+                    self.ready[a] -= cut
+        if self.fx.get("rising_hunger"):
+            self.rh_stacks = min(5, (self.rh_stacks if self.rh_until > self.t else 0) + 1)
+            self.rh_until = self.t + 4
+
+    def ability_hit(self, tgt, raw, kind, st, aoe=False, single=False, dot=False):
         """Ability damage: overload from Mastery, plus Vanguard."""
         raw = raw * self.ability_mult(st)
         if self.fx.get("vanguard"):
-            raw += self.fx["vanguard"] * st.armor
+            # game files: 10% Armor per Vanguard item; a damage-over-time tick gets 1/3
+            raw += self.fx["vanguard"] * st.armor * (1 / 3 if dot else 1)
         d = self.hit(tgt, raw, kind, "ability", aoe=aoe, st=st)
         if self.fx.get("spirit_burn") and tgt.alive and tgt.burn_until <= self.t:
             total = 0.06 * tgt.max_hp
@@ -553,7 +585,7 @@ class Engine:
         for e in list(self.w_links):
             if not e.alive:
                 continue
-            self.ability_hit(e, bk.W_TICK[r - 1] + bk.W_TICK_RATIO * st.power, "magic", st, aoe=True)
+            self.ability_hit(e, bk.W_TICK[r - 1] + bk.W_TICK_RATIO * st.power, "magic", st, aoe=True, dot=True)
             amount = bk.W_SHIELD[r - 1] + bk.W_SHIELD_RATIO * st.power
             if not e.is_shaper:
                 amount *= bk.W_VS_CREATURE
@@ -743,6 +775,21 @@ class Engine:
         # (1v1 duel/gank: the locked enemy is the one casting)
         if any(o.stacks("power_lock", self.t) for o in self.alive_enemies()):
             dmg *= 0.9
+        if self.avatar_until > self.t:     # Hope: the 10% DR is on all damage
+            dmg *= 0.9
+        # Will (Void), game files: -10% magic damage, at most 10 a hit
+        if self.fx.get("void"):
+            dmg -= min(10.0, 0.10 * dmg)
+        # Faith (Arcane Aegis): magic-only shield, +25 every 3 s up to 375
+        if self.fx.get("arcane_aegis"):
+            t = self.t
+            n = int((t - self.aegis_t) // 3)
+            if n > 0:
+                self.aegis = min(375.0, self.aegis + 25 * n)
+                self.aegis_t += 3 * n
+            used = min(self.aegis, dmg)
+            self.aegis -= used
+            dmg -= used
         self.take_damage(dmg, st)
 
     def take_damage(self, dmg, st):
@@ -773,6 +820,7 @@ class Engine:
             self.shieldwall_until, self.shieldwall_ready = t + 4, t + 30
         if frac < 0.5 and self.fx.get("avatar") and t >= self.avatar_ready:
             self.avatar_until, self.avatar_ready = t + 3, t + 30
+            self.avatar_ext = 0
         if frac < 0.30 and self.fx.get("ashborn") and t >= self.ashborn_ready:
             self.ashborn_until, self.ashborn_ready = t + 5, t + 120
         # Defiance (Cornered Beast), game files: dropping under 25% resets Q, W
@@ -1486,6 +1534,9 @@ class FreiaEngine(Engine):
 
     def _raw_armor(self):
         return bk.base_line("armor", self.level, fr.BS) + bk.permanent_flat(self.page, self.prof, "Armor")
+
+    def _raw_mr(self):
+        return bk.base_line("magic_resistance", self.level, fr.BS) + bk.permanent_flat(self.page, self.prof, "MagicResist")
 
     def fury_stacks(self):
         return sum(1 for e in self.fury if e > self.t)
