@@ -5,6 +5,8 @@
     "https://opendawngate.com/wiki/shapers/petrus",
     "https://opendawngate.com/wiki/shapers/salous",
     "https://opendawngate.com/wiki/shapers/freia",
+    "https://opendawngate.com/wiki/shapers/desecrator",
+    "https://opendawngate.com/wiki/shapers/viridian",
     "https://github.com/Aisoga/OpenDawngateServer"
   ],
   "start": {"items": ["Resilience"], "consumables": ["Vitality Potion", "Vitality Potion", "Vitality Potion"]},
@@ -12,6 +14,9 @@
     "basko": {"core": ["Glory", "Rebirth", "Subjugation"], "offensive": ["Adamance", "Betrayal"], "defensive": ["Faith", "Defiance"]},
     "petrus": {"core": ["Adamance", "Stability", "Subjugation"], "offensive": ["Preservation", "Judgement"], "defensive": ["Passion", "Faith"]},
     "salous": {"core": ["Vengeance", "Passion", "Betrayal"], "offensive": ["Ambition", "Adamance"], "defensive": ["Preservation", "Retribution"]},
-    "freia": {"core": ["Adamance", "Ambition", "Ruin"], "offensive": ["Betrayal", "Finesse"], "defensive": ["Rebirth", "Defiance"]}
-  }
+    "freia": {"core": ["Adamance", "Ambition", "Ruin"], "offensive": ["Betrayal", "Finesse"], "defensive": ["Rebirth", "Defiance"]},
+    "desecrator": {"core": ["Equilibrium", "Oppression", "Decay"], "offensive": ["Chaos", "Adamance"], "defensive": ["Subjugation", "Rebirth"], "wiki_start": ["Life", "Vitality Potion"]},
+    "viridian": {"core": ["Conquest", "Passion", "Divinity"], "offensive": ["Rage", "Adamance"], "defensive": ["Subjugation", "Defiance"], "wiki_start": ["Power", "Vitality Potion"]}
+  },
+  "note_sim2c": "Sim 2.0 (c), 2026-12-22: desecrator + viridian rows added from their wiki pages. 'wiki_start' = that shaper's own suggested start on the wiki; the sim still uses the shared start above for everyone."
 }

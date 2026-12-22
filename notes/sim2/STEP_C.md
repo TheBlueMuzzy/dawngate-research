@@ -79,8 +79,10 @@ No build searches run for them yet (main chat decides). The site is untouched.
 - `FreiaEngine.stats()` builds her stats without the shared Defiance branch, so **Defiance's +50% cooldown cut under 25%
   Health never switches on for Freia**. Small (only matters with Defiance under 25%). The new engines use a shared
   `Engine.BASE_STATS` hook instead, so they keep it. Fix later = give Freia `BASE_STATS = fr.BS` and drop her overrides.
-- `data/suggested_builds.json` (the game's suggested builds, used for the start items) has no Desecrator/Viridian rows.
-  The start items are the same for everyone, so nothing breaks; the rows can be added from the OpenDawngate wiki later.
+- `data/suggested_builds.json` (the game's suggested builds) now has Desecrator and Viridian rows from their OpenDawngate wiki pages:
+  - Desecrator: core Equilibrium, Oppression, Decay; offence Chaos, Adamance; defence Subjugation, Rebirth (wiki start Life + potion).
+  - Viridian: core Conquest, Passion, Divinity; offence Rage, Adamance; defence Subjugation, Defiance (wiki start Power + potion).
+  - The sim still starts everyone on Resilience + 3 potions (the file's shared start); the wiki starts are kept as `wiki_start`.
 
 ## What a logged real clear from Muzzy should check
 - **Desecrator** (same route, Warden page, QEWQQ):
