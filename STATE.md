@@ -1,6 +1,13 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-23): MUZZY ANSWERED, then cleared the chat
+## ▶ RESUME HERE (2026-12-22, later): Petrus tabs updated + Sim 2.0 step (a) DONE on dev/ground-truth
+- DONE (47a168e): Petrus Scaling = Strife > Subjugation > Justice > Decay > Rampancy > Faith; Burst = Potency > Destruction > Judgement > Conquest > Divinity > Rage (guide_data.py, hard-coded lists with sources). Also fixed guide_data.py crash (levels 10/20 give no rank since 0ea3d8c -> level grid now 20 entries, "" at 10 and 20). Screenshots checked desktop 1440 + phone 390: tabs right, no sideways scroll. NOT live (site only via /deliver).
+- DONE (5ac04d1) Sim 2.0 (a): knobs spirit_wells 2 (+well_vim(t), inside passive_vim), pigs_after_clear True (run_clear appends own pigs boar-nw after the route; second_loop no longer re-takes them), Basko E cooldown paid at recast/window end, Basko one empowered Q per W/E/R (Engine.q_amp), Salous Q cooldown after the last lunge/window end (dead marks count as used: UNSURE). tests/test_sim2_economy.py; 101 pass. run_clear's log now has 11 rows (row 11 = pigs): two tests now slice [:10].
+- EFFECT (old commit vs new, his pages, .scratch/dawngate-sim2a/measure.py): Basko 10-camp fights 136.4 -> 143.6 s (+7 s, the Q/E rules); Salous 135.5 = same (lunges come within a second, so the later Q cooldown doesn't bite in clears); Petrus 101.1 same. First back: +357..+405 vim (Basko 1292 -> 1709, Petrus 1233 -> 1590, Salous 1289 -> 1680), recall ~30 s later (pigs).
+- CHECK NEXT before any site run: guide_data.py's camp-time list now gets the pigs row from run_clear (11 times vs 10 route stops) -> make sure the map pills still match (slice to the route, or add the pigs as a stop). Then every build pick (first backs especially: ~370 more vim) needs re-running -> part of step (b).
+- NEXT: Sim 2.0 step (b): vim-value layer + two-stage search + robustness grid + goal presets (design in notes/sim2/REPORT.md and the ROBUSTNESS LAYER bullet below).
+
+## (earlier) RESUME (2026-12-23): MUZZY ANSWERED, then cleared the chat
 - DECIDED (Muzzy 2026-12-23, "1. yes. 2. yes. 3. yes."):
   1. Scaling Petrus tab = Strife > Subjugation > Justice > Decay > Rampancy > Faith (Justice before Decay).
   2. Burst Petrus tab = Potency > Destruction > Judgement > Conquest > Divinity > Rage (Conquest 4th).
