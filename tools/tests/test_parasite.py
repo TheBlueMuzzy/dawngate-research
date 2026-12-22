@@ -331,3 +331,27 @@ def test_cc_immune_knob_ignores_pushes(knobs):
     q.next_swing = 5.0
     q.next_swing = 9.0
     assert q.next_swing == 9.0
+
+
+def test_team_vim_reaches_a_member_who_died(knobs):
+    """Vim goes to every teammate, dead or alive; XP only to those alive (review sim2d2-review)."""
+    knobs["parasite_hunter"] = False
+    import search2
+    engs = [sim.make_engine(search2.shaper_setup(s), level=18, t=960.0) for s in ("freia", "petrus", "desecrator")]
+    front = P.front_index(engs, [0, 1, 2])
+    engs[front].hp = 1.0             # the front member goes in on 1 Health: the first basic kills him
+    vim0 = [e.vim for e in engs]
+    r = P.team_fight(engs)
+    assert r["won"]
+    dead = [m for m in r["members"] if not m["alive"]]
+    assert dead, "the 1-Health member should die"
+    p = P.stats_at(r["start_t"])
+    for m in dead:
+        assert m["vim"] == pytest.approx(p["vim"]) and m["xp"] == 0.0
+
+
+def test_back_keeps_six_item_slots():
+    import second_loop
+    for sh in ("petrus", "freia"):
+        eng, _, _ = P.farm_state(sh, 32)
+        assert len(P.fresh_back(sh, eng).setup["items"]) <= KNOBS["item_slots"]

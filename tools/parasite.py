@@ -16,8 +16,8 @@ What it does in a fight (stage 1, 5:00-15:00):
     the game files; knob parasite_mortal_strike). Potions, Lifedrain, regen.
   * Kill: 150 + 5 per level vim to EVERY teammate (team total 5x), 300 + 15
     per level XP to whoever is near (solo: all of it).
-  * Hunter's +10% damage, kill heal and bonus vim count on it (UNSURE: knob
-    parasite_hunter).
+  * Hunter's +10% damage, kill heal and bonus vim count on it (settled: the
+    fan server's IsCreep covers the Parasite; knob parasite_hunter).
 
 Hooks for step (e) (the decision tree):
   parasite_take(setup, minute, start_health, items, ...) -> one solo take.
@@ -490,11 +490,13 @@ def team_fight(engs, jungler=0, max_s=300.0):
     if won:
         n_near = len(alive)
         xp_each = xp_total * share[min(n_near, len(share)) - 1]
-        for i in alive:
+        for i in range(len(engs)):
             e, m = engs[i], members[i]
             if i != killer:
-                e.vim += p.vim                    # every teammate gets it (the killer got it in kill())
+                e.vim += p.vim                    # every teammate gets it, dead or alive (the killer got it in kill())
             m["vim"] = e.vim - vim0[i]
+        for i in alive:                           # XP: only those alive and near
+            e, m = engs[i], members[i]
             e.gain_xp(xp_each)
             m["xp"] = xp_each
             m["level_after"] = e.level
@@ -648,6 +650,13 @@ def fresh_back(sh, eng):
         owned, vim = second_loop.shop(owned, tg, vim)
         if tg not in owned:
             break
+    # six item slots (a full build = six items): when the bag overflows, the
+    # first-back items go first (sold, oldest first; no sell refund counted),
+    # then the newest buy waits (review sim2d2-review: Petrus/Freia held 7 at 32:00)
+    first_back = set(search2.default_first_back(sh))
+    while len(owned) > KNOBS["item_slots"]:
+        old = [n for n in owned if n in first_back]
+        owned.remove(old[0] if old else owned[-1])
     second_loop.set_items(e, owned)
     st = e.stats()
     e._last_max_hp = st.max_hp

@@ -1959,6 +1959,9 @@ class DesecratorEngine(Engine):
                 continue
             # attack speed -p for 2 s: a swing already under way comes later too
             if e.next_swing > t:
+                # an attack-speed slow, not crowd control: the Parasite's immunity
+                # doesn't block it (TargetSlow has no IsSlow descriptor; review sim2d2-review)
+                e._own_swing = True
                 e.next_swing = t + (e.next_swing - t) / (1 - p)
             e.debuff["atk_slow"] = (p, t + ds.W_SLOW_S)
             e.slow_pct, e.slow_until = p, t + ds.W_SLOW_S     # move speed (gank chase)

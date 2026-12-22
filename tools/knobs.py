@@ -608,6 +608,8 @@ KNOBS.update({
     # "Safe" solo take: won with at least this share of max Health left
     # (room for an enemy jungler showing up). My call.
     "parasite_safe_hp_share": 0.25,
+    # item slots in the bag (a full build = six items, items_search.py / report.py)
+    "item_slots": 6,
     # Where he walks after the take (the lane middle is 109-119 m away).
     "parasite_walk_out_to": "lane-top",
     # The Parasite ignores stuns / roots / knockups / fear (GAME FILES:
