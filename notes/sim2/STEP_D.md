@@ -15,7 +15,7 @@ Re-run the judge: `python tools/parasite.py` (add `--no-refresh` for the other f
     So the 1st swing adds nothing, the 2nd +20, the 3rd +30 ... the 17th +170.
   - **Mortal Strike** (50% less healing) while he burns: potions, regen, Lifedrain, Rage heal all halved.
   - Kill: 150 + 5 per level vim to every teammate (jungler's share = that; team total = 5x), 300 + 15 per level XP.
-  - Stage 2 and 3 numbers are in the data file only (their breath / orb attacks are not modelled).
+  - Stage 2 and 3 numbers are in the data file only (their breath / orb attacks are not modelled). (Step d2: now modelled, see "Stages 2 and 3".)
 - **Small shared-engine hooks** (`tools/sim.py`), nothing else changes:
   - an enemy may have its own swing (`swing_at`), used only by the Parasite;
   - healing checks a heal cut (Mortal Strike);
