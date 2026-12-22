@@ -213,67 +213,67 @@ Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / pr
 ## Burst (Petrus)
 
 - Judge: {'kill': 1.0, 'gank': 0.5, 'duel': 0.25, 'reach': 0.25}. First back for the vim curve: Power, Time.
-- **These 8 builds are equally good** (mean within 0.04 of the best):
-  - Destruction > Judgement > Rage > Potency > Divinity > Hostility: mean +0.577, worst +0.334, top share 78%; ability-combo assassin (30%); 0 flags
-  - Destruction > Judgement > Rage > Potency > Divinity > Wisdom: mean +0.612, worst +0.332, top share 100%; ability-combo assassin (30%); 1 flags
-  - Destruction > Judgement > Rage > Divinity > Potency > Assimilation: mean +0.596, worst +0.331, top share 89%; ability-combo assassin (30%); 1 flags
-  - Destruction > Judgement > Rage > Potency > Divinity > Assimilation: mean +0.593, worst +0.334, top share 89%; ability-combo assassin (30%); 1 flags
-  - Destruction > Rage > Judgement > Potency > Divinity > Assimilation: mean +0.588, worst +0.328, top share 89%; ability-combo assassin (30%); 1 flags
-  - Destruction > Judgement > Rage > Potency > Divinity > Supremacy: mean +0.581, worst +0.333, top share 74%; ability-combo assassin (30%); 1 flags
-  - Destruction > Judgement > Rage > Potency > Assimilation > Divinity: mean +0.577, worst +0.338, top share 74%; ability-combo assassin (30%); 1 flags
-  - Destruction > Judgement > Rage > Divinity > Assimilation > Potency: mean +0.589, worst +0.329, top share 70%; ability-combo assassin (30%); 1 flags
-- **Pick:** Destruction > Judgement > Rage > Potency > Divinity > Hostility, because fewer gap flags (0) than 7 of the 7 others
-  - mean +0.577, worst +0.334, top share 78%; build efficiency 1.24 (vim curve)
-  - plays as: **ability-combo assassin** (30% of its damage from one source)
-  - power spikes: 22:00 (#5) +0.17, 25:20 (#6) +0.16; best vs the field at 25:20 (+0.49)
-  - gap flags: none
-  - the old rule (highest top share) would pick Destruction > Judgement > Rage > Potency > Divinity > Wisdom
+- **These 10 builds are equally good** (mean within 0.04 of the best):
+  - Destruction > Judgement > Rage > Potency > Conquest > Divinity: mean +0.987, worst +0.367, top share 78%; auto-attack assassin (35%); 1 flags
+  - Destruction > Judgement > Rage > Conquest > Potency > Divinity: mean +0.975, worst +0.370, top share 69%; auto-attack assassin (35%); 1 flags
+  - Destruction > Judgement > Rage > Potency > Conquest > Wisdom: mean +0.970, worst +0.348, top share 69%; on-hit assassin (40%); 1 flags
+  - Destruction > Judgement > Potency > Rage > Conquest > Wisdom: mean +0.964, worst +0.355, top share 63%; on-hit assassin (40%); 1 flags
+  - Destruction > Judgement > Rage > Conquest > Potency > Wisdom: mean +0.958, worst +0.351, top share 63%; on-hit assassin (40%); 1 flags
+  - Destruction > Judgement > Rage > Potency > Conquest > Dominance: mean +0.973, worst +0.356, top share 62%; auto-attack assassin (39%); 1 flags
+  - Destruction > Judgement > Conquest > Rage > Potency > Wisdom: mean +0.952, worst +0.351, top share 59%; on-hit assassin (40%); 1 flags
+  - Destruction > Conquest > Judgement > Rage > Potency > Wisdom: mean +0.950, worst +0.350, top share 59%; on-hit assassin (40%); 1 flags
+  - Destruction > Rage > Judgement > Potency > Conquest > Wisdom: mean +0.958, worst +0.345, top share 56%; on-hit assassin (40%); 1 flags
+  - Destruction > Judgement > Rage > Conquest > Potency > Dominance: mean +0.961, worst +0.359, top share 52%; auto-attack assassin (39%); 1 flags
+- **Pick:** Destruction > Judgement > Rage > Potency > Conquest > Divinity, because the highest top share (78%) of the 10 equally clear ones
+  - mean +0.987, worst +0.367, top share 78%; build efficiency 1.27 (vim curve)
+  - plays as: **auto-attack assassin** (35% of its damage from one source)
+  - power spikes: 18:20 (#4) +0.44, 25:00 (#6) +1.12; best vs the field at 25:00 (+1.97)
+  - gap flags: stacks Power: 56% of its stat vim, 2.94x the next stat
   - under the other Haste model ('ratio'): pick the same
-  - judge weights: the pick stays under 6 of 12 what-ifs (each judge x0.5, x2, off); it changes under: kill x2 -> Destruction > Judgement > Rage > Potency > Divinity > Wisdom (our pick leaves the tie group); kill off -> Destruction > Judgement > Potency > Rage > Divinity > Dominance; gank x0.5 -> Destruction > Judgement > Rage > Potency > Divinity > Wisdom (our pick leaves the tie group); gank off -> Destruction > Judgement > Rage > Potency > Divinity > Wisdom (our pick leaves the tie group); duel off -> Destruction > Judgement > Rage > Potency > Divinity > Wisdom (our pick leaves the tie group); reach off -> Destruction > Judgement > Rage > Potency > Divinity > Wisdom (our pick leaves the tie group)
-- **Conquest: with vs without** (whole grid; 5 finalists with it, 13 without)
-  - best with Conquest: Destruction > Judgement > Rage > Conquest > Potency > Divinity: mean +0.451, worst +0.309, top share 15%; spin-to-win assassin; flags ['stacked_stat']
-  - best without: Destruction > Judgement > Rage > Potency > Divinity > Hostility: mean +0.577, worst +0.334, top share 78%; ability-combo assassin; flags none
-  - mean gap -0.125 (not a tie); the best with Conquest beats the best without in 7% of games (clearly, by more than 0.04: 0%; clearly loses: 85%); where it sits when it wins: slot 4 100%
-- **Vim curve check:** under the curve in the pick: none (tested its least efficient item instead: Potency); over the curve, not in the pick: Conquest, Preservation, Dominance
+  - judge weights: the pick stays under 11 of 12 what-ifs (each judge x0.5, x2, off); it changes under: kill off -> Destruction > Conquest > Judgement > Rage > Potency > Wisdom
+- **Conquest: with vs without** (whole grid; 15 finalists with it, 6 without)
+  - best with Conquest: Destruction > Judgement > Rage > Potency > Conquest > Divinity: mean +0.987, worst +0.367, top share 78%; auto-attack assassin; flags ['stacked_stat']
+  - best without: Destruction > Judgement > Rage > Divinity > Potency > Justice: mean +0.925, worst +0.357, top share 15%; ability-combo assassin; flags none
+  - mean gap +0.062 (not a tie); the best with Conquest beats the best without in 74% of games (clearly, by more than 0.04: 63%; clearly loses: 11%); where it sits when it wins: slot 3 30%, slot 4 45%, slot 5 15%, slot 6 10%
+- **Vim curve check:** under the curve in the pick: none (tested its least efficient item instead: Potency); over the curve, not in the pick: Hostility, Preservation, Dominance
 - **Live tab:** Potency > Destruction > Judgement > Conquest > Divinity > Rage
-  - mean +0.348, worst +0.166, top share 0%
-  - vs pick: different items; mean gap +0.229 (not a tie)
-- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Potency** 100%, **Divinity** 100%, **Hostility** 78%; best other: Wisdom 100%, Assimilation 89%
+  - mean +0.816, worst +0.202, top share 0%
+  - vs pick: same items, other order; mean gap +0.171 (not a tie)
+- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Potency** 100%, **Conquest** 89%, **Divinity** 100%; best other: Wisdom 93%, Dominance 63%
 - Slots 4-6 (exact position):
-  - 4th: not confident (equal: Potency, Divinity, Assimilation): Potency tops 100%; Divinity tops 89% (13 builds with this core)
-    - Potency wins most: no clear pattern (spread over the games)
-    - Divinity wins most: our buys late (27/27), enemy even (27/27), enemy ahead (27/27)
-  - 5th: not confident (equal: Divinity, Potency, Assimilation): Divinity tops 100%; Potency tops 89% (13 builds with this core)
-    - Divinity wins most: no clear pattern (spread over the games)
-    - Potency wins most: our buys late (27/27), enemy even (27/27), enemy ahead (27/27)
-  - 6th: not confident (equal: Wisdom, Assimilation, Divinity, Hostility, Potency, Supremacy): Wisdom tops 100%; Assimilation tops 89% (13 builds with this core)
+  - 4th: Potency or Conquest: the order between them is a tie (each tops 100%)
+  - 5th: Potency or Conquest: the order between them is a tie (each tops 81%)
+  - 6th: not confident (equal: Wisdom, Divinity): Wisdom tops 93%; Divinity tops 81% (12 builds with this core)
     - Wisdom wins most: no clear pattern (spread over the games)
-    - Assimilation wins most: our buys late (27/27), enemy even (27/27), enemy ahead (27/27)
-- Pick after each buy (on-time game): #1 8:31 lv8 +0.31, #2 12:19 lv9 +0.42, #3 14:59 lv10 +0.44, #4 18:20 lv12 +0.50, #5 22:00 lv14 +0.71, #6 25:20 lv16 +0.98
-- Live after each buy: #1 8:31 lv8 +0.03, #2 12:39 lv10 +0.35, #3 15:39 lv11 +0.34, #4 18:40 lv12 +0.36, #5 22:20 lv14 +0.37, #6 25:00 lv16 +0.50
-- Stage 1 vs stage 2: 1563120 builds ranked; 191 judged by the full sim; rank correlation +0.34 over all judged, +0.02 inside the top 150; stage-2 winner was stage-1 rank 775 (inside the cut).
-- Run time: {'pairs': 21.0, 'stage1': 4.4, 'stage2': 34.3, 'grid': 126.2, 'playstyle': 42.3, 'other_haste_model': 69.8, 'total': 299.0}
+    - Divinity wins most: our buys early (26/27)
+- Pick after each buy (on-time game): #1 8:31 lv8 +0.20, #2 12:19 lv9 +0.38, #3 14:59 lv10 +0.33, #4 18:20 lv12 +0.80, #5 21:20 lv14 +1.26, #6 25:00 lv16 +2.38
+- Live after each buy: #1 8:31 lv8 +0.06, #2 12:39 lv10 +0.24, #3 15:39 lv11 +0.25, #4 18:40 lv12 +0.63, #5 22:20 lv14 +1.22, #6 25:00 lv16 +2.38
+- Stage 1 vs stage 2: 1563120 builds ranked; 2542 judged by the full sim; rank correlation +0.89 over all judged, +0.89 inside the top 2501; stage-2 winner was stage-1 rank 954 (inside the cut).
+- Run time: {'pairs': 0.0, 'stage1': 5.2, 'stage2': 4.4, 'grid': 1.3, 'playstyle': 0.8, 'other_haste_model': 53.3, 'total': 66.8}
 
 | Finalist | Mean | Worst | Top share | Efficiency | Plays as | Spikes | Gap flags |
 |---|---|---|---|---|---|---|---|
-| Destruction > Judgement > Rage > Potency > Divinity > Wisdom | +0.612 | +0.332 | 100% | 1.21 | ability-combo assassin (30%) | 22:00 (#5) +0.17, 25:20 (#6) +0.14; best vs the field at 25:20 (+0.47) | stacked_stat |
-| Destruction > Judgement > Rage > Divinity > Potency > Assimilation | +0.596 | +0.331 | 89% | 1.17 | ability-combo assassin (30%) | 22:00 (#5) +0.17, 25:20 (#6) +0.16; best vs the field at 25:20 (+0.49) | stacked_stat |
-| Destruction > Judgement > Rage > Potency > Divinity > Assimilation | +0.593 | +0.334 | 89% | 1.17 | ability-combo assassin (30%) | 22:00 (#5) +0.17, 25:20 (#6) +0.16; best vs the field at 25:20 (+0.49) | stacked_stat |
-| Destruction > Judgement > Rage > Divinity > Assimilation > Potency | +0.589 | +0.329 | 70% | 1.17 | ability-combo assassin (30%) | 22:00 (#5) +0.18, 25:20 (#6) +0.15; best vs the field at 25:20 (+0.49) | stacked_stat |
-| Destruction > Rage > Judgement > Potency > Divinity > Assimilation | +0.588 | +0.328 | 89% | 1.17 | ability-combo assassin (30%) | 22:00 (#5) +0.17, 25:20 (#6) +0.16; best vs the field at 25:20 (+0.49) | stacked_stat |
-| Destruction > Judgement > Rage > Potency > Divinity > Supremacy | +0.581 | +0.333 | 74% | 1.21 | ability-combo assassin (30%) | 22:00 (#5) +0.17, 25:00 (#6) +0.24; best vs the field at 25:00 (+0.57) | stacked_stat |
-| Destruction > Judgement > Rage > Potency > Assimilation > Divinity | +0.577 | +0.338 | 74% | 1.17 | ability-combo assassin (30%) | 18:20 (#4) +0.06, 25:20 (#6) +0.33; best vs the field at 25:20 (+0.49) | stacked_stat |
-| Destruction > Judgement > Rage > Potency > Divinity > Hostility | +0.577 | +0.334 | 78% | 1.24 | ability-combo assassin (30%) | 22:00 (#5) +0.17, 25:20 (#6) +0.16; best vs the field at 25:20 (+0.49) | - |
-| Destruction > Judgement > Rage > Assimilation > Divinity > Potency | +0.568 | +0.331 | 74% | 1.17 | ability-combo assassin (30%) | 22:00 (#5) +0.33, 25:20 (#6) +0.15; best vs the field at 25:20 (+0.49) | stacked_stat |
-| Destruction > Judgement > Potency > Rage > Divinity > Dominance | +0.563 | +0.331 | 48% | 1.22 | ability-combo assassin (30%) | 22:00 (#5) +0.17, 26:00 (#6) +0.25; best vs the field at 26:00 (+0.47) | - |
-| Destruction > Judgement > Rage > Potency > Divinity > Dominance | +0.562 | +0.330 | 67% | 1.22 | ability-combo assassin (30%) | 22:00 (#5) +0.17, 26:00 (#6) +0.25; best vs the field at 26:00 (+0.47) | - |
-| Destruction > Judgement > Rage > Potency > Supremacy > Divinity | +0.558 | +0.335 | 48% | 1.21 | ability-combo assassin (30%) | 18:20 (#4) +0.06, 25:00 (#6) +0.45; best vs the field at 25:00 (+0.57) | stacked_stat |
-| Destruction > Rage > Judgement > Potency > Divinity > Dominance | +0.557 | +0.324 | 63% | 1.22 | ability-combo assassin (30%) | 22:00 (#5) +0.17, 26:00 (#6) +0.25; best vs the field at 26:00 (+0.47) | - |
-| Destruction > Judgement > Rage > Conquest > Potency > Divinity | +0.451 | +0.309 | 15% | 1.27 | spin-to-win assassin (39%) | 25:00 (#6) +0.13; best vs the field at 25:00 (+0.12) | stacked_stat |
-| Destruction > Judgement > Rage > Conquest > Potency > Wisdom | +0.432 | +0.298 | 15% | 1.24 | spin-to-win assassin (41%) | 24:40 (#6) +0.13; best vs the field at 24:40 (+0.12) | stacked_stat |
-| Destruction > Judgement > Rage > Conquest > Potency > Dominance | +0.430 | +0.297 | 15% | 1.24 | spin-to-win assassin (39%) | 25:20 (#6) +0.02; best vs the field at 25:20 (+0.00) | stacked_stat |
-| Destruction > Conquest > Judgement > Rage > Potency > Wisdom | +0.427 | +0.307 | 15% | 1.24 | spin-to-win assassin (41%) | 17:59 (#4) +0.08, 24:40 (#6) +0.13; best vs the field at 24:40 (+0.12) | stacked_stat |
-| Potency > Destruction > Judgement > Conquest > Divinity > Rage (live) | +0.348 | +0.166 | 0% | 1.27 | spin-to-win assassin (39%) | 12:39 (#2) +0.32, 25:00 (#6) +0.13; best vs the field at 25:00 (+0.12) | stacked_stat |
+| Destruction > Judgement > Rage > Potency > Conquest > Divinity | +0.987 | +0.367 | 78% | 1.27 | auto-attack assassin (35%) | 18:20 (#4) +0.44, 25:00 (#6) +1.12; best vs the field at 25:00 (+1.97) | stacked_stat |
+| Destruction > Judgement > Rage > Conquest > Potency > Divinity | +0.975 | +0.370 | 69% | 1.27 | auto-attack assassin (35%) | 21:20 (#5) +0.57, 25:00 (#6) +1.12; best vs the field at 25:00 (+1.97) | stacked_stat |
+| Destruction > Judgement > Rage > Potency > Conquest > Dominance | +0.973 | +0.356 | 62% | 1.24 | auto-attack assassin (39%) | 18:20 (#4) +0.44, 25:20 (#6) +1.09; best vs the field at 25:20 (+1.94) | stacked_stat |
+| Destruction > Judgement > Rage > Potency > Conquest > Wisdom | +0.970 | +0.348 | 69% | 1.24 | on-hit assassin (40%) | 18:20 (#4) +0.44, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
+| Destruction > Judgement > Potency > Rage > Conquest > Wisdom | +0.964 | +0.355 | 63% | 1.24 | on-hit assassin (40%) | 18:20 (#4) +0.53, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
+| Destruction > Judgement > Rage > Conquest > Potency > Dominance | +0.961 | +0.359 | 52% | 1.24 | auto-attack assassin (39%) | 21:20 (#5) +0.57, 25:20 (#6) +1.09; best vs the field at 25:20 (+1.94) | stacked_stat |
+| Destruction > Rage > Judgement > Potency > Conquest > Wisdom | +0.958 | +0.345 | 56% | 1.24 | on-hit assassin (40%) | 18:20 (#4) +0.44, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
+| Destruction > Judgement > Rage > Conquest > Potency > Wisdom | +0.958 | +0.351 | 63% | 1.24 | on-hit assassin (40%) | 21:20 (#5) +0.57, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
+| Destruction > Judgement > Conquest > Rage > Potency > Wisdom | +0.952 | +0.351 | 59% | 1.24 | on-hit assassin (40%) | 21:20 (#5) +0.57, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
+| Destruction > Conquest > Judgement > Rage > Potency > Wisdom | +0.950 | +0.350 | 59% | 1.24 | on-hit assassin (40%) | 21:20 (#5) +0.57, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
+| Destruction > Rage > Judgement > Conquest > Potency > Wisdom | +0.946 | +0.348 | 52% | 1.24 | on-hit assassin (40%) | 21:20 (#5) +0.57, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
+| Destruction > Judgement > Rage > Conquest > Divinity > Potency | +0.930 | +0.346 | 30% | 1.27 | auto-attack assassin (35%) | 21:40 (#5) +0.60, 25:00 (#6) +1.09; best vs the field at 25:00 (+1.97) | stacked_stat |
+| Destruction > Judgement > Rage > Potency > Wisdom > Conquest | +0.928 | +0.318 | 21% | 1.24 | on-hit assassin (40%) | 18:20 (#4) +0.44, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
+| Destruction > Judgement > Rage > Divinity > Potency > Justice | +0.925 | +0.357 | 15% | 1.20 | ability-combo assassin (32%) | 18:40 (#4) +0.56, 25:40 (#6) +1.10; best vs the field at 25:40 (+1.94) | - |
+| Destruction > Rage > Judgement > Divinity > Potency > Justice | +0.913 | +0.354 | 11% | 1.20 | ability-combo assassin (32%) | 18:40 (#4) +0.56, 25:40 (#6) +1.10; best vs the field at 25:40 (+1.94) | - |
+| Divinity > Destruction > Judgement > Rage > Potency > Justice | +0.905 | +0.329 | 6% | 1.20 | ability-combo assassin (32%) | 18:40 (#4) +0.53, 25:40 (#6) +1.10; best vs the field at 25:40 (+1.94) | - |
+| Destruction > Judgement > Rage > Wisdom > Potency > Conquest | +0.903 | +0.315 | 11% | 1.24 | on-hit assassin (40%) | 21:40 (#5) +0.61, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
+| Destruction > Judgement > Rage > Potency > Divinity > Wisdom | +0.884 | +0.335 | 33% | 1.21 | ability-combo assassin (27%) | 18:20 (#4) +0.44, 25:20 (#6) +0.41; best vs the field at 25:20 (+1.25) | stacked_stat |
+| Divinity > Destruction > Rage > Judgement > Potency > Justice | +0.882 | +0.311 | 0% | 1.20 | ability-combo assassin (32%) | 18:40 (#4) +0.70, 25:40 (#6) +1.10; best vs the field at 25:40 (+1.94) | - |
+| Destruction > Judgement > Rage > Potency > Divinity > Hostility | +0.858 | +0.336 | 30% | 1.24 | ability-combo assassin (28%) | 18:20 (#4) +0.44, 25:20 (#6) +0.42; best vs the field at 25:20 (+1.26) | - |
+| Potency > Destruction > Judgement > Conquest > Divinity > Rage (live) | +0.816 | +0.202 | 0% | 1.27 | auto-attack assassin (35%) | 22:20 (#5) +0.56, 25:00 (#6) +1.17; best vs the field at 25:00 (+1.97) | stacked_stat |
 
 Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / price):
 

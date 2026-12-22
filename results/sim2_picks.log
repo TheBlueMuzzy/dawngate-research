@@ -219,3 +219,75 @@
   slot 5: Ruin tops 100% of scenarios -> options ['Ruin', 'Finesse']
   slot 6: Ruin tops 100% of scenarios -> options ['Ruin', 'Betrayal']
   timings {'pairs': 12.0, 'stage1': 1.3, 'stage2': 45.6, 'grid': 121.0, 'playstyle': 49.6, 'other_haste_model': 91.0, 'total': 321.0}
+
+=== Burst (petrus); first back ['Power', 'Time']; vim curve [(0, 0), (318, 1672), (600, 3617), (1500, 17100)]
+  stage 1: 1563120 legal ordered builds ranked in 4.6 s; best ['Destruction', 'Conquest', 'Rage', 'Judgement', 'Pain', 'Potency'] est +0.8296
+  stage 2 by set: 2171 item sets, each in its best stage-1 order
+  PARTIAL: time budget spent (5316 jobs left); 39816 jobs judged and cached. Re-run to continue.
+
+=== Burst (petrus); first back ['Power', 'Time']; vim curve [(0, 0), (318, 1672), (600, 3617), (1500, 17100)]
+  stage 1: 1563120 legal ordered builds ranked in 4.7 s; best ['Destruction', 'Conquest', 'Rage', 'Judgement', 'Pain', 'Potency'] est +0.8296
+  stage 2 by set: 2171 item sets, each in its best stage-1 order
+  stage 2 by set: the best 30 sets, 330 more orders
+  stage 2: 2542 builds judged in 105.6 s; best ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Wisdom'] +1.0349 (stage-1 rank 954); rank correlation all 0.894, top-N 0.894
+  grid: 19 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 69 s
+  tie group: 10 builds within 0.04 of the best mean; pick ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity']: the highest top share (81%) of the 10 equally clear ones
+  judge weights: pick changes under ['kill off'] of 12 variants
+  study Conquest: best with ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] vs without ['Destruction', 'Judgement', 'Rage', 'Divinity', 'Potency', 'Justice']; with wins 93%
+  PARTIAL: time budget spent (3360 jobs left); 22813 jobs judged and cached. Re-run to continue.
+
+=== Burst (petrus); first back ['Power', 'Time']; vim curve [(0, 0), (318, 1672), (600, 3617), (1500, 17100)]
+  stage 1: 1563120 legal ordered builds ranked in 4.8 s; best ['Destruction', 'Conquest', 'Rage', 'Judgement', 'Pain', 'Potency'] est +0.8296
+  stage 2 by set: 2171 item sets, each in its best stage-1 order
+  stage 2 by set: the best 30 sets, 330 more orders
+  stage 2: 2542 builds judged in 4.4 s; best ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Wisdom'] +1.0349 (stage-1 rank 954); rank correlation all 0.894, top-N 0.894
+  grid: 19 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 0 s
+  tie group: 10 builds within 0.04 of the best mean; pick ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity']: the highest top share (81%) of the 10 equally clear ones
+  judge weights: pick changes under ['kill off'] of 12 variants
+  study Conquest: best with ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] vs without ['Destruction', 'Judgement', 'Rage', 'Divinity', 'Potency', 'Justice']; with wins 93%
+  under 'ratio': pick ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] (same)
+  PICK ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] mean +0.9865 worst +0.3666 top share 81%
+  LIVE ['Potency', 'Destruction', 'Judgement', 'Conquest', 'Divinity', 'Rage'] mean +0.8155 worst +0.2019 top share 0%
+  slot 4: Potency tops 98% of scenarios -> options ['Potency', 'Conquest']
+  slot 5: Potency tops 93% of scenarios -> options ['Potency', 'Conquest']
+  slot 6: Divinity tops 84% of scenarios -> options ['Divinity', 'Wisdom']
+  timings {'pairs': 0.0, 'stage1': 4.8, 'stage2': 4.4, 'grid': 1.2, 'playstyle': 0.7, 'other_haste_model': 50.2, 'total': 63.2}
+  cache: 61967 jobs reused, 1694 judged
+
+=== Burst (petrus); first back ['Power', 'Time']; vim curve [(0, 0), (318, 1672), (600, 3617), (1500, 17100)]
+  stage 1: 1563120 legal ordered builds ranked in 4.8 s; best ['Destruction', 'Conquest', 'Rage', 'Judgement', 'Pain', 'Potency'] est +0.8296
+  stage 2 by set: 2171 item sets, each in its best stage-1 order
+  PARTIAL: time budget spent (5316 jobs left); 39816 jobs judged and cached. Re-run to continue.
+
+=== Burst (petrus); first back ['Power', 'Time']; vim curve [(0, 0), (318, 1672), (600, 3617), (1500, 17100)]
+  stage 1: 1563120 legal ordered builds ranked in 4.7 s; best ['Destruction', 'Conquest', 'Rage', 'Judgement', 'Pain', 'Potency'] est +0.8296
+  stage 2 by set: 2171 item sets, each in its best stage-1 order
+  stage 2 by set: the best 30 sets, 330 more orders
+  stage 2: 2542 builds judged in 104.2 s; best ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Wisdom'] +1.0349 (stage-1 rank 954); rank correlation all 0.894, top-N 0.894
+  grid: 21 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 75 s
+  tie group: 10 builds within 0.04 of the best mean; pick ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity']: the highest top share (78%) of the 10 equally clear ones
+  judge weights: pick changes under ['kill off'] of 12 variants
+  study Conquest: best with ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] vs without ['Destruction', 'Judgement', 'Rage', 'Divinity', 'Potency', 'Justice']; with wins 74%
+  PARTIAL: time budget spent (3360 jobs left); 23895 jobs judged and cached. Re-run to continue.
+
+=== Burst (petrus); first back ['Power', 'Time']; vim curve [(0, 0), (318, 1672), (600, 3617), (1500, 17100)]
+  stage 1: 1563120 legal ordered builds ranked in 5.2 s; best ['Destruction', 'Conquest', 'Rage', 'Judgement', 'Pain', 'Potency'] est +0.8296
+  stage 2 by set: 2171 item sets, each in its best stage-1 order
+  stage 2 by set: the best 30 sets, 330 more orders
+  stage 2: 2542 builds judged in 4.4 s; best ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Wisdom'] +1.0349 (stage-1 rank 954); rank correlation all 0.894, top-N 0.894
+  grid: 21 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 1 s
+  tie group: 10 builds within 0.04 of the best mean; pick ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity']: the highest top share (78%) of the 10 equally clear ones
+  judge weights: pick changes under ['kill off'] of 12 variants
+  study Conquest: best with ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] vs without ['Destruction', 'Judgement', 'Rage', 'Divinity', 'Potency', 'Justice']; with wins 74%
+  under 'ratio': pick ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] (same)
+  PICK ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] mean +0.9865 worst +0.3666 top share 78%
+  LIVE ['Potency', 'Destruction', 'Judgement', 'Conquest', 'Divinity', 'Rage'] mean +0.8155 worst +0.2019 top share 0%
+  slot 4: Potency tops 100% of scenarios -> options ['Potency', 'Conquest']
+  slot 5: Potency tops 81% of scenarios -> options ['Potency', 'Conquest']
+  slot 6: Wisdom tops 93% of scenarios -> options ['Wisdom', 'Divinity']
+  timings {'pairs': 0.0, 'stage1': 5.2, 'stage2': 4.4, 'grid': 1.3, 'playstyle': 0.8, 'other_haste_model': 53.3, 'total': 66.8}
+  cache: 63085 jobs reused, 1694 judged
