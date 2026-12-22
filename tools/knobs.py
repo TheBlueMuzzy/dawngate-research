@@ -437,7 +437,9 @@ KNOBS = {
     # R in the jungle? Assumed no (like Basko/Petrus/Salous: an 80 s
     # cooldown is kept for the gank). Set to a list of camp types (see
     # vanquish_camp_types) to use it on those camps when ready.
-    "freia_r_camp_types": None,
+    # Sim 2.0 (d): on the Parasite (camp type "parasite") yes - no jungle camp
+    # has that type, so the clears are unchanged.
+    "freia_r_camp_types": ["parasite"],
     # Impulse's Zealous Charge dash (Freia's gank chase only). The item text
     # gives no range. Assumed 600, like her W leap.
     "zealous_charge_range": 450.0,   # game files: 13.24 x 34
@@ -458,7 +460,9 @@ KNOBS = {
     # Deathfog (R) in the jungle? Assumed no (like the others: a 100-120 s
     # cooldown is kept for the gank). A list of camp types (see
     # vanquish_camp_types) uses it on those camps when ready.
-    "desecrator_r_camp_types": None,
+    # Sim 2.0 (d): on the Parasite yes (kits.md: "strong Parasite tool from
+    # level 6"); no jungle camp has the type "parasite", so clears are unchanged.
+    "desecrator_r_camp_types": ["parasite"],
     # R: a cloud lands this long after the cast (0.35 wind-up + 0.2 + 30 m
     # fall at 60 m/s = 0.5 s). kits.md: about 1.05 s.
     "desecrator_r_land_s": 1.05,
@@ -586,6 +590,27 @@ KNOBS = {
     # stage-2 builds with the item, and without it, join the grid.
     "sim2_study_n": 4,
 }
+
+
+# ---------------------------------------------------------------- Parasite
+# Sim 2.0 (d), tools/parasite.py. Numbers: data/parasite.json.
+KNOBS.update({
+    # Fire stacks: a new stack resets the 3 s of the whole pile (True) or each
+    # stack keeps its own 3 s (False). GAME FILES (modifier_Parasite_Fire,
+    # OnStackModifier: IncrementStackCount + ResetDuration) -> True.
+    "parasite_fire_refresh": True,
+    # Mortal Strike (50% less healing) while the fire is on the jungler.
+    # GAME FILES: the fire debuff requests modifier_StatusEffect_MortalStrike.
+    "parasite_mortal_strike": True,
+    # Hunter's +10% damage / kill heal / bonus vim on the Parasite. The role
+    # checks IsCreep(target); whether the Parasite counts: UNSURE, assumed yes.
+    "parasite_hunter": True,
+    # "Safe" solo take: won with at least this share of max Health left
+    # (room for an enemy jungler showing up). My call.
+    "parasite_safe_hp_share": 0.25,
+    # Where he walks after the take (the lane middle is 109-119 m away).
+    "parasite_walk_out_to": "lane-top",
+})
 
 
 def knob(name):

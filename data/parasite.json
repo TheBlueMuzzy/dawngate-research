@@ -1,0 +1,92 @@
+{
+  "what": "The Parasite (centre boss) for the sim: every number the sim uses, in one place. Sim 2.0 step (d), 2026-12-22.",
+  "sources": {
+    "map_vim": "notes/sim2/map_vim.md section 3 (Parasite) and section 1 (map, walking)",
+    "NPC": ".scratch/dg_scripts/ad_dump/NonPlayerClass/NonPlayerClass.json, Objective_SpiritMonster_State1/2/3",
+    "DIS_basic": ".scratch/dg_scripts/dis/ability_Parasite_MeleeBasic.txt",
+    "DIS_fire": ".scratch/dg_scripts/dis/modifier_Parasite_Fire.txt",
+    "DIS_ms": ".scratch/dg_scripts/dis/modifier_StatusEffect_MortalStrike.txt",
+    "DIS_hunter": ".scratch/dg_scripts/dis/modifier_Role_Hunter.txt",
+    "jungle": "data/jungle.json 'parasite' (CA + CRD numbers, audit_jungle.md: MATCH)",
+    "TER": "tools/terrain.py, shortest path round walls from the Parasite point (-3.4, 3.2)"
+  },
+  "position_m": [-3.4, 3.2],
+  "position_source": "map_vim section 1 (MARK, LOG director)",
+
+  "aggro_range_m": 27.0,
+  "tether_range_m": 27.1,
+  "aggro_source": "NPC aggroRange 27, tetherRange 27.1; map_vim section 3: it attacks anyone within 27 m (unlike camps). Data only for step (e); no path modelling yet.",
+
+  "levels": {
+    "first_level_up_s": [330, 930, 1530],
+    "every_s": 30,
+    "max_level": [20, 20, 30],
+    "levels_in_combat": false,
+    "source": "NPC levelIncreaseDurationFirstSecs 330/930/1530, levelIncreaseDurationSecs 30, levelIncreaseMaxLevel 20/20/30, levelIncreaseInCombat false (its level is fixed while it fights); map_vim section 3 'Level'"
+  },
+
+  "stages": [
+    {"stage": 1, "from_s": 300, "to_s": 900,
+     "health": [4000, 225], "armor": [20, 2], "mr": [33, 1], "power": [0, 2],
+     "vim": [150, 5], "xp": [300, 15], "basic": 50, "fire_per_stack": 10,
+     "source": "map_vim section 3 table (CA, CRD, DIS); power from jungle.json stage 1 (CA)"},
+    {"stage": 2, "from_s": 900, "to_s": 1500,
+     "health": [8500, 325], "armor": [60, 4], "mr": [53, 2], "power": [30, 2.4],
+     "vim": [250, 5], "xp": [600, 15], "basic": 85, "fire_per_stack": 20,
+     "not_modelled": "Breath (Persistent Fire) 8 x 60 + 0.1 Power, 5 m zone, cd 3 s; team buff +25 Power, 3% max HP regen, 120 s",
+     "source": "map_vim section 3; jungle.json stage 2. Data only: stage-2 fights are not judged."},
+    {"stage": 3, "from_s": 1500, "to_s": null,
+     "health": [15000, 165], "armor": [140, 0], "mr": [95, 0], "power": [78, 2.8],
+     "vim": [350, 0], "xp": [900, 0], "basic": 120, "fire_per_stack": 30,
+     "not_modelled": "Breath 8 x 100; Orb Launcher 450 + 0.25 Power, 4 m zone, cd 6 s; team buff +50 Power, 180 s; 1 Large Strider per wave for 4:00",
+     "source": "map_vim section 3; jungle.json stage 3. Data only."}
+  ],
+  "stat_note": "[base, per level]: value = base + per_level x (level - 1), like make_creature (sim.py). Checks (map_vim section 3): 5:00 = 4000 HP, 8:00 = 5350, 10:00 = 6250, 14:30 = 8275; vim 150 at 5:00 ... 245 at 14:30.",
+
+  "basic_attack": {
+    "interval_s": 1.6,
+    "power_ratio": 1.0,
+    "kind": "phys",
+    "melee_range_m": 8,
+    "ranged_range_m": 30,
+    "wind_up_s": 0.15,
+    "source": "DIS_basic: cooldown 1.6, range 8, damage 50/85/120, damageCoefficient 1, descriptors IsPhysicalDamage|IsBasic, timeToHit 0.15; RangedBasic range 30 m (map_vim). The jungler stands in melee, so only the melee basic is used. Wind-up not modelled (creatures have none either)."
+  },
+
+  "fire": {
+    "stack_s": 3.0,
+    "max_stacks": 30,
+    "kind": "magic",
+    "refresh_on_hit": true,
+    "refresh_source": "DIS_fire OnStackModifier: IncrementStackCount then ResetDuration -> every new stack resets the 3 s for the whole pile. Knob parasite_fire_refresh (False = each stack keeps its own 3 s).",
+    "first_hit_rule": "DIS_basic: the stack count is read BEFORE the hit; only if it was above 0 does the hit add magic = (stacks after this hit) x per-stack. So the first hit on a clean target adds no fire damage; the 2nd adds 2 x 10, the 3rd 3 x 10 ...",
+    "source": "DIS_fire duration 3, maxStackCount 30, IsMagicalDamage; DIS_basic magicDamagePerStack 10/20/30"
+  },
+
+  "mortal_strike": {
+    "heal_cut": 0.5,
+    "while": "the jungler carries fire stacks",
+    "source": "DIS_fire Activate: RequestModifier modifier_StatusEffect_MortalStrike on the target, MarkForDelete when the fire ends; DIS_ms reductionValue 0.5 on HealingReduction. map_vim said 'not found in the scripts': it IS there, inside the fire debuff. Knob parasite_mortal_strike."
+  },
+
+  "reward": {
+    "vim_to": "every teammate (the jungler's share = the same number; team total = 5x)",
+    "xp_to": "shared nearby (solo = all of it)",
+    "respawn_s": 300,
+    "death_vision_s": 8,
+    "source": "map_vim section 3 (CRD 'team', DIS RankUpTimer, DIS Parasite_Death)"
+  },
+
+  "hunter": {
+    "applies": true,
+    "source": "DIS_hunter: the +10% damage, the 2.5% max-Health heal on a kill and the bonus-vim roll all check nGameObject.IsCreep(target). Whether IsCreep is true for the Parasite (mNPCType 'objective major') is not in the scripts. Assumed yes (it is a neutral non-minion NPC, like the camps). Knob parasite_hunter. UNSURE."
+  },
+
+  "walk_m_to_parasite": {
+    "fountain-mortal": 388.8, "buff-fish-s": 214.9, "fish-se": 180.0, "fish-s": 174.2,
+    "fungus-ssw": 133.8, "buff-fungus-sw": 128.2, "fungus-wsw": 115.0, "fungus-w": 64.4,
+    "ugger-w": 176.5, "ugger-wnw": 246.5, "buff-ugger-w": 189.8, "boar-nw": 239.6, "boar-se": 249.1,
+    "lane-top": 109.2, "lane-bottom": 119.3,
+    "source": "TER (tools/terrain.py dijkstra from the Parasite point, 2026-12-22). Checks map_vim section 1: buff-fungus-sw 128 m, lanes 109-119 m. map_vim's 372 m is from the respawn points; this is from the fountain centre like the rest of the sim."
+  }
+}

@@ -50,6 +50,13 @@ BUFFS = JUNGLE["buffs"]
 PASSIVES = gamedata.passive_stones()
 
 
+def hunter_on(e):
+    """Hunter's creature bonuses (+10% damage, kill heal, bonus vim) apply to
+    this enemy: every non-shaper, unless it says otherwise (the Parasite:
+    knob parasite_hunter, tools/parasite.py)."""
+    return not e.is_shaper and getattr(e, "hunter_ok", True)
+
+
 def scaled(lo, hi, level):
     """'5-14 (by level)' -> value at this level, straight line 1..max."""
     top = KNOBS["scaling_max_level"]
@@ -397,7 +404,7 @@ class Engine:
                 d -= 0.5 * getattr(tgt, "bonus_armor" if kind == "phys" else "bonus_mr", 0.0)
         eff = max(0.0, d * (1 - st.pen_pct) - st.pen_flat) if kind != "true" else 0.0
         dmg = raw * 100.0 / (100.0 + eff)
-        if not tgt.is_shaper:
+        if hunter_on(tgt):
             dmg *= HUNTER_DMG
         dmg *= 1 + 0.05 * tgt.stacks("exploit", t)
         if kind == "magic" and tgt.stacks("chaos", t):
@@ -767,6 +774,9 @@ class Engine:
         if amount <= 0:
             return
         amount *= 1 + self.fx.get("vital_blessing", 0.0)
+        # Mortal Strike (the Parasite's fire, tools/parasite.py): less healing while it burns
+        if self.t < getattr(self, "heal_cut_until", -1.0):
+            amount *= 1 - self.heal_cut
         mx = self._last_max_hp
         self.hp = min(mx, self.hp + amount)
 
@@ -889,7 +899,7 @@ class Engine:
         # the Hunter bonus (+10% vs creatures) applies to Vanquish too: Muzzy's match 4 log (2026-12-21)
         # shows "base 330.00 ... outgoing 363.00" on the first buff at level 1
         raw = KNOBS["vanquish_base"] + KNOBS["vanquish_per_level"] * self.level
-        dmg = min(tgt.hp, raw * (1.0 if tgt.is_shaper else HUNTER_DMG))
+        dmg = min(tgt.hp, raw * (HUNTER_DMG if hunter_on(tgt) else 1.0))
         tgt.hp -= dmg
         if not tgt.aggro:
             tgt.aggro = True
@@ -906,8 +916,8 @@ class Engine:
         e.alive = False
         e.hp = 0
         self.kills += 1
-        self.vim += e.vim + (0 if e.is_shaper else KNOBS["hunter_bonus_vim_expected"])
-        if not e.is_shaper:
+        self.vim += e.vim + (KNOBS["hunter_bonus_vim_expected"] if hunter_on(e) else 0)
+        if hunter_on(e):
             self.heal(HUNTER_HEAL * e.max_hp)
         c = self.fx.get("consume")
         if c:
@@ -966,7 +976,10 @@ class Engine:
         self.tick(dt, st)
         for e in self.alive_enemies():
             if e.aggro and e.attack > 0 and self.t >= e.next_swing:
-                self.take_hit(e, st)
+                if hasattr(e, "swing_at"):
+                    e.swing_at(self, st)      # an enemy with its own basic (the Parasite)
+                else:
+                    self.take_hit(e, st)
                 slow = 1 / 0.7 if e.stacks("subdue", self.t) else 1.0
                 if e.stacks("lockdown", self.t):
                     slow = 1 / 0.6
@@ -1247,7 +1260,7 @@ class PetrusEngine(Engine):
         """Rough damage `raw` physical does to `e` after its Armor (and the
         Hunter bonus vs creatures). Only for choices, not for the real hit."""
         d = raw * 100.0 / (100.0 + max(0.0, e.armor - st.pen_flat))
-        return d if e.is_shaper else d * HUNTER_DMG
+        return d * HUNTER_DMG if hunter_on(e) else d
 
     def spin_now(self, foes, tgt, st, aoe_ok):
         """Start the E spin now? Two checks, both built so that a tiny
@@ -2404,7 +2417,7 @@ class ViridianEngine(Engine):
         Only for choices, not for the real hit."""
         d = raw * 100.0 / (100.0 + max(0.0, e.armor - st.pen_flat))
         d *= 1 + e.stacks("knife_amp", self.t) * getattr(e, "knife_amp_pct", 0.0)
-        return d if e.is_shaper else d * HUNTER_DMG
+        return d * HUNTER_DMG if hunter_on(e) else d
 
     def fight(self, enemies, max_s=180.0, no_death=False):
         out = super().fight(enemies, max_s=max_s, no_death=no_death)
