@@ -28,6 +28,9 @@
                "Preservation", "Decay", "Strife", "Prosperity", "Justice", "Ambition", "Passion",
                "Inevitability", "Rampancy", "Faith"],
       "judge": {"duel": 1.0, "gank": 1.0, "reach": 0.25},
+      "knobs": {"weave_modes": ["off", "aftermath", "always"]},
+      "stage2_by_set": {"refine_sets": 30, "refine_orders": 12},
+      "compare": [["Decay", "Ambition", "Justice", "Faith", "Adamance", "Defiance"]],
       "judge_why": {
         "duel": "the armor build's job: win the straight fight and survive it",
         "gank": "getting there unseen, catching, trading and escaping alive (move speed counts in the walk, chase and escape)",
@@ -36,7 +39,8 @@
       "notes": [
         "Muzzy 2026-12-21: Adamance 'really good on petrus, but needs an HP item to help the mitigation actually have time to work ... we might want a good armor value overall'; Defiance 'a good HP item to go with the armor build'.",
         "Muzzy: 'i don't care about clears after the first legendary ... it's just the FIRST clear that really matters' -> judged on gank + duel.",
-        "Pool = the one tools/petrus_tabs.py searched for this tab."
+        "Pool = the one tools/petrus_tabs.py searched for this tab.",
+        "2026-12-22: weaving on (a real player lands basics between abilities, as for Burst); compare = the step (b) pick Muzzy chose."
       ]
     },
     "petrus_scaling": {
@@ -49,6 +53,9 @@
       "pool": ["Strife", "Subjugation", "Prosperity", "Decay", "Rampancy", "Defiance", "Justice", "Faith",
                "Vengeance", "Inevitability", "Rebirth", "Stability", "Judgement"],
       "judge": {"duel": 1.0, "gank": 1.0, "reach": 0.25},
+      "knobs": {"weave_modes": ["off", "aftermath", "always"]},
+      "stage2_by_set": {"refine_sets": 30, "refine_orders": 12},
+      "compare": [["Strife", "Subjugation", "Judgement", "Decay", "Faith", "Rebirth"]],
       "judge_why": {
         "duel": "late fights decided by stacked power: win and survive the straight fight",
         "gank": "getting there unseen, catching, trading and escaping alive (move speed counts in the walk, chase and escape)",
@@ -57,7 +64,8 @@
       "notes": [
         "Muzzy 2026-12-21: no Glory ('I'm not near enemies long enough for it to matter').",
         "Muzzy: 'Strife ... subjugation as the 2nd legendary item' -> Strife first, Subjugation second.",
-        "Muzzy: 'decay is solid in the scaling build as well. % damage is always considered scaling' (allowed, not required)."
+        "Muzzy: 'decay is solid in the scaling build as well. % damage is always considered scaling' (allowed, not required).",
+        "2026-12-22: weaving on (as for Burst); compare = the step (b) pick Muzzy chose."
       ]
     },
     "petrus_burst": {
