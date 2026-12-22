@@ -121,6 +121,18 @@ Cell = take vim/min / farm vim/min at that minute; "-" = no win.
 - Not counted: walking home after a low-Health win (a back costs ~1 min of farm), the risk of the enemy jungler, the 5:00 it is down after.
 - Farm vim/min here (170-315) is below map_vim.md's steady 295-335 because the second loop waits on respawns and walks; realistic.
 
+## The Parasite's later phases (Muzzy 2026-12-22: "keep in mind that there are multiple phases to the parasite")
+- Step (d) judges **stage 1 only** (5:00-15:00). Stages 2 (15:00-25:00) and 3 (25:00+) are in data/parasite.json as numbers only; no fight uses them.
+- Missing for stages 2 and 3 (all in the game scripts, .scratch/dg_scripts/dis):
+  - Breath (`ability_Parasite_PersistentFire`, stage 2+) and Orb Launcher (`ability_Parasite_OrbLauncher`, stage 3) both put on a SECOND burn,
+    `modifier_Parasite_GreaterFire` - not in our notes before today: ticks every 0.5 s, up to 30 stacks, damage per stack + 0.1 x Power. Its duration and per-stack damage are set in code (not read yet).
+  - Its fire stacks hit harder (20 / 30 per stack) and its basic 85 / 120.
+  - Ranged basic (`ability_Parasite_RangedBasic`, 30 m) when nobody is in melee.
+  - The team reward: Minor buff (stage 2: +25 Power, regen, 120 s), Major buff (stage 3: +50 Power, 180 s), Large Striders (stage 3, 4:00).
+  - The stage change waits while it is in a fight (RankUpTimer `IsInCombat` loop), and a stage 2/3 take is a team fight, not a solo one.
+- Evidence for the fire reading: the game's own bots back off at **more than 4 fire stacks** (`condition_Bot_TooMuchParasiteFire`, maxFireStacks 4) - the designers expected the pile to build up.
+- Plan: a step (d2) for stages 2 and 3 (team takes, not solo), before or after step (e) - Muzzy's call.
+
 ## UNSURE list
 - **Fire refresh**: the script says refresh (ResetDuration). It is the biggest lever by far: "no refresh" turns every "dies" above into a safe win. Worth one real look (below).
 - ~~Hunter on the Parasite~~ and ~~Mortal Strike on regen~~: settled by the review from the fan server's code (see above).
