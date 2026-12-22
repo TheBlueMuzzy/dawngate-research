@@ -639,17 +639,17 @@
           "socket_colour": "fixed",
           "sockets": [
             {
-              "colour": "any",
+              "colour": "green",
               "x": 1.5,
               "y": 0.5
             },
             {
-              "colour": "any",
+              "colour": "green",
               "x": 0.5,
               "y": 1.5
             },
             {
-              "colour": "blue",
+              "colour": "green",
               "x": 1.5,
               "y": 1.5
             }
@@ -672,17 +672,17 @@
           "socket_colour": "fixed",
           "sockets": [
             {
-              "colour": "any",
+              "colour": "red",
               "x": 1.5,
               "y": 0.5
             },
             {
-              "colour": "any",
+              "colour": "green",
               "x": 0.5,
               "y": 1.5
             },
             {
-              "colour": "blue",
+              "colour": "any",
               "x": 1.5,
               "y": 1.5
             }
@@ -1587,22 +1587,22 @@
           "socket_colour": "fixed",
           "sockets": [
             {
-              "colour": "red",
+              "colour": "any",
               "x": 0.5,
               "y": 0.5
             },
             {
-              "colour": "red",
+              "colour": "any",
               "x": 1.5,
               "y": 0.5
             },
             {
-              "colour": "any",
+              "colour": "red",
               "x": 2.5,
               "y": 0.5
             },
             {
-              "colour": "any",
+              "colour": "blue",
               "x": 0.5,
               "y": 1.5
             }

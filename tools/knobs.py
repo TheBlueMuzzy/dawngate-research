@@ -147,9 +147,9 @@ KNOBS = {
     # SPOTTED: only the last stretch of the walk, near the lane, can be seen
     # by the laner or a ward (each shaper has a free ward every 3 min - map
     # data). Time in that stretch outside the grass = "exposed" seconds.
-    # No sight ranges in the data; 25 m is a guess at "the jungle edge a
-    # laner can see".
-    "gank_exposed_m": 25.0,
+    # GAME FILES (2026-12-22, BattlegroundsGameplayTuning
+    # playerFoWVisibleRadius): a shaper sees 35.3 m (was a 25 m guess).
+    "gank_exposed_m": 35.3,
     # Chance per exposed second that the laner notices and backs off.
     # P(seen) = 1 - exp(-rate x exposed seconds): an expected value, no dice.
     # Guess: 0.15 -> about 1 in 6 ganks seen with 1.6 s exposed.
