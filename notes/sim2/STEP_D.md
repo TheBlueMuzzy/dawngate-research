@@ -177,3 +177,79 @@ Scripts = `.scratch/dg_scripts/dis/`; fan server = `.scratch/ods/repo/gms/`.
 - **Immune to stuns, roots, fear, knockback, silence, slows** (Passive.txt:351-405). Step (d)'s stage-1 fights ignored that (see UNSURE above and below).
 - **Buffs**: Minor (stage 2) +25 Power, Major (stage 3) +50 Power, BOTH + 3% max Health regen per 5 s, 120 / 180 s, on every LIVING player of the team (MinorBuff/MajorBuff.txt; regen units: fan server regen.h:4-7). Large Striders: 240 s (EmpoweredMinions.txt).
 - **XP**: the creature split, 100 / 65 / 43 / 33 / 26% EACH for 1-5 near (map_vim section 4; fan server economy_rules.h:16-18 keeps classic experience for the Parasite).
+
+### What was built
+- `team_fight(engines)` (tools/parasite.py): 1-5 of our shapers fight it together, any stage. Each member keeps his own engine (kit, items, heals, ultimates); they step together 0.05 s at a time; the Parasite acts on its own clock:
+  - basics + fire + Mortal Strike on the nearest member (knob `parasite_front`, default the tankiest = most Health x Armor; the next one when he dies);
+  - stage 2/3 specials after every 4 basics (pattern above), Breath ticks and orb landings as timed events;
+  - immune to stuns / knockups / fear by construction (its clock ignores them).
+  - Only the first member (the jungler) has Vanquish and Hunter; each member's damage-over-time items stay his own.
+- `parasite_team_take(members, minute)`: each member as the farm model has him at that minute, after a back (full Health, all vim spent on `build_list`: step (d)'s "back" rule), walks from the fountain; the fight starts when the last one arrives.
+- `parasite_take` (step d's hook) now works at any minute: from a stage change on it runs the team fight with one member. Stage 1 runs the old code: **the stage-1 table is identical** (checked line by line).
+- `stage_for_fight(t)`, `respawn(kill_t, stage)`, `zone_share`, `buff_vim(stage)`.
+- Judge: `python tools/parasite.py --stage 2` / `--stage 3` (stage 2: 15/18/20/24 min, stage 3: 25/28/32). `--cc-immune` runs the stage-1 table with the immunity on.
+- Tests: 23 new in tools/tests/test_parasite.py (Health by level, pattern order, stage change waits, respawn, front-only fire, zone shares, knobs, rewards, buff). **212 pass** (189 before).
+
+### Zones: how many stand in one (my calls, knobs)
+- `parasite_zone_crowd` = 2: a Breath (5 m) covers its target + 1 neighbour; each member takes 2 orbs (his + a neighbour's). Why: our six are all melee, so they crowd its front (basic reach 8 m, 280 degree cone; a melee basic is 3.8 m) - a 5 m circle on one of them reaches about one other.
+- Breath picks a random member, the nearest twice as likely (files); the sim uses the expected share, not one random roll (`zone_share`: 5 members = 0.5 for the front one, 0.375 each other).
+- Two ways to play, both in the tables: **stand** = stays in the Breath all 8 ticks, never steps out of an orb (worst case, the default); **dodge** = leaves the Breath after 2 ticks, steps out of every orb (they show a circle 2 s before landing).
+
+### Team picks (and why)
+- Jungler = **Freia** (fastest stage-1 solo taker, step d). +1 **Petrus** (the tankiest: stands in front, takes the basics + fire). +2 **Desecrator** (magic damage: stage 3 has Armor 140 vs MR 95; a tank). +3 Basko, +4 Salous (the other bruisers). Viridian left out (weakest solo).
+- Items at the minute: step (d)'s back rule (guide first back + the game's suggested core + offensive, all vim spent). Petrus and Freia keep their first-back basics in the list (7 entries at 32:00: that rule has no 6-slot cap).
+
+### Stage 2 (15:00-25:00), after a back (cell = result, Health left)
+**Solo, stand**: nobody safe; Desecrator wins at 15:00 (16% left) and 20:00 (21%); everyone else dies (Parasite 20-69% left).
+**Solo, dodge**: Desecrator SAFE at 15:00 (41%) and 20:00 (43%); dies at 18:00 / 24:00 (P 10-14%); Freia dies with P at 6-30%.
+
+| Team (stand) | 15:00 | 18:00 | 20:00 | 24:00 |
+|---|---|---|---|---|
+| Freia + Petrus | SAFE 13 s [94% / 42%] | SAFE 18 s [91% / 27%] | SAFE 17 s [100% / 39%] | SAFE 25 s [100% / 28%] |
+| + Desecrator | SAFE 8 s [100 / 91 / 100%] | SAFE 11 s [97 / 79 / 100%] | SAFE 10 s [100 / 86 / 100%] | SAFE 14 s [100 / 81 / 99%] |
+| + Basko | SAFE 7 s | SAFE 10 s | SAFE 8 s | SAFE 13 s (arrived 25:03: **stage 3**, lvl 1) [97 / 70 / 87 / 89%] |
+| + Salous (5) | SAFE 6 s | SAFE 8 s | SAFE 8 s | SAFE 11 s (stage 3, lvl 1) [68 / 74 / 85 / 87 / 85%] |
+
+- Nobody dies in any team. Smallest safe group: **2 (Freia + Petrus) at every stage-2 minute**; dodging, Desecrator alone at 15:00 and 20:00.
+- Petrus (front) ends at 27-42% in the duo: he takes all the basics and the fire (fire peak 8-11). Freia only takes Breath and heals it back.
+- The 24:00 four/five-player takes reach it after 24:58.7 (Basko's farm run ends later), so they meet the new stage 3 at full 15000.
+
+### Stage 3 (25:00+), after a back
+**Solo, stand**: Desecrator SAFE at 28:00 (29%) and 32:00 (39%), dies at 25:00 (P 21%); Freia dies (P 25% / 19% / 1%); the rest die with P at 49-69%.
+**Solo, dodge**: Desecrator SAFE 28:00 (65%) / 32:00 (74%); Freia win at 28:00 (23%), SAFE at 32:00 (42%).
+
+| Team (stand) | 25:00 | 28:00 | 32:00 |
+|---|---|---|---|
+| Freia + Petrus | SAFE 18 s [100% / 27%] | SAFE 18 s [100% / 31%] | SAFE 16 s [100% / 40%] |
+| + Desecrator | SAFE 11 s [74 / 74 / 86%] | SAFE 11 s [78 / 77 / 87%] | SAFE 10 s [100 / 92 / 100%] |
+| + Basko | SAFE 10 s | SAFE 10 s | SAFE 9 s |
+| + Salous (5) | SAFE 9 s | SAFE 8 s | SAFE 8 s |
+
+- Smallest safe group: 2 at 25:00; **Desecrator alone from 28:00** (stand or dodge); Freia alone at 32:00 if she dodges.
+- The three-player take loses more Health than the duo's back line: with 3 the Orbs and Breath fall on everyone (the duo's fight is longer but its Orbs/Breath share is the same 2 hits; Freia heals it back over 18 s).
+- Why Desecrator solos it and Petrus can't: Desecrator's Equilibrium (-30% attack speed) + W (-25..35%) stretch its swings past 3 s, so the fire pile keeps dropping (peak 3 stacks). That rests on attack-speed slows working on it: **UNSURE** (it is immune to "Slow"; whether that covers attack speed is in the engine binary, not the scripts).
+
+### Rewards per member (each take that wins)
+| | Vim, EVERY teammate (team = 5x) | XP each, 2 / 3 / 4 / 5 near | Buff, every living teammate |
+|---|---|---|---|
+| Stage 2, level 2 / 8 / 12 / 20 | 255 / 285 / 305 / 345 | lvl 2: 400 / 264 / 203 / 160 (of 615) | Minor: +25 Power, 3% max Health per 5 s, 120 s |
+| Stage 3 (any level) | 350 | 585 / 387 / 297 / 234 (of 900) | Major: +50 Power, same regen, 180 s; + Large Striders 4:00 |
+- Buff vim reading (`buff_vim`): +25 Power = 950 vim of shop Power per player (+50 = 1900), while it lasts; the regen has no shop price in that table (left out). It is rented for 2-3 minutes, so it is not the same as owning items.
+- The buff is reported, not yet put on the engines (step e can add it).
+
+### Stage 1 with the immunity on (`python tools/parasite.py --cc-immune`)
+- Small: earliest safe solo Freia farm 6:00 -> 7:00 (back stays 7:00); Desecrator's farm wins at 7:00 / 10:00 become deaths (P 1-2% left); everyone else unchanged (P Health left moves 0-5%). The default stays off (brief: keep the stage-1 table); my pick is to turn it on (the files are clear).
+
+### Simplified (what the team fight leaves out)
+- One position model: no walking, no positions; the "nearest" member is a knob, the zones use expected shares.
+- Ranged basic never fires (all six are melee); its numbers are the melee basic's anyway.
+- Members don't swap who stands in front to drop the fire (a real tank swap could).
+- The special comes 0.5 s after the 4th basic (my guess, knob `parasite_special_after_basic_s`); cooldowns (Breath 3 s, Orbs 6 s) never bind.
+- XP: the creature split applied to everyone in the take.
+- No enemy team; nobody leaves mid-fight (the +2000 regen makes leaving a reset anyway).
+
+### UNSURE (the files can't answer)
+- Whether attack-speed slows (Equilibrium, Subjugation, Desecrator W) work on it (immune to "Slow"; the attribute AttackSpeedDecrease vs the Slow status: engine binary).
+- The think delay before a special (0.5 s, my guess).
+- "How many stand in a zone" (2) and "stand vs dodge": player behaviour, shown both ways.
+- Respawn spawn animation (2 / 5 / 5 s) assumes the Passive is put back on at the resurrect (it ends on death; the NPC class re-adds its passive: not read).
