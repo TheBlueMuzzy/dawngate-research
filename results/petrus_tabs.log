@@ -1,35 +1,37 @@
-yardstick (last card's pick) ['Decay', 'Glory', 'Prosperity', 'Strife', 'Justice', 'Faith']: best order ['Strife', 'Glory', 'Justice', 'Prosperity', 'Decay', 'Faith'] +1.506
+yardstick (last card's pick) ['Decay', 'Glory', 'Prosperity', 'Strife', 'Justice', 'Faith']: best order ['Strife', 'Glory', 'Justice', 'Prosperity', 'Decay', 'Faith'] +1.517
 == Armor Bruiser (required ['Adamance', 'Defiance'])
-  add Decay         -0.143
-  add Justice       +0.915
-  add Subjugation   +1.284
-  add Ambition      +1.504
-  PICK ['Decay', 'Justice', 'Ambition', 'Adamance', 'Defiance', 'Subjugation'] score +1.606  core +1.708 (duel11 +0.590)  full +1.504 (duel16 +0.142)
-    also ['Decay', 'Justice', 'Subjugation', 'Adamance', 'Defiance', 'Ambition'] +1.594
-    also ['Decay', 'Subjugation', 'Ambition', 'Adamance', 'Defiance', 'Justice'] +1.585
-    also ['Adamance', 'Decay', 'Ambition', 'Defiance', 'Justice', 'Subjugation'] +1.570
-  vs mostly-physical enemy duel16 -0.003 / mostly-magic +0.155
-  first back ['Hunger', 'Might'] (+0.154); allowed ['Command', 'Desire', 'Hunger', 'Might', 'Power']
+  add Ambition      -0.010
+  add Passion       +0.609
+  add Decay         +1.519
+  add Justice       +1.597
+  swap -> ['Adamance', 'Defiance', 'Ambition', 'Subjugation', 'Decay', 'Justice'] +1.628 (was +1.597)
+  PICK ['Ambition', 'Decay', 'Justice', 'Adamance', 'Defiance', 'Subjugation'] score +1.649  core +1.671 (duel11 +0.572)  full +1.628 (duel16 +0.248)
+    also ['Subjugation', 'Decay', 'Justice', 'Adamance', 'Defiance', 'Ambition'] +1.639
+    also ['Ambition', 'Subjugation', 'Decay', 'Adamance', 'Defiance', 'Justice'] +1.629
+    also ['Adamance', 'Ambition', 'Decay', 'Defiance', 'Subjugation', 'Justice'] +1.613
+  vs mostly-physical enemy duel16 +0.254 / mostly-magic +0.208
+  first back ['Power', 'Might'] (+0.077); allowed ['Command', 'Desire', 'Hunger', 'Might', 'Power']
 == Scaling (required ['Prosperity', 'Strife'])
-  add Judgement     +0.032
-  add Justice       +1.079
-  add Subjugation   +1.383
-  add Decay         +1.559
-  PICK ['Strife', 'Judgement', 'Justice', 'Prosperity', 'Subjugation', 'Decay'] score +1.575  core +1.617 (duel11 +0.516)  full +1.532 (duel16 +0.228)
-    also ['Strife', 'Justice', 'Subjugation', 'Prosperity', 'Judgement', 'Decay'] +1.568
-    also ['Justice', 'Subjugation', 'Decay', 'Prosperity', 'Strife', 'Judgement'] +1.565
-    also ['Strife', 'Subjugation', 'Decay', 'Prosperity', 'Judgement', 'Justice'] +1.565
-  vs mostly-physical enemy duel16 +0.006 / mostly-magic +0.296
-  first back ['Power', 'Might'] (+0.091); allowed ['Aggression', 'Command', 'Might', 'Power']
+  add Justice       +0.033
+  add Judgement     +1.157
+  add Rebirth       +1.463
+  add Subjugation   +1.607
+  swap -> ['Prosperity', 'Strife', 'Justice', 'Glory', 'Rebirth', 'Subjugation'] +1.622 (was +1.607)
+  PICK ['Strife', 'Justice', 'Subjugation', 'Prosperity', 'Glory', 'Rebirth'] score +1.587  core +1.572 (duel11 +0.537)  full +1.602 (duel16 +0.241)
+    also ['Strife', 'Justice', 'Glory', 'Prosperity', 'Rebirth', 'Subjugation'] +1.587
+    also ['Strife', 'Justice', 'Rebirth', 'Prosperity', 'Glory', 'Subjugation'] +1.564
+    also ['Strife', 'Glory', 'Rebirth', 'Prosperity', 'Justice', 'Subjugation'] +1.269
+  vs mostly-physical enemy duel16 -0.098 / mostly-magic +0.281
+  first back ['Resilience', 'Might'] (+0.077); allowed ['Command', 'Discipline', 'Might', 'Power', 'Resilience']
 == Burst (required ['Potency'])
-  add Destruction   -0.490
-  add Strife        +0.514
-  add Judgement     +1.111
-  add Justice       +1.327
-  add Decay         +1.474
-  PICK ['Destruction', 'Judgement', 'Decay', 'Strife', 'Potency', 'Justice'] score +1.592  core +1.718 (duel11 +0.668)  full +1.465 (duel16 +0.069)
-    also ['Strife', 'Destruction', 'Judgement', 'Potency', 'Justice', 'Decay'] +1.576
-    also ['Strife', 'Destruction', 'Decay', 'Potency', 'Judgement', 'Justice'] +1.574
-    also ['Potency', 'Destruction', 'Decay', 'Strife', 'Judgement', 'Justice'] +1.566
-  vs mostly-physical enemy duel16 -0.193 / mostly-magic +0.160
-  first back ['Power', 'Might'] (+0.091); allowed ['Aggression', 'Might', 'Power']
+  add Destruction   -0.528
+  add Decay         +0.551
+  add Judgement     +1.161
+  add Justice       +1.358
+  add Rage          +1.589
+  PICK ['Destruction', 'Decay', 'Judgement', 'Potency', 'Justice', 'Rage'] score +1.638  core +1.688 (duel11 +0.662)  full +1.589 (duel16 +0.206)
+    also ['Destruction', 'Decay', 'Justice', 'Potency', 'Judgement', 'Rage'] +1.625
+    also ['Potency', 'Destruction', 'Decay', 'Judgement', 'Justice', 'Rage'] +1.616
+    also ['Destruction', 'Judgement', 'Justice', 'Potency', 'Decay', 'Rage'] +1.611
+  vs mostly-physical enemy duel16 -0.132 / mostly-magic +0.290
+  first back ['Power', 'Might'] (+0.077); allowed ['Aggression', 'Might', 'Power']
