@@ -211,6 +211,12 @@ KNOBS = {
     # Health): the laner is gone for the respawn, gives kill vim, and loses
     # the wave. Guess. Damage is capped at 100% of the target's Health.
     "gank_kill_bonus": 0.5,
+    # A death in a gank (kit enemies, enemy_kits.death_cost): the gank first
+    # loses all it could earn (100% damage + the kill bonus), then this much
+    # more - he is out for the respawn and the enemy gets kill vim (the
+    # mirror of gank_kill_bonus). So a death always scores below any gank he
+    # survives. Must be above 0.
+    "gank_death_penalty": 0.5,
     # ESCAPE: after the chase he walks off the lane to the nearest jungle
     # edge (the jungle lines both sides of a lane, so this is sideways, not
     # back down the whole chase), then into the brush (as deep as

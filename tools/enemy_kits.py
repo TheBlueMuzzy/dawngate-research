@@ -895,6 +895,14 @@ def hold_slot(setup):
     return KNOBS["gank_hold_slots"].get(setup.get("shaper", "basko"))
 
 
+def death_cost():
+    """What dying takes off a gank's value (`net`): all a gank can earn
+    (damage share 1.0 + knob gank_kill_bonus), then knob gank_death_penalty
+    more. So a death always scores below any gank he survives from the same
+    start Health (that one loses less than all his Health)."""
+    return 1.0 + KNOBS["gank_kill_bonus"] + KNOBS["gank_death_penalty"]
+
+
 def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=None, start_health=None):
     """One lane gank against a named enemy with its kit. Same steps as
     sim.run_gank (approach model): walk in, chase to its tower, escape from
@@ -1017,7 +1025,12 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     lost = max(0.0, hp0 - eng.hp)
     lost_pct = lost / mx
     died = eng.hp <= 0
+    enemy_escaped = outcome == "safe"
+    if died:
+        outcome = "died"          # also when he dies in the escape after it got away (or after a kill)
     value = dealt + KNOBS["gank_kill_bonus"] * (1.0 if killed else 0.0) - KNOBS["gank_hp_weight"] * lost_pct
+    if died:
+        value -= death_cost()
     return {"enemy": enemy_name, "damage": eng.dmg_dealt, "target_hp": base, "pct": dealt,
             "lost": lost, "lost_pct": lost_pct,
             "chase_lost_pct": max(0.0, hp0 - hp_after_chase) / mx,
@@ -1025,7 +1038,7 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
             "net": value, "killed": killed, "outcome": outcome, "died": died,
             "ttk": chase_s if killed else None,
             "hp_end": max(0.0, eng.hp) / mx,
-            "enemy_escaped": outcome == "safe",
+            "enemy_escaped": enemy_escaped,
             "dash_used_at": None if tgt.dash_used_at is None else tgt.dash_used_at - start,
             "hold": bool(held), "hold_slot": slot if held else None,
             "hold_released_at": None if hold_end is None else hold_end - start,
@@ -1048,18 +1061,25 @@ def gank_result(setup, enemy_name, level, hold=False, approach=None, start_healt
     policies = ("finisher", "opener") if level >= 6 else (None,)
     if enemy_name is None:
         v = sim.partner_move()
-        runs = [(p, sim.run_gank(setup, level, v, p, approach=ap, start_health=start_health))
-                for p in policies]
+        start = 1.0 if start_health is None else min(1.0, start_health)
+        runs = []
+        for p in policies:
+            r = sim.run_gank(setup, level, v, p, approach=ap, start_health=start_health)
+            r["enemy_escaped"] = r["outcome"] == "safe"
+            r["died"] = r["lost_pct"] >= start - 1e-12     # the old loop does not stop at 0 Health
+            if r["died"]:
+                r["net"] -= death_cost()
+                r["outcome"] = "died"
+            runs.append((p, r))
     else:
         runs = [(p, run_kit_gank(setup, level, enemy_name, p, approach=ap, hold=hold,
                                  start_health=start_health)) for p in policies]
     p, r = max(runs, key=lambda x: x[1]["net"])
     out = dict(r, policy=p)
     if enemy_name is None:
-        start = 1.0 if start_health is None else min(1.0, start_health)
         out.update(enemy="Average shaper", hp_end=max(0.0, start - r["lost_pct"]),
-                   ttk=r["chase_s"] if r["killed"] else None, enemy_escaped=r["outcome"] == "safe",
-                   dash_used_at=None, hold=False, died=False)
+                   ttk=r["chase_s"] if r["killed"] else None,
+                   dash_used_at=None, hold=False)
     return out
 
 
@@ -1154,7 +1174,10 @@ def gank_table(levels=(3, 4, 6), junglers=None, enemies=None):
 
 
 def _fmt(r):
-    k = "KILL" if r["killed"] else ("DIED" if r["died"] else ("got away" if r["enemy_escaped"] else "time"))
+    if r["died"]:
+        k = "KILL+DIED" if r["killed"] else "DIED"
+    else:
+        k = "KILL" if r["killed"] else ("got away" if r["enemy_escaped"] else "time")
     ttk = f"{r['ttk']:.1f}s" if r["ttk"] is not None else "-"
     dash = f"{r['dash_used_at']:.1f}" if r["dash_used_at"] is not None else "-"
     return f"{k:8s} {ttk:>6s} hp {r['hp_end']*100:4.0f}% dmg {r['pct']*100:4.0f}% dash {dash:>4s}"

@@ -366,3 +366,26 @@ def test_gank_result_can_start_low():
         assert False, "start_health 0 should raise"
     except ValueError:
         pass
+
+
+def test_a_death_scores_below_any_survival():
+    """Fix 6: Salous L6 vs Vex dies in the escape. Before, it scored -0.26,
+    better than surviving at 7% (-0.23 was close) and said "time". Now a
+    death costs all a gank can earn plus knob gank_death_penalty."""
+    assert KNOBS["gank_death_penalty"] > 0
+    dead = ek.gank_result(search2.shaper_setup("salous"), "Vex", 6)
+    assert dead["died"] and dead["outcome"] == "died" and dead["hp_end"] == 0.0
+    assert dead["net"] <= -KNOBS["gank_hp_weight"] * dead["lost_pct"] - KNOBS["gank_death_penalty"] + 1e-9
+    lived = [ek.gank_result(search2.shaper_setup(sh), en, 6)
+             for sh in ("basko", "petrus", "freia") for en in ("Vex", "Zeri")]
+    lived = [r for r in lived if not r["died"]]
+    assert lived and dead["net"] < min(r["net"] for r in lived)
+
+
+def test_outcome_never_safe_when_he_died():
+    """Fix 6: starting very low he dies in the chase or the escape; the
+    outcome says "died" (enemy_escaped still tells whether it got away)."""
+    for enemy in ("Vex", "Freia", None):
+        r = ek.gank_result(search2.shaper_setup("basko"), enemy, 4, start_health=0.03)
+        assert r["died"] is True and r["outcome"] == "died", enemy
+        assert r["net"] < -KNOBS["gank_death_penalty"]
