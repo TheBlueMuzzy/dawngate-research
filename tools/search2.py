@@ -126,7 +126,30 @@ def shaper_setup(sh):
         b.update(shaper="freia", page=dict(his[fr["page"]][1]), passive=(fr["page"],),
                  order=fr["order"], route=fr["route"])
         return b
+    if sh in NEW_SHAPERS:
+        # Sim 2.0 (c): no guide build yet. Muzzy's own page closest to the
+        # role (tl.HIS), the route every other shaper uses (Basko's current,
+        # route_order.json), the kit spec's opener + max order (kits.md).
+        page, order, max_order = NEW_SHAPERS[sh]
+        ro = json.load(open(os.path.join(ib.RESULTS, "route_order.json"), encoding="utf-8"))
+        b = dict(tl.bases()["basko"])
+        b.update(shaper=sh, page=dict(tl.HIS[page][1]), passive=(page,), order=order, max_order=max_order,
+                 route=list(ro["basko"]["current"]["route"]))
+        return b
     raise ValueError(sh)
+
+
+# Sim 2.0 (c) shapers without a guide build: (page, levels 1-5, max order).
+#   Desecrator: tank -> his Warden page (Health + Lifedrain, like Basko and
+#     Salous). Q at 1, E at 2, W at 3, max Q then E (kits.md section 3).
+#   Viridian: physical assassin -> his Ravager page (Power ramp in long
+#     fights, like Petrus). Q at 1, E at 2, W at 3, max E then Q: the
+#     fastest first clear of 5 orders tried (kits.md suggested Q W E;
+#     comparison in notes/sim2/STEP_C.md).
+NEW_SHAPERS = {
+    "desecrator": ("warden", "QEWQQ", "QEW"),
+    "viridian": ("ravager", "QEWEE", "EQW"),
+}
 
 
 def default_first_back(sh):

@@ -30,7 +30,7 @@ from knobs import KNOBS  # noqa: E402
 RESULTS = os.path.join(gamedata.ROOT, "results")
 VV_PATH = os.path.join(RESULTS, "vim_values.json")
 PICKS_PATH = os.path.join(RESULTS, "sim2_picks.json")
-SHAPERS = ("basko", "petrus", "salous", "freia")
+SHAPERS = ("basko", "petrus", "salous", "freia", "desecrator", "viridian")   # Sim 2.0 (c): +2
 PETRUS_GOALS = ("petrus_armor", "petrus_scaling", "petrus_burst")
 LOG = []
 

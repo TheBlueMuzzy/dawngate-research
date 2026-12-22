@@ -9,9 +9,10 @@ It steps time forward in small slices (KNOBS["dt"], 0.05 s). Each slice:
   4. Every creature that is due swings at Basko.
   5. Basko regenerates.
 
-Which shaper: setup["shaper"] ("basko", the default, "petrus", "salous"
-or "freia"). make_engine() picks the engine class; PetrusEngine,
-SalousEngine and FreiaEngine (bottom of the engine section) swap in that shaper's kit and keeps everything else (items, passive
+Which shaper: setup["shaper"] ("basko", the default, "petrus", "salous",
+"freia", "desecrator" or "viridian"). make_engine() picks the engine class;
+PetrusEngine, SalousEngine, FreiaEngine, DesecratorEngine and ViridianEngine
+(bottom of the engine section) swap in that shaper's kit and keeps everything else (items, passive
 stones, Hunter bonuses, Lifedrain, Warden...).
 
 All random things use their average (crit, Hunter bonus vim, Consume),
@@ -36,6 +37,8 @@ import gamedata
 import petrus as pt
 import salous as sl
 import freia as fr
+import desecrator as ds
+import viridian as vr
 import items as itm
 from knobs import KNOBS, enemy_damage_split
 
@@ -136,6 +139,9 @@ class Engine:
     # Basko's passive Underdog (35% of one stat below 50% Health). Other
     # shapers' engines switch it off.
     HAS_UNDERDOG = True
+    # The shaper's base stats (None = Basko's, also Petrus's and Salous's).
+    # Desecrator and Viridian set their own (Freia overrides stats()).
+    BASE_STATS = None
 
     def __init__(self, setup, level=1, t=0.0, xp=0.0):
         self.setup = setup
@@ -330,13 +336,14 @@ class Engine:
         return tmp
 
     def _raw_armor(self):
-        return (bk.base_line("armor", self.level) + bk.permanent_flat(self.page, self.prof, "Armor"))
+        return (bk.base_line("armor", self.level, self.BASE_STATS) + bk.permanent_flat(self.page, self.prof, "Armor"))
 
     def _raw_mr(self):
-        return (bk.base_line("magic_resistance", self.level) + bk.permanent_flat(self.page, self.prof, "MagicResist"))
+        return (bk.base_line("magic_resistance", self.level, self.BASE_STATS)
+                + bk.permanent_flat(self.page, self.prof, "MagicResist"))
 
     def stats(self):
-        s = bk.compute_stats(self.level, self.page, self.prof, self.temp())
+        s = bk.compute_stats(self.level, self.page, self.prof, self.temp(), bs=self.BASE_STATS)
         # Defiance (Cornered Beast), game files: +50% cooldown reduction while
         # under 25% Health (on top of the loadout's, same 90% ceiling).
         if getattr(self, "cornered_active", False):
@@ -963,6 +970,10 @@ class Engine:
                 slow = 1 / 0.7 if e.stacks("subdue", self.t) else 1.0
                 if e.stacks("lockdown", self.t):
                     slow = 1 / 0.6
+                # an attack-speed slow from a kit (Desecrator's W): share taken off
+                aslow = e.stacks("atk_slow", self.t)
+                if aslow:
+                    slow *= 1 / (1 - aslow)
                 e.next_swing = self.t + e.interval * slow
         self.t += dt
 
@@ -1832,8 +1843,567 @@ class FreiaEngine(Engine):
         super().step(dt, r_policy, window_end)
 
 
+# ------------------------------------------------------------------ Desecrator
+class DesecratorEngine(Engine):
+    """Desecrator's kit on top of the shared engine (numbers in
+    desecrator.py, spec notes/sim2/kits.md section 3).
+
+    What changes from Basko: his own base stats (BASE_STATS, Haste 0.5 for
+    both attack speed and cooldowns), no Underdog, MAGIC damage on every
+    ability and on the passive (Engine.hit uses the target's MR for
+    kind "magic"), and his own choices.
+
+    Passive Mindrot: a basic attack adds magic damage, once per 5 s per
+    target, DOUBLE vs creatures. So his basics go to a creature whose
+    Mindrot timer is free first (smallest first), then the smallest.
+
+    Choices in the jungle (no "is it worth it" cut-offs):
+      * Q first: every creature takes the big first-grave hit, knocked up
+        0.75 s (no swings meanwhile).
+      * E next: lands 1 s later on the whole camp (root: creatures still
+        swing, so no effect on them).
+      * W: creatures swing 15-35% slower for 2 s.
+      * Basic attacks in between.
+      * R (Deathfog) on shapers only (knob desecrator_r_camp_types for
+        camps): first cloud at once, the next as each cloud ends, up to 3
+        in 14 s. R is a damage-over-time ult, so opener and finisher are
+        the same play here: cast as soon as it is ready (r_policy None =
+        no R, as for the others).
+    Gank chase: no dash. Q from 985 (knock-up 0.75 s: it can't run), E from
+    760 (root 1 s, lands 1 s later: assumed it still hits), W from 450
+    (35% slow), R from 1700; he walks the rest.
+    """
+    HAS_UNDERDOG = False
+    BASE_STATS = ds.BS
+
+    def __init__(self, setup, level=1, t=0.0, xp=0.0):
+        self.e_pending = []           # [land time, rank]
+        self.r_clouds = []            # [lands, ends]
+        self.r_casts_left = 0
+        self.r_window_until = -1.0
+        self.r_next_tick = 1e9
+        self.r_rank = 0
+        self.camp_type = None
+        self.mindrot_dealt = 0.0      # bookkeeping: passive damage dealt
+        super().__init__(setup, level=level, t=t, xp=xp)
+
+    # ------------------------------------------------------------ helpers
+    def used_ability(self, slot, st):
+        super().used_ability(slot, st)
+        self.cast_lock = self.t + KNOBS["desecrator_cast_time_s"].get(slot, KNOBS["cast_time_s"])
+
+    def in_reach(self, e, reach):
+        """In the jungle and the duel the fight is in melee (gap None)."""
+        return self.gap is None or not e.is_shaper or self.gap <= reach
+
+    def area_ok(self, foes):
+        return self.tactic == "all_in" or len(foes) == 1 or all(e.aggro for e in foes)
+
+    def vanquish(self, enemies, camp_type=None):
+        self.camp_type = camp_type                 # R may be allowed on this camp
+        return super().vanquish(enemies, camp_type)
+
+    # ------------------------------------------------------------ passive
+    def basic_attack(self, tgt, st):
+        super().basic_attack(tgt, st)              # damage + every on-hit item
+        t = self.t
+        if tgt.alive and not tgt.stacks("mindrot_cd", t):
+            # Mindrot: magic, once per 5 s per target, x2 vs non-shapers (a
+            # shaper is also silenced 0.75 s: not modelled, the sim's enemy
+            # shaper casts nothing). Part of the basic: no second round of procs.
+            tgt.debuff["mindrot_cd"] = (1, t + ds.P_TARGET_CD)
+            raw = ds.passive_damage(self.level, st.power, tgt.is_shaper)
+            self.mindrot_dealt += self.hit(tgt, raw, "magic", "basic", st=st, procs=False)
+
+    # ------------------------------------------------------------ abilities
+    def cast_Q(self, st, aoe_ok=True):
+        r = self.ranks["Q"]
+        self.used_ability("Q", st)
+        self.ready["Q"] = self.t + bk.ability_cooldown(ds.cd_value(ds.Q_CD, r), st)
+        hits = [e for e in self.alive_enemies() if self.in_reach(e, ds.Q_RANGE)]
+        if not aoe_ok:
+            hits = hits[:1]
+        hits.sort(key=lambda e: (not e.aggro, e.hp))
+        n_big = KNOBS["desecrator_q_big_hits"]
+        for i, e in enumerate(hits):
+            big = (n_big is None or i < n_big) and (self.gap is None or not e.is_shaper or self.gap <= ds.Q_BIG_REACH)
+            self.ability_hit(e, ds.q_damage(r, st.power, big), "magic", st, aoe=True)
+            # knocked up 0.75 s: no swings, no running
+            e.next_swing = max(e.next_swing, self.t + ds.Q_KNOCKUP)
+            e.stunned_until = max(e.stunned_until, self.t + ds.Q_KNOCKUP)
+
+    def cast_W(self, st):
+        r = self.ranks["W"]
+        self.used_ability("W", st)
+        self.ready["W"] = self.t + bk.ability_cooldown(ds.cd_value(ds.W_CD, r), st)
+        p = ds.W_SLOW[r - 1]
+        t = self.t
+        for e in self.alive_enemies():
+            if not self.in_reach(e, ds.W_RADIUS):
+                continue
+            # attack speed -p for 2 s: a swing already under way comes later too
+            if e.next_swing > t:
+                e.next_swing = t + (e.next_swing - t) / (1 - p)
+            e.debuff["atk_slow"] = (p, t + ds.W_SLOW_S)
+            e.slow_pct, e.slow_until = p, t + ds.W_SLOW_S     # move speed (gank chase)
+
+    def cast_E(self, st):
+        r = self.ranks["E"]
+        self.used_ability("E", st)
+        self.ready["E"] = self.t + bk.ability_cooldown(ds.cd_value(ds.E_CD, r), st)
+        self.e_pending.append([self.t + KNOBS["desecrator_e_delay_s"], r])
+
+    def e_land(self, st):
+        t = self.t
+        due = [p for p in self.e_pending if t >= p[0] - 1e-9]
+        if not due:
+            return
+        self.e_pending = [p for p in self.e_pending if t < p[0] - 1e-9]
+        for _, r in due:
+            for e in self.alive_enemies():
+                # the circle was aimed where the enemy stood; a gank target
+                # in range at the cast is assumed still in it (UNSURE: it has
+                # 1 s to walk out)
+                self.ability_hit(e, ds.e_damage(r, st.power), "magic", st, aoe=True)
+                # root 1 s (can't run; creatures still swing), then the 30% zone
+                e.stunned_until = max(e.stunned_until, t + ds.E_ROOT)
+                e.slow_pct, e.slow_until = ds.E_ZONE_SLOW, t + ds.E_ROOT + ds.E_ZONE_S
+
+    def r_open(self):
+        """A Deathfog recast is open: casts left, inside the 14 s window,
+        and the last cloud is about to end (clouds don't stack)."""
+        if self.r_casts_left <= 0 or self.t > self.r_window_until:
+            return False
+        last_end = max(c[1] for c in self.r_clouds) if self.r_clouds else -1.0
+        return self.t + KNOBS["desecrator_r_land_s"] >= last_end
+
+    def cast_R(self, tgt, st):
+        t = self.t
+        first = not self.r_open()
+        self.used_ability("R", st)
+        r = self.ranks["R"]
+        cd = bk.ability_cooldown(ds.cd_value(ds.R_CD, r), st)
+        if first:
+            self.r_rank = r
+            self.r_casts_left = ds.R_CASTS - 1
+            self.r_window_until = t + ds.R_WINDOW
+            # game files: the cooldown is paid after the 3rd cast or when the
+            # 14 s window ends (exact start in the engine: UNSURE)
+            self.ready["R"] = self.r_window_until + cd
+        else:
+            self.r_casts_left -= 1
+            if self.r_casts_left <= 0:
+                self.ready["R"] = t + cd
+        land = t + KNOBS["desecrator_r_land_s"]
+        self.r_clouds.append([land, land + ds.R_CLOUD_S])
+        if self.r_next_tick >= 1e9:               # no ticks running: start at the landing
+            self.r_next_tick = land
+
+    def r_ticks(self, st):
+        """One Deathfog tick a second while a cloud is down (0.98 s marker:
+        two clouds never tick twice in the same second)."""
+        t = self.t
+        self.r_clouds = [c for c in self.r_clouds if c[1] > t]
+        if t < self.r_next_tick - 1e-9:
+            return
+        if not any(c[0] <= t + 1e-9 for c in self.r_clouds):
+            nxt = [c[0] for c in self.r_clouds]
+            self.r_next_tick = min(nxt) if nxt else 1e9
+            return
+        for e in self.alive_enemies():
+            if not self.in_reach(e, ds.R_RANGE):
+                continue
+            raw = ds.r_tick(self.r_rank, st.power, e.max_hp, e.is_shaper)
+            self.ability_hit(e, raw, "magic", st, aoe=True, dot=True)
+        self.r_next_tick = t + 1.0
+
+    def escape_boost(self, st):
+        """Gank escape: no speed-up in his kit (W slows chasers: not modelled)."""
+        return None
+
+    # ------------------------------------------------------------ choices
+    def choose_and_act(self, st, r_policy=None, window_end=None):
+        t = self.t
+        if t < self.cast_lock:
+            return False
+        foes = self.alive_enemies()
+        if not foes:
+            return False
+        angry = [e for e in foes if e.aggro]
+        pool = angry or foes
+        # Mindrot: a creature whose 5 s timer is free first, smallest first
+        fresh = [e for e in pool if not e.stacks("mindrot_cd", t)]
+        tgt = min(fresh or pool, key=lambda e: e.hp)
+        aoe_ok = self.area_ok(foes)
+        rk = self.ranks
+        # R vs a shaper only when the caller asks for R (r_policy set, as for
+        # the others: None = a fight without the ultimate); opener and
+        # finisher are the same play for a damage-over-time ult
+        r_target_ok = ((tgt.is_shaper and r_policy is not None)
+                       or (not tgt.is_shaper and self.camp_type in (KNOBS["desecrator_r_camp_types"] or ())))
+        can = {
+            "Q": rk["Q"] > 0 and t >= self.ready["Q"],
+            "W": rk["W"] > 0 and t >= self.ready["W"] and aoe_ok,
+            "E": rk["E"] > 0 and t >= self.ready["E"] and aoe_ok,
+            "R": rk["R"] > 0 and r_target_ok and (self.r_open() or t >= self.ready["R"]),
+        }
+        can_attack = True
+        if self.gap is not None:
+            g = self.gap
+            reach = {"Q": ds.Q_RANGE, "W": ds.W_RADIUS, "E": ds.E_RANGE, "R": ds.R_RANGE}
+            can = {k: v and g <= reach[k] for k, v in can.items()}
+            can_attack = g <= bk.ATTACK_RANGE
+            if g > bk.ATTACK_RANGE:
+                # Out of reach (no dash): knock it up, root it, slow it.
+                for k in ("Q", "E", "W"):
+                    if can[k]:
+                        {"Q": lambda: self.cast_Q(st, aoe_ok), "E": lambda: self.cast_E(st),
+                         "W": lambda: self.cast_W(st)}[k]()
+                        return True
+                if can["R"] and r_policy == "opener":
+                    self.cast_R(tgt, st)
+                    return True
+                return False
+        if can["R"]:
+            self.cast_R(tgt, st)
+            return True
+        if can["Q"]:
+            self.cast_Q(st, aoe_ok)
+            return True
+        if can["E"]:
+            self.cast_E(st)
+            return True
+        if can["W"]:
+            self.cast_W(st)
+            return True
+        if can_attack and t >= self.attack_ready:
+            self.basic_attack(tgt, st)
+            return True
+        return False
+
+    # ------------------------------------------------------------ one slice
+    def step(self, dt, r_policy=None, window_end=None):
+        # E's delayed hit and R's ticks land before this slice's choices
+        if self.e_pending or self.r_clouds:
+            st = self.stats()
+            self._last_max_hp = st.max_hp
+            if self.e_pending:
+                self.e_land(st)
+            if self.r_clouds:
+                self.r_ticks(st)
+        super().step(dt, r_policy, window_end)
+
+    def fight(self, enemies, max_s=180.0, no_death=False):
+        out = super().fight(enemies, max_s=max_s, no_death=no_death)
+        self.e_pending = []                        # a late E has nothing left to hit
+        return out
+
+
+# ------------------------------------------------------------------ Viridian
+class ViridianEngine(Engine):
+    """Viridian's kit on top of the shared engine (numbers in viridian.py,
+    spec notes/sim2/kits.md section 4; internal name DeepOne).
+
+    What changes from Basko: his own base stats (BASE_STATS), no Underdog,
+    Rage (0 at spawn; +10 per basic and knife hit; out of combat -4/s, each
+    point drained heals him), knives (2 held, a new one every 6 s cut by
+    Haste), the knife's damage amp on its target, and his own choices.
+
+    Choices in the jungle (no "is it worth it" cut-offs except E's Rage):
+      * Q knife whenever one is held and the 0.75 s lockout is over, at
+        the nearest knife-free enemy: his basic target first (2 s after a
+        basic), then shapers, then the smallest creature (GUESS for
+        "nearest": the creatures stand together).
+      * W first cast when ready: dash, +move speed, the next basic is
+        empowered and unlocks the recast; W recast as soon as it unlocks.
+      * E on the creature with the most Health once Rage is full (knob
+        viridian_e_min_rage), or when E would kill its target.
+      * Basic attacks in between, smallest creature first.
+      * R on shapers only, as opener or finisher (both tried, like Salous).
+    Gank chase: knife from 625, W dashes 500 (twice), R charges 1000 and
+    drags the target with him (gap closed).
+    """
+    HAS_UNDERDOG = False
+    BASE_STATS = vr.BS
+
+    def __init__(self, setup, level=1, t=0.0, xp=0.0):
+        # Rage: 0 at spawn (modifier_DeepOne_Passive.Activate); any later
+        # engine (gank, duel) starts at 0 too: out of combat it drains away.
+        self.rage = 0.0
+        self.knives = int(KNOBS["viridian_knives_start"])
+        self.knife_next = None        # time the next knife arrives (None = full)
+        self.q_lock_until = 0.0
+        self.w_window_until = -1.0    # first cast's 4 s window (recast possible)
+        self.w_recast_ok = False      # the empowered basic landed: recast unlocked
+        self.w_cd_s = 0.0
+        self.w_emp_until = -1.0       # next basic empowered until
+        self.w_speed_until = -1.0
+        self.w_speed_pct = 0.0
+        self.rage_healed = 0.0        # bookkeeping: Health from Rage
+        super().__init__(setup, level=level, t=t, xp=xp)
+
+    # ------------------------------------------------------------ stats
+    def temp(self):
+        tmp = super().temp()
+        if self.w_speed_until > self.t:
+            tmp["move_pct"] = tmp.get("move_pct", 0) + self.w_speed_pct
+        return tmp
+
+    def used_ability(self, slot, st):
+        super().used_ability(slot, st)
+        if slot == "W":
+            self.cast_lock = self.t + KNOBS["viridian_w_cast_s"]
+        else:
+            self.cast_lock = self.t + KNOBS["viridian_cast_time_s"].get(slot, KNOBS["cast_time_s"])
+
+    def in_reach(self, e, reach):
+        return self.gap is None or not e.is_shaper or self.gap <= reach
+
+    # ------------------------------------------------------------ passive
+    def hit(self, tgt, raw, kind, tag, aoe=False, st=None, procs=True):
+        # Knife Toss amp: the target takes more damage from Viridian, per
+        # knife stack (game files: ModifyDamageFinal when the attacker is him)
+        n = tgt.stacks("knife_amp", self.t)
+        if n:
+            raw *= 1 + n * getattr(tgt, "knife_amp_pct", 0.0)
+        return super().hit(tgt, raw, kind, tag, aoe=aoe, st=st, procs=procs)
+
+    def add_rage(self, amount):
+        self.rage = min(vr.RAGE_MAX, self.rage + amount)
+
+    def rage_heal(self, points, st):
+        """Rage drained or spent -> Health (only while hurt)."""
+        if points <= 0:
+            return
+        before = self.hp
+        self.heal(points * vr.heal_per_rage(self.level, st.power))
+        self.rage_healed += self.hp - before
+
+    def tick(self, dt, st):
+        super().tick(dt, st)
+        # out of combat: -1 Rage every 0.25 s, each point heals
+        if not self.in_combat and self.rage > 0:
+            d = min(self.rage, vr.RAGE_DRAIN_PER_S * dt)
+            self.rage -= d
+            self.rage_heal(d, st)
+        self.knife_regen(st)
+
+    def knife_regen(self, st):
+        """A new knife every 6 s x (1 - cooldown cut) while he holds < 2."""
+        t = self.t
+        while self.knives < vr.Q_KNIVES:
+            if self.knife_next is None:
+                self.knife_next = t + bk.ability_cooldown(vr.Q_KNIFE_S, st)
+            if t < self.knife_next - 1e-9:
+                return
+            self.knives += 1
+            self.knife_next = (self.knife_next + bk.ability_cooldown(vr.Q_KNIFE_S, st)
+                               if self.knives < vr.Q_KNIVES else None)
+        self.knife_next = None
+
+    def basic_attack(self, tgt, st):
+        t = self.t
+        emp = self.w_emp_until >= t
+        if emp and tgt.alive:
+            # Surge: the next basic's bonus (part of the basic: no second
+            # round of procs). Where the game adds it is UNSURE.
+            self.w_emp_until = -1.0
+            self.hit(tgt, vr.w_bonus(self.ranks["W"], st.power), "phys", "basic", st=st, procs=False)
+            if self.w_window_until >= t:
+                self.w_recast_ok = True             # that hit unlocks the recast
+        landed = tgt.alive
+        super().basic_attack(tgt, st)
+        if landed:
+            self.add_rage(vr.RAGE_PER_HIT)
+            tgt.debuff["knife_priority"] = (1, t + vr.Q_PRIORITY_S)
+
+    # ------------------------------------------------------------ abilities
+    def knife_target(self, pool):
+        """Nearest knife-free enemy in range: his basic target first, then
+        shapers, then the smallest (GUESS for 'nearest' in a camp)."""
+        t = self.t
+        ok = [e for e in pool if not e.stacks("knife", t) and self.in_reach(e, vr.Q_RANGE)]
+        if not ok:
+            return None
+        return min(ok, key=lambda e: (not e.stacks("knife_priority", t), not e.is_shaper, not e.aggro, e.hp))
+
+    def cast_Q(self, tgt, st):
+        r = self.ranks["Q"]
+        t = self.t
+        self.used_ability("Q", st)
+        self.knives -= 1
+        self.knife_regen(st)                       # the generator starts now
+        self.q_lock_until = t + vr.Q_LOCKOUT       # static: Haste doesn't cut it
+        self.attack_ready = max(self.attack_ready, t + vr.Q_BASIC_DELAY)
+        landed = tgt.alive
+        self.ability_hit(tgt, vr.knife_damage(r, st.power), "phys", st, single=True)
+        if landed:
+            self.add_rage(vr.RAGE_PER_HIT)
+            tgt.debuff["knife"] = (1, t + vr.Q_MARK_S)
+            tgt.add_stack("knife_amp", t, vr.Q_AMP_S, vr.Q_AMP_MAX)
+            tgt.knife_amp_pct = vr.Q_AMP[r - 1]
+
+    def dash(self):
+        """W's dash: 500 toward the target (gank chase only)."""
+        if self.gap is not None:
+            self.gap = max(bk.ATTACK_RANGE, self.gap - vr.W_DASH)
+
+    def cast_W1(self, st):
+        r = self.ranks["W"]
+        t = self.t
+        self.used_ability("W", st)
+        self.dash()
+        self.w_cd_s = bk.ability_cooldown(vr.cd_value(vr.W_CD, r), st)
+        # game files: the cooldown is paid in Deactivate = at the recast, or
+        # when the 4 s window ends unused (cast_W2 moves it)
+        self.w_window_until = t + vr.W_WINDOW
+        self.ready["W"] = self.w_window_until + self.w_cd_s
+        self.w_recast_ok = False
+        self.w_emp_until = t + vr.W_WINDOW
+        self.w_speed_until, self.w_speed_pct = t + vr.W_WINDOW, vr.W_MOVE[r - 1]
+
+    def cast_W2(self, st):
+        r = self.ranks["W"]
+        t = self.t
+        self.used_ability("W", st)
+        self.dash()
+        self.w_window_until = -1.0
+        self.w_recast_ok = False
+        self.ready["W"] = t + self.w_cd_s
+        self.w_emp_until = t + vr.W_WINDOW
+        self.w_speed_until, self.w_speed_pct = t + vr.W_WINDOW, vr.W_MOVE[r - 1]
+
+    def e_raw(self, st):
+        return vr.e_damage(self.ranks["E"], st.power, self.rage if KNOBS["viridian_e_rage_linear"] else
+                           (vr.RAGE_MAX if self.rage >= vr.RAGE_MAX else 0.0))
+
+    def cast_E(self, tgt, st):
+        r = self.ranks["E"]
+        t = self.t
+        raw = self.e_raw(st)
+        self.used_ability("E", st)
+        self.ready["E"] = t + bk.ability_cooldown(vr.cd_value(vr.E_CD, r), st)
+        spent, self.rage = self.rage, 0.0
+        if KNOBS["viridian_e_spend_heals"]:
+            self.rage_heal(spent, st)
+        self.ability_hit(tgt, raw, "phys", st, single=True)
+        # pulls the knife out: back to his supply, the target can be knifed again
+        if tgt.stacks("knife", t):
+            tgt.debuff.pop("knife", None)
+            self.knives = min(vr.Q_KNIVES, self.knives + 1)
+            if self.knives >= vr.Q_KNIVES:
+                self.knife_next = None
+
+    def r_raw(self, st):
+        r = self.ranks["R"]
+        return vr.R_DMG[r - 1] + vr.R_RATIO * st.power
+
+    def cast_R(self, tgt, st):
+        r = self.ranks["R"]
+        self.used_ability("R", st)
+        self.ready["R"] = self.t + bk.ability_cooldown(vr.cd_value(vr.R_CD, r), st)
+        self.close_gap()                           # the whale drags it along with him
+        self.ability_hit(tgt, self.r_raw(st), "phys", st, single=True)
+        tgt.stunned_until = max(tgt.stunned_until, self.t + vr.R_STUN)
+        tgt.next_swing = max(tgt.next_swing, self.t + vr.R_STUN)
+
+    def escape_boost(self, st):
+        """Gank escape: Surge for its speed (+10-20% 4 s) if ready."""
+        if self.ranks["W"] > 0 and self.t >= self.ready["W"] and self.w_window_until < self.t:
+            r = self.ranks["W"]
+            self.used_ability("W", st)
+            self.w_cd_s = bk.ability_cooldown(vr.cd_value(vr.W_CD, r), st)
+            self.ready["W"] = self.t + vr.W_WINDOW + self.w_cd_s
+            self.w_speed_until, self.w_speed_pct = self.t + vr.W_WINDOW, vr.W_MOVE[r - 1]
+
+    # ------------------------------------------------------------ choices
+    def choose_and_act(self, st, r_policy=None, window_end=None):
+        t = self.t
+        if t < self.cast_lock:
+            return False
+        foes = self.alive_enemies()
+        if not foes:
+            return False
+        angry = [e for e in foes if e.aggro]
+        tgt = min(angry or foes, key=lambda e: e.hp)          # smallest first
+        big = tgt if tgt.is_shaper else max(angry or foes, key=lambda e: (e.hp, e.max_hp))
+        rk = self.ranks
+        aoe_ok = self.tactic == "all_in" or len(foes) == 1 or all(e.aggro for e in foes)
+        # tactic one_by_one: no knife into a calm creature (it would wake up)
+        k_tgt = self.knife_target(foes if aoe_ok else (angry or [tgt])) if rk["Q"] > 0 else None
+        canQ = k_tgt is not None and self.knives > 0 and t >= self.q_lock_until
+        canW2 = self.w_recast_ok and t <= self.w_window_until
+        canW1 = rk["W"] > 0 and t >= self.ready["W"] and self.w_window_until < t
+        canE = rk["E"] > 0 and t >= self.ready["E"]
+        if canE:
+            kill = self.est_dmg(self.e_raw(st), big, st) >= big.hp
+            canE = self.rage >= KNOBS["viridian_e_min_rage"] or kill
+        canR = rk["R"] > 0 and t >= self.ready["R"] and tgt.is_shaper
+        can_attack = True
+        if self.gap is not None:
+            g = self.gap
+            canQ = canQ and g <= vr.Q_RANGE
+            canE = canE and g <= vr.E_RANGE
+            canR = canR and g <= vr.R_RANGE
+            can_attack = g <= bk.ATTACK_RANGE
+            if g > bk.ATTACK_RANGE:
+                # Out of reach: knife from 625, dash in (W, then W again once
+                # a basic lands), R charges 1000 as an opener.
+                if canQ:
+                    self.cast_Q(k_tgt, st)
+                    return True
+                if canW1:
+                    self.cast_W1(st)
+                    return True
+                if canW2:
+                    self.cast_W2(st)
+                    return True
+                if canR and r_policy == "opener":
+                    self.cast_R(tgt, st)
+                    return True
+                return False
+        if canR and r_policy == "opener":
+            self.cast_R(tgt, st)
+            return True
+        if canR and r_policy == "finisher":
+            est = self.est_dmg(self.r_raw(st), tgt, st)
+            low = tgt.hp <= est or tgt.hp / tgt.max_hp <= 0.25
+            late = window_end is not None and t + KNOBS["cast_time_s"] + 0.1 >= window_end
+            if low or late:
+                self.cast_R(tgt, st)
+                return True
+        if canQ:
+            self.cast_Q(k_tgt, st)
+            return True
+        if canW2:
+            self.cast_W2(st)
+            return True
+        if canW1:
+            self.cast_W1(st)
+            return True
+        if canE:
+            self.cast_E(big, st)
+            return True
+        if can_attack and t >= self.attack_ready:
+            self.basic_attack(tgt, st)
+            return True
+        return False
+
+    def est_dmg(self, raw, e, st):
+        """Rough physical damage after Armor (+ Hunter bonus, + knife amp).
+        Only for choices, not for the real hit."""
+        d = raw * 100.0 / (100.0 + max(0.0, e.armor - st.pen_flat))
+        d *= 1 + e.stacks("knife_amp", self.t) * getattr(e, "knife_amp_pct", 0.0)
+        return d if e.is_shaper else d * HUNTER_DMG
+
+    def fight(self, enemies, max_s=180.0, no_death=False):
+        out = super().fight(enemies, max_s=max_s, no_death=no_death)
+        self.w_emp_until = min(self.w_emp_until, self.t)   # nothing left to hit
+        return out
+
+
 SHAPER_ENGINES = {"basko": Engine, "petrus": PetrusEngine, "salous": SalousEngine,
-                  "freia": FreiaEngine}
+                  "freia": FreiaEngine, "desecrator": DesecratorEngine, "viridian": ViridianEngine}
 
 
 def make_engine(setup, level=1, t=0.0, xp=0.0):

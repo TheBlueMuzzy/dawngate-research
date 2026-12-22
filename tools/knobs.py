@@ -442,6 +442,55 @@ KNOBS = {
     # gives no range. Assumed 600, like her W leap.
     "zealous_charge_range": 450.0,   # game files: 13.24 x 34
 
+    # ------------------------------------------------------------ Desecrator
+    # (tools/desecrator.py, sim.DesecratorEngine) Picked with setup["shaper"]
+    # = "desecrator". Spec: notes/sim2/kits.md section 3.
+    # Wind-ups (s). GAME FILES: Q timeToHit 0.1, W 0.1, E timeToReleaseAgent
+    # 0.1, R 0.35 (+0.2 before the corpse flies).
+    "desecrator_cast_time_s": {"Q": 0.1, "W": 0.1, "E": 0.1, "R": 0.35},
+    # Forgotten Tombs (Q) in a camp: how many creatures take the big first-
+    # grave number (all within 11 m = 374 u of him). Camps stand in melee,
+    # so assumed every creature (None = all). The rest take the small number.
+    "desecrator_q_big_hits": None,
+    # Desecrated Ground (E): damage lands this long after the cast.
+    # GAME FILES: timeToHit 1.
+    "desecrator_e_delay_s": 1.0,
+    # Deathfog (R) in the jungle? Assumed no (like the others: a 100-120 s
+    # cooldown is kept for the gank). A list of camp types (see
+    # vanquish_camp_types) uses it on those camps when ready.
+    "desecrator_r_camp_types": None,
+    # R: a cloud lands this long after the cast (0.35 wind-up + 0.2 + 30 m
+    # fall at 60 m/s = 0.5 s). kits.md: about 1.05 s.
+    "desecrator_r_land_s": 1.05,
+
+    # ------------------------------------------------------------ Viridian
+    # (tools/viridian.py, sim.ViridianEngine) Picked with setup["shaper"] =
+    # "viridian" (internal name DeepOne). Spec: notes/sim2/kits.md section 4.
+    # Knives held at the start of the game. Assumed full (2): the ammo
+    # modifier's max; the spawn value isn't in the extracted Lua (UNSURE).
+    "viridian_knives_start": 2,
+    # Surge (W) dash time in a camp (s): the cast locks him this long.
+    # GAME FILES: timeToRelease 0.4 (the most a dash takes); in a camp the
+    # dash is short, so this is on the slow side (UNSURE).
+    "viridian_w_cast_s": 0.4,
+    # Heartstrike (E): cast it once Rage is at least this much (or when it
+    # would kill its target). A play choice, MEASURED (2026-12-22, first
+    # clear, his QEWEE Ravager setup): 100 Rage 171.2 s of fights, 80 172.3,
+    # 60 165.1, 50 162.0, 40 159.5, 30 158.5, 20 160.4, 0 167.9. Waiting for
+    # a full bar wastes E's 12 s cooldown; 20-40 is a flat best band -> 40
+    # (the top of the band: more of the Rage bonus per cast).
+    "viridian_e_min_rage": 40.0,
+    # E's Rage bonus: a straight line from 0 Rage (no bonus) to 100 (full).
+    # Script missing (UNSURE).
+    "viridian_e_rage_linear": True,
+    # Does E's Rage spend heal like the drain (0.72 + 0.12/level + 1% Power a
+    # point)? Wiki: "When Viridian's Rage is drained or consumed, Viridian
+    # heals". Script missing (UNSURE). True = heals.
+    "viridian_e_spend_heals": True,
+    # Wind-ups (s) for Q/E/R. GAME FILES: Q timeToHit 0.1, R 0.1. E's
+    # script is missing: assumed the shared cast_time_s 0.25 (UNSURE).
+    "viridian_cast_time_s": {"Q": 0.1, "E": 0.25, "R": 0.1},
+
     # ------------------------------------------- Sim 2.0 (b): search + robustness
     # (tools/search2.py, tools/sim2_picks.py; goals in data/goals.json)
     # Vim per point of each stat at item prices (notes/sim2/items_economy.md
