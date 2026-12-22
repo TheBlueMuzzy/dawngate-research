@@ -839,13 +839,14 @@ if __name__ == "__main__":
     ap.add_argument("--minutes", default=None)
     ap.add_argument("--stage", type=int, default=1, help="1 = step (d) solo judge; 2 or 3 = team takes (step d2)")
     ap.add_argument("--no-refresh", action="store_true", help="fire stacks keep their own 3 s")
-    ap.add_argument("--cc-immune", action="store_true", help="stage 1: stuns don't push its swings (game files)")
+    ap.add_argument("--no-cc-immune", action="store_true",
+                    help="what-if: stage-1 stuns push its swings (the files say it is immune)")
     ap.add_argument("--json", default=None)
     a = ap.parse_args()
     if a.no_refresh:
         KNOBS["parasite_fire_refresh"] = False
-    if a.cc_immune:
-        KNOBS["parasite_cc_immune"] = True
+    if a.no_cc_immune:
+        KNOBS["parasite_cc_immune"] = False
     if a.stage in (2, 3):
         mins = [int(x) for x in a.minutes.split(",")] if a.minutes else None
         rows = judge_late(a.stage, a.shapers.split(","), minutes=mins)

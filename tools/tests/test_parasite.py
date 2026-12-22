@@ -311,6 +311,12 @@ def test_solo_take_at_stage_2_uses_the_team_fight():
     assert r["stage"] == 2 and "taken_zone" in r and r["parasite_level"] == P.level_at(r["start_t"])
 
 
+def test_cc_immune_is_the_default():
+    """The files (modifier_Parasite_Passive.txt:351-405): immune; False is a what-if."""
+    from knobs import KNOBS
+    assert KNOBS["parasite_cc_immune"] is True
+
+
 def test_cc_immune_knob_ignores_pushes(knobs):
     knobs["parasite_cc_immune"] = True
     p = P.Parasite(480.0)

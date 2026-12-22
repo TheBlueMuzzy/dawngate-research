@@ -610,11 +610,12 @@ KNOBS.update({
     "parasite_safe_hp_share": 0.25,
     # Where he walks after the take (the lane middle is 109-119 m away).
     "parasite_walk_out_to": "lane-top",
-    # Stage-1 solo fights (step d): the Parasite ignores stuns / knockups /
-    # fear (GAME FILES: modifier_Parasite_Passive makes it immune). False keeps
-    # step (d)'s stage-1 table as it was (stuns pushed its next swing); the
-    # stage 2/3 team fights (step d2) are immune whatever this says.
-    "parasite_cc_immune": False,
+    # The Parasite ignores stuns / roots / knockups / fear (GAME FILES:
+    # modifier_Parasite_Passive.txt:351-405 makes it immune). True = the files
+    # (default since step d2, 2026-12-22: a stage-1 bug fix). False = what-if
+    # only: stuns push its next swing in the stage-1 solo fights (step d's
+    # first table). The stage 2/3 team fights are immune whatever this says.
+    "parasite_cc_immune": True,
     # Sim 2.0 (d2), stage 2/3 team fights (tools/parasite.py team_fight).
     # Players in one zone attack (Breath 5 m, an orb 4 m): the target + the
     # ones next to him. Our six are all melee, so they crowd the Parasite's

@@ -60,27 +60,28 @@ Re-run the judge: `python tools/parasite.py` (add `--no-refresh` for the other f
 
 ## Solo-take table (fire refreshes = the game scripts' reading)
 Cell = result, Health left share; "dies (P 30%)" = he dies with the Parasite at 30% Health.
+- **Re-run 2026-12-22 (step d2): the Parasite is now immune to stuns / knockups / fear** (game files: modifier_Parasite_Passive.txt:351-405; knob `parasite_cc_immune` default True). Before, Petrus W, Freia E/R, Basko E, Desecrator Q/E, Salous E/R, Viridian R pushed its next swing back. What moved: Freia's farm takes at 6:00 (safe -> win), 10:00 and 14:00 (win -> dies, P 1-2%), back 10:00 (win -> safe) and 12:00 (safe -> win); Desecrator's farm wins at 7:00 and 10:00 (-> dies, P 1-2%); Petrus back 14:00 48% -> 40%; the rest moves 0-5% of Parasite Health, same result. Camp clears and the second loop are byte-for-byte the same (only the Parasite changed). The old table: `python tools/parasite.py --no-cc-immune` (what-if).
 
 **farm (as he stands)**
 
 | Shaper | 5:00 | 6:00 | 7:00 | 8:00 | 10:00 | 12:00 | 14:00 |
 |---|---|---|---|---|---|---|---|
-| Basko | dies (P 30%) | dies (P 47%) | dies (P 33%) | dies (P 30%) | dies (P 16%) | dies (P 38%) | dies (P 45%) |
-| Petrus | dies (P 29%) | dies (P 6%) | win 19% | dies (P 6%) | **safe** 39% | dies (P 16%) | dies (P 20%) |
+| Basko | dies (P 33%) | dies (P 47%) | dies (P 33%) | dies (P 30%) | dies (P 19%) | dies (P 38%) | dies (P 47%) |
+| Petrus | dies (P 29%) | dies (P 6%) | win 19% | dies (P 6%) | **safe** 39% | dies (P 17%) | dies (P 20%) |
 | Salous | dies (P 60%) | dies (P 60%) | dies (P 43%) | dies (P 23%) | dies (P 35%) | dies (P 36%) | dies (P 41%) |
-| Freia | dies (P 57%) | **safe** 30% | **safe** 27% | **safe** 30% | win 24% | dies (P 5%) | win 14% |
-| Desecrator | dies (P 49%) | dies (P 42%) | win 23% | dies (P 3%) | win 15% | dies (P 23%) | dies (P 34%) |
+| Freia | dies (P 57%) | win 18% | **safe** 27% | **safe** 31% | dies (P 2%) | dies (P 6%) | dies (P 1%) |
+| Desecrator | dies (P 49%) | dies (P 46%) | dies (P 2%) | dies (P 4%) | dies (P 1%) | dies (P 23%) | dies (P 35%) |
 | Viridian | dies (P 42%) | dies (P 46%) | dies (P 28%) | dies (P 33%) | dies (P 17%) | dies (P 31%) | dies (P 45%) |
 
 **back (full Health, all vim spent)**
 
 | Shaper | 5:00 | 6:00 | 7:00 | 8:00 | 10:00 | 12:00 | 14:00 |
 |---|---|---|---|---|---|---|---|
-| Basko | dies (P 23%) | dies (P 27%) | dies (P 36%) | dies (P 33%) | dies (P 16%) | dies (P 21%) | dies (P 20%) |
-| Petrus | dies (P 5%) | dies (P 12%) | win 7% | **safe** 34% | win 20% | win 23% | **safe** 48% |
+| Basko | dies (P 23%) | dies (P 27%) | dies (P 36%) | dies (P 33%) | dies (P 17%) | dies (P 25%) | dies (P 20%) |
+| Petrus | dies (P 5%) | dies (P 12%) | win 7% | **safe** 34% | win 20% | win 23% | **safe** 40% |
 | Salous | dies (P 27%) | dies (P 27%) | dies (P 41%) | dies (P 27%) | dies (P 18%) | dies (P 20%) | dies (P 12%) |
-| Freia | dies (P 9%) | win 21% | **safe** 26% | **safe** 42% | win 25% | **safe** 33% | **safe** 62% |
-| Desecrator | dies (P 38%) | dies (P 42%) | dies (P 1%) | **safe** 47% | **safe** 56% | **safe** 46% | **safe** 60% |
+| Freia | dies (P 9%) | win 8% | **safe** 37% | **safe** 31% | **safe** 25% | win 23% | **safe** 65% |
+| Desecrator | dies (P 43%) | dies (P 46%) | dies (P 5%) | **safe** 36% | **safe** 48% | **safe** 47% | **safe** 60% |
 | Viridian | dies (P 26%) | dies (P 26%) | dies (P 36%) | dies (P 33%) | win 20% | dies (P 12%) | dies (P 11%) |
 
 - The take starts later than the minute: the walk (farm ~10-30 s, back ~50 s), so the Parasite is usually 1-2 levels up on the clock minute.
@@ -93,13 +94,14 @@ Cell = result, Health left share; "dies (P 30%)" = he dies with the Parasite at 
 | Basko | never / never | never / never | 5:00 / 5:00 |
 | Petrus | 7:00 / 10:00 | 7:00 / **8:00** | 6:00 / 5:00 |
 | Salous | never / never | never / never | 8:00 / 5:00 |
-| Freia | 6:00 / **6:00** | 6:00 / 7:00 | 6:00 / 5:00 |
-| Desecrator | 7:00 / never | 8:00 / **8:00** (then safe every minute) | 6:00 / 5:00 |
+| Freia | 6:00 / **7:00** | 6:00 / **7:00** | 6:00 / 5:00 |
+| Desecrator | never / never | 8:00 / **8:00** (then safe every minute) | 6:00 / 5:00 |
 | Viridian | never / never | 10:00 / never | 5:00 / 5:00 |
 
+- (2026-12-22, step d2, CC immunity: Freia's earliest safe 6:00 -> 7:00 farm; Desecrator never wins from the farm now (was 7:00). The rest is the same.)
 - **The fire reading decides everything.** With refresh (the scripts) a solo take is a damage race the tanks lose:
   Basko and Salous never take it alone before 15:00, Viridian only once. Without refresh every shaper takes it safely from about 5:00.
-- With refresh, the solo takers are the fast killers (Freia from 6:00, Petrus from 8:00 with his first back) and Desecrator from 8:00
+- With refresh, the solo takers are the fast killers (Freia from 7:00, Petrus from 8:00 with his first back) and Desecrator from 8:00 after a back
   (Deathfog's 3 clouds; his Q/E hit it like a camp). These three are the ones step (e) should weigh a solo take for.
 
 ## Vim per minute: take vs farm (best way in that wins; jungler's share only)
@@ -110,12 +112,13 @@ Cell = take vim/min / farm vim/min at that minute; "-" = no win.
 | Basko | - / 195 | - / 183 | - / 170 | - / 247 | - / 305 | - / 241 | - / 237 |
 | Petrus | - / 215 | - / 190 | 269 / 252 | 137 / 267 | 337 / 309 | 152 / 295 | 177 / 274 |
 | Salous | - / 209 | - / 189 | - / 195 | - / 258 | - / 248 | - / 283 | - / 288 |
-| Freia | - / 211 | 252 / 183 | 232 / 241 | 259 / 257 | 270 / 272 | 172 / 286 | 343 / 296 |
-| Desecrator | - / 195 | - / 189 | 278 / 182 | 128 / 259 | 270 / 315 | 144 / 269 | 164 / 252 |
+| Freia | - / 211 | 252 / 183 | 232 / 241 | 259 / 257 | 159 / 272 | 172 / 286 | 194 / 296 |
+| Desecrator | - / 195 | - / 189 | - / 182 | 128 / 259 | 138 / 315 | 144 / 269 | 164 / 252 |
 | Viridian | - / 204 | - / 181 | - / 174 | - / 241 | 151 / 287 | - / 274 | - / 251 |
 
 - (Review fix, 2026-12-22: a "back" take now also pays for its 18 s recall + shop, and any wait for 5:00 counts. Only the back-only cells dropped; who wins is unchanged.)
-- **For the jungler alone a solo take pays about the same as farming, or worse** (130-345 vs 170-315 vim/min): taken straight from the farm it is a bit better; after a back clearly worse (recall + shop + the 35 s walk from the fountain).
+- (2026-12-22, step d2, CC immunity: Freia 10:00 270 -> 159 and 14:00 343 -> 194, Desecrator 7:00 278 -> none and 10:00 270 -> 138: their farm-straight wins became deaths, only the slower back takes win.)
+- **For the jungler alone a solo take pays about the same as farming, or worse** (125-340 vs 170-315 vim/min): taken straight from the farm it is a bit better; after a back clearly worse (recall + shop + the 35 s walk from the fountain).
 - **For the team it is 5x**: 750-1225 vim to the team per take (+300-585 XP to him). One take = about 1-1.5 minutes of the whole team's passive + Spirit Well income (5 x 154/min).
 - The camps don't run away while he is at the centre (they wait to be taken), so the farm he "loses" is less than the table says.
 - Not counted: walking home after a low-Health win (a back costs ~1 min of farm), the risk of the enemy jungler, the 5:00 it is down after.
@@ -125,7 +128,7 @@ Cell = take vim/min / farm vim/min at that minute; "-" = no win.
 - Step (d) judges **stage 1 only** (5:00-15:00). Stages 2 (15:00-25:00) and 3 (25:00+) are in data/parasite.json as numbers only; no fight uses them.
 - Missing for stages 2 and 3 (all in the game scripts, .scratch/dg_scripts/dis):
   - Breath (`ability_Parasite_PersistentFire`, stage 2+) and Orb Launcher (`ability_Parasite_OrbLauncher`, stage 3).
-    ~~Both put on a second burn, `modifier_Parasite_GreaterFire`~~ - WRONG (step d2, read in full): both store it as `fireMod` and never request it; nothing applies it. See "Stages 2 and 3".
+    ~~Both put on a second burn, `modifier_Parasite_GreaterFire`~~ - WRONG (step d2, read in full): both store it as `fireMod` (dis/ability_Parasite_PersistentFire.txt:84-86, dis/ability_Parasite_OrbLauncher.txt:94-96) and never use it: Breath's hits are a plain TakeDamage with no modifier (PersistentFire.txt:281-298), the Orbs' projectile passes nil where a basic passes its fire (OrbLauncher.txt:322-323 vs RangedBasic.txt:256-260 `{fireMod}`), and their landing is a plain TakeDamage (OrbLauncher.txt:392-397). The only fire any Parasite attack puts on is the basics' modifier_Parasite_Fire (MeleeBasic.txt:219-221, RangedBasic.txt:256-260). Nothing applies GreaterFire; the fan server has no code for it. See "Stages 2 and 3".
   - Its fire stacks hit harder (20 / 30 per stack) and its basic 85 / 120.
   - Ranged basic (`ability_Parasite_RangedBasic`, 30 m) when nobody is in melee.
   - The team reward: Minor buff (stage 2: +25 Power, regen, 120 s), Major buff (stage 3: +50 Power, the same 3% regen, 180 s), Large Striders (stage 3, 4:00).
@@ -149,7 +152,9 @@ Cell = take vim/min / farm vim/min at that minute; "-" = no win.
 - **"Safe" = 25% Health left**: my call.
 - **Ultimates**: only Freia's and Desecrator's are used on it (Basko's, Petrus's, Salous's and Viridian's R are coded for shapers). A real Petrus/Basko R on the Parasite is untested.
 - ~~Stage 2/3 attacks (breath, orbs) and the team buff: data only, not in fights.~~ Built in step (d2) (team fights; the buff is reported, not yet put on the engines).
-- **Stuns on the Parasite** (found in step d2): the files make it immune (modifier_Parasite_Passive), but this stage-1 table lets stuns / knockups / fear push its next swing. Knob `parasite_cc_immune` (default False keeps this table); the effect of turning it on is in "Stages 2 and 3".
+- ~~Stuns on the Parasite~~: SETTLED and FIXED (step d2, 2026-12-22): immune to stuns, roots, fear, knockback, silence, slow (modifier_Parasite_Passive.txt:351-405). The stage-1 tables above are re-run with it (knob `parasite_cc_immune` default True; False = what-if).
+- Other stage-1 immunities checked (step d2): none missed. The Passive adds only those + Untargetable / HideHealthBar while it spawns + the out-of-combat regen (Passive.txt:351-405, 519-523); ImmuneToDebuffs only while it changes stage (RankUpTimer.txt:255, 437), so item debuffs (armor shred, Power down) work in a fight; Vanquish targets any EnemyNPC with no cap (ability_Item_Vanquish.txt:51); the %-max-Health item caps (e.g. Giant Killer's 225) apply to anything not player-controlled (modifier_Item_Legendary_OnBasic_PercentDamage.txt:213-221) - the sim already caps them for every non-shaper, the Parasite included.
+- **Attack-speed slows on it** (Equilibrium's Subdue -30%, Desecrator W, Adamance Lockdown): still applied. They are the attribute AttackSpeedDecrease, not the Slow status it is immune to (modifier_Item_Legendary_OnDamage_AttackSpeedSlow_Slow.txt main.1, modifier_Desecrator_W_TargetSlow.txt main.2); whether ImmuneToSlow also blocks them is in the engine binary: UNSURE. (A slow cast while a swing is under way no longer delays that swing; the next interval is still longer.)
 
 ## What a logged real Parasite take should check
 - (Refresh is settled from the files, see above; no need to check it in game.) If a damage log is ever handy: does the magic number on each swing = stacks x 10?
@@ -166,7 +171,7 @@ Branch `dev/sim2-c`. Numbers: `data/parasite.json` (new keys breath, orbs, great
 Scripts = `.scratch/dg_scripts/dis/`; fan server = `.scratch/ods/repo/gms/`.
 
 ### What the files settled
-- **GreaterFire is never applied.** Breath and Orbs store `modifier_Parasite_GreaterFire` as `fireMod` and never request it (PersistentFire.txt:84-86, OrbLauncher.txt:94-96); the only fire any attack puts on is the basics' `modifier_Parasite_Fire`. No fan-server code for it. So no second burn, no extra Mortal Strike (its numbers stay as data: 0.5 s ticks, 0/1/1 per stack + 0.1 Power per stack, 30 stacks).
+- **GreaterFire is never applied.** Breath and Orbs store `modifier_Parasite_GreaterFire` as `fireMod` and never use it (stored: PersistentFire.txt:84-86, OrbLauncher.txt:94-96; Breath's hit = plain TakeDamage, PersistentFire.txt:281-298; Orbs pass nil for it, OrbLauncher.txt:322-323); the only fire any attack puts on is the basics' `modifier_Parasite_Fire` (MeleeBasic.txt:219-221, RangedBasic.txt:256-260). No fan-server code for it. So no second burn, no extra Mortal Strike (its numbers stay as data: 0.5 s ticks, 0/1/1 per stack + 0.1 Power per stack, 30 stacks).
 - **Breath** (stage 2+): a fire zone where its target stood, 5 m, 8 ticks 0.5 s apart (0.15 s ... 3.65 s), each 60 / 100 + 0.1 Power magic to every player inside; the Parasite is free again after 2.15 s (PersistentFire.txt pc 6-78, Tick pc 86-194).
 - **Orbs** (stage 3): one orb at EVERY enemy player within 30 m of the map centre, landing 2 s later where he stood, 4 m, 450 + 0.25 Power magic to everyone inside (two orbs' zones = hit twice) (OrbLauncher.txt pc 14-102, main.0, main.2).
 - **Pattern**: stage 2 = 4 basics, Breath, again; stage 3 = 4 basics, Orbs, 4 basics, Breath, in turn, Orbs first; counter reset when first hit (conditions EnemyInMelee/EnemyInRanged attackMax 4, EnemyInRangedExcludeMelee, AggroOnDamage; fan server test_brain.cpp:342-474).
@@ -174,7 +179,7 @@ Scripts = `.scratch/dg_scripts/dis/`; fan server = `.scratch/ods/repo/gms/`.
 - **Stage change waits for the fight**: it starts 1.33 s before 15:00 / 25:00 and checks every 0.2 s for alive AND ready AND NOT in combat (RankUpTimer.txt Tick pc 148-227); then a NEW full-Health object, untargetable 1.33 s more (Passive rankTwo/ThreeTransTime). So a take arriving 14:58.7-15:01.3 waits and meets stage 2; one that started before keeps stage 1 to the end (`stage_for_fight`).
 - **Respawn**: 300 s after the kill, same object, full Health (ability_Parasite_Death respawnTime 300, ResurrectObject), untargetable 2 / 5 / 5 s (Passive rank spawn times); a stage change due meanwhile happens then. **Level = by match time, not half**: NPC data `levelIncreaseOnlyOnSpawn false`, and the fan server sets every NPC's level from the clock once a second with the game's own function (match.cpp:273-286, game.h:1093-1096) (`respawn()`).
 - **Leash**: when everyone leaves it gets +2000 Health regen per 5 s (400/s) until hit again (Passive.txt:519-523): no taking it in pieces.
-- **Immune to stuns, roots, fear, knockback, silence, slows** (Passive.txt:351-405). Step (d)'s stage-1 fights ignored that (see UNSURE above and below).
+- **Immune to stuns, roots, fear, knockback, silence, slows** (Passive.txt:351-405). Step (d)'s first stage-1 fights ignored that; fixed, tables re-run (2026-12-22).
 - **Buffs**: Minor (stage 2) +25 Power, Major (stage 3) +50 Power, BOTH + 3% max Health regen per 5 s, 120 / 180 s, on every LIVING player of the team (MinorBuff/MajorBuff.txt; regen units: fan server regen.h:4-7). Large Striders: 240 s (EmpoweredMinions.txt).
 - **XP**: the creature split, 100 / 65 / 43 / 33 / 26% EACH for 1-5 near (map_vim section 4; fan server economy_rules.h:16-18 keeps classic experience for the Parasite).
 
@@ -237,8 +242,9 @@ Scripts = `.scratch/dg_scripts/dis/`; fan server = `.scratch/ods/repo/gms/`.
 - Buff vim reading (`buff_vim`): +25 Power = 950 vim of shop Power per player (+50 = 1900), while it lasts; the regen has no shop price in that table (left out). It is rented for 2-3 minutes, so it is not the same as owning items.
 - The buff is reported, not yet put on the engines (step e can add it).
 
-### Stage 1 with the immunity on (`python tools/parasite.py --cc-immune`)
-- Small: earliest safe solo Freia farm 6:00 -> 7:00 (back stays 7:00); Desecrator's farm wins at 7:00 / 10:00 become deaths (P 1-2% left); everyone else unchanged (P Health left moves 0-5%). The default stays off (brief: keep the stage-1 table); my pick is to turn it on (the files are clear).
+### Stage 1 with the immunity (now the default, 2026-12-22)
+- Main's call: the files say immune, so it is a bug fix: knob `parasite_cc_immune` default True, the stage-1 tables above re-run (what moved is dated there). Old reading: `python tools/parasite.py --no-cc-immune`.
+- Freia's farm takes at 10:00 and 14:00 and Desecrator's at 7:00 and 10:00 turn from wins into deaths (P 1-2% left); Freia's earliest safe solo is 7:00 both ways. Stage 2/3 tables unchanged (those fights were immune already). Camp clears + second loop byte-for-byte the same as before step d2 (all six shapers).
 
 ### Simplified (what the team fight leaves out)
 - One position model: no walking, no positions; the "nearest" member is a knob, the zones use expected shares.

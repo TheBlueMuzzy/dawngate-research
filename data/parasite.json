@@ -232,7 +232,7 @@
     "agent_free_s": 2.15,
     "cooldown_s": 3,
     "range_m": 30,
-    "source": "DIS ability_Parasite_PersistentFire.txt: cooldown 3 (pc 6), range 30 (pc 23), radius 5 (pc 28), IsMagicalDamage (pc 37), numTicks 8 (pc 64), agentReleaseTicks 3 (pc 68), timeToBreath 0.15 (pc 70), damageRank2 60 / damageRank3 100 (pc 74-76), damageCoefficient 0.1 (pc 78); Tick (main.1): wait 0.15, then per tick GetObjectsInRadius(targetPosition, radius, EnemyPlayers) -> TakeDamage(damageRankN, 0.1) (pc 86-144), wait 0.5 (pc 149), ReleaseAgent when ticksFired == 3 (pc 188-194) -> ticks at 0.15, 0.65 ... 3.65 s, the Parasite free again at 2.15 s. It never requests its fireMod (GreaterFire)."
+    "source": "DIS ability_Parasite_PersistentFire.txt: cooldown 3 (pc 6), range 30 (pc 23), radius 5 (pc 28), IsMagicalDamage (pc 37), numTicks 8 (pc 64), agentReleaseTicks 3 (pc 68), timeToBreath 0.15 (pc 70), damageRank2 60 / damageRank3 100 (pc 74-76), damageCoefficient 0.1 (pc 78); Tick (main.1): wait 0.15, then per tick GetObjectsInRadius(targetPosition, radius, EnemyPlayers) -> TakeDamage(damageRankN, 0.1) (pc 86-144), wait 0.5 (pc 149), ReleaseAgent when ticksFired == 3 (pc 188-194) -> ticks at 0.15, 0.65 ... 3.65 s, the Parasite free again at 2.15 s. It never uses its fireMod (GreaterFire): see greater_fire."
   },
   "orbs": {
     "what": "Orb Launcher (ability_Parasite_OrbLauncher), stage 3 only: one orb at EVERY enemy player within 30 m of the map centre, landing where he stood when it was cast; 4 m zone, magic, a player inside two orbs' zones takes both.",
@@ -244,11 +244,11 @@
     "agent_free_s": 2.0,
     "cooldown_s": 6,
     "range_from_centre_m": 30,
-    "source": "DIS ability_Parasite_OrbLauncher.txt: cooldown 6 (pc 14), IsAoE|IsMagicalDamage (pc 18-25), rangeCheck 30 (pc 88), aoeRadius 4 (pc 96), damage 450 (pc 100), damageCoefficient 0.25 (pc 102), lobDuration 1 (pc 84); Activate: targets = GetObjectsInRadius(centre (0,0,0), 30, EnemyPlayers) (main.0 pc 46-60), one position per target (pc 73-105), wait 1 s (pc 129-133), one lobbed piercing projectile per position (pc 145-186, 1 s flight), ReleaseAgent after all land (pc 187-192); on landing (main.2) every enemy player within 4 m takes 450 + 0.25 Power. Never requests its fireMod (GreaterFire)."
+    "source": "DIS ability_Parasite_OrbLauncher.txt: cooldown 6 (pc 14), IsAoE|IsMagicalDamage (pc 18-25), rangeCheck 30 (pc 88), aoeRadius 4 (pc 96), damage 450 (pc 100), damageCoefficient 0.25 (pc 102), lobDuration 1 (pc 84); Activate: targets = GetObjectsInRadius(centre (0,0,0), 30, EnemyPlayers) (main.0 pc 46-60), one position per target (pc 73-105), wait 1 s (pc 129-133), one lobbed piercing projectile per position (pc 145-186, 1 s flight), ReleaseAgent after all land (pc 187-192); on landing (main.2) every enemy player within 4 m takes 450 + 0.25 Power. Never uses its fireMod (GreaterFire): see greater_fire."
   },
   "greater_fire": {
     "applied": false,
-    "what": "modifier_Parasite_GreaterFire (a second burn) exists in the files but NOTHING applies it: Breath and Orbs store it as 'fireMod' and never call RequestModifier; only the basics request a modifier (modifier_Parasite_Fire). The fan server has no code for it either. Data only (step (d) notes called it a second burn: wrong).",
+    "what": "modifier_Parasite_GreaterFire (meant as a second burn) exists in the files but NOTHING applies it. Breath and Orbs store it as fireMod (PersistentFire.txt:84-86, OrbLauncher.txt:94-96) and never use it: Breath hits with a plain TakeDamage, no modifier (PersistentFire.txt:281-298); the Orbs projectile passes nil where a basic passes {fireMod} (OrbLauncher.txt:322-323 vs RangedBasic.txt:256-260) and lands with a plain TakeDamage (OrbLauncher.txt:392-397). The only fire on any Parasite attack is the basics modifier_Parasite_Fire (MeleeBasic.txt:219-221, RangedBasic.txt:256-260). No fan-server code for it. Data only (step d notes called it a second burn: wrong, corrected 2026-12-22).",
     "tick_s": 0.5,
     "damage_per_stack": [
       0,
@@ -309,6 +309,6 @@
       "Slow"
     ],
     "immobilized": true,
-    "source": "DIS modifier_Parasite_Passive.txt:351-405 (Activate: Immobilized, ImmuneToSlow, ImmuneToStunned, ImmuneToRooted, ImmuneToFear, ImmuneToSilence, ImmuneToKnockback). Step (d)'s stage-1 fights let stuns/knockups/fear push its next swing (knob parasite_cc_immune, default False there to keep the stage-1 table; the team fights are immune by construction). Whether an ATTACK-SPEED slow (Subjugation, Desecrator W) counts as a slow: UNSURE, kept."
+    "source": "DIS modifier_Parasite_Passive.txt:351-405 (Activate: Immobilized, ImmuneToSlow, ImmuneToStunned, ImmuneToRooted, ImmuneToFear, ImmuneToSilence, ImmuneToKnockback). Step (d)'s first stage-1 table let stuns/knockups/fear push its next swing; fixed in step (d2): knob parasite_cc_immune default True (False = what-if); the team fights are immune by construction. Whether an ATTACK-SPEED slow (Equilibrium's Subdue, Desecrator W: attribute AttackSpeedDecrease, not the Slow status) counts: UNSURE, kept. Checked for other stage-1 immunities: the Passive adds only these + Untargetable/HideHealthBar (spawn) + the out-of-combat regen; ImmuneToDebuffs only while it changes stage (RankUpTimer.txt:255, 437); Vanquish targets EnemyNPCs with no cap (ability_Item_Vanquish.txt:51); %-max-Health item caps apply to anything not player-controlled (modifier_Item_Legendary_OnBasic_PercentDamage.txt:213-221), as the sim already does for non-shapers."
   }
 }
