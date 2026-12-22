@@ -179,3 +179,49 @@ Code: `search2.py` section 5 (pure functions + `detail_job`), `sim2_picks.playst
   under flat_pct -> 88 Haste past the cap (44 under ratio + cap); rank 6/16 in both models (10/16 under the old
   maths: the cap hurts the field's Haste-heavier 6ths more). Freia 150 Haste, cap at 200 (her 0.2 coefficient)
   -> nothing wasted; rank 37/52 in all three.
+
+## Whole-item judging, damage-mix file, Conquest study (2026-12-22, Muzzy's answers)
+Muzzy: "judge the entirety of the item ... that 5% movespeed is pretty valuable to make sure the kill is gotten,
+or that I can get to the fight in the first place ... If you measured the VIM to Stat ratios, you should be able to
+tell if an item is under, on, or over the curve". Engineering calls and why:
+- **Move speed already reached the gank** (checked first-hand): `compute_stats` puts item MoveSpeed_pct and
+  0.5 x Haste into `stats.move`; the gank's walk (`gank_approach`), chase, escape and tempo all use it.
+  Petrus level 11: no items 390 move, walk 9.0 s; Pursuit (25 Haste) 402, 8.72 s; Conquest (25 Haste + 5%) 420, 8.35 s.
+- **New judge "reach"** = the ref's walk time / its own - 1 (the walk from the last camp to the lane brush,
+  `sim.gank_approach`, Outrider and grass included): arriving at fights that are not ganks. Reuses the gank's walk
+  instead of a new model. Weight 0.25 in every goal: the gank already counts move speed, and the fight itself
+  decides more than arriving 5% sooner.
+- **MoveSpeed_pct** joins the vim layer's stat steps (it had no vim value before).
+- **Burst judge** = kill 1 + gank 0.5 + duel 0.25 + reach 0.25 (goals.json judge_why, one line each): kill time is
+  the build's point; gank = getting the kill on a target that runs and escaping; duel = not dying doing it; reach =
+  getting there. Freia: + reach 0.25. Armor / Scaling: + reach 0.25.
+- **Judge-weight sensitivity**: the grid now keeps each judge's number per game (`judge_grid` "comps"), so every
+  goal is re-picked with each judge x0.5, x2 and off, with no new runs. The report lists the what-ifs that change the pick.
+- **Vim curve** (`search2.item_curve`): worth = stats at the vim rates + the passive's measured worth (item with
+  its passive minus its stats alone, goal-weighted, mean of the 3 moments) / price; over > 1.1, under < 0.9
+  (knob sim2_curve_band). Build efficiency = the same over all six items. In vim_values.md (fight weights
+  1/1/0.25) and per goal in sim2_picks.md (its own weights), plus a column in each finalist row.
+- **Curve check** (`curve_checks`): each under-the-curve item in the pick (or, if none, the pick's least
+  efficient item) is swapped for the 2 best over-the-curve items it passed on; the full sim judges each swap at
+  the centre; the reason is put in words: synergy (pair value with the rest of the build > 150 vim more), timing
+  (worth most early and bought early), or "the full sim values it above the per-item estimate".
+- **Item studies** (goals.json "study"; Burst: Conquest. Glory is always studied when the goal may use it, i.e.
+  Armor): the best 4 stage-2 builds with the item and the best 4 without join the grid (more are judged from
+  stage 1 if stage 2 had too few). Report: the pick of each side (tie group + tie-break), the mean gap, the
+  share of games where the best with beats the best without (and clearly, by more than 0.04), and the slot it
+  sits in when it wins. Conquest has no requirement either way.
+- **Damage mix from data/damage_mix.json** (written by the damage-mix research, never by this code):
+  `search2.load_damage_mix`, knob sim2_damage_mix_file. Grid = the file's mixes x enemy x timing x 3 time steps;
+  mean, top share and slot shares are weighted by the mix weights. The centre game (stage 2, vim values, detail
+  runs, what-ifs) uses the weighted mean mix. Missing file -> a clear error. Tests use
+  tools/tests/damage_mix_placeholder.json (the old 30/50/70 grid, equal weights).
+- **Tie group and pick (rule change)**: tie group = every finalist whose (weighted) mean is within 0.04 of the
+  best mean. The pick comes from it: fewest gap flags, then the clearer identity (5-point margin), then top
+  share, then mean. The report prints the whole group and the reason in words. The old rule (highest top share)
+  is still printed when it differs. The same inputs give the same pick: nothing in the sim is random.
+- **Changed test expectations**: `test_tie_break_prefers_fewer_flags_then_clarity` rewritten for the new tie
+  group (before: tied = top share within 10 points AND mean within 0.04 of the robust pick, so a 40%-top-share
+  build was out; now only the mean counts). New tests: weighted top share/mean, the damage-mix file drives the
+  grid (and a missing file errors), reach rewards +5% move speed, item curve + build efficiency. 130 pass.
+- Smoke runs (placeholder mix, small sizes, results not kept): Burst and Freia run end to end. Burst on the new
+  judges moved toward Destruction > Pain > Judgement > Rage > Potency > ...; real numbers come from the full run.
