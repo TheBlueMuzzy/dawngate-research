@@ -1,6 +1,14 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, night, AUTO): SIM 2.0 RESEARCH — Muzzy asleep, wants a high-level, focused report in the morning
+## ▶ RESUME HERE (2026-12-23): MUZZY ANSWERED, then cleared the chat
+- DECIDED (Muzzy 2026-12-23, "1. yes. 2. yes. 3. yes."):
+  1. Scaling Petrus tab = Strife > Subjugation > Justice > Decay > Rampancy > Faith (Justice before Decay).
+  2. Burst Petrus tab = Potency > Destruction > Judgement > Conquest > Divinity > Rage (Conquest 4th).
+  3. Sim 2.0 order: (a) economy + cooldown fixes: Spirit Well income, pigs on, Basko E / Salous Q cooldown after recast/window, Basko one empowered Q per W/E/R; (b) vim-value layer + two-stage search + robustness grid + goal presets; (c) Desecrator + Viridian; (d) Parasite.
+- NEXT (after the clear): update the two Petrus tabs in guide_data.py (builds_sim.petrus.tabs) on dev/ground-truth, check screenshots desktop + 390 px phone, then Sim 2.0 step (a) via /develop. The site goes live only through /deliver (merge to main deploys).
+- Read notes/sim2/REPORT.md first; detail in notes/sim2/*.md.
+
+## (earlier) RESUME (2026-12-22, night, AUTO): SIM 2.0 RESEARCH — Muzzy asleep, wants a high-level, focused report in the morning
 - MUZZY'S BRIEF (2026-12-22, his words, condensed): understand items entirely incl. WHY they cost what they cost ("there is a vim:stat ratio for everything, including passives"); every kit of his favourite junglers: Basko, Desecrator, Freia, Petrus, Salous, Viridian; the map, map timing, camps (stats, timing, buffs), distances + speed, Parasite; the loadout system entirely + how to value passives from loadouts and items; vim timing. "You're gearing up for a huge improvement to your Sim so that you can truly multi-test different permutations of builds and first clears." Then: what else is needed for a sim that gives guides that are "mathematically correct and generate an interesting playstyle". Research Dawngate + other MOBAs. Save/push regularly. Report: "high level, focused and directed".
 - Two questions from earlier still unanswered (Scaling Justice before Decay; Burst Conquest 4th) — repeat them in the morning report.
 - MAP/VIM (map_vim.md, pushed): camps 1:30, small respawn 3:00, buffs 5:00 (buff lasts 150 s = up half the time), pigs 3:30 then every 5:00; creatures level from 6:00 (+78% HP by 15:00 for +9% vim); farm tops out ~450-490 vim/min; Parasite from 5:00, +1 level/30 s to 14:30, 4000->8275 HP, 150->245 vim each teammate, attacks within 27 m, stage 2 15:00 / 3 25:00. SIM GAPS: Spirit Well income missing (~142 vim by 5:00, every first back ~140 low), pigs off (+177), no Parasite, second loop ignores respawns, grass knob 25% vs real 1-4%, terrain can't reach fish-nw, no kill vim.
