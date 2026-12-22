@@ -36,7 +36,7 @@ import petrus as pt
 import salous as sl
 import freia as fr
 import items as itm
-from knobs import KNOBS
+from knobs import KNOBS, enemy_damage_split
 
 HUNTER = gamedata.map_data()["roles"]["Hunter"]["numbers"]
 HUNTER_DMG = 1 + HUNTER["damage_bonus_pct"] / 100.0
@@ -2123,9 +2123,10 @@ def run_gank_classic(setup, level, target_move, r_policy=None):
     near = KNOBS["gank_enemies_near"]
     eng.enemy_shapers_near = near
     p_dmg, p_int = partner_attack(level)
-    partner = Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg, interval=p_int, is_shaper=True)
+    phys_k, magic_k = enemy_damage_split()     # Sim 2.0: enemy damage mix (knobs)
+    partner = Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg * phys_k, interval=p_int, is_shaper=True)
     partner.next_swing = start + reaction
-    magic_dps = KNOBS["enemy_ability_dps_ratio"] * p_dmg / p_int
+    magic_dps = magic_k * p_dmg / p_int
     eng.tick(0.0, eng.stats())     # Warden's shield appears
     hp0 = eng.hp
     contact = None
@@ -2284,9 +2285,10 @@ def run_gank(setup, level, target_move, r_policy=None, approach=None):
     near = KNOBS["gank_enemies_near"]
     eng.enemy_shapers_near = near
     p_dmg, p_int = partner_attack(level)
-    partner = Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg, interval=p_int, is_shaper=True)
+    phys_k, magic_k = enemy_damage_split()     # Sim 2.0: enemy damage mix (knobs)
+    partner = Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg * phys_k, interval=p_int, is_shaper=True)
     partner.next_swing = start + reaction
-    magic_dps = KNOBS["enemy_ability_dps_ratio"] * p_dmg / p_int
+    magic_dps = magic_k * p_dmg / p_int
     st = eng.stats()
     eng._last_max_hp = st.max_hp
     eng.tick(0.0, st)              # Warden's shield appears (if 10 s quiet)

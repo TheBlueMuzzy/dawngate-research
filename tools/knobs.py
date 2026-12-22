@@ -129,6 +129,13 @@ KNOBS = {
     # level, plus ability damage (magic) at this multiple of it.
     # Not in the data; 1.0 = abilities do as much as basic attacks.
     "enemy_ability_dps_ratio": 1.0,
+    # Sim 2.0 (b): the enemy's damage mix as the MAGIC share of its damage
+    # (0.3 = 70/30 physical/magic, 0.5 = 50/50, 0.7 = 30/70). None = use
+    # enemy_ability_dps_ratio as it is. When set, the enemy's total damage
+    # stays what that ratio gives and only the split moves (0.5 = today's
+    # enemy); see enemy_damage_split below. Read by the duel
+    # (late_game.run_duel) and both gank models (sim.py, the lane partner).
+    "enemy_magic_share": None,
     # Gank score = damage dealt (share of target Health) minus this times
     # Health lost (share of Basko's max Health). 1.0 = an even trade is 0.
     "gank_hp_weight": 1.0,
@@ -402,6 +409,54 @@ KNOBS = {
     # Impulse's Zealous Charge dash (Freia's gank chase only). The item text
     # gives no range. Assumed 600, like her W leap.
     "zealous_charge_range": 450.0,   # game files: 13.24 x 34
+
+    # ------------------------------------------- Sim 2.0 (b): search + robustness
+    # (tools/search2.py, tools/sim2_picks.py; goals in data/goals.json)
+    # Vim per point of each stat at item prices (notes/sim2/items_economy.md
+    # section 1). Power/Haste/Mastery/Penetration/move speed exact; Health,
+    # Armor, MR, Lifedrain, regen fitted (UNSURE ranges in that note).
+    "stat_vim": {"Power": 30.0, "Haste": 30.0, "Mastery": 60.0, "Penetration": 40.0,
+                 "MoveSpeed_pct": 60.0, "Lifedrain_pct": 45.0, "Health": 2.0,
+                 "HealthRegen_per5": 18.0, "Armor": 15.0, "MagicResist": 10.0},
+    # Vim-value layer: moments where every item is measured. t = game time (s),
+    # level/kills there, other_vim = the other items held, stood in for by
+    # raw stats (the "bundle", below). Roughly: 1st legendary (~9:00), 3rd
+    # (~15:00, the level-11 duel check) and 6th (25:00, the full phase).
+    "sim2_anchors": [
+        {"t": 540, "level": 8, "kills": 75, "other_vim": 0},
+        {"t": 900, "level": 11, "kills": 150, "other_vim": 5700},
+        {"t": 1500, "level": 16, "kills": 250, "other_vim": 14250},
+    ],
+    # The bundle = raw stats in the average legendary's mix (Health, Power,
+    # Armor, MR, Haste, Mastery, Penetration, Lifedrain), scaled so 1 vim of
+    # bundle costs 1 vim at stat_vim prices. A value "in vim" = how much
+    # bundle gives the same gain. Ladder points (vim of bundle) it is read on:
+    "sim2_bundle_ladder": [0, 750, 1500, 2250, 3000, 4500, 6000],
+    # Buy-time curves after the second loop (which runs to 10:00): points
+    # (t s, value). Vim = vim earned for items (legendaries' full price);
+    # 17100 at 25:00 = the full phase's assumption (tools/petrus_identity.py).
+    # Level/kills: the core/full phase and duel-check anchors. Past the last
+    # point vim goes on at the 10:00-25:00 rate; level stops at 18.
+    "sim2_vim_after_10": [[1500, 17100]],
+    "sim2_level_after_10": [[900, 11], [1500, 16], [1800, 18]],
+    "sim2_kills_after_10": [[660, 90], [900, 150], [1500, 250]],
+    # Power over time: the build is judged after each legendary buy and each
+    # state weighs as long as it is held; the last one until this time.
+    "sim2_horizon_s": 1800,
+    # Stage 2 (full sim) judges this many of stage 1's best, plus a sample of
+    # the rest to check stage 1 (rank correlation).
+    "sim2_stage2_n": 50,
+    "sim2_stage2_check_n": 40,
+    # Stage 1: above this many item sets, only the best sets by an
+    # order-free estimate get their buy orders tried.
+    "sim2_stage1_max_sets": 20000,
+    # Robustness grid on the finalists. mix = enemy magic share; enemy =
+    # enemy vim x (behind / even / ahead); timing = our vim curve x (buys
+    # land later / on time / earlier). Plus the time steps (STEPS).
+    "sim2_grid": {"mix": [0.3, 0.5, 0.7], "enemy": [0.85, 1.0, 1.15], "timing": [0.85, 1.0, 1.15]},
+    "sim2_finalists": 10,
+    # A slot 4-6 item is "confident" when it wins this share of scenarios.
+    "sim2_confident_share": 0.7,
 }
 
 
@@ -422,3 +477,20 @@ def passive_vim(t):
     1:00 (game files) + Spirit Well income (well_vim)."""
     base = KNOBS["passive_vim_per_min"] * max(0.0, t - KNOBS["passive_vim_start_s"]) / 60.0
     return base + well_vim(t)
+
+
+def enemy_damage_split():
+    """(physical multiplier, magic multiple) for the enemy in duels and ganks.
+    Magic damage per second = magic multiple x its basic-attack damage per
+    second; its basic attacks are scaled by the physical multiplier.
+    enemy_magic_share None: (1, enemy_ability_dps_ratio), as before.
+    Share s: the total stays what the default ratio gives (1 + ratio, i.e.
+    2x the basic attacks at ratio 1) and is split (1 - s) physical, s magic,
+    so 50/50 = today's enemy and only the mix moves."""
+    ratio = KNOBS["enemy_ability_dps_ratio"]
+    share = KNOBS.get("enemy_magic_share")
+    if share is None:
+        return 1.0, ratio
+    share = min(max(float(share), 0.0), 1.0)
+    total = 1.0 + ratio
+    return total * (1.0 - share), total * share

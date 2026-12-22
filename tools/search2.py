@@ -1,0 +1,686 @@
+"""Sim 2.0 step (b): one currency (vim), a two-stage build search judged on
+power over time, and a robustness grid. Design: notes/sim2/REPORT.md section 3
+and the ROBUSTNESS LAYER bullet in STATE.md. Runner: tools/sim2_picks.py.
+
+1. Vim-value layer (vim_values). Every number is turned into vim, the game's
+   gold. The yardstick is the "bundle": plain stats in the average legendary's
+   mix, priced at the shop's stat rates (knobs stat_vim), so 1000 vim of
+   bundle = 1000 vim of raw stats. At three moments of the game (knobs
+   sim2_anchors) a shaper holds a bundle standing in for his other items and
+   we measure each judge (duel, gank, kill, clear_hp) for
+     - more bundle (the ladder: 0, 750, 1500 ... vim),
+     - one item, and the same item's stats with its passive switched off.
+   A result is read off the ladder: "this item does what X vim of plain stats
+   does". Passive worth = item - its stats alone; against its price (item
+   price - its stats at shop rates) that says whether the passive is worth it.
+2. Stage 1 (stage1): from those values, a fast estimate of every legal
+   6-legendary build of a goal, in every buy order: after each buy (at the time
+   the vim curve says it is bought) the build is worth the sum of its items'
+   values minus what it cost, times the judge's slope there; the states are
+   weighted by how long they are held.
+3. Stage 2 (judge_builds): the full sim judges the best ~50 the same way,
+   after each buy, against a shaper who spent the same vim on the bundle at
+   that minute (an even fight = 0).
+4. Robustness grid (grid): the finalists across enemy damage mix x enemy
+   behind/even/ahead x our buys late/on time/early x time steps.
+   Top share = share of scenarios where a build is within TIE of the best.
+
+Every knob is in knobs.py ("Sim 2.0 (b)" block); goals in data/goals.json.
+"""
+import collections
+import itertools
+import json
+import math
+import os
+import sys
+from types import SimpleNamespace
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import evaluate as ev  # noqa: E402
+import gamedata  # noqa: E402
+import item_builds as ib  # noqa: E402
+import items as itm  # noqa: E402
+import items_search as isr  # noqa: E402
+import late_game as lg  # noqa: E402
+import second_loop as sl  # noqa: E402
+import sim  # noqa: E402
+import three_loadouts as tl  # noqa: E402
+from knobs import KNOBS  # noqa: E402
+from parallel import pmap  # noqa: E402
+
+STEPS = ib.STEPS
+TIE = ib.TIE
+JUDGES = ("duel", "gank", "kill", "clear_hp")
+GOALS_PATH = os.path.join(gamedata.ROOT, "data", "goals.json")
+LEGENDARY = list(isr.LEGENDARY)
+
+
+# ------------------------------------------------------------ goals
+def load_goals(path=GOALS_PATH):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)["goals"]
+
+
+def goal_pool(goal):
+    """The legendaries a goal may use: its pool (or all), minus forbidden,
+    plus required and fixed-first items."""
+    pool = list(goal.get("pool") or LEGENDARY)
+    for n in goal.get("required", []) + goal.get("first", []):
+        if n not in pool:
+            pool.append(n)
+    bad = [n for n in pool if n not in LEGENDARY]
+    if bad:
+        raise ValueError(f"goal {goal.get('name')}: not legendaries: {bad}")
+    forb = set(goal.get("forbidden", []))
+    return [n for n in pool if n not in forb]
+
+
+def legal(order, goal):
+    """True if a 6-item buy order meets the goal's rules."""
+    if len(order) != 6 or len(set(order)) != 6:
+        return False
+    if any(n in order for n in goal.get("forbidden", [])):
+        return False
+    if any(n not in order for n in goal.get("required", [])):
+        return False
+    first = goal.get("first", [])
+    if list(order[:len(first)]) != list(first):
+        return False
+    pool = set(goal_pool(goal))
+    if any(n not in pool for n in order):
+        return False
+    return not isr.same_passive_clash(list(order))
+
+
+def legal_sets(goal):
+    """Every legal item set (sorted tuple) of 6."""
+    pool = goal_pool(goal)
+    req = list(dict.fromkeys(goal.get("required", []) + goal.get("first", [])))
+    rest = [n for n in pool if n not in req]
+    out = []
+    for extra in itertools.combinations(rest, 6 - len(req)):
+        s = req + list(extra)
+        if not isr.same_passive_clash(s):
+            out.append(tuple(s))
+    return out
+
+
+def orders_of(item_set, goal):
+    first = list(goal.get("first", []))
+    rest = [n for n in item_set if n not in first]
+    for p in itertools.permutations(rest):
+        yield tuple(first) + p
+
+
+# ------------------------------------------------------------ shapers
+def shaper_setup(sh):
+    """The shaper's guide setup: page, passive stone, route, ability order."""
+    if sh in ("basko", "petrus", "salous"):
+        return dict(ib.setups()[sh])
+    if sh == "freia":
+        fr = json.load(open(os.path.join(ib.RESULTS, "freia.json"), encoding="utf-8"))["pick"]
+        his = dict(tl.HIS, duelist=("his Duelist page", {"Power": 10.3}))   # = freia_pipeline.PAGES
+        b = dict(tl.bases()["basko"])
+        b.update(shaper="freia", page=dict(his[fr["page"]][1]), passive=(fr["page"],),
+                 order=fr["order"], route=fr["route"])
+        return b
+    raise ValueError(sh)
+
+
+def default_first_back(sh):
+    """First-back buys used for the vim curve (the guide's)."""
+    if sh == "freia":
+        return list(json.load(open(os.path.join(ib.RESULTS, "freia.json"), encoding="utf-8"))["pick"]["first_back"])
+    if sh == "petrus":
+        return ["Life", "Might"]          # = tools/petrus_identity.py FIRST_BACK
+    return []
+
+
+# ------------------------------------------------------------ stats in vim
+def item_stats(name):
+    """The item's own stat lines (no passive)."""
+    out = {}
+    for k, v in itm.item(name)["stats"].items():
+        key = gamedata.ITEM_STAT.get(k)
+        if key:
+            out[key] = out.get(key, 0.0) + v
+    return out
+
+
+def price_vim(stats):
+    """What stats cost at the shop's rates (knobs stat_vim)."""
+    rates = KNOBS["stat_vim"]
+    return float(sum(v * rates.get(k, 0.0) for k, v in stats.items()))
+
+
+def passive_budget(name):
+    """The designers' price of the passive: item price - its stats at shop rates."""
+    return itm.full_cost(name) - price_vim(item_stats(name))
+
+
+def bundle_mix():
+    """Stat mix of 1 vim of 'plain stats': the average legendary's stats per
+    vim, scaled so it costs exactly 1 vim at stat_vim rates."""
+    rates = KNOBS["stat_vim"]
+    tot = collections.Counter()
+    for n in LEGENDARY:
+        c = itm.full_cost(n)
+        for k, v in item_stats(n).items():
+            if k in rates:
+                tot[k] += v / c / len(LEGENDARY)
+    cost = price_vim(tot)
+    return {k: v / cost for k, v in tot.items()}
+
+
+def bundle(vim):
+    return {k: v * vim for k, v in bundle_mix().items()}
+
+
+def add_stats(page, extra):
+    out = dict(page or {})
+    for k, v in extra.items():
+        out[k] = out.get(k, 0.0) + v
+    return out
+
+
+# ------------------------------------------------------------ the curves
+def interp(pts, x):
+    xs, ys = zip(*pts)
+    if x > xs[-1] and len(xs) > 1:       # past the last point: the last slope
+        return ys[-1] + (ys[-1] - ys[-2]) / (xs[-1] - xs[-2]) * (x - xs[-1])
+    return float(np.interp(x, xs, ys))
+
+
+def inv_interp(pts, y):
+    xs, ys = zip(*pts)
+    if y > ys[-1] and len(xs) > 1:
+        return xs[-1] + (y - ys[-1]) * (xs[-1] - xs[-2]) / (ys[-1] - ys[-2])
+    return float(np.interp(y, ys, xs))
+
+
+def make_curves(setup, first_back):
+    """Vim / level / kill curves (lists of (t, value)) from the second loop
+    (first clear, first back, farm to 10:00), then the knobs' anchors.
+    Vim = vim earned that can go into legendaries (after the start)."""
+    r0 = sl.run(dict(setup), None, buys=[], end_s=600)
+    fb = next(x for x in r0["log"] if x["what"] == "recall + shop")
+    r = sl.run(dict(setup), None, buys=list(first_back), end_s=600)
+    start_spend = sum(itm.full_cost(n) for n in setup.get("items", []) + setup.get("consumables", []))
+    v10 = r["vim_total"] - start_spend
+    vim_pts = [(0.0, 0.0), (float(fb["t"]), float(fb["vim_left"])), (600.0, float(v10))]
+    vim_pts += [tuple(map(float, p)) for p in KNOBS["sim2_vim_after_10"]]
+    lv = [(0.0, 1.0)]
+    for row in r["log"]:
+        if "end" in row and "level" in row:
+            lv.append((float(row["end"]), float(row["level"])))
+    lv.append((600.0, float(r["level"])))
+    lv += [tuple(map(float, p)) for p in KNOBS["sim2_level_after_10"]]
+    lv.sort()
+    lv = [(t, float(v)) for t, v in zip([p[0] for p in lv], np.maximum.accumulate([p[1] for p in lv]))]
+    kp = [(0.0, 0.0), (600.0, float(r["kills"]))]
+    kp += [(float(t), float(max(k, r["kills"]))) for t, k in KNOBS["sim2_kills_after_10"]]
+    return {"vim": vim_pts, "level": lv, "kills": kp, "fb_t": float(fb["t"]),
+            "vim_at_fb": float(fb["vim_left"]), "vim_10": float(v10), "kills_10": r["kills"], "level_10": r["level"]}
+
+
+def level_at(curves, t):
+    return int(min(18, max(1, math.floor(interp(curves["level"], t) + 1e-6))))
+
+
+def checkpoints(order, curves, timing=1.0):
+    """The build after each legendary buy: when (vim curve x timing), at what
+    level / kills, what it owns, how long that state is held (weight), and
+    the vim a standard shaper has then (v_std: the normal curve)."""
+    cum, times = 0.0, []
+    for n in order:
+        cum += itm.full_cost(n)
+        times.append(inv_interp(curves["vim"], cum / timing))
+    bought = dict(zip(order, times))
+    out = []
+    horizon = KNOBS["sim2_horizon_s"]
+    for k, n in enumerate(order):
+        t = times[k]
+        nxt = times[k + 1] if k + 1 < len(order) else max(horizon, t + 60.0)
+        inv = list(order[:k + 1])
+        extra = {"bought_at": {m: bought[m] for m in inv},
+                 "soul_kills0": interp(curves["kills"], curves["fb_t"])}
+        if "Strife" in inv:
+            extra["soul_master_kills0"] = interp(curves["kills"], bought["Strife"])
+        out.append({"k": k + 1, "t": t, "level": level_at(curves, t), "kills": interp(curves["kills"], t),
+                    "items": inv, "cost": sum(itm.full_cost(m) for m in inv),
+                    "v_std": interp(curves["vim"], t), "weight": max(1.0, nxt - t), "extra": extra})
+    return out
+
+
+# ------------------------------------------------------------ the judges (one moment)
+_REF = {}
+
+
+def _calib(ref_setup, check):
+    """dmg_mult making ref_setup's duel end even (late_game.calibrate, one dt, no pool)."""
+    dt = KNOBS["dt"]
+    m1 = lg.duel(ref_setup, dict(check, dmg_mult=1.0), dt)["margin"]
+    m2 = lg.duel(ref_setup, dict(check, dmg_mult=2.0), dt)["margin"]
+    if abs(m1 - m2) < 1e-9:
+        return 1.0
+    return float(1.0 + m1 / (m1 - m2))
+
+
+def _clear_hp(setup, level, t):
+    """Lowest Health share during a full clear (the better tactic). The
+    lowest point, not the end: with items, regen and Lifedrain refill him
+    before the clear ends, so end Health is 100% for nearly every build."""
+    best = -9.0
+    for tac in ("all_in", "one_by_one"):
+        c = sim.run_clear(dict(setup, tactic=tac), start_level=level, start_time=t)
+        best = max(best, c["lowest_hp"] / c["max_hp"])
+    return best
+
+
+def _raw(setup, ctx, checks, need):
+    """Raw judge numbers for one setup at one moment."""
+    out = {}
+    if "duel" in need:
+        out["duel"] = float(np.mean([lg.duel(setup, c, KNOBS["dt"])["margin"] for c in checks]))
+    if "kill" in need:
+        out["ttk"] = lg.run_duel(setup, checks[0], "opener" if ctx["level"] >= 6 else None)["ttk"]
+    if "gank" in need:
+        out["gank"] = sim.best_gank(setup, ctx["level"])
+    if "clear_hp" in need:
+        out["clear_hp"] = _clear_hp(setup, ctx["level"], ctx["t"])
+    return out
+
+
+def _ref(ref_setup, ctx, need):
+    """The yardstick at one moment (cached per worker): calibrated duels
+    (ref_setup ends the duel even vs an enemy of ctx['enemy_vim'] at enemy_f 1;
+    enemy_f then makes it weaker / stronger) and its own judge numbers."""
+    key = (ctx["key"], ctx["level"], round(ctx["t"]), round(ctx["kills"]), round(ctx["enemy_vim"]),
+           ctx.get("enemy_f", 1.0), KNOBS.get("enemy_magic_share"), KNOBS["dt"], tuple(sorted(need)))
+    if key in _REF:
+        return _REF[key]
+    base = {"level": ctx["level"], "game_time_s": ctx["t"], "creature_kills": ctx["kills"],
+            "enemy_vim": ctx["enemy_vim"]}
+    checks = []
+    for hpm in (1.0, 2.0):
+        c = dict(base, hp_mult=hpm)
+        c["dmg_mult"] = _calib(ref_setup, c)
+        c["enemy_vim"] = ctx["enemy_vim"] * ctx.get("enemy_f", 1.0)
+        checks.append(c)
+    raw = _raw(ref_setup, ctx, checks, need)
+    if "gank" in raw:
+        g = SimpleNamespace()
+        ev.set_gank_ref(g, raw["gank"])
+        raw["gank_ref"] = g
+    _REF[key] = (checks, raw)
+    return _REF[key]
+
+
+def eval_job(cand, ref_setup, ctx, need, dt, mix=None):
+    """One setup at one moment, every judge in `need`, relative to ref_setup:
+    duel = Health-share margin (ref ~ 0 at enemy_f 1), kill = ref kill time /
+    kill time - 1, gank = evaluate.gank_part vs the ref's gank, clear_hp =
+    lowest Health share during a clear minus the ref's."""
+    KNOBS["dt"] = dt
+    KNOBS["enemy_magic_share"] = mix
+    need = tuple(need)
+    checks, r = _ref(ref_setup, ctx, need)
+    c = _raw(cand, ctx, checks, need)
+    out = {}
+    if "duel" in need:
+        out["duel"] = c["duel"]
+    if "kill" in need:
+        out["kill"] = r["ttk"] / max(1e-6, c["ttk"]) - 1.0
+    if "gank" in need:
+        out["gank"] = ev.gank_part(c["gank"], r["gank_ref"])
+    if "clear_hp" in need:
+        out["clear_hp"] = c["clear_hp"] - r["clear_hp"]
+    return out
+
+
+def combine(comps, weights):
+    tot = sum(w for k, w in weights.items() if w)
+    return sum(w * comps[k] for k, w in weights.items() if w) / tot
+
+
+# ------------------------------------------------------------ 1. vim-value layer
+LADDER_MIN_RANGE = 0.02     # a judge must move at least this much over the ladder
+
+
+def monotone(ys):
+    """Least-squares non-decreasing fit (pool adjacent violators)."""
+    blocks = [[float(y), 1] for y in ys]
+    i = 0
+    while i < len(blocks) - 1:
+        if blocks[i][0] > blocks[i + 1][0]:
+            v = (blocks[i][0] * blocks[i][1] + blocks[i + 1][0] * blocks[i + 1][1]) / (blocks[i][1] + blocks[i + 1][1])
+            blocks[i] = [v, blocks[i][1] + blocks[i + 1][1]]
+            del blocks[i + 1]
+            i = max(0, i - 1)
+        else:
+            i += 1
+    out = []
+    for v, n in blocks:
+        out += [v] * n
+    return np.array(out)
+
+
+STAT_STEPS ={"Power": 1000, "Haste": 1000, "Mastery": 1000, "Penetration": 1000, "Health": 1000,
+              "Armor": 1000, "MagicResist": 1000, "Lifedrain_pct": 1000}   # vim of each stat added
+
+
+def _anchor_ctx(sh, j):
+    a = KNOBS["sim2_anchors"][j]
+    return {"key": f"anchor-{sh}-{j}", "level": a["level"], "t": float(a["t"]), "kills": float(a["kills"]),
+            "enemy_vim": a["other_vim"] + 2850.0}
+
+
+def vim_values(sh, setup=None, steps=STEPS, log=print):
+    """Per shaper: every legendary's value in vim at each anchor, per judge,
+    with its passive and with its stats alone, and each stat's value per
+    1000 vim. Returns a dict (saved to results/vim_values.json)."""
+    setup = dict(setup or shaper_setup(sh))
+    anchors = KNOBS["sim2_anchors"]
+    ladder = KNOBS["sim2_bundle_ladder"]
+    page = setup.get("page") or {}
+    variants = []      # (kind, anchor j, bought anchor i, item/stat, x)
+
+    def ctx_setup(j, extra_vim, items=(), bought_i=None, more=None):
+        a = anchors[j]
+        s = dict(setup, items=list(items), consumables=[], kills0=a["kills"],
+                 page=add_stats(add_stats(page, bundle(a["other_vim"] + extra_vim)), more or {}))
+        if items and bought_i is not None:
+            b = anchors[bought_i]
+            s["bought_at"] = {n: float(b["t"]) for n in items}
+            s["soul_kills0"] = float(b["kills"])
+            s["soul_master_kills0"] = float(b["kills"])
+        return s
+
+    jobs = []
+    for j in range(len(anchors)):
+        ref = ctx_setup(j, 2850.0)
+        ctx = _anchor_ctx(sh, j)
+        for x in ladder:
+            variants.append(("ladder", j, None, None, x))
+            jobs.append(ctx_setup(j, x))
+        for st, v in STAT_STEPS.items():
+            variants.append(("stat", j, None, st, v))
+            jobs.append(ctx_setup(j, 0.0, more={st: v / KNOBS["stat_vim"][st]}))
+        for n in LEGENDARY:
+            variants.append(("stats_only", j, None, n, None))
+            jobs.append(ctx_setup(j, 0.0, more=item_stats(n)))
+            for i in range(j + 1):
+                variants.append(("item", j, i, n, None))
+                jobs.append(ctx_setup(j, 0.0, items=[n], bought_i=i))
+    args = []
+    for (kind, j, i, n, x), s in zip(variants, jobs):
+        ref = ctx_setup(j, 2850.0)
+        for dt in steps:
+            args.append((s, ref, _anchor_ctx(sh, j), JUDGES, dt, None))
+    log(f"  vim values {sh}: {len(variants)} variants x {len(steps)} steps = {len(args)} sims")
+    res = pmap(eval_job, args)
+    n = len(steps)
+    vals = [{k: float(np.mean([r[k] for r in res[q * n:(q + 1) * n]])) for k in JUDGES}
+            for q in range(len(variants))]
+    # ladders: per anchor, per judge, value at each ladder point
+    lad = {j: {k: [] for k in JUDGES} for j in range(len(anchors))}
+    for (kind, j, i, nm, x), v in zip(variants, vals):
+        if kind == "ladder":
+            for k in JUDGES:
+                lad[j][k].append(v[k])
+
+    # Each judge's ladder is made monotone (pool-adjacent-violators: more
+    # stats never score lower) and read piecewise-linearly; past its ends
+    # with the straight-line slope of the whole ladder. A judge whose ladder
+    # spans under LADDER_MIN_RANGE does not move with stats at that moment
+    # (e.g. the clear after 15:00: he never drops low) -> None.
+    xs = np.array(ladder, dtype=float)
+    mono = {(j, k): monotone(lad[j][k]) for j in range(len(anchors)) for k in JUDGES}
+    slope = {j: {k: float(np.polyfit(xs, np.array(lad[j][k]), 1)[0]) for k in JUDGES} for j in range(len(anchors))}
+
+    def to_vim(j, k, y):
+        ys = mono[(j, k)]
+        if ys[-1] - ys[0] < LADDER_MIN_RANGE or slope[j][k] <= 1e-9:
+            return None
+        if y <= ys[0]:
+            return float(xs[0] + (y - ys[0]) / slope[j][k])
+        if y >= ys[-1]:
+            return float(xs[-1] + (y - ys[-1]) / slope[j][k])
+        idx = int(np.searchsorted(ys, y, side="left"))
+        x0, x1, y0, y1 = xs[idx - 1], xs[idx], ys[idx - 1], ys[idx]
+        return float(x0 + (y - y0) / (y1 - y0) * (x1 - x0)) if y1 > y0 else float(x0)
+    out = {"shaper": sh, "anchors": anchors, "ladder": ladder, "bundle_mix": bundle_mix(),
+           "ladder_values": {str(j): lad[j] for j in lad}, "slope_per_vim": {str(j): slope[j] for j in slope},
+           "stats": {}, "items": {},
+           "raw": [{"kind": kind, "now": j, "bought": i, "name": nm, "x": x, **{k: round(v[k], 5) for k in JUDGES}}
+                   for (kind, j, i, nm, x), v in zip(variants, vals)]}
+    for (kind, j, i, nm, x), v in zip(variants, vals):
+        if kind == "stat":
+            out["stats"].setdefault(nm, {})[str(j)] = {k: to_vim(j, k, v[k]) for k in JUDGES}
+        elif kind == "stats_only":
+            out["items"].setdefault(nm, {"price": itm.full_cost(nm), "stat_price": round(price_vim(item_stats(nm))),
+                                         "passive_price": round(passive_budget(nm)), "stats_only": {}, "with": {}})
+            out["items"][nm]["stats_only"][str(j)] = {k: to_vim(j, k, v[k]) for k in JUDGES}
+        elif kind == "item":
+            out["items"][nm]["with"][f"{j}/{i}"] = {k: to_vim(j, k, v[k]) for k in JUDGES}
+    return out
+
+
+def value_table(vv, weights):
+    """From vim_values: V[item] -> array (now anchor, bought anchor) of the
+    goal-weighted item value in vim, and slope[now] (judge points per vim)."""
+    A = len(vv["anchors"])
+    ws = {k: w for k, w in weights.items() if w}
+    V = {}
+    for n, d in vv["items"].items():
+        arr = np.zeros((A, A))
+        for j in range(A):
+            for i in range(A):
+                cell = d["with"][f"{j}/{min(i, j)}"]
+                parts = [(w, cell[k]) for k, w in ws.items() if cell.get(k) is not None]
+                tot = sum(w for w, _ in parts)
+                arr[j, i] = sum(w * x for w, x in parts) / tot if tot else 0.0
+        V[n] = arr
+    sl_ = np.array([sum(w * vv["slope_per_vim"][str(j)][k] for k, w in ws.items()) / sum(ws.values())
+                    for j in range(A)])
+    return V, sl_
+
+
+# ------------------------------------------------------------ 2. stage 1
+def stage1(goal, vv, curves, log=print):
+    """Rank every legal build of the goal (every buy order) by the vim-value
+    estimate. Returns [(order, estimate)] best first."""
+    V, slope = value_table(vv, goal["judge"])
+    anchors_t = np.array([a["t"] for a in vv["anchors"]], dtype=float)
+    A = len(anchors_t)
+    sets = legal_sets(goal)
+    n_sets = len(sets)
+    if n_sets > KNOBS["sim2_stage1_max_sets"]:
+        # order-free estimate: each item at the last anchor, bought at the middle
+        quick = sorted(sets, key=lambda s: -sum(V[n][A - 1, A // 2] - itm.full_cost(n) for n in s))
+        sets = quick[:KNOBS["sim2_stage1_max_sets"]]
+        log(f"  stage 1: {n_sets} sets, kept the best {len(sets)} by an order-free estimate")
+    names = sorted({n for s in sets for n in s})
+    idx = {n: q for q, n in enumerate(names)}
+    cost = np.array([itm.full_cost(n) for n in names], dtype=float)
+    VT = np.stack([V[n] for n in names])            # (items, A now, A bought)
+    vim_x = np.array([p[1] for p in curves["vim"]])
+    vim_t = np.array([p[0] for p in curves["vim"]])
+    last_rate = (vim_x[-1] - vim_x[-2]) / (vim_t[-1] - vim_t[-2])
+
+    def t_of(v):
+        t = np.interp(v, vim_x, vim_t)
+        over = v > vim_x[-1]
+        t[over] = vim_t[-1] + (v[over] - vim_x[-1]) / last_rate
+        return t
+
+    def u_of(t):
+        return np.interp(t, anchors_t, np.arange(A, dtype=float))
+
+    def lookup(it, un, ub):
+        """Bilinear read of VT[it] at fractional (now, bought) anchors."""
+        j0 = np.clip(np.floor(un).astype(int), 0, A - 1)
+        j1 = np.clip(j0 + 1, 0, A - 1)
+        fj = un - j0
+        i0 = np.clip(np.floor(ub).astype(int), 0, A - 1)
+        i1 = np.clip(i0 + 1, 0, A - 1)
+        fi = ub - i0
+        v00, v01 = VT[it, j0, i0], VT[it, j0, i1]
+        v10, v11 = VT[it, j1, i0], VT[it, j1, i1]
+        return (1 - fj) * ((1 - fi) * v00 + fi * v01) + fj * ((1 - fi) * v10 + fi * v11)
+
+    horizon = KNOBS["sim2_horizon_s"]
+    out = []
+    batch = []
+
+    def flush():
+        if not batch:
+            return
+        O = np.array([[idx[n] for n in o] for o in batch])          # (N, 6)
+        cum = np.cumsum(cost[O], axis=1)
+        t = t_of(cum.ravel()).reshape(cum.shape)
+        u = u_of(t)
+        nxt = np.concatenate([t[:, 1:], np.maximum(horizon, t[:, -1:] + 60.0)], axis=1)
+        w = np.maximum(1.0, nxt - t)
+        score = np.zeros(len(O))
+        for k in range(6):
+            P = np.zeros(len(O))
+            for i in range(k + 1):
+                P += lookup(O[:, i], u[:, k], u[:, i])
+            sl_k = np.interp(u[:, k], np.arange(A, dtype=float), slope)
+            score += w[:, k] * sl_k * (P - cum[:, k])
+        score /= w.sum(axis=1)
+        out.extend(zip(batch, score.tolist()))
+        batch.clear()
+
+    for s in sets:
+        for o in orders_of(s, goal):
+            batch.append(o)
+            if len(batch) >= 200000:
+                flush()
+    flush()
+    out.sort(key=lambda r: -r[1])
+    return out
+
+
+# ------------------------------------------------------------ 3. stage 2 (full sim)
+def build_jobs(setup, order, curves, goal_key, need, scen, steps):
+    """Jobs for one build in one scenario: every checkpoint x time step."""
+    cps = checkpoints(order, curves, scen.get("timing", 1.0))
+    page = setup.get("page") or {}
+    jobs = []
+    for cp in cps:
+        v_std = cp["v_std"]       # a standard shaper's vim at that minute (= cost at timing 1)
+        cand = dict(setup, items=cp["items"], consumables=[], kills0=cp["kills"], **cp["extra"])
+        ref = dict(setup, items=[], consumables=[], kills0=cp["kills"], page=add_stats(page, bundle(v_std)))
+        ctx = {"key": goal_key, "level": cp["level"], "t": cp["t"], "kills": cp["kills"],
+               "enemy_vim": v_std, "enemy_f": scen.get("enemy", 1.0)}
+        for dt in steps:
+            jobs.append((cand, ref, ctx, need, dt, scen.get("mix")))
+    return cps, jobs
+
+
+def judge_builds(goal, setup, curves, orders, scenarios=None, steps=STEPS, goal_key="g"):
+    """Full sim: each order in each scenario -> power-over-time score.
+    Returns rows {order, scores: [per scenario], comps (centre), per_buy}."""
+    scenarios = scenarios or [{"mix": None, "enemy": 1.0, "timing": 1.0}]
+    need = tuple(k for k, w in goal["judge"].items() if w)
+    all_jobs, index = [], []
+    for o in orders:
+        for si, sc in enumerate(scenarios):
+            cps, jobs = build_jobs(setup, list(o), curves, goal_key, need, sc, steps)
+            index.append((tuple(o), si, cps, len(all_jobs), len(jobs)))
+            all_jobs += jobs
+    res = pmap(eval_job, all_jobs)
+    rows = {}
+    n = len(steps)
+    for o, si, cps, start, cnt in index:
+        r = res[start:start + cnt]
+        per_buy = []
+        for q, cp in enumerate(cps):
+            runs = r[q * n:(q + 1) * n]
+            comps = {k: float(np.mean([x[k] for x in runs])) for k in need}
+            per_buy.append({"k": cp["k"], "t": round(cp["t"]), "level": cp["level"], "weight": cp["weight"],
+                            "score": combine(comps, goal["judge"]), **{k: round(v, 4) for k, v in comps.items()}})
+        wsum = sum(p["weight"] for p in per_buy)
+        score = sum(p["weight"] * p["score"] for p in per_buy) / wsum
+        row = rows.setdefault(o, {"order": list(o), "scores": [None] * len(scenarios)})
+        row["scores"][si] = score
+        if si == 0:
+            row["per_buy"] = per_buy
+    out = list(rows.values())
+    for r in out:
+        r["score"] = float(np.mean(r["scores"]))
+    return out
+
+
+# ------------------------------------------------------------ 4. robustness grid
+def scenarios_grid():
+    g = KNOBS["sim2_grid"]
+    return [{"mix": m, "enemy": e, "timing": t} for m in g["mix"] for e in g["enemy"] for t in g["timing"]]
+
+
+def top_share_table(table, tie=TIE):
+    """table: {build: [score per scenario]} -> {build: {mean, worst, top_share}}.
+    top share = share of scenarios where the build is within `tie` of that
+    scenario's best."""
+    keys = list(table)
+    M = np.array([table[k] for k in keys], dtype=float)       # (builds, scenarios)
+    best = M.max(axis=0)
+    top = M >= best - tie - 1e-12
+    return {k: {"mean": float(M[i].mean()), "worst": float(M[i].min()), "top_share": float(top[i].mean())}
+            for i, k in enumerate(keys)}
+
+
+def robust_pick(stats):
+    """Highest top share; ties -> highest mean."""
+    return max(stats, key=lambda k: (round(stats[k]["top_share"], 9), stats[k]["mean"]))
+
+
+def slot_confidence(table, scen_list, core, slots=(3, 4, 5), share_needed=None, tie=TIE):
+    """For builds sharing `core` (their first 3 items): per slot, which item
+    the scenario's best build has there, how often (share), and whether one
+    item wins >= share_needed of scenarios ("confident"). Also, per option,
+    which scenario values it wins most."""
+    share_needed = KNOBS["sim2_confident_share"] if share_needed is None else share_needed
+    group = [k for k in table if tuple(k[:3]) == tuple(core)]
+    out = {}
+    if not group:
+        return out
+    M = np.array([table[k] for k in group], dtype=float)
+    winners = M.argmax(axis=0)
+    best = M.max(axis=0)
+    for s in slots:
+        wins = collections.Counter(group[w][s] for w in winners)
+        in_top = collections.Counter()
+        for c in range(M.shape[1]):
+            items = {group[b][s] for b in range(len(group)) if M[b, c] >= best[c] - tie - 1e-12}
+            in_top.update(items)
+        nsc = M.shape[1]
+        ranked = wins.most_common()
+        first = ranked[0]
+        row = {"wins": {k: v / nsc for k, v in ranked}, "in_top_group": {k: v / nsc for k, v in in_top.most_common()},
+               "item": first[0], "share": first[1] / nsc, "confident": first[1] / nsc >= share_needed}
+        if not row["confident"]:
+            row["options"] = []
+            for name, _ in ranked[:2]:
+                where = collections.defaultdict(lambda: [0, 0])
+                for c, w in enumerate(winners):
+                    for dim, val in scen_list[c].items():
+                        where[(dim, val)][1] += 1
+                        if group[w][s] == name:
+                            where[(dim, val)][0] += 1
+                row["options"].append({"item": name, "wins_by": {f"{d}={v}": f"{a}/{b}" for (d, v), (a, b) in
+                                                                 sorted(where.items(), key=lambda x: str(x[0]))}})
+        out[s + 1] = row
+    return out
+
+
+def spearman(a, b):
+    ra = np.argsort(np.argsort(a))
+    rb = np.argsort(np.argsort(b))
+    if len(a) < 3:
+        return float("nan")
+    return float(np.corrcoef(ra, rb)[0, 1])

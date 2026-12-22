@@ -1,0 +1,82 @@
+{
+  "_about": [
+    "Build goals for the Sim 2.0 search (tools/search2.py, run by tools/sim2_picks.py). Edit by hand.",
+    "Each goal: name, shaper, pool (the legendaries the search may use; null = all of them),",
+    "required (always in the build), forbidden (never in it), first (fixed first buys, in order),",
+    "judge (weights of the four judges, see below), live (which live guide tab to compare with), notes.",
+    "Judges, each measured against a shaper who spent the same vim on plain stats:",
+    "  duel     - Health left (share) at the end of a 1v1 with an even and a tanky enemy",
+    "  gank     - the lane gank trade (damage dealt minus Health lost, per gank, with tempo)",
+    "  kill     - how much faster the enemy dies (kill time, R as opener)",
+    "  clear_hp - the lowest Health (share) during a full jungle clear at that moment of the game",
+    "A build is judged after every legendary buy, at the time the vim curve says it is bought."
+  ],
+  "goals": {
+    "petrus_armor": {
+      "name": "Armor Bruiser",
+      "shaper": "petrus",
+      "live": {"shaper": "petrus", "tab": "armor"},
+      "required": ["Adamance", "Defiance"],
+      "forbidden": [],
+      "first": [],
+      "pool": ["Adamance", "Defiance", "Glory", "Vengeance", "Equilibrium", "Subjugation", "Hope", "Order",
+               "Preservation", "Decay", "Strife", "Prosperity", "Justice", "Ambition", "Passion",
+               "Inevitability", "Rampancy", "Faith"],
+      "judge": {"duel": 1.0, "gank": 1.0},
+      "notes": [
+        "Muzzy 2026-12-21: Adamance 'really good on petrus, but needs an HP item to help the mitigation actually have time to work ... we might want a good armor value overall'; Defiance 'a good HP item to go with the armor build'.",
+        "Muzzy: 'i don't care about clears after the first legendary ... it's just the FIRST clear that really matters' -> judged on gank + duel.",
+        "Pool = the one tools/petrus_tabs.py searched for this tab."
+      ]
+    },
+    "petrus_scaling": {
+      "name": "Scaling",
+      "shaper": "petrus",
+      "live": {"shaper": "petrus", "tab": "scaling"},
+      "required": ["Strife", "Subjugation"],
+      "forbidden": ["Glory"],
+      "first": ["Strife", "Subjugation"],
+      "pool": ["Strife", "Subjugation", "Prosperity", "Decay", "Rampancy", "Defiance", "Justice", "Faith",
+               "Vengeance", "Inevitability", "Rebirth", "Stability", "Judgement"],
+      "judge": {"duel": 1.0, "gank": 1.0},
+      "notes": [
+        "Muzzy 2026-12-21: no Glory ('I'm not near enemies long enough for it to matter').",
+        "Muzzy: 'Strife ... subjugation as the 2nd legendary item' -> Strife first, Subjugation second.",
+        "Muzzy: 'decay is solid in the scaling build as well. % damage is always considered scaling' (allowed, not required)."
+      ]
+    },
+    "petrus_burst": {
+      "name": "Burst",
+      "shaper": "petrus",
+      "live": {"shaper": "petrus", "tab": "burst"},
+      "required": ["Potency", "Judgement"],
+      "forbidden": ["Decay", "Glory"],
+      "first": [],
+      "pool": ["Potency", "Judgement", "Destruction", "Rage", "Supremacy", "Wisdom", "Divinity", "Assimilation",
+               "Conquest", "Justice", "Preservation", "Adamance", "Pain", "Hostility", "Corruption", "Dominance",
+               "Finesse", "Ruin", "Pursuit"],
+      "judge": {"kill": 1.0},
+      "notes": [
+        "Muzzy 2026-12-21: 'high dmg output on hit with my Q and items that reduce their resistances so the hit is stronger'; Potency 'is more for nuke build'.",
+        "No Decay: 'it takes 3 seconds for the dmg to come through'. No Glory: 'glory is literally a slow burn'. Judgement stays: 'yes. fits my 2'.",
+        "Judged on kill time, like tools/petrus_burst.py."
+      ]
+    },
+    "freia_onhit": {
+      "name": "On-hit sustain (example goal)",
+      "shaper": "freia",
+      "live": {"shaper": "freia", "tab": null},
+      "required": [],
+      "forbidden": [],
+      "first": [],
+      "pool": ["Ruin", "Finesse", "Fate", "Zeal", "Furor", "Insight", "Resonance", "Betrayal", "Duress",
+               "Ambition", "Voracity", "Creation"],
+      "judge": {"duel": 1.0, "clear_hp": 1.0},
+      "notes": [
+        "Muzzy 2026-12-20: 'attack speed and on-hit focused build ... sustain, not burst'; 'go fulllll onhit/haste/sustain, so that she attack crazy fast and heal through damage'.",
+        "Pool = tools/freia_pipeline.py POOL (every item gives two of: Haste, on-hit, Lifedrain/healing).",
+        "Judge = duel sustain + Health left after a clear."
+      ]
+    }
+  }
+}
