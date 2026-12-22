@@ -90,6 +90,7 @@ Cell = result, Health left share; "dies (P 30%)" = he dies with the Parasite at 
 - Wins and losses are not smooth by minute: his start Health and items jump (a back, a level), the Parasite gains 225 Health every 30 s.
 
 ## Earliest solo take, per shaper
+- **Every Desecrator solo win (all stages) is UNSURE**: it rests on attack-speed slows (Equilibrium, his W) working on the Parasite — likely, not proven (engine binary). Review run with them off: every Desecrator solo win becomes a death (stage 1 back 8-14:00, stage 2 15/20:00, stage 3 28/32:00), the 28:00 smallest safe group becomes Freia + Petrus; teams stay safe; Freia unchanged (.scratch/dawngate-parasite2-review/slow_off.txt).
 | Shaper | Fire refreshes (scripts): farm win / safe | back win / safe | Fire does NOT refresh: farm / back safe |
 |---|---|---|---|
 | Basko | never / never | never / never | 5:00 / 5:00 |
@@ -219,7 +220,7 @@ Scripts = `.scratch/dg_scripts/dis/`; fan server = `.scratch/ods/repo/gms/`.
 
 - Nobody dies in any team. Smallest safe group: **2 (Freia + Petrus) at every stage-2 minute**; dodging, Desecrator alone at 15:00 and 20:00.
 - Petrus (front) ends at 27-42% in the duo: he takes all the basics and the fire (fire peak 8-13). Freia only takes Breath and heals it back.
-- The 24:00 four/five-player takes reach it after 24:58.7 (Basko's farm run ends later), so they meet the new stage 3 at full 15000.
+- The 24:00 four/five-player takes reach it after 24:58.7 (Basko's farm run ends later), so they meet the new stage 3 at full 15000. That is the sim's "wait for the slowest member" rule, not the game: Freia + Petrus arrive at 24:54.5, and a team that started hitting then would keep stage 2 at level 20 (the stage change waits while it is in a fight). A modelling choice; step (e) should start a team fight at the first arrival.
 
 ### Stage 3 (25:00+), after a back
 **Solo, stand**: Desecrator SAFE at 28:00 (29%) and 32:00 (39%), dies at 25:00 (P 21%); Freia dies (P 25% / 19% / 3%); the rest die with P at 40-69%.
