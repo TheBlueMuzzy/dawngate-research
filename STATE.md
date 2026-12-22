@@ -1,6 +1,10 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, night): step (d) PARASITE DONE + reviewed on dev/sim2-c — NEXT: /develop Sim 2.0 step (e) (real enemy kits + first-clear decision tree), same branch, after Muzzy's OK
+## ▶ RESUME HERE (2026-12-22, night): step (d2) PARASITE STAGES 2+3 building on dev/sim2-c (helper sim2d2-builder) — then review, fix, hand-off; then step (e)
+- DECIDED (Muzzy 2026-12-22): "1. now. finish the parasite dev cycle" -> step (d2) before step (e).
+- Brief: stage 2/3 enemy (Breath, Orbs, GreaterFire, ranged basic, attack pattern, stage change waits in combat), respawn level + target choice settled from scripts/fan server, team takes (2-5 of our shapers), rewards + buffs, judge at 15/18/20/24 and 25/28/32 min, tests, STEP_D "Stages 2 and 3". If the helper died: read its commits + STEP_D, finish from there. After: independent review helper (like sim2d-review), fix, hand-off.
+
+## (earlier) step (d) PARASITE DONE + reviewed on dev/sim2-c
 - Reviewed through: 7c4077f (independent audit sim2d-review: no code bugs; numbers match the scripts line by line; old clears byte-for-byte the same). 189 tests.
 - Review fixes (c347433, 7c4077f): on the fan server the Parasite fights ONLY its attackers (objective_aggro_on_sight = 0) -> step (e) must not make ganks through centre pull it (data AGGRO_ON_SIGHT False); Hunter applies to it + Mortal Strike cuts regen/lifesteal (fan server code, settled); a "back" take now pays for recall + shop and any wait for 5:00; camp_type cleared after a take; map_vim.md + REPORT.md corrected.
 - Headline (notes/sim2/STEP_D.md): fire stacks REFRESH (script). Solo safe: Freia 6:00, Petrus 8:00 (after a back), Desecrator 8:00 (after a back); Basko + Salous never before 15:00, Viridian never safe. Without refresh everyone safe ~5-6:00 -> the fire reading decides it. Jungler's vim/min from a take ~ farming from the farm, worse after a back; team gets 5x (750-1225).
