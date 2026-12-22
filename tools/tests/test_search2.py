@@ -334,19 +334,72 @@ def test_power_spikes_hand_curve():
 
 
 def test_tie_break_prefers_fewer_flags_then_clarity():
+    # tie group = every build within TIE (0.04) of the best mean (Muzzy 2026-12-22); E is out (0.030)
     stats = {"A": {"top_share": 0.85, "mean": 0.075}, "B": {"top_share": 0.80, "mean": 0.074},
-             "C": {"top_share": 0.80, "mean": 0.074}, "D": {"top_share": 0.40, "mean": 0.074}}
+             "C": {"top_share": 0.80, "mean": 0.074}, "D": {"top_share": 0.40, "mean": 0.040},
+             "E": {"top_share": 0.10, "mean": 0.030}}
     info = {"A": {"flags": [1], "clarity": 0.9}, "B": {"flags": [], "clarity": 0.4},
-            "C": {"flags": [], "clarity": 0.6}, "D": {"flags": [], "clarity": 0.99}}
-    pick, group = s2.tie_break(stats, info, "A")
-    assert pick == "C" and group == ["C", "B", "A"]          # D is not tied (top share 40%)
+            "C": {"flags": [], "clarity": 0.6}, "D": {"flags": [], "clarity": 0.50},
+            "E": {"flags": [], "clarity": 0.99}}
+    pick, group = s2.tie_break(stats, info)
+    # C: 0 flags, clearest; D (0.50) is not within 0.05 of C's 0.60, nor is B
+    assert pick == "C" and group == ["C", "B", "D", "A"]
+    assert "clearer identity" in s2.tie_reason(stats, info, group)
     info["A"]["flags"] = []
-    assert s2.tie_break(stats, info, "A")[0] == "A"
-    # a clarity gap under the margin (0.05) does not count: the old order decides
+    assert s2.tie_break(stats, info)[0] == "A"          # clarity 0.9 now with 0 flags
+    assert "fewer" not in s2.tie_reason(stats, info, s2.tie_break(stats, info)[1])
+    # a clarity gap under the margin (0.05) does not count: top share decides
     info = {"A": {"flags": [], "clarity": 0.40}, "B": {"flags": [], "clarity": 0.43},
-            "C": {"flags": [], "clarity": 0.30}, "D": {"flags": [], "clarity": 0.99}}
-    pick, group = s2.tie_break(stats, info, "A")
-    assert pick == "A" and group == ["A", "B", "C"]
+            "C": {"flags": [], "clarity": 0.30}, "D": {"flags": [], "clarity": 0.41},
+            "E": {"flags": [], "clarity": 0.99}}
+    pick, group = s2.tie_break(stats, info)
+    assert pick == "A" and group == ["A", "B", "D", "C"]
+    assert "top share" in s2.tie_reason(stats, info, group)
+
+
+def test_weighted_top_share_and_mean():
+    T = {("A",): [1.0, 0.0], ("B",): [0.0, 0.5]}
+    st = s2.top_share_table(T, tie=0.04, weights=[3, 1])
+    assert st[("A",)]["mean"] == pytest.approx(0.75) and st[("A",)]["top_share"] == pytest.approx(0.75)
+    assert st[("B",)]["mean"] == pytest.approx(0.125) and st[("B",)]["top_share"] == pytest.approx(0.25)
+    assert st[("B",)]["worst"] == 0.0
+
+
+def test_damage_mix_file_drives_the_grid():
+    path = os.path.join(os.path.dirname(__file__), "damage_mix_placeholder.json")
+    mixes = s2.load_damage_mix(path)
+    assert [m["magic"] for m in mixes] == pytest.approx([0.3, 0.5, 0.7])
+    assert sum(m["weight"] for m in mixes) == pytest.approx(1.0)
+    grid = s2.scenarios_grid(path)
+    assert len(grid) == 27 and sum(sc["w"] for sc in grid) == pytest.approx(1.0)
+    assert s2.centre_mix(path) == pytest.approx(0.5)
+    with pytest.raises(FileNotFoundError):
+        s2.load_damage_mix(os.path.join(os.path.dirname(__file__), "no_such_mix.json"))
+
+
+def test_reach_judge_rewards_move_speed():
+    """Conquest's 5% move speed (and Haste's move speed) must earn score."""
+    setup = s2.shaper_setup("petrus")
+    ctx = {"key": "t-reach", "level": 11, "t": 900.0, "kills": 150.0, "enemy_vim": 8000.0}
+    base = dict(setup, items=[], consumables=[], kills0=150)
+    fast = dict(base, page=s2.add_stats(setup.get("page") or {}, {"MoveSpeed_pct": 5.0}))
+    r = s2.eval_job(fast, base, ctx, ("reach",), 0.05, 0.5)
+    assert r["reach"] > 0.03
+
+
+def test_item_curve_and_build_efficiency():
+    vv = {"anchors": [{}, {}], "items": {
+        "X": {"price": 1000, "stat_price": 800, "passive_price": 200,
+              "with": {"0/0": {"duel": 1100}, "1/1": {"duel": 1300}},
+              "stats_only": {"0": {"duel": 700}, "1": {"duel": 900}}},
+        "Y": {"price": 1000, "stat_price": 1000, "passive_price": 0,
+              "with": {"0/0": {"duel": 900}, "1/1": {"duel": 900}},
+              "stats_only": {"0": {"duel": 1000}, "1": {"duel": 1000}}}}}
+    cx = s2.item_curve(vv, "X", {"duel": 1})
+    assert cx["passive_worth"] == pytest.approx(400) and cx["efficiency"] == pytest.approx(1.2) and cx["verdict"] == "over"
+    cy = s2.item_curve(vv, "Y", {"duel": 1})
+    assert cy["efficiency"] == pytest.approx(0.9) and cy["verdict"] == "on"
+    assert s2.build_efficiency(vv, ["X", "Y"], {"duel": 1}) == pytest.approx(1.05)
 
 
 def test_identity_family_when_no_single_source_leads():

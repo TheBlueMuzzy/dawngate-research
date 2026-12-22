@@ -52,7 +52,7 @@ from parallel import pmap  # noqa: E402
 
 STEPS = ib.STEPS
 TIE = ib.TIE
-JUDGES = ("duel", "gank", "kill", "clear_hp")
+JUDGES = ("duel", "gank", "kill", "clear_hp", "reach")
 GOALS_PATH = os.path.join(gamedata.ROOT, "data", "goals.json")
 LEGENDARY = list(isr.LEGENDARY)
 
@@ -290,6 +290,10 @@ def _raw(setup, ctx, checks, need):
         out["gank"] = sim.best_gank(setup, ctx["level"])
     if "clear_hp" in need:
         out["clear_hp"] = _clear_hp(setup, ctx["level"], ctx["t"])
+    if "reach" in need:
+        # the walk from the last camp to the lane brush (sim.gank_approach):
+        # move speed, Haste's move speed, Outrider, grass all count
+        out["walk_s"] = sim.gank_approach(dict(setup, kills0=ctx["kills"]), ctx["level"])["walk_s"]
     return out
 
 
@@ -325,7 +329,8 @@ def eval_job(cand, ref_setup, ctx, need, dt, mix=None):
     """One setup at one moment, every judge in `need`, relative to ref_setup:
     duel = Health-share margin (ref ~ 0 at enemy_f 1), kill = ref kill time /
     kill time - 1, gank = evaluate.gank_part vs the ref's gank, clear_hp =
-    lowest Health share during a clear minus the ref's."""
+    lowest Health share during a clear minus the ref's, reach = ref walk
+    time to a fight / walk time - 1 (how much sooner it gets there)."""
     KNOBS["dt"] = dt
     KNOBS["enemy_magic_share"] = mix
     need = tuple(need)
@@ -340,6 +345,8 @@ def eval_job(cand, ref_setup, ctx, need, dt, mix=None):
         out["gank"] = ev.gank_part(c["gank"], r["gank_ref"])
     if "clear_hp" in need:
         out["clear_hp"] = c["clear_hp"] - r["clear_hp"]
+    if "reach" in need:
+        out["reach"] = r["walk_s"] / max(1e-6, c["walk_s"]) - 1.0
     return out
 
 
@@ -400,7 +407,7 @@ def converter(ladder, lad):
 
 
 STAT_STEPS = {"Power": 1000, "Haste": 1000, "Mastery": 1000, "Penetration": 1000, "Health": 1000,
-              "Armor": 1000, "MagicResist": 1000, "Lifedrain_pct": 1000}   # vim of each stat added
+              "Armor": 1000, "MagicResist": 1000, "Lifedrain_pct": 1000, "MoveSpeed_pct": 1000}   # vim of each stat added
 
 
 def anchor_setup(setup, j, extra_vim, items=(), bought_i=None, more=None):
@@ -456,7 +463,7 @@ def vim_values(sh, setup=None, steps=STEPS, log=print):
     for (kind, j, i, n, x), s in zip(variants, jobs):
         ref = ctx_setup(j, 2850.0)
         for dt in steps:
-            args.append((s, ref, _anchor_ctx(sh, j), JUDGES, dt, None))
+            args.append((s, ref, _anchor_ctx(sh, j), JUDGES, dt, centre_mix()))
     log(f"  vim values {sh}: {len(variants)} variants x {len(steps)} steps = {len(args)} sims")
     res = pmap(eval_job, args)
     n = len(steps)
@@ -510,7 +517,7 @@ def pair_values(sh, names, vv, setup=None, steps=STEPS, log=print):
             s = anchor_setup(setup, j, 0.0, items=[a, b], bought_i=j)
             index.append((j, a, b))
             for dt in steps:
-                args.append((s, ref, _anchor_ctx(sh, j), JUDGES, dt, None))
+                args.append((s, ref, _anchor_ctx(sh, j), JUDGES, dt, centre_mix()))
     log(f"  pair values {sh}: {len(todo)} pairs x {A} anchors x {len(steps)} steps = {len(args)} sims")
     res = pmap(eval_job, args)
     to_vim, _ = converter(vv["ladder"], vv["ladder_values"])
@@ -680,7 +687,7 @@ def build_jobs(setup, order, curves, goal_key, need, scen, steps):
 def judge_builds(goal, setup, curves, orders, scenarios=None, steps=STEPS, goal_key="g"):
     """Full sim: each order in each scenario -> power-over-time score.
     Returns rows {order, scores: [per scenario], comps (centre), per_buy}."""
-    scenarios = scenarios or [{"mix": None, "enemy": 1.0, "timing": 1.0}]
+    scenarios = scenarios or [{"mix": centre_mix(), "enemy": 1.0, "timing": 1.0}]
     need = tuple(k for k, w in goal["judge"].items() if w)
     all_jobs, index = [], []
     for o in orders:
@@ -712,21 +719,57 @@ def judge_builds(goal, setup, curves, orders, scenarios=None, steps=STEPS, goal_
 
 
 # ------------------------------------------------------------ 4. robustness grid
-def scenarios_grid():
+def load_damage_mix(path=None):
+    """The enemy damage mixes the grid plays: data/damage_mix.json (knobs
+    sim2_damage_mix_file), {"mixes": [{physical_share, weight, label}]}.
+    Never hard-coded here. Returns [{magic, weight (sums to 1), label}]."""
+    path = path or os.path.join(gamedata.ROOT, KNOBS["sim2_damage_mix_file"])
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"{path} is missing: the grid's damage mixes come from it (see notes/sim2/damage_mix.md)")
+    with open(path, encoding="utf-8") as f:
+        mixes = json.load(f)["mixes"]
+    tot = sum(float(m["weight"]) for m in mixes)
+    return [{"magic": round(1.0 - float(m["physical_share"]), 6), "weight": float(m["weight"]) / tot,
+             "label": m.get("label", "")} for m in mixes]
+
+
+def scenarios_grid(mix_path=None):
+    """mix (from the damage-mix file, with its weight) x enemy x timing; each
+    scenario's weight = its mix's weight / (enemy x timing count)."""
     g = KNOBS["sim2_grid"]
-    return [{"mix": m, "enemy": e, "timing": t} for m in g["mix"] for e in g["enemy"] for t in g["timing"]]
+    mixes = load_damage_mix(mix_path)
+    n = len(g["enemy"]) * len(g["timing"])
+    return [{"mix": m["magic"], "enemy": e, "timing": t, "w": m["weight"] / n, "label": m["label"]}
+            for m in mixes for e in g["enemy"] for t in g["timing"]]
 
 
-def top_share_table(table, tie=TIE):
+def centre_mix(mix_path=None):
+    """The centre game's magic share: the weighted mean of the file's mixes."""
+    return round(sum(m["magic"] * m["weight"] for m in load_damage_mix(mix_path)), 4)
+
+
+def scen_weights(scen_list):
+    """Normalised weights of a scenario list (each scenario's "w", else equal)."""
+    w = np.array([float(sc.get("w", 1.0)) for sc in scen_list])
+    return w / w.sum()
+
+
+def top_share_table(table, tie=TIE, weights=None):
     """table: {build: [score per scenario]} -> {build: {mean, worst, top_share}}.
-    top share = share of scenarios where the build is within `tie` of that
-    scenario's best."""
+    top share = (weighted) share of scenarios where the build is within `tie`
+    of that scenario's best; mean is weighted the same way (weights = the
+    scenarios' weights, e.g. the damage-mix file's; None = equal)."""
     keys = list(table)
     M = np.array([table[k] for k in keys], dtype=float)       # (builds, scenarios)
+    w = np.ones(M.shape[1]) / M.shape[1] if weights is None else np.asarray(weights, dtype=float) / np.sum(weights)
     best = M.max(axis=0)
     top = M >= best - tie - 1e-12
-    return {k: {"mean": float(M[i].mean()), "worst": float(M[i].min()), "top_share": float(top[i].mean())}
+    return {k: {"mean": float(M[i] @ w), "worst": float(M[i].min()), "top_share": float(top[i] @ w)}
             for i, k in enumerate(keys)}
+
+
+def best_mean(stats):
+    return max(stats, key=lambda k: (stats[k]["mean"], stats[k]["top_share"]))
 
 
 def robust_pick(stats):
@@ -735,6 +778,7 @@ def robust_pick(stats):
 
 
 def slot_confidence(table, scen_list, core, slots=(3, 4, 5), share_needed=None, tie=TIE):
+    # shares are weighted by the scenarios' "w" (the damage-mix file's weights)
     """For builds sharing `core` (their first 3 items): per slot, how often
     each item sits in that slot of a build in the scenario's top group
     (within `tie` of the group's best), "share". Confident = one item tops
@@ -750,15 +794,19 @@ def slot_confidence(table, scen_list, core, slots=(3, 4, 5), share_needed=None, 
     best = M.max(axis=0)
     top = M >= best - tie - 1e-12            # (builds, scenarios): in the scenario's top group
     nsc = M.shape[1]
+    wsc = scen_weights(scen_list) if scen_list and len(scen_list) == nsc else np.ones(nsc) / nsc
     for s in slots:
         # tops[c] = the items that sit in slot s of some top-group build in scenario c
         tops = [{group[b][s] for b in range(len(group)) if top[b, c]} for c in range(nsc)]
-        in_top = collections.Counter(n for t in tops for n in t)
+        in_top = collections.Counter()
+        for c, t in enumerate(tops):
+            for n in t:
+                in_top[n] += wsc[c]
         ranked = in_top.most_common()
         first = ranked[0]
-        share = first[1] / nsc
-        also = [n for n, v in ranked[1:] if v / nsc >= share_needed]
-        row = {"wins": {k: v / nsc for k, v in ranked}, "item": first[0], "share": share,
+        share = first[1]
+        also = [n for n, v in ranked[1:] if v >= share_needed]
+        row = {"wins": {k: v for k, v in ranked}, "item": first[0], "share": share,
                "confident": share >= share_needed and not also, "equal": also}
         if not row["confident"]:
             row["options"] = []
@@ -766,6 +814,8 @@ def slot_confidence(table, scen_list, core, slots=(3, 4, 5), share_needed=None, 
                 where = collections.defaultdict(lambda: [0, 0])
                 for c in range(nsc):
                     for dim, val in scen_list[c].items():
+                        if dim in ("w", "label"):
+                            continue
                         where[(dim, val)][1] += 1
                         if name in tops[c]:
                             where[(dim, val)][0] += 1
@@ -775,8 +825,9 @@ def slot_confidence(table, scen_list, core, slots=(3, 4, 5), share_needed=None, 
     # order-free view: how often each item is in slots 4-6 of a top build
     late = collections.Counter()
     for c in range(nsc):
-        late.update({n for b in range(len(group)) if top[b, c] for n in group[b][slots[0]:]})
-    out["late_items"] = {n: v / nsc for n, v in late.most_common()}
+        for n in {n for b in range(len(group)) if top[b, c] for n in group[b][slots[0]:]}:
+            late[n] += wsc[c]
+    out["late_items"] = {n: v for n, v in late.most_common()}
     return out
 
 
@@ -944,21 +995,22 @@ def power_spikes(per_buy, field, n=2):
     return sorted(up, key=lambda j: j["t"]), peak
 
 
-def tie_break(stats, info, pick, tie=TIE):
-    """Among builds tied with the robust pick (top share within
-    sim2_tiebreak_share of it AND mean within `tie`): fewest gap flags
-    first, then the clearer identity (bigger share from one damage source;
-    only a gap over sim2_clarity_margin counts), then the old order (top
-    share, mean). info[build] = {"flags": [...],
-    "clarity": x}. Returns (pick, the tied group in the new order)."""
-    p = stats[pick]
-    group = [b for b in stats if b in info
-             and stats[b]["top_share"] >= p["top_share"] - KNOBS["sim2_tiebreak_share"] - 1e-9
-             and stats[b]["mean"] >= p["mean"] - tie - 1e-12]
-    if pick not in group:
-        group.append(pick)
+def tie_group(stats, tie=TIE):
+    """Every build whose (weighted) mean is within `tie` of the best mean:
+    Muzzy's "equally good"."""
+    top = max(v["mean"] for v in stats.values())
+    return [b for b in stats if stats[b]["mean"] >= top - tie - 1e-12]
+
+
+def tie_break(stats, info, pick=None, tie=TIE):
+    """The pick from the tie group (tie_group: within `tie` of the best mean):
+    fewest gap flags first, then the clearer identity (bigger share of damage
+    from one source; only a gap over sim2_clarity_margin counts), then top
+    share, then mean. info[build] = {"flags": [...], "clarity": x}. `pick`
+    is ignored (kept for old callers). Returns (pick, the group in order)."""
+    group = [b for b in tie_group(stats, tie) if b in info] or tie_group(stats, tie)
     # clarity only counts when it is clearly bigger: within sim2_clarity_margin
-    # of the clearest build with as few flags, the old order decides
+    # of the clearest build with as few flags, top share and mean decide
     nflags = {b: len(info.get(b, {}).get("flags", [])) for b in group}
     best_c = {n: max(info.get(b, {}).get("clarity", 0.0) for b in group if nflags[b] == n) for n in set(nflags.values())}
     margin = KNOBS["sim2_clarity_margin"]
@@ -971,12 +1023,35 @@ def tie_break(stats, info, pick, tie=TIE):
     return group[0], group
 
 
-def detail_job(cand, ref_setup, ctx, dt):
+def tie_reason(stats, info, group):
+    """Why the tie-break put group[0] first, in plain words."""
+    p = group[0]
+    if len(group) == 1:
+        return "it is the only build within the tie of the best mean"
+    rest = group[1:]
+    fp = len(info.get(p, {}).get("flags", []))
+    fr = min(len(info.get(b, {}).get("flags", [])) for b in rest)
+    ip = info.get(p, {})
+    if fp < fr:
+        return f"fewer gap flags ({fp} vs {fr}+ for the others)"
+    margin = KNOBS["sim2_clarity_margin"]
+    same_f = [b for b in rest if len(info.get(b, {}).get("flags", [])) == fp]
+    cmax = max([info.get(b, {}).get("clarity", 0.0) for b in same_f], default=0.0)
+    if same_f and ip.get("clarity", 0.0) > cmax + margin:
+        return (f"clearer identity: '{ip.get('identity', '?')}', {ip.get('clarity', 0):.0%} of its damage from one "
+                f"source vs at most {cmax:.0%} for the others")
+    if stats[p]["top_share"] > max(stats[b]["top_share"] for b in same_f or rest) + 1e-9:
+        return (f"as clear as the others ('{ip.get('identity', '?')}'), and the highest top share "
+                f"({stats[p]['top_share']:.0%})")
+    return f"as clear as the others and as often on top; the highest mean ({stats[p]['mean']:+.3f})"
+
+
+def detail_job(cand, ref_setup, ctx, dt, mix=None):
     """One centre look at a build at one moment: damage sources, body and
     tempo vs the ref, sustained damage on the tanky check (Health x2, a
     stand-in for long single-target fights like the Parasite)."""
     KNOBS["dt"] = dt
-    KNOBS["enemy_magic_share"] = None
+    KNOBS["enemy_magic_share"] = mix
     checks, _ = _ref(ref_setup, ctx, ("duel",))
     pol = "opener" if ctx["level"] >= 6 else None
     out = {}
@@ -992,3 +1067,30 @@ def detail_job(cand, ref_setup, ctx, dt):
                      "stats": {k: round(getattr(st, k), 2) for k in ("max_hp", "armor", "mr", "power", "haste",
                                                                       "mastery", "attack_interval")}}
     return out
+
+
+# ------------------------------------------------------------ 6. the vim curve (Sim 2.0 b, 2026-12-22)
+def item_curve(vv, name, weights):
+    """Is the item under, on or over the curve for this shaper and goal?
+    Worth = its stats at the shop's vim rates (knobs stat_vim) + its
+    passive's measured worth (item with its passive minus its stats alone,
+    in vim, judges weighted as the goal does, mean over the anchors), vs its
+    price. Over = worth > price x (1 + sim2_curve_band), under < (1 - band)."""
+    d = vv["items"][name]
+    ws = {k: w for k, w in weights.items() if w}
+    A = len(vv["anchors"])
+    passive = [_weighted(d["with"][f"{j}/{j}"], ws) - _weighted(d["stats_only"][str(j)], ws) for j in range(A)]
+    whole = [_weighted(d["with"][f"{j}/{j}"], ws) for j in range(A)]
+    pw = float(np.mean(passive))
+    eff = (d["stat_price"] + pw) / d["price"]
+    band = KNOBS["sim2_curve_band"]
+    verdict = "over" if eff > 1 + band else "under" if eff < 1 - band else "on"
+    return {"item": name, "price": d["price"], "stat_price": d["stat_price"], "passive_price": d["passive_price"],
+            "passive_worth": round(pw, 1), "passive_by_anchor": [round(x, 1) for x in passive],
+            "whole_measured": round(float(np.mean(whole)), 1), "efficiency": round(eff, 3), "verdict": verdict}
+
+
+def build_efficiency(vv, build, weights):
+    """The build's worth (stats at vim rates + measured passives) / its price."""
+    cs = [item_curve(vv, n, weights) for n in build]
+    return round(sum(c["stat_price"] + c["passive_worth"] for c in cs) / sum(c["price"] for c in cs), 3)

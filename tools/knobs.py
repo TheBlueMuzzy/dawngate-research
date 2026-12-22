@@ -476,10 +476,11 @@ KNOBS = {
     # Stage 1: above this many item sets, only the best sets by an
     # order-free estimate get their buy orders tried.
     "sim2_stage1_max_sets": 20000,
-    # Robustness grid on the finalists. mix = enemy magic share; enemy =
-    # enemy vim x (behind / even / ahead); timing = our vim curve x (buys
-    # land later / on time / earlier). Plus the time steps (STEPS).
-    "sim2_grid": {"mix": [0.3, 0.5, 0.7], "enemy": [0.85, 1.0, 1.15], "timing": [0.85, 1.0, 1.15]},
+    # Robustness grid on the finalists: enemy damage mix (from
+    # sim2_damage_mix_file, weighted) x enemy = enemy vim x (behind / even /
+    # ahead) x timing = our vim curve x (buys land later / on time /
+    # earlier). Plus the time steps (STEPS).
+    "sim2_grid": {"enemy": [0.85, 1.0, 1.15], "timing": [0.85, 1.0, 1.15]},
     "sim2_finalists": 10,
     # A slot 4-6 item is "confident" when it wins this share of scenarios.
     "sim2_confident_share": 0.7,
@@ -511,6 +512,15 @@ KNOBS = {
     "sim2_other_model_n": 15,
     # Gap-flag field: the finalists + this many stage-2 builds spread over its ranking.
     "sim2_field_extra": 30,
+    # The vim curve: an item is "on" it when (stats at vim rates + measured
+    # passive worth) / price is within this band of 1; above = over, below = under.
+    "sim2_curve_band": 0.1,
+    # The grid's enemy damage mixes and their weights (Muzzy's matches): this file,
+    # written by the damage-mix research (notes/sim2/damage_mix.md). Never hard-coded.
+    "sim2_damage_mix_file": "data/damage_mix.json",
+    # Item studies (goal "study" + Glory when the pool has it): this many best
+    # stage-2 builds with the item, and without it, join the grid.
+    "sim2_study_n": 4,
 }
 
 

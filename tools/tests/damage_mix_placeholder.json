@@ -1,0 +1,8 @@
+{
+  "_about": "PLACEHOLDER for tests only (the old grid's 70/30, 50/50, 30/70, equal weights). The real file is data/damage_mix.json, written by the damage-mix research.",
+  "mixes": [
+    {"physical_share": 0.7, "weight": 1, "label": "placeholder 70/30"},
+    {"physical_share": 0.5, "weight": 1, "label": "placeholder 50/50"},
+    {"physical_share": 0.3, "weight": 1, "label": "placeholder 30/70"}
+  ]
+}
