@@ -270,11 +270,18 @@ class Fight:
             self.eng.take_magic(raw, self.jungler_stats())
 
     def phys(self, raw):
-        """Physical ability damage (not a basic: no on-basic item effects)."""
+        """Physical ability damage (not a basic: no on-basic item effects).
+        The same "all damage" cuts as Engine.take_magic / take_hit: Power
+        Lock on the enemy (-10% of all it deals) and Avatar (Hope, -10%)."""
         if raw <= 0:
             return
         st = self.jungler_stats()
-        self.eng.take_damage(raw * 100.0 / (100.0 + max(0.0, st.armor)), st)
+        dmg = raw * 100.0 / (100.0 + max(0.0, st.armor))
+        if self.tgt.stacks("power_lock", self.t):
+            dmg *= 0.9
+        if self.eng.avatar_until > self.t:
+            dmg *= 0.9
+        self.eng.take_damage(dmg, st)
 
     def basic(self, enemy):
         """A basic attack: the engine's own enemy-hit path (Armor, Toughness,
@@ -414,6 +421,12 @@ class KitEnemy(sim.Enemy):
     def has(self, slot, t):
         return self.ranks[slot] > 0 and t >= self.ready[slot]
 
+    def power_now(self, t):
+        """Power for its abilities now: -10 while Subdue, Power Down or
+        Power Lock is on it (the same cut Engine.take_hit makes on a basic)."""
+        cut = 10 if self.stacks("power_down", t) or self.stacks("subdue", t) or self.stacks("power_lock", t) else 0
+        return max(0.0, self.ability_power - cut)
+
     def cast(self, slot, cd, t):
         self.ready[slot] = t + cd
         self.lock_until = t + KNOBS["enemy_cast_time_s"]
@@ -540,7 +553,7 @@ class Vex(KitEnemy):
         return {"Q": VEX["Q_RANGE"], "E": VEX["E_RANGE"]}.get(slot, 0.0)
 
     def use(self, slot, f):
-        t, r, P = f.t, self.rank(slot), self.ability_power
+        t, r, P = f.t, self.rank(slot), self.power_now(f.t)
         if slot == "Q":
             self.cast("Q", cd_at(VEX["Q_CD"], r), t)
             if self.landed(f):
@@ -582,7 +595,7 @@ class Vex(KitEnemy):
         passive_on = t >= self.ready["W"]          # the passive is off while W is on cooldown
         if active or (passive_on and self.basics_done % 3 == 0):
             mx = f.eng.stats().max_hp
-            self.deal(f, (VEX["W_PCT"][r - 1] + VEX["W_PCT_PER_POWER"] * self.ability_power) * mx, "magic")
+            self.deal(f, (VEX["W_PCT"][r - 1] + VEX["W_PCT_PER_POWER"] * self.power_now(t)) * mx, "magic")
 
 
 class Amarynth(KitEnemy):
@@ -622,7 +635,7 @@ class Amarynth(KitEnemy):
         self.casts.append((round(t, 3), "W dash"))
 
     def use(self, slot, f):
-        t, r, P = f.t, self.rank(slot), self.ability_power
+        t, r, P = f.t, self.rank(slot), self.power_now(f.t)
         if slot == "E":
             self.cast("E", cd_at(AMA["E_CD"], r), t)
             if self.landed(f):
@@ -684,7 +697,7 @@ class Desecrator(KitEnemy):
         return super().has(slot, t)
 
     def use(self, slot, f):
-        t, r, P = f.t, self.rank(slot), self.ability_power
+        t, r, P = f.t, self.rank(slot), self.power_now(f.t)
         if slot == "Q":
             self.cast("Q", cd_at(ds.Q_CD, r), t)
             if self.landed(f):
@@ -726,7 +739,7 @@ class Desecrator(KitEnemy):
         t = f.t
         if t >= self.passive_ready:
             self.passive_ready = t + ds.P_TARGET_CD
-            self.deal(f, ds.passive_damage(self.lvl, self.ability_power, shaper=True), "magic")
+            self.deal(f, ds.passive_damage(self.lvl, self.power_now(t), shaper=True), "magic")
             f.silence(ds.P_SILENCE)
 
 
@@ -752,7 +765,7 @@ class Zeri(KitEnemy):
         return {"Q": ZERI["Q_RANGE"], "E": ZERI["E_RANGE"]}.get(slot, 0.0)
 
     def use(self, slot, f):
-        t, r, P = f.t, self.rank(slot), self.ability_power
+        t, r, P = f.t, self.rank(slot), self.power_now(f.t)
         if slot == "Q":
             self.cast("Q", cd_at(ZERI["Q_CD"], r), t)
             if self.landed(f):
@@ -775,7 +788,7 @@ class Zeri(KitEnemy):
         self.ready["R"] = t + cd_at(ZERI["R_CD"], r)
         self.lock_until = t + KNOBS["enemy_cast_time_s"]
         self.casts.append((round(t, 3), "R"))
-        bonus = ZERI["R_HP"][r - 1] + ZERI["R_RATIO"] * self.ability_power
+        bonus = ZERI["R_HP"][r - 1] + ZERI["R_RATIO"] * self.power_now(t)
         self.hp += bonus
         self.max_hp += bonus
         self.r_hp, self.r_until = bonus, t + ZERI["R_S"]
@@ -833,7 +846,7 @@ class Freia(KitEnemy):
             self.sprint_pct, self.sprint_until = FRE["SPRINT"], self.dash_until + FRE["SPRINT_S"]
 
     def use(self, slot, f):
-        t, r, P = f.t, self.rank(slot), self.ability_power
+        t, r, P = f.t, self.rank(slot), self.power_now(f.t)
         if slot == "Q":
             self.cast("Q", fr.cd_value(fr.Q_CD, r), t)
             total = fr.bleed_total(r, P)

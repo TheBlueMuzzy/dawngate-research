@@ -280,3 +280,49 @@ def test_enemy_root_stops_every_junglers_gap_closer():
         f.root(1.0)
         _rooted_steps(eng, f, 0.95)
         assert eng.gap == gap, sh
+
+
+def _phys_taken(setup_fx):
+    """Damage a 200 physical kit hit does, and what it would be after his
+    Armor alone (Avatar also raises his Armor, so take it at the hit)."""
+    eng, tgt, f = _fight_as("basko", level=6, enemy="Vex", gap=100.0)
+    setup_fx(eng, tgt)
+    hp = eng.hp
+    armor_only = 200.0 * 100.0 / (100.0 + f.jungler_stats().armor)
+    f.phys(200.0)
+    return hp - eng.hp, armor_only
+
+
+def test_physical_ability_damage_gets_the_all_damage_cuts():
+    """Fix 3: Avatar (Hope) and Power Lock cut a kit's physical ability
+    damage by 10% each, as they do magic and basics."""
+    plain, plain_armor = _phys_taken(lambda e, t: None)
+    avatar, avatar_armor = _phys_taken(lambda e, t: setattr(e, "avatar_until", e.t + 3))
+    lock, lock_armor = _phys_taken(lambda e, t: t.debuff.__setitem__("power_lock", (1, e.t + 3)))
+    assert plain > 0 and abs(plain - plain_armor) < 1e-9
+    assert abs(avatar - 0.9 * avatar_armor) < 1e-9
+    assert abs(lock - 0.9 * lock_armor) < 1e-9
+
+
+def test_power_debuffs_cut_kit_ability_power():
+    """Fix 3: Subdue / Power Down / Power Lock take 10 Power off its
+    abilities, as they do off its basics."""
+    v = ek.make_enemy("Vex", 6, items={"Power": 50.0})
+    assert v.power_now(0.0) == 50.0
+    for name in ("subdue", "power_down", "power_lock"):
+        v.debuff = {name: (1, 5.0)}
+        assert v.power_now(1.0) == 40.0
+        assert v.power_now(6.0) == 50.0           # worn off
+
+
+def test_power_debuff_lowers_a_kit_hit():
+    """Fix 3: the same Vex Q does less with Subdue on Vex."""
+    def q_dmg(debuffed):
+        eng, tgt, f = _fight_as("basko", level=6, enemy="Vex", gap=100.0)
+        tgt.ability_power = 50.0
+        if debuffed:
+            tgt.debuff["subdue"] = (1, eng.t + 3)
+        hp = eng.hp
+        tgt.use("Q", f)
+        return hp - eng.hp
+    assert q_dmg(True) < q_dmg(False)
