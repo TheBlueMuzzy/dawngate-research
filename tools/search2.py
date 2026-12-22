@@ -279,8 +279,51 @@ def _clear_hp(setup, level, t):
     return best
 
 
+def weave_modes(setup):
+    """The weave modes to try (knob weave_modes; None = just petrus_weave).
+    'aftermath' is the same play as 'off' without Conquest's passive, so it
+    is skipped then (no duplicate runs)."""
+    modes = KNOBS.get("weave_modes")
+    if not modes or setup.get("shaper") != "petrus":
+        return [KNOBS.get("petrus_weave", "off")]
+    has_am = any(p.get("name") == "Aftermath" for n in setup.get("items", []) for p in itm.item(n).get("passives", []))
+    return [m for m in modes if m != "aftermath" or has_am]
+
+
 def _raw(setup, ctx, checks, need):
-    """Raw judge numbers for one setup at one moment."""
+    """Raw judge numbers for one setup at one moment. With several weave
+    modes (knob weave_modes) each judge keeps its best mode: the player
+    picks the better play, like R as opener or finisher."""
+    modes = weave_modes(setup)
+    if len(modes) > 1:
+        old = KNOBS.get("petrus_weave", "off")
+        runs = []
+        try:
+            for m in modes:
+                KNOBS["petrus_weave"] = m
+                runs.append(_raw_one(setup, ctx, checks, need))
+        finally:
+            KNOBS["petrus_weave"] = old
+        out = {}
+        for k in runs[0]:
+            vals = [r[k] for r in runs]
+            if k == "gank":
+                out[k] = max(vals, key=lambda g: g["net"])
+            elif k in ("ttk", "walk_s"):
+                out[k] = min(vals)
+            else:
+                out[k] = max(vals)
+        return out
+    old = KNOBS.get("petrus_weave", "off")
+    KNOBS["petrus_weave"] = modes[0]
+    try:
+        return _raw_one(setup, ctx, checks, need)
+    finally:
+        KNOBS["petrus_weave"] = old
+
+
+def _raw_one(setup, ctx, checks, need):
+    """Raw judge numbers for one setup at one moment, one way of playing."""
     out = {}
     if "duel" in need:
         out["duel"] = float(np.mean([lg.duel(setup, c, KNOBS["dt"])["margin"] for c in checks]))
@@ -305,6 +348,7 @@ def _ref(ref_setup, ctx, need):
     key = (ctx["key"], ctx["level"], round(ctx["t"]), round(ctx["kills"]), round(ctx["enemy_vim"]),
            ctx.get("enemy_f", 1.0), KNOBS.get("enemy_magic_share"), KNOBS["dt"], tuple(sorted(need)),
            KNOBS.get("haste_model"), KNOBS.get("haste_cut_cap"), KNOBS.get("rage_pierce_creatures"),
+           KNOBS.get("petrus_weave"), tuple(KNOBS.get("weave_modes") or ()),
            tuple(sorted((ref_setup.get("page") or {}).items())))
     if key in _REF:
         return _REF[key]

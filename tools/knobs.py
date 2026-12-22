@@ -336,6 +336,19 @@ KNOBS = {
     # Can he basic-attack while spinning? The data doesn't say; spins of this
     # kind usually replace attacks. False = no attacks during the spin.
     "petrus_e_can_attack": False,
+    # Basic-attack weave vs a shaper (burst check 2026-12-22). The old play is
+    # abilities first: R > W > Q > E spin, and a basic only when all four are
+    # down; in a burst kill the target dies in the spin before ANY basic, so
+    # on-hit items (Conquest's Aftermath + Precision) never fired.
+    #   "off"       - the old ability-first order
+    #   "aftermath" - land a basic first whenever Conquest's Aftermath is armed
+    #   "always"    - land a basic first whenever the basic is ready
+    # A weave costs the basic's wind-up (game files: ability_Artificer_Basic
+    # timeToHit 0.23). sim2 judges try every mode in "weave_modes" and keep
+    # the best per judge (like R opener / finisher); None = just petrus_weave.
+    "petrus_weave": "off",
+    "petrus_basic_windup_s": 0.23,
+    "weave_modes": None,
     # E waits for W: if W comes ready within this many seconds he attacks and
     # casts W first, because the spin would block it (sim.PetrusEngine.
     # spin_now says why W and not Q). 3.0 = the spin's length: a spin never

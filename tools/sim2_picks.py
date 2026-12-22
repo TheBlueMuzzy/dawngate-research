@@ -917,7 +917,15 @@ def main(argv):
         json.dump(vv, open(VV_PATH, "w", encoding="utf-8", newline=""), indent=1)
 
     for k in keys:
-        allres[k] = run_goal(k, goals[k], vv["shapers"], save_vv)
+        # a goal may set knobs for its own run (e.g. Burst: weave_modes)
+        gk = goals[k].get("knobs") or {}
+        old = {n: KNOBS.get(n) for n in gk}
+        KNOBS.update(gk)
+        try:
+            allres[k] = run_goal(k, goals[k], vv["shapers"], save_vv)
+        finally:
+            KNOBS.update(old)
+        allres[k]["knobs"] = gk
         json.dump({"note": __doc__.strip(), "goals": allres}, open(PICKS_PATH, "w", encoding="utf-8", newline=""),
                   indent=1, default=str)
         write_picks_md(allres)

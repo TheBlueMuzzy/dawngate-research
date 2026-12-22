@@ -1209,6 +1209,15 @@ class PetrusEngine(Engine):
                 self.basic_attack(tgt, st)
                 return True
             return False
+        weave = KNOBS.get("petrus_weave", "off")
+        armed = self.fx.get("aftermath") and getattr(self, "aftermath_until", -1.0) >= t
+        if (tgt.is_shaper and can_attack and t >= self.attack_ready
+                and ((weave == "aftermath" and armed) or weave == "always")):
+            # weave (knob petrus_weave): land the basic before the next
+            # ability (burst check 2026-12-22), paying the basic's wind-up
+            self.basic_attack(tgt, st)
+            self.cast_lock = t + KNOBS["petrus_basic_windup_s"]
+            return True
         if canW:
             self.cast_W(st)
             return True
