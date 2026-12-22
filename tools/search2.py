@@ -367,8 +367,52 @@ def monotone(ys):
     return np.array(out)
 
 
-STAT_STEPS ={"Power": 1000, "Haste": 1000, "Mastery": 1000, "Penetration": 1000, "Health": 1000,
+def converter(ladder, lad):
+    """judge number -> vim, per anchor j and judge k, from the ladder values
+    lad[j][k] (j an int or its str). Each ladder is made monotone
+    (pool-adjacent-violators: more stats never score lower) and read
+    piecewise-linearly; past its ends with the straight-line slope of the
+    whole ladder. A judge whose ladder spans under LADDER_MIN_RANGE does not
+    move with stats at that moment (e.g. the clear after 15:00: he never
+    drops low) -> None. Returns (to_vim(j, k, y), slope[j][k])."""
+    xs = np.array(ladder, dtype=float)
+    js = [int(j) for j in lad]
+    get = {int(j): v for j, v in lad.items()}
+    mono = {(j, k): monotone(get[j][k]) for j in js for k in JUDGES}
+    slope = {j: {k: float(np.polyfit(xs, np.array(get[j][k]), 1)[0]) for k in JUDGES} for j in js}
+
+    def to_vim(j, k, y):
+        j = int(j)
+        ys = mono[(j, k)]
+        if ys[-1] - ys[0] < LADDER_MIN_RANGE or slope[j][k] <= 1e-9:
+            return None
+        if y <= ys[0]:
+            return float(xs[0] + (y - ys[0]) / slope[j][k])
+        if y >= ys[-1]:
+            return float(xs[-1] + (y - ys[-1]) / slope[j][k])
+        idx = int(np.searchsorted(ys, y, side="left"))
+        x0, x1, y0, y1 = xs[idx - 1], xs[idx], ys[idx - 1], ys[idx]
+        return float(x0 + (y - y0) / (y1 - y0) * (x1 - x0)) if y1 > y0 else float(x0)
+    return to_vim, slope
+
+
+STAT_STEPS = {"Power": 1000, "Haste": 1000, "Mastery": 1000, "Penetration": 1000, "Health": 1000,
               "Armor": 1000, "MagicResist": 1000, "Lifedrain_pct": 1000}   # vim of each stat added
+
+
+def anchor_setup(setup, j, extra_vim, items=(), bought_i=None, more=None):
+    """The setup at anchor j: the anchor's other items as bundle (+ extra_vim
+    of bundle) on the page, plus `items` (bought at anchor bought_i) and
+    `more` raw stats."""
+    a = KNOBS["sim2_anchors"][j]
+    s = dict(setup, items=list(items), consumables=[], kills0=a["kills"],
+             page=add_stats(add_stats(setup.get("page") or {}, bundle(a["other_vim"] + extra_vim)), more or {}))
+    if items and bought_i is not None:
+        b = KNOBS["sim2_anchors"][bought_i]
+        s["bought_at"] = {n: float(b["t"]) for n in items}
+        s["soul_kills0"] = float(b["kills"])
+        s["soul_master_kills0"] = float(b["kills"])
+    return s
 
 
 def _anchor_ctx(sh, j):
@@ -384,19 +428,10 @@ def vim_values(sh, setup=None, steps=STEPS, log=print):
     setup = dict(setup or shaper_setup(sh))
     anchors = KNOBS["sim2_anchors"]
     ladder = KNOBS["sim2_bundle_ladder"]
-    page = setup.get("page") or {}
     variants = []      # (kind, anchor j, bought anchor i, item/stat, x)
 
     def ctx_setup(j, extra_vim, items=(), bought_i=None, more=None):
-        a = anchors[j]
-        s = dict(setup, items=list(items), consumables=[], kills0=a["kills"],
-                 page=add_stats(add_stats(page, bundle(a["other_vim"] + extra_vim)), more or {}))
-        if items and bought_i is not None:
-            b = anchors[bought_i]
-            s["bought_at"] = {n: float(b["t"]) for n in items}
-            s["soul_kills0"] = float(b["kills"])
-            s["soul_master_kills0"] = float(b["kills"])
-        return s
+        return anchor_setup(setup, j, extra_vim, items, bought_i, more)
 
     jobs = []
     for j in range(len(anchors)):
@@ -431,26 +466,7 @@ def vim_values(sh, setup=None, steps=STEPS, log=print):
             for k in JUDGES:
                 lad[j][k].append(v[k])
 
-    # Each judge's ladder is made monotone (pool-adjacent-violators: more
-    # stats never score lower) and read piecewise-linearly; past its ends
-    # with the straight-line slope of the whole ladder. A judge whose ladder
-    # spans under LADDER_MIN_RANGE does not move with stats at that moment
-    # (e.g. the clear after 15:00: he never drops low) -> None.
-    xs = np.array(ladder, dtype=float)
-    mono = {(j, k): monotone(lad[j][k]) for j in range(len(anchors)) for k in JUDGES}
-    slope = {j: {k: float(np.polyfit(xs, np.array(lad[j][k]), 1)[0]) for k in JUDGES} for j in range(len(anchors))}
-
-    def to_vim(j, k, y):
-        ys = mono[(j, k)]
-        if ys[-1] - ys[0] < LADDER_MIN_RANGE or slope[j][k] <= 1e-9:
-            return None
-        if y <= ys[0]:
-            return float(xs[0] + (y - ys[0]) / slope[j][k])
-        if y >= ys[-1]:
-            return float(xs[-1] + (y - ys[-1]) / slope[j][k])
-        idx = int(np.searchsorted(ys, y, side="left"))
-        x0, x1, y0, y1 = xs[idx - 1], xs[idx], ys[idx - 1], ys[idx]
-        return float(x0 + (y - y0) / (y1 - y0) * (x1 - x0)) if y1 > y0 else float(x0)
+    to_vim, slope = converter(ladder, lad)
     out = {"shaper": sh, "anchors": anchors, "ladder": ladder, "bundle_mix": bundle_mix(),
            "ladder_values": {str(j): lad[j] for j in lad}, "slope_per_vim": {str(j): slope[j] for j in slope},
            "stats": {}, "items": {},
@@ -468,9 +484,52 @@ def vim_values(sh, setup=None, steps=STEPS, log=print):
     return out
 
 
+def pair_key(a, b):
+    return "|".join(sorted((a, b)))
+
+
+def pair_values(sh, names, vv, setup=None, steps=STEPS, log=print):
+    """Two items together, at each anchor (both bought then), in vim per
+    judge (read on vv's ladders). Stage 1 uses pair - item a - item b as an
+    interaction: Health x Armor multiply (effective Health), and some
+    passives feed each other. Only pairs not already in vv["pairs"]."""
+    setup = dict(setup or shaper_setup(sh))
+    have = vv.get("pairs", {})
+    todo = [(a, b) for a, b in itertools.combinations(sorted(set(names)), 2)
+            if pair_key(a, b) not in have and not isr.same_passive_clash([a, b])]
+    if not todo:
+        return have
+    A = len(KNOBS["sim2_anchors"])
+    args, index = [], []
+    for j in range(A):
+        ref = anchor_setup(setup, j, 2850.0)
+        for a, b in todo:
+            s = anchor_setup(setup, j, 0.0, items=[a, b], bought_i=j)
+            index.append((j, a, b))
+            for dt in steps:
+                args.append((s, ref, _anchor_ctx(sh, j), JUDGES, dt, None))
+    log(f"  pair values {sh}: {len(todo)} pairs x {A} anchors x {len(steps)} steps = {len(args)} sims")
+    res = pmap(eval_job, args)
+    to_vim, _ = converter(vv["ladder"], vv["ladder_values"])
+    n = len(steps)
+    out = dict(have)
+    for q, (j, a, b) in enumerate(index):
+        v = {k: float(np.mean([r[k] for r in res[q * n:(q + 1) * n]])) for k in JUDGES}
+        out.setdefault(pair_key(a, b), {})[str(j)] = {k: to_vim(j, k, v[k]) for k in JUDGES}
+    return out
+
+
+def _weighted(cell, ws):
+    parts = [(w, cell[k]) for k, w in ws.items() if cell.get(k) is not None]
+    tot = sum(w for w, _ in parts)
+    return sum(w * x for w, x in parts) / tot if tot else 0.0
+
+
 def value_table(vv, weights):
     """From vim_values: V[item] -> array (now anchor, bought anchor) of the
-    goal-weighted item value in vim, and slope[now] (judge points per vim)."""
+    goal-weighted item value in vim, slope[now] (judge points per vim), and
+    I[pair key] -> array (now anchor) of the pair's interaction in vim
+    (pair - each item alone; judges missing in any of the three are left out)."""
     A = len(vv["anchors"])
     ws = {k: w for k, w in weights.items() if w}
     V = {}
@@ -478,26 +537,40 @@ def value_table(vv, weights):
         arr = np.zeros((A, A))
         for j in range(A):
             for i in range(A):
-                cell = d["with"][f"{j}/{min(i, j)}"]
-                parts = [(w, cell[k]) for k, w in ws.items() if cell.get(k) is not None]
-                tot = sum(w for w, _ in parts)
-                arr[j, i] = sum(w * x for w, x in parts) / tot if tot else 0.0
+                arr[j, i] = _weighted(d["with"][f"{j}/{min(i, j)}"], ws)
         V[n] = arr
     sl_ = np.array([sum(w * vv["slope_per_vim"][str(j)][k] for k, w in ws.items()) / sum(ws.values())
                     for j in range(A)])
-    return V, sl_
+    I = {}
+    for key, d in vv.get("pairs", {}).items():
+        a, b = key.split("|")
+        arr = np.zeros(A)
+        for j in range(A):
+            pa, ia, ib_ = d[str(j)], vv["items"][a]["with"][f"{j}/{j}"], vv["items"][b]["with"][f"{j}/{j}"]
+            cell = {k: (pa[k] - ia[k] - ib_[k]) for k in JUDGES
+                    if None not in (pa.get(k), ia.get(k), ib_.get(k))}
+            arr[j] = _weighted(cell, ws)
+        I[key] = arr
+    return V, sl_, I
 
 
 # ------------------------------------------------------------ 2. stage 1
-def stage1(goal, vv, curves, log=print):
+def stage1(goal, vv, curves, log=print, orders=None, mode="slope", pairs=True):
     """Rank every legal build of the goal (every buy order) by the vim-value
-    estimate. Returns [(order, estimate)] best first."""
-    V, slope = value_table(vv, goal["judge"])
+    estimate. Returns [(order, estimate)] best first. orders: score only
+    these. mode "slope": each buy's surplus (value - cost) x the judge's
+    points per vim at that minute; "vim": the surplus in vim as it is.
+    pairs: add the pair interactions held at each buy (vv["pairs"])."""
+    V, slope, I = value_table(vv, goal["judge"])
+    if not pairs:
+        I = {}
+    if mode == "vim":
+        slope = np.ones_like(slope)
     anchors_t = np.array([a["t"] for a in vv["anchors"]], dtype=float)
     A = len(anchors_t)
-    sets = legal_sets(goal)
+    sets = [tuple(o) for o in orders] if orders is not None else legal_sets(goal)
     n_sets = len(sets)
-    if n_sets > KNOBS["sim2_stage1_max_sets"]:
+    if orders is None and n_sets > KNOBS["sim2_stage1_max_sets"]:
         # order-free estimate: each item at the last anchor, bought at the middle
         quick = sorted(sets, key=lambda s: -sum(V[n][A - 1, A // 2] - itm.full_cost(n) for n in s))
         sets = quick[:KNOBS["sim2_stage1_max_sets"]]
@@ -531,6 +604,22 @@ def stage1(goal, vv, curves, log=print):
         v10, v11 = VT[it, j1, i0], VT[it, j1, i1]
         return (1 - fj) * ((1 - fi) * v00 + fi * v01) + fj * ((1 - fi) * v10 + fi * v11)
 
+    # pair interactions: IT[PI[a, b]] = interaction by anchor (row 0 = none)
+    PI = np.zeros((len(names), len(names)), dtype=int)
+    rows_ = [np.zeros(A)]
+    for key, arr in I.items():
+        a, b = key.split("|")
+        if a in idx and b in idx:
+            rows_.append(arr)
+            PI[idx[a], idx[b]] = PI[idx[b], idx[a]] = len(rows_) - 1
+    IT = np.stack(rows_)
+
+    def lookup_pair(pi, un):
+        j0 = np.clip(np.floor(un).astype(int), 0, A - 1)
+        j1 = np.clip(j0 + 1, 0, A - 1)
+        fj = un - j0
+        return (1 - fj) * IT[pi, j0] + fj * IT[pi, j1]
+
     horizon = KNOBS["sim2_horizon_s"]
     out = []
     batch = []
@@ -549,6 +638,9 @@ def stage1(goal, vv, curves, log=print):
             P = np.zeros(len(O))
             for i in range(k + 1):
                 P += lookup(O[:, i], u[:, k], u[:, i])
+                if len(IT) > 1:
+                    for m in range(i):
+                        P += lookup_pair(PI[O[:, m], O[:, i]], u[:, k])
             sl_k = np.interp(u[:, k], np.arange(A, dtype=float), slope)
             score += w[:, k] * sl_k * (P - cum[:, k])
         score /= w.sum(axis=1)
@@ -556,7 +648,7 @@ def stage1(goal, vv, curves, log=print):
         batch.clear()
 
     for s in sets:
-        for o in orders_of(s, goal):
+        for o in ([s] if orders is not None else orders_of(s, goal)):
             batch.append(o)
             if len(batch) >= 200000:
                 flush()
@@ -640,37 +732,39 @@ def robust_pick(stats):
 
 
 def slot_confidence(table, scen_list, core, slots=(3, 4, 5), share_needed=None, tie=TIE):
-    """For builds sharing `core` (their first 3 items): per slot, which item
-    the scenario's best build has there, how often (share), and whether one
-    item wins >= share_needed of scenarios ("confident"). Also, per option,
-    which scenario values it wins most."""
+    """For builds sharing `core` (their first 3 items): per slot, how often
+    each item sits in that slot of a build in the scenario's top group
+    (within `tie` of the group's best), "share". Confident = one item tops
+    >= share_needed of the scenarios and no other item does too (if two do,
+    they are listed in "equal"). Not confident: the 2 options, and per
+    scenario value (mix=0.7, ...) how often each tops there."""
     share_needed = KNOBS["sim2_confident_share"] if share_needed is None else share_needed
     group = [k for k in table if tuple(k[:3]) == tuple(core)]
     out = {}
     if not group:
         return out
     M = np.array([table[k] for k in group], dtype=float)
-    winners = M.argmax(axis=0)
     best = M.max(axis=0)
+    top = M >= best - tie - 1e-12            # (builds, scenarios): in the scenario's top group
+    nsc = M.shape[1]
     for s in slots:
-        wins = collections.Counter(group[w][s] for w in winners)
-        in_top = collections.Counter()
-        for c in range(M.shape[1]):
-            items = {group[b][s] for b in range(len(group)) if M[b, c] >= best[c] - tie - 1e-12}
-            in_top.update(items)
-        nsc = M.shape[1]
-        ranked = wins.most_common()
+        # tops[c] = the items that sit in slot s of some top-group build in scenario c
+        tops = [{group[b][s] for b in range(len(group)) if top[b, c]} for c in range(nsc)]
+        in_top = collections.Counter(n for t in tops for n in t)
+        ranked = in_top.most_common()
         first = ranked[0]
-        row = {"wins": {k: v / nsc for k, v in ranked}, "in_top_group": {k: v / nsc for k, v in in_top.most_common()},
-               "item": first[0], "share": first[1] / nsc, "confident": first[1] / nsc >= share_needed}
+        share = first[1] / nsc
+        also = [n for n, v in ranked[1:] if v / nsc >= share_needed]
+        row = {"wins": {k: v / nsc for k, v in ranked}, "item": first[0], "share": share,
+               "confident": share >= share_needed and not also, "equal": also}
         if not row["confident"]:
             row["options"] = []
             for name, _ in ranked[:2]:
                 where = collections.defaultdict(lambda: [0, 0])
-                for c, w in enumerate(winners):
+                for c in range(nsc):
                     for dim, val in scen_list[c].items():
                         where[(dim, val)][1] += 1
-                        if group[w][s] == name:
+                        if name in tops[c]:
                             where[(dim, val)][0] += 1
                 row["options"].append({"item": name, "wins_by": {f"{d}={v}": f"{a}/{b}" for (d, v), (a, b) in
                                                                  sorted(where.items(), key=lambda x: str(x[0]))}})

@@ -444,8 +444,10 @@ KNOBS = {
     # state weighs as long as it is held; the last one until this time.
     "sim2_horizon_s": 1800,
     # Stage 2 (full sim) judges this many of stage 1's best, plus a sample of
-    # the rest to check stage 1 (rank correlation).
-    "sim2_stage2_n": 50,
+    # the rest to check stage 1 (rank correlation). 150, not 50: stage 1's rank
+    # correlation with the full sim is only 0.3-0.7 (Armor's winner was
+    # stage-1 rank 2779), and 150 builds cost about a minute.
+    "sim2_stage2_n": 150,
     "sim2_stage2_check_n": 40,
     # Stage 1: above this many item sets, only the best sets by an
     # order-free estimate get their buy orders tried.

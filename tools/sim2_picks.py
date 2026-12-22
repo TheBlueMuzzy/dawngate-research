@@ -163,7 +163,7 @@ def pick_for_stage2(ranked, n, per_set=3):
     return out
 
 
-def run_goal(key, goal, vv_all):
+def run_goal(key, goal, vv_all, save_vv=None):
     t0 = time.time()
     sh = goal["shaper"]
     setup = s2.shaper_setup(sh)
@@ -173,6 +173,13 @@ def run_goal(key, goal, vv_all):
     log(f"\n=== {goal['name']} ({sh}); first back {fb}; vim curve {[(round(t), round(v)) for t, v in curves['vim']]}")
     res = {"name": goal["name"], "shaper": sh, "judge": goal["judge"], "first_back": fb, "curves": curves,
            "live": live, "live_source": live_src, "timings_s": {}}
+
+    # pair interactions for this goal's pool (kept in vim_values.json)
+    t = time.time()
+    vv_all[sh]["pairs"] = s2.pair_values(sh, s2.goal_pool(goal), vv_all[sh], setup=setup, log=log)
+    res["timings_s"]["pairs"] = round(time.time() - t, 1)
+    if save_vv:
+        save_vv()
 
     # stage 1
     t = time.time()
@@ -230,48 +237,67 @@ def run_goal(key, goal, vv_all):
                                  "stage1_rank": (rank_of[tuple(r["order"])] + 1) if tuple(r["order"]) in rank_of else None,
                                  "stage1_est": round(est_of.get(tuple(r["order"]), float("nan")), 4)}
                                 for r in rows), key=lambda r: -r["score"])[:15]
+    res["stage2_all"] = [[r["order"], round(r["score"], 5), rank_of.get(tuple(r["order"]))] for r in rows]
 
-    # finalists: stage 2's best 10 + the live build + slot 4-6 alternatives of the winner
+    # finalists: stage 2's best 10 + the live build + slot 4-6 alternatives of
+    # the winner's core (first 3 items); after the grid, the same for the
+    # robust pick's core if that is another core (at most 2 more rounds)
     legal_sorted = sorted([r for r in rows if s2.legal(tuple(r["order"]), goal)], key=lambda r: -r["score"])
     fin = [tuple(r["order"]) for r in legal_sorted[:KNOBS["sim2_finalists"]]]
-    w = tuple(best2["order"])
-    pool = s2.goal_pool(goal)
-    alts = set()
-    for p in itertools.permutations(w[3:]):
-        alts.add(w[:3] + p)
-    for s in (3, 4, 5):
-        for n in pool:
-            if n in w:
-                continue
-            o = w[:s] + (n,) + w[s + 1:]
-            if s2.legal(o, goal):
-                alts.add(o)
-    alts = [o for o in alts if o not in by]
-    if alts:
-        for r in s2.judge_builds(goal, setup, curves, alts, goal_key=key):
-            by[tuple(r["order"])] = r
-    core_group = sorted([r for r in by.values() if tuple(r["order"][:3]) == w[:3] and s2.legal(tuple(r["order"]), goal)],
-                        key=lambda r: -r["score"])
-    for r in core_group[:10]:
-        if tuple(r["order"]) not in fin:
-            fin.append(tuple(r["order"]))
     if live_t and live_t not in fin:
         fin.append(live_t)
-    res["alternatives_judged"] = len(alts)
+    pool = s2.goal_pool(goal)
+    n_alts = 0
 
-    # robustness grid
+    def core_alternatives(w):
+        """Every order of slots 4-6, and every single swap there, judged at the
+        centre; returns the core group's best 10 (orders)."""
+        nonlocal n_alts
+        alts = set()
+        for p in itertools.permutations(w[3:]):
+            alts.add(w[:3] + p)
+        for s in (3, 4, 5):
+            for n in pool:
+                if n not in w:
+                    o = w[:s] + (n,) + w[s + 1:]
+                    if s2.legal(o, goal):
+                        alts.add(o)
+        alts = [o for o in alts if o not in by]
+        n_alts += len(alts)
+        if alts:
+            for r in s2.judge_builds(goal, setup, curves, alts, goal_key=key):
+                by[tuple(r["order"])] = r
+        grp = sorted([r for r in by.values() if tuple(r["order"][:3]) == w[:3] and s2.legal(tuple(r["order"]), goal)],
+                     key=lambda r: -r["score"])
+        return [tuple(r["order"]) for r in grp[:10]]
+
     scen = s2.scenarios_grid()
     grid_scen = [dict(sc, dt=dt) for sc in scen for dt in s2.STEPS]
     t = time.time()
-    log(f"  grid: {len(fin)} finalists x {len(grid_scen)} scenarios")
-    grows = judge_grid(goal, setup, curves, fin, grid_scen, key)
+    table = {}
+    cores_done = set()
+    w = tuple(best2["order"])
+    for _round in range(3):
+        if w[:3] not in cores_done:
+            cores_done.add(w[:3])
+            fin += [o for o in core_alternatives(w) if o not in fin]
+        new = [o for o in fin if o not in table]
+        if new:
+            log(f"  grid: {len(new)} more finalists x {len(grid_scen)} scenarios")
+            for r in judge_grid(goal, setup, curves, new, grid_scen, key):
+                table[tuple(r["order"])] = r["scores"]
+        legal_table = {o: v for o, v in table.items() if s2.legal(o, goal)}
+        stats = s2.top_share_table(legal_table)
+        pick = s2.robust_pick(stats)
+        if pick[:3] in cores_done:
+            break
+        w = pick
     res["timings_s"]["grid"] = round(time.time() - t, 1)
-    table = {tuple(r["order"]): r["scores"] for r in grows}
-    legal_table = {o: v for o, v in table.items() if s2.legal(o, goal)}
-    stats = s2.top_share_table(legal_table)
-    pick = s2.robust_pick(stats)
+    res["alternatives_judged"] = n_alts
     stats_all = s2.top_share_table(table)    # with the live build too, for the comparison
     slots = s2.slot_confidence(legal_table, [{k: v for k, v in g.items()} for g in grid_scen], pick[:3])
+    for s_, row in slots.items():
+        row["group_size"] = sum(1 for o in legal_table if o[:3] == pick[:3])
     res["grid"] = {"scenarios": len(grid_scen), "finalists": [list(o) for o in fin],
                    "stats": [{"order": list(o), **{k: round(v, 4) for k, v in stats_all[o].items()},
                               "legal": o in legal_table} for o in sorted(stats_all, key=lambda o: -stats_all[o]["mean"])]}
@@ -290,7 +316,7 @@ def run_goal(key, goal, vv_all):
         ls = stats_all[live_t]
         log(f"  LIVE {live} mean {ls['mean']:+.4f} worst {ls['worst']:+.4f} top share {ls['top_share']:.0%}")
     for s, row in slots.items():
-        log(f"  slot {s}: {row['item']} wins {row['share']:.0%} of scenarios" + (" (confident)" if row["confident"] else
+        log(f"  slot {s}: {row['item']} tops {row['share']:.0%} of scenarios" + (" (confident)" if row["confident"] else
             f" -> options {[o['item'] for o in row.get('options', [])]}"))
     log(f"  timings {res['timings_s']}")
     return res
@@ -321,6 +347,27 @@ def fmt(o):
     return " > ".join(o)
 
 
+SCEN_WORDS = {("mix", "0.3"): "enemy 70/30 physical/magic", ("mix", "0.5"): "enemy 50/50",
+              ("mix", "0.7"): "enemy 30/70 (magic-heavy)", ("enemy", "0.85"): "enemy behind",
+              ("enemy", "1.0"): "enemy even", ("enemy", "1.15"): "enemy ahead",
+              ("timing", "0.85"): "our buys late", ("timing", "1.0"): "buys on time", ("timing", "1.15"): "our buys early"}
+
+
+def when_text(opt, overall):
+    """The scenario values where this option wins clearly more often than
+    overall (time steps left out: they are noise, not game situations)."""
+    rows = []
+    for k, v in opt["wins_by"].items():
+        dim, val = k.split("=")
+        if dim == "dt":
+            continue
+        a, b = map(int, v.split("/"))
+        if b and a / b >= overall + 0.1:
+            rows.append((a / b, SCEN_WORDS.get((dim, val), k), v))
+    rows.sort(reverse=True)
+    return ", ".join(f"{w} ({v})" for _, w, v in rows[:3]) or "no clear pattern (spread over the games)"
+
+
 def write_picks_md(allres):
     L = ["# Sim 2.0 picks (step b): robust build per goal vs the live tab", "",
          "Made by `tools/sim2_picks.py` (method `tools/search2.py`, goals `data/goals.json`). Raw: `results/sim2_picks.json`.",
@@ -332,8 +379,9 @@ def write_picks_md(allres):
          "(its vim x0.85 / 1 / 1.15) x our buys late / on time / early (our vim x0.85 / 1 / 1.15) x 3 time steps.",
          f"- **Top share** = % of the 81 where the build is within {s2.TIE} (Muzzy's tie) of that game's best. "
          "Pick = highest top share, then highest mean.",
-         f"- A slot is **confident** when one item is best in at least {KNOBS['sim2_confident_share']:.0%} of the games "
-         "(among builds with the pick's first 3 items).", ""]
+         f"- A slot is **confident** when one item is in that slot of a top build (within {s2.TIE} of the best) in at least "
+         f"{KNOBS['sim2_confident_share']:.0%} of the games and no other item is (among builds with the pick's first "
+         "3 items). Shares can add up past 100%: two builds can tie in the same game.", ""]
     for key, r in allres.items():
         L.append(f"## {r['name']} ({r['shaper'].capitalize()})")
         L.append("")
@@ -353,14 +401,16 @@ def write_picks_md(allres):
         L.append("- Slots 4-6:")
         for s, row in r["slots"].items():
             if row["confident"]:
-                L.append(f"  - {s}th: **{row['item']}**, confident (best in {row['share']:.0%})")
+                L.append(f"  - {s}th: **{row['item']}**, confident (tops {row['share']:.0%} of games; "
+                         f"{row.get('group_size', '?')} builds with this core in the grid)")
             else:
                 opts = row.get("options", [])
-                L.append(f"  - {s}th: not confident: " + "; ".join(
-                    f"{o['item']} ({row['wins'].get(o['item'], 0):.0%})" for o in opts))
+                L.append(f"  - {s}th: not confident" + (" (equal: " + ", ".join([row["item"]] + row["equal"]) + ")"
+                                                         if row.get("equal") else "") + ": " + "; ".join(
+                    f"{o['item']} tops {row['wins'].get(o['item'], 0):.0%}" for o in opts)
+                    + f" ({row.get('group_size', '?')} builds with this core)")
                 for o in opts:
-                    good = [k for k, v in o["wins_by"].items() if int(v.split('/')[0]) * 2 > int(v.split('/')[1])]
-                    L.append(f"    - {o['item']} wins most when: {', '.join(good) or '(no single condition)'}")
+                    L.append(f"    - {o['item']} wins most: {when_text(o, row['wins'].get(o['item'], 0))}")
         if p.get("per_buy"):
             L.append("- Pick after each buy (on-time game): " + ", ".join(
                 f"#{b['k']} {b['t'] // 60}:{b['t'] % 60:02d} lv{b['level']} {b['score']:+.2f}" for b in p["per_buy"]))
@@ -397,8 +447,11 @@ def main(argv):
         return
     keys = keys or list(PETRUS_GOALS)
     allres = json.load(open(PICKS_PATH, encoding="utf-8"))["goals"] if os.path.exists(PICKS_PATH) else {}
+    def save_vv():
+        json.dump(vv, open(VV_PATH, "w", encoding="utf-8", newline=""), indent=1)
+
     for k in keys:
-        allres[k] = run_goal(k, goals[k], vv["shapers"])
+        allres[k] = run_goal(k, goals[k], vv["shapers"], save_vv)
         json.dump({"note": __doc__.strip(), "goals": allres}, open(PICKS_PATH, "w", encoding="utf-8", newline=""),
                   indent=1, default=str)
         write_picks_md(allres)

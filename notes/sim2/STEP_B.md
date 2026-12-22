@@ -42,3 +42,18 @@ knobs block "Sim 2.0 (b)" in `tools/knobs.py`, tests `tools/tests/test_search2.p
 ## Findings
 - Buy times on Petrus's curve (second loop with step (a) income, then 17100 vim at 25:00): 1st legendary ~7:00,
   2nd ~12:00, 3rd ~15:40 (REPORT said ~7:30 / ~13:00). First back 5:19 (the sim's), not 4:35.
+
+## Stage 1 vs stage 2 (first runs, 2026-12-22)
+- First version (items added up, no interactions), 50 judged + 40 sampled:
+  - Scaling: rank correlation 0.60 over all judged (0.44 inside the top 50); stage-2 winner = stage-1 rank 2.
+  - Burst: 0.71 (0.65); winner = stage-1 rank 68 (inside the 50 diverse picks).
+  - Armor: 0.30 (0.19); the winner came from the check sample, stage-1 rank 2779. Widened to 150 + sample: 0.23, the
+    winner then came from rank 8606. **Miss.** The estimate, not the cut, was the problem.
+- Why Armor misses: tank items multiply (Health x Armor = effective Health) and the gank has kill thresholds, so
+  "sum of single-item values" ranks tank builds badly. Tried a duel-only / gank-only estimate offline: gank-only is
+  better on Scaling (0.75) but no fix for Armor.
+- **Fix: pair interactions.** Every pair of the goal's pool measured together at each anchor (Petrus: 625 pairs,
+  5625 sims, 68 s); interaction = pair - item a - item b, added for every pair held at each buy. Offline on the
+  builds stage 2 had judged: Armor 0.23 -> 0.59 (stage-2 best: rank 545 -> 24 of 641), Burst 0.71 -> 0.84
+  (26 -> 7 of 90), Scaling 0.60 -> 0.50 (2 -> 29 of 86; small set, a little worse). Kept (2 of 3 much better).
+- Stage 2 cut raised 50 -> 150 (knob sim2_stage2_n): about a minute per goal.
