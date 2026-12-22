@@ -211,7 +211,7 @@ Scripts = `.scratch/dg_scripts/dis/`; fan server = `.scratch/ods/repo/gms/`.
 | + Salous (5) | SAFE 6 s | SAFE 8 s | SAFE 8 s | SAFE 11 s (stage 3, lvl 1) [68 / 74 / 85 / 87 / 85%] |
 
 - Nobody dies in any team. Smallest safe group: **2 (Freia + Petrus) at every stage-2 minute**; dodging, Desecrator alone at 15:00 and 20:00.
-- Petrus (front) ends at 27-42% in the duo: he takes all the basics and the fire (fire peak 8-11). Freia only takes Breath and heals it back.
+- Petrus (front) ends at 27-42% in the duo: he takes all the basics and the fire (fire peak 8-13). Freia only takes Breath and heals it back.
 - The 24:00 four/five-player takes reach it after 24:58.7 (Basko's farm run ends later), so they meet the new stage 3 at full 15000.
 
 ### Stage 3 (25:00+), after a back
@@ -226,7 +226,7 @@ Scripts = `.scratch/dg_scripts/dis/`; fan server = `.scratch/ods/repo/gms/`.
 | + Salous (5) | SAFE 9 s | SAFE 8 s | SAFE 8 s |
 
 - Smallest safe group: 2 at 25:00; **Desecrator alone from 28:00** (stand or dodge); Freia alone at 32:00 if she dodges.
-- The three-player take loses more Health than the duo's back line: with 3 the Orbs and Breath fall on everyone (the duo's fight is longer but its Orbs/Breath share is the same 2 hits; Freia heals it back over 18 s).
+- Why the trio ends lower than the duo's Freia at 25/28:00: the trio's first Orbs land at ~10.7 s, just before the kill (11 s), so nobody has time to heal them back; in the 18 s duo fight Freia heals her Orbs + Breath back. At 32:00 the trio kills it at 10.1 s, before its Orbs land (Desecrator's slows stretch the 4 basics to 8.7 s).
 - Why Desecrator solos it and Petrus can't: Desecrator's Equilibrium (-30% attack speed) + W (-25..35%) stretch its swings past 3 s, so the fire pile keeps dropping (peak 3 stacks). That rests on attack-speed slows working on it: **UNSURE** (it is immune to "Slow"; whether that covers attack speed is in the engine binary, not the scripts).
 
 ### Rewards per member (each take that wins)
