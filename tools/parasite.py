@@ -195,6 +195,8 @@ def parasite_take(setup=None, minute=None, start_health=None, items=None, level=
         won = eng.fight([p], max_s=max_s)
     finally:
         eng.fight_camp_type = None
+        if hasattr(eng, "camp_type"):
+            eng.camp_type = None    # Freia/Desecrator: R not left "on" for the next fight (review item 8)
     fight_s = eng.t - t0
     st = eng.stats()
     out = {

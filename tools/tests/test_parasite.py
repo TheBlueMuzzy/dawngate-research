@@ -76,6 +76,8 @@ def test_take_time_counts_wait_and_prep():
     assert r["take_s"] == pytest.approx(r["prep_s"] + r["walk_in_s"] + r["wait_s"]
                                         + r["fight_s"] + r["walk_out_s"])
     assert r["prep_s"] == 20.0
+    # the engine handed back for step (e) doesn't keep the "parasite" camp type
+    assert r["engine"].camp_type is None
 
 
 # ------------------------------------------------------------ fire stacks
