@@ -499,12 +499,15 @@ def curve_checks(goal, key, setup, curves, vv, pick, by):
     cv = {n: s2.item_curve(vv, n, goal["judge"]) for n in pool}
     under = [n for n in pick if cv[n]["verdict"] == "under"]
     over = sorted((n for n in pool if n not in pick and cv[n]["verdict"] == "over"), key=lambda n: -cv[n]["efficiency"])
+    # nothing under the curve: still test the pick's least efficient item
+    # against the over-the-curve items it passed on
+    tested = under or ([min(pick, key=lambda n: cv[n]["efficiency"])] if over else [])
     _, _, I = s2.value_table(vv, goal["judge"])
 
     def synergy(n, rest):
         return float(sum(I.get(s2.pair_key(n, m), np.zeros(len(vv["anchors"])))[-1] for m in rest))
     swaps = []
-    for u in under[:3]:
+    for u in tested[:3]:
         for o in over[:2]:
             b = tuple(o if n == u else n for n in pick)
             if s2.legal(b, goal):
@@ -530,7 +533,7 @@ def curve_checks(goal, key, setup, curves, vv, pick, by):
         out.append({"under": u, "under_eff": cv[u]["efficiency"], "over": o, "over_eff": cv[o]["efficiency"],
                     "swap": list(b), "score_change": round(d, 4), "synergy_under": round(su), "synergy_over": round(so),
                     "why": why})
-    return {"under_in_pick": under, "over_not_in_pick": over, "swaps": out}
+    return {"under_in_pick": under, "tested": tested, "over_not_in_pick": over, "swaps": out}
 
 
 # ------------------------------------------------------------ playstyle layer + gap flags
@@ -703,11 +706,12 @@ def when_text(opt, overall):
     rows = []
     for k, v in opt["wins_by"].items():
         dim, val = k.split("=")
-        if dim == "dt":
+        if dim in ("dt", "w", "label"):
             continue
         a, b = map(int, v.split("/"))
         if b and a / b >= overall + 0.1:
-            rows.append((a / b, SCEN_WORDS.get((dim, val), k), v))
+            word = (f"enemy {1 - float(val):.0%} physical" if dim == "mix" else SCEN_WORDS.get((dim, val), k))
+            rows.append((a / b, word, v))
     rows.sort(reverse=True)
     return ", ".join(f"{w} ({v})" for _, w, v in rows[:3]) or "no clear pattern (spread over the games)"
 
@@ -819,7 +823,9 @@ def write_picks_md(allres):
                      f"{st['without_clear_wins_share']:.0%}); where it sits when it wins: {sl}")
         cc = r.get("curve_checks")
         if cc:
-            L.append(f"- **Vim curve check:** under the curve in the pick: {', '.join(cc['under_in_pick']) or 'none'}; "
+            L.append(f"- **Vim curve check:** under the curve in the pick: {', '.join(cc['under_in_pick']) or 'none'}"
+                     + ("" if cc["under_in_pick"] else f" (tested its least efficient item instead: {', '.join(cc.get('tested', [])) or '-'})")
+                     + "; "
                      f"over the curve, not in the pick: {', '.join(cc['over_not_in_pick'][:5]) or 'none'}")
             for sw in cc["swaps"]:
                 L.append(f"  - {sw['under']} ({sw['under_eff']:.2f}) kept over {sw['over']} ({sw['over_eff']:.2f}): "
