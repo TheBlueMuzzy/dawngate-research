@@ -293,7 +293,7 @@ def test_full_first_clear_warden_page():
     base = tl.bases()["basko"]
     _, page = tl.HIS["warden"]
     r = sim.run_clear(dict(base, shaper="freia", page=page, passive=("warden",), order="QWEQQ"))
-    assert not r["died"] and r["camps_done"] == 10
+    assert not r["died"] and r["camps_done"] == 10 + KNOBS["pigs_after_clear"]   # + his own pigs
     assert r["hp_left"] > 0
     assert r["casts"]["Q"] > 10 and r["casts"]["W"] > 5 and r["casts"]["E"] > 5
 

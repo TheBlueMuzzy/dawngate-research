@@ -114,7 +114,7 @@ def run(setup, target_item, end_s=None, buys=None):
         c = places[row["camp"]]
         up_at[row["camp"]] = row["end"] + sim._mmss(c["camp"]["respawn"])
     for p, c in places.items():
-        if c["camp"]["id"] == "boar":
+        if c["camp"]["id"] == "boar" and p not in up_at:   # not already taken after the clear
             up_at[p] = c["spawn_s"]
     owned = list(setup.get("items", []))
     log = [{"what": "first clear", "end": first["end_time"] - first["to_lane_s"], "level": first["level"]}]

@@ -15,6 +15,15 @@ KNOBS = {
     # Use passive_vim(t) below, never per_min * t.
     "passive_vim_per_min": 100,
     "passive_vim_start_s": 60,
+    # Spirit Wells (Sim 2.0, notes/sim2/map_vim.md; LevelGameplayTuning, GMS
+    # wells.h, checked against match DB 2226 vs model 2145): each of your wells
+    # gains a worker every 15 s from 0:00, up to 18 (full at 4:30); each worker
+    # pays 1.5 vim a minute to every player on its side. 2 wells = ~142 vim
+    # by 5:00, then 54 a minute. 0 wells = the old sim (no well income).
+    "spirit_wells": 2,
+    "well_worker_every_s": 15,
+    "well_max_workers": 18,
+    "well_vim_per_worker_min": 1.5,
     # Hunter role: 25% chance of +30 vim per creature kill -> we use the
     # average, 7.5 vim per kill, so the sim has no dice.
     "hunter_bonus_vim_expected": 0.25 * 30,
@@ -37,6 +46,11 @@ KNOBS = {
     # half that spawn at 1:30. The Money Pigs spawn at 3:30, so they are left
     # out unless this is True.
     "include_money_pigs": False,
+    # Sim 2.0 (Muzzy 2026-12-23 "3. yes"; his matches 3-4: clear, then his own
+    # pigs, then the first back): run_clear takes the own-side Money Pigs after
+    # the last route camp (waits for their 3:30 spawn). +~177 vim, +215 XP.
+    # False = the old clear (route camps only).
+    "pigs_after_clear": True,
     # Simulation time step in seconds. Smaller = more exact, slower.
     "dt": 0.05,
     # Time Basko is locked in place casting an ability (no attack meanwhile).
@@ -395,6 +409,16 @@ def knob(name):
     return KNOBS[name]
 
 
+def well_vim(t):
+    """Spirit Well vim earned by time t (s): worker k arrives at k x 15 s
+    (k = 1..18) and pays 1.5 a minute from then on, per well."""
+    every, n = KNOBS["well_worker_every_s"], KNOBS["well_max_workers"]
+    worker_s = sum(max(0.0, t - every * k) for k in range(1, n + 1))
+    return KNOBS["spirit_wells"] * KNOBS["well_vim_per_worker_min"] * worker_s / 60.0
+
+
 def passive_vim(t):
-    """Passive vim earned by time t (s): 100 a minute from 1:00 (game files)."""
-    return KNOBS["passive_vim_per_min"] * max(0.0, t - KNOBS["passive_vim_start_s"]) / 60.0
+    """Vim earned by time t (s) without killing anything: 100 a minute from
+    1:00 (game files) + Spirit Well income (well_vim)."""
+    base = KNOBS["passive_vim_per_min"] * max(0.0, t - KNOBS["passive_vim_start_s"]) / 60.0
+    return base + well_vim(t)

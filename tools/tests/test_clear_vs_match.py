@@ -17,6 +17,6 @@ def test_petrus_clear_close_to_match_4():
     setup = dict(tl.bases()["petrus"], page=tl.HIS["ravager"][1], passive=("ravager",), order="EQWQQ",
                  route=ro["petrus"]["current"]["route"])
     r = sim.run_clear(setup)
-    f = [x["end"] - x["start"] for x in r["log"]]
+    f = [x["end"] - x["start"] for x in r["log"][:10]]   # the 10 route camps (row 11 = his pigs)
     assert abs(sum(f) - sum(REAL)) < 6.0          # whole clear within 6 s
     assert abs(f[0] - REAL[0]) < 2.0              # the first camp within 2 s

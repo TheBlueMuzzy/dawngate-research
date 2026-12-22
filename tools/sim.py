@@ -154,6 +154,7 @@ class Engine:
         self.ready = {"Q": 0.0, "W": 0.0, "E": 0.0, "R": 0.0}
         self.e2_from, self.e2_until = 1e9, -1.0
         self.last_other_ability = -99.0
+        self.q_amp = False     # Basko: a W/E/R cast's amp buff is waiting for a Q (one Q uses it up)
         self.last_ability = -99.0
         self.cast_lock = 0.0
         self.attack_ready = 0.0
@@ -564,6 +565,7 @@ class Engine:
             self.aftermath_until = t + 6
         if slot != "Q":
             self.last_other_ability = t
+            self.q_amp = True
         self.haste_burst_until = t + BUFFS["haste_buff"]["numbers"]["on_ability_duration_s"]
         if self.fx.get("surge") and t >= self.surge_ready:
             self.surge_until, self.surge_ready = t + 4, t + 2
@@ -603,9 +605,12 @@ class Engine:
         r = self.ranks["E"]
         self.used_ability("E", st)
         self.close_gap()        # Onslaught steps forward
-        self.ready["E"] = self.t + bk.ability_cooldown(bk.E_CD, st)
         self.e2_from = self.t + KNOBS["e_recast_delay_s"]
         self.e2_until = self.t + KNOBS["e_recast_window_s"]
+        # Game files (ability_Enforcer_E_ForwardSlash Tick/Deactivate): the
+        # cooldown is paid at the recast, or when the window ends unused.
+        # Here: as if unused; cast_E2 moves it to recast time + cooldown.
+        self.ready["E"] = self.e2_until + bk.ability_cooldown(bk.E_CD, st)
         for e in self.alive_enemies():
             self.ability_hit(e, bk.E_DMG[r - 1] + bk.E_RATIO * st.power, "phys", st, aoe=True)
 
@@ -613,6 +618,7 @@ class Engine:
         r = self.ranks["E"]
         self.used_ability("E", st)
         self.e2_from, self.e2_until = 1e9, -1.0
+        self.ready["E"] = self.t + bk.ability_cooldown(bk.E_CD, st)   # paid at the recast
         self.close_gap()        # the second cast leaps
         for e in self.alive_enemies():
             self.ability_hit(e, bk.E_DMG[r - 1] + bk.E_RATIO * st.power, "phys", st, aoe=True)
@@ -620,12 +626,16 @@ class Engine:
             e.stunned_until = self.t + 0.75
 
     def q_empowered(self):
-        return self.t - self.last_other_ability <= 3.0
+        """A W/E/R cast in the last 3 s whose amp no Q has used yet (game
+        files: ability_Enforcer_Q_Bash deletes the buff = one empowered Q per
+        W/E/R cast)."""
+        return self.q_amp and self.t - self.last_other_ability <= 3.0
 
     def cast_Q(self, tgt, st):
         r = self.ranks["Q"]
         emp = self.q_empowered()
         self.q_emp += emp
+        self.q_amp = False
         self.used_ability("Q", st)
         self.ready["Q"] = self.t + bk.ability_cooldown(bk.Q_CD, st)
         self.close_gap()        # Revolt rushes the target
@@ -1349,7 +1359,6 @@ class SalousEngine(Engine):
         """The shockwave: the target plus up to 2 behind it (in a camp)."""
         r = self.ranks["Q"]
         self.used_ability("Q", st)
-        self.ready["Q"] = self.t + bk.ability_cooldown(sl.cd_value(sl.Q_CD, r), st)
         hits = [tgt]
         if self.gap is None and aoe_ok:
             # creatures already fighting first, then the rest, smallest first
@@ -1360,6 +1369,13 @@ class SalousEngine(Engine):
             self.ability_hit(e, sl.Q_DMG[r - 1] + sl.Q_RATIO * st.power, "phys", st, aoe=True)
         self.q_marks = [e for e in hits if e.alive]
         self.q_marks_until = self.t + sl.Q_MARK_S
+        # Game files (ability_Penitent_Q_ChakraStrike fn 3): the cooldown is
+        # paid in Deactivate = after the last lunge, or when the window ends.
+        # Here: as if the window runs out; cast_Q2 pulls it in after the last
+        # lunge (marked enemies that died count as used: UNSURE, the script
+        # only says "last lunge").
+        self.q_cd_s = bk.ability_cooldown(sl.cd_value(sl.Q_CD, r), st)
+        self.ready["Q"] = (self.q_marks_until if self.q_marks else self.t) + self.q_cd_s
 
     def live_marks(self):
         if self.t > self.q_marks_until:
@@ -1371,6 +1387,8 @@ class SalousEngine(Engine):
         r = self.ranks["Q"]
         self.used_ability("Q", st)
         self.q_marks = [e for e in self.q_marks if e is not tgt]
+        if not any(e.alive for e in self.q_marks):   # last lunge: Deactivate pays the cooldown now
+            self.ready["Q"] = self.t + self.q_cd_s
         self.close_gap()
         self.ability_hit(tgt, sl.Q_LUNGE[r - 1] + sl.Q_LUNGE_RATIO * st.power, "phys", st, single=True)
 
@@ -1923,6 +1941,17 @@ def camps_for(setup):
     return _BY_PLACES[key]
 
 
+def own_pigs_after(place):
+    """His own side's Money Pigs (nearest his fountain; the nearer by walk
+    from `place` if there were two), as a route camp."""
+    camp = next(c for c in JUNGLE["camps"] if c["id"] == "boar")
+    own = [l for l in camp["locations"]
+           if math.dist((l["x"], l["y"]), FOUNTAIN) < math.dist((l["x"], l["y"]), SPIRIT_FOUNTAIN)]
+    loc = min(own, key=lambda l: walk_m(place, l["place_id"]))
+    return {"camp": camp, "place": loc["place_id"], "pos": (loc["x"], loc["y"]),
+            "spawn_s": _mmss(camp["first_spawn"])}
+
+
 def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False, keep_engine=False):
     """Full clear of one side. Returns a dict of results.
 
@@ -1932,6 +1961,8 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False, 
       copy whether he would die there; if so he recalls first."""
     eng = make_engine(setup, level=start_level, t=start_time, xp=start_xp)
     camps = camps_for(setup)
+    if KNOBS["pigs_after_clear"] and camps and all(c["camp"]["id"] != "boar" for c in camps):
+        camps = camps + [own_pigs_after(camps[-1]["place"])]   # Sim 2.0: his own pigs, then back
     pos = FOUNTAIN_ID
     first_engage = None
     log = []
