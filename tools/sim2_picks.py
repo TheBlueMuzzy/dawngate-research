@@ -24,6 +24,7 @@ import items as itm  # noqa: E402
 import items_search as isr  # noqa: E402
 import parallel  # noqa: E402
 import search2 as s2  # noqa: E402
+import sim2_cache  # noqa: E402
 from knobs import KNOBS  # noqa: E402
 
 RESULTS = os.path.join(gamedata.ROOT, "results")
@@ -205,6 +206,19 @@ def run_goal(key, goal, vv_all, save_vv=None):
     # stage 2: the best N (at most 3 orders per item set) + a check sample from the rest
     N = KNOBS["sim2_stage2_n"]
     top = pick_for_stage2(ranked, N)
+    by_set = goal.get("stage2_by_set")
+    if by_set:
+        # wide stage 2 (burst check 2026-12-22: stage 1 predicts Burst
+        # poorly): every legal item set, judged once in its best stage-1
+        # order; then the best sets' other orders (below)
+        seen = set()
+        top = []
+        for o, e in ranked:
+            s = frozenset(o)
+            if s not in seen:
+                seen.add(s)
+                top.append((o, e))
+        log(f"  stage 2 by set: {len(top)} item sets, each in its best stage-1 order")
     rest_idx = np.unique(np.geomspace(len(top) + 1, len(ranked) - 1, KNOBS["sim2_stage2_check_n"]).astype(int)) \
         if len(ranked) > len(top) + 2 else []
     sample = [ranked[i] for i in rest_idx if ranked[i][0] not in dict(top)]
@@ -217,6 +231,22 @@ def run_goal(key, goal, vv_all, save_vv=None):
     res["timings_s"]["stage2"] = round(time.time() - t, 1)
     by = {tuple(r["order"]): r for r in rows}
     in_top = {o for o, _ in top}
+    if by_set:
+        # the best sets: their next-best stage-1 orders too
+        best_sets = sorted((r for r in rows if tuple(r["order"]) in in_top), key=lambda r: -r["score"])
+        best_sets = {frozenset(r["order"]) for r in best_sets[:by_set["refine_sets"]]}
+        count, more = {}, []
+        for o, e in ranked:
+            s = frozenset(o)
+            if s in best_sets and count.get(s, 0) < by_set["refine_orders"]:
+                count[s] = count.get(s, 0) + 1
+                if o not in by:
+                    more.append(o)
+        log(f"  stage 2 by set: the best {len(best_sets)} sets, {len(more)} more orders")
+        for r in s2.judge_builds(goal, setup, curves, more, goal_key=key):
+            by[tuple(r["order"])] = r
+        in_top |= set(more)
+        rows = list(by.values())
     best2 = max((r for r in rows if tuple(r["order"]) != live_t or s2.legal(live_t, goal)), key=lambda r: r["score"])
     widened = 0
     while tuple(best2["order"]) not in in_top and widened < 2:
@@ -916,15 +946,28 @@ def main(argv):
     def save_vv():
         json.dump(vv, open(VV_PATH, "w", encoding="utf-8", newline=""), indent=1)
 
+    budget = os.environ.get("SIM2_BUDGET_S")
     for k in keys:
         # a goal may set knobs for its own run (e.g. Burst: weave_modes)
         gk = goals[k].get("knobs") or {}
         old = {n: KNOBS.get(n) for n in gk}
         KNOBS.update(gk)
+        # every full-sim job is cached on disk; with SIM2_BUDGET_S the run
+        # stops cleanly when the budget is spent and a re-run continues
+        cache = sim2_cache.Cache(k, budget_s=float(budget) if budget else None)
+        s2.pmap = cache.pmap
         try:
             allres[k] = run_goal(k, goals[k], vv["shapers"], save_vv)
+        except sim2_cache.BudgetSpent as e:
+            log(f"  PARTIAL: time budget spent ({e}); {cache.misses} jobs judged and cached. Re-run to continue.")
+            with open(os.path.join(RESULTS, "sim2_picks.log"), "a", encoding="utf-8", newline="") as f:
+                f.write("\n".join(LOG) + "\n")
+            parallel.shutdown()
+            sys.exit(3)
         finally:
             KNOBS.update(old)
+            s2.pmap = parallel.pmap
+        log(f"  cache: {cache.hits} jobs reused, {cache.misses} judged")
         allres[k]["knobs"] = gk
         json.dump({"note": __doc__.strip(), "goals": allres}, open(PICKS_PATH, "w", encoding="utf-8", newline=""),
                   indent=1, default=str)
