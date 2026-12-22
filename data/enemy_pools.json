@@ -17,7 +17,7 @@
       "tacticians": ["Amarynth", "Desecrator", "Raina", "Cerulean", "Zeri", "Renzo"],
       "jungle": ["Freia"],
       "weights_seen": {"Vex": 6, "Mikella": 6, "Nissa": 4, "Desecrator": 4, "Amarynth": 4, "Raina": 3, "Cerulean": 3, "Zeri": 1, "Renzo": 1, "Freia": 4},
-      "weights_why": "Times drawn in the 4 logged bot drafts (B:/Dawngate/logs/hosts/1-4/dgsim.log 'BOTDRAFT: player n draws', both teams, 32 laner draws + the enemy jungler 4 of 4). Used only with comp weighting 'seen'; the default sample is even (every shaper as often)."
+      "weights_why": "Times drawn in the 4 logged bot drafts (B:/Dawngate/logs/hosts/1-4/dgsim.log 'BOTDRAFT: player n draws', both teams, 32 laner draws + the enemy jungler 4 of 4). Kept as evidence only: step e1b counts every comp the same (no 'seen' weighting built)."
     },
     "human2014": {
       "what": "What 2014 players picked (live game, before it closed).",
@@ -28,7 +28,7 @@
       "rsupport": ["Dibs", "Viyana", "Mina"],
       "jungle": ["Voluc", "Salous", "Kahgen"],
       "weights_seen": {"Nissa": 4, "Mikella": 5, "Varion": 1, "Amarynth": 4, "Faris": 5, "Fenmore": 3, "Desecrator": 2, "Raina": 1, "Renzo": 0, "Dibs": 4, "Viyana": 2, "Mina": 0, "Voluc": 5, "Salous": 1, "Kahgen": 0},
-      "weights_why": "Dawnscout 2014 scoreboard picks (of 40) + times named in the Race to the Gate recap (damage_mix.md table). Used only with comp weighting 'seen'."
+      "weights_why": "Dawnscout 2014 scoreboard picks (of 40) + times named in the Race to the Gate recap (damage_mix.md table). Kept as evidence only: step e1b counts every comp the same (no 'seen' weighting built)."
     }
   },
   "shapers": {
