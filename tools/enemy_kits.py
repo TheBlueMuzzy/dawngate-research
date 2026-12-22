@@ -45,6 +45,7 @@ Entry points:
 import argparse
 import json
 import os
+import random
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -269,15 +270,18 @@ class Fight:
         if raw > 0:
             self.eng.take_magic(raw, self.jungler_stats())
 
-    def phys(self, raw):
+    def phys(self, raw, src=None):
         """Physical ability damage (not a basic: no on-basic item effects).
         The same "all damage" cuts as Engine.take_magic / take_hit: Power
-        Lock on the enemy (-10% of all it deals) and Avatar (Hope, -10%)."""
+        Lock on the enemy (-10% of all it deals) and Avatar (Hope, -10%).
+        src: who deals it (default the target; the lane partner's view
+        passes itself)."""
         if raw <= 0:
             return
+        src = self.tgt if src is None else src
         st = self.jungler_stats()
         dmg = raw * 100.0 / (100.0 + max(0.0, st.armor))
-        if self.tgt.stacks("power_lock", self.t):
+        if src.stacks("power_lock", self.t):
             dmg *= 0.9
         if self.eng.avatar_until > self.t:
             dmg *= 0.9
@@ -363,6 +367,48 @@ class Fight:
         self.zones = [z for z in self.zones if z["until"] > t]
 
 
+class PartnerView:
+    """The Fight as the lane partner sees it (step e1b): the same CC,
+    zones and delayed hits on our jungler, but its own distance to him
+    (gap) and to the gank target (ally_gap); its physical hits are its
+    own (Power Lock on it). Everything else is the Fight's."""
+
+    def __init__(self, fight, unit, gap_fn, ally_gap_fn):
+        object.__setattr__(self, "_f", fight)
+        object.__setattr__(self, "_unit", unit)
+        object.__setattr__(self, "_gap", gap_fn)
+        object.__setattr__(self, "_ally_gap", ally_gap_fn)
+
+    def __getattr__(self, k):
+        return getattr(self._f, k)
+
+    def __setattr__(self, k, v):
+        setattr(self._f, k, v)
+
+    def gap(self):
+        return self._gap()
+
+    def ally_gap(self):
+        return self._ally_gap()
+
+    def phys(self, raw, src=None):
+        self._f.phys(raw, src=self._unit)
+
+
+def behaviour(preset):
+    """The values of a behaviour preset (data/enemy_behaviour.json) as a
+    flat dict, or None for step e1's rule (preset None or "e1")."""
+    if preset in (None, "e1"):
+        return None
+    path = os.path.join(gamedata.ROOT, "data", "enemy_behaviour.json")
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    p = data["presets"][preset]
+    out = {k: (v["value"] if isinstance(v, dict) and "value" in v else v) for k, v in p.items() if k != "what"}
+    out["name"] = preset
+    return out
+
+
 # ------------------------------------------------------------------ the enemies
 class KitEnemy(sim.Enemy):
     """One enemy shaper with its kit, at one level. `items` = flat stats
@@ -412,6 +458,8 @@ class KitEnemy(sim.Enemy):
         self.sprint_pct, self.sprint_until = 0.0, -1.0
         self.casts = []                  # (t, slot)
         self.dealt = 0.0                 # bookkeeping: damage it dealt to our jungler
+        self.beh = None                  # e1b: a behaviour preset (None = step e1's rule)
+        self.rng = None                  # e1b: random draws for skillshots (presets only)
 
     def after_ranks(self):
         """Kit changes that depend on ranks (Zeri's W Power)."""
@@ -465,11 +513,117 @@ class KitEnemy(sim.Enemy):
         return sp
 
     def landed(self, f):
-        """Skillshots land (knob enemy_skillshots_land) - targeted ones always do."""
+        """Skillshots land (knob enemy_skillshots_land) - targeted ones always do.
+        With a behaviour preset: each lands with the preset's accuracy."""
+        if self.beh is not None:
+            return self.rng.random() < self.beh["accuracy"]
         return KNOBS["enemy_skillshots_land"]
+
+    # ---- step e1b: the behaviour presets (data/enemy_behaviour.json)
+    def cornered(self, f):
+        """It can't get away: he is faster now and catches it before its
+        tower, and it has no escape ready (or it is rooted)."""
+        t = f.t
+        if self.rooted(t):
+            return True
+        if self.dash_ready(t):
+            return False
+        vt = self.run_speed(t) * (1 - (self.slow_pct if self.slow_until > t else 0.0))
+        vj = f.eng.stats().move * f.move_mult()
+        left = max(0.0, f.flee - f.run)
+        if vt <= 1e-9:
+            return True
+        if vj <= vt:
+            return False
+        return max(0.0, f.gap() - 150.0) / (vj - vt) < left / vt
+
+    def fight_pays(self, f):
+        """The trade so far, read off the Health bars: it would kill him
+        (with its partner) before he kills it, with room to spare."""
+        el = f.t - f.t0
+        if el < self.beh["read_after_s"]:
+            return False
+        rate_in = f.eng.dmg_dealt / el                    # his damage on it
+        rate_out = max(0.0, f.hp0 - f.eng.hp) / el        # all damage on him
+        t_me = self.hp / max(rate_in, 1.0)
+        t_him = max(0.0, f.eng.hp) / max(rate_out, 1.0)
+        return t_him * self.beh["pays_margin"] < t_me
+
+    def wants_fight(self, f):
+        rule = self.beh["fight"]
+        g = f.gap()
+        if rule == "always":
+            return g <= self.attack_range
+        if rule == "cornered":
+            return self.cornered(f)
+        if rule == "pays":
+            return self.cornered(f) or self.fight_pays(f)
+        return g <= KNOBS["enemy_fight_back_gap_units"]      # "gap": e1's rule
+
+    def wants_dash(self, f):
+        rule = self.beh["dash"]
+        g = f.gap()
+        low = self.hp_frac() <= self.beh["dash_below_hp"]
+        if rule == "early":
+            return low or g <= self.beh["dash_gap_units"]
+        if rule == "late":
+            return low
+        if rule == "hold":       # wait for his gap-closer, don't die holding it
+            return low or (f.closer_used and g <= self.beh["dash_gap_units"])
+        return low or g <= self.beh["dash_gap_units"]         # "gap"
+
+    def act_preset(self, f):
+        """The gank rule under a preset: escape, shield, then CC (always),
+        damage (only when it fights, or preset damage_while_running) and
+        basics (only when it fights)."""
+        t = f.t
+        if not self.can_act(t) or getattr(self, "gone", False):
+            return None
+        g = f.gap()
+        if self.dash_ready(t) and not self.rooted(t) and self.wants_dash(f):
+            self.dash(f)
+            return "dash"
+        if self.hp_frac() <= self.beh["shield_below_hp"] and self.shield(f):
+            return "shield"
+        fight = self.wants_fight(f)
+        slots = list(self.CC) + (list(self.DAMAGE) if fight or self.beh["damage_while_running"] else [])
+        for s in slots:
+            if self.has(s, t) and g <= self.range_of(s) and self.use(s, f):
+                return s
+        if fight and g <= self.attack_range and t >= self.next_swing:
+            self.fight_back(f)
+            self.swing(f)
+            return "basic"
+        return None
+
+    def act_partner(self, f, mode, ally):
+        """The lane partner (f = its PartnerView). help: CC, damage and
+        basics on our jungler; peel: its shield / heal on the target when it
+        is low, CC and basics, no damage spells; leave: nothing."""
+        t = f.t
+        if mode == "leave" or not self.can_act(t) or getattr(self, "gone", False):
+            return None
+        peel_hp = self.beh["peel_below_hp"] if self.beh is not None else 0.6
+        if hasattr(self, "help_ally") and ally.hp / ally.base_max_hp <= peel_hp:
+            s = self.help_ally(f, ally)
+            if s:
+                return s
+        g = f.gap()
+        slots = list(self.CC) + (list(self.DAMAGE) if mode == "help" else [])
+        for s in slots:
+            if self.has(s, t) and g <= self.range_of(s) and self.use(s, f):
+                return s
+        if g <= self.attack_range and t >= self.next_swing:
+            if mode == "help":
+                self.fight_back(f)
+            self.swing(f)
+            return "basic"
+        return None
 
     # the rule
     def act(self, f):
+        if self.beh is not None:
+            return self.act_preset(f)
         t = f.t
         if not self.can_act(t):
             return None
@@ -919,16 +1073,29 @@ def death_cost():
     return 1.0 + KNOBS["gank_kill_bonus"] + KNOBS["gank_death_penalty"]
 
 
-def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=None, start_health=None):
+def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=None, start_health=None,
+                 preset=None, partner=None, seed=0, seen=None, partner_mode=None):
     """One lane gank against a named enemy with its kit. Same steps as
     sim.run_gank (approach model): walk in, chase to its tower, escape from
     its lane partner. New: the target fights back by the rule above, its CC
     stops / slows our jungler, its dash moves it away, and he can die.
     hold (None = knob gank_hold_bait): hold the catch ability until the
     enemy has used its dash (or knob gank_hold_max_s has passed).
-    start_health: None = full Health; 0.4 = he starts the gank at 40%."""
+    start_health: None = full Health; 0.4 = he starts the gank at 40%.
+
+    Step e1b (all left out = step e1 exactly):
+      preset   a behaviour preset (data/enemy_behaviour.json): "human",
+               "passive", "aggressive"; None or "e1" = step e1's rule.
+      partner  the lane partner's name (a kit); None = the roster-average
+               partner as before.
+      seed     the random draws of a preset run (ward, partner mode,
+               skillshots): the same seed gives the same gank.
+      seen     force the ward branch (True / False); None = draw it.
+      partner_mode  force "help" / "peel" / "leave"; None = draw it."""
     if hold is None:
         hold = KNOBS["gank_hold_bait"]
+    beh = behaviour(preset)
+    rng = random.Random(seed) if beh is not None else None
     ap = approach or sim.gank_approach(setup, level)
     eng = sim.make_engine(setup, level=level)
     eng.flasks_pending = []
@@ -944,14 +1111,48 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     eng.last_taken = start - quiet
     eng.grass_share = 0.0
     reveal = float(KNOBS["gank_reveal_gap_units"])
+    # e1b: a warded lane sees him coming -> it starts backing off earlier
+    # (farther away) and reacts at once
+    ward_seen = False
+    if beh is not None:
+        tgt.beh, tgt.rng = beh, rng
+        w = beh["ward_chance"]
+        if "Nissa" in (enemy_name, partner):     # her pet sits in a bush (passive)
+            w = 1 - (1 - w) * (1 - beh["pet_vision_chance"])
+        ward_seen = (rng.random() < w) if seen is None else bool(seen)
+        if ward_seen:
+            reveal += beh["head_start_s"] * tgt.move
+            reaction = 0.0
     eng.gap = reveal
     near = KNOBS["gank_enemies_near"]
     eng.enemy_shapers_near = near
     p_dmg, p_int = sim.partner_attack(level)
     phys_k, magic_k = enemy_damage_split()
-    partner = sim.Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg * phys_k, interval=p_int, is_shaper=True)
-    partner.next_swing = start + reaction
+    partner_e = sim.Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg * phys_k, interval=p_int, is_shaper=True)
+    partner_e.next_swing = start + reaction
     magic_dps = magic_k * p_dmg / p_int
+    # e1b: a named lane partner with its own kit
+    kp, mode, pv, dp = None, None, None, [0.0]
+    if partner is not None:
+        kp = make_enemy(partner, level)
+        kp.beh, kp.rng = beh, rng
+        if partner_mode is not None:
+            mode = partner_mode
+        elif beh is None:
+            mode = "help"
+        else:
+            x, acc = rng.random(), 0.0
+            mode = "leave"
+            for m in ("help", "peel", "leave"):
+                acc += beh["partner"][m]
+                if x < acc:
+                    mode = m
+                    break
+        kp.ally = tgt
+        kp.next_swing = start + reaction
+        for s in kp.ready:
+            kp.ready[s] = start + reaction
+        dp[0] = float(beh["partner_start_units"]) if beh is not None else 450.0
     tgt.next_swing = start + reaction
     for s in tgt.ready:
         tgt.ready[s] = start + reaction        # it reacts before it casts
@@ -963,6 +1164,11 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     hp0 = eng.hp
     f = Fight(eng, tgt, "gank")
     flee = ap["flee_units"]
+    if beh is not None or kp is not None:
+        f.t0, f.hp0, f.flee, f.closer_used = start + reaction, hp0, flee, False
+    if kp is not None:
+        pv = PartnerView(f, kp, lambda: dp[0], lambda: max(dp[0], f.gap()))
+        want = kp.attack_range if kp.attack_range > 200 else 130.0
     end = start + KNOBS["gank_max_s"]
     contact = None
     outcome = "time"
@@ -981,16 +1187,26 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
                 eng.ready[slot] = max(eng.ready[slot], t + dt)
         pace = max(1.0, tgt.move)
         safe_at = min(end, t + max(0.0, flee - f.run) / pace + max(0.0, start + reaction - t))
+        gap_before = eng.gap
         eng.step(dt, r_policy=r_policy, window_end=safe_at)
         t = eng.t
+        if beh is not None and eng.gap < gap_before - 1.0:
+            f.closer_used = True       # e1b: his dash / leap / pull closed the gap
         if contact is None and eng.gap <= bk.ATTACK_RANGE:
             contact = t - start
         if not eng.in_combat and (eng.last_dealt >= start or eng.last_taken >= start):
             eng.in_combat = True
         f.update()
         # the enemy acts (after its reaction time)
+        if kp is not None:
+            tgt.ally_near = mode != "leave" and dp[0] <= 600.0
         if t - start >= reaction and tgt.hp > 0:
             tgt.act(f)
+        # e1b: the named lane partner walks in (help / peel) and acts
+        if kp is not None and t - start >= reaction and mode != "leave":
+            if dp[0] > want and t >= kp.lock_until and kp.stunned_until <= t:
+                dp[0] = max(want, dp[0] - kp.move * dt)
+            kp.act_partner(pv, mode, tgt)
         st = eng.stats()
         # the target runs: not while stunned, rooted, casting or swinging; a
         # dash ignores slows
@@ -1013,10 +1229,10 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
             eng.w_links = []
         if contact is None and eng.gap <= bk.ATTACK_RANGE:
             contact = t - start
-        if near >= 2 and t - start >= reaction:
-            if t >= partner.next_swing:
-                eng.take_hit(partner, f.jungler_stats())
-                partner.next_swing = t + p_int
+        if kp is None and near >= 2 and t - start >= reaction:
+            if t >= partner_e.next_swing:
+                eng.take_hit(partner_e, f.jungler_stats())
+                partner_e.next_swing = t + p_int
             eng.take_magic(magic_dps * dt * (near - 1), f.jungler_stats())
         if tgt.hp <= 0:
             outcome = "kill"
@@ -1024,7 +1240,7 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
         if eng.hp <= 0:
             outcome = "died"
             break
-        if f.run >= flee:
+        if f.run >= flee or getattr(tgt, "gone", False):
             outcome = "safe"
             break
     chase_s = eng.t - start
@@ -1032,9 +1248,18 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     dealt = min(1.0, eng.dmg_dealt / base)
     killed = outcome == "kill"
     hp_after_chase = eng.hp
-    if outcome != "died":
+    if outcome != "died" and kp is None:
         esc = sim.escape(eng, KNOBS["gank_escape_to_fog_units"] + KNOBS["gank_brush_depth_units"],
-                         partner, p_int, magic_dps, near - 1)
+                         partner_e, p_int, magic_dps, near - 1)
+    elif outcome != "died":
+        # e1b: the named partner chases him out with its basics (its
+        # abilities are left out here; its speed is the roster's, as before)
+        pe = sim.Enemy(partner, 1e9, 0, 0, attack=kp.basic_ad, interval=kp.interval, is_shaper=True,
+                       power=kp.power)
+        pe.next_swing = max(eng.t, kp.next_swing)
+        chasers = 0 if mode == "leave" or getattr(kp, "gone", False) else 1
+        esc = sim.escape(eng, KNOBS["gank_escape_to_fog_units"] + KNOBS["gank_brush_depth_units"],
+                         pe, kp.interval, 0.0, chasers)
     else:
         esc = {"escape_s": 0.0, "escaped": False}
     mx = eng.stats().max_hp
@@ -1047,7 +1272,7 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     value = dealt + KNOBS["gank_kill_bonus"] * (1.0 if killed else 0.0) - KNOBS["gank_hp_weight"] * lost_pct
     if died:
         value -= death_cost()
-    return {"enemy": enemy_name, "damage": eng.dmg_dealt, "target_hp": base, "pct": dealt,
+    out = {"enemy": enemy_name, "damage": eng.dmg_dealt, "target_hp": base, "pct": dealt,
             "lost": lost, "lost_pct": lost_pct,
             "chase_lost_pct": max(0.0, hp0 - hp_after_chase) / mx,
             "escape_lost_pct": max(0.0, hp_after_chase - eng.hp) / mx,
@@ -1063,9 +1288,15 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
             "contact_s": contact if contact is not None else chase_s,
             "chase_s": chase_s, "escape_s": esc["escape_s"], "escaped": esc["escaped"],
             "run_units": f.run}
+    if beh is not None or kp is not None:
+        out.update(preset=preset, partner=partner, partner_mode=mode, ward_seen=ward_seen, seed=seed,
+                   partner_dealt=kp.dealt if kp is not None else None,
+                   partner_casts=[(round(c[0] - start, 2), c[1]) for c in kp.casts] if kp is not None else [])
+    return out
 
 
-def gank_result(setup, enemy_name, level, hold=None, approach=None, start_health=None):
+def gank_result(setup, enemy_name, level, hold=None, approach=None, start_health=None,
+                preset=None, partner=None, seed=0, seen=None, partner_mode=None):
     """THE call for step (e2): one gank vs `enemy_name` at `level`, the
     better R timing kept at level 6+ (as sim.best_gank). Returns the
     run_kit_gank dict plus "policy". enemy_name None = the old average
@@ -1074,7 +1305,10 @@ def gank_result(setup, enemy_name, level, hold=None, approach=None, start_health
     hold: None = knob gank_hold_bait (as sim.best_gank); True / False
     forces it.
     start_health: None = full Health; a share of his max (0.4 = 40%,
-    capped at 1) = he starts the gank that low. `setup` is not changed."""
+    capped at 1) = he starts the gank that low. `setup` is not changed.
+    preset / partner / seed / seen / partner_mode: step e1b, see
+    run_kit_gank (ignored for enemy_name None). For the expected value over
+    many ganks and team comps use enemy_pools.gank_value."""
     ap = approach or sim.gank_approach(setup, level)
     policies = ("finisher", "opener") if level >= 6 else (None,)
     if enemy_name is None:
@@ -1091,7 +1325,8 @@ def gank_result(setup, enemy_name, level, hold=None, approach=None, start_health
             runs.append((p, r))
     else:
         runs = [(p, run_kit_gank(setup, level, enemy_name, p, approach=ap, hold=hold,
-                                 start_health=start_health)) for p in policies]
+                                 start_health=start_health, preset=preset, partner=partner, seed=seed,
+                                 seen=seen, partner_mode=partner_mode)) for p in policies]
     p, r = max(runs, key=lambda x: x[1]["net"])
     out = dict(r, policy=p)
     if enemy_name is None:

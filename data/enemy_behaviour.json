@@ -1,0 +1,63 @@
+{
+  "what": "How an enemy laner (and its lane partner) behaves when our jungler ganks it. Three presets for step (e1b) and later; 'e1' re-makes step e1's numbers. Muzzy may edit any value. Not from bot matches (bots don't play like people: Muzzy 2026-12-22). Map-level behaviour (rotations, camp steals, counter-jungling) is step e2, not here. notes/sim2/STEP_E1B.md.",
+  "default": "human",
+  "presets": {
+    "e1": {
+      "what": "Step e1's rule, unchanged (knobs enemy_dash_gap_units, enemy_dash_below_hp, enemy_fight_back_gap_units, enemy_shield_below_hp, enemy_skillshots_land). No wards, every skillshot lands, the lane partner is the roster average (or, if a partner is named, it always helps)."
+    },
+    "human": {
+      "what": "A decent 2014 player (the default).",
+      "ward_chance": {"value": 0.5, "why": "A lane ward covers the jungler's way in about half the time: a decent laner wards the river or tri-brush on his side, but wards run out and a jungler picks the unwarded side. Guess; no 2014 ward statistics found."},
+      "pet_vision_chance": {"value": 0.5, "why": "Nissa's pet Tal'ah sits in a bush she walked through and gives vision (her passive, shaper file). Half the time it is the bush he comes through. Guess."},
+      "head_start_s": {"value": 1.5, "why": "Seen by a ward, the laner starts backing off as he walks in: about 1.5 s earlier than an unseen gank (the walk from the brush to the lane is ~2 s, map_vim.md). He starts this many seconds of running farther away and reacts at once."},
+      "fight": {"value": "pays", "why": "Stands and fights only when the trade is going its way (it would kill him first, counting the partner) or it can't get away (he is faster and will catch it before its tower). Otherwise it runs and only uses CC to slow him."},
+      "pays_margin": {"value": 1.25, "why": "Fights only if it would win with room to spare: his time to die x 1.25 must still be less than its own. People overrate a close trade less when their life is on the line."},
+      "read_after_s": {"value": 0.75, "why": "It needs a moment of trading to read the health bars; before that it does not fight unless cornered."},
+      "dash": {"value": "hold", "why": "Holds its dash for his gap-closer (the human side of Muzzy's hold-to-bait): dashes once he has used his dash or leap and is close, or when it is low. Against a jungler who only walks, it holds until low."},
+      "dash_gap_units": {"value": 200, "why": "After his gap-closer, 'he is on me' = melee reach plus a step."},
+      "dash_below_hp": {"value": 0.35, "why": "Don't die holding the dash: a bit lower than e1's 40% because a decent player trusts his read longer."},
+      "shield_below_hp": {"value": 0.5, "why": "As e1: a self-shield or Armor buff goes up at half Health."},
+      "accuracy": {"value": 0.7, "why": "Skillshots on a jungler running straight at you: a decent player lands most but not all. Guess between bots (always, e1) and panic (passive)."},
+      "damage_while_running": {"value": false, "why": "Running away, it casts only crowd control (it helps the escape); damage spells cost running time and wait for a fight that pays."},
+      "partner": {"value": {"help": 0.55, "peel": 0.30, "leave": 0.15}, "why": "A human lane partner reacts: usually turns to fight (help), sometimes only protects (CC, shields, heals on the target), now and then leaves the target to die (too far, too scared). Guess."},
+      "partner_start_units": {"value": 450, "why": "Lane partners stand near each other in lane; a ranged partner is already in reach (550), a melee one walks in."},
+      "peel_below_hp": {"value": 0.6, "why": "The partner puts its shield / heal on the target once it is below 60%."}
+    },
+    "passive": {
+      "what": "A careful or scared player: wards a lot, runs at once, rarely fights.",
+      "ward_chance": {"value": 0.7, "why": "Scared players ward their side more often."},
+      "pet_vision_chance": {"value": 0.5, "why": "Same pet, same bushes."},
+      "head_start_s": {"value": 2.0, "why": "Already playing back: starts backing off earlier."},
+      "fight": {"value": "cornered", "why": "Fights only when it can't get away."},
+      "pays_margin": {"value": 1.5, "why": "Not used with fight 'cornered'; kept for edits."},
+      "read_after_s": {"value": 0.75, "why": "As human."},
+      "dash": {"value": "early", "why": "Dashes as soon as he shows up: safe but wastes the dash before his gap-closer."},
+      "dash_gap_units": {"value": 700, "why": "'He shows up' = he is revealed (gank_reveal_gap_units 500) or closer."},
+      "dash_below_hp": {"value": 0.5, "why": "Panics at half Health."},
+      "shield_below_hp": {"value": 0.7, "why": "Shields early."},
+      "accuracy": {"value": 0.6, "why": "Throws while running away: misses more."},
+      "damage_while_running": {"value": false, "why": "Only runs."},
+      "partner": {"value": {"help": 0.30, "peel": 0.30, "leave": 0.40}, "why": "A careful partner often backs off too."},
+      "partner_start_units": {"value": 550, "why": "Stands a bit farther apart (playing safe)."},
+      "peel_below_hp": {"value": 0.7, "why": "Peels early."}
+    },
+    "aggressive": {
+      "what": "An over-confident player: wards little, stands and trades, dashes late.",
+      "ward_chance": {"value": 0.2, "why": "Forgets to ward while pushing."},
+      "pet_vision_chance": {"value": 0.5, "why": "Same pet, same bushes."},
+      "head_start_s": {"value": 1.0, "why": "Reacts late even when warded."},
+      "fight": {"value": "always", "why": "Fights whenever he is in its attack range."},
+      "pays_margin": {"value": 0.8, "why": "Not used with fight 'always'; kept for edits."},
+      "read_after_s": {"value": 0.5, "why": "Not used with fight 'always'."},
+      "dash": {"value": "late", "why": "Keeps the dash to the end: only dashes when low."},
+      "dash_gap_units": {"value": 150, "why": "Not used with dash 'late'."},
+      "dash_below_hp": {"value": 0.25, "why": "Dashes only when nearly dead."},
+      "shield_below_hp": {"value": 0.35, "why": "Shields late."},
+      "accuracy": {"value": 0.75, "why": "Stands still and aims at a target walking into it: lands a little more than human."},
+      "damage_while_running": {"value": true, "why": "Throws everything it has."},
+      "partner": {"value": {"help": 0.80, "peel": 0.15, "leave": 0.05}, "why": "An aggressive partner jumps in."},
+      "partner_start_units": {"value": 400, "why": "Plays close to its lane mate."},
+      "peel_below_hp": {"value": 0.4, "why": "Peels late (it is busy hitting)."}
+    }
+  }
+}
