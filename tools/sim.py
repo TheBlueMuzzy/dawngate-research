@@ -2889,7 +2889,17 @@ def partner_move():
     return sum(v * share for v, share in target_speeds())
 
 
-def run_gank(setup, level, target_move, r_policy=None, approach=None, enemy=None):
+def start_hp(start_health, max_hp):
+    """Health at the start of a gank: start_health None = full; a number =
+    that share of his max Health (0.4 = 40%), capped at full."""
+    if start_health is None:
+        return None
+    if start_health <= 0:
+        raise ValueError("start_health must be above 0 (a share of max Health, 0.4 = 40%)")
+    return min(1.0, start_health) * max_hp
+
+
+def run_gank(setup, level, target_move, r_policy=None, approach=None, enemy=None, start_health=None):
     """One gank against a target of speed `target_move`.
 
     enemy (Sim 2.0 e1): a name from enemy_kits.KITS (e.g. "Vex") = a gank
@@ -2901,10 +2911,12 @@ def run_gank(setup, level, target_move, r_policy=None, approach=None, enemy=None
     as `approach`; best_gank does it once per level).
     Returns damage dealt (share of the target's Health, capped at 100%),
     Health lost in chase + escape (share of his max), whether the target
-    died, and the value of this gank if it was not spotted (`net`)."""
+    died, and the value of this gank if it was not spotted (`net`).
+    start_health: None = full Health (as always); 0.4 = he starts at 40%."""
     if enemy is not None:
         import enemy_kits
-        return enemy_kits.run_kit_gank(setup, level, enemy, r_policy, approach=approach)
+        return enemy_kits.run_kit_gank(setup, level, enemy, r_policy, approach=approach,
+                                       start_health=start_health)
     if KNOBS["gank_model"] == "classic":
         return run_gank_classic(setup, level, target_move, r_policy)
     ap = approach or gank_approach(setup, level)
@@ -2937,6 +2949,8 @@ def run_gank(setup, level, target_move, r_policy=None, approach=None, enemy=None
     st = eng.stats()
     eng._last_max_hp = st.max_hp
     eng.tick(0.0, st)              # Warden's shield appears (if 10 s quiet)
+    if start_health is not None:
+        eng.hp = start_hp(start_health, st.max_hp)
     hp0 = eng.hp
     flee = ap["flee_units"]
     run = 0.0                      # how far the target has run toward its tower

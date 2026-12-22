@@ -895,13 +895,14 @@ def hold_slot(setup):
     return KNOBS["gank_hold_slots"].get(setup.get("shaper", "basko"))
 
 
-def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=None):
+def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=None, start_health=None):
     """One lane gank against a named enemy with its kit. Same steps as
     sim.run_gank (approach model): walk in, chase to its tower, escape from
     its lane partner. New: the target fights back by the rule above, its CC
     stops / slows our jungler, its dash moves it away, and he can die.
     hold (None = knob gank_hold_bait): hold the catch ability until the
-    enemy has used its dash (or knob gank_hold_max_s has passed)."""
+    enemy has used its dash (or knob gank_hold_max_s has passed).
+    start_health: None = full Health; 0.4 = he starts the gank at 40%."""
     if hold is None:
         hold = KNOBS["gank_hold_bait"]
     ap = approach or sim.gank_approach(setup, level)
@@ -933,6 +934,8 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     st = eng.stats()
     eng._last_max_hp = st.max_hp
     eng.tick(0.0, st)
+    if start_health is not None:
+        eng.hp = sim.start_hp(start_health, st.max_hp)
     hp0 = eng.hp
     f = Fight(eng, tgt, "gank")
     flee = ap["flee_units"]
@@ -1033,23 +1036,28 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
             "run_units": f.run}
 
 
-def gank_result(setup, enemy_name, level, hold=False, approach=None):
+def gank_result(setup, enemy_name, level, hold=False, approach=None, start_health=None):
     """THE call for step (e2): one gank vs `enemy_name` at `level`, the
     better R timing kept at level 6+ (as sim.best_gank). Returns the
     run_kit_gank dict plus "policy". enemy_name None = the old average
     shaper (sim.run_gank over the roster speeds is NOT used here: one run
-    at the roster's average speed)."""
+    at the roster's average speed).
+    start_health: None = full Health; a share of his max (0.4 = 40%,
+    capped at 1) = he starts the gank that low. `setup` is not changed."""
     ap = approach or sim.gank_approach(setup, level)
     policies = ("finisher", "opener") if level >= 6 else (None,)
     if enemy_name is None:
         v = sim.partner_move()
-        runs = [(p, sim.run_gank(setup, level, v, p, approach=ap)) for p in policies]
+        runs = [(p, sim.run_gank(setup, level, v, p, approach=ap, start_health=start_health))
+                for p in policies]
     else:
-        runs = [(p, run_kit_gank(setup, level, enemy_name, p, approach=ap, hold=hold)) for p in policies]
+        runs = [(p, run_kit_gank(setup, level, enemy_name, p, approach=ap, hold=hold,
+                                 start_health=start_health)) for p in policies]
     p, r = max(runs, key=lambda x: x[1]["net"])
     out = dict(r, policy=p)
     if enemy_name is None:
-        out.update(enemy="Average shaper", hp_end=max(0.0, 1 - r["lost_pct"]),
+        start = 1.0 if start_health is None else min(1.0, start_health)
+        out.update(enemy="Average shaper", hp_end=max(0.0, start - r["lost_pct"]),
                    ttk=r["chase_s"] if r["killed"] else None, enemy_escaped=r["outcome"] == "safe",
                    dash_used_at=None, hold=False, died=False)
     return out

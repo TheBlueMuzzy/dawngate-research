@@ -345,3 +345,24 @@ def test_no_hold_of_a_slot_he_has_not_learned():
     s = search2.shaper_setup("viridian")
     assert ek.gank_result(s, "Freia", 4, hold=True)["hold"] is False
     assert ek.gank_result(s, "Freia", 6, hold=True)["hold"] is True
+
+
+def test_gank_result_can_start_low():
+    """Fix 5: start_health (share of max) starts the gank that low; None =
+    full; above 1 is capped; the setup passed in is not changed."""
+    import copy
+    for enemy in ("Vex", None):
+        s = search2.shaper_setup("basko")
+        s0 = copy.deepcopy(s)
+        full = ek.gank_result(s, enemy, 4)
+        same = ek.gank_result(s, enemy, 4, start_health=None)
+        capped = ek.gank_result(s, enemy, 4, start_health=1.5)
+        low = ek.gank_result(s, enemy, 4, start_health=0.4)
+        assert s == s0
+        assert same == full and capped["hp_end"] == full["hp_end"] and capped["net"] == full["net"]
+        assert low["hp_end"] <= 0.4 + 1e-9 and low["hp_end"] < full["hp_end"]
+    try:
+        ek.gank_result(search2.shaper_setup("basko"), "Vex", 4, start_health=0.0)
+        assert False, "start_health 0 should raise"
+    except ValueError:
+        pass
