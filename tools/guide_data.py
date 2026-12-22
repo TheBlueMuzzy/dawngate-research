@@ -160,15 +160,20 @@ _tabs = [
      "note": "Armor bruiser: Adamance and Defiance with Decay, Justice and Ambition first. Adamance comes 4th: "
              "it is better once you have more Armor (bought 1st-3rd it scored lower). Lockdown (Adamance) slows "
              "everyone near you after 5 physical hits. Health 3118, Armor 216 at 25:00."},
-    {"id": "scaling", "name": "Scaling", "first_back": _INV(_PS["first_back"]),
-     "full": _PS["order"], "defence": _alt({a: v["sell"] for a, v in _PS["alt"].items()}),
-     # Muzzy (2026-12-21): "decay is solid in the scaling build as well. % damage is always considered scaling"
-     # -> sim's best slot was Rebirth's; Muzzy (2.b): "remove subjugation for decay" (same score, keeps Rebirth's
-     # Haste). Strife > Glory > Justice > Prosperity > Rebirth > Decay: Health 4143, Haste 55, kill 6.5 s.
-     "note": "Glory tank: Strife and Prosperity early so they charge up (Prosperity: +1 stack a minute, full after "
-             "10 minutes). Glory burns everyone near you (about 40 damage a second per enemy at 25:00) and Decay "
-             "burns 6% of their max Health with each ability: % damage that grows with the fight. Stay on them "
-             "with your jump stun. Health 4143 at 25:00, the most of any tab; Rebirth heals you when you drop low."},
+    # Scaling, updated after two watched practice matches (Muzzy 2026-12-21). Was the Glory tank (Strife > Glory >
+    # Justice > Prosperity > Rebirth > Decay); Glory out ("I'm not near enemies long enough for it to matter"),
+    # Subjugation in (tools/petrus_no_glory.py: 1.531 vs 1.493, tie, best duel survival). Order is Muzzy's:
+    # "Strife ... get might right after strife so that it can build up the stacks, but then build discipline out
+    # of the original resilience ... subjugation as the 2nd legendary item. then maybe decay (building off that
+    # might), then back to justice, then rampancy, then faith." Sim: 1.525 (ties the other orders, <= .006).
+    {"id": "scaling", "name": "Scaling", "first_back": ["Might", "Life"],
+     "full": ["Strife", "Subjugation", "Decay", "Justice", "Rampancy", "Faith"],
+     "defence": _alt({"Stability": "Faith"}),
+     "note": "Strife first. Then buy a second Might straight away: Strife replaces Might's Soul Collector, so a "
+             "new Might starts its stacks again (up to 30: +120 Health, +15 Power) and carries them into Decay. "
+             "Turn your starting Resilience into Discipline, then Subjugation: it cuts the damage of whoever you "
+             "hit, so you don't need to stay on them. Then Decay, Justice, and Rampancy (Power = 1.5% of your "
+             "max Health). Health 3643, Armor 131, Magic Resist 133 at 25:00."},
     {"id": "burst", "name": "Burst", "first_back": _INV(_PB["first_back"]),
      "full": _PB["pick"]["order"], "defence": _alt({a: v["sell"] for a, v in _PB["alt"].items()}),
      # Muzzy (2026-12-21): Decay out ("it takes 3 seconds for the dmg to come through ... a great dmg item for
@@ -179,17 +184,6 @@ _tabs = [
              "then Armor cut by Destruction, Judgement and Rage so the combo hits harder. Weave a basic attack "
              "between abilities. Kills a level-16 enemy in about 3.3 s. Power 239 but only 1948 Health: get in, "
              "kill, get out."},
-    # Muzzy (2026-12-21, after two watched practice matches): his match-1 build felt strong; Glory out ("I'm not
-    # near enemies long enough for it to matter"), "subj is good enough. update the page so I can use that build".
-    # tools/petrus_no_glory.py: Subjugation in Glory's slot 1.531 vs 1.493 (tie), best duel survival (+.130),
-    # 25:00 Health 3643, Armor 131, MR 133, Haste 45; kill at 16 7.25 s.
-    {"id": "muzzy", "name": "Muzzy's Build", "first_back": ["Might", "Life"],
-     "full": ["Strife", "Subjugation", "Justice", "Decay", "Rampancy", "Faith"],
-     "defence": _alt({"Stability": "Faith"}),
-     "note": "Tested in real practice matches. Strife charges up from your first back; Subjugation cuts the "
-             "damage of whoever you hit, so you don't need to stay on them; Rampancy turns all your Health into "
-             "Power (1.5% of max Health). Last item: Faith against magic damage, Stability against stuns. "
-             "Health 3643, Armor 131, Magic Resist 133 at 25:00."},
 ]
 for t in _tabs:
     t["core"] = t["full"][:3]
