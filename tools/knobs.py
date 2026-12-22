@@ -41,6 +41,15 @@ KNOBS = {
     "dt": 0.05,
     # Time Basko is locked in place casting an ability (no attack meanwhile).
     "cast_time_s": 0.25,
+    # GAME FILES (2026-12-22, LevelUpTuning): levels 10 and 20 give a spell
+    # point, not an ability rank.
+    "no_rank_levels": (10, 20),
+    # GAME FILES (AttributeTuning basicAttackCooldownMinimum): the fastest
+    # basic attack, whatever the Haste.
+    "fastest_attack_s": 0.4,
+    # GAME FILES (Artificer ability wind-ups): how long each Petrus cast locks
+    # him (Q 0.2, W 0.4 jump, R 0.15); E has none listed, so the default.
+    "petrus_cast_time_s": {"Q": 0.2, "W": 0.4, "E": 0.25, "R": 0.15},
     # Onslaught (E): the second cast becomes ready this long after the first,
     # and stays ready this long. Cooldown counts from the first cast.
     "e_recast_delay_s": 0.5,
@@ -299,8 +308,9 @@ KNOBS = {
     # How far R launches the target (units; the data gives no number). Only
     # matters in the gank chase (the target lands this much farther away).
     # While flying it can't run: knob petrus_r_airborne_s.
-    "petrus_r_knockback_units": 300,
-    "petrus_r_airborne_s": 0.5,
+    # GAME FILES (2026-12-22): 16 m = 544 units at 50 m/s = about 0.32 s.
+    "petrus_r_knockback_units": 544,
+    "petrus_r_airborne_s": 0.32,
 
     # ------------------------------------------------------------ Salous
     # (tools/salous.py, sim.SalousEngine) Picked with setup["shaper"] = "salous".

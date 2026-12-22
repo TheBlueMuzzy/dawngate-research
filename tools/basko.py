@@ -116,6 +116,8 @@ def ranks_at(order, level, max_order=None):
         if lvl in (6, 11, 16):
             ranks["R"] += 1
             continue
+        if lvl in KNOBS["no_rank_levels"]:   # game files: a spell point instead
+            continue
         for a in prio:
             cap = (lvl + 1) // 2 if KNOBS["rank_cap_rule"] else 5
             if ranks[a] < 5 and ranks[a] < cap:
@@ -201,11 +203,26 @@ def compute_stats(level, page, prof, temp, bs=None):
     s.regen5 = (base_line("health_regen_per_5s", level, bs)
                 + permanent_flat(page, prof, "HealthRegen_per5")) + temp.get("regen_flat", 0.0)
     move_pct = permanent_flat(page, prof, "MoveSpeed_pct") + temp.get("move_pct", 0.0)
-    s.move = (bs["movement_speed"] + 0.5 * haste) * (1 + move_pct / 100.0)
+    s.move = soft_cap_move((bs["movement_speed"] + 0.5 * haste) * (1 + move_pct / 100.0))
     s.attack_dmg = base_line("basic_attack_damage", level, bs) + bs["basic_attack_power_ratio"] * power
     as_growth = 1 + bs["attack_speed_growth_pct_per_level"] / 100.0 * (level - 1)
     s.attack_interval = bs["base_attack_time_seconds"] / as_growth * 100.0 / (100.0 + bs["attack_speed_per_haste_point"] * haste)
+    # game files (AttributeTuning basicAttackCooldownMinimum): never faster than 0.4 s
+    s.attack_interval = max(KNOBS["fastest_attack_s"], s.attack_interval)
     return s
+
+
+def soft_cap_move(raw):
+    """Game files (AttributeTuning MoveSpeedThreshold, in m/s x 34 units):
+    above ~415 counts 0.8x, above 510 0.5x, below 220 0.5x; the bands join up."""
+    m = raw / 34.0
+    if m > 15.0:
+        m = 6.92 + 0.5 * m
+    elif m > 12.2:
+        m = 2.42 + 0.8 * m
+    elif m < 6.48:
+        m = 3.24 + 0.5 * m
+    return m * 34.0
 
 
 def ability_cooldown(base_cd, stats):

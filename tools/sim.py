@@ -1039,6 +1039,8 @@ class PetrusEngine(Engine):
             self.spin_until = self.t
             self.spin_next_tick = 1e9
         super().used_ability(slot, st)
+        # game files: each ability's own wind-up
+        self.cast_lock = self.t + KNOBS["petrus_cast_time_s"].get(slot, KNOBS["cast_time_s"])
 
     def in_reach(self, e, reach):
         """Is enemy `e` within `reach` units? In the jungle and the duel the
@@ -1067,6 +1069,10 @@ class PetrusEngine(Engine):
         self.used_ability("E", st)
         self.ready["E"] = self.t + bk.ability_cooldown(pt.cd_value(pt.E_CD, r), st)
         self.spin_until = self.t + pt.E_DURATION
+        # Game files: casting E puts any of Q/W/R that is under 0.5 s from
+        # ready back to 0.5 s (so the spin isn't ended at once).
+        for a in ("Q", "W", "R"):
+            self.ready[a] = max(self.ready[a], self.t + 0.5)
         # Game files (modifier_Artificer_E_Spin Activate): the first hit lands
         # at the cast, then one every 0.5 s: 0, 0.5 ... 2.5 = 6 hits.
         self._last_max_hp = st.max_hp
