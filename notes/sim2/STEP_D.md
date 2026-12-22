@@ -131,10 +131,16 @@ Cell = take vim/min / farm vim/min at that minute; "-" = no win.
   - The team reward: Minor buff (stage 2: +25 Power, regen, 120 s), Major buff (stage 3: +50 Power, 180 s), Large Striders (stage 3, 4:00).
   - The stage change waits while it is in a fight (RankUpTimer `IsInCombat` loop), and a stage 2/3 take is a team fight, not a solo one.
 - Evidence for the fire reading: the game's own bots back off at **more than 4 fire stacks** (`condition_Bot_TooMuchParasiteFire`, maxFireStacks 4) - the designers expected the pile to build up.
+- Its attack pattern (fan server `gms/engine/lua/dgsim_npct.lua:7-8`, `gms/tests/test_brain.cpp:443-456`): stage 2 = four basics, then Breath; stage 3 = four basics, then Orbs and Breath in turn; ranged basics when nobody is in melee.
 - Plan: a step (d2) for stages 2 and 3 (team takes, not solo), before or after step (e) - Muzzy's call.
 
 ## UNSURE list
-- **Fire refresh**: the script says refresh (ResetDuration). It is the biggest lever by far: "no refresh" turns every "dies" above into a safe win. Worth one real look (below).
+- ~~Fire refresh~~: SETTLED from the files (2026-12-22, Muzzy: "something you can derive from the files"), four sources agree:
+  1. the 2014 script: `modifier_Parasite_Fire` OnStackModifier = IncrementStackCount, then ResetDuration;
+  2. the game engine: a modifier has ONE start time, and `nModifier.ResetDuration` sets it to now (fan server `gms/core/damage/pipeline.h:72-73`, from the game's own code at 0x008C7650) - so the whole pile gets a fresh 3 s, there are no per-stack timers;
+  3. the fan server's tests use the same rule for other stackers (`gms/tests/test_damage_edge.cpp:58, 602-607`: shields, King of Masks' stacker);
+  4. the game's own bots back off past 4 fire stacks (`condition_Bot_TooMuchParasiteFire`).
+  The `--no-refresh` run stays only as a "what if" (knob `parasite_fire_refresh`).
 - ~~Hunter on the Parasite~~ and ~~Mortal Strike on regen~~: settled by the review from the fan server's code (see above).
 - **Level after a respawn**: not modelled (a take only uses the first spawn's clock level). Wiki: half level; fan server: by match time.
 - Potions refill for free on a back (same rule as the second loop; small).
@@ -145,7 +151,7 @@ Cell = take vim/min / farm vim/min at that minute; "-" = no win.
 - Stage 2/3 attacks (breath, orbs) and the team buff: data only, not in fights.
 
 ## What a logged real Parasite take should check
-- **The fire**: does the stack count keep climbing past 2 in a long solo fight (refresh), and does the magic number on each swing = stacks x 10?
+- (Refresh is settled from the files, see above; no need to check it in game.) If a damage log is ever handy: does the magic number on each swing = stacks x 10?
   First swing: no fire damage? (damage log, "Parasite" source, physical vs magic lines).
 - The physical hit: 50 + 2 per Parasite level (before Armor).
 - Mortal Strike: is the potion's tick halved while burning?
