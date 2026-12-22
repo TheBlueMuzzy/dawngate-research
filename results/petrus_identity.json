@@ -10,12 +10,12 @@
    0
   ],
   [
-   300,
+   289,
    1280
   ],
   [
    600,
-   3421.0
+   3413.8
   ],
   [
    1500,
@@ -29,7 +29,7 @@
   ],
   [
    600,
-   80
+   82
   ],
   [
    660,
@@ -69,14 +69,14 @@
      "Glory",
      "Strife"
     ],
-    "clear_s": 107.6667,
-    "hp_left": 2206.0,
-    "gank_dealt_pct": 93.7,
-    "gank_lost_pct": 19.3333,
-    "gank_trade": 115.5667,
-    "duel": 0.526,
-    "phase_score": 1.3961,
-    "score": 0.961
+    "clear_s": 101.6333,
+    "hp_left": 2283.0,
+    "gank_dealt_pct": 93.5,
+    "gank_lost_pct": 18.8667,
+    "gank_trade": 115.7667,
+    "duel": 0.4952,
+    "phase_score": 1.4141,
+    "score": 0.9547
    },
    "full": {
     "items": [
@@ -87,16 +87,16 @@
      "Justice",
      "Faith"
     ],
-    "clear_s": 102.4667,
-    "hp_left": 4137.0,
+    "clear_s": 98.9667,
+    "hp_left": 4162.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.2,
-    "gank_trade": 141.8,
-    "duel": 0.1643,
-    "phase_score": 1.8167,
-    "score": 0.9905
+    "gank_lost_pct": 8.1667,
+    "gank_trade": 141.8333,
+    "duel": 0.0221,
+    "phase_score": 1.8588,
+    "score": 0.9405
    },
-   "score": 0.9758
+   "score": 0.9476
   },
   "T2 Decay > Glory > Prosperity > Strife": {
    "items": [
@@ -122,14 +122,14 @@
      "Glory",
      "Prosperity"
     ],
-    "clear_s": 108.3333,
-    "hp_left": 2406.0,
-    "gank_dealt_pct": 93.1,
-    "gank_lost_pct": 18.8667,
-    "gank_trade": 115.4333,
-    "duel": 0.6077,
-    "phase_score": 1.4336,
-    "score": 1.0206
+    "clear_s": 103.5333,
+    "hp_left": 2483.0,
+    "gank_dealt_pct": 92.4667,
+    "gank_lost_pct": 18.3333,
+    "gank_trade": 80.9667,
+    "duel": 0.5827,
+    "phase_score": 1.2245,
+    "score": 0.9036
    },
    "full": {
     "items": [
@@ -140,16 +140,16 @@
      "Justice",
      "Faith"
     ],
-    "clear_s": 102.0,
-    "hp_left": 4164.0,
+    "clear_s": 99.3333,
+    "hp_left": 4174.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.4,
-    "gank_trade": 141.6,
-    "duel": 0.1708,
-    "phase_score": 1.8208,
-    "score": 0.9958
+    "gank_lost_pct": 8.3667,
+    "gank_trade": 141.6333,
+    "duel": 0.0362,
+    "phase_score": 1.8585,
+    "score": 0.9474
    },
-   "score": 1.0082
+   "score": 0.9255
   },
   "T3 Strife > Decay > Glory > Prosperity": {
    "items": [
@@ -161,7 +161,7 @@
     "Faith"
    ],
    "bought_at_min": {
-    "Strife": 7.6,
+    "Strife": 7.5,
     "Decay": 11.8,
     "Glory": 14.8,
     "Prosperity": 18.4,
@@ -175,14 +175,14 @@
      "Decay",
      "Glory"
     ],
-    "clear_s": 106.9333,
-    "hp_left": 2357.0,
-    "gank_dealt_pct": 93.9667,
-    "gank_lost_pct": 18.6,
-    "gank_trade": 116.5333,
-    "duel": 0.5752,
-    "phase_score": 1.4428,
-    "score": 1.009
+    "clear_s": 100.4333,
+    "hp_left": 2435.0,
+    "gank_dealt_pct": 93.7,
+    "gank_lost_pct": 18.1667,
+    "gank_trade": 116.7,
+    "duel": 0.5501,
+    "phase_score": 1.4616,
+    "score": 1.0059
    },
    "full": {
     "items": [
@@ -193,16 +193,16 @@
      "Justice",
      "Faith"
     ],
-    "clear_s": 102.0,
-    "hp_left": 4171.0,
+    "clear_s": 98.1,
+    "hp_left": 4269.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.0333,
-    "gank_trade": 141.9667,
-    "duel": 0.196,
-    "phase_score": 1.8251,
-    "score": 1.0106
+    "gank_lost_pct": 7.8667,
+    "gank_trade": 142.1333,
+    "duel": 0.0827,
+    "phase_score": 1.8828,
+    "score": 0.9827
    },
-   "score": 1.0098
+   "score": 0.9943
   },
   "T4 Decay > Strife > Glory > Prosperity": {
    "items": [
@@ -228,14 +228,14 @@
      "Strife",
      "Glory"
     ],
-    "clear_s": 107.6667,
-    "hp_left": 2256.0,
-    "gank_dealt_pct": 93.7,
-    "gank_lost_pct": 19.3333,
-    "gank_trade": 115.5667,
-    "duel": 0.5599,
-    "phase_score": 1.4088,
-    "score": 0.9843
+    "clear_s": 101.5667,
+    "hp_left": 2333.0,
+    "gank_dealt_pct": 93.5,
+    "gank_lost_pct": 18.8667,
+    "gank_trade": 115.7667,
+    "duel": 0.5328,
+    "phase_score": 1.4269,
+    "score": 0.9799
    },
    "full": {
     "items": [
@@ -246,16 +246,16 @@
      "Justice",
      "Faith"
     ],
-    "clear_s": 102.0333,
-    "hp_left": 4167.0,
+    "clear_s": 98.4333,
+    "hp_left": 4223.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.0667,
-    "gank_trade": 141.9333,
-    "duel": 0.1919,
-    "phase_score": 1.8239,
-    "score": 1.0079
+    "gank_lost_pct": 8.0,
+    "gank_trade": 142.0,
+    "duel": 0.0658,
+    "phase_score": 1.8727,
+    "score": 0.9692
    },
-   "score": 0.9961
+   "score": 0.9746
   },
   "T5 Prosperity > Decay > Glory > Strife": {
    "items": [
@@ -281,14 +281,14 @@
      "Decay",
      "Glory"
     ],
-    "clear_s": 108.2667,
-    "hp_left": 2431.0,
-    "gank_dealt_pct": 93.1,
-    "gank_lost_pct": 18.8667,
-    "gank_trade": 115.4333,
-    "duel": 0.6532,
-    "phase_score": 1.4401,
-    "score": 1.0467
+    "clear_s": 103.4667,
+    "hp_left": 2508.0,
+    "gank_dealt_pct": 92.4667,
+    "gank_lost_pct": 18.3333,
+    "gank_trade": 80.9667,
+    "duel": 0.631,
+    "phase_score": 1.231,
+    "score": 0.931
    },
    "full": {
     "items": [
@@ -299,16 +299,16 @@
      "Justice",
      "Faith"
     ],
-    "clear_s": 101.9333,
-    "hp_left": 4189.0,
+    "clear_s": 99.5333,
+    "hp_left": 4199.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.4,
-    "gank_trade": 141.6,
-    "duel": 0.1851,
-    "phase_score": 1.8255,
-    "score": 1.0053
+    "gank_lost_pct": 8.3667,
+    "gank_trade": 141.6333,
+    "duel": 0.0528,
+    "phase_score": 1.8627,
+    "score": 0.9578
    },
-   "score": 1.026
+   "score": 0.9444
   },
   "T6 Decay > Glory > Justice (cooldowns sooner)": {
    "items": [
@@ -334,14 +334,14 @@
      "Glory",
      "Justice"
     ],
-    "clear_s": 99.7667,
-    "hp_left": 2156.0,
+    "clear_s": 96.6333,
+    "hp_left": 2233.0,
     "gank_dealt_pct": 100.0,
     "gank_lost_pct": 18.7667,
     "gank_trade": 131.2333,
-    "duel": 0.554,
-    "phase_score": 1.5193,
-    "score": 1.0366
+    "duel": 0.527,
+    "phase_score": 1.5278,
+    "score": 1.0274
    },
    "full": {
     "items": [
@@ -352,16 +352,16 @@
      "Prosperity",
      "Faith"
     ],
-    "clear_s": 102.1,
-    "hp_left": 3989.0,
+    "clear_s": 99.0,
+    "hp_left": 3999.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.4,
-    "gank_trade": 141.6,
-    "duel": 0.0348,
-    "phase_score": 1.7877,
-    "score": 0.9112
+    "gank_lost_pct": 8.3667,
+    "gank_trade": 141.6333,
+    "duel": -0.1203,
+    "phase_score": 1.8262,
+    "score": 0.8529
    },
-   "score": 0.9739
+   "score": 0.9402
   },
   "T7 Decay > Prosperity > Glory > Strife": {
    "items": [
@@ -387,14 +387,14 @@
      "Prosperity",
      "Glory"
     ],
-    "clear_s": 108.3333,
-    "hp_left": 2406.0,
-    "gank_dealt_pct": 93.1,
-    "gank_lost_pct": 18.8667,
-    "gank_trade": 115.4333,
-    "duel": 0.627,
-    "phase_score": 1.4336,
-    "score": 1.0303
+    "clear_s": 103.5333,
+    "hp_left": 2483.0,
+    "gank_dealt_pct": 92.4667,
+    "gank_lost_pct": 18.3333,
+    "gank_trade": 80.9667,
+    "duel": 0.6031,
+    "phase_score": 1.2245,
+    "score": 0.9138
    },
    "full": {
     "items": [
@@ -405,16 +405,16 @@
      "Justice",
      "Faith"
     ],
-    "clear_s": 101.9333,
-    "hp_left": 4189.0,
+    "clear_s": 99.5333,
+    "hp_left": 4199.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.4,
-    "gank_trade": 141.6,
-    "duel": 0.1851,
-    "phase_score": 1.8255,
-    "score": 1.0053
+    "gank_lost_pct": 8.3667,
+    "gank_trade": 141.6333,
+    "duel": 0.0528,
+    "phase_score": 1.8627,
+    "score": 0.9578
    },
-   "score": 1.0178
+   "score": 0.9358
   },
   "Site today (Sim's pick)": {
    "items": [
@@ -429,7 +429,7 @@
     "Decay": 8.3,
     "Judgement": 12.2,
     "Prosperity": 15.8,
-    "Glory": 18.7,
+    "Glory": 18.8,
     "Strife": 21.4,
     "Justice": 25.0
    },
@@ -440,14 +440,14 @@
      "Judgement",
      "Prosperity"
     ],
-    "clear_s": 108.1333,
-    "hp_left": 2256.0,
+    "clear_s": 103.1333,
+    "hp_left": 2280.0,
     "gank_dealt_pct": 92.6,
-    "gank_lost_pct": 18.6667,
-    "gank_trade": 115.1,
-    "duel": 0.5663,
-    "phase_score": 1.4046,
-    "score": 0.9854
+    "gank_lost_pct": 18.2,
+    "gank_trade": 115.5667,
+    "duel": 0.5386,
+    "phase_score": 1.4084,
+    "score": 0.9735
    },
    "full": {
     "items": [
@@ -458,16 +458,16 @@
      "Strife",
      "Justice"
     ],
-    "clear_s": 98.0333,
-    "hp_left": 4036.0,
+    "clear_s": 90.4,
+    "hp_left": 4039.0,
     "gank_dealt_pct": 100.0,
     "gank_lost_pct": 7.9,
     "gank_trade": 142.1,
-    "duel": 0.2918,
-    "phase_score": 1.8198,
-    "score": 1.0558
+    "duel": 0.1774,
+    "phase_score": 1.8676,
+    "score": 1.0225
    },
-   "score": 1.0206
+   "score": 0.998
   },
   "T1s Decay > Glory > Strife > Prosperity (Stability)": {
    "items": [
@@ -493,14 +493,14 @@
      "Glory",
      "Strife"
     ],
-    "clear_s": 107.6667,
-    "hp_left": 2206.0,
-    "gank_dealt_pct": 93.7,
-    "gank_lost_pct": 19.3333,
-    "gank_trade": 115.5667,
-    "duel": 0.526,
-    "phase_score": 1.3961,
-    "score": 0.961
+    "clear_s": 101.6333,
+    "hp_left": 2283.0,
+    "gank_dealt_pct": 93.5,
+    "gank_lost_pct": 18.8667,
+    "gank_trade": 115.7667,
+    "duel": 0.4952,
+    "phase_score": 1.4141,
+    "score": 0.9547
    },
    "full": {
     "items": [
@@ -511,16 +511,16 @@
      "Justice",
      "Stability"
     ],
-    "clear_s": 97.5667,
-    "hp_left": 4112.0,
+    "clear_s": 95.5333,
+    "hp_left": 4137.0,
     "gank_dealt_pct": 100.0,
     "gank_lost_pct": 8.3333,
     "gank_trade": 141.6667,
-    "duel": 0.1484,
-    "phase_score": 1.8328,
-    "score": 0.9906
+    "duel": 0.0148,
+    "phase_score": 1.8733,
+    "score": 0.9441
    },
-   "score": 0.9758
+   "score": 0.9494
   },
   "T2s Decay > Glory > Prosperity > Strife (Stability)": {
    "items": [
@@ -546,14 +546,14 @@
      "Glory",
      "Prosperity"
     ],
-    "clear_s": 108.3333,
-    "hp_left": 2406.0,
-    "gank_dealt_pct": 93.1,
-    "gank_lost_pct": 18.8667,
-    "gank_trade": 115.4333,
-    "duel": 0.6077,
-    "phase_score": 1.4336,
-    "score": 1.0206
+    "clear_s": 103.5333,
+    "hp_left": 2483.0,
+    "gank_dealt_pct": 92.4667,
+    "gank_lost_pct": 18.3333,
+    "gank_trade": 80.9667,
+    "duel": 0.5827,
+    "phase_score": 1.2245,
+    "score": 0.9036
    },
    "full": {
     "items": [
@@ -564,16 +564,16 @@
      "Justice",
      "Stability"
     ],
-    "clear_s": 98.0667,
-    "hp_left": 4139.0,
+    "clear_s": 95.3333,
+    "hp_left": 4149.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.9667,
-    "gank_trade": 141.0333,
-    "duel": 0.1395,
-    "phase_score": 1.832,
-    "score": 0.9858
+    "gank_lost_pct": 8.9333,
+    "gank_trade": 141.0667,
+    "duel": 0.0076,
+    "phase_score": 1.871,
+    "score": 0.9393
    },
-   "score": 1.0032
+   "score": 0.9214
   },
   "T3s Strife > Decay > Glory > Prosperity (Stability)": {
    "items": [
@@ -585,7 +585,7 @@
     "Stability"
    ],
    "bought_at_min": {
-    "Strife": 7.6,
+    "Strife": 7.5,
     "Decay": 11.8,
     "Glory": 14.8,
     "Prosperity": 18.4,
@@ -599,14 +599,14 @@
      "Decay",
      "Glory"
     ],
-    "clear_s": 106.9333,
-    "hp_left": 2357.0,
-    "gank_dealt_pct": 93.9667,
-    "gank_lost_pct": 18.6,
-    "gank_trade": 116.5333,
-    "duel": 0.5752,
-    "phase_score": 1.4428,
-    "score": 1.009
+    "clear_s": 100.4333,
+    "hp_left": 2435.0,
+    "gank_dealt_pct": 93.7,
+    "gank_lost_pct": 18.1667,
+    "gank_trade": 116.7,
+    "duel": 0.5501,
+    "phase_score": 1.4616,
+    "score": 1.0059
    },
    "full": {
     "items": [
@@ -617,16 +617,16 @@
      "Justice",
      "Stability"
     ],
-    "clear_s": 96.9333,
-    "hp_left": 4146.0,
+    "clear_s": 94.6667,
+    "hp_left": 4244.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.1667,
-    "gank_trade": 141.8333,
-    "duel": 0.1708,
-    "phase_score": 1.8418,
-    "score": 1.0063
+    "gank_lost_pct": 8.0333,
+    "gank_trade": 141.9667,
+    "duel": 0.0505,
+    "phase_score": 1.8974,
+    "score": 0.9739
    },
-   "score": 1.0076
+   "score": 0.9899
   },
   "T4s Decay > Strife > Glory > Prosperity (Stability)": {
    "items": [
@@ -652,14 +652,14 @@
      "Strife",
      "Glory"
     ],
-    "clear_s": 107.6667,
-    "hp_left": 2256.0,
-    "gank_dealt_pct": 93.7,
-    "gank_lost_pct": 19.3333,
-    "gank_trade": 115.5667,
-    "duel": 0.5599,
-    "phase_score": 1.4088,
-    "score": 0.9843
+    "clear_s": 101.5667,
+    "hp_left": 2333.0,
+    "gank_dealt_pct": 93.5,
+    "gank_lost_pct": 18.8667,
+    "gank_trade": 115.7667,
+    "duel": 0.5328,
+    "phase_score": 1.4269,
+    "score": 0.9799
    },
    "full": {
     "items": [
@@ -670,16 +670,16 @@
      "Justice",
      "Stability"
     ],
-    "clear_s": 97.0667,
-    "hp_left": 4142.0,
+    "clear_s": 95.0333,
+    "hp_left": 4198.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.2333,
-    "gank_trade": 141.7667,
-    "duel": 0.1663,
-    "phase_score": 1.8405,
-    "score": 1.0034
+    "gank_lost_pct": 8.1333,
+    "gank_trade": 141.8667,
+    "duel": 0.0413,
+    "phase_score": 1.8872,
+    "score": 0.9642
    },
-   "score": 0.9939
+   "score": 0.972
   },
   "T5s Prosperity > Decay > Glory > Strife (Stability)": {
    "items": [
@@ -705,14 +705,14 @@
      "Decay",
      "Glory"
     ],
-    "clear_s": 108.2667,
-    "hp_left": 2431.0,
-    "gank_dealt_pct": 93.1,
-    "gank_lost_pct": 18.8667,
-    "gank_trade": 115.4333,
-    "duel": 0.6532,
-    "phase_score": 1.4401,
-    "score": 1.0467
+    "clear_s": 103.4667,
+    "hp_left": 2508.0,
+    "gank_dealt_pct": 92.4667,
+    "gank_lost_pct": 18.3333,
+    "gank_trade": 80.9667,
+    "duel": 0.631,
+    "phase_score": 1.231,
+    "score": 0.931
    },
    "full": {
     "items": [
@@ -723,16 +723,16 @@
      "Justice",
      "Stability"
     ],
-    "clear_s": 98.0667,
-    "hp_left": 4164.0,
+    "clear_s": 95.3333,
+    "hp_left": 4174.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.9667,
-    "gank_trade": 141.0333,
-    "duel": 0.1623,
-    "phase_score": 1.8367,
-    "score": 0.9995
+    "gank_lost_pct": 8.9333,
+    "gank_trade": 141.0667,
+    "duel": 0.025,
+    "phase_score": 1.8757,
+    "score": 0.9504
    },
-   "score": 1.0231
+   "score": 0.9407
   },
   "T6s Decay > Glory > Justice (cooldowns sooner) (Stability)": {
    "items": [
@@ -758,14 +758,14 @@
      "Glory",
      "Justice"
     ],
-    "clear_s": 99.7667,
-    "hp_left": 2156.0,
+    "clear_s": 96.6333,
+    "hp_left": 2233.0,
     "gank_dealt_pct": 100.0,
     "gank_lost_pct": 18.7667,
     "gank_trade": 131.2333,
-    "duel": 0.554,
-    "phase_score": 1.5193,
-    "score": 1.0366
+    "duel": 0.527,
+    "phase_score": 1.5278,
+    "score": 1.0274
    },
    "full": {
     "items": [
@@ -776,16 +776,16 @@
      "Prosperity",
      "Stability"
     ],
-    "clear_s": 98.2333,
-    "hp_left": 3964.0,
+    "clear_s": 95.4667,
+    "hp_left": 3974.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.9667,
-    "gank_trade": 141.0333,
-    "duel": 0.0247,
-    "phase_score": 1.7988,
-    "score": 0.9118
+    "gank_lost_pct": 8.9333,
+    "gank_trade": 141.0667,
+    "duel": -0.1349,
+    "phase_score": 1.8379,
+    "score": 0.8515
    },
-   "score": 0.9742
+   "score": 0.9395
   },
   "T7s Decay > Prosperity > Glory > Strife (Stability)": {
    "items": [
@@ -811,14 +811,14 @@
      "Prosperity",
      "Glory"
     ],
-    "clear_s": 108.3333,
-    "hp_left": 2406.0,
-    "gank_dealt_pct": 93.1,
-    "gank_lost_pct": 18.8667,
-    "gank_trade": 115.4333,
-    "duel": 0.627,
-    "phase_score": 1.4336,
-    "score": 1.0303
+    "clear_s": 103.5333,
+    "hp_left": 2483.0,
+    "gank_dealt_pct": 92.4667,
+    "gank_lost_pct": 18.3333,
+    "gank_trade": 80.9667,
+    "duel": 0.6031,
+    "phase_score": 1.2245,
+    "score": 0.9138
    },
    "full": {
     "items": [
@@ -829,17 +829,17 @@
      "Justice",
      "Stability"
     ],
-    "clear_s": 98.0667,
-    "hp_left": 4164.0,
+    "clear_s": 95.3333,
+    "hp_left": 4174.0,
     "gank_dealt_pct": 100.0,
-    "gank_lost_pct": 8.9667,
-    "gank_trade": 141.0333,
-    "duel": 0.1623,
-    "phase_score": 1.8367,
-    "score": 0.9995
+    "gank_lost_pct": 8.9333,
+    "gank_trade": 141.0667,
+    "duel": 0.025,
+    "phase_score": 1.8757,
+    "score": 0.9504
    },
-   "score": 1.0149
+   "score": 0.9321
   }
  },
- "best": "T5 Prosperity > Decay > Glory > Strife"
+ "best": "Site today (Sim's pick)"
 }

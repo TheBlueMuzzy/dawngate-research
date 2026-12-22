@@ -8,22 +8,32 @@ sensitivity runs). Change a value here and re-run `python tools/run_all.py`.
 
 KNOBS = {
     # ---------------------------------------------------------------- economy
-    # Vim you have at 0:00. Not in any source. 500 buys one basic item
-    # (340-460) plus a potion, which is what most MOBAs aim a start at.
+    # Vim you have at 0:00. Game files (RewardsTuning) confirm 500.
     "starting_vim": 500,
-    # Passive vim per minute. Patch 26 says "increased by 100 Vim per minute,
-    # up from 40" - we read it as 100 per minute in total.
+    # Passive vim. Game files (RewardsTuning passiveGold 100,
+    # passiveStartDelayInSeconds 60): 100 a minute, paid from 1:00 on.
+    # Use passive_vim(t) below, never per_min * t.
     "passive_vim_per_min": 100,
+    "passive_vim_start_s": 60,
+    # Spirit Wells (Sim 2.0, notes/sim2/map_vim.md; LevelGameplayTuning, GMS
+    # wells.h, checked against match DB 2226 vs model 2145): each of your wells
+    # gains a worker every 15 s from 0:00, up to 18 (full at 4:30); each worker
+    # pays 1.5 vim a minute to every player on its side. 2 wells = ~142 vim
+    # by 5:00, then 54 a minute. 0 wells = the old sim (no well income).
+    "spirit_wells": 2,
+    "well_worker_every_s": 15,
+    "well_max_workers": 18,
+    "well_vim_per_worker_min": 1.5,
     # Hunter role: 25% chance of +30 vim per creature kill -> we use the
     # average, 7.5 vim per kill, so the sim has no dice.
     "hunter_bonus_vim_expected": 0.25 * 30,
 
     # -------------------------------------------------------------- levelling
     # Experience needed to go from level n to n+1 (index 0 = level 1 -> 2).
-    # NOT in the data. Chosen so one full clear of a side (1,875 XP)
-    # ends at level 5, a common MOBA rhythm. Changes the rank-up timing.
-    "xp_to_next_level": [280, 380, 480, 580, 680, 780, 880, 980, 1080, 1180,
-                         1280, 1380, 1480, 1580, 1680, 1780, 1880, 1980, 2080],
+    # Game files (LevelUpTuning xpRequired, cumulative 260, 610, 1050 ...):
+    # 260, then +90 a level. (Was a guess: 280, +100.)
+    "xp_to_next_level": [260, 350, 440, 530, 620, 710, 800, 890, 980, 1070,
+                         1160, 1250, 1340, 1430, 1520, 1610, 1700, 1790, 1880],
     # A basic ability's rank may not be higher than (level + 1) // 2
     # (rank 1 at level 1, rank 2 at level 3, rank 3 at level 5).
     # Not in the data; the usual MOBA rule.
@@ -36,10 +46,43 @@ KNOBS = {
     # half that spawn at 1:30. The Money Pigs spawn at 3:30, so they are left
     # out unless this is True.
     "include_money_pigs": False,
+    # Sim 2.0 (Muzzy 2026-12-23 "3. yes"; his matches 3-4: clear, then his own
+    # pigs, then the first back): run_clear takes the own-side Money Pigs after
+    # the last route camp (waits for their 3:30 spawn). +~177 vim, +215 XP.
+    # False = the old clear (route camps only).
+    "pigs_after_clear": True,
     # Simulation time step in seconds. Smaller = more exact, slower.
     "dt": 0.05,
     # Time Basko is locked in place casting an ability (no attack meanwhile).
     "cast_time_s": 0.25,
+    # GAME FILES (2026-12-22, LevelUpTuning): levels 10 and 20 give a spell
+    # point, not an ability rank.
+    "no_rank_levels": (10, 20),
+    # GAME FILES (AttributeTuning basicAttackCooldownMinimum): the fastest
+    # basic attack, whatever the Haste.
+    "fastest_attack_s": 0.4,
+    # Sim 2.0 (b): how Haste cuts COOLDOWNS (basko.haste_cooldown, the one
+    # helper every shaper uses). The formula is in the engine binary, not in
+    # any script. "flat_pct" (default, 2026-12-22): coef x Haste % off, plus
+    # loadout/item CDR in the same total (UNSURE), e.g. 50 Haste on a 0.6
+    # shaper = 30% (data/shapers_*.json cdr_pct_per_haste_point; wiki +
+    # Reddit summary found by Muzzy). "ratio": the old cd x 100 / (100 +
+    # coef x Haste) x (1 - CDR). Muzzy will measure it in a test match.
+    "haste_model": "flat_pct",
+    # Engine hasteMultiplierCap: at most this share cut off a cooldown, in
+    # both models (a 0.6 shaper reaches it at ~67 Haste). None = no cap.
+    "haste_cut_cap": 0.4,
+    # Also cap the basic-attack interval cut (False: attack speed keeps the
+    # ratio shape with only the 0.4 s floor above).
+    "haste_cap_attacks": False,
+    # UNSURE (real-engine test bench): does Rage (Furious Assault) pierce a
+    # jungle creature's defences? False = no (creatures have no bonus
+    # Armor/MR, the sim's reading); True = a what-if where half of a
+    # creature's Armor/MR is pierced. Used by the gap flags (sim2_picks).
+    "rage_pierce_creatures": False,
+    # GAME FILES (Artificer ability wind-ups): how long each Petrus cast locks
+    # him (Q 0.2, W 0.4 jump, R 0.15); E has none listed, so the default.
+    "petrus_cast_time_s": {"Q": 0.2, "W": 0.4, "E": 0.25, "R": 0.15},
     # Onslaught (E): the second cast becomes ready this long after the first,
     # and stays ready this long. Cooldown counts from the first cast.
     "e_recast_delay_s": 0.5,
@@ -105,6 +148,13 @@ KNOBS = {
     # level, plus ability damage (magic) at this multiple of it.
     # Not in the data; 1.0 = abilities do as much as basic attacks.
     "enemy_ability_dps_ratio": 1.0,
+    # Sim 2.0 (b): the enemy's damage mix as the MAGIC share of its damage
+    # (0.3 = 70/30 physical/magic, 0.5 = 50/50, 0.7 = 30/70). None = use
+    # enemy_ability_dps_ratio as it is. When set, the enemy's total damage
+    # stays what that ratio gives and only the split moves (0.5 = today's
+    # enemy); see enemy_damage_split below. Read by the duel
+    # (late_game.run_duel) and both gank models (sim.py, the lane partner).
+    "enemy_magic_share": None,
     # Gank score = damage dealt (share of target Health) minus this times
     # Health lost (share of Basko's max Health). 1.0 = an even trade is 0.
     "gank_hp_weight": 1.0,
@@ -137,9 +187,9 @@ KNOBS = {
     # SPOTTED: only the last stretch of the walk, near the lane, can be seen
     # by the laner or a ward (each shaper has a free ward every 3 min - map
     # data). Time in that stretch outside the grass = "exposed" seconds.
-    # No sight ranges in the data; 25 m is a guess at "the jungle edge a
-    # laner can see".
-    "gank_exposed_m": 25.0,
+    # GAME FILES (2026-12-22, BattlegroundsGameplayTuning
+    # playerFoWVisibleRadius): a shaper sees 35.3 m (was a 25 m guess).
+    "gank_exposed_m": 35.3,
     # Chance per exposed second that the laner notices and backs off.
     # P(seen) = 1 - exp(-rate x exposed seconds): an expected value, no dice.
     # Guess: 0.15 -> about 1 in 6 ganks seen with 1.6 s exposed.
@@ -152,12 +202,9 @@ KNOBS = {
     # this many metres toward its own tower (0 = at the middle) ...
     "gank_laner_from_middle_m": 0.0,
     # ... and runs to its outer Binding (tower). Once it is this close to
-    # the Binding it is safe and the chase ends (no tower dives). The data
-    # gives no Binding range (attack_range_units: null); the base tower's
-    # is 1309. 800 is a guess (lane towers are shorter-ranged than the base
-    # tower in most MOBAs). From the lane middle that leaves ~1300-1400
-    # units of running: about 3.5 s at 380 speed.
-    "gank_tower_range_units": 800,
+    # the Binding it is safe and the chase ends (no tower dives). Game files:
+    # the lane Binding's range is 28 m = 952 units (was a guess of 800).
+    "gank_tower_range_units": 952,
     # The chase can't last longer than this (long stuns + slows).
     "gank_max_s": 8.0,
     # A kill is worth this much more than its damage (share of a target's
@@ -282,12 +329,26 @@ KNOBS = {
     # Health) the max-Health part never reaches the cap with "pct_part".
     "petrus_q_cap_on": "pct_part",
     # Unyielding Progress (E): the 3 s spin's damage is dealt in ticks this
-    # far apart (0.5 s -> 6 ticks, each 1/6 of the total). Not in the data.
+    # far apart (0.5 s -> 6 ticks, each 1/6 of the total; the first at the
+    # cast). Game files: tickRate 0.5, 40/55/70/85/100 +30% Power a tick.
     # Each tick that hits an enemy shaper cuts his other cooldowns 0.33 s.
     "petrus_e_tick_s": 0.5,
     # Can he basic-attack while spinning? The data doesn't say; spins of this
     # kind usually replace attacks. False = no attacks during the spin.
     "petrus_e_can_attack": False,
+    # Basic-attack weave vs a shaper (burst check 2026-12-22). The old play is
+    # abilities first: R > W > Q > E spin, and a basic only when all four are
+    # down; in a burst kill the target dies in the spin before ANY basic, so
+    # on-hit items (Conquest's Aftermath + Precision) never fired.
+    #   "off"       - the old ability-first order
+    #   "aftermath" - land a basic first whenever Conquest's Aftermath is armed
+    #   "always"    - land a basic first whenever the basic is ready
+    # A weave costs the basic's wind-up (game files: ability_Artificer_Basic
+    # timeToHit 0.23). sim2 judges try every mode in "weave_modes" and keep
+    # the best per judge (like R opener / finisher); None = just petrus_weave.
+    "petrus_weave": "off",
+    "petrus_basic_windup_s": 0.23,
+    "weave_modes": None,
     # E waits for W: if W comes ready within this many seconds he attacks and
     # casts W first, because the spin would block it (sim.PetrusEngine.
     # spin_now says why W and not Q). 3.0 = the spin's length: a spin never
@@ -300,8 +361,9 @@ KNOBS = {
     # How far R launches the target (units; the data gives no number). Only
     # matters in the gank chase (the target lands this much farther away).
     # While flying it can't run: knob petrus_r_airborne_s.
-    "petrus_r_knockback_units": 300,
-    "petrus_r_airborne_s": 0.5,
+    # GAME FILES (2026-12-22): 16 m = 544 units at 50 m/s = about 0.32 s.
+    "petrus_r_knockback_units": 544,
+    "petrus_r_airborne_s": 0.32,
 
     # ------------------------------------------------------------ Salous
     # (tools/salous.py, sim.SalousEngine) Picked with setup["shaper"] = "salous".
@@ -328,35 +390,36 @@ KNOBS = {
 
     # ------------------------------------------------------------ Freia
     # (tools/freia.py, sim.FreiaEngine) Picked with setup["shaper"] = "freia".
-    # Rage at the start of the game (0:00). Assumed 0 (Muzzy's brief); any
-    # engine made later (gank, duel) starts at 50, where Rage settles out of
-    # combat (fills up to 50, drains down to 50).
-    "freia_rage_start": 0.0,
-    # "Gradually generates Rage when she has less than 50": the rate is not
-    # in the data. MEASURED by Muzzy in game (2026-12-20): "it's like 1 per
-    # second" (was assumed 5).
-    "freia_rage_regen_per_s": 1.0,
-    # "Loses it gradually if she has more than 50 while out of combat": rate
-    # not in the data. Assumed the same 5 a second.
-    "freia_rage_decay_per_s": 5.0,
-    # How long after a first cast the 50-Rage recast can be used. Not in
-    # the data. Assumed 4 s (the usual recast window of this kind).
-    "freia_recast_window_s": 4.0,
+    # Rage at the start of the game (0:00). GAME FILES (2026-12-22):
+    # modifier_Survivor_PassiveIcon's Activate sets 50 (was assumed 0). Any
+    # engine made later (gank, duel) starts at 50 too.
+    "freia_rage_start": 50.0,
+    # "Gradually generates Rage when she has less than 50". GAME FILES
+    # (2026-12-22): +0.5 every 0.3 s up to 50, in or out of combat = 1.67/s
+    # (Muzzy's rough in-game read 2026-12-20 was "like 1 per second").
+    "freia_rage_regen_per_s": 0.5 / 0.3,
+    # "Loses it gradually if she has more than 50 while out of combat".
+    # GAME FILES (2026-12-22): -0.5 every 0.3 s out of combat = 1.67/s.
+    "freia_rage_decay_per_s": 0.5 / 0.3,
+    # How long after a first cast the 50-Rage recast can be used, per
+    # ability. GAME FILES (2026-12-22): reactivationTime Q 3, W 4, E 3.
+    "freia_recast_window_s": {"Q": 3.0, "W": 4.0, "E": 3.0},
     # Does the cooldown count from the first cast (True) or from the recast /
-    # the window's end (False)? Not in the data. Assumed from the first cast.
-    "freia_cd_from_first_cast": True,
+    # the window's end (False)? GAME FILES (2026-12-22): False, Q/W/E pay
+    # their cooldown in Deactivate (after the recast or the window's end).
+    "freia_cd_from_first_cast": False,
     # Which recast gets the Rage first when several are open. Assumed "QWE":
     # Q's recast is her biggest single hit (the bleed's rest + extra).
     "freia_recast_priority": "QWE",
-    # Gouge (Q) bleed: ticks this far apart (0.5 s -> 6 ticks of 1/6).
-    # Not in the data. Assumed 0.5 s, like Petrus's spin ticks.
-    "freia_q_tick_s": 0.5,
+    # Gouge (Q) bleed: ticks this far apart. GAME FILES (2026-12-22): 3
+    # ticks of tickDamage (the recast counts whole seconds left) = 1 s.
+    "freia_q_tick_s": 1.0,
     # Gouge's range: the data says only "Melee". Assumed 170, the same as
     # Crippling Blow's "Melee Range (170)".
     "freia_q_range": 170,
-    # Crippling Blow recast on the Crippled target: the text names only the
-    # stun. Assumed no second hit of damage (False).
-    "freia_e_recast_damage": False,
+    # Crippling Blow recast on the Crippled target. GAME FILES (2026-12-22):
+    # the recast hits again for the same damage, plus the 1 s stun (True).
+    "freia_e_recast_damage": True,
     # Blinding Speed recast "dashing and attacking again": assumed the same
     # area hit as the first cast and the same 600 reach.
     "freia_w_recast_range": 600,
@@ -364,9 +427,9 @@ KNOBS = {
     # does each stack keep its own 3 s (False)? Not in the data. Assumed True
     # (the usual way stacking buffs work).
     "freia_fury_refresh_all": True,
-    # "5.3 (+0.3 per level)": assumed 5.3 at level 1 (True). False = 5.6 at
-    # level 1.
-    "freia_fury_base_at_level1": True,
+    # Mounting Fury Haste per stack. GAME FILES (2026-12-22): 5 + 0.32 x
+    # level (False = counted from level 0 with freia.py's 5 / 0.32).
+    "freia_fury_base_at_level1": False,
     # Wrath (R) bonus "up to ... depending on the target's missing Health":
     # assumed a straight line, full bonus at this missing share (1.0 = only
     # at 0 Health; 0.5 would give the full bonus at half Health).
@@ -377,9 +440,136 @@ KNOBS = {
     "freia_r_camp_types": None,
     # Impulse's Zealous Charge dash (Freia's gank chase only). The item text
     # gives no range. Assumed 600, like her W leap.
-    "zealous_charge_range": 600.0,
+    "zealous_charge_range": 450.0,   # game files: 13.24 x 34
+
+    # ------------------------------------------- Sim 2.0 (b): search + robustness
+    # (tools/search2.py, tools/sim2_picks.py; goals in data/goals.json)
+    # Vim per point of each stat at item prices (notes/sim2/items_economy.md
+    # section 1). Power/Haste/Mastery/Penetration/move speed exact; Health,
+    # Armor, MR, Lifedrain, regen fitted (UNSURE ranges in that note).
+    "stat_vim": {"Power": 30.0, "Haste": 30.0, "Mastery": 60.0, "Penetration": 40.0,
+                 "MoveSpeed_pct": 60.0, "Lifedrain_pct": 45.0, "Health": 2.0,
+                 "HealthRegen_per5": 18.0, "Armor": 15.0, "MagicResist": 10.0},
+    # Vim-value layer: moments where every item is measured. t = game time (s),
+    # level/kills there, other_vim = the other items held, stood in for by
+    # raw stats (the "bundle", below). Roughly: 1st legendary (~9:00), 3rd
+    # (~15:00, the level-11 duel check) and 6th (25:00, the full phase).
+    "sim2_anchors": [
+        {"t": 540, "level": 8, "kills": 75, "other_vim": 0},
+        {"t": 900, "level": 11, "kills": 150, "other_vim": 5700},
+        {"t": 1500, "level": 16, "kills": 250, "other_vim": 14250},
+    ],
+    # The bundle = raw stats in the average legendary's mix (Health, Power,
+    # Armor, MR, Haste, Mastery, Penetration, Lifedrain), scaled so 1 vim of
+    # bundle costs 1 vim at stat_vim prices. A value "in vim" = how much
+    # bundle gives the same gain. Ladder points (vim of bundle) it is read on:
+    "sim2_bundle_ladder": [0, 750, 1500, 2250, 3000, 4500, 6000],
+    # Buy-time curves after the second loop (which runs to 10:00): points
+    # (t s, value). Vim = vim earned for items (legendaries' full price);
+    # 17100 at 25:00 = the full phase's assumption (tools/petrus_identity.py).
+    # Level/kills: the core/full phase and duel-check anchors. Past the last
+    # point vim goes on at the 10:00-25:00 rate; level stops at 18.
+    "sim2_vim_after_10": [[1500, 17100]],
+    "sim2_level_after_10": [[900, 11], [1500, 16], [1800, 18]],
+    "sim2_kills_after_10": [[660, 90], [900, 150], [1500, 250]],
+    # Power over time: the build is judged after each legendary buy and each
+    # state weighs as long as it is held; the last one until this time.
+    "sim2_horizon_s": 1800,
+    # Stage 2 (full sim) judges this many of stage 1's best, plus a sample of
+    # the rest to check stage 1 (rank correlation). 150, not 50: stage 1's rank
+    # correlation with the full sim is only 0.3-0.7 (Armor's winner was
+    # stage-1 rank 2779), and 150 builds cost about a minute.
+    "sim2_stage2_n": 150,
+    "sim2_stage2_check_n": 40,
+    # Stage 1 adds pair interactions (two items together minus each alone)
+    # times this. Each is the difference of three noisy numbers, so it is
+    # shrunk: on the builds stage 2 judged, 1.0 ranked worst, 0 missed the
+    # tank synergies (Armor), 0.25-0.5 ranked best (notes/sim2/STEP_B.md).
+    "sim2_pair_shrink": 0.5,
+    # Stage 1: above this many item sets, only the best sets by an
+    # order-free estimate get their buy orders tried.
+    "sim2_stage1_max_sets": 20000,
+    # Robustness grid on the finalists: enemy damage mix (from
+    # sim2_damage_mix_file, weighted) x enemy = enemy vim x (behind / even /
+    # ahead) x timing = our vim curve x (buys land later / on time /
+    # earlier). Plus the time steps (STEPS).
+    "sim2_grid": {"enemy": [0.85, 1.0, 1.15], "timing": [0.85, 1.0, 1.15]},
+    "sim2_finalists": 10,
+    # A slot 4-6 item is "confident" when it wins this share of scenarios.
+    "sim2_confident_share": 0.7,
+    # Playstyle layer + gap flags (search2 section 5; why per line there).
+    # Identity: the biggest damage source must be >= this share, else "all-round".
+    "sim2_identity_min_share": 0.35,
+    # Body / tempo vs the ref (the bundle shaper at the same vim): effective
+    # Health >= 1.2x = tank, <= 0.9x = glass; kills >= 1.25x faster = fast.
+    "sim2_tank_ehp": 1.2, "sim2_glass_ehp": 0.9, "sim2_fast_kill": 1.25,
+    # "with sustain": heals >= 25% of max Health in the even duel.
+    "sim2_sustain_share": 0.25,
+    # Stacked stat: >= 50% of the build's stat vim in one stat and >= 2.5x the next.
+    "sim2_stack_share": 0.5, "sim2_stack_ratio": 2.5,
+    # Haste past the cooldown cap worth a flag (Haste points).
+    "sim2_haste_waste_flag": 15,
+    # A lead "comes mostly from" a weak part when the other reading takes
+    # away more than this share of it; leads under lead_min are no lead.
+    "sim2_lead_lost": 0.5, "sim2_lead_min": 0.02,
+    # No-CC proxy: share of damage from attacks + spin that CC would stop.
+    "sim2_cc_exposed": 0.6,
+    # No-Parasite proxy: damage per second on the tanky check below this x the field.
+    "sim2_parasite_dps": 0.9,
+    # Tie-break group: top share within this of the robust pick (and mean within TIE).
+    "sim2_tiebreak_share": 0.1,
+    # "Clearer identity" only when its biggest damage source is this much bigger
+    # a share than the other build's (else the old order decides).
+    "sim2_clarity_margin": 0.05,
+    # Finalists re-judged on the grid under the other Haste model (best by mean).
+    # 10 (was 15): keeps each goal's run inside one 10-minute foreground run
+    # now that studies add finalists; the pick is always included.
+    "sim2_other_model_n": 10,
+    # Gap-flag field: the finalists + this many stage-2 builds spread over its ranking.
+    "sim2_field_extra": 30,
+    # The vim curve: an item is "on" it when (stats at vim rates + measured
+    # passive worth) / price is within this band of 1; above = over, below = under.
+    "sim2_curve_band": 0.1,
+    # The grid's enemy damage mixes and their weights (Muzzy's matches): this file,
+    # written by the damage-mix research (notes/sim2/damage_mix.md). Never hard-coded.
+    "sim2_damage_mix_file": "data/damage_mix.json",
+    # Item studies (goal "study" + Glory when the pool has it): this many best
+    # stage-2 builds with the item, and without it, join the grid.
+    "sim2_study_n": 4,
 }
 
 
 def knob(name):
     return KNOBS[name]
+
+
+def well_vim(t):
+    """Spirit Well vim earned by time t (s): worker k arrives at k x 15 s
+    (k = 1..18) and pays 1.5 a minute from then on, per well."""
+    every, n = KNOBS["well_worker_every_s"], KNOBS["well_max_workers"]
+    worker_s = sum(max(0.0, t - every * k) for k in range(1, n + 1))
+    return KNOBS["spirit_wells"] * KNOBS["well_vim_per_worker_min"] * worker_s / 60.0
+
+
+def passive_vim(t):
+    """Vim earned by time t (s) without killing anything: 100 a minute from
+    1:00 (game files) + Spirit Well income (well_vim)."""
+    base = KNOBS["passive_vim_per_min"] * max(0.0, t - KNOBS["passive_vim_start_s"]) / 60.0
+    return base + well_vim(t)
+
+
+def enemy_damage_split():
+    """(physical multiplier, magic multiple) for the enemy in duels and ganks.
+    Magic damage per second = magic multiple x its basic-attack damage per
+    second; its basic attacks are scaled by the physical multiplier.
+    enemy_magic_share None: (1, enemy_ability_dps_ratio), as before.
+    Share s: the total stays what the default ratio gives (1 + ratio, i.e.
+    2x the basic attacks at ratio 1) and is split (1 - s) physical, s magic,
+    so 50/50 = today's enemy and only the mix moves."""
+    ratio = KNOBS["enemy_ability_dps_ratio"]
+    share = KNOBS.get("enemy_magic_share")
+    if share is None:
+        return 1.0, ratio
+    share = min(max(float(share), 0.0), 1.0)
+    total = 1.0 + ratio
+    return total * (1.0 - share), total * share

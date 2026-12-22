@@ -47,10 +47,10 @@ for sh, route in routes.items():
         path, m = terrain.path_px(pts[a], pts[b])
         legs.append({"from": a, "to": b, "m": round(m), "pts": path[::4] + [path[-1]]})
     seq = []
-    for lvl in range(1, 19):
+    for lvl in range(1, 21):   # levels 10 and 20 give a spell point, no ability rank (game files) -> ""
         mo = MAX_ORDER.get(sh)
         r0, r1 = bk.ranks_at(orders[sh], lvl - 1, mo), bk.ranks_at(orders[sh], lvl, mo)
-        seq.append(next(a for a in "QWER" if r1[a] > r0[a]))
+        seq.append(next((a for a in "QWER" if r1[a] > r0[a]), ""))
     out["shapers"][sh] = {"route": route, "lane": lane, "legs": legs,
                           "stops": [{"id": s, "x": px(s)[0], "y": px(s)[1]} for s in stops],
                           "levels": seq}
@@ -156,10 +156,15 @@ def _alt(sells):
 
 _tabs = [
     {"id": "armor", "name": "Armor Bruiser", "first_back": _INV(_PT["tabs"]["armor"]["first_back"]),
-     "full": _PD["armor"]["order"], "defence": _alt({a: v["sell"] for a, v in _PD["armor"]["alt"].items()}),
-     "note": "Armor bruiser: Adamance and Defiance with Decay, Justice and Ambition first. Adamance comes 4th: "
-             "it is better once you have more Armor (bought 1st-3rd it scored lower). Lockdown (Adamance) slows "
-             "everyone near you after 5 physical hits. Health 3118, Armor 216 at 25:00."},
+     # Sim 2.0 pick with weaving (Muzzy 2026-12-22 "1. sims"; results/sim2_picks.md: +0.096, top share 100%;
+     # his earlier Decay > Ambition > Justice > Faith > Adamance > Defiance ties at +0.085 / 88%). Alt sells:
+     # tools/alt_sells.py (results/alt_sells.json) (60% magic game; Stability's anti-stun passive is not in the sim).
+     "full": ["Decay", "Vengeance", "Ambition", "Subjugation", "Adamance", "Defiance"],
+     "defence": _alt({"Faith": "Defiance", "Stability": "Defiance"}),
+     "note": "Armor bruiser: Decay, then Vengeance (Health, Armor, and basic attacks that burn), then Ambition "
+             "(more Haste and Lifedrain the lower your Health). Subjugation cuts the damage of whoever you hit; "
+             "Adamance and Defiance finish it. Land a basic attack between abilities. Health 3318, Armor 246 "
+             "at 25:00."},
     # Scaling, updated after two watched practice matches (Muzzy 2026-12-21). Was the Glory tank (Strife > Glory >
     # Justice > Prosperity > Rebirth > Decay); Glory out ("I'm not near enemies long enough for it to matter"),
     # Subjugation in (tools/petrus_no_glory.py: 1.531 vs 1.493, tie, best duel survival). Order is Muzzy's:
@@ -167,23 +172,34 @@ _tabs = [
     # of the original resilience ... subjugation as the 2nd legendary item. then maybe decay (building off that
     # might), then back to justice, then rampancy, then faith." Sim: 1.525 (ties the other orders, <= .006).
     {"id": "scaling", "name": "Scaling", "first_back": ["Might", "Life"],
-     "full": ["Strife", "Subjugation", "Decay", "Justice", "Rampancy", "Faith"],
-     "defence": _alt({"Stability": "Faith"}),
+     # Justice before Decay (Muzzy 2026-12-23 "1. yes"; ground-truth sim: +1.506 vs +1.306, core +1.364 vs
+     # +0.964, results/ground_truth_rerun.md "Scaling A").
+     # Sim 2.0 pick with weaving (Muzzy 2026-12-22 "1. sims"); 6th = Rampancy: his rule "whichever one keeps me
+     # alive for longer" -> sim survival: Rampancy duel lead .028, Health 3674, worst -0.128 vs Rebirth .017,
+     # 3536, -0.130 and Justice .025, 3336, -0.135 (results/sim2_picks.json playstyle + grid; Rebirth's Ashborn
+     # heal is in the sim). Mean +0.053, tie with Justice +0.054.
+     "full": ["Strife", "Subjugation", "Judgement", "Decay", "Faith", "Rampancy"],
+     "defence": _alt({"Stability": "Rampancy"}),
      "note": "Strife first. Then buy a second Might straight away: Strife replaces Might's Soul Collector, so a "
              "new Might starts its stacks again (up to 30: +120 Health, +15 Power) and carries them into Decay. "
              "Turn your starting Resilience into Discipline, then Subjugation: it cuts the damage of whoever you "
-             "hit, so you don't need to stay on them. Then Decay, Justice, and Rampancy (Power = 1.5% of your "
-             "max Health). Health 3643, Armor 131, Magic Resist 133 at 25:00."},
+             "hit, so you don't need to stay on them. Then Judgement, Decay, Faith (Magic Resist and a magic "
+             "shield) and Rampancy (Power = 1.5% of your max Health). Health 3674, Armor 127, Magic Resist 132 "
+             "at 25:00."},
     {"id": "burst", "name": "Burst", "first_back": _INV(_PB["first_back"]),
-     "full": _PB["pick"]["order"], "defence": _alt({a: v["sell"] for a, v in _PB["alt"].items()}),
+     # Conquest 4th (Muzzy 2026-12-23 "2. yes"; ground-truth sim: level-11 kill 2.85 s vs 3.88 s with
+     # Conquest 3rd, level 16 the same 2.83 s, results/ground_truth_rerun.md "Burst H").
+     # Burst check pick (notes/sim2/BURST_CHECK.md: +0.987, top share 78%; Muzzy 2026-12-22 "1. sims").
+     # Alt sells: tools/alt_sells.py (results/alt_sells.json) (Faith sells Divinity; Stability sells Conquest on stats
+     # only, its anti-stun passive is not in the sim).
+     "full": ["Destruction", "Judgement", "Rage", "Potency", "Conquest", "Divinity"],
+     "defence": _alt({"Faith": "Divinity", "Stability": "Conquest"}),
      # Muzzy (2026-12-21): Decay out ("it takes 3 seconds for the dmg to come through ... a great dmg item for
-     # when you're tanky"), Conquest in (Aftermath). Sim: kill at 16 3.3 s vs 2.7 s with Decay (Decay's edge
-     # was its kill stacks + Pen, not the burn), told him. Conquest 3rd (Muzzy 1.b; sim: level-11 kill 3.9 s
-     # vs 2.85 s bought later, told him). Alt sells Divinity (Conquest kept: his pick).
-     "note": "Nuke: Potency's lightning on your Q, Conquest early so the basic attack after each ability hits hard, "
-             "then Armor cut by Destruction, Judgement and Rage so the combo hits harder. Weave a basic attack "
-             "between abilities. Kills a level-16 enemy in about 3.3 s. Power 239 but only 1948 Health: get in, "
-             "kill, get out."},
+     # when you're tanky"). Kill times: BURST_CHECK.md "Conquest's passive, with weaving".
+     "note": "Armor cut first: Destruction and Judgement, then Rage (ignores half their bonus Armor) so every hit "
+             "lands harder. Potency adds lightning to your Q; Conquest makes the basic attack after each ability "
+             "hit hard, so land a basic between abilities. Divinity finishes it. Kills a level-11 enemy in about "
+             "1.6 s, level 16 in about 1.1 s. Power 239 but only 1948 Health: get in, kill, get out."},
 ]
 for t in _tabs:
     t["core"] = t["full"][:3]
@@ -257,7 +273,7 @@ for sh, route in routes.items():
     out["shapers"][sh]["camps"] = [{"id": x["camp"], "fight_s": round(x["end"] - x["start"], 1),
                                     "walk_s": round(x["walk_s"], 1), "start_s": round(x["start"], 1),
                                     "level": x["level"], "hp": round(x["hp"]), "vanquish": x["vanquish"]}
-                                   for x in r["log"]]
+                                   for x in r["log"][:len(route)]]   # route stops only (run_clear adds a pigs row after)
     print(sh, [(c["id"], c["fight_s"], c["vanquish"]) for c in out["shapers"][sh]["camps"]])
 json.dump(out, open(OUT, "w", encoding="utf-8"), default=int)
 print(abil)

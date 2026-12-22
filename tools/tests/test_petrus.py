@@ -101,6 +101,33 @@ def test_e_spin_full_damage_over_3_s():
         KNOBS["dt"] = old
 
 
+def test_e_spin_first_hit_at_cast_then_every_half_second():
+    """Game files (modifier_Artificer_E_Spin): Activate hits at once, then the
+    Tick hits every 0.5 s -> hits at 0, 0.5 ... 2.5 s, 40 each at rank 1."""
+    old = KNOBS["dt"]
+    KNOBS["dt"] = 0.05
+    try:
+        eng = sim.make_engine(setup("petrus", order="EWQEE"), level=1)
+        c = big_creature(100000)
+        c.aggro = True
+        eng.enemies = [c]
+        eng.in_combat = True
+        eng.cast_E(eng.stats())
+        eng.ready["E"] = 1e9
+        eng.attack_ready = 1e9
+        tick = 40 * sim.HUNTER_DMG
+        assert abs((c.max_hp - c.hp) - tick) < 1e-6        # the hit at the cast
+        start = eng.t
+        while eng.t < start + 2.45:
+            eng.step(0.05)
+        assert abs((c.max_hp - c.hp) - 5 * tick) < 1e-6    # 0, 0.5, 1, 1.5, 2
+        while eng.t < start + 2.55:
+            eng.step(0.05)
+        assert abs((c.max_hp - c.hp) - 6 * tick) < 1e-6    # + 2.5, the last
+    finally:
+        KNOBS["dt"] = old
+
+
 def test_e_waits_for_w_coming_ready_during_the_spin():
     # Q, W and E all learnt (level 3). Camp of 4 creatures, plenty of Health.
     eng = sim.make_engine(setup("petrus", order="QWEQQ"), level=3)

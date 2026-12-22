@@ -10,262 +10,261 @@
    "build": [
     "Adamance",
     "Defiance",
-    "Decay",
-    "Justice",
+    "Ambition",
     "Subjugation",
-    "Ambition"
+    "Decay",
+    "Justice"
    ],
    "pick": {
     "order": [
+     "Ambition",
      "Decay",
      "Justice",
-     "Ambition",
      "Adamance",
      "Defiance",
      "Subjugation"
     ],
     "core": {
      "items": [
+      "Ambition",
       "Decay",
-      "Justice",
-      "Ambition"
+      "Justice"
      ],
-     "gank": 2.8269,
-     "duel": 0.5895,
-     "score": 1.7082
+     "gank": 2.7713,
+     "duel": 0.5715,
+     "score": 1.6714
     },
     "full": {
      "items": [
+      "Ambition",
       "Decay",
       "Justice",
-      "Ambition",
       "Adamance",
       "Defiance",
       "Subjugation"
      ],
-     "gank": 2.8657,
-     "duel": 0.1417,
-     "score": 1.5037
+     "gank": 3.0069,
+     "duel": 0.2482,
+     "score": 1.6276
     },
-    "score": 1.6059
+    "score": 1.6495
    },
    "orders": [
     {
      "order": [
+      "Ambition",
       "Decay",
       "Justice",
-      "Ambition",
       "Adamance",
       "Defiance",
       "Subjugation"
      ],
      "core": {
       "items": [
+       "Ambition",
        "Decay",
-       "Justice",
-       "Ambition"
+       "Justice"
       ],
-      "gank": 2.8269,
-      "duel": 0.5895,
-      "score": 1.7082
+      "gank": 2.7713,
+      "duel": 0.5715,
+      "score": 1.6714
      },
      "full": {
       "items": [
+       "Ambition",
        "Decay",
        "Justice",
-       "Ambition",
        "Adamance",
        "Defiance",
        "Subjugation"
       ],
-      "gank": 2.8657,
-      "duel": 0.1417,
-      "score": 1.5037
+      "gank": 3.0069,
+      "duel": 0.2482,
+      "score": 1.6276
      },
-     "score": 1.6059
+     "score": 1.6495
     },
     {
      "order": [
+      "Subjugation",
       "Decay",
       "Justice",
-      "Subjugation",
       "Adamance",
       "Defiance",
       "Ambition"
      ],
      "core": {
       "items": [
+       "Subjugation",
        "Decay",
-       "Justice",
-       "Subjugation"
+       "Justice"
       ],
-      "gank": 2.7547,
-      "duel": 0.6149,
-      "score": 1.6848
+      "gank": 2.6995,
+      "duel": 0.5993,
+      "score": 1.6494
      },
      "full": {
       "items": [
+       "Subjugation",
        "Decay",
        "Justice",
-       "Subjugation",
        "Adamance",
        "Defiance",
        "Ambition"
       ],
-      "gank": 2.8657,
-      "duel": 0.1417,
-      "score": 1.5037
+      "gank": 3.0069,
+      "duel": 0.2482,
+      "score": 1.6276
      },
-     "score": 1.5943
+     "score": 1.6385
     },
     {
      "order": [
-      "Decay",
-      "Subjugation",
       "Ambition",
+      "Subjugation",
+      "Decay",
       "Adamance",
       "Defiance",
       "Justice"
      ],
      "core": {
       "items": [
-       "Decay",
+       "Ambition",
        "Subjugation",
-       "Ambition"
+       "Decay"
       ],
-      "gank": 2.7318,
-      "duel": 0.6026,
-      "score": 1.6672
+      "gank": 2.6767,
+      "duel": 0.5836,
+      "score": 1.6302
      },
      "full": {
       "items": [
-       "Decay",
-       "Subjugation",
        "Ambition",
+       "Subjugation",
+       "Decay",
        "Adamance",
        "Defiance",
        "Justice"
       ],
-      "gank": 2.8657,
-      "duel": 0.1417,
-      "score": 1.5037
+      "gank": 3.0069,
+      "duel": 0.2482,
+      "score": 1.6276
      },
-     "score": 1.5855
+     "score": 1.6289
+    },
+    {
+     "order": [
+      "Adamance",
+      "Ambition",
+      "Decay",
+      "Defiance",
+      "Subjugation",
+      "Justice"
+     ],
+     "core": {
+      "items": [
+       "Adamance",
+       "Ambition",
+       "Decay"
+      ],
+      "gank": 2.6482,
+      "duel": 0.5482,
+      "score": 1.5982
+     },
+     "full": {
+      "items": [
+       "Adamance",
+       "Ambition",
+       "Decay",
+       "Defiance",
+       "Subjugation",
+       "Justice"
+      ],
+      "gank": 3.0069,
+      "duel": 0.2482,
+      "score": 1.6276
+     },
+     "score": 1.6129
     },
     {
      "order": [
       "Adamance",
       "Decay",
-      "Ambition",
-      "Defiance",
       "Justice",
+      "Defiance",
+      "Ambition",
       "Subjugation"
      ],
      "core": {
       "items": [
        "Adamance",
        "Decay",
-       "Ambition"
+       "Justice"
       ],
-      "gank": 2.7031,
-      "duel": 0.5693,
-      "score": 1.6362
+      "gank": 2.6177,
+      "duel": 0.4602,
+      "score": 1.5389
      },
      "full": {
       "items": [
        "Adamance",
        "Decay",
-       "Ambition",
-       "Defiance",
        "Justice",
+       "Defiance",
+       "Ambition",
        "Subjugation"
       ],
-      "gank": 2.8657,
-      "duel": 0.1417,
-      "score": 1.5037
+      "gank": 3.0069,
+      "duel": 0.2482,
+      "score": 1.6276
      },
-     "score": 1.5699
-    },
-    {
-     "order": [
-      "Defiance",
-      "Decay",
-      "Ambition",
-      "Adamance",
-      "Justice",
-      "Subjugation"
-     ],
-     "core": {
-      "items": [
-       "Defiance",
-       "Decay",
-       "Ambition"
-      ],
-      "gank": 2.6886,
-      "duel": 0.5535,
-      "score": 1.6211
-     },
-     "full": {
-      "items": [
-       "Defiance",
-       "Decay",
-       "Ambition",
-       "Adamance",
-       "Justice",
-       "Subjugation"
-      ],
-      "gank": 2.8657,
-      "duel": 0.1417,
-      "score": 1.5037
-     },
-     "score": 1.5624
+     "score": 1.5833
     }
    ],
    "vs_physical": {
     "items": [
+     "Ambition",
      "Decay",
      "Justice",
-     "Ambition",
      "Adamance",
      "Defiance",
      "Subjugation"
     ],
-    "gank": 2.5971,
-    "duel": -0.003,
-    "score": 1.297
+    "gank": 2.7414,
+    "duel": 0.254,
+    "score": 1.4977
    },
    "vs_magic": {
     "items": [
+     "Ambition",
      "Decay",
      "Justice",
-     "Ambition",
      "Adamance",
      "Defiance",
      "Subjugation"
     ],
-    "gank": 3.55,
-    "duel": 0.1553,
-    "score": 1.8526
+    "gank": 3.6758,
+    "duel": 0.2077,
+    "score": 1.9418
    },
    "first_back": {
     "buys": [
-     "Hunger",
+     "Power",
      "Might"
     ],
     "inventory": [
      "Resilience",
-     "Hunger",
      "Might"
     ],
-    "cost": 1360,
-    "farm_by_10": 80.0,
+    "cost": 900,
+    "farm_by_10": 82.0,
     "level_by_10": 9.0,
-    "xp_by_10": 5060,
-    "vim_by_10": 3921,
+    "xp_by_10": 5270,
+    "vim_by_10": 3914,
     "health_10": 1429,
-    "loop_part": 0.0151,
-    "duel8": 0.2936,
-    "score": 0.1543
+    "loop_part": 0.0065,
+    "duel8": 0.1467,
+    "score": 0.0766
    }
   },
   "scaling": {
@@ -277,88 +276,54 @@
    "build": [
     "Prosperity",
     "Strife",
-    "Judgement",
     "Justice",
-    "Subjugation",
-    "Decay"
+    "Glory",
+    "Rebirth",
+    "Subjugation"
    ],
    "pick": {
     "order": [
      "Strife",
-     "Judgement",
      "Justice",
-     "Prosperity",
      "Subjugation",
-     "Decay"
+     "Prosperity",
+     "Glory",
+     "Rebirth"
     ],
     "core": {
      "items": [
       "Strife",
-      "Judgement",
-      "Justice"
+      "Justice",
+      "Subjugation"
      ],
-     "gank": 2.7175,
-     "duel": 0.5164,
-     "score": 1.617
+     "gank": 2.6076,
+     "duel": 0.5372,
+     "score": 1.5724
     },
     "full": {
      "items": [
       "Strife",
-      "Judgement",
       "Justice",
-      "Prosperity",
       "Subjugation",
-      "Decay"
+      "Prosperity",
+      "Glory",
+      "Rebirth"
      ],
-     "gank": 2.8364,
-     "duel": 0.2281,
-     "score": 1.5322
+     "gank": 2.9637,
+     "duel": 0.2406,
+     "score": 1.6022
     },
-    "score": 1.5746
+    "score": 1.5873
    },
    "orders": [
     {
      "order": [
       "Strife",
-      "Judgement",
-      "Justice",
-      "Prosperity",
-      "Subjugation",
-      "Decay"
-     ],
-     "core": {
-      "items": [
-       "Strife",
-       "Judgement",
-       "Justice"
-      ],
-      "gank": 2.7175,
-      "duel": 0.5164,
-      "score": 1.617
-     },
-     "full": {
-      "items": [
-       "Strife",
-       "Judgement",
-       "Justice",
-       "Prosperity",
-       "Subjugation",
-       "Decay"
-      ],
-      "gank": 2.8364,
-      "duel": 0.2281,
-      "score": 1.5322
-     },
-     "score": 1.5746
-    },
-    {
-     "order": [
-      "Strife",
       "Justice",
       "Subjugation",
       "Prosperity",
-      "Judgement",
-      "Decay"
+      "Glory",
+      "Rebirth"
      ],
      "core": {
       "items": [
@@ -366,9 +331,9 @@
        "Justice",
        "Subjugation"
       ],
-      "gank": 2.6756,
-      "duel": 0.5308,
-      "score": 1.6032
+      "gank": 2.6076,
+      "duel": 0.5372,
+      "score": 1.5724
      },
      "full": {
       "items": [
@@ -376,162 +341,196 @@
        "Justice",
        "Subjugation",
        "Prosperity",
-       "Judgement",
-       "Decay"
+       "Glory",
+       "Rebirth"
       ],
-      "gank": 2.8364,
-      "duel": 0.2281,
-      "score": 1.5322
+      "gank": 2.9637,
+      "duel": 0.2406,
+      "score": 1.6022
      },
-     "score": 1.5677
+     "score": 1.5873
     },
     {
      "order": [
+      "Strife",
       "Justice",
-      "Subjugation",
-      "Decay",
+      "Glory",
       "Prosperity",
-      "Strife",
-      "Judgement"
-     ],
-     "core": {
-      "items": [
-       "Justice",
-       "Subjugation",
-       "Decay"
-      ],
-      "gank": 2.7547,
-      "duel": 0.6149,
-      "score": 1.6848
-     },
-     "full": {
-      "items": [
-       "Justice",
-       "Subjugation",
-       "Decay",
-       "Prosperity",
-       "Strife",
-       "Judgement"
-      ],
-      "gank": 2.7642,
-      "duel": 0.1283,
-      "score": 1.4462
-     },
-     "score": 1.5655
-    },
-    {
-     "order": [
-      "Strife",
-      "Subjugation",
-      "Decay",
-      "Prosperity",
-      "Judgement",
-      "Justice"
+      "Rebirth",
+      "Subjugation"
      ],
      "core": {
       "items": [
        "Strife",
-       "Subjugation",
-       "Decay"
+       "Justice",
+       "Glory"
       ],
-      "gank": 2.5975,
-      "duel": 0.5861,
-      "score": 1.5918
+      "gank": 2.5909,
+      "duel": 0.552,
+      "score": 1.5714
      },
      "full": {
       "items": [
        "Strife",
-       "Subjugation",
-       "Decay",
+       "Justice",
+       "Glory",
        "Prosperity",
-       "Judgement",
-       "Justice"
+       "Rebirth",
+       "Subjugation"
       ],
-      "gank": 2.8364,
-      "duel": 0.2417,
-      "score": 1.539
+      "gank": 2.9637,
+      "duel": 0.2406,
+      "score": 1.6022
      },
-     "score": 1.5654
+     "score": 1.5868
     },
     {
      "order": [
-      "Judgement",
+      "Strife",
       "Justice",
-      "Subjugation",
+      "Rebirth",
       "Prosperity",
-      "Strife",
-      "Decay"
+      "Glory",
+      "Subjugation"
      ],
      "core": {
       "items": [
-       "Judgement",
+       "Strife",
+       "Justice",
+       "Rebirth"
+      ],
+      "gank": 2.6164,
+      "duel": 0.4344,
+      "score": 1.5254
+     },
+     "full": {
+      "items": [
+       "Strife",
+       "Justice",
+       "Rebirth",
+       "Prosperity",
+       "Glory",
+       "Subjugation"
+      ],
+      "gank": 2.9637,
+      "duel": 0.2406,
+      "score": 1.6022
+     },
+     "score": 1.5638
+    },
+    {
+     "order": [
+      "Strife",
+      "Glory",
+      "Rebirth",
+      "Prosperity",
+      "Justice",
+      "Subjugation"
+     ],
+     "core": {
+      "items": [
+       "Strife",
+       "Glory",
+       "Rebirth"
+      ],
+      "gank": 1.3927,
+      "duel": 0.48,
+      "score": 0.9363
+     },
+     "full": {
+      "items": [
+       "Strife",
+       "Glory",
+       "Rebirth",
+       "Prosperity",
        "Justice",
        "Subjugation"
       ],
-      "gank": 2.7708,
-      "duel": 0.5884,
-      "score": 1.6796
+      "gank": 2.9637,
+      "duel": 0.2406,
+      "score": 1.6022
+     },
+     "score": 1.2692
+    },
+    {
+     "order": [
+      "Strife",
+      "Glory",
+      "Subjugation",
+      "Prosperity",
+      "Justice",
+      "Rebirth"
+     ],
+     "core": {
+      "items": [
+       "Strife",
+       "Glory",
+       "Subjugation"
+      ],
+      "gank": 1.2484,
+      "duel": 0.5549,
+      "score": 0.9017
      },
      "full": {
       "items": [
-       "Judgement",
-       "Justice",
+       "Strife",
+       "Glory",
        "Subjugation",
        "Prosperity",
-       "Strife",
-       "Decay"
+       "Justice",
+       "Rebirth"
       ],
-      "gank": 2.7642,
-      "duel": 0.1283,
-      "score": 1.4462
+      "gank": 2.9637,
+      "duel": 0.2545,
+      "score": 1.6091
      },
-     "score": 1.5629
+     "score": 1.2554
     }
    ],
    "vs_physical": {
     "items": [
      "Strife",
-     "Judgement",
      "Justice",
-     "Prosperity",
      "Subjugation",
-     "Decay"
+     "Prosperity",
+     "Glory",
+     "Rebirth"
     ],
-    "gank": 2.5844,
-    "duel": 0.0059,
-    "score": 1.2951
+    "gank": 2.725,
+    "duel": -0.0976,
+    "score": 1.3137
    },
    "vs_magic": {
     "items": [
      "Strife",
-     "Judgement",
      "Justice",
-     "Prosperity",
      "Subjugation",
-     "Decay"
+     "Prosperity",
+     "Glory",
+     "Rebirth"
     ],
-    "gank": 3.5886,
-    "duel": 0.2959,
-    "score": 1.9422
+    "gank": 3.6765,
+    "duel": 0.2812,
+    "score": 1.9789
    },
    "first_back": {
     "buys": [
-     "Power",
+     "Resilience",
      "Might"
     ],
     "inventory": [
      "Resilience",
      "Might"
     ],
-    "cost": 900,
-    "farm_by_10": 80.0,
+    "cost": 1280,
+    "farm_by_10": 82.0,
     "level_by_10": 9.0,
-    "xp_by_10": 5060,
-    "vim_by_10": 3921,
-    "health_10": 1416,
-    "loop_part": 0.0122,
-    "duel8": 0.1694,
-    "score": 0.0908
+    "xp_by_10": 5270,
+    "vim_by_10": 3914,
+    "health_10": 1429,
+    "loop_part": 0.0065,
+    "duel8": 0.1467,
+    "score": 0.0766
    }
   },
   "burst": {
@@ -542,242 +541,242 @@
    "build": [
     "Potency",
     "Destruction",
-    "Strife",
+    "Decay",
     "Judgement",
     "Justice",
-    "Decay"
+    "Rage"
    ],
    "pick": {
     "order": [
      "Destruction",
-     "Judgement",
      "Decay",
-     "Strife",
+     "Judgement",
      "Potency",
-     "Justice"
+     "Justice",
+     "Rage"
     ],
     "core": {
      "items": [
       "Destruction",
-      "Judgement",
-      "Decay"
+      "Decay",
+      "Judgement"
      ],
-     "gank": 2.7685,
-     "duel": 0.6684,
-     "score": 1.7184
+     "gank": 2.7132,
+     "duel": 0.6624,
+     "score": 1.6878
     },
     "full": {
      "items": [
       "Destruction",
-      "Judgement",
       "Decay",
-      "Strife",
+      "Judgement",
       "Potency",
-      "Justice"
+      "Justice",
+      "Rage"
      ],
-     "gank": 2.8611,
-     "duel": 0.0691,
-     "score": 1.4651
+     "gank": 2.9717,
+     "duel": 0.2063,
+     "score": 1.589
     },
-    "score": 1.5917
+    "score": 1.6384
    },
    "orders": [
     {
      "order": [
       "Destruction",
-      "Judgement",
       "Decay",
-      "Strife",
+      "Judgement",
       "Potency",
-      "Justice"
+      "Justice",
+      "Rage"
+     ],
+     "core": {
+      "items": [
+       "Destruction",
+       "Decay",
+       "Judgement"
+      ],
+      "gank": 2.7132,
+      "duel": 0.6624,
+      "score": 1.6878
+     },
+     "full": {
+      "items": [
+       "Destruction",
+       "Decay",
+       "Judgement",
+       "Potency",
+       "Justice",
+       "Rage"
+      ],
+      "gank": 2.9717,
+      "duel": 0.2063,
+      "score": 1.589
+     },
+     "score": 1.6384
+    },
+    {
+     "order": [
+      "Destruction",
+      "Decay",
+      "Justice",
+      "Potency",
+      "Judgement",
+      "Rage"
+     ],
+     "core": {
+      "items": [
+       "Destruction",
+       "Decay",
+       "Justice"
+      ],
+      "gank": 2.7698,
+      "duel": 0.5536,
+      "score": 1.6617
+     },
+     "full": {
+      "items": [
+       "Destruction",
+       "Decay",
+       "Justice",
+       "Potency",
+       "Judgement",
+       "Rage"
+      ],
+      "gank": 2.9717,
+      "duel": 0.2063,
+      "score": 1.589
+     },
+     "score": 1.6254
+    },
+    {
+     "order": [
+      "Potency",
+      "Destruction",
+      "Decay",
+      "Judgement",
+      "Justice",
+      "Rage"
+     ],
+     "core": {
+      "items": [
+       "Potency",
+       "Destruction",
+       "Decay"
+      ],
+      "gank": 2.7358,
+      "duel": 0.5518,
+      "score": 1.6438
+     },
+     "full": {
+      "items": [
+       "Potency",
+       "Destruction",
+       "Decay",
+       "Judgement",
+       "Justice",
+       "Rage"
+      ],
+      "gank": 2.9717,
+      "duel": 0.2063,
+      "score": 1.589
+     },
+     "score": 1.6164
+    },
+    {
+     "order": [
+      "Destruction",
+      "Judgement",
+      "Justice",
+      "Potency",
+      "Decay",
+      "Rage"
      ],
      "core": {
       "items": [
        "Destruction",
        "Judgement",
-       "Decay"
+       "Justice"
       ],
-      "gank": 2.7685,
-      "duel": 0.6684,
-      "score": 1.7184
+      "gank": 2.7576,
+      "duel": 0.509,
+      "score": 1.6333
      },
      "full": {
       "items": [
        "Destruction",
        "Judgement",
-       "Decay",
-       "Strife",
+       "Justice",
        "Potency",
-       "Justice"
+       "Decay",
+       "Rage"
       ],
-      "gank": 2.8611,
-      "duel": 0.0691,
-      "score": 1.4651
+      "gank": 2.9717,
+      "duel": 0.2063,
+      "score": 1.589
      },
-     "score": 1.5917
+     "score": 1.6111
     },
     {
      "order": [
-      "Strife",
+      "Potency",
       "Destruction",
       "Judgement",
-      "Potency",
+      "Decay",
       "Justice",
-      "Decay"
+      "Rage"
      ],
      "core": {
       "items": [
-       "Strife",
+       "Potency",
        "Destruction",
        "Judgement"
       ],
-      "gank": 2.7835,
-      "duel": 0.5419,
-      "score": 1.6627
+      "gank": 2.7194,
+      "duel": 0.535,
+      "score": 1.6272
      },
      "full": {
       "items": [
-       "Strife",
+       "Potency",
        "Destruction",
        "Judgement",
-       "Potency",
-       "Justice",
-       "Decay"
-      ],
-      "gank": 2.869,
-      "duel": 0.1094,
-      "score": 1.4892
-     },
-     "score": 1.576
-    },
-    {
-     "order": [
-      "Strife",
-      "Destruction",
-      "Decay",
-      "Potency",
-      "Judgement",
-      "Justice"
-     ],
-     "core": {
-      "items": [
-       "Strife",
-       "Destruction",
-       "Decay"
-      ],
-      "gank": 2.7802,
-      "duel": 0.5357,
-      "score": 1.658
-     },
-     "full": {
-      "items": [
-       "Strife",
-       "Destruction",
        "Decay",
-       "Potency",
-       "Judgement",
-       "Justice"
-      ],
-      "gank": 2.869,
-      "duel": 0.1094,
-      "score": 1.4892
-     },
-     "score": 1.5736
-    },
-    {
-     "order": [
-      "Potency",
-      "Destruction",
-      "Decay",
-      "Strife",
-      "Judgement",
-      "Justice"
-     ],
-     "core": {
-      "items": [
-       "Potency",
-       "Destruction",
-       "Decay"
-      ],
-      "gank": 2.7912,
-      "duel": 0.5458,
-      "score": 1.6685
-     },
-     "full": {
-      "items": [
-       "Potency",
-       "Destruction",
-       "Decay",
-       "Strife",
-       "Judgement",
-       "Justice"
-      ],
-      "gank": 2.8607,
-      "duel": 0.067,
-      "score": 1.4638
-     },
-     "score": 1.5661
-    },
-    {
-     "order": [
-      "Strife",
-      "Potency",
-      "Justice",
-      "Destruction",
-      "Judgement",
-      "Decay"
-     ],
-     "core": {
-      "items": [
-       "Strife",
-       "Potency",
-       "Justice"
-      ],
-      "gank": 2.8059,
-      "duel": 0.4728,
-      "score": 1.6394
-     },
-     "full": {
-      "items": [
-       "Strife",
-       "Potency",
        "Justice",
-       "Destruction",
-       "Judgement",
-       "Decay"
+       "Rage"
       ],
-      "gank": 2.869,
-      "duel": 0.1094,
-      "score": 1.4892
+      "gank": 2.9717,
+      "duel": 0.2063,
+      "score": 1.589
      },
-     "score": 1.5643
+     "score": 1.6081
     }
    ],
    "vs_physical": {
     "items": [
      "Destruction",
-     "Judgement",
      "Decay",
-     "Strife",
+     "Judgement",
      "Potency",
-     "Justice"
+     "Justice",
+     "Rage"
     ],
-    "gank": 2.6109,
-    "duel": -0.1934,
-    "score": 1.2088
+    "gank": 2.7372,
+    "duel": -0.1322,
+    "score": 1.3025
    },
    "vs_magic": {
     "items": [
      "Destruction",
-     "Judgement",
      "Decay",
-     "Strife",
+     "Judgement",
      "Potency",
-     "Justice"
+     "Justice",
+     "Rage"
     ],
-    "gank": 3.5846,
-    "duel": 0.1602,
-    "score": 1.8724
+    "gank": 3.6439,
+    "duel": 0.2898,
+    "score": 1.9668
    },
    "first_back": {
     "buys": [
@@ -789,14 +788,14 @@
      "Might"
     ],
     "cost": 900,
-    "farm_by_10": 80.0,
+    "farm_by_10": 82.0,
     "level_by_10": 9.0,
-    "xp_by_10": 5060,
-    "vim_by_10": 3921,
-    "health_10": 1416,
-    "loop_part": 0.0122,
-    "duel8": 0.1694,
-    "score": 0.0908
+    "xp_by_10": 5270,
+    "vim_by_10": 3914,
+    "health_10": 1429,
+    "loop_part": 0.0065,
+    "duel8": 0.1467,
+    "score": 0.0766
    }
   }
  },
@@ -825,9 +824,9 @@
       "Glory",
       "Justice"
      ],
-     "gank": 2.6602,
-     "duel": 0.5618,
-     "score": 1.611
+     "gank": 2.5909,
+     "duel": 0.552,
+     "score": 1.5714
     },
     "full": {
      "items": [
@@ -838,11 +837,11 @@
       "Decay",
       "Faith"
      ],
-     "gank": 2.7206,
-     "duel": 0.0834,
-     "score": 1.402
+     "gank": 2.8575,
+     "duel": 0.0668,
+     "score": 1.4621
     },
-    "score": 1.5065
+    "score": 1.5168
    },
    {
     "order": [
@@ -859,9 +858,9 @@
       "Glory",
       "Justice"
      ],
-     "gank": 2.6098,
-     "duel": 0.5452,
-     "score": 1.5775
+     "gank": 2.5553,
+     "duel": 0.527,
+     "score": 1.5412
     },
     "full": {
      "items": [
@@ -872,79 +871,11 @@
       "Strife",
       "Faith"
      ],
-     "gank": 2.683,
-     "duel": -0.0574,
-     "score": 1.3128
+     "gank": 2.8147,
+     "duel": -0.1002,
+     "score": 1.3573
     },
-    "score": 1.4451
-   },
-   {
-    "order": [
-     "Strife",
-     "Justice",
-     "Faith",
-     "Prosperity",
-     "Decay",
-     "Glory"
-    ],
-    "core": {
-     "items": [
-      "Strife",
-      "Justice",
-      "Faith"
-     ],
-     "gank": 2.4719,
-     "duel": 0.444,
-     "score": 1.458
-    },
-    "full": {
-     "items": [
-      "Strife",
-      "Justice",
-      "Faith",
-      "Prosperity",
-      "Decay",
-      "Glory"
-     ],
-     "gank": 2.7206,
-     "duel": 0.0834,
-     "score": 1.402
-    },
-    "score": 1.43
-   },
-   {
-    "order": [
-     "Prosperity",
-     "Decay",
-     "Glory",
-     "Strife",
-     "Justice",
-     "Faith"
-    ],
-    "core": {
-     "items": [
-      "Prosperity",
-      "Decay",
-      "Glory"
-     ],
-     "gank": 2.2222,
-     "duel": 0.6463,
-     "score": 1.4342
-    },
-    "full": {
-     "items": [
-      "Prosperity",
-      "Decay",
-      "Glory",
-      "Strife",
-      "Justice",
-      "Faith"
-     ],
-     "gank": 2.7117,
-     "duel": 0.0865,
-     "score": 1.3991
-    },
-    "score": 1.4166
+    "score": 1.4492
    },
    {
     "order": [
@@ -961,9 +892,9 @@
       "Decay",
       "Glory"
      ],
-     "gank": 2.2766,
-     "duel": 0.5671,
-     "score": 1.4219
+     "gank": 2.2289,
+     "duel": 0.5501,
+     "score": 1.3895
     },
     "full": {
      "items": [
@@ -974,11 +905,79 @@
       "Justice",
       "Faith"
      ],
-     "gank": 2.7206,
-     "duel": 0.0987,
-     "score": 1.4097
+     "gank": 2.8575,
+     "duel": 0.0827,
+     "score": 1.4701
     },
-    "score": 1.4158
+    "score": 1.4298
+   },
+   {
+    "order": [
+     "Prosperity",
+     "Decay",
+     "Glory",
+     "Strife",
+     "Justice",
+     "Faith"
+    ],
+    "core": {
+     "items": [
+      "Prosperity",
+      "Decay",
+      "Glory"
+     ],
+     "gank": 1.5026,
+     "duel": 0.631,
+     "score": 1.0668
+    },
+    "full": {
+     "items": [
+      "Prosperity",
+      "Decay",
+      "Glory",
+      "Strife",
+      "Justice",
+      "Faith"
+     ],
+     "gank": 2.8458,
+     "duel": 0.0528,
+     "score": 1.4493
+    },
+    "score": 1.258
+   },
+   {
+    "order": [
+     "Prosperity",
+     "Decay",
+     "Justice",
+     "Strife",
+     "Glory",
+     "Faith"
+    ],
+    "core": {
+     "items": [
+      "Prosperity",
+      "Decay",
+      "Justice"
+     ],
+     "gank": 1.4677,
+     "duel": 0.6025,
+     "score": 1.0351
+    },
+    "full": {
+     "items": [
+      "Prosperity",
+      "Decay",
+      "Justice",
+      "Strife",
+      "Glory",
+      "Faith"
+     ],
+     "gank": 2.841,
+     "duel": 0.0449,
+     "score": 1.443
+    },
+    "score": 1.239
    }
   ],
   "as_sent": {
@@ -996,9 +995,9 @@
      "Glory",
      "Justice"
     ],
-    "gank": 2.6602,
-    "duel": 0.5618,
-    "score": 1.611
+    "gank": 2.5909,
+    "duel": 0.552,
+    "score": 1.5714
    },
    "full": {
     "items": [
@@ -1009,11 +1008,11 @@
      "Decay",
      "Faith"
     ],
-    "gank": 2.7206,
-    "duel": 0.0834,
-    "score": 1.402
+    "gank": 2.8575,
+    "duel": 0.0668,
+    "score": 1.4621
    },
-   "score": 1.5065
+   "score": 1.5168
   }
  }
 }

@@ -372,7 +372,7 @@ function Items({ sh }: { sh: ShaperId }) {
             No lineage here: it's just item A for item B (Muzzy 2026-12-21). */}
         {pick === 'sim' && s?.defence && (
           <div className="step">
-            <b>Alt final<small className="if">only if needed</small></b>
+            <b>Alt final <small className="if">only if needed</small></b>
             <div className="swaps">
               {s.defence.map(d => (
                 <div className="swap" key={d.item}>

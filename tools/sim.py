@@ -29,6 +29,7 @@ Ability use in the jungle (Basko pays only cooldowns, so: use everything):
 """
 import copy
 import math
+import sys
 
 import basko as bk
 import gamedata
@@ -36,7 +37,7 @@ import petrus as pt
 import salous as sl
 import freia as fr
 import items as itm
-from knobs import KNOBS
+from knobs import KNOBS, enemy_damage_split
 
 HUNTER = gamedata.map_data()["roles"]["Hunter"]["numbers"]
 HUNTER_DMG = 1 + HUNTER["damage_bonus_pct"] / 100.0
@@ -154,6 +155,7 @@ class Engine:
         self.ready = {"Q": 0.0, "W": 0.0, "E": 0.0, "R": 0.0}
         self.e2_from, self.e2_until = 1e9, -1.0
         self.last_other_ability = -99.0
+        self.q_amp = False     # Basko: a W/E/R cast's amp buff is waiting for a Q (one Q uses it up)
         self.last_ability = -99.0
         self.cast_lock = 0.0
         self.attack_ready = 0.0
@@ -181,6 +183,11 @@ class Engine:
         self.ashborn_ready, self.ashborn_until = 0.0, -1.0
         self.shieldwall_ready, self.shieldwall_until = 0.0, -1.0
         self.avatar_ready, self.avatar_until = 0.0, -1.0
+        self.avatar_ext = 0               # Hope: +1 s per hit dealt, max 3
+        self.wt_stacks, self.wt_until = 0, -1.0   # Will Thief stacks on us (+3 MR each)
+        # Faith (Arcane Aegis), game files: charges all the time, so a fight
+        # starts with the full 375 magic-only shield.
+        self.aegis, self.aegis_t = 375.0, 0.0
         self.laststand_ready = 0.0
         self.warden_ready = True
         self.rogue_ready = True
@@ -201,6 +208,7 @@ class Engine:
         self.ld_healed = 0.0          # Health gained from Lifedrain
         self.dmg_taken = 0.0          # damage taken after Armor/MR, before shields
         self.dealt_by = {}            # damage dealt by tag: basic / ability / item
+        self.dealt_src = {}           # (tag, calling function) -> damage, if setup["trace_sources"]
         self.casts = {"Q": 0, "W": 0, "E": 0, "R": 0}
         self.q_emp = 0                # Basko: empowered Revolts (another ability in the last 3 s)
         st = self.stats()
@@ -233,10 +241,13 @@ class Engine:
             extra = max(0, kills - (30 if fx.get("soul_collector") else 0))
             if sm0 is not None:
                 extra = max(0, self.kills - sm0)
-            # stack i gives 3 x (1 - 0.005 i) Health: sum over the first k
-            k = min(extra, 200)
-            tmp["hp_flat_perm"] = tmp.get("hp_flat_perm", 0) + 3 * (k - 0.0025 * k * (k - 1))
-            tmp["power_perm"] = tmp.get("power_perm", 0) + 0.25 * (k - 0.0025 * k * (k - 1))
+            # Game files (modifier_Item_Legendary_OnLastHit_PermanentPowerHealth):
+            # stack i gives 3 x 0.995^i Health and 0.25 x 0.995^i Power, up to
+            # 400 stacks -> 600 x (1 - 0.995^k) Health, 50 x (1 - 0.995^k) Power.
+            k = min(extra, 400)
+            share = 1 - 0.995 ** k
+            tmp["hp_flat_perm"] = tmp.get("hp_flat_perm", 0) + 600 * share
+            tmp["power_perm"] = tmp.get("power_perm", 0) + 50 * share
         if self.buffs.get("power_buff", -1) > t:
             pf += BUFFS["power_buff"]["numbers"]["flat_power"]
             pmult *= 1 + BUFFS["power_buff"]["numbers"]["total_power_pct"] / 100.0
@@ -269,7 +280,7 @@ class Engine:
             pf += scaled(7, 26, self.level) * ramp
         if fx.get("rising_hunger") and self.rh_until > t:
             pf += 7 * self.rh_stacks
-            tmp["lifedrain_flat"] = tmp.get("lifedrain_flat", 0) + min(4, self.rh_stacks)
+            tmp["lifedrain_flat"] = tmp.get("lifedrain_flat", 0) + self.rh_stacks   # game files: 5 stacks = 5% (tooltip says 4)
         missing = 1 - self.hp_frac()
         if fx.get("last_stand"):
             pf += 40 * missing
@@ -280,7 +291,12 @@ class Engine:
             tmp["armor_flat"] = tmp.get("armor_flat", 0) + 35
             tmp["mr_flat"] = tmp.get("mr_flat", 0) + 35
         if self.avatar_until > t:
+            # Hope (Avatar), game files: +50% Armor AND +50% MR
             tmp["armor_flat"] = tmp.get("armor_flat", 0) + 0.5 * self._raw_armor()
+            tmp["mr_flat"] = tmp.get("mr_flat", 0) + 0.5 * self._raw_mr()
+        if fx.get("will_thief") and self.wt_until > t:
+            # Will Thief, game files: +3 MR to us per stack
+            tmp["mr_flat"] = tmp.get("mr_flat", 0) + 3 * self.wt_stacks
         if self.underdog_until > t:
             tmp["underdog"] = self.underdog_stat
         if fx.get("wellspring"):
@@ -316,8 +332,19 @@ class Engine:
     def _raw_armor(self):
         return (bk.base_line("armor", self.level) + bk.permanent_flat(self.page, self.prof, "Armor"))
 
+    def _raw_mr(self):
+        return (bk.base_line("magic_resistance", self.level) + bk.permanent_flat(self.page, self.prof, "MagicResist"))
+
     def stats(self):
-        return bk.compute_stats(self.level, self.page, self.prof, self.temp())
+        s = bk.compute_stats(self.level, self.page, self.prof, self.temp())
+        # Defiance (Cornered Beast), game files: +50% cooldown reduction while
+        # under 25% Health (on top of the loadout's, same 90% ceiling).
+        if getattr(self, "cornered_active", False):
+            if getattr(self, "hp", 0) >= 0.25 * s.max_hp:   # healed back up: off
+                self.cornered_active = False
+            else:
+                s.cdr = min(0.9, s.cdr + 0.5)
+        return s
 
     def hp_frac(self):
         if not hasattr(self, "hp"):
@@ -357,7 +384,10 @@ class Engine:
         # Rage, Furious Assault: basics + abilities pierce 50% of the target's
         # BONUS defences (item Armor/MR; only the duel enemy has any: bonus_armor/bonus_mr)
         if self.fx.get("furious_assault") and tag in ("basic", "ability") and kind != "true":
-            d -= 0.5 * getattr(tgt, "bonus_armor" if kind == "phys" else "bonus_mr", 0.0)
+            if not tgt.is_shaper and KNOBS.get("rage_pierce_creatures"):
+                d *= 0.5      # what-if: a creature's whole Armor/MR counts as bonus
+            else:
+                d -= 0.5 * getattr(tgt, "bonus_armor" if kind == "phys" else "bonus_mr", 0.0)
         eff = max(0.0, d * (1 - st.pen_pct) - st.pen_flat) if kind != "true" else 0.0
         dmg = raw * 100.0 / (100.0 + eff)
         if not tgt.is_shaper:
@@ -381,6 +411,15 @@ class Engine:
             self.heal(dmg * ld * (0.33 if aoe else 1.0))
             self.ld_healed += self.hp - before       # Health actually gained
         self.dealt_by[tag] = self.dealt_by.get(tag, 0.0) + dmg
+        if self.setup.get("trace_sources"):
+            # Sim 2.0 (b) playstyle layer: the calling function = the source
+            # (opt-in: detail runs only; a frame lookup per hit is slow)
+            f, names = sys._getframe(1), []
+            while f is not None and len(names) < 4:
+                names.append(f.f_code.co_name)
+                f = f.f_back
+            src = ">".join(names)
+            self.dealt_src[(tag, src)] = self.dealt_src.get((tag, src), 0.0) + dmg
         if procs and tag in ("basic", "ability"):
             self.on_damage(tgt, dmg, kind, tag, st)
             if tgt.is_shaper:
@@ -397,6 +436,10 @@ class Engine:
 
     def on_damage(self, tgt, dmg, kind, tag, st):
         t, fx = self.t, self.fx
+        # Hope (Avatar), game files: each non-item hit we deal adds 1 s, up to 3 times
+        if self.avatar_until > t and self.avatar_ext < 3:
+            self.avatar_until += 1.0
+            self.avatar_ext += 1
         if self.buffs.get("armor_buff", -1) > t:
             self.armor_dr_stacks = min(10, (self.armor_dr_stacks if self.armor_dr_until > t else 0) + 1)
             self.armor_dr_until = t + 3
@@ -405,8 +448,11 @@ class Engine:
             self.leech_ready = t + 0.5
         if fx.get("sundering"):
             tgt.add_stack("sunder_a" if kind == "phys" else "sunder_m", t, 4, 4)
-        if fx.get("will_thief") and kind == "magic":
+        if fx.get("will_thief"):
+            # game files: any non-item damage (physical too) steals 3 MR a stack
             tgt.add_stack("will_thief", t, 4, 5)
+            self.wt_stacks = min(5, (self.wt_stacks if self.wt_until > t else 0) + 1)
+            self.wt_until = t + 4
         if fx.get("subdue"):
             tgt.debuff["subdue"] = (1, t + 3)
         if fx.get("power_lock"):
@@ -422,7 +468,7 @@ class Engine:
                 e.debuff["chaos"] = (1, t + 3)
                 self.hit(e, 75 + 0.10 * dmg, "magic", "item", aoe=True, st=st)
 
-    def on_hit(self, tgt, st, from_q=False, basic_dmg=0.0):
+    def on_hit(self, tgt, st, from_q=False, basic_dmg=0.0, shard=False):
         """On-hit item effects: basic attacks and empowered Revolt."""
         t, fx = self.t, self.fx
         if fx.get("precision"):
@@ -431,9 +477,9 @@ class Engine:
             self.hit(tgt, fx["contempt"], "magic", "item", st=st)
         if fx.get("giant_killer"):
             bonus_hp = 0.0
-            dmg = 20 + 0.02 * tgt.max_hp + 0.08 * bonus_hp
-            if not tgt.is_shaper:
-                dmg = min(225, dmg)
+            # game files: the 225 cap (non-shapers) is on the 2% part only
+            pct = 0.02 * tgt.max_hp if tgt.is_shaper else min(225, 0.02 * tgt.max_hp)
+            dmg = 20 + pct + 0.08 * bonus_hp
             self.hit(tgt, dmg, "phys", "item", st=st)
         if fx.get("exploit_weakness"):
             self.hit(tgt, 20, "phys", "item", st=st)
@@ -450,13 +496,16 @@ class Engine:
             if self.hellfire_count % 3 == 0:
                 for e in self.alive_enemies():
                     self.hit(e, 75 + 0.3 * st.power, "magic", "item", aoe=True, st=st)
-        if fx.get("static_discharge"):
+        if fx.get("static_discharge") and not shard:
             d = self.hit(tgt, 15 + 0.1 * st.power, "magic", "item", st=st)
             others = [e for e in self.alive_enemies() if e is not tgt]
             if others:
-                self.hit(others[0], 0.5 * (basic_dmg + d), "magic", "item", st=st)
-        if fx.get("aftermath") and t - self.last_ability <= 6 and t >= self.aftermath_ready:
-            self.aftermath_ready = t + 3
+                self.hit(others[0], 0.5 * basic_dmg, "magic", "item", st=st)   # game files: half the basic only
+        # Conquest (Aftermath), game files: a cast while the 3 s timer is free
+        # arms the next basic for 6 s and starts the timer AT THE CAST
+        # (used_ability); the basic uses it up.
+        if fx.get("aftermath") and not shard and getattr(self, "aftermath_until", -1.0) >= t:
+            self.aftermath_until = -1.0
             self.hit(tgt, 70 + 1.2 * st.power, "phys", "item", st=st)
 
     def basic_attack(self, tgt, st):
@@ -467,17 +516,8 @@ class Engine:
             raw *= 1 + 0.25 * 0.5
         dmg = self.hit(tgt, raw, "phys", "basic", st=st)
         if self.fx.get("puncture"):
-            self.hit(tgt, 0.10 * raw, "true", "item", st=st)
-        if self.fx.get("collateral"):
-            for e in [e for e in self.alive_enemies() if e is not tgt][:3]:
-                self.hit(e, 0.40 * dmg, "phys", "item", aoe=True, st=st)
-        if self.fx.get("fast_forward"):
-            cut = 0.5 * (1.0 if tgt.is_shaper else 0.5)
-            for a in ("Q", "W", "E"):
-                self.ready[a] -= cut
-        if self.fx.get("rising_hunger"):
-            self.rh_stacks = min(5, (self.rh_stacks if self.rh_until > self.t else 0) + 1)
-            self.rh_until = self.t + 4
+            self.hit(tgt, 0.10 * st.attack_dmg, "true", "item", st=st)   # game files: the stat, no crit/Furor
+        self._basic_landed(tgt, st)
         if "duelist" in self.passives:
             tgt.add_stack("duelist", self.t, 4, 3)
             per = scaled(5, 14, self.level) + 0.03 * st.power
@@ -486,13 +526,34 @@ class Engine:
             self.rogue_ready = False
             self.hit(tgt, scaled(12, 75, self.level) + 0.10 * st.power, "magic", "item", st=st)
         self.on_hit(tgt, st, basic_dmg=dmg)
+        # Fate (Collateral Damage), game files: up to 3 other enemies near the
+        # target each get a shard of 40% of the hit. A shard IS a basic attack
+        # (IsBasic, can't crit): Lifedrain at the area rate, and on-hit items
+        # fire on it (Resonance and Conquest's empowered hit excepted).
+        if self.fx.get("collateral"):
+            for e in [e for e in self.alive_enemies() if e is not tgt][:3]:
+                d = self.hit(e, 0.40 * dmg, "phys", "basic", aoe=True, st=st)
+                self._basic_landed(e, st)
+                self.on_hit(e, st, basic_dmg=d, shard=True)
         self.attack_ready = self.t + st.attack_interval
 
-    def ability_hit(self, tgt, raw, kind, st, aoe=False, single=False):
+    def _basic_landed(self, tgt, st):
+        """On-hit effects every basic attack (Fate shards too) applies."""
+        if self.fx.get("fast_forward"):
+            cut = 0.5 * (1.0 if tgt.is_shaper else 0.5)
+            for a in ("Q", "W", "E", "R"):   # game files: R too
+                if a in self.ready:
+                    self.ready[a] -= cut
+        if self.fx.get("rising_hunger"):
+            self.rh_stacks = min(5, (self.rh_stacks if self.rh_until > self.t else 0) + 1)
+            self.rh_until = self.t + 4
+
+    def ability_hit(self, tgt, raw, kind, st, aoe=False, single=False, dot=False):
         """Ability damage: overload from Mastery, plus Vanguard."""
         raw = raw * self.ability_mult(st)
         if self.fx.get("vanguard"):
-            raw += self.fx["vanguard"] * st.armor
+            # game files: 10% Armor per Vanguard item; a damage-over-time tick gets 1/3
+            raw += self.fx["vanguard"] * st.armor * (1 / 3 if dot else 1)
         d = self.hit(tgt, raw, kind, "ability", aoe=aoe, st=st)
         if self.fx.get("spirit_burn") and tgt.alive and tgt.burn_until <= self.t:
             total = 0.06 * tgt.max_hp
@@ -502,7 +563,10 @@ class Engine:
             tgt.burn_until = self.t + 3
         if single and self.fx.get("stormcall") and self.t >= self.ex_procs.get("storm", 0):
             self.ex_procs["storm"] = self.t + 6
-            self.hit(tgt, 20 + 0.5 * st.power + 0.05 * tgt.max_hp, "magic", "item", st=st)
+            # Game files (Stormcall): the 5% max-Health part is capped at 320
+            # against anything but a shaper.
+            pct = 0.05 * tgt.max_hp if tgt.is_shaper else min(320, 0.05 * tgt.max_hp)
+            self.hit(tgt, 20 + 0.5 * st.power + pct, "magic", "item", st=st)
         return d
 
     # ------------------------------------------------------------ abilities
@@ -510,8 +574,12 @@ class Engine:
         t = self.t
         self.casts[slot] = self.casts.get(slot, 0) + 1
         self.last_ability = t
+        if self.fx.get("aftermath") and t >= self.aftermath_ready:
+            self.aftermath_ready = t + 3
+            self.aftermath_until = t + 6
         if slot != "Q":
             self.last_other_ability = t
+            self.q_amp = True
         self.haste_burst_until = t + BUFFS["haste_buff"]["numbers"]["on_ability_duration_s"]
         if self.fx.get("surge") and t >= self.surge_ready:
             self.surge_until, self.surge_ready = t + 4, t + 2
@@ -533,7 +601,7 @@ class Engine:
         for e in list(self.w_links):
             if not e.alive:
                 continue
-            self.ability_hit(e, bk.W_TICK[r - 1] + bk.W_TICK_RATIO * st.power, "magic", st, aoe=True)
+            self.ability_hit(e, bk.W_TICK[r - 1] + bk.W_TICK_RATIO * st.power, "magic", st, aoe=True, dot=True)
             amount = bk.W_SHIELD[r - 1] + bk.W_SHIELD_RATIO * st.power
             if not e.is_shaper:
                 amount *= bk.W_VS_CREATURE
@@ -551,9 +619,12 @@ class Engine:
         r = self.ranks["E"]
         self.used_ability("E", st)
         self.close_gap()        # Onslaught steps forward
-        self.ready["E"] = self.t + bk.ability_cooldown(bk.E_CD, st)
         self.e2_from = self.t + KNOBS["e_recast_delay_s"]
         self.e2_until = self.t + KNOBS["e_recast_window_s"]
+        # Game files (ability_Enforcer_E_ForwardSlash Tick/Deactivate): the
+        # cooldown is paid at the recast, or when the window ends unused.
+        # Here: as if unused; cast_E2 moves it to recast time + cooldown.
+        self.ready["E"] = self.e2_until + bk.ability_cooldown(bk.E_CD, st)
         for e in self.alive_enemies():
             self.ability_hit(e, bk.E_DMG[r - 1] + bk.E_RATIO * st.power, "phys", st, aoe=True)
 
@@ -561,6 +632,7 @@ class Engine:
         r = self.ranks["E"]
         self.used_ability("E", st)
         self.e2_from, self.e2_until = 1e9, -1.0
+        self.ready["E"] = self.t + bk.ability_cooldown(bk.E_CD, st)   # paid at the recast
         self.close_gap()        # the second cast leaps
         for e in self.alive_enemies():
             self.ability_hit(e, bk.E_DMG[r - 1] + bk.E_RATIO * st.power, "phys", st, aoe=True)
@@ -568,12 +640,16 @@ class Engine:
             e.stunned_until = self.t + 0.75
 
     def q_empowered(self):
-        return self.t - self.last_other_ability <= 3.0
+        """A W/E/R cast in the last 3 s whose amp no Q has used yet (game
+        files: ability_Enforcer_Q_Bash deletes the buff = one empowered Q per
+        W/E/R cast)."""
+        return self.q_amp and self.t - self.last_other_ability <= 3.0
 
     def cast_Q(self, tgt, st):
         r = self.ranks["Q"]
         emp = self.q_empowered()
         self.q_emp += emp
+        self.q_amp = False
         self.used_ability("Q", st)
         self.ready["Q"] = self.t + bk.ability_cooldown(bk.Q_CD, st)
         self.close_gap()        # Revolt rushes the target
@@ -723,6 +799,21 @@ class Engine:
         # (1v1 duel/gank: the locked enemy is the one casting)
         if any(o.stacks("power_lock", self.t) for o in self.alive_enemies()):
             dmg *= 0.9
+        if self.avatar_until > self.t:     # Hope: the 10% DR is on all damage
+            dmg *= 0.9
+        # Will (Void), game files: -10% magic damage, at most 10 a hit
+        if self.fx.get("void"):
+            dmg -= min(10.0, 0.10 * dmg)
+        # Faith (Arcane Aegis): magic-only shield, +25 every 3 s up to 375
+        if self.fx.get("arcane_aegis"):
+            t = self.t
+            n = int((t - self.aegis_t) // 3)
+            if n > 0:
+                self.aegis = min(375.0, self.aegis + 25 * n)
+                self.aegis_t += 3 * n
+            used = min(self.aegis, dmg)
+            self.aegis -= used
+            dmg -= used
         self.take_damage(dmg, st)
 
     def take_damage(self, dmg, st):
@@ -753,12 +844,19 @@ class Engine:
             self.shieldwall_until, self.shieldwall_ready = t + 4, t + 30
         if frac < 0.5 and self.fx.get("avatar") and t >= self.avatar_ready:
             self.avatar_until, self.avatar_ready = t + 3, t + 30
+            self.avatar_ext = 0
         if frac < 0.30 and self.fx.get("ashborn") and t >= self.ashborn_ready:
             self.ashborn_until, self.ashborn_ready = t + 5, t + 120
-        if frac < 0.25 and self.fx.get("cornered_beast") and self.cornered_until < t:
-            for a in ("Q", "W", "E"):
-                self.ready[a] = t
-            self.cornered_until = t + 1e9
+        # Defiance (Cornered Beast), game files: dropping under 25% resets Q, W
+        # and E and gives +50% cooldown reduction (see stats()); back at 25% or
+        # more it switches off and can fire again (no cooldown).
+        if self.fx.get("cornered_beast"):
+            if frac < 0.25 and not getattr(self, "cornered_active", False):
+                for a in ("Q", "W", "E"):
+                    self.ready[a] = t
+                self.cornered_active = True
+            elif frac >= 0.25:
+                self.cornered_active = False
 
     def escape_boost(self, st):
         """Gank escape: use a kit speed-up if one is ready. Basko has none."""
@@ -965,6 +1063,8 @@ class PetrusEngine(Engine):
             self.spin_until = self.t
             self.spin_next_tick = 1e9
         super().used_ability(slot, st)
+        # game files: each ability's own wind-up
+        self.cast_lock = self.t + KNOBS["petrus_cast_time_s"].get(slot, KNOBS["cast_time_s"])
 
     def in_reach(self, e, reach):
         """Is enemy `e` within `reach` units? In the jungle and the duel the
@@ -993,6 +1093,14 @@ class PetrusEngine(Engine):
         self.used_ability("E", st)
         self.ready["E"] = self.t + bk.ability_cooldown(pt.cd_value(pt.E_CD, r), st)
         self.spin_until = self.t + pt.E_DURATION
+        # Game files: casting E puts any of Q/W/R that is under 0.5 s from
+        # ready back to 0.5 s (so the spin isn't ended at once).
+        for a in ("Q", "W", "R"):
+            self.ready[a] = max(self.ready[a], self.t + 0.5)
+        # Game files (modifier_Artificer_E_Spin Activate): the first hit lands
+        # at the cast, then one every 0.5 s: 0, 0.5 ... 2.5 = 6 hits.
+        self._last_max_hp = st.max_hp
+        self.spin_tick(st)
         self.spin_next_tick = self.t + KNOBS["petrus_e_tick_s"]
 
     def escape_boost(self, st):
@@ -1101,6 +1209,15 @@ class PetrusEngine(Engine):
                 self.basic_attack(tgt, st)
                 return True
             return False
+        weave = KNOBS.get("petrus_weave", "off")
+        armed = self.fx.get("aftermath") and getattr(self, "aftermath_until", -1.0) >= t
+        if (tgt.is_shaper and can_attack and t >= self.attack_ready
+                and ((weave == "aftermath" and armed) or weave == "always")):
+            # weave (knob petrus_weave): land the basic before the next
+            # ability (burst check 2026-12-22), paying the basic's wind-up
+            self.basic_attack(tgt, st)
+            self.cast_lock = t + KNOBS["petrus_basic_windup_s"]
+            return True
         if canW:
             self.cast_W(st)
             return True
@@ -1161,7 +1278,7 @@ class PetrusEngine(Engine):
     # ------------------------------------------------------------ one slice
     def step(self, dt, r_policy=None, window_end=None):
         # the spin's ticks land before this slice's choices
-        if self.spin_until + 1e-6 >= self.t >= self.spin_next_tick - 1e-9:
+        if self.spin_until - 1e-6 > self.t >= self.spin_next_tick - 1e-9:
             st = self.stats()
             self._last_max_hp = st.max_hp
             self.spin_tick(st)
@@ -1265,7 +1382,6 @@ class SalousEngine(Engine):
         """The shockwave: the target plus up to 2 behind it (in a camp)."""
         r = self.ranks["Q"]
         self.used_ability("Q", st)
-        self.ready["Q"] = self.t + bk.ability_cooldown(sl.cd_value(sl.Q_CD, r), st)
         hits = [tgt]
         if self.gap is None and aoe_ok:
             # creatures already fighting first, then the rest, smallest first
@@ -1276,6 +1392,13 @@ class SalousEngine(Engine):
             self.ability_hit(e, sl.Q_DMG[r - 1] + sl.Q_RATIO * st.power, "phys", st, aoe=True)
         self.q_marks = [e for e in hits if e.alive]
         self.q_marks_until = self.t + sl.Q_MARK_S
+        # Game files (ability_Penitent_Q_ChakraStrike fn 3): the cooldown is
+        # paid in Deactivate = after the last lunge, or when the window ends.
+        # Here: as if the window runs out; cast_Q2 pulls it in after the last
+        # lunge (marked enemies that died count as used: UNSURE, the script
+        # only says "last lunge").
+        self.q_cd_s = bk.ability_cooldown(sl.cd_value(sl.Q_CD, r), st)
+        self.ready["Q"] = (self.q_marks_until if self.q_marks else self.t) + self.q_cd_s
 
     def live_marks(self):
         if self.t > self.q_marks_until:
@@ -1287,6 +1410,8 @@ class SalousEngine(Engine):
         r = self.ranks["Q"]
         self.used_ability("Q", st)
         self.q_marks = [e for e in self.q_marks if e is not tgt]
+        if not any(e.alive for e in self.q_marks):   # last lunge: Deactivate pays the cooldown now
+            self.ready["Q"] = self.t + self.q_cd_s
         self.close_gap()
         self.ability_hit(tgt, sl.Q_LUNGE[r - 1] + sl.Q_LUNGE_RATIO * st.power, "phys", st, single=True)
 
@@ -1457,6 +1582,9 @@ class FreiaEngine(Engine):
     def _raw_armor(self):
         return bk.base_line("armor", self.level, fr.BS) + bk.permanent_flat(self.page, self.prof, "Armor")
 
+    def _raw_mr(self):
+        return bk.base_line("magic_resistance", self.level, fr.BS) + bk.permanent_flat(self.page, self.prof, "MagicResist")
+
     def fury_stacks(self):
         return sum(1 for e in self.fury if e > self.t)
 
@@ -1479,6 +1607,13 @@ class FreiaEngine(Engine):
         if KNOBS["freia_fury_refresh_all"]:
             live = [t + fr.FURY_S] * len(live)
         self.fury = live[-fr.FURY_MAX:]                  # the oldest drop off past 6
+        self.hold_fury_in_wrath()
+
+    def hold_fury_in_wrath(self):
+        """Game files: while Wrath (R) lasts the stacks don't run out; they
+        get their 3 s back when it ends."""
+        if self.wrath_until > self.t:
+            self.fury = [max(e, self.wrath_until + fr.FURY_S) for e in self.fury if e > self.t]
 
     def basic_attack(self, tgt, st):
         bonus = 0.0
@@ -1515,7 +1650,7 @@ class FreiaEngine(Engine):
         """Start a first cast: cooldown and the recast window."""
         self.used_ability(slot, st)
         cd = fr.ability_cooldown(fr.cd_value(cd_list, self.ranks[slot]), st)
-        window = KNOBS["freia_recast_window_s"]
+        window = fr.recast_window(slot)
         if KNOBS["freia_cd_from_first_cast"]:
             self.ready[slot] = self.t + cd
         else:
@@ -1604,6 +1739,7 @@ class FreiaEngine(Engine):
         self.used_ability("R", st)
         self.ready["R"] = self.t + fr.ability_cooldown(fr.cd_value(fr.R_CD, r), st)
         self.wrath_until = self.t + fr.R_DURATION
+        self.hold_fury_in_wrath()
         for e in self.alive_enemies():
             if self.in_reach(e, fr.R_RADIUS):
                 # feared: no swings (a feared runner still runs, so no stun)
@@ -1828,6 +1964,17 @@ def camps_for(setup):
     return _BY_PLACES[key]
 
 
+def own_pigs_after(place):
+    """His own side's Money Pigs (nearest his fountain; the nearer by walk
+    from `place` if there were two), as a route camp."""
+    camp = next(c for c in JUNGLE["camps"] if c["id"] == "boar")
+    own = [l for l in camp["locations"]
+           if math.dist((l["x"], l["y"]), FOUNTAIN) < math.dist((l["x"], l["y"]), SPIRIT_FOUNTAIN)]
+    loc = min(own, key=lambda l: walk_m(place, l["place_id"]))
+    return {"camp": camp, "place": loc["place_id"], "pos": (loc["x"], loc["y"]),
+            "spawn_s": _mmss(camp["first_spawn"])}
+
+
 def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False, keep_engine=False):
     """Full clear of one side. Returns a dict of results.
 
@@ -1837,6 +1984,8 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False, 
       copy whether he would die there; if so he recalls first."""
     eng = make_engine(setup, level=start_level, t=start_time, xp=start_xp)
     camps = camps_for(setup)
+    if KNOBS["pigs_after_clear"] and camps and all(c["camp"]["id"] != "boar" for c in camps):
+        camps = camps + [own_pigs_after(camps[-1]["place"])]   # Sim 2.0: his own pigs, then back
     pos = FOUNTAIN_ID
     first_engage = None
     log = []
@@ -1997,9 +2146,10 @@ def run_gank_classic(setup, level, target_move, r_policy=None):
     near = KNOBS["gank_enemies_near"]
     eng.enemy_shapers_near = near
     p_dmg, p_int = partner_attack(level)
-    partner = Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg, interval=p_int, is_shaper=True)
+    phys_k, magic_k = enemy_damage_split()     # Sim 2.0: enemy damage mix (knobs)
+    partner = Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg * phys_k, interval=p_int, is_shaper=True)
     partner.next_swing = start + reaction
-    magic_dps = KNOBS["enemy_ability_dps_ratio"] * p_dmg / p_int
+    magic_dps = magic_k * p_dmg / p_int
     eng.tick(0.0, eng.stats())     # Warden's shield appears
     hp0 = eng.hp
     contact = None
@@ -2158,9 +2308,10 @@ def run_gank(setup, level, target_move, r_policy=None, approach=None):
     near = KNOBS["gank_enemies_near"]
     eng.enemy_shapers_near = near
     p_dmg, p_int = partner_attack(level)
-    partner = Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg, interval=p_int, is_shaper=True)
+    phys_k, magic_k = enemy_damage_split()     # Sim 2.0: enemy damage mix (knobs)
+    partner = Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg * phys_k, interval=p_int, is_shaper=True)
     partner.next_swing = start + reaction
-    magic_dps = KNOBS["enemy_ability_dps_ratio"] * p_dmg / p_int
+    magic_dps = magic_k * p_dmg / p_int
     st = eng.stats()
     eng._last_max_hp = st.max_hp
     eng.tick(0.0, st)              # Warden's shield appears (if 10 s quiet)

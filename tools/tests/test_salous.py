@@ -129,7 +129,7 @@ def test_passive_speed_only_after_damaging_a_shaper():
     tgt = shaper()
     eng.enemies = [tgt]
     eng.basic_attack(tgt, eng.stats())
-    assert abs(eng.stats().move - base * 1.08) < 1e-9      # 1 shaper: +8%
+    assert abs(eng.stats().move - __import__("basko").soft_cap_move(base * 1.08)) < 1e-9   # +8%, then the game's speed soft cap
     eng.t += sl.PASSIVE_WINDOW_S + 0.01
     assert eng.stats().move == base        # gone after 5 s
 

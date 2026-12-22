@@ -63,6 +63,8 @@ FX = {
     "Guard Break": ("guard_break", 30),
     "Sundering Strikes": ("sundering", True),
     "Will Thief": ("will_thief", True),
+    "Arcane Aegis": ("arcane_aegis", True),
+    "Void": ("void", True),
     "Despair Aura": ("despair_aura", 15),
     "Inner Peace": ("target_power_down", 10),
     "Subdue": ("subdue", True),
@@ -76,7 +78,7 @@ IGNORED = [
     "Zephyr Aura", "Brilliance", "Tenacity", "Swift Recovery", "Unshakable",
     "Frost I", "Frost II", "Relentless", "Mortal Strike", "Spirit Walk",
     "Zealous Charge", "Eagle Eye", "Netherbind", "Life Link",
-    "Undying Storm", "Fervor", "Arcane Aegis", "Mage Slayer", "Unstoppable",
+    "Undying Storm", "Fervor", "Mage Slayer", "Unstoppable",
 ]
 # Why Furious Assault (Rage) is ignored: it pierces 50% of the target's
 # BONUS defences. Creatures and our item-less gank target have none.
@@ -117,6 +119,10 @@ def profile(names, game_time_s=0, bought_at=None):
                 flat[key] = flat.get(key, 0) + v
         for p in it["passives"]:
             pname = p["name"]
+            if pname == "Vanguard":
+                # game files: each Vanguard item adds another 10% of Armor
+                fx["vanguard"] = fx.get("vanguard", 0) + 0.10
+                continue
             if pname == "Toughness I":
                 # stacks, each extra copy 50% as strong: 3, 1.5, 0.75 ...
                 fx["toughness_flat"] = fx.get("toughness_flat", 0) + 3 * 0.5 ** tough_copies

@@ -36,7 +36,7 @@ import parallel  # noqa: E402
 import run_all  # noqa: E402
 import sim  # noqa: E402
 from compare_haste_armor import STEPS, add, real, score, txt  # noqa: E402
-from knobs import KNOBS  # noqa: E402
+from knobs import KNOBS, enemy_damage_split  # noqa: E402
 from parallel import pmap  # noqa: E402
 
 RESULTS = os.path.join(gamedata.ROOT, "results")
@@ -112,7 +112,10 @@ def run_duel(setup, check, r_policy=None):
     eng.start_fight([tgt])
     start = eng.t
     tgt.next_swing = start
-    magic_dps = KNOBS["enemy_ability_dps_ratio"] * (tgt.attack + tgt.power) / tgt.interval
+    phys_k, magic_k = enemy_damage_split()     # Sim 2.0: enemy damage mix (knobs)
+    magic_dps = magic_k * (tgt.attack + tgt.power) / tgt.interval
+    tgt.attack *= phys_k
+    tgt.power *= phys_k
     dt = KNOBS["dt"]
     hp_at_3 = None
     while tgt.alive and eng.t < start + KNOBS["duel_max_s"]:
@@ -128,7 +131,9 @@ def run_duel(setup, check, r_policy=None):
             "max_hp": mx, "enemy_hp": tgt.max_hp,
             "casts": dict(eng.casts), "q_emp": getattr(eng, "q_emp", 0),
             "burst3": 1 - max(0.0, hp_at_3) / tgt.max_hp,
-            "dealt": eng.dmg_dealt, "dealt_by": dict(eng.dealt_by), "glory": getattr(eng, "glory_dealt", 0.0)}
+            "dealt": eng.dmg_dealt, "dealt_by": dict(eng.dealt_by), "glory": getattr(eng, "glory_dealt", 0.0),
+            "dealt_src": {f"{t}:{s}": v for (t, s), v in getattr(eng, "dealt_src", {}).items()},
+            "hp_end": eng.hp / mx, "healed": getattr(eng, "ld_healed", 0.0), "taken": getattr(eng, "dmg_taken", 0.0)}
 
 
 def duel(setup, check, dt):

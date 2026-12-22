@@ -25,6 +25,7 @@ How each ability is modelled (assumptions are freia_* knobs in knobs.py):
            double Mounting Fury Haste and bonus damage on her basic attacks,
            bigger the more Health the target is missing.
 """
+import basko as bk
 import gamedata
 from knobs import KNOBS
 
@@ -45,7 +46,7 @@ RAGE_MAX = F["resource"]["pool_level1"]           # 100
 RAGE_SPLIT = 50                                    # "less than 50" / "more than 50"
 RAGE_PER_ATTACK = 5
 RECAST_COST = 50                                   # "for 50 Rage"
-FURY_HASTE_BASE, FURY_HASTE_PER_LEVEL = 5.3, 0.3
+FURY_HASTE_BASE, FURY_HASTE_PER_LEVEL = 5.0, 0.32   # game files: 5 + 0.32 x level
 FURY_MAX = 6
 FURY_S = 3.0
 
@@ -81,14 +82,21 @@ R_RADIUS = ABIL["R"]["range_units"][0]             # 340
 R_CD = ABIL["R"]["cooldown_seconds"]               # 80/70/60
 
 
+def recast_window(slot):
+    """Seconds the 50-Rage recast stays open (knob, per ability; a plain
+    number = the same for all)."""
+    w = KNOBS["freia_recast_window_s"]
+    return w[slot] if isinstance(w, dict) else w
+
+
 def cd_value(cd_list, rank):
     return cd_list[max(rank, 1) - 1]
 
 
 def ability_cooldown(base_cd, stats):
-    """Her Haste cuts cooldowns 0.2% a point: cd x 100 / (100 + 0.2 x Haste);
-    loadout CDR on top (the same shape as basko.ability_cooldown)."""
-    return base_cd * 100.0 / (100.0 + CD_RATIO * stats.haste) * (1 - stats.cdr)
+    """Her Haste cuts cooldowns 0.2% a point (stats.cdr_coef from her base
+    stats): the one shared helper, basko.haste_cooldown."""
+    return bk.haste_cooldown(base_cd, stats)
 
 
 def fury_haste_per_stack(level):

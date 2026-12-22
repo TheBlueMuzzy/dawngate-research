@@ -116,6 +116,8 @@ def ranks_at(order, level, max_order=None):
         if lvl in (6, 11, 16):
             ranks["R"] += 1
             continue
+        if lvl in KNOBS["no_rank_levels"]:   # game files: a spell point instead
+            continue
         for a in prio:
             cap = (lvl + 1) // 2 if KNOBS["rank_cap_rule"] else 5
             if ranks[a] < 5 and ranks[a] < cap:
@@ -130,7 +132,7 @@ class Stats:
     __slots__ = ("level", "max_hp", "base_hp", "armor", "base_armor", "mr",
                  "base_mr", "power", "haste", "cdr", "mastery", "pen_flat",
                  "pen_pct", "lifedrain", "regen5", "move", "attack_dmg",
-                 "attack_interval")
+                 "attack_interval", "cdr_coef")
 
     def as_dict(self):
         return {k: getattr(self, k) for k in self.__slots__}
@@ -201,13 +203,64 @@ def compute_stats(level, page, prof, temp, bs=None):
     s.regen5 = (base_line("health_regen_per_5s", level, bs)
                 + permanent_flat(page, prof, "HealthRegen_per5")) + temp.get("regen_flat", 0.0)
     move_pct = permanent_flat(page, prof, "MoveSpeed_pct") + temp.get("move_pct", 0.0)
-    s.move = (bs["movement_speed"] + 0.5 * haste) * (1 + move_pct / 100.0)
+    s.move = soft_cap_move((bs["movement_speed"] + 0.5 * haste) * (1 + move_pct / 100.0))
     s.attack_dmg = base_line("basic_attack_damage", level, bs) + bs["basic_attack_power_ratio"] * power
     as_growth = 1 + bs["attack_speed_growth_pct_per_level"] / 100.0 * (level - 1)
-    s.attack_interval = bs["base_attack_time_seconds"] / as_growth * 100.0 / (100.0 + bs["attack_speed_per_haste_point"] * haste)
+    s.attack_interval = haste_attack_interval(bs["base_attack_time_seconds"] / as_growth,
+                                              bs["attack_speed_per_haste_point"], haste)
+    s.cdr_coef = bs["cdr_pct_per_haste_point"]     # this shaper's % cooldown cut per Haste point
     return s
 
 
+def haste_attack_interval(base_interval, as_coef, haste):
+    """THE place Haste turns into a basic-attack interval. Attack speed is
+    +as_coef % per Haste point (data/shapers_*.json attack_speed_per_haste_point),
+    so interval = base / (1 + as_coef x Haste / 100); never faster than the
+    game files' basicAttackCooldownMinimum (knobs fastest_attack_s, 0.4 s).
+    knobs haste_cap_attacks: also cut at most haste_cut_cap off the interval."""
+    iv = base_interval * 100.0 / (100.0 + as_coef * haste)
+    if KNOBS.get("haste_cap_attacks") and KNOBS.get("haste_cut_cap") is not None:
+        iv = max(iv, base_interval * (1.0 - KNOBS["haste_cut_cap"]))
+    return max(KNOBS["fastest_attack_s"], iv)
+
+
+def haste_cooldown(base_cd, stats):
+    """THE place Haste (and loadout / item CDR) turns into an ability
+    cooldown, for every shaper. coef = the shaper's cdr_pct_per_haste_point
+    (stats.cdr_coef, from data/shapers_*.json: Basko/Petrus/Salous 0.6,
+    Freia 0.2). knobs haste_model:
+      "flat_pct" (default): cd x (1 - min(cap, coef x Haste / 100 + CDR))
+                 ("50 Haste on a 0.6 shaper = 30% CDR"; CDR from sparks,
+                 stones and Defiance adds to the same total: UNSURE)
+      "ratio":   cd x 100 / (100 + coef x Haste) x (1 - CDR), the old model;
+                 with a cap, never more than `cap` off.
+    knobs haste_cut_cap: the engine's hasteMultiplierCap 0.4 (None = no cap)."""
+    coef = getattr(stats, "cdr_coef", None)
+    if coef is None:
+        coef = CD_RATIO
+    cap = KNOBS.get("haste_cut_cap")
+    if KNOBS.get("haste_model", "flat_pct") == "ratio":
+        cd = base_cd * 100.0 / (100.0 + coef * stats.haste) * (1 - stats.cdr)
+        return max(cd, base_cd * (1.0 - cap)) if cap is not None else cd
+    cut = coef * stats.haste / 100.0 + stats.cdr
+    if cap is not None:
+        cut = min(cap, cut)
+    return base_cd * (1.0 - min(cut, 0.99))
+
+
+def soft_cap_move(raw):
+    """Game files (AttributeTuning MoveSpeedThreshold, in m/s x 34 units):
+    above ~415 counts 0.8x, above 510 0.5x, below 220 0.5x; the bands join up."""
+    m = raw / 34.0
+    if m > 15.0:
+        m = 6.92 + 0.5 * m
+    elif m > 12.2:
+        m = 2.42 + 0.8 * m
+    elif m < 6.48:
+        m = 3.24 + 0.5 * m
+    return m * 34.0
+
+
 def ability_cooldown(base_cd, stats):
-    """Haste: cd x 100 / (100 + 0.6 x Haste); then loadout CDR on top."""
-    return base_cd * 100.0 / (100.0 + CD_RATIO * stats.haste) * (1 - stats.cdr)
+    """Cooldown after Haste and CDR: see haste_cooldown (one helper for all)."""
+    return haste_cooldown(base_cd, stats)

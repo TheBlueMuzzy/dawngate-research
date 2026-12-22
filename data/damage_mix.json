@@ -1,0 +1,41 @@
+{
+  "what": "Share of enemy SHAPER damage (not creatures/minions/towers) that is physical, for the sim's test games. Rest is magic.",
+  "mixes": [
+    {
+      "physical_share": 0.75,
+      "weight": 0.35,
+      "label": "physical-heavy (one magic shaper)"
+    },
+    {
+      "physical_share": 0.55,
+      "weight": 0.4,
+      "label": "mixed (two magic shapers)"
+    },
+    {
+      "physical_share": 0.45,
+      "weight": 0.25,
+      "label": "magic-heavy (three or more magic shapers)"
+    }
+  ],
+  "weighted_mean_physical": 0.595,
+  "sources": [
+    "B:/Dawngate/data/accounts.db match_seats (matches 1-3: shaper-only damage taken 53%, 49%, 81% physical, assuming NPC damage is physical)",
+    "B:/Dawngate/logs/hosts/3/dgsim.log Tuning.BotPlan (5-slot team plan)",
+    "https://web.archive.org/web/20140108082007/http://dawnscout.com:80/Game/36028797020922884",
+    "https://web.archive.org/web/20140109222002/http://dawnscout.com:80/game/36028797021007722",
+    "https://web.archive.org/web/20140303193259/http://www.dawnscout.com:80/Game/36028797021145387",
+    "https://web.archive.org/web/20140312022126/http://www.dawnscout.com:80/Game/36028797021451415",
+    "https://web.archive.org/web/20140226013116/http://www.reddit.com/r/dawngate/comments/1ywhhy/what_is_the_current_meta/",
+    "https://web.archive.org/web/20140726044250/http://www.moba-champion.com:80/tierlist/",
+    "https://web.archive.org/web/20140823231406/http://www.reddit.com:80/r/dawngate/comments/2e3dce/a_real_tier_list_for_dawngate",
+    "https://web.archive.org/web/20140726132936/http://www.reddit.com:80/r/dawngate/comments/29gkb2/the_lack_of_meaningful_balance_changes_for",
+    "https://web.archive.org/web/20141105065621/https://www.dawngate.com/news/detail/race-to-the-gate---tournament-recap_32044",
+    "data/shapers_A-K.json, data/shapers_L-Z.json (per-ability damage types)"
+  ],
+  "notes": [
+    "The 90% physical from match 3 includes 12,005 NPC damage; shaper-only it was 81%.",
+    "Pool of 11 teams (8 real 2014 scoreboards + his 3 enemy bot teams): 41,41,49,52,52,53,55,66,69,81,83% physical; bands 65%+, 50-64%, under 50%.",
+    "UNSURE: per-class basic-attack share, NPC damage all physical, equal weight per shaper, small sample. No pick/ban rates found.",
+    "Full reasoning and per-shaper table: notes/sim2/damage_mix.md"
+  ]
+}
