@@ -233,10 +233,13 @@ class Engine:
             extra = max(0, kills - (30 if fx.get("soul_collector") else 0))
             if sm0 is not None:
                 extra = max(0, self.kills - sm0)
-            # stack i gives 3 x (1 - 0.005 i) Health: sum over the first k
-            k = min(extra, 200)
-            tmp["hp_flat_perm"] = tmp.get("hp_flat_perm", 0) + 3 * (k - 0.0025 * k * (k - 1))
-            tmp["power_perm"] = tmp.get("power_perm", 0) + 0.25 * (k - 0.0025 * k * (k - 1))
+            # Game files (modifier_Item_Legendary_OnLastHit_PermanentPowerHealth):
+            # stack i gives 3 x 0.995^i Health and 0.25 x 0.995^i Power, up to
+            # 400 stacks -> 600 x (1 - 0.995^k) Health, 50 x (1 - 0.995^k) Power.
+            k = min(extra, 400)
+            share = 1 - 0.995 ** k
+            tmp["hp_flat_perm"] = tmp.get("hp_flat_perm", 0) + 600 * share
+            tmp["power_perm"] = tmp.get("power_perm", 0) + 50 * share
         if self.buffs.get("power_buff", -1) > t:
             pf += BUFFS["power_buff"]["numbers"]["flat_power"]
             pmult *= 1 + BUFFS["power_buff"]["numbers"]["total_power_pct"] / 100.0
@@ -317,7 +320,15 @@ class Engine:
         return (bk.base_line("armor", self.level) + bk.permanent_flat(self.page, self.prof, "Armor"))
 
     def stats(self):
-        return bk.compute_stats(self.level, self.page, self.prof, self.temp())
+        s = bk.compute_stats(self.level, self.page, self.prof, self.temp())
+        # Defiance (Cornered Beast), game files: +50% cooldown reduction while
+        # under 25% Health (on top of the loadout's, same 90% ceiling).
+        if getattr(self, "cornered_active", False):
+            if getattr(self, "hp", 0) >= 0.25 * s.max_hp:   # healed back up: off
+                self.cornered_active = False
+            else:
+                s.cdr = min(0.9, s.cdr + 0.5)
+        return s
 
     def hp_frac(self):
         if not hasattr(self, "hp"):
@@ -502,7 +513,10 @@ class Engine:
             tgt.burn_until = self.t + 3
         if single and self.fx.get("stormcall") and self.t >= self.ex_procs.get("storm", 0):
             self.ex_procs["storm"] = self.t + 6
-            self.hit(tgt, 20 + 0.5 * st.power + 0.05 * tgt.max_hp, "magic", "item", st=st)
+            # Game files (Stormcall): the 5% max-Health part is capped at 320
+            # against anything but a shaper.
+            pct = 0.05 * tgt.max_hp if tgt.is_shaper else min(320, 0.05 * tgt.max_hp)
+            self.hit(tgt, 20 + 0.5 * st.power + pct, "magic", "item", st=st)
         return d
 
     # ------------------------------------------------------------ abilities
@@ -755,10 +769,16 @@ class Engine:
             self.avatar_until, self.avatar_ready = t + 3, t + 30
         if frac < 0.30 and self.fx.get("ashborn") and t >= self.ashborn_ready:
             self.ashborn_until, self.ashborn_ready = t + 5, t + 120
-        if frac < 0.25 and self.fx.get("cornered_beast") and self.cornered_until < t:
-            for a in ("Q", "W", "E"):
-                self.ready[a] = t
-            self.cornered_until = t + 1e9
+        # Defiance (Cornered Beast), game files: dropping under 25% resets Q, W
+        # and E and gives +50% cooldown reduction (see stats()); back at 25% or
+        # more it switches off and can fire again (no cooldown).
+        if self.fx.get("cornered_beast"):
+            if frac < 0.25 and not getattr(self, "cornered_active", False):
+                for a in ("Q", "W", "E"):
+                    self.ready[a] = t
+                self.cornered_active = True
+            elif frac >= 0.25:
+                self.cornered_active = False
 
     def escape_boost(self, st):
         """Gank escape: use a kit speed-up if one is ready. Basko has none."""
