@@ -577,7 +577,30 @@ def write_picks_md(allres):
          "Pick = highest top share, then highest mean.",
          f"- A slot is **confident** when one item is in that slot of a top build (within {s2.TIE} of the best) in at least "
          f"{KNOBS['sim2_confident_share']:.0%} of the games and no other item is (among builds with the pick's first "
-         "3 items). Shares can add up past 100%: two builds can tie in the same game.", ""]
+         "3 items). Shares can add up past 100%: two builds can tie in the same game.",
+         f"- **Haste model:** '{KNOBS['haste_model']}' (cooldown cut capped at {KNOBS['haste_cut_cap']:.0%}). Each goal's "
+         "finalists are also re-judged on the grid under the other model; the line says if the pick changes.",
+         "- **Plays as** = where its damage comes from in the even level-16 duel (one source >= "
+         f"{KNOBS['sim2_identity_min_share']:.0%}, else the family: ability-combo / item-proc / all-round), "
+         f"plus its body and tempo vs a shaper with the same vim in plain stats: tank = effective Health >= "
+         f"{KNOBS['sim2_tank_ehp']}x, glass <= {KNOBS['sim2_glass_ehp']}x; fast (assassin / skirmisher / juggernaut) = "
+         f"kills >= {KNOBS['sim2_fast_kill']}x faster; 'with sustain' = heals >= {KNOBS['sim2_sustain_share']:.0%} "
+         "of its Health in that duel. The % after it = share of damage from its single biggest source (clarity).",
+         "- **Power spikes** = the buys where its score jumps most against the field (the median of every build "
+         "stage 2 judged, at that minute); 'best vs the field' = the minute it is furthest ahead.",
+         "- **Gap flags:** stacked_stat (one stat >= "
+         f"{KNOBS['sim2_stack_share']:.0%} of its stat vim and >= {KNOBS['sim2_stack_ratio']}x the next); "
+         f"haste_past_cap (>= {KNOBS['sim2_haste_waste_flag']} Haste past the cooldown cap); lead_from_<x> (its lead "
+         f"over the field loses more than {KNOBS['sim2_lead_lost']:.0%} when an UNSURE part is read the other way: "
+         "the Haste model, Armor/MR vim rates x1.5 or /1.5, Rage piercing creatures); no_cc_enemy (lead mostly from "
+         f"the duel and >= {KNOBS['sim2_cc_exposed']:.0%} of its damage is attacks/spin, which CC would stop; the duel "
+         f"enemy has no CC); no_parasite (deals < {KNOBS['sim2_parasite_dps']:.0%} of the field's damage per second "
+         "on a long single-target fight; the Parasite is not in the sim). Lead = centre score minus the field "
+         f"median (finalists + {KNOBS['sim2_field_extra']} stage-2 builds); leads under {KNOBS['sim2_lead_min']} "
+         "count as none.",
+         f"- **Tie-break:** builds within {KNOBS['sim2_tiebreak_share']:.0%} top share and {s2.TIE} mean of the "
+         "robust pick are tied; among them the fewest gap flags win, then the clearer identity (only a clarity "
+         f"gap over {KNOBS['sim2_clarity_margin']:.0%} counts), then top share and mean.", ""]
     for key, r in allres.items():
         L.append(f"## {r['name']} ({r['shaper'].capitalize()})")
         L.append("")

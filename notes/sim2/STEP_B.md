@@ -111,3 +111,71 @@ knobs block "Sim 2.0 (b)" in `tools/knobs.py`, tests `tools/tests/test_search2.p
 - Stage 2 holds only the legendaries (no starting Resilience, no parts in progress between buys).
 - Armor 15 / MR 10 vim per point (items_economy.md range 15-21.6 / 10-17) set the bundle and the passive prices.
 - The duel enemy's items are still late_game.enemy_items (Health/Power/Armor/MR only).
+
+## Add-on B: the Haste model knob (2026-12-22)
+- ONE helper for every Haste -> cooldown: `basko.haste_cooldown(base_cd, stats)`. `basko.ability_cooldown` and
+  `freia.ability_cooldown` call it; every engine (Basko, Petrus, Salous, Freia) already went through those two.
+  The coefficient is `stats.cdr_coef`, set by `compute_stats` from the shaper's own base stats
+  (`cdr_pct_per_haste_point` in data/shapers_*.json), so nothing is hard-coded.
+- ONE helper for Haste -> attack interval: `basko.haste_attack_interval` = base / (1 + as_coef x Haste / 100),
+  floored at `fastest_attack_s` 0.4 s (verified: the floor was already in compute_stats; it now lives in the helper).
+  The knife generator is not modelled for any shaper (no change).
+- Knobs: `haste_model` "flat_pct" (default) / "ratio"; `haste_cut_cap` 0.4 (None = no cap; applies to both models);
+  `haste_cap_attacks` False (True would also cap the attack-interval cut; off by default = the brief).
+- flat_pct: cd x (1 - min(cap, coef x Haste / 100 + CDR)). Loadout/spark/stone CDR and Defiance's +50% add to the
+  same total before the cap. **UNSURE** (engine binary): whether CDR shares the cap with Haste.
+- ratio: cd x 100 / (100 + coef x Haste) x (1 - CDR), never more than `cap` off.
+- Tests: 5 new (flat_pct, ratio, the cap in both, Freia uses the same helper, attack interval shape + floor).
+  **Changed expectations in old tests: none.** The 115 old tests all pass unchanged under flat_pct: the cooldown
+  tests (test_freia 213, test_sim2_economy 103/119) compare against `ability_cooldown` itself, and the others
+  run at level 1-3 with little or no Haste.
+- The worker pool lives across runs, so the per-worker ref cache (`search2._REF`) now keys on haste_model,
+  haste_cut_cap, rage_pierce_creatures and the ref's stat page too (else a what-if would reuse stale refs).
+
+## Add-on A: playstyle layer + gap flags (2026-12-22)
+Code: `search2.py` section 5 (pure functions + `detail_job`), `sim2_picks.playstyle_layer`. Knobs `sim2_identity_*`
+.. `sim2_field_extra`. Calls and why:
+- **Identity** = biggest damage source in the even level-16 duel (each hit's calling function is traced, opt-in
+  `trace_sources`, only in these detail runs) + body (effective Health vs the bundle shaper: >= 1.2x tank,
+  <= 0.9x glass) + tempo (kill time vs the bundle shaper: >= 1.25x faster = fast). On-hit item damage counts
+  with the attacks. A single source must be >= 35%, else the family (abilities >= 60% -> "ability-combo").
+- **"Clearer"** = a bigger share of damage from one source (one thing to press to win). Only a gap over 5 points
+  counts, so jitter near a threshold does not decide a pick.
+- **Power spikes** = the 2 buys where the build's score jumps most vs the field median (every stage-2 build's
+  curve, ~220); plus the minute it is furthest ahead.
+- **Stacked stat** = >= 50% of the build's stat vim in one stat AND >= 2.5x the next. Why: the average
+  legendary's biggest stat is a third (Power 33%), so half in one line at 2.5x the next is a one-stat build,
+  far from the mixes the vim values were measured in.
+- **Lead from a weak part**: lead = centre score (mix 0.5, enemy even, on time, 3 time steps) minus the field
+  median; field = the finalists + 30 stage-2 builds spread over its ranking (the finalists alone are mostly
+  near-copies of the pick: first try had all leads ~0). Flag when the other reading of an UNSURE part takes
+  away > 50% of a lead >= 0.02. Readings: the other Haste model; Armor/MR vim rates x1.5 and /1.5; Rage
+  piercing creature defences (new knob `rage_pierce_creatures`, only run when a goal judges a creature fight
+  and a field build holds Rage; none of the 4 goals triggered it).
+- **No-CC enemy** (proxy, no CC model): lead mostly (>= half) from the duel judge AND >= 60% of its damage is
+  attacks or spin.
+- **No Parasite** (proxy): its damage per second vs the tanky check (Health x2) is < 90% of the field's median.
+- **Tie-break**: tied = top share within 10 points and mean within 0.04 of the robust pick. Fewest flags, then
+  the clearer identity, then top share and mean.
+- Identity word jitter: Petrus's Q share sits at 34-39% in every build, so "Reprimand (Q)" vs "ability-combo"
+  flips around the 35% line. Cosmetic; the 5-point clarity margin keeps it from deciding picks on its own.
+
+## Re-run under flat_pct (2026-12-22; vim values + pairs re-measured first)
+| Goal | Pick (flat_pct) | Mean / worst / top share | Before (old ratio, no cap) | Under 'ratio' + cap |
+|---|---|---|---|---|
+| Armor | Decay > Faith > Ambition > Justice > Adamance > Defiance | +0.077 / -0.150 / 91% | Decay > Glory > Faith > Justice > Adamance > Defiance (+0.075 / 85%) | same as flat_pct |
+| Scaling | Strife > Subjugation > Judgement > Decay > Faith > **Rebirth** (tie-break) | +0.053 / -0.159 / 100% | ... > Faith > Rampancy (+0.061 / 100%) | Rampancy, = the robust pick before the tie-break |
+| Burst | Divinity > Destruction > Judgement > Rage > Potency > Wisdom | +1.215 / +0.707 / 96% | same (+1.280 / 85%) | same |
+| Freia on-hit | Ambition > Creation > Voracity > Betrayal > Finesse > Ruin | +0.002 / -0.272 / 100% | same | same |
+- Armor: the change (Glory 2nd -> Ambition 3rd) is NOT the Haste formula's shape: the same finalists under
+  'ratio' + cap give the same pick. It is the new vim values / cap moving a near-tie (the old run had this
+  exact build at +0.074 / 83%, one point behind).
+- Scaling: robust pick is still ...Faith > Rampancy (+0.058); the tie-break picks Rebirth (+0.053, same 100%
+  top share, both 0 flags) for clarity 39% vs 30% ("Reprimand (Q) bruiser" vs "ability-combo tank").
+- Flags: Burst - 13 of 17 finalists stack Power (the goal itself is all-in Power; the pick is flagged too).
+  Freia - 13 of 14 lead through the duel with 84% attack damage: no_cc_enemy on the pick. Armor - 13 of 25
+  finalists' leads shrink with Armor/MR priced x1.5 (not the pick). Scaling - none.
+- Live Basko cooldown build / Freia live build (results/haste_models.md): Basko 155 Haste at level 16, cap at 67
+  under flat_pct -> 88 Haste past the cap (44 under ratio + cap); rank 6/16 in both models (10/16 under the old
+  maths: the cap hurts the field's Haste-heavier 6ths more). Freia 150 Haste, cap at 200 (her 0.2 coefficient)
+  -> nothing wasted; rank 37/52 in all three.

@@ -77,3 +77,129 @@
   slot 5: Betrayal tops 100% of scenarios -> options ['Betrayal', 'Finesse']
   slot 6: Resonance tops 100% of scenarios -> options ['Resonance', 'Ruin']
   timings {'pairs': 11.5, 'stage1': 1.3, 'stage2': 43.7, 'grid': 124.4, 'total': 181.4}
+
+=== Armor Bruiser (petrus); first back ['Might']; vim curve [(0, 0), (318, 1672), (600, 3625), (1500, 17100)]
+  pair values petrus: 149 pairs x 3 anchors x 3 steps = 1341 sims
+  stage 1: 514800 legal ordered builds ranked in 1.4 s; best ['Decay', 'Faith', 'Passion', 'Justice', 'Adamance', 'Defiance'] est -0.0180
+  stage 2: 190 builds judged in 41.0 s; best ['Decay', 'Faith', 'Glory', 'Justice', 'Adamance', 'Defiance'] +0.1019 (stage-1 rank 17); rank correlation all 0.374, top-N 0.177
+  grid: 16 more finalists x 81 scenarios
+  grid: 9 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 27 s
+  under 'ratio': robust pick ['Decay', 'Faith', 'Ambition', 'Justice', 'Adamance', 'Defiance'] (same)
+  PICK ['Decay', 'Faith', 'Ambition', 'Justice', 'Adamance', 'Defiance'] mean +0.0771 worst -0.1502 top share 91%
+  LIVE ['Decay', 'Justice', 'Ambition', 'Adamance', 'Defiance', 'Subjugation'] mean +0.0450 worst -0.2017 top share 49%
+  slot 4: Justice tops 100% of scenarios -> options ['Justice', 'Glory']
+  slot 5: Adamance tops 100% of scenarios (confident)
+  slot 6: Defiance tops 100% of scenarios (confident)
+  timings {'pairs': 23.0, 'stage1': 1.4, 'stage2': 41.0, 'grid': 194.4, 'playstyle': 27.2, 'other_haste_model': 189.5, 'total': 476.9}
+
+=== Scaling (petrus); first back ['Might', 'Life']; vim curve [(0, 0), (318, 1672), (600, 3625), (1500, 17100)]
+  pair values petrus: 33 pairs x 3 anchors x 3 steps = 297 sims
+  stage 1: 5712 legal ordered builds ranked in 0.0 s; best ['Strife', 'Subjugation', 'Judgement', 'Faith', 'Justice', 'Inevitability'] est -0.1090
+  stage 2: 189 builds judged in 37.5 s; best ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] +0.0559 (stage-1 rank 179); rank correlation all 0.627, top-N 0.477
+  grid: 15 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 18 s
+  tie-break: ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rebirth'] over ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] (fewer flags / clearer identity)
+  under 'ratio': robust pick ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] (same)
+  PICK ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rebirth'] mean +0.0531 worst -0.1587 top share 100%
+  LIVE ['Strife', 'Subjugation', 'Justice', 'Decay', 'Rampancy', 'Faith'] mean +0.0060 worst -0.2227 top share 31%
+  slot 4: Decay tops 100% of scenarios -> options ['Decay', 'Rampancy']
+  slot 5: Decay tops 100% of scenarios -> options ['Decay', 'Rampancy']
+  slot 6: Stability tops 100% of scenarios -> options ['Stability', 'Rampancy']
+  timings {'pairs': 8.9, 'stage1': 0.0, 'stage2': 37.5, 'grid': 123.3, 'playstyle': 18.4, 'other_haste_model': 120.9, 'total': 309.4}
+
+=== Burst (petrus); first back ['Power', 'Time']; vim curve [(0, 0), (318, 1672), (600, 3617), (1500, 17100)]
+  pair values petrus: 166 pairs x 3 anchors x 3 steps = 1494 sims
+  stage 1: 1563120 legal ordered builds ranked in 4.6 s; best ['Destruction', 'Pain', 'Rage', 'Judgement', 'Potency', 'Divinity'] est +1.4352
+  stage 2: 191 builds judged in 10.8 s; best ['Divinity', 'Destruction', 'Judgement', 'Rage', 'Supremacy', 'Potency'] +1.1932 (stage-1 rank 107); rank correlation all 0.687, top-N 0.586
+  grid: 17 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 6 s
+  under 'ratio': robust pick ['Divinity', 'Destruction', 'Judgement', 'Rage', 'Potency', 'Wisdom'] (same)
+  PICK ['Divinity', 'Destruction', 'Judgement', 'Rage', 'Potency', 'Wisdom'] mean +1.2152 worst +0.7066 top share 96%
+  LIVE ['Potency', 'Destruction', 'Judgement', 'Conquest', 'Divinity', 'Rage'] mean +0.7495 worst +0.5336 top share 0%
+  slot 4: Rage tops 100% of scenarios (confident)
+  slot 5: Potency tops 100% of scenarios -> options ['Potency', 'Wisdom']
+  slot 6: Wisdom tops 96% of scenarios -> options ['Wisdom', 'Assimilation']
+  timings {'pairs': 21.2, 'stage1': 4.6, 'stage2': 10.8, 'grid': 40.0, 'playstyle': 6.1, 'other_haste_model': 34.5, 'total': 118.3}
+
+=== On-hit sustain (example goal) (freia); first back ['Hunger', 'Clarity']; vim curve [(0, 0), (326, 1693), (600, 3453), (1500, 17100)]
+  pair values freia: 65 pairs x 3 anchors x 3 steps = 585 sims
+  stage 1: 514080 legal ordered builds ranked in 1.4 s; best ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Furor'] est +0.0096
+  stage 2: 188 builds judged in 46.4 s; best ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin'] +0.0329 (stage-1 rank 2); rank correlation all 0.766, top-N 0.651
+  grid: 14 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 19 s
+  under 'ratio': robust pick ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin'] (same)
+  PICK ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin'] mean +0.0023 worst -0.2721 top share 100%
+  LIVE ['Voracity', 'Ambition', 'Creation', 'Justice', 'Zeal', 'Rebirth'] mean -0.0802 worst -0.3057 top share 4%
+  slot 4: Finesse tops 100% of scenarios -> options ['Finesse', 'Betrayal']
+  slot 5: Finesse tops 100% of scenarios -> options ['Finesse', 'Betrayal']
+  slot 6: Finesse tops 100% of scenarios -> options ['Finesse', 'Ruin']
+  timings {'pairs': 12.6, 'stage1': 1.4, 'stage2': 46.4, 'grid': 129.5, 'playstyle': 19.4, 'other_haste_model': 118.2, 'total': 328.0}
+
+=== Scaling (petrus); first back ['Might', 'Life']; vim curve [(0, 0), (318, 1672), (600, 3625), (1500, 17100)]
+  stage 1: 5712 legal ordered builds ranked in 0.0 s; best ['Strife', 'Subjugation', 'Judgement', 'Faith', 'Justice', 'Inevitability'] est -0.1090
+  stage 2: 189 builds judged in 39.9 s; best ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] +0.0559 (stage-1 rank 179); rank correlation all 0.627, top-N 0.477
+  grid: 15 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 18 s
+  tie-break: ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rebirth'] over ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] (fewer flags / clearer identity)
+  under 'ratio': robust pick ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] (same)
+  PICK ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rebirth'] mean +0.0531 worst -0.1587 top share 100%
+  LIVE ['Strife', 'Subjugation', 'Justice', 'Decay', 'Rampancy', 'Faith'] mean +0.0060 worst -0.2227 top share 31%
+  slot 4: Justice tops 100% of scenarios -> options ['Justice', 'Rampancy']
+  slot 5: Rampancy tops 100% of scenarios -> options ['Rampancy', 'Faith']
+  slot 6: Faith tops 100% of scenarios -> options ['Faith', 'Rebirth']
+  timings {'pairs': 0.0, 'stage1': 0.0, 'stage2': 39.9, 'grid': 123.6, 'playstyle': 18.6, 'other_haste_model': 121.5, 'total': 303.8}
+
+=== Burst (petrus); first back ['Power', 'Time']; vim curve [(0, 0), (318, 1672), (600, 3617), (1500, 17100)]
+  stage 1: 1563120 legal ordered builds ranked in 4.6 s; best ['Destruction', 'Pain', 'Rage', 'Judgement', 'Potency', 'Divinity'] est +1.4352
+  stage 2: 191 builds judged in 11.4 s; best ['Divinity', 'Destruction', 'Judgement', 'Rage', 'Supremacy', 'Potency'] +1.1932 (stage-1 rank 107); rank correlation all 0.687, top-N 0.586
+  grid: 17 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 15 s
+  under 'ratio': robust pick ['Divinity', 'Destruction', 'Judgement', 'Rage', 'Potency', 'Wisdom'] (same)
+  PICK ['Divinity', 'Destruction', 'Judgement', 'Rage', 'Potency', 'Wisdom'] mean +1.2152 worst +0.7066 top share 96%
+  LIVE ['Potency', 'Destruction', 'Judgement', 'Conquest', 'Divinity', 'Rage'] mean +0.7495 worst +0.5336 top share 0%
+  slot 4: Rage tops 100% of scenarios (confident)
+  slot 5: Potency tops 100% of scenarios -> options ['Potency', 'Wisdom']
+  slot 6: Wisdom tops 96% of scenarios -> options ['Wisdom', 'Assimilation']
+  timings {'pairs': 0.0, 'stage1': 4.6, 'stage2': 11.4, 'grid': 38.8, 'playstyle': 15.4, 'other_haste_model': 33.0, 'total': 104.2}
+
+=== Armor Bruiser (petrus); first back ['Might']; vim curve [(0, 0), (318, 1672), (600, 3625), (1500, 17100)]
+  stage 1: 514800 legal ordered builds ranked in 1.3 s; best ['Decay', 'Faith', 'Passion', 'Justice', 'Adamance', 'Defiance'] est -0.0180
+  stage 2: 190 builds judged in 42.5 s; best ['Decay', 'Faith', 'Glory', 'Justice', 'Adamance', 'Defiance'] +0.1019 (stage-1 rank 17); rank correlation all 0.374, top-N 0.177
+  grid: 16 more finalists x 81 scenarios
+  grid: 9 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 58 s
+  under 'ratio': robust pick ['Decay', 'Faith', 'Ambition', 'Justice', 'Adamance', 'Defiance'] (same)
+  PICK ['Decay', 'Faith', 'Ambition', 'Justice', 'Adamance', 'Defiance'] mean +0.0771 worst -0.1502 top share 91%
+  LIVE ['Decay', 'Justice', 'Ambition', 'Adamance', 'Defiance', 'Subjugation'] mean +0.0450 worst -0.2017 top share 49%
+  slot 4: Justice tops 100% of scenarios -> options ['Justice', 'Glory']
+  slot 5: Adamance tops 100% of scenarios (confident)
+  slot 6: Defiance tops 100% of scenarios (confident)
+  timings {'pairs': 0.0, 'stage1': 1.3, 'stage2': 42.5, 'grid': 194.7, 'playstyle': 58.8, 'other_haste_model': 119.9, 'total': 417.6}
+
+=== Scaling (petrus); first back ['Might', 'Life']; vim curve [(0, 0), (318, 1672), (600, 3625), (1500, 17100)]
+  stage 1: 5712 legal ordered builds ranked in 0.0 s; best ['Strife', 'Subjugation', 'Judgement', 'Faith', 'Justice', 'Inevitability'] est -0.1090
+  stage 2: 189 builds judged in 39.3 s; best ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] +0.0559 (stage-1 rank 179); rank correlation all 0.627, top-N 0.477
+  grid: 15 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 47 s
+  tie-break: ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rebirth'] over ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] (fewer flags / clearer identity)
+  under 'ratio': robust pick ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] (same)
+  PICK ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rebirth'] mean +0.0531 worst -0.1587 top share 100%
+  LIVE ['Strife', 'Subjugation', 'Justice', 'Decay', 'Rampancy', 'Faith'] mean +0.0060 worst -0.2227 top share 31%
+  slot 4: Justice tops 100% of scenarios -> options ['Justice', 'Rampancy']
+  slot 5: Faith tops 100% of scenarios -> options ['Faith', 'Decay']
+  slot 6: Inevitability tops 100% of scenarios -> options ['Inevitability', 'Rebirth']
+  timings {'pairs': 0.0, 'stage1': 0.0, 'stage2': 39.3, 'grid': 120.1, 'playstyle': 47.4, 'other_haste_model': 117.9, 'total': 325.0}
+
+=== On-hit sustain (example goal) (freia); first back ['Hunger', 'Clarity']; vim curve [(0, 0), (326, 1693), (600, 3453), (1500, 17100)]
+  stage 1: 514080 legal ordered builds ranked in 1.3 s; best ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Furor'] est +0.0096
+  stage 2: 188 builds judged in 45.9 s; best ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin'] +0.0329 (stage-1 rank 2); rank correlation all 0.766, top-N 0.651
+  grid: 14 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 53 s
+  under 'ratio': robust pick ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin'] (same)
+  PICK ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin'] mean +0.0023 worst -0.2721 top share 100%
+  LIVE ['Voracity', 'Ambition', 'Creation', 'Justice', 'Zeal', 'Rebirth'] mean -0.0802 worst -0.3057 top share 4%
+  slot 4: Finesse tops 100% of scenarios -> options ['Finesse', 'Betrayal']
+  slot 5: Ruin tops 100% of scenarios -> options ['Ruin', 'Finesse']
+  slot 6: Resonance tops 100% of scenarios -> options ['Resonance', 'Finesse']
+  timings {'pairs': 0.0, 'stage1': 1.3, 'stage2': 45.9, 'grid': 128.3, 'playstyle': 53.2, 'other_haste_model': 113.2, 'total': 342.3}
