@@ -1107,9 +1107,20 @@ def detail_job(cand, ref_setup, ctx, dt, mix=None):
     checks, _ = _ref(ref_setup, ctx, ("duel",))
     pol = "opener" if ctx["level"] >= 6 else None
     out = {}
+    old_weave = KNOBS.get("petrus_weave", "off")
     for name, setup in (("cand", cand), ("ref", ref_setup)):
+        # the way of playing the kill judge keeps (fastest kill; weave_modes)
+        modes = weave_modes(setup)
+        if len(modes) > 1:
+            def ttk_of(m):
+                KNOBS["petrus_weave"] = m
+                return lg.run_duel(setup, checks[0], pol)["ttk"]
+            KNOBS["petrus_weave"] = min(modes, key=ttk_of)
+        else:
+            KNOBS["petrus_weave"] = modes[0]
         r1 = lg.run_duel(dict(setup, trace_sources=True), checks[0], pol)
         r2 = lg.run_duel(setup, checks[1], pol)
+        KNOBS["petrus_weave"] = old_weave
         e = sim.make_engine(dict(setup, kills0=ctx["kills"]), level=ctx["level"], t=ctx["t"])
         st = e.stats()
         ehp = st.max_hp * (2 + (st.armor + st.mr) / 100.0) / 2.0

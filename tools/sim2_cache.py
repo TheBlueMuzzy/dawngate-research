@@ -2,7 +2,8 @@
 
 Every full-sim job of a sim2 run goes through search2.pmap. This wraps it:
   * each job's result is kept on disk (results/_cache/, not committed),
-    keyed by the job's arguments + every knob, so a re-run skips what is done;
+    keyed by the job's arguments + every knob + the code and data files
+    (code_hash), so a re-run skips what is done and a change re-judges;
   * with a time budget (env SIM2_BUDGET_S, seconds), the run stops cleanly
     once the budget is spent (results so far saved) and says "re-run to
     continue": a long goal (Burst's wide stage 2) is split into foreground
@@ -20,6 +21,19 @@ import parallel
 
 CACHE_DIR = os.path.join(gamedata.ROOT, "results", "_cache")
 CHUNK = 1500
+
+
+def code_hash():
+    """Every tools/*.py and data/*.json: any code or data change is a new
+    key, so the cache never serves a result the current sim wouldn't give."""
+    h = hashlib.sha1()
+    for sub, ext in (("tools", ".py"), ("data", ".json")):
+        d = os.path.join(gamedata.ROOT, sub)
+        for n in sorted(os.listdir(d)):
+            if n.endswith(ext):
+                with open(os.path.join(d, n), "rb") as f:
+                    h.update(n.encode("utf-8") + b"\0" + f.read())
+    return h.hexdigest()
 
 
 class BudgetSpent(Exception):
@@ -45,15 +59,16 @@ class Cache:
         self.t0 = time.time()
         self.budget_s = budget_s
         self.hits = self.misses = 0
+        self.code = code_hash()
 
     @staticmethod
-    def key(func, args, knobs):
-        blob = json.dumps([func.__name__, args, knobs], sort_keys=True, default=str)
+    def key(func, args, knobs, code=""):
+        blob = json.dumps([func.__name__, args, knobs, code], sort_keys=True, default=str)
         return hashlib.sha1(blob.encode("utf-8")).hexdigest()
 
     def pmap(self, func, arg_list, chunksize=1):
         knobs = dict(KNOBS)
-        keys = [self.key(func, a, knobs) for a in arg_list]
+        keys = [self.key(func, a, knobs, self.code) for a in arg_list]
         todo = [q for q, k in enumerate(keys) if k not in self.data]
         self.hits += len(keys) - len(todo)
         self.misses += len(todo)
