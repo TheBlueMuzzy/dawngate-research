@@ -1,6 +1,9 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, night): step (c) DONE on dev/sim2-c — NEXT: /develop Sim 2.0 step (d) PARASITE (same branch)
+## ▶ RESUME HERE (2026-12-22, night): step (d) PARASITE building on dev/sim2-c (helper sim2d-builder)
+- Doing: step (d) building. Brief: Parasite data + enemy (stage 1 full), solo-take judge for all 6 shapers at 5/6/7/8/10/12/14 min, `parasite_take()` hook for step (e), tools/tests/test_parasite.py, notes/sim2/STEP_D.md. No build searches, site untouched. If the helper died: read its commits on dev/sim2-c + STEP_D.md, finish from there. After it lands: independent audit helper, fix, hand-off.
+
+## (earlier) step (c) DONE on dev/sim2-c — then: /develop Sim 2.0 step (d) PARASITE (same branch)
 - DECIDED (Muzzy 2026-12-22, his words): "1. parasite. let's get the biggest picture we can before we try to re-do all the other shaper's builds and create playstyle builds." -> step (d) Parasite now; NO build re-runs or new playstyle builds for any shaper until the sim's big picture is in (Parasite, then step (e) real enemy kits + first-clear decision tree).
 - Step (d) source: notes/sim2/map_vim.md (Parasite from 5:00, +1 level/30 s to 14:30, 4000->8275 HP, 150->245 vim each teammate, attacks within 27 m, stage 2 15:00 / 3 25:00) + notes/sim2/kits.md (Desecrator "strong Parasite tool from level 6") + REPORT.md. Same pattern as step (c): one builder helper, then an independent audit/review helper, fix, STEP_D.md.
 - Reviewed through: 45481ad. Independent audit (sim2c-review): every kit number matches kits.md. Fixed its 2 bugs + 2 small ones (45481ad): Deathfog 3rd cast (casts share the 14 s window ~0/7/13.9 s), Q one-target hits the angry creature, Q/E cooldown 0.1 s into the cast, clouds reset per fight. Desecrator clear now 138.8 s, lane Health 645, first back 6:01 1783 vim. Logged as UNSURE in STEP_C.md: Deathfog cap applied before multipliers; E slow zone 3 s after the root vs from landing.
