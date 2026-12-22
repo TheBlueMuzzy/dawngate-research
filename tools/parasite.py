@@ -739,17 +739,125 @@ def earliest(rows):
     return out
 
 
+# ------------------------------------------------------------ the stage 2/3 judge (step d2)
+LATE_MINUTES = {2: [15, 18, 20, 24], 3: [25, 28, 32]}
+# The jungler first (Vanquish, Hunter). Freia: the fastest stage-1 solo taker
+# (STEP_D) = the likely jungler; Petrus: the tankiest of the six, stands in
+# front and takes the basics + fire; Desecrator: magic damage (stage 3 has
+# Armor 140 vs MR 95) and a tank; Basko, Salous: the other two bruisers.
+# Viridian left out (the weakest solo taker).
+TEAMS = [["freia", "petrus"], ["freia", "petrus", "desecrator"],
+         ["freia", "petrus", "desecrator", "basko"],
+         ["freia", "petrus", "desecrator", "basko", "salous"]]
+PLAYS = {"stand": {}, "dodge": {"parasite_breath_ticks": 2, "parasite_orb_dodge": True}}
+
+
+def _with(knobs, fn, *a, **k):
+    old = {x: KNOBS[x] for x in knobs}
+    KNOBS.update(knobs)
+    try:
+        return fn(*a, **k)
+    finally:
+        KNOBS.update(old)
+
+
+def judge_late(stage, shapers=SHAPERS, teams=TEAMS, minutes=None):
+    """Stage 2 or 3: every shaper alone and each team, at each minute, after
+    a back (full Health, all vim spent: step (d)'s 'back' rule), walking from
+    the fountain; two ways to play the zones (PLAYS)."""
+    minutes = minutes or LATE_MINUTES[stage]
+    rows = []
+    for m in minutes:
+        for sh in shapers:
+            eng, _, _ = farm_state(sh, m)
+            for play, kn in PLAYS.items():
+                r = _with(kn, parasite_take, engine=fresh_back(sh, eng), from_place="fountain-mortal",
+                          prep_s=KNOBS["recall_channel_s"] + KNOBS["loop2_shop_s"])
+                rows.append({"minute": m, "team": [sh], "play": play, "solo": strip(r)})
+        for tm in teams:
+            for play, kn in PLAYS.items():
+                r = _with(kn, parasite_team_take, tm, m)
+                r.pop("engines", None)
+                rows.append({"minute": m, "team": tm, "play": play, "fight": r})
+    return rows
+
+
+def _cell_solo(x):
+    if not x["won"]:
+        return f"dies (P {x['parasite_hp_left_share']:.0%})"
+    return ("SAFE" if x["safe"] else "win") + f" {x['hp_share']:.0%}"
+
+
+def late_tables(rows):
+    out = []
+    mins = list(dict.fromkeys(r["minute"] for r in rows))
+    for play in PLAYS:
+        out.append(f"\n**Solo, {play}** (after a back; cell = result, Health left; 'dies (P x%)' = Parasite Health left)\n")
+        out.append("| Shaper | " + " | ".join(f"{m}:00" for m in mins) + " |")
+        out.append("|---|" + "---|" * len(mins))
+        for sh in dict.fromkeys(r["team"][0] for r in rows if "solo" in r):
+            cells = []
+            for m in mins:
+                x = [r for r in rows if "solo" in r and r["team"] == [sh] and r["minute"] == m and r["play"] == play][0]["solo"]
+                cells.append(_cell_solo(x))
+            out.append(f"| {sh} | " + " | ".join(cells) + " |")
+        out.append(f"\n**Teams, {play}** (first = jungler; cell = result, fight s, Health left each)\n")
+        out.append("| Team | " + " | ".join(f"{m}:00" for m in mins) + " |")
+        out.append("|---|" + "---|" * len(mins))
+        for tm in dict.fromkeys(tuple(r["team"]) for r in rows if "fight" in r):
+            cells = []
+            for m in mins:
+                x = [r for r in rows if "fight" in r and tuple(r["team"]) == tm and r["minute"] == m and r["play"] == play][0]["fight"]
+                hp = "/".join(f"{mm['hp_share']:.0%}" if mm["alive"] else "dead" for mm in x["members"])
+                res = ("SAFE" if x["safe"] else "win") if x["won"] else f"LOSES (P {x['parasite_hp_left_share']:.0%})"
+                cells.append(f"{res} {x['fight_s']:.0f}s s{x['stage']} L{x['parasite_level']} [{hp}]")
+            out.append(f"| {'+'.join(tm)} | " + " | ".join(cells) + " |")
+    return "\n".join(out)
+
+
+def smallest_safe(rows):
+    """Per minute and play: the smallest group (solo or team) that takes it
+    safely (wins, nobody dies, everyone at 25%+ Health)."""
+    res = {}
+    for r in rows:
+        x = r.get("solo") or r.get("fight")
+        if not x["safe"]:
+            continue
+        key = (r["minute"], r["play"])
+        n = len(r["team"])
+        if key not in res or n < res[key][0]:
+            res[key] = (n, [r["team"]])
+        elif n == res[key][0]:
+            res[key][1].append(r["team"])
+    return res
+
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--shapers", default=",".join(SHAPERS))
-    ap.add_argument("--minutes", default=",".join(map(str, MINUTES)))
+    ap.add_argument("--minutes", default=None)
+    ap.add_argument("--stage", type=int, default=1, help="1 = step (d) solo judge; 2 or 3 = team takes (step d2)")
     ap.add_argument("--no-refresh", action="store_true", help="fire stacks keep their own 3 s")
+    ap.add_argument("--cc-immune", action="store_true", help="stage 1: stuns don't push its swings (game files)")
     ap.add_argument("--json", default=None)
     a = ap.parse_args()
     if a.no_refresh:
         KNOBS["parasite_fire_refresh"] = False
-    rows = judge(a.shapers.split(","), [int(x) for x in a.minutes.split(",")])
+    if a.cc_immune:
+        KNOBS["parasite_cc_immune"] = True
+    if a.stage in (2, 3):
+        mins = [int(x) for x in a.minutes.split(",")] if a.minutes else None
+        rows = judge_late(a.stage, a.shapers.split(","), minutes=mins)
+        print(late_tables(rows))
+        print()
+        for (m, play), (n, tms) in sorted(smallest_safe(rows).items()):
+            print(f"{m}:00 {play}: smallest safe = {n}: " + "; ".join("+".join(t) for t in tms))
+        if a.json:
+            with open(a.json, "w", encoding="utf-8") as f:
+                json.dump(rows, f, indent=1, default=str)
+        sys.exit(0)
+    rows = judge(a.shapers.split(","), [int(x) for x in (a.minutes or ",".join(map(str, MINUTES))).split(",")])
     print(table(rows))
     print()
     for sh, e in earliest(rows).items():

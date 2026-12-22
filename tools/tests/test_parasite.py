@@ -190,3 +190,138 @@ def test_a_win_pays_vim_and_xp(knobs):
 def test_the_parasite_does_not_level_mid_fight():
     p = P.Parasite(329.0)
     assert p.level == 1 and p.max_hp == 4000
+
+
+# ------------------------------------------------------------ stages 2 and 3 (step d2)
+@pytest.mark.parametrize("t,stage,level,hp", [
+    (900, 2, 1, 8500), (930, 2, 2, 8825), (1170, 2, 10, 11425), (1470, 2, 20, 14675), (1499, 2, 20, 14675),
+    (1500, 3, 1, 15000), (1530, 3, 2, 15165), (1920, 3, 15, 17310), (2370, 3, 30, 19785), (3000, 3, 30, 19785)])
+def test_stage_2_3_health_by_level(t, stage, level, hp):
+    """map_vim section 3: stage 2 8500 +325, 2 at 15:30, max 20; stage 3 15000 +165, 2 at 25:30, max 30."""
+    s = P.stats_at(t)
+    assert (s["stage"], s["level"], s["hp"]) == (stage, level, hp)
+
+
+def test_stage_2_3_basic_and_fire_numbers():
+    assert P.stats_at(960)["basic"] == 85 and P.stats_at(960)["fire_per_stack"] == 20
+    assert P.stats_at(1560)["basic"] == 120 and P.stats_at(1560)["fire_per_stack"] == 30
+    assert P.BREATH["damage"][1:] == [60, 100] and P.BREATH["power_ratio"] == 0.1 and P.BREATH["ticks"] == 8
+    assert P.ORBS["damage"] == 450 and P.ORBS["power_ratio"] == 0.25
+
+
+def test_greater_fire_is_never_applied():
+    """The files: Breath and Orbs store GreaterFire as fireMod and never request it."""
+    g = P.DATA["greater_fire"]
+    assert g["applied"] is False and g["tick_s"] == 0.5 and g["max_stacks"] == 30
+
+
+def _late(t, shapers=("basko",)):
+    return [sim.make_engine(dict(SETUP, shaper=s), level=18, t=t) for s in shapers]
+
+
+def test_stage_2_pattern_four_basics_then_breath():
+    r = P.team_fight(_late(960.0))
+    kinds = [x[1] for x in r["log"] if x[1] != "dies"]
+    assert r["stage"] == 2
+    assert kinds[:10] == ["basic"] * 4 + ["breath"] + ["basic"] * 4 + ["breath"]
+
+
+def test_stage_3_pattern_orbs_then_breath_in_turn():
+    r = P.team_fight(_late(1560.0, ("basko", "petrus")))
+    kinds = [x[1] for x in r["log"] if x[1] != "dies"]
+    assert r["stage"] == 3
+    assert kinds[:10] == ["basic"] * 4 + ["orbs"] + ["basic"] * 4 + ["breath"]
+
+
+def test_stage_1_has_no_specials():
+    r = P.team_fight(_late(600.0, ("basko", "petrus")))
+    assert {x[1] for x in r["log"]} <= {"basic", "dies"}
+
+
+def test_basics_and_fire_only_on_the_front_one(knobs):
+    knobs["parasite_front"] = "petrus"
+    r = P.team_fight(_late(960.0, ("basko", "petrus")), max_s=8.0)
+    front = [m for m in r["members"] if m["front"]]
+    assert [m["shaper"] for m in front] == ["petrus"]
+    basko = r["members"][0]
+    assert basko["fire_peak"] == 0 and basko["taken_phys"] == 0 and basko["taken_fire"] == 0
+    assert basko["taken_zone"] > 0                     # but Breath reaches him
+
+
+def test_zone_share_sums_to_the_crowd(knobs):
+    knobs["parasite_zone_crowd"] = 2
+    assert P.zone_share(0, 0, 1) == 1.0
+    assert P.zone_share(0, 0, 2) == pytest.approx(1.0) and P.zone_share(1, 0, 2) == pytest.approx(1.0)
+    assert P.zone_share(0, 0, 5) == pytest.approx(0.5)            # the nearest: twice as likely a target
+    assert P.zone_share(3, 0, 5) == pytest.approx(0.375)
+    assert sum(P.zone_share(i, 0, 5) for i in range(5)) == pytest.approx(2.0)
+
+
+def test_breath_ticks_and_orb_dodge_are_knobs(knobs):
+    a = P.team_fight(_late(1560.0, ("basko", "petrus")), max_s=12.0)
+    knobs["parasite_orb_dodge"] = True
+    knobs["parasite_breath_ticks"] = 2
+    b = P.team_fight(_late(1560.0, ("basko", "petrus")), max_s=12.0)
+    za = sum(m["taken_zone"] for m in a["members"])
+    zb = sum(m["taken_zone"] for m in b["members"])
+    assert za > 0 and zb < za
+
+
+def test_stage_change_waits_and_a_fight_keeps_its_stage():
+    assert P.stage_for_fight(898.0) == (1, 898.0)            # before the change starts
+    assert P.stage_for_fight(899.0) == (2, pytest.approx(901.33))   # in the change: wait, new stage
+    assert P.stage_for_fight(902.0) == (2, 902.0)
+    assert P.stage_for_fight(1499.0) == (3, pytest.approx(1501.33))
+    # a fight that starts at 14:57 stays stage 1 (level 20) past 15:00: combat holds the change
+    r = P.team_fight(_late(897.0, ("basko", "petrus")), max_s=8.0)
+    assert r["stage"] == 1 and r["parasite_level"] == 20 and r["start_t"] + r["fight_s"] > 900
+
+
+def test_respawn_level_by_match_time_and_stage_change_at_respawn():
+    a = P.respawn(400.0, 1)                       # killed 6:40: back 11:40, spawn animation 2 s
+    assert a["alive_t"] == 700.0 and a["targetable_t"] == 702.0 and a["stage"] == 1
+    assert a["level"] == P.level_at(702.0) == 14  # by the clock, not half
+    b = P.respawn(700.0, 1)                       # back at 16:40: the stage change fell due
+    assert b["stage"] == 2 and b["targetable_t"] == pytest.approx(1000 + 2 + 2.66)
+    assert b["level"] == P.level_at(b["targetable_t"]) == 4
+    c = P.respawn(1300.0, 2)
+    assert c["stage"] == 3 and c["targetable_t"] == pytest.approx(1600 + 5 + 2.66) and c["level"] == 4
+
+
+def test_team_rewards_vim_each_xp_shared_buff(knobs):
+    knobs["parasite_hunter"] = False
+    import search2
+    engs = [sim.make_engine(search2.shaper_setup(s), level=18, t=960.0) for s in ("freia", "petrus", "desecrator")]
+    vim0 = [e.vim for e in engs]
+    r = P.team_fight(engs)
+    assert r["won"]
+    p = P.stats_at(r["start_t"])
+    for e, v0, m in zip(engs, vim0, r["members"]):
+        assert e.vim - v0 == pytest.approx(p["vim"]) and m["vim"] == pytest.approx(p["vim"])
+        assert m["xp"] == pytest.approx(p["xp"] * 0.43)          # 3 near: 43% each
+    assert r["team_vim"] == p["vim"] * 5
+    assert r["buff"]["power"] == 25 and r["buff"]["regen_max_hp_share_per5"] == 0.03 and r["buff"]["duration_s"] == 120
+    assert P.DATA["reward"]["buffs"]["3"]["power"] == 50 and P.DATA["reward"]["buffs"]["3"]["duration_s"] == 180
+    assert P.buff_vim(2) == pytest.approx(25 * 38) and P.buff_vim(3) == pytest.approx(50 * 38)
+
+
+def test_solo_take_at_stage_2_uses_the_team_fight():
+    import search2
+    r = P.parasite_take(search2.shaper_setup("freia"), minute=20, level=18, from_place="lane-top")
+    assert r["stage"] == 2 and "taken_zone" in r and r["parasite_level"] == P.level_at(r["start_t"])
+
+
+def test_cc_immune_knob_ignores_pushes(knobs):
+    knobs["parasite_cc_immune"] = True
+    p = P.Parasite(480.0)
+    p.next_swing = 5.0              # the first schedule counts
+    p.next_swing = 9.0              # a stun's push: ignored
+    assert p.next_swing == 5.0
+    p._own_swing = True             # its own reschedule after a swing counts
+    p.next_swing = 6.6
+    assert p.next_swing == 6.6
+    knobs["parasite_cc_immune"] = False
+    q = P.Parasite(480.0)
+    q.next_swing = 5.0
+    q.next_swing = 9.0
+    assert q.next_swing == 9.0
