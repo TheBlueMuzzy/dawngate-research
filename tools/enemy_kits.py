@@ -374,6 +374,7 @@ class KitEnemy(sim.Enemy):
     CC = ()            # ability slots used as crowd control, in priority order
     DAMAGE = ()        # ability slots used for damage
     DUEL_DAMAGE = ()   # extra slots used for damage in a duel (a dash)
+    ORDER = ("QEWQQ", "QEW")   # ability order when knob enemy_kit_orders has no entry (e1b kits)
 
     def __init__(self, level, items=None):
         lvl = level + KNOBS["enemy_level_offset"]
@@ -388,7 +389,7 @@ class KitEnemy(sim.Enemy):
         mr = b["mr"][0] + b["mr"][1] * (lvl - 1) + items.get("MagicResist", 0.0)
         ad = b["ad"][0] + b["ad"][1] * (lvl - 1)
         interval = b["interval"] / (1 + b["as_growth_pct"] / 100.0 * (lvl - 1))
-        order, max_order = KNOBS["enemy_kit_orders"][self.NAME]
+        order, max_order = KNOBS["enemy_kit_orders"].get(self.NAME) or self.ORDER
         self.ranks = bk.ranks_at(order, lvl, max_order)
         super().__init__(self.NAME, hp, ar, mr, attack=ad, interval=interval, is_shaper=True)
         self.bonus_armor, self.bonus_mr = items.get("Armor", 0.0), items.get("MagicResist", 0.0)
@@ -457,7 +458,10 @@ class KitEnemy(sim.Enemy):
             return self.dash_speed
         sp = self.move
         if self.sprint_until > t:
-            sp *= 1 + self.sprint_pct
+            pct = self.sprint_pct
+            if getattr(self, "sprint_len", None):    # e1b: a sprint that fades to 0 (Nissa W)
+                pct *= (self.sprint_until - t) / self.sprint_len
+            sp *= 1 + pct
         return sp
 
     def landed(self, f):
@@ -533,6 +537,10 @@ class KitEnemy(sim.Enemy):
             f.magic(raw)
         else:
             f.phys(raw)
+        bd = getattr(f, "bad_dreams", None)      # e1b: Dibs Q - the first hit by his ally adds magic damage
+        if bd is not None and bd[2] is not self and bd[1] > f.t and raw > 0:
+            f.bad_dreams = None
+            f.magic(bd[0])
         self.dealt += max(0.0, before - f.eng.hp)
 
 
@@ -885,8 +893,16 @@ class Freia(KitEnemy):
 KITS = {"Vex": Vex, "Amarynth": Amarynth, "Desecrator": Desecrator, "Zeri": Zeri, "Freia": Freia}
 
 
+def all_kits():
+    """The e1 kits + the e1b kits (tools/enemy_kits_more.py, loaded on first use)."""
+    if "Nissa" not in KITS:
+        import enemy_kits_more
+        KITS.update(enemy_kits_more.KITS_MORE)
+    return KITS
+
+
 def make_enemy(name, level, items=None):
-    return KITS[name](level, items)
+    return all_kits()[name](level, items)
 
 
 # ------------------------------------------------------------------ the gank
