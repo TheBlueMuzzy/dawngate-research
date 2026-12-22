@@ -1,6 +1,12 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, night): Sim 2.0 step (c) BUILT on dev/sim2-c (34b4ceb, a6e9e4d; 156 tests) — audit + review running (helper sim2c-review)
+## ▶ RESUME HERE (2026-12-22, night): Sim 2.0 step (c) DONE on dev/sim2-c (158 tests) — waiting on Muzzy (real clears); next step (d) Parasite
+- Reviewed through: 45481ad. Independent audit (sim2c-review): every kit number matches kits.md. Fixed its 2 bugs + 2 small ones (45481ad): Deathfog 3rd cast (casts share the 14 s window ~0/7/13.9 s), Q one-target hits the angry creature, Q/E cooldown 0.1 s into the cast, clouds reset per fight. Desecrator clear now 138.8 s, lane Health 645, first back 6:01 1783 vim. Logged as UNSURE in STEP_C.md: Deathfog cap applied before multipliers; E slow zone 3 s after the root vs from landing.
+- Also on the branch: f7d2fff wiki suggested builds for both (data/suggested_builds.json). Leftover git stash@{0} "sim2c: reformatted suggested_builds (redo by hand)" = same additions, safe to drop (Muzzy's call; not dropped).
+- Not merged / not on the site: the new shapers aren't on the guide yet (needs build searches + Muzzy's say). Open: Freia Defiance bug (below).
+- ASK MUZZY: one logged real clear each on Desecrator and Viridian (checks: Viridian basic ratio 0.3 + Haste->attack speed, his E numbers, Desecrator basic damage type) — STEP_C.md "What a logged real clear should check".
+
+## (earlier) step (c) built (34b4ceb, a6e9e4d)
 - First clears (notes/sim2/STEP_C.md): Desecrator 138.1 s fights, low HP 480, first back 6:00 1780 vim (about Basko's speed); Viridian 159.5 s (slowest of 6) but reaches lane at full Health (Rage drain heals ~1100), E at 40+ Rage (default knob) beats waiting for 100. Pages: Desecrator Warden QEWQQ, Viridian Ravager QEWEE, Basko's route.
 - UNSURE (scripts missing): Desecrator basic 61+2.85/lvl 0.8 ratio (physical?), Mindrot per creature?; Viridian basic ratio 0.3 + Haste->attack speed 0.3 (most important), E numbers/Rage bonus/heal/wind-up, 2 starting knives, W bonus + 0.4 s lock; Desecrator R cooldown start + 1.05 s landing.
 - Found, not fixed: Freia's stats() skips the shared Defiance branch (Defiance's +50% CDR under 25% never on for her) -> fix = BASE_STATS = fr.BS, drop overrides.
