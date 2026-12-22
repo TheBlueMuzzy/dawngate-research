@@ -8,22 +8,23 @@ sensitivity runs). Change a value here and re-run `python tools/run_all.py`.
 
 KNOBS = {
     # ---------------------------------------------------------------- economy
-    # Vim you have at 0:00. Not in any source. 500 buys one basic item
-    # (340-460) plus a potion, which is what most MOBAs aim a start at.
+    # Vim you have at 0:00. Game files (RewardsTuning) confirm 500.
     "starting_vim": 500,
-    # Passive vim per minute. Patch 26 says "increased by 100 Vim per minute,
-    # up from 40" - we read it as 100 per minute in total.
+    # Passive vim. Game files (RewardsTuning passiveGold 100,
+    # passiveStartDelayInSeconds 60): 100 a minute, paid from 1:00 on.
+    # Use passive_vim(t) below, never per_min * t.
     "passive_vim_per_min": 100,
+    "passive_vim_start_s": 60,
     # Hunter role: 25% chance of +30 vim per creature kill -> we use the
     # average, 7.5 vim per kill, so the sim has no dice.
     "hunter_bonus_vim_expected": 0.25 * 30,
 
     # -------------------------------------------------------------- levelling
     # Experience needed to go from level n to n+1 (index 0 = level 1 -> 2).
-    # NOT in the data. Chosen so one full clear of a side (1,875 XP)
-    # ends at level 5, a common MOBA rhythm. Changes the rank-up timing.
-    "xp_to_next_level": [280, 380, 480, 580, 680, 780, 880, 980, 1080, 1180,
-                         1280, 1380, 1480, 1580, 1680, 1780, 1880, 1980, 2080],
+    # Game files (LevelUpTuning xpRequired, cumulative 260, 610, 1050 ...):
+    # 260, then +90 a level. (Was a guess: 280, +100.)
+    "xp_to_next_level": [260, 350, 440, 530, 620, 710, 800, 890, 980, 1070,
+                         1160, 1250, 1340, 1430, 1520, 1610, 1700, 1790, 1880],
     # A basic ability's rank may not be higher than (level + 1) // 2
     # (rank 1 at level 1, rank 2 at level 3, rank 3 at level 5).
     # Not in the data; the usual MOBA rule.
@@ -383,3 +384,8 @@ KNOBS = {
 
 def knob(name):
     return KNOBS[name]
+
+
+def passive_vim(t):
+    """Passive vim earned by time t (s): 100 a minute from 1:00 (game files)."""
+    return KNOBS["passive_vim_per_min"] * max(0.0, t - KNOBS["passive_vim_start_s"]) / 60.0

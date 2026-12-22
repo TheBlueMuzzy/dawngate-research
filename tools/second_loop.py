@@ -32,7 +32,7 @@ sys.path.insert(0, HERE)
 import gamedata  # noqa: E402
 import items as itm  # noqa: E402
 import sim  # noqa: E402
-from knobs import KNOBS  # noqa: E402
+from knobs import KNOBS, passive_vim  # noqa: E402
 
 KNOBS.setdefault("loop2_gank_s", 15.0)      # at the lane: brush wait + chase + escape
 KNOBS.setdefault("loop2_end_s", 600.0)      # 10:00, the level-8 duel moment
@@ -127,7 +127,7 @@ def run(setup, target_item, end_s=None, buys=None):
         eng.wait(KNOBS["loop2_shop_s"])
         eng.hp = eng.stats().max_hp
         eng.potions = start_pots
-        vim_now = KNOBS["starting_vim"] + eng.vim + KNOBS["passive_vim_per_min"] * eng.t / 60.0 - spent
+        vim_now = KNOBS["starting_vim"] + eng.vim + passive_vim(eng.t) - spent
         left = vim_now
         if buys is not None and recalls == 0:
             for b in buys:
@@ -178,7 +178,7 @@ def run(setup, target_item, end_s=None, buys=None):
         up_at[p] = eng.t + sim._mmss(c["camp"]["respawn"])
         log.append({"what": p, "start": round(t0), "end": round(eng.t), "hp": round(eng.hp), "level": eng.level})
         pos = p
-    vim_total = KNOBS["starting_vim"] + eng.vim + KNOBS["passive_vim_per_min"] * eng.t / 60.0
+    vim_total = KNOBS["starting_vim"] + eng.vim + passive_vim(eng.t)
     return {"t": eng.t, "level": eng.level, "xp": eng.xp, "kills": eng.kills,
             "vim_from_kills": eng.vim, "vim_loop2_kills": eng.vim - earned0, "vim_total": vim_total,
             "items": owned, "hp": eng.hp, "max_hp": eng.stats().max_hp, "camps_loop2": camps_done,

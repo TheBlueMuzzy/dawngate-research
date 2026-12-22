@@ -34,7 +34,7 @@ import items_search as isr  # noqa: E402
 import parallel  # noqa: E402
 import sim  # noqa: E402
 import solver  # noqa: E402
-from knobs import KNOBS  # noqa: E402
+from knobs import KNOBS, passive_vim  # noqa: E402
 
 RESULTS = os.path.join(gamedata.ROOT, "results")
 T0 = time.time()
@@ -406,7 +406,7 @@ def main():
     out["start_chosen"] = {"items": base["items"], "consumables": base["consumables"],
                            "cost": start_cost}
     leftover = KNOBS["starting_vim"] - start_cost
-    passive_income = KNOBS["passive_vim_per_min"] * end_t / 60.0
+    passive_income = passive_vim(end_t)
     loadout_vim = page["totals"].get("Vim_per5", 0) * end_t / 5.0
     vim_back = leftover + first["vim"] + passive_income + loadout_vim
     fb_rows, _, fb_phase = isr.best_first_back(final_setup, first, vim_back)
