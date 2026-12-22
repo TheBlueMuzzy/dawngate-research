@@ -225,3 +225,13 @@ tell if an item is under, on, or over the curve". Engineering calls and why:
   grid (and a missing file errors), reach rewards +5% move speed, item curve + build efficiency. 130 pass.
 - Smoke runs (placeholder mix, small sizes, results not kept): Burst and Freia run end to end. Burst on the new
   judges moved toward Destruction > Pain > Judgement > Rage > Potency > ...; real numbers come from the full run.
+
+## Finals on the real damage mix (2026-12-22, data/damage_mix.json 45b62bf)
+- Full report: notes/sim2/STEP_B_REPORT.md. Picks: Armor Decay > Ambition > Justice > Faith > Adamance > Defiance;
+  Scaling Strife > Subjugation > Judgement > Decay > Faith > Rebirth; Burst Destruction > Judgement > Rage > Potency >
+  Divinity > Hostility (Wisdom 6th has the best mean but the stacked-Power flag); Freia unchanged.
+- tie_reason rewritten after the run to follow the tie-break's steps exactly (the first wording said "highest mean"
+  for Scaling, whose pick won on clarity); reasons recomputed from the saved tie groups, the pick itself unchanged
+  (asserted), md regenerated. No re-run needed.
+- sim2_other_model_n 15 -> 10 to keep each goal inside one 10-minute run.
+- Runs: values 1.5 min; Burst 5.0, Armor 6.9, Scaling 4.8, Freia 5.4 min.

@@ -47,7 +47,7 @@ Nothing here is live: the site and `tools/guide_data.py` are unchanged. The same
   - Decay > Glory > Ambition > Passion > Adamance > Defiance: mean +0.041, worst -0.144, top share 44%; Reprimand (Q) bruiser (36%); 0 flags
   - Decay > Faith > Glory > Justice > Adamance > Defiance: mean +0.035, worst -0.187, top share 43%; ability-combo bruiser (35%); 0 flags
   - Decay > Glory > Ambition > Faith > Adamance > Defiance: mean +0.059, worst -0.097, top share 82%; ability-combo tank (33%); 0 flags
-- **Pick:** Decay > Ambition > Justice > Faith > Adamance > Defiance, because as clear as the others ('Reprimand (Q) bruiser'), and the highest top share (96%)
+- **Pick:** Decay > Ambition > Justice > Faith > Adamance > Defiance, because a clearer identity ('Reprimand (Q) bruiser', 37% of its damage from one source) than 1 others (at most 33%); the highest top share (96%) of the 27 equally clear ones
   - mean +0.071, worst -0.106, top share 96%; build efficiency 0.85 (vim curve)
   - plays as: **Reprimand (Q) bruiser** (37% of its damage from one source)
   - power spikes: 11:59 (#2) +0.00, 22:00 (#5) +0.09; best vs the field at 22:00 (+0.13)
@@ -147,7 +147,7 @@ Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / pr
   - Strife > Subjugation > Judgement > Justice > Rampancy > Faith: mean +0.019, worst -0.161, top share 100%; ability-combo bruiser (30%); 0 flags
   - Strife > Subjugation > Judgement > Justice > Faith > Vengeance: mean +0.019, worst -0.162, top share 100%; ability-combo bruiser (30%); 0 flags
   - Strife > Subjugation > Judgement > Decay > Justice > Stability: mean +0.017, worst -0.174, top share 100%; ability-combo bruiser (30%); 0 flags
-- **Pick:** Strife > Subjugation > Judgement > Decay > Faith > Rebirth, because as clear as the others and as often on top; the highest mean (+0.031)
+- **Pick:** Strife > Subjugation > Judgement > Decay > Faith > Rebirth, because a clearer identity ('Reprimand (Q) bruiser', 39% of its damage from one source) than 10 others (at most 33%); the highest mean (+0.031) of the equally clear ones with the top share (100%)
   - mean +0.031, worst -0.157, top share 100%; build efficiency 0.87 (vim curve)
   - plays as: **Reprimand (Q) bruiser** (39% of its damage from one source)
   - power spikes: 17:59 (#4) +0.07, 21:00 (#5) +0.04; best vs the field at 21:00 (+0.08)
@@ -222,7 +222,7 @@ Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / pr
   - Destruction > Judgement > Rage > Potency > Divinity > Supremacy: mean +0.581, worst +0.333, top share 74%; ability-combo assassin (30%); 1 flags
   - Destruction > Judgement > Rage > Potency > Assimilation > Divinity: mean +0.577, worst +0.338, top share 74%; ability-combo assassin (30%); 1 flags
   - Destruction > Judgement > Rage > Divinity > Assimilation > Potency: mean +0.589, worst +0.329, top share 70%; ability-combo assassin (30%); 1 flags
-- **Pick:** Destruction > Judgement > Rage > Potency > Divinity > Hostility, because fewer gap flags (0 vs 1+ for the others)
+- **Pick:** Destruction > Judgement > Rage > Potency > Divinity > Hostility, because fewer gap flags (0) than 7 of the 7 others
   - mean +0.577, worst +0.334, top share 78%; build efficiency 1.24 (vim curve)
   - plays as: **ability-combo assassin** (30% of its damage from one source)
   - power spikes: 22:00 (#5) +0.17, 25:20 (#6) +0.16; best vs the field at 25:20 (+0.49)
@@ -315,7 +315,7 @@ Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / pr
   - Ambition > Creation > Voracity > Betrayal > Finesse > Zeal: mean -0.022, worst -0.259, top share 89%; auto-attack glass cannon with sustain (82%); 1 flags
   - Ambition > Creation > Voracity > Betrayal > Resonance > Finesse: mean -0.025, worst -0.274, top share 88%; auto-attack glass cannon with sustain (83%); 1 flags
   - Ambition > Creation > Voracity > Betrayal > Finesse > Fate: mean -0.025, worst -0.268, top share 85%; auto-attack glass cannon with sustain (84%); 1 flags
-- **Pick:** Ambition > Creation > Voracity > Betrayal > Finesse > Ruin, because as clear as the others and as often on top; the highest mean (-0.010)
+- **Pick:** Ambition > Creation > Voracity > Betrayal > Finesse > Ruin, because the highest mean (-0.010) of the equally clear ones with the top share (100%)
   - mean -0.010, worst -0.260, top share 100%; build efficiency 0.87 (vim curve)
   - plays as: **on-hit glass cannon with sustain** (84% of its damage from one source)
   - power spikes: 22:02 (#5) +0.03, 25:20 (#6) +0.06; best vs the field at 25:20 (+0.20)

@@ -2934,7 +2934,7 @@
     "spike_field": 204,
     "seconds": 56.7
    },
-   "pick_reason": "as clear as the others ('Reprimand (Q) bruiser'), and the highest top share (96%)",
+   "pick_reason": "a clearer identity ('Reprimand (Q) bruiser', 37% of its damage from one source) than 1 others (at most 33%); the highest top share (96%) of the 27 equally clear ones",
    "robust_pick_old_rule": [
     "Decay",
     "Ambition",
@@ -9874,7 +9874,7 @@
     "spike_field": 204,
     "seconds": 43.8
    },
-   "pick_reason": "as clear as the others and as often on top; the highest mean (+0.031)",
+   "pick_reason": "a clearer identity ('Reprimand (Q) bruiser', 39% of its damage from one source) than 10 others (at most 33%); the highest mean (+0.031) of the equally clear ones with the top share (100%)",
    "robust_pick_old_rule": [
     "Strife",
     "Subjugation",
@@ -15161,7 +15161,7 @@
     "spike_field": 210,
     "seconds": 42.3
    },
-   "pick_reason": "fewer gap flags (0 vs 1+ for the others)",
+   "pick_reason": "fewer gap flags (0) than 7 of the 7 others",
    "robust_pick_old_rule": [
     "Destruction",
     "Judgement",
@@ -21024,7 +21024,7 @@
     "spike_field": 202,
     "seconds": 49.6
    },
-   "pick_reason": "as clear as the others and as often on top; the highest mean (-0.010)",
+   "pick_reason": "the highest mean (-0.010) of the equally clear ones with the top share (100%)",
    "robust_pick_old_rule": [
     "Ambition",
     "Creation",

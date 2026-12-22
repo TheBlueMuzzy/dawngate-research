@@ -1024,26 +1024,34 @@ def tie_break(stats, info, pick=None, tie=TIE):
 
 
 def tie_reason(stats, info, group):
-    """Why the tie-break put group[0] first, in plain words."""
+    """Why the tie-break put group[0] first, in plain words (the same steps
+    as tie_break: flags, clarity with its margin, top share, mean)."""
     p = group[0]
     if len(group) == 1:
         return "it is the only build within the tie of the best mean"
-    rest = group[1:]
-    fp = len(info.get(p, {}).get("flags", []))
-    fr = min(len(info.get(b, {}).get("flags", [])) for b in rest)
+    nf = {b: len(info.get(b, {}).get("flags", [])) for b in group}
+    cl = {b: info.get(b, {}).get("clarity", 0.0) for b in group}
     ip = info.get(p, {})
-    if fp < fr:
-        return f"fewer gap flags ({fp} vs {fr}+ for the others)"
+    parts = []
+    more_flags = [b for b in group if nf[b] > nf[p]]
+    if more_flags:
+        parts.append(f"fewer gap flags ({nf[p]}) than {len(more_flags)} of the {len(group) - 1} others")
+    same = [b for b in group if nf[b] == nf[p]]
     margin = KNOBS["sim2_clarity_margin"]
-    same_f = [b for b in rest if len(info.get(b, {}).get("flags", [])) == fp]
-    cmax = max([info.get(b, {}).get("clarity", 0.0) for b in same_f], default=0.0)
-    if same_f and ip.get("clarity", 0.0) > cmax + margin:
-        return (f"clearer identity: '{ip.get('identity', '?')}', {ip.get('clarity', 0):.0%} of its damage from one "
-                f"source vs at most {cmax:.0%} for the others")
-    if stats[p]["top_share"] > max(stats[b]["top_share"] for b in same_f or rest) + 1e-9:
-        return (f"as clear as the others ('{ip.get('identity', '?')}'), and the highest top share "
-                f"({stats[p]['top_share']:.0%})")
-    return f"as clear as the others and as often on top; the highest mean ({stats[p]['mean']:+.3f})"
+    best_c = max(cl[b] for b in same)
+    clear = [b for b in same if cl[b] >= best_c - margin - 1e-12]
+    less_clear = [b for b in same if b not in clear]
+    if less_clear:
+        parts.append(f"a clearer identity ('{ip.get('identity', '?')}', {cl[p]:.0%} of its damage from one source) "
+                     f"than {len(less_clear)} others (at most {max(cl[b] for b in less_clear):.0%})")
+    rivals = [b for b in clear if b != p]
+    if rivals:
+        if stats[p]["top_share"] > max(stats[b]["top_share"] for b in rivals) + 1e-9:
+            parts.append(f"the highest top share ({stats[p]['top_share']:.0%}) of the {len(rivals) + 1} equally clear ones")
+        else:
+            parts.append(f"the highest mean ({stats[p]['mean']:+.3f}) of the equally clear ones with the top share "
+                         f"({stats[p]['top_share']:.0%})")
+    return "; ".join(parts) or "first in the tie-break order"
 
 
 def detail_job(cand, ref_setup, ctx, dt, mix=None):
