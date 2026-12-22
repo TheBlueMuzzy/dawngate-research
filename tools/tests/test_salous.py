@@ -141,5 +141,6 @@ def test_e_roots_but_does_not_stop_attacks():
     tgt.next_swing = 0.3
     eng.enemies = [tgt]
     eng.cast_E(tgt, eng.stats())
-    assert tgt.stunned_until == eng.t + sl.E_ROOT
+    assert tgt.rooted_until == eng.t + sl.E_ROOT     # a root, not a stun (e1 review fix 1)
+    assert tgt.stunned_until < eng.t
     assert tgt.next_swing == 0.3

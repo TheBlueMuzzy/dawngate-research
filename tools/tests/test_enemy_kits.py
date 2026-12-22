@@ -210,3 +210,41 @@ def test_hold_knob_default_off():
     assert KNOBS["gank_hold_bait"] is False
     s = search2.shaper_setup("petrus")
     assert ek.run_kit_gank(s, 4, "Amarynth")["hold"] is False
+
+
+# ------------------------------------------------------------ e1 review fixes
+def _fight_as(shaper, level=3, enemy="Vex", gap=100.0, mode="gank"):
+    """_fight with another jungler."""
+    eng = sim.make_engine(search2.shaper_setup(shaper), level=level)
+    eng.flasks_pending = []
+    tgt = ek.make_enemy(enemy, level)
+    tgt.immortal = True
+    eng.enemies = [tgt]
+    eng.in_combat = True
+    eng.gap = gap
+    eng._last_max_hp = eng.stats().max_hp
+    return eng, tgt, ek.Fight(eng, tgt, mode)
+
+
+def test_our_root_lets_the_enemy_cast_and_swing():
+    """Fix 1: Salous E roots a kit enemy: it can't run or dash, but it
+    still casts and basic-attacks (only stuns / knock-ups stop that)."""
+    eng, tgt, f = _fight_as("salous", level=3, enemy="Vex", gap=100.0)
+    t = eng.t
+    eng.cast_E(tgt, eng.stats())
+    assert tgt.rooted(t + 0.1) and tgt.stunned_until <= t
+    tgt.next_swing = t
+    assert tgt.can_act(t)
+    assert tgt.act(f) in ("E", "Q", "basic")      # Vex fights back while rooted
+    # a rooted dasher does not dash, even with him on top of it
+    eng, tgt, f = _fight_as("salous", level=3, enemy="Amarynth", gap=100.0)
+    eng.cast_E(tgt, eng.stats())
+    assert tgt.dash_ready(eng.t) and tgt.act(f) != "dash"
+
+
+def test_desecrator_root_is_a_root_on_any_enemy():
+    """Fix 1: our Desecrator's E root sets rooted_until, not a stun."""
+    eng, tgt, f = _fight_as("desecrator", level=3, enemy="Zeri", gap=100.0)
+    eng.e_pending = [(eng.t, 1)]
+    eng.e_land(eng.stats())
+    assert tgt.rooted_until > eng.t and tgt.stunned_until < eng.t

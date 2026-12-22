@@ -99,6 +99,9 @@ class Enemy:
         self.dots = []        # [damage per second, ends, kind]
         self.burn_until = -1  # Spirit Burn active until
         self.stunned_until = -1.0
+        # a root (Salous E, Desecrator E): can't move or dash, still casts
+        # and attacks. The old gank loops read it like a stun (stops the run).
+        self.rooted_until = -1.0
         self.move = 0.0       # movement speed (gank target only)
         # a slow on its running (gank target only): share taken off, until
         self.slow_pct, self.slow_until = 0.0, -1.0
@@ -1445,7 +1448,7 @@ class SalousEngine(Engine):
         self.ready["E"] = self.t + bk.ability_cooldown(sl.cd_value(sl.E_CD, r), st)
         self.ability_hit(tgt, sl.E_DMG[r - 1] + sl.E_RATIO * st.power, "phys", st, single=True)
         # root: can't move (gank chase); it still attacks, so next_swing stays
-        tgt.stunned_until = max(tgt.stunned_until, self.t + sl.E_ROOT)
+        tgt.rooted_until = max(tgt.rooted_until, self.t + sl.E_ROOT)
 
     def r_raw(self, st):
         r = self.ranks["R"]
@@ -1985,7 +1988,7 @@ class DesecratorEngine(Engine):
                 # 1 s to walk out)
                 self.ability_hit(e, ds.e_damage(r, st.power), "magic", st, aoe=True)
                 # root 1 s (can't run; creatures still swing), then the 30% zone
-                e.stunned_until = max(e.stunned_until, t + ds.E_ROOT)
+                e.rooted_until = max(e.rooted_until, t + ds.E_ROOT)
                 e.slow_pct, e.slow_until = ds.E_ZONE_SLOW, t + ds.E_ROOT + ds.E_ZONE_S
 
     def r_open(self):
@@ -2758,7 +2761,7 @@ def run_gank_classic(setup, level, target_move, r_policy=None):
             eng.in_combat = True   # Outrider's bonus ends here
         st = eng.stats()
         # the target runs (not while stunned); W's chain slows it 25%
-        if t - start >= reaction and tgt.stunned_until <= t:
+        if t - start >= reaction and max(tgt.stunned_until, tgt.rooted_until) <= t:
             chained = eng.w_until >= t and tgt in eng.w_links
             speed = tgt.move * (1 - (bk.W_SLOW if chained else 0.0))
             if tgt.slow_until > t:         # another slow (Salous's R)
@@ -2939,7 +2942,7 @@ def run_gank(setup, level, target_move, r_policy=None, approach=None, enemy=None
             eng.in_combat = True   # Outrider's bonus ends here
         st = eng.stats()
         # the target runs (not while stunned); W's chain slows it 25%
-        if t - start >= reaction and tgt.stunned_until <= t:
+        if t - start >= reaction and max(tgt.stunned_until, tgt.rooted_until) <= t:
             chained = eng.w_until >= t and tgt in eng.w_links
             speed = tgt.move * (1 - (bk.W_SLOW if chained else 0.0))
             if tgt.slow_until > t:         # another slow (Salous's R)

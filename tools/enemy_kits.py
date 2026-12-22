@@ -426,7 +426,13 @@ class KitEnemy(sim.Enemy):
         return self.hp / self.base_max_hp
 
     def can_act(self, t):
+        """Stunned (or knocked up) = nothing. Rooted still casts and swings
+        (only running and dashing stop: see rooted)."""
         return self.alive and self.hp > 0 and self.stunned_until <= t and t >= self.lock_until
+
+    def rooted(self, t):
+        """Our jungler's root (Salous E, Desecrator E): no running, no dash."""
+        return self.rooted_until > t
 
     def run_speed(self, t):
         """Running speed now (the chase moves it), before the jungler's slows."""
@@ -448,7 +454,7 @@ class KitEnemy(sim.Enemy):
             return None
         g = f.gap()
         if f.mode == "gank":
-            if self.dash_ready(t) and (g <= KNOBS["enemy_dash_gap_units"]
+            if self.dash_ready(t) and not self.rooted(t) and (g <= KNOBS["enemy_dash_gap_units"]
                                        or self.hp_frac() <= KNOBS["enemy_dash_below_hp"]):
                 self.dash(f)
                 return "dash"
@@ -937,9 +943,9 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
         if t - start >= reaction and tgt.hp > 0:
             tgt.act(f)
         st = eng.stats()
-        # the target runs: not while stunned, casting or swinging; a dash
-        # ignores slows
-        if t - start >= reaction and tgt.stunned_until <= t and tgt.hp > 0:
+        # the target runs: not while stunned, rooted, casting or swinging; a
+        # dash ignores slows
+        if t - start >= reaction and tgt.stunned_until <= t and not tgt.rooted(t) and tgt.hp > 0:
             if tgt.dash_until > t:
                 speed = tgt.dash_speed
             elif t >= tgt.lock_until:
