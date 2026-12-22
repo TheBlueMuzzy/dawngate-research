@@ -1,6 +1,8 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, late): Sim 2.0 step (e1) REAL ENEMY KITS building (helper sim2e1-builder) on dev/sim2-c
+## ▶ RESUME HERE (2026-12-22, late): Sim 2.0 step (e1) REAL ENEMY KITS BUILT (1b89e55..e9f8d60, 231 tests), independent review sim2e1-review running (read-only, report -> .scratch/dawngate-e1-review/REPORT.md) on dev/sim2-c
+- Built: tools/enemy_kits.py (Vex, Amarynth, Desecrator, Zeri, Freia; `python tools/enemy_kits.py --table`), gank_result(setup, enemy_name, level, hold, approach) for (e2), notes/sim2/STEP_E1.md. Headline: solo ganks almost never kill (only our Freia vs Zeri L3/4/6, vs Vex L6); real enemies leave the jungler lower; hold-to-bait never turns a gank into a kill -> off by default. Biggest lever: enemy_fight_back_gap_units (UNSURE).
+- Next: act on the review, then hand-off card to Muzzy, then (e2).
 - Doing: step (e1) building. Step (e) split (my engineering call): (e1) real enemy kits for ganks/duels first, then (e2) the first-clear decision tree (keep clearing / gank / pig / Parasite / back), which needs (e1)'s gank results to judge a gank.
 - (e1) brief: enemy shapers that fight back with their real kits (damage, CC, dash/escape) from data/shapers_*.json, one per bot-plan slot, picked from the bot pool in his matches (notes/sim2/damage_mix.md); best_gank / duel against each; "hold an ability to bait their dash" rule tested both ways (like weaving); tests tools/tests/test_enemy_kits.py; notes/sim2/STEP_E1.md. No build searches, site untouched.
 - If the helper died: read its commits on dev/sim2-c + STEP_E1.md, finish from there. After: independent review helper (like sim2d-review), fix, hand-off.
