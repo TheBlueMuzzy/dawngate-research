@@ -260,7 +260,7 @@ for sh, route in routes.items():
     out["shapers"][sh]["camps"] = [{"id": x["camp"], "fight_s": round(x["end"] - x["start"], 1),
                                     "walk_s": round(x["walk_s"], 1), "start_s": round(x["start"], 1),
                                     "level": x["level"], "hp": round(x["hp"]), "vanquish": x["vanquish"]}
-                                   for x in r["log"]]
+                                   for x in r["log"][:len(route)]]   # route stops only (run_clear adds a pigs row after)
     print(sh, [(c["id"], c["fight_s"], c["vanquish"]) for c in out["shapers"][sh]["camps"]])
 json.dump(out, open(OUT, "w", encoding="utf-8"), default=int)
 print(abil)
