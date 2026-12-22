@@ -241,6 +241,57 @@ KNOBS = {
     "gank_cycle_farm_s": 45.0,
     "gank_tempo": True,
 
+    # ------------------------------------------- Sim 2.0 (e1): enemy kits
+    # (tools/enemy_kits.py, notes/sim2/STEP_E1.md) Only used when a gank or
+    # duel names an enemy; the old "Average shaper" ignores all of these.
+    # Each enemy's ability order: (levels 1-5, max order), R at 6/11/16.
+    # No bot skill orders in the game files: the rule is "main damage
+    # ability at 1, the CC at 2, the third at 3, max the damage ability".
+    "enemy_kit_orders": {
+        "Vex": ("QEWQQ", "QEW"),         # Q damage, E slow, W on-hit
+        "Amarynth": ("QEWQQ", "QEW"),    # Q bite, E Tidal Prison (slow), W Waverider (dash)
+        "Desecrator": ("QEWQQ", "QEW"),  # as our Desecrator (kits.md opener)
+        "Zeri": ("QEWQQ", "QEW"),        # Q slow + shred, E silence, W Power
+        "Freia": ("QWEQQ", "QWE"),       # Q bleed, W dash, E slow/stun
+    },
+    # The enemy laner's level minus the gank level (0 = same level). Laners
+    # are often a level up early; 0 keeps it comparable with the old target.
+    "enemy_level_offset": 0,
+    # ESCAPE: it dashes away when our jungler gets this close (units) ...
+    # (guess: "he's on top of me" = melee reach plus a step)
+    "enemy_dash_gap_units": 250,
+    # ... or when its Health falls to this share (guess).
+    "enemy_dash_below_hp": 0.4,
+    # FIGHT BACK: it stops to basic-attack only once caught, i.e. our
+    # jungler is within this many units (a fleeing laner doesn't stop to
+    # shoot from 500 away). Guess: a little past melee reach (130).
+    "enemy_fight_back_gap_units": 200,
+    # A self-shield (Zeri's R on herself) goes up at this Health share.
+    "enemy_shield_below_hp": 0.5,
+    # Time an enemy cast or swing stops it running (s). Scripts' wind-ups
+    # are 0.15-0.4 s; one number for all (simpler, UNSURE).
+    "enemy_cast_time_s": 0.25,
+    "enemy_attack_windup_s": 0.25,
+    # Skillshots (Vex Q/E, Desecrator Q/E, Zeri Q, Amarynth E/R) land.
+    # False = only targeted abilities, auras and basics land (a what-if).
+    "enemy_skillshots_land": True,
+    # Enemy Freia's Rage at the start of a gank: where it settles out of
+    # combat (as our Freia's engine, freia.RAGE_SPLIT).
+    "freia_enemy_rage_start": 50,
+    # HOLD TO BAIT (Muzzy: "sometimes you hold it trying to bait out a
+    # mobility ability"): our jungler keeps his catch ability until the
+    # enemy has used its dash, then lands it. Off by default.
+    "gank_hold_bait": False,
+    # The catch ability held, per jungler (the one that stops or ties the
+    # target): Basko W chains (a dash breaks them), Desecrator Q knock-up,
+    # Freia E slow + stun, Petrus W leap stun, Salous E root, Viridian R
+    # impale (level 6+ only: at 3-4 he has nothing to hold).
+    "gank_hold_slots": {"basko": "W", "desecrator": "Q", "freia": "E",
+                        "petrus": "W", "salous": "E", "viridian": "R"},
+    # He gives up holding after this long if the enemy never dashes (s).
+    # Guess: a gank is ~3-8 s long.
+    "gank_hold_max_s": 3.0,
+
     # Rogue passive: Basko comes out of the fog, so the first basic attack
     # on the target is a Sneak Attack.
     "rogue_first_hit": True,

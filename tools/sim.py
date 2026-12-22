@@ -2870,8 +2870,12 @@ def partner_move():
     return sum(v * share for v, share in target_speeds())
 
 
-def run_gank(setup, level, target_move, r_policy=None, approach=None):
+def run_gank(setup, level, target_move, r_policy=None, approach=None, enemy=None):
     """One gank against a target of speed `target_move`.
+
+    enemy (Sim 2.0 e1): a name from enemy_kits.KITS (e.g. "Vex") = a gank
+    against that shaper's real kit (enemy_kits.run_kit_gank; target_move is
+    then its own speed). None = the old "Average shaper" below, unchanged.
 
     gank_model "classic": the old 5 s window (run_gank_classic).
     gank_model "approach": steps 3 + 4 above (the walk, step 1, comes in
@@ -2879,6 +2883,9 @@ def run_gank(setup, level, target_move, r_policy=None, approach=None):
     Returns damage dealt (share of the target's Health, capped at 100%),
     Health lost in chase + escape (share of his max), whether the target
     died, and the value of this gank if it was not spotted (`net`)."""
+    if enemy is not None:
+        import enemy_kits
+        return enemy_kits.run_kit_gank(setup, level, enemy, r_policy, approach=approach)
     if KNOBS["gank_model"] == "classic":
         return run_gank_classic(setup, level, target_move, r_policy)
     ap = approach or gank_approach(setup, level)
@@ -3028,12 +3035,19 @@ def escape(eng, distance, partner, p_int, magic_dps, partners):
     return {"escape_s": eng.t - t0, "escaped": left <= 1e-9}
 
 
-def best_gank(setup, level):
+def best_gank(setup, level, enemy=None):
     """The gank against every target speed in the roster (weighted by how
     many shapers have it); at level 6+ R as opener and as finisher, the
     better kept. Approach model: adds the walk (once per level), the chance
     of being seen, the expected value per gank (`ev`), and the length of a
-    whole gank trip (`cycle_s`, for tempo)."""
+    whole gank trip (`cycle_s`, for tempo).
+
+    enemy (Sim 2.0 e1): a name from enemy_kits.KITS = the same numbers
+    against that shaper's real kit at its own speed (enemy_kits.best_gank_vs).
+    None = the old roster-average target, unchanged."""
+    if enemy is not None:
+        import enemy_kits
+        return enemy_kits.best_gank_vs(setup, level, enemy)
     if KNOBS["gank_model"] == "classic":
         return best_gank_classic(setup, level)
     ap = gank_approach(setup, level)
