@@ -1,6 +1,11 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, evening): Petrus tabs updated on dev/ground-truth (985bec4); waiting on Muzzy's look -> /deliver
+## ▶ RESUME HERE (2026-12-22, night): DELIVERED — Petrus tabs (Sim 2.0 + weaving) merged to main and live
+- Live: https://thebluemuzzy.github.io/dawngate-research/#petrus (Pages deploys on push to main touching site/). No version numbers in this project (research repo, no version.json / tags).
+- NEXT: Sim 2.0 step (c) Desecrator + Viridian, then (d) Parasite, (e) real enemy kits + first-clear decision tree (+ "hold an ability to bait their dash" idea, Muzzy 2026-12-22). Still open in his queue: logged clears for Basko/Salous/Freia. New sim work goes on a fresh dev/<name> branch.
+- Log 2026-12-22: merged dev/ground-truth -> main (2de4adf); site diff = guide.json + one space in App.tsx (read by me, no bugs; static page, no security surface). No GitHub Checks workflow (merge.mjs warned).
+
+## (earlier) Petrus tabs updated on dev/ground-truth (985bec4)
 - DECIDED (Muzzy 2026-12-22): (1) Armor = "sims" -> Decay>Vengeance>Ambition>Subjugation>Adamance>Defiance. (2) Scaling 6th: "whichever one keeps me alive for longer ... probably rebirth" -> measured: Rampancy keeps him alive longest (duel lead .028 vs Rebirth .017 / Justice .025; Health 3674; worst case -0.128 best; Rebirth's Ashborn heal IS in the sim) -> Strife>Subj>Judgement>Decay>Faith>Rampancy. Caveat told: the duel is one fight; Rebirth's 120 s heal could pay more over several fights in a row (not simmed). (3) holding abilities: "a very complex decision tree in game ... sometimes you hold it trying to bait out a mobility ability" -> step (e) idea, not now.
 - DONE (985bec4): guide_data.py _tabs: all 3 tabs hard-coded with sources in comments; alt sells re-measured (tools/alt_sells.py -> results/alt_sells.json, 60% magic game): Armor Faith->Defiance (+0.018) and Stability->Defiance; Scaling Stability->Rampancy; Burst Faith->Divinity, Stability->Conquest (Stability's anti-stun not simmed). guide.json also picked up small camp-time changes from step (a). Smoke passes; 138 tests; shots 1440 + 390 (looked at, then deleted), no sideways scroll. Also fixed "Alt finalonly if needed" spacing.
 - DECIDED (Muzzy 2026-12-22): Armor alt sells Defiance = OK ("1. a"); tabs OK to go live ("2. sure") -> /deliver.
