@@ -92,6 +92,22 @@ def test_stage1_is_monotone_in_added_stats():
             assert after[o] == pytest.approx(est)
 
 
+def test_stage1_pair_interaction_counts_only_when_both_are_held():
+    pool = ["Supremacy", "Justice", "Faith", "Ambition", "Rampancy", "Rebirth", "Defiance"]
+    goal = {"pool": pool, "required": [], "forbidden": [], "first": [], "judge": {"duel": 1.0}}
+    vv = fake_values(pool)
+    before = dict(s2.stage1(goal, vv, CURVES, log=lambda *_: None))
+    A = len(vv["anchors"])
+    vv["pairs"] = {s2.pair_key("Faith", "Rampancy"): {str(j): {k: 3000.0 + 3000.0 + 800.0 for k in s2.JUDGES}
+                                                      for j in range(A)}}
+    after = dict(s2.stage1(goal, vv, CURVES, log=lambda *_: None))
+    for o, est in before.items():
+        if "Faith" in o and "Rampancy" in o:
+            assert after[o] > est
+        else:
+            assert after[o] == pytest.approx(est)
+
+
 def test_checkpoints_follow_the_vim_curve():
     order = ["Strife", "Subjugation", "Justice", "Decay", "Rampancy", "Faith"]
     on = s2.checkpoints(order, CURVES)

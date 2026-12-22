@@ -296,6 +296,7 @@ def run_goal(key, goal, vv_all, save_vv=None):
     res["alternatives_judged"] = n_alts
     stats_all = s2.top_share_table(table)    # with the live build too, for the comparison
     slots = s2.slot_confidence(legal_table, [{k: v for k, v in g.items()} for g in grid_scen], pick[:3])
+    res["late_items"] = slots.pop("late_items", {})
     for s_, row in slots.items():
         row["group_size"] = sum(1 for o in legal_table if o[:3] == pick[:3])
     res["grid"] = {"scenarios": len(grid_scen), "finalists": [list(o) for o in fin],
@@ -398,9 +399,20 @@ def write_picks_md(allres):
             gap = p["mean"] - ls["mean"]
             word = "same build" if same else ("same items, other order" if same_items else "different items")
             L.append(f"  - vs pick: {word}; mean gap {gap:+.3f} ({'a tie' if abs(gap) < s2.TIE else 'not a tie'})")
-        L.append("- Slots 4-6:")
+        late = r.get("late_items", {})
+        if late:
+            mine = [n for n in p["order"][3:]]
+            others = [(n, v) for n, v in late.items() if n not in mine]
+            L.append("- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): "
+                     + ", ".join(f"**{n}** {late.get(n, 0):.0%}" for n in mine)
+                     + ("; best other: " + ", ".join(f"{n} {v:.0%}" for n, v in others[:2]) if others else ""))
+        L.append("- Slots 4-6 (exact position):")
         for s, row in r["slots"].items():
-            if row["confident"]:
+            tie_order = row.get("equal") and set([row["item"]] + row["equal"]) <= set(p["order"][3:])
+            if tie_order:
+                L.append(f"  - {s}th: {' or '.join([row['item']] + row['equal'])}: the order between them is a tie "
+                         f"(each tops {row['share']:.0%})")
+            elif row["confident"]:
                 L.append(f"  - {s}th: **{row['item']}**, confident (tops {row['share']:.0%} of games; "
                          f"{row.get('group_size', '?')} builds with this core in the grid)")
             else:

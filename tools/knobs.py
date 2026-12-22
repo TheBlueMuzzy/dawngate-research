@@ -449,6 +449,11 @@ KNOBS = {
     # stage-1 rank 2779), and 150 builds cost about a minute.
     "sim2_stage2_n": 150,
     "sim2_stage2_check_n": 40,
+    # Stage 1 adds pair interactions (two items together minus each alone)
+    # times this. Each is the difference of three noisy numbers, so it is
+    # shrunk: on the builds stage 2 judged, 1.0 ranked worst, 0 missed the
+    # tank synergies (Armor), 0.25-0.5 ranked best (notes/sim2/STEP_B.md).
+    "sim2_pair_shrink": 0.5,
     # Stage 1: above this many item sets, only the best sets by an
     # order-free estimate get their buy orders tried.
     "sim2_stage1_max_sets": 20000,

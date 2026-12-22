@@ -550,7 +550,7 @@ def value_table(vv, weights):
             cell = {k: (pa[k] - ia[k] - ib_[k]) for k in JUDGES
                     if None not in (pa.get(k), ia.get(k), ib_.get(k))}
             arr[j] = _weighted(cell, ws)
-        I[key] = arr
+        I[key] = arr * KNOBS["sim2_pair_shrink"]
     return V, sl_, I
 
 
@@ -769,6 +769,11 @@ def slot_confidence(table, scen_list, core, slots=(3, 4, 5), share_needed=None, 
                 row["options"].append({"item": name, "wins_by": {f"{d}={v}": f"{a}/{b}" for (d, v), (a, b) in
                                                                  sorted(where.items(), key=lambda x: str(x[0]))}})
         out[s + 1] = row
+    # order-free view: how often each item is in slots 4-6 of a top build
+    late = collections.Counter()
+    for c in range(nsc):
+        late.update({n for b in range(len(group)) if top[b, c] for n in group[b][slots[0]:]})
+    out["late_items"] = {n: v / nsc for n, v in late.most_common()}
     return out
 
 
