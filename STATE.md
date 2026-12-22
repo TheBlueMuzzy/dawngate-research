@@ -1,6 +1,12 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, night): Sim 2.0 step (c) BUILDING on dev/sim2-c — helper sim2c-builder adds Desecrator + Viridian
+## ▶ RESUME HERE (2026-12-22, night): Sim 2.0 step (c) BUILT on dev/sim2-c (34b4ceb, a6e9e4d; 156 tests) — audit + review running (helper sim2c-review)
+- First clears (notes/sim2/STEP_C.md): Desecrator 138.1 s fights, low HP 480, first back 6:00 1780 vim (about Basko's speed); Viridian 159.5 s (slowest of 6) but reaches lane at full Health (Rage drain heals ~1100), E at 40+ Rage (default knob) beats waiting for 100. Pages: Desecrator Warden QEWQQ, Viridian Ravager QEWEE, Basko's route.
+- UNSURE (scripts missing): Desecrator basic 61+2.85/lvl 0.8 ratio (physical?), Mindrot per creature?; Viridian basic ratio 0.3 + Haste->attack speed 0.3 (most important), E numbers/Rage bonus/heal/wind-up, 2 starting knives, W bonus + 0.4 s lock; Desecrator R cooldown start + 1.05 s landing.
+- Found, not fixed: Freia's stats() skips the shared Defiance branch (Defiance's +50% CDR under 25% never on for her) -> fix = BASE_STATS = fr.BS, drop overrides.
+- NEXT: act on sim2c-review's findings, then hand-off; ask Muzzy for one logged real clear each (Desecrator, Viridian).
+
+## (earlier) step (c) brief: helper sim2c-builder adds Desecrator + Viridian
 - Brief: engines in tools/sim.py from notes/sim2/kits.md §3-4, wired into run_clear/search2/vim_values/sim2_picks, tests tools/tests/test_sim2_shapers.py, first clears -> notes/sim2/STEP_C.md. Not touching guide_data/site/goals; no build searches yet (main decides). If the helper died: read its commits on dev/sim2-c + STEP_C.md, finish from there.
 - After it lands: check its numbers against kits.md myself, review the diff, then ask Muzzy for one logged real clear each (Desecrator, Viridian) to check against.
 
