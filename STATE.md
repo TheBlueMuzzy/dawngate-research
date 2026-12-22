@@ -1,6 +1,8 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, night): Sim 2.0 step (c) DONE on dev/sim2-c (158 tests) — waiting on Muzzy (real clears); next step (d) Parasite
+## ▶ RESUME HERE (2026-12-22, night): step (c) DONE on dev/sim2-c — NEXT: /develop Sim 2.0 step (d) PARASITE (same branch)
+- DECIDED (Muzzy 2026-12-22, his words): "1. parasite. let's get the biggest picture we can before we try to re-do all the other shaper's builds and create playstyle builds." -> step (d) Parasite now; NO build re-runs or new playstyle builds for any shaper until the sim's big picture is in (Parasite, then step (e) real enemy kits + first-clear decision tree).
+- Step (d) source: notes/sim2/map_vim.md (Parasite from 5:00, +1 level/30 s to 14:30, 4000->8275 HP, 150->245 vim each teammate, attacks within 27 m, stage 2 15:00 / 3 25:00) + notes/sim2/kits.md (Desecrator "strong Parasite tool from level 6") + REPORT.md. Same pattern as step (c): one builder helper, then an independent audit/review helper, fix, STEP_D.md.
 - Reviewed through: 45481ad. Independent audit (sim2c-review): every kit number matches kits.md. Fixed its 2 bugs + 2 small ones (45481ad): Deathfog 3rd cast (casts share the 14 s window ~0/7/13.9 s), Q one-target hits the angry creature, Q/E cooldown 0.1 s into the cast, clouds reset per fight. Desecrator clear now 138.8 s, lane Health 645, first back 6:01 1783 vim. Logged as UNSURE in STEP_C.md: Deathfog cap applied before multipliers; E slow zone 3 s after the root vs from landing.
 - Also on the branch: f7d2fff wiki suggested builds for both (data/suggested_builds.json). Leftover git stash@{0} "sim2c: reformatted suggested_builds (redo by hand)" = same additions, safe to drop (Muzzy's call; not dropped).
 - Not merged / not on the site: the new shapers aren't on the guide yet (needs build searches + Muzzy's say). Open: Freia Defiance bug (below).
