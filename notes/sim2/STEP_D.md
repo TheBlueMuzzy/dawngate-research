@@ -1,0 +1,138 @@
+# Sim 2.0 step (d): the Parasite in the sim (2026-12-22)
+
+Branch `dev/sim2-c`. Numbers: `data/parasite.json` (each with its source: `notes/sim2/map_vim.md` section 3 + the game's own scripts).
+No build searches, no new playstyle builds, site and guide untouched.
+Re-run the judge: `python tools/parasite.py` (add `--no-refresh` for the other fire reading).
+
+## What was built
+- **The Parasite as an enemy** (`tools/parasite.py`, class `Parasite`), stage 1 (5:00-15:00) in full:
+  - Level from the MATCH TIME: 1 at 5:00, 2 at 5:30, +1 every 30 s, 20 at 14:30.
+    It does not level up during a fight (game data: `levelIncreaseInCombat false`).
+  - Health / Armor / Magic Resist / Power per level (4000 at 5:00 ... 8275 at 14:30).
+  - Basic attack every 1.6 s on the jungler: 50 + its Power, physical (goes through Armor).
+  - Fire stacks ("Lesser Spirit Fire"): each swing puts a stack on him (3 s, max 30).
+    A swing on someone already burning adds magic damage = stacks x 10 (goes through Magic Resist).
+    So the 1st swing adds nothing, the 2nd +20, the 3rd +30 ... the 17th +170.
+  - **Mortal Strike** (50% less healing) while he burns: potions, regen, Lifedrain, Rage heal all halved.
+  - Kill: 150 + 5 per level vim to every teammate (jungler's share = that; team total = 5x), 300 + 15 per level XP.
+  - Stage 2 and 3 numbers are in the data file only (their breath / orb attacks are not modelled).
+- **Small shared-engine hooks** (`tools/sim.py`), nothing else changes:
+  - an enemy may have its own swing (`swing_at`), used only by the Parasite;
+  - healing checks a heal cut (Mortal Strike);
+  - Hunter's creature bonuses go through `hunter_on(enemy)` (the Parasite can switch them off).
+- **Ultimates on the Parasite**: knobs `freia_r_camp_types` and `desecrator_r_camp_types` now = `["parasite"]`.
+  No jungle camp has that type, so every clear is unchanged. Basko, Petrus, Salous and Viridian keep R for shapers only (their code).
+  Ultimates only from level 6 (tested).
+- **Hook for step (e)**: `parasite_take(setup, minute, start_health, items, level, ...)` or `parasite_take(engine=..., from_place=...)`.
+  Returns win/die, fight seconds, Health left, vim, team vim, XP, fire peak, damage split, take seconds, vim per minute, "safe".
+  Also `AGGRO_RANGE_M = 27` (it attacks anyone passing within 27 m of the centre: data and a note only, no path modelling yet).
+- **`tools/second_loop.py`**: optional build list (shops each item in order), returns the engine, his place and unspent vim; log rows carry vim.
+  Old calls give the same numbers (checked).
+- **Tests**: `tools/tests/test_parasite.py`, 30 tests. **188 pass in all** (158 before).
+  First clears and the second loop to 10:00 for all six shapers are identical before and after (clear time, Health, vim, level, items: compared to the digit).
+
+## What the game scripts settled (new)
+- **Fire stacks DO refresh on each hit.** `modifier_Parasite_Fire` OnStackModifier = IncrementStackCount + ResetDuration:
+  every new stack gives the whole pile a fresh 3 s. With a swing every 1.6 s the pile never drops in a solo fight.
+  Default `parasite_fire_refresh = True`. (map_vim.md had this as UNSURE.)
+- **Mortal Strike is in the scripts**, inside the fire debuff: the fire's Activate requests `modifier_StatusEffect_MortalStrike`
+  (reductionValue 0.5) and removes it when the fire ends. map_vim.md said "not found": it was one file deeper. Knob `parasite_mortal_strike`.
+- The fire's damage rule: the stack count is read BEFORE the hit; only if he was already burning does the hit add stacks x 10.
+- Hunter: every Hunter bonus checks `IsCreep(target)`. The scripts don't say whether the Parasite is a "creep" (its type is "objective major"). Kept ON (UNSURE).
+- Vanquish targets any enemy non-player (`EnemyNPCs`): it works on the Parasite.
+
+## How the judge sets up each take
+- Each shaper's current setup (`search2.shaper_setup`: page, ability order, route).
+- **Two ways in** at each minute:
+  - **farm** = as he stands after farming to that minute (second-loop model): his Health, his items, walking from his last camp.
+    The second loop only backs when a camp would kill him, so "farm" carries a lot of unspent vim (thin items).
+    Before his first back (5:00, sometimes 6:00) he is taken straight from the first clear at the lane edge (instead of the gank).
+  - **back** = he recalls first (8 s + 10 s shop), full Health, potions refilled, spends ALL his vim, walks from the fountain (389 m, ~35 s).
+- Items bought, in order: the guide's first back (Petrus Life + Might, Freia Hunger + Clarity), then the game's suggested core + offensive items
+  (`data/suggested_builds.json`). Not the guide's tabbed builds: for the big picture all six use the same rule.
+- **Safe** = wins with at least 25% Health left (room for the enemy jungler showing up; knob `parasite_safe_hp_share`, my call).
+- Vim per minute of the take = his vim / (walk in + fight + walk out to the lane, 109 m).
+  Farm vim per minute = his jungle kills (+ Hunter bonus) per minute in the farm model around that minute (passive and wells left out on both sides).
+
+## Solo-take table (fire refreshes = the game scripts' reading)
+Cell = result, Health left share; "dies (P 30%)" = he dies with the Parasite at 30% Health.
+
+**farm (as he stands)**
+
+| Shaper | 5:00 | 6:00 | 7:00 | 8:00 | 10:00 | 12:00 | 14:00 |
+|---|---|---|---|---|---|---|---|
+| Basko | dies (P 30%) | dies (P 47%) | dies (P 33%) | dies (P 30%) | dies (P 16%) | dies (P 38%) | dies (P 45%) |
+| Petrus | dies (P 29%) | dies (P 6%) | win 19% | dies (P 6%) | **safe** 39% | dies (P 16%) | dies (P 20%) |
+| Salous | dies (P 60%) | dies (P 60%) | dies (P 43%) | dies (P 23%) | dies (P 35%) | dies (P 36%) | dies (P 41%) |
+| Freia | dies (P 57%) | **safe** 30% | **safe** 27% | **safe** 30% | win 24% | dies (P 5%) | win 14% |
+| Desecrator | dies (P 49%) | dies (P 42%) | win 23% | dies (P 3%) | win 15% | dies (P 23%) | dies (P 34%) |
+| Viridian | dies (P 42%) | dies (P 46%) | dies (P 28%) | dies (P 33%) | dies (P 17%) | dies (P 31%) | dies (P 45%) |
+
+**back (full Health, all vim spent)**
+
+| Shaper | 5:00 | 6:00 | 7:00 | 8:00 | 10:00 | 12:00 | 14:00 |
+|---|---|---|---|---|---|---|---|
+| Basko | dies (P 23%) | dies (P 27%) | dies (P 36%) | dies (P 33%) | dies (P 16%) | dies (P 21%) | dies (P 20%) |
+| Petrus | dies (P 5%) | dies (P 12%) | win 7% | **safe** 34% | win 20% | win 23% | **safe** 48% |
+| Salous | dies (P 27%) | dies (P 27%) | dies (P 41%) | dies (P 27%) | dies (P 18%) | dies (P 20%) | dies (P 12%) |
+| Freia | dies (P 9%) | win 21% | **safe** 26% | **safe** 42% | win 25% | **safe** 33% | **safe** 62% |
+| Desecrator | dies (P 38%) | dies (P 42%) | dies (P 1%) | **safe** 47% | **safe** 56% | **safe** 46% | **safe** 60% |
+| Viridian | dies (P 26%) | dies (P 26%) | dies (P 36%) | dies (P 33%) | win 20% | dies (P 12%) | dies (P 11%) |
+
+- The take starts later than the minute: the walk (farm ~10-30 s, back ~50 s), so the Parasite is usually 1-2 levels up on the clock minute.
+- Fights last 15-36 s. The fire peaks at 12-21 stacks. In the losses the fire is ~55-70% of the damage he takes (e.g. Basko 8:00 back: 530 physical, 1094 fire).
+- Wins and losses are not smooth by minute: his start Health and items jump (a back, a level), the Parasite gains 225 Health every 30 s.
+
+## Earliest solo take, per shaper
+| Shaper | Fire refreshes (scripts): farm win / safe | back win / safe | Fire does NOT refresh: farm / back safe |
+|---|---|---|---|
+| Basko | never / never | never / never | 5:00 / 5:00 |
+| Petrus | 7:00 / 10:00 | 7:00 / **8:00** | 6:00 / 5:00 |
+| Salous | never / never | never / never | 8:00 / 5:00 |
+| Freia | 6:00 / **6:00** | 6:00 / 7:00 | 6:00 / 5:00 |
+| Desecrator | 7:00 / never | 8:00 / **8:00** (then safe every minute) | 6:00 / 5:00 |
+| Viridian | never / never | 10:00 / never | 5:00 / 5:00 |
+
+- **The fire reading decides everything.** With refresh (the scripts) a solo take is a damage race the tanks lose:
+  Basko and Salous never take it alone before 15:00, Viridian only once. Without refresh every shaper takes it safely from about 5:00.
+- With refresh, the solo takers are the fast killers (Freia from 6:00, Petrus from 8:00 with his first back) and Desecrator from 8:00
+  (Deathfog's 3 clouds; his Q/E hit it like a camp). These three are the ones step (e) should weigh a solo take for.
+
+## Vim per minute: take vs farm (best way in that wins; jungler's share only)
+Cell = take vim/min / farm vim/min at that minute; "-" = no win.
+
+| Shaper | 5:00 | 6:00 | 7:00 | 8:00 | 10:00 | 12:00 | 14:00 |
+|---|---|---|---|---|---|---|---|
+| Basko | - / 195 | - / 183 | - / 170 | - / 247 | - / 305 | - / 241 | - / 237 |
+| Petrus | - / 215 | - / 190 | 269 / 252 | 175 / 267 | 337 / 309 | 190 / 295 | 224 / 274 |
+| Salous | - / 209 | - / 189 | - / 195 | - / 258 | - / 248 | - / 283 | - / 288 |
+| Freia | - / 211 | 252 / 183 | 232 / 241 | 259 / 257 | 270 / 272 | 221 / 286 | 343 / 296 |
+| Desecrator | - / 195 | - / 189 | 278 / 182 | 159 / 259 | 270 / 315 | 177 / 269 | 203 / 252 |
+| Viridian | - / 204 | - / 181 | - / 174 | - / 241 | 192 / 287 | - / 274 | - / 251 |
+
+- **For the jungler alone a solo take pays about the same as farming** (160-340 vs 170-315 vim/min); taken straight from the farm it is a bit better, after a back a bit worse (the 35 s walk from the fountain).
+- **For the team it is 5x**: 750-1225 vim to the team per take (+300-585 XP to him). One take = about 1-1.5 minutes of the whole team's passive + Spirit Well income (5 x 154/min).
+- The camps don't run away while he is at the centre (they wait to be taken), so the farm he "loses" is less than the table says.
+- Not counted: walking home after a low-Health win (a back costs ~1 min of farm), the risk of the enemy jungler, the 5:00 it is down after.
+- Farm vim/min here (170-315) is below map_vim.md's steady 295-335 because the second loop waits on respawns and walks; realistic.
+
+## UNSURE list
+- **Fire refresh**: the script says refresh (ResetDuration). It is the biggest lever by far: "no refresh" turns every "dies" above into a safe win. Worth one real look (below).
+- **Hunter on the Parasite**: assumed yes (all Hunter bonuses check `IsCreep`; whether the Parasite counts is not in the scripts). Off = 10% less damage to it.
+- **Level after a respawn**: not modelled (a take only uses the first spawn's clock level). Wiki: half level; fan server: by match time.
+- **Mortal Strike**: assumed to cut ALL his healing (potions, regen, Lifedrain, Rage heal). The script says HealingReduction; whether the game's regen counts as healing: not certain.
+- **Wind-up**: its 0.15 s hit delay is not modelled (creatures have none either); its first swing comes like a camp's (knob `creature_first_swing_s`).
+- **Items at a minute** (my set-up): the second loop's buys (it only backs when forced) and "spend it all on a back" are the two ends; a real player is in between.
+- **"Safe" = 25% Health left**: my call.
+- **Ultimates**: only Freia's and Desecrator's are used on it (Basko's, Petrus's, Salous's and Viridian's R are coded for shapers). A real Petrus/Basko R on the Parasite is untested.
+- Stage 2/3 attacks (breath, orbs) and the team buff: data only, not in fights.
+
+## What a logged real Parasite take should check
+- **The fire**: does the stack count keep climbing past 2 in a long solo fight (refresh), and does the magic number on each swing = stacks x 10?
+  First swing: no fire damage? (damage log, "Parasite" source, physical vs magic lines).
+- The physical hit: 50 + 2 per Parasite level (before Armor).
+- Mortal Strike: is the potion's tick halved while burning?
+- Hunter: does damage to the Parasite show the +10% (like Vanquish's "base 330 ... outgoing 363" on camps)?
+- Its Health at the take's start time (5:30 = 4225, 8:00 = 5350, 10:00 = 6250) and the vim each teammate gets (150 + 5 per level).
+- The fight time: e.g. Freia (Duelist, QEWQQ) at ~7:00 after a back with Hunger + Clarity: sim says ~19 s, ending at ~26% Health;
+  Basko at ~8:00 after a back with Pride: sim says he dies after ~27 s with the Parasite at ~33%.
