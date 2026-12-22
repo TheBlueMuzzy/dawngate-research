@@ -21,7 +21,8 @@ What it does in a fight (stage 1, 5:00-15:00):
 
 Hooks for step (e) (the decision tree):
   parasite_take(setup, minute, start_health, items, ...) -> one solo take.
-  AGGRO_RANGE_M: it attacks anyone passing within 27 m of the centre.
+  AGGRO_RANGE_M: 27 m in the 2014 data, but AGGRO_ON_SIGHT is False on the fan
+  server Muzzy plays on (it fights only its attackers): see data/parasite.json.
 
 The solo-take judge (python tools/parasite.py): every shaper at 5/6/7/8/10/
 12/14 min, two ways in:
@@ -46,6 +47,7 @@ with open(os.path.join(gamedata.ROOT, "data", "parasite.json"), encoding="utf-8"
     DATA = json.load(_f)
 
 AGGRO_RANGE_M = DATA["aggro_range_m"]
+AGGRO_ON_SIGHT = DATA["aggro_on_sight"]
 WALK_M = {k: v for k, v in DATA["walk_m_to_parasite"].items() if k != "source"}
 SHAPERS = ["basko", "petrus", "salous", "freia", "desecrator", "viridian"]
 MINUTES = [5, 6, 7, 8, 10, 12, 14]
@@ -142,7 +144,7 @@ class Parasite(sim.Enemy):
 
 # ------------------------------------------------------------ one take (hook for step e)
 def parasite_take(setup=None, minute=None, start_health=None, items=None, level=6, xp=0.0,
-                  engine=None, from_place="fountain-mortal", to_place=None, max_s=300.0):
+                  engine=None, from_place="fountain-mortal", to_place=None, max_s=300.0, prep_s=0.0):
     """One solo Parasite take. Returns a dict.
 
     Either give `engine` (a sim engine mid-game: its time, level, items,
@@ -175,8 +177,11 @@ def parasite_take(setup=None, minute=None, start_health=None, items=None, level=
     hp_start = eng.hp
     eng.walk(WALK_M[from_place])
     walk_in = eng.t - t_from
+    wait_s = 0.0
     if stage_at(eng.t) is None:
+        t_w = eng.t
         eng.wait(DATA["stages"][0]["from_s"] - eng.t)    # stand at the pit until 5:00
+        wait_s = eng.t - t_w
     eng.parasite_fire, eng.parasite_fire_peak = [], 0
     eng.parasite_phys = eng.parasite_fire_dmg = 0.0
     eng.heal_cut_until = -1.0
@@ -204,6 +209,7 @@ def parasite_take(setup=None, minute=None, start_health=None, items=None, level=
         "r_casts": eng.casts.get("R", 0) - r0, "dealt": eng.dmg_dealt - dealt0,
         "items": list(eng.setup.get("items", [])),
         "vim": 0.0, "team_vim": 0.0, "xp": 0.0, "walk_out_s": 0.0,
+        "wait_s": wait_s, "prep_s": prep_s,
     }
     if won:
         out["vim"] = eng.vim - vim0                     # his share (+ Hunter bonus if it counts)
@@ -212,7 +218,9 @@ def parasite_take(setup=None, minute=None, start_health=None, items=None, level=
         t1 = eng.t
         eng.walk(WALK_M[to_place])
         out["walk_out_s"] = eng.t - t1
-    out["take_s"] = out["walk_in_s"] + fight_s + out["walk_out_s"]
+    # every second the take costs him: a recall + shop before it (prep_s), the
+    # walk in, any wait for 5:00, the fight, the walk out (review sim2d-review)
+    out["take_s"] = prep_s + out["walk_in_s"] + wait_s + fight_s + out["walk_out_s"]
     out["vim_per_min"] = out["vim"] / out["take_s"] * 60.0 if won else 0.0
     out["safe"] = bool(won and out["hp_share"] >= KNOBS["parasite_safe_hp_share"])
     out["engine"] = eng
@@ -335,7 +343,8 @@ def judge(shapers=SHAPERS, minutes=MINUTES):
             eng, pos, note = farm_state(sh, m)
             farm = parasite_take(engine=eng, from_place=pos)
             back_eng = fresh_back(sh, eng)
-            back = parasite_take(engine=back_eng, from_place="fountain-mortal")
+            back = parasite_take(engine=back_eng, from_place="fountain-mortal",
+                                 prep_s=KNOBS["recall_channel_s"] + KNOBS["loop2_shop_s"])
             rows.append({"shaper": sh, "minute": m, "state": note, "farm_rate": farm_rate(sh, m),
                          "level": eng.level, "farm": strip(farm), "back": strip(back),
                          "farm_from": pos})

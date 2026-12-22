@@ -63,6 +63,19 @@ def test_data_agrees_with_jungle_json():
 
 def test_aggro_range_is_data():
     assert P.AGGRO_RANGE_M == 27.0
+    # the fan server Muzzy plays on: it fights only its attackers
+    assert P.AGGRO_ON_SIGHT is False
+
+
+def test_take_time_counts_wait_and_prep():
+    """Arriving before 5:00 and a recall + shop first both cost him time."""
+    import search2
+    r = P.parasite_take(search2.shaper_setup("freia"), minute=4, level=18,
+                        from_place="lane-top", prep_s=20.0)
+    assert r["wait_s"] > 0
+    assert r["take_s"] == pytest.approx(r["prep_s"] + r["walk_in_s"] + r["wait_s"]
+                                        + r["fight_s"] + r["walk_out_s"])
+    assert r["prep_s"] == 20.0
 
 
 # ------------------------------------------------------------ fire stacks

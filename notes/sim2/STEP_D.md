@@ -25,10 +25,11 @@ Re-run the judge: `python tools/parasite.py` (add `--no-refresh` for the other f
   Ultimates only from level 6 (tested).
 - **Hook for step (e)**: `parasite_take(setup, minute, start_health, items, level, ...)` or `parasite_take(engine=..., from_place=...)`.
   Returns win/die, fight seconds, Health left, vim, team vim, XP, fire peak, damage split, take seconds, vim per minute, "safe".
-  Also `AGGRO_RANGE_M = 27` (it attacks anyone passing within 27 m of the centre: data and a note only, no path modelling yet).
+  Also `AGGRO_RANGE_M = 27` (2014 data) and `AGGRO_ON_SIGHT = False`: on the fan server Muzzy plays on it fights only its attackers
+  (`objective_aggro_on_sight` defaults to 0, experiment.cpp:1045; his host's parasite files agree). So step (e) should NOT make ganks through the centre pull it.
 - **`tools/second_loop.py`**: optional build list (shops each item in order), returns the engine, his place and unspent vim; log rows carry vim.
   Old calls give the same numbers (checked).
-- **Tests**: `tools/tests/test_parasite.py`, 30 tests. **188 pass in all** (158 before).
+- **Tests**: `tools/tests/test_parasite.py`, 31 tests. **189 pass in all** (158 before).
   First clears and the second loop to 10:00 for all six shapers are identical before and after (clear time, Health, vim, level, items: compared to the digit).
 
 ## What the game scripts settled (new)
@@ -38,7 +39,8 @@ Re-run the judge: `python tools/parasite.py` (add `--no-refresh` for the other f
 - **Mortal Strike is in the scripts**, inside the fire debuff: the fire's Activate requests `modifier_StatusEffect_MortalStrike`
   (reductionValue 0.5) and removes it when the fire ends. map_vim.md said "not found": it was one file deeper. Knob `parasite_mortal_strike`.
 - The fire's damage rule: the stack count is read BEFORE the hit; only if he was already burning does the hit add stacks x 10.
-- Hunter: every Hunter bonus checks `IsCreep(target)`. The scripts don't say whether the Parasite is a "creep" (its type is "objective major"). Kept ON (UNSURE).
+- Hunter: every Hunter bonus checks `IsCreep(target)`. The 2014 scripts don't say; the fan server does: `IsCreep` covers "the buff creatures, the parasite" (gms/core/stats/gold.h:70). So Hunter applies (settled by the review).
+- Mortal Strike cuts regen and lifesteal too (fan server regen.h, pipeline.h:290). Every heal in the sim goes through `Engine.heal()`, so all are halved.
 - Vanquish targets any enemy non-player (`EnemyNPCs`): it works on the Parasite.
 
 ## How the judge sets up each take
@@ -47,11 +49,13 @@ Re-run the judge: `python tools/parasite.py` (add `--no-refresh` for the other f
   - **farm** = as he stands after farming to that minute (second-loop model): his Health, his items, walking from his last camp.
     The second loop only backs when a camp would kill him, so "farm" carries a lot of unspent vim (thin items).
     Before his first back (5:00, sometimes 6:00) he is taken straight from the first clear at the lane edge (instead of the gank).
+    So the early "farm" columns are really later takes: Salous's 5:00 and 6:00 farm cells are the SAME take, starting 6:14;
+    Desecrator's 6:00 farm cell starts at the fountain just after a recall.
   - **back** = he recalls first (8 s + 10 s shop), full Health, potions refilled, spends ALL his vim, walks from the fountain (389 m, ~35 s).
 - Items bought, in order: the guide's first back (Petrus Life + Might, Freia Hunger + Clarity), then the game's suggested core + offensive items
   (`data/suggested_builds.json`). Not the guide's tabbed builds: for the big picture all six use the same rule.
 - **Safe** = wins with at least 25% Health left (room for the enemy jungler showing up; knob `parasite_safe_hp_share`, my call).
-- Vim per minute of the take = his vim / (walk in + fight + walk out to the lane, 109 m).
+- Vim per minute of the take = his vim / (recall + shop on a back + walk in + any wait for 5:00 + fight + walk out to the lane, 109 m).
   Farm vim per minute = his jungle kills (+ Hunter bonus) per minute in the farm model around that minute (passive and wells left out on both sides).
 
 ## Solo-take table (fire refreshes = the game scripts' reading)
@@ -80,7 +84,7 @@ Cell = result, Health left share; "dies (P 30%)" = he dies with the Parasite at 
 | Viridian | dies (P 26%) | dies (P 26%) | dies (P 36%) | dies (P 33%) | win 20% | dies (P 12%) | dies (P 11%) |
 
 - The take starts later than the minute: the walk (farm ~10-30 s, back ~50 s), so the Parasite is usually 1-2 levels up on the clock minute.
-- Fights last 15-36 s. The fire peaks at 12-21 stacks. In the losses the fire is ~55-70% of the damage he takes (e.g. Basko 8:00 back: 530 physical, 1094 fire).
+- Fights last 10-36 s (10.4 s = Freia 5:00 farm). The fire peaks at 7-21 stacks. In the losses the fire is ~53-75% of the damage he takes (e.g. Basko 8:00 back: 530 physical, 1094 fire).
 - Wins and losses are not smooth by minute: his start Health and items jump (a back, a level), the Parasite gains 225 Health every 30 s.
 
 ## Earliest solo take, per shaper
@@ -104,13 +108,14 @@ Cell = take vim/min / farm vim/min at that minute; "-" = no win.
 | Shaper | 5:00 | 6:00 | 7:00 | 8:00 | 10:00 | 12:00 | 14:00 |
 |---|---|---|---|---|---|---|---|
 | Basko | - / 195 | - / 183 | - / 170 | - / 247 | - / 305 | - / 241 | - / 237 |
-| Petrus | - / 215 | - / 190 | 269 / 252 | 175 / 267 | 337 / 309 | 190 / 295 | 224 / 274 |
+| Petrus | - / 215 | - / 190 | 269 / 252 | 137 / 267 | 337 / 309 | 152 / 295 | 177 / 274 |
 | Salous | - / 209 | - / 189 | - / 195 | - / 258 | - / 248 | - / 283 | - / 288 |
-| Freia | - / 211 | 252 / 183 | 232 / 241 | 259 / 257 | 270 / 272 | 221 / 286 | 343 / 296 |
-| Desecrator | - / 195 | - / 189 | 278 / 182 | 159 / 259 | 270 / 315 | 177 / 269 | 203 / 252 |
-| Viridian | - / 204 | - / 181 | - / 174 | - / 241 | 192 / 287 | - / 274 | - / 251 |
+| Freia | - / 211 | 252 / 183 | 232 / 241 | 259 / 257 | 270 / 272 | 172 / 286 | 343 / 296 |
+| Desecrator | - / 195 | - / 189 | 278 / 182 | 128 / 259 | 270 / 315 | 144 / 269 | 164 / 252 |
+| Viridian | - / 204 | - / 181 | - / 174 | - / 241 | 151 / 287 | - / 274 | - / 251 |
 
-- **For the jungler alone a solo take pays about the same as farming** (160-340 vs 170-315 vim/min); taken straight from the farm it is a bit better, after a back a bit worse (the 35 s walk from the fountain).
+- (Review fix, 2026-12-22: a "back" take now also pays for its 18 s recall + shop, and any wait for 5:00 counts. Only the back-only cells dropped; who wins is unchanged.)
+- **For the jungler alone a solo take pays about the same as farming, or worse** (130-345 vs 170-315 vim/min): taken straight from the farm it is a bit better; after a back clearly worse (recall + shop + the 35 s walk from the fountain).
 - **For the team it is 5x**: 750-1225 vim to the team per take (+300-585 XP to him). One take = about 1-1.5 minutes of the whole team's passive + Spirit Well income (5 x 154/min).
 - The camps don't run away while he is at the centre (they wait to be taken), so the farm he "loses" is less than the table says.
 - Not counted: walking home after a low-Health win (a back costs ~1 min of farm), the risk of the enemy jungler, the 5:00 it is down after.
@@ -118,9 +123,9 @@ Cell = take vim/min / farm vim/min at that minute; "-" = no win.
 
 ## UNSURE list
 - **Fire refresh**: the script says refresh (ResetDuration). It is the biggest lever by far: "no refresh" turns every "dies" above into a safe win. Worth one real look (below).
-- **Hunter on the Parasite**: assumed yes (all Hunter bonuses check `IsCreep`; whether the Parasite counts is not in the scripts). Off = 10% less damage to it.
+- ~~Hunter on the Parasite~~ and ~~Mortal Strike on regen~~: settled by the review from the fan server's code (see above).
 - **Level after a respawn**: not modelled (a take only uses the first spawn's clock level). Wiki: half level; fan server: by match time.
-- **Mortal Strike**: assumed to cut ALL his healing (potions, regen, Lifedrain, Rage heal). The script says HealingReduction; whether the game's regen counts as healing: not certain.
+- Potions refill for free on a back (same rule as the second loop; small).
 - **Wind-up**: its 0.15 s hit delay is not modelled (creatures have none either); its first swing comes like a camp's (knob `creature_first_swing_s`).
 - **Items at a minute** (my set-up): the second loop's buys (it only backs when forced) and "spend it all on a back" are the two ends; a real player is in between.
 - **"Safe" = 25% Health left**: my call.

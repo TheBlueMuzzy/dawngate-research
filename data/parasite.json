@@ -15,7 +15,9 @@
 
   "aggro_range_m": 27.0,
   "tether_range_m": 27.1,
-  "aggro_source": "NPC aggroRange 27, tetherRange 27.1; map_vim section 3: it attacks anyone within 27 m (unlike camps). Data only for step (e); no path modelling yet.",
+  "aggro_source": "NPC aggroRange 27, tetherRange 27.1 (2014 data; map_vim section 3). Data only for step (e); no path modelling yet.",
+  "aggro_on_sight": false,
+  "aggro_on_sight_source": "The fan server Muzzy plays on turns aggro-on-sight OFF: .scratch/ods/repo/gms/engine/experiment.cpp:1045 objective_aggro_on_sight defaults to 0 ('D14: the parasite fights only its attackers'), applied in engine/agents.cpp:1425; his host files dgsim_agents_parasite.lua:5-6 and dgsim_paramap.lua:9 agree. So on his server it does NOT attack passers-by; the 27 m matters only if the host turns that option on (review sim2d-review, 2026-12-22).",
 
   "levels": {
     "first_level_up_s": [330, 930, 1530],
@@ -66,7 +68,7 @@
   "mortal_strike": {
     "heal_cut": 0.5,
     "while": "the jungler carries fire stacks",
-    "source": "DIS_fire Activate: RequestModifier modifier_StatusEffect_MortalStrike on the target, MarkForDelete when the fire ends; DIS_ms reductionValue 0.5 on HealingReduction. map_vim said 'not found in the scripts': it IS there, inside the fire debuff. Knob parasite_mortal_strike."
+    "source": "DIS_fire Activate: RequestModifier modifier_StatusEffect_MortalStrike on the target, MarkForDelete when the fire ends; DIS_ms reductionValue 0.5 on HealingReduction. map_vim said 'not found in the scripts': it IS there, inside the fire debuff. It cuts regen and lifesteal too: fan server gms/core/damage/regen.h:9,25 (regen x (1 - HealingReduction)), pipeline.h:290 ('Mortal Strike reduces lifesteal too'). Knob parasite_mortal_strike."
   },
 
   "reward": {
@@ -79,7 +81,7 @@
 
   "hunter": {
     "applies": true,
-    "source": "DIS_hunter: the +10% damage, the 2.5% max-Health heal on a kill and the bonus-vim roll all check nGameObject.IsCreep(target). Whether IsCreep is true for the Parasite (mNPCType 'objective major') is not in the scripts. Assumed yes (it is a neutral non-minion NPC, like the camps). Knob parasite_hunter. UNSURE."
+    "source": "DIS_hunter: the +10% damage, the 2.5% max-Health heal on a kill and the bonus-vim roll all check nGameObject.IsCreep(target). The fan server settles it: gms/core/stats/gold.h:70 IsCreep is true for NPC types 3, 6, 7, 8 ('the buff creatures, the parasite'); economy_rules.h:17 'The parasite (objective major 8)'. So Hunter applies. Knob parasite_hunter."
   },
 
   "walk_m_to_parasite": {
