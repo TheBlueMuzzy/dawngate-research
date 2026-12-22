@@ -45,7 +45,7 @@ RAGE_MAX = F["resource"]["pool_level1"]           # 100
 RAGE_SPLIT = 50                                    # "less than 50" / "more than 50"
 RAGE_PER_ATTACK = 5
 RECAST_COST = 50                                   # "for 50 Rage"
-FURY_HASTE_BASE, FURY_HASTE_PER_LEVEL = 5.3, 0.3
+FURY_HASTE_BASE, FURY_HASTE_PER_LEVEL = 5.0, 0.32   # game files: 5 + 0.32 x level
 FURY_MAX = 6
 FURY_S = 3.0
 
@@ -79,6 +79,13 @@ R_FEAR_S = 1.5
 R_DURATION = 8.0
 R_RADIUS = ABIL["R"]["range_units"][0]             # 340
 R_CD = ABIL["R"]["cooldown_seconds"]               # 80/70/60
+
+
+def recast_window(slot):
+    """Seconds the 50-Rage recast stays open (knob, per ability; a plain
+    number = the same for all)."""
+    w = KNOBS["freia_recast_window_s"]
+    return w[slot] if isinstance(w, dict) else w
 
 
 def cd_value(cd_list, rank):

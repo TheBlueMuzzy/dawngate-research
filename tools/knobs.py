@@ -327,35 +327,36 @@ KNOBS = {
 
     # ------------------------------------------------------------ Freia
     # (tools/freia.py, sim.FreiaEngine) Picked with setup["shaper"] = "freia".
-    # Rage at the start of the game (0:00). Assumed 0 (Muzzy's brief); any
-    # engine made later (gank, duel) starts at 50, where Rage settles out of
-    # combat (fills up to 50, drains down to 50).
-    "freia_rage_start": 0.0,
-    # "Gradually generates Rage when she has less than 50": the rate is not
-    # in the data. MEASURED by Muzzy in game (2026-12-20): "it's like 1 per
-    # second" (was assumed 5).
-    "freia_rage_regen_per_s": 1.0,
-    # "Loses it gradually if she has more than 50 while out of combat": rate
-    # not in the data. Assumed the same 5 a second.
-    "freia_rage_decay_per_s": 5.0,
-    # How long after a first cast the 50-Rage recast can be used. Not in
-    # the data. Assumed 4 s (the usual recast window of this kind).
-    "freia_recast_window_s": 4.0,
+    # Rage at the start of the game (0:00). GAME FILES (2026-12-22):
+    # modifier_Survivor_PassiveIcon's Activate sets 50 (was assumed 0). Any
+    # engine made later (gank, duel) starts at 50 too.
+    "freia_rage_start": 50.0,
+    # "Gradually generates Rage when she has less than 50". GAME FILES
+    # (2026-12-22): +0.5 every 0.3 s up to 50, in or out of combat = 1.67/s
+    # (Muzzy's rough in-game read 2026-12-20 was "like 1 per second").
+    "freia_rage_regen_per_s": 0.5 / 0.3,
+    # "Loses it gradually if she has more than 50 while out of combat".
+    # GAME FILES (2026-12-22): -0.5 every 0.3 s out of combat = 1.67/s.
+    "freia_rage_decay_per_s": 0.5 / 0.3,
+    # How long after a first cast the 50-Rage recast can be used, per
+    # ability. GAME FILES (2026-12-22): reactivationTime Q 3, W 4, E 3.
+    "freia_recast_window_s": {"Q": 3.0, "W": 4.0, "E": 3.0},
     # Does the cooldown count from the first cast (True) or from the recast /
-    # the window's end (False)? Not in the data. Assumed from the first cast.
-    "freia_cd_from_first_cast": True,
+    # the window's end (False)? GAME FILES (2026-12-22): False, Q/W/E pay
+    # their cooldown in Deactivate (after the recast or the window's end).
+    "freia_cd_from_first_cast": False,
     # Which recast gets the Rage first when several are open. Assumed "QWE":
     # Q's recast is her biggest single hit (the bleed's rest + extra).
     "freia_recast_priority": "QWE",
-    # Gouge (Q) bleed: ticks this far apart (0.5 s -> 6 ticks of 1/6).
-    # Not in the data. Assumed 0.5 s, like Petrus's spin ticks.
-    "freia_q_tick_s": 0.5,
+    # Gouge (Q) bleed: ticks this far apart. GAME FILES (2026-12-22): 3
+    # ticks of tickDamage (the recast counts whole seconds left) = 1 s.
+    "freia_q_tick_s": 1.0,
     # Gouge's range: the data says only "Melee". Assumed 170, the same as
     # Crippling Blow's "Melee Range (170)".
     "freia_q_range": 170,
-    # Crippling Blow recast on the Crippled target: the text names only the
-    # stun. Assumed no second hit of damage (False).
-    "freia_e_recast_damage": False,
+    # Crippling Blow recast on the Crippled target. GAME FILES (2026-12-22):
+    # the recast hits again for the same damage, plus the 1 s stun (True).
+    "freia_e_recast_damage": True,
     # Blinding Speed recast "dashing and attacking again": assumed the same
     # area hit as the first cast and the same 600 reach.
     "freia_w_recast_range": 600,
@@ -363,9 +364,9 @@ KNOBS = {
     # does each stack keep its own 3 s (False)? Not in the data. Assumed True
     # (the usual way stacking buffs work).
     "freia_fury_refresh_all": True,
-    # "5.3 (+0.3 per level)": assumed 5.3 at level 1 (True). False = 5.6 at
-    # level 1.
-    "freia_fury_base_at_level1": True,
+    # Mounting Fury Haste per stack. GAME FILES (2026-12-22): 5 + 0.32 x
+    # level (False = counted from level 0 with freia.py's 5 / 0.32).
+    "freia_fury_base_at_level1": False,
     # Wrath (R) bonus "up to ... depending on the target's missing Health":
     # assumed a straight line, full bonus at this missing share (1.0 = only
     # at 0 Health; 0.5 would give the full bonus at half Health).

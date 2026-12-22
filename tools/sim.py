@@ -1560,6 +1560,13 @@ class FreiaEngine(Engine):
         if KNOBS["freia_fury_refresh_all"]:
             live = [t + fr.FURY_S] * len(live)
         self.fury = live[-fr.FURY_MAX:]                  # the oldest drop off past 6
+        self.hold_fury_in_wrath()
+
+    def hold_fury_in_wrath(self):
+        """Game files: while Wrath (R) lasts the stacks don't run out; they
+        get their 3 s back when it ends."""
+        if self.wrath_until > self.t:
+            self.fury = [max(e, self.wrath_until + fr.FURY_S) for e in self.fury if e > self.t]
 
     def basic_attack(self, tgt, st):
         bonus = 0.0
@@ -1596,7 +1603,7 @@ class FreiaEngine(Engine):
         """Start a first cast: cooldown and the recast window."""
         self.used_ability(slot, st)
         cd = fr.ability_cooldown(fr.cd_value(cd_list, self.ranks[slot]), st)
-        window = KNOBS["freia_recast_window_s"]
+        window = fr.recast_window(slot)
         if KNOBS["freia_cd_from_first_cast"]:
             self.ready[slot] = self.t + cd
         else:
@@ -1685,6 +1692,7 @@ class FreiaEngine(Engine):
         self.used_ability("R", st)
         self.ready["R"] = self.t + fr.ability_cooldown(fr.cd_value(fr.R_CD, r), st)
         self.wrath_until = self.t + fr.R_DURATION
+        self.hold_fury_in_wrath()
         for e in self.alive_enemies():
             if self.in_reach(e, fr.R_RADIUS):
                 # feared: no swings (a feared runner still runs, so no stun)

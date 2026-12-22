@@ -61,7 +61,8 @@ def test_factory_picks_freia_with_her_stats():
 
 def test_rage_start_regen_attack_and_decay():
     eng = sim.make_engine(setup())
-    assert eng.rage == 0                               # 0:00
+    assert eng.rage == 50                              # 0:00 (game files: the passive sets 50)
+    eng.rage = 0
     eng.wait(10.0)
     assert abs(eng.rage - 10.0 * KNOBS["freia_rage_regen_per_s"]) < 1e-6   # fills at the knob's rate
     eng.wait(60.0)
@@ -90,7 +91,8 @@ def test_recast_needs_50_rage_and_the_window():
     assert not eng.recast_open("Q")                    # 40 Rage: no
     eng.rage = 50
     assert eng.recast_open("Q")
-    eng.t += KNOBS["freia_recast_window_s"] + 0.01
+    assert fr.recast_window("Q") == 3.0                # game files: Q 3, W 4, E 3
+    eng.t += fr.recast_window("Q") + 0.01
     assert not eng.recast_open("Q")                    # window over
     # the AI spends it when both hold
     eng2 = sim.make_engine(setup(order="QWEQQ"), level=1)
@@ -132,7 +134,7 @@ def test_q_recast_is_rest_of_bleed_plus_extra():
     eng.rage = 0                                       # no recast yet
     only(eng, "Q")
     eng.tick = lambda dt, st: None                     # keep Rage at 0
-    run(eng, 1.2)                                      # cast at 0, ticks at 0.5 and 1.0
+    run(eng, 2.2)                                      # cast at 0, ticks at 1.0 and 2.0 (game files: 1 s)
     assert eng.casts["Q"] == 1
     n = round(fr.Q_BLEED_S / KNOBS["freia_q_tick_s"])
     per = fr.Q_BLEED[0] / n                            # Armor 0, no Power, shaper: no Hunter bonus
@@ -158,7 +160,7 @@ def test_fury_caps_at_6_and_expires_after_3s():
         eng.basic_attack(c, eng.stats())
     assert eng.fury_stacks() == fr.FURY_MAX
     per = fr.fury_haste_per_stack(1)
-    assert abs(per - 5.3) < 1e-9
+    assert abs(per - 5.32) < 1e-9                      # game files: 5 + 0.32 x level
     assert abs(eng.stats().haste - (base + 6 * per)) < 1e-9
     eng.t += fr.FURY_S - 0.01
     assert eng.fury_stacks() == 6
@@ -183,6 +185,38 @@ def test_wrath_doubles_fury_haste():
     eng.t += 1.0
     eng.wrath_until = eng.t - 0.01                     # ...Wrath just ended
     assert abs((eng.stats().haste - base) - 2 * one) < 1e-9   # 4 stacks x single
+
+
+def test_fury_does_not_run_out_during_wrath():
+    """Game files: while R lasts the stacks don't expire; 3 s after it ends."""
+    eng = sim.make_engine(setup(), level=6)
+    s = shaper()
+    eng.enemies = [s]
+    eng.basic_attack(s, eng.stats())                   # 2 stacks
+    eng.cast_R(s, eng.stats())
+    eng.t += fr.R_DURATION - 0.5
+    assert eng.fury_stacks() == 2                      # long past the usual 3 s
+    eng.t += 0.5 + fr.FURY_S - 0.01
+    assert eng.fury_stacks() == 2
+    eng.t += 0.02
+    assert eng.fury_stacks() == 0
+
+
+def test_cooldown_starts_after_the_recast_or_window():
+    """Game files: Q/W/E pay their cooldown when the recast is used or the
+    window ends, not at the first cast."""
+    eng = sim.make_engine(setup(order="QWEQQ"), level=1)
+    c = creature()
+    eng.enemies = [c]
+    eng.rage = 0
+    st = eng.stats()
+    cd = fr.ability_cooldown(fr.cd_value(fr.Q_CD, 1), st)
+    eng.cast_Q1(c, st)
+    assert abs(eng.ready["Q"] - (eng.t + fr.recast_window("Q") + cd)) < 1e-9
+    eng.t += 1.0
+    eng.rage = 50
+    eng.cast_Q2(eng.stats())
+    assert abs(eng.ready["Q"] - (eng.t + cd)) < 1e-9
 
 
 def test_wrath_bonus_scales_with_missing_health():
@@ -220,10 +254,11 @@ def test_e_slows_and_recast_stuns():
     assert tgt.slow_pct == fr.E_SLOW and tgt.slow_until == eng.t + fr.E_SLOW_S
     eng.rage = 50
     assert eng.recast_open("E")
+    first = tgt.max_hp - tgt.hp
     hp = tgt.hp
     eng.cast_E2(eng.stats())
     assert tgt.stunned_until == eng.t + fr.E_STUN
-    assert tgt.hp == hp                                # the stun alone (knob)
+    assert abs((hp - tgt.hp) - first) < 1e-6           # game files: the recast hits again
 
 
 def test_on_hit_items_on_her_basic_attacks():
