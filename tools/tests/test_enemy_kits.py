@@ -1,0 +1,212 @@
+"""
+Sim 2.0 step (e1) tests: enemy shapers with their real kits
+(tools/enemy_kits.py). Run from the repo folder:
+    python -m pytest tools/tests -q
+
+  - kit numbers match the data files (spot checks)
+  - a stun on our jungler stops his actions for its length; a root stops
+    only his moving; a silence holds his abilities but not his basics
+  - a dash moves the enemy out of his abilities' range
+  - the default enemy (None) gives the old numbers (gank + duel)
+  - the hold-to-bait knob runs both ways; it changes nothing against an
+    enemy without a dash
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = os.path.dirname(HERE)
+sys.path.insert(0, TOOLS)
+
+import basko as bk  # noqa: E402
+import enemy_kits as ek  # noqa: E402
+import late_game as lg  # noqa: E402
+import search2  # noqa: E402
+import sim  # noqa: E402
+from knobs import KNOBS  # noqa: E402
+
+DATA = os.path.join(os.path.dirname(TOOLS), "data")
+
+
+def _raw(name):
+    rows = []
+    for fn in ("shapers_A-K.json", "shapers_L-Z.json"):
+        with open(os.path.join(DATA, fn), encoding="utf-8") as fh:
+            rows += json.load(fh)
+    return next(r for r in rows if r["name"] == name)
+
+
+def _fight(level=3, enemy="Vex", gap=100.0, mode="gank"):
+    eng = sim.make_engine(search2.shaper_setup("basko"), level=level)
+    eng.flasks_pending = []
+    tgt = ek.make_enemy(enemy, level)
+    tgt.immortal = True
+    eng.enemies = [tgt]
+    eng.in_combat = True
+    eng.gap = gap
+    eng._last_max_hp = eng.stats().max_hp
+    return eng, tgt, ek.Fight(eng, tgt, mode)
+
+
+# ------------------------------------------------------------ kit numbers
+def test_vex_numbers_from_data():
+    raw = _raw("Vex")
+    q = next(a for a in raw["abilities"] if a["slot"] == "Q")["ranks"]
+    assert ek.VEX["Q_DMG"] == q["physical_damage"] == [60, 95, 130, 165, 200]
+    assert ek.VEX["Q_CD"] == [12, 11, 10, 9, 8]
+    assert ek.VEX["E_SLOW"] == [0.30, 0.35, 0.40, 0.45, 0.50]
+    assert ek.VEX["W_PCT"][0] == 0.03 and ek.VEX["W_PCT"][4] == 0.05
+    b = ek.base_stats("Vex")
+    assert b["hp"] == (raw["base_stats"]["Health"]["base"], raw["base_stats"]["Health"]["per_level"]) == (520, 77)
+    assert b["move"] == 370 and b["range"] == 550 and b["interval"] == 1.4
+
+
+def test_amarynth_numbers_from_data_and_scripts():
+    raw = _raw("Amarynth")
+    e = next(a for a in raw["abilities"] if a["name"] == "Tidal Prison")
+    assert ek.AMA["E_SLOW"] == [v / 100 for v in e["rank_values"][0]["values"]] == [0.35, 0.40, 0.45, 0.50, 0.55]
+    assert ek.AMA["E_CD"] == [13, 12, 11, 10, 9]
+    assert ek.AMA["W_DASH"] == 15.0 * 34          # E_Charge chargeDistance 15 m
+    assert ek.AMA["R_DMG"] == [200, 325, 450]
+    assert ek.AMA["R_KNOCKUP"] == 0.75
+    assert round(ek.AMA["Q_RANGE"]) == 625
+
+
+def test_zeri_and_freia_numbers():
+    raw = _raw("Zeri")
+    e = next(a for a in raw["abilities"] if a["slot"] == "E")["ranks"]
+    assert ek.ZERI["E_DMG"] == e["magic_damage"] == [55, 100, 145, 190, 235]
+    assert round(ek.ZERI["E_RANGE"]) == 600 and ek.ZERI["E_CD"] == [10]
+    assert ek.ZERI["R_HP"] == [300, 400, 500]
+    z = ek.make_enemy("Zeri", 3)                 # W at level 3: +8 Power
+    assert z.ability_power == 8
+    assert ek.FRE["W_DASH"] == 600 and ek.FRE["E_STUN"] == 1.0 and ek.FRE["R_FEAR"] == 1.5
+
+
+def test_enemy_ranks_follow_the_knob_order():
+    v = ek.make_enemy("Vex", 3)
+    assert v.ranks == {"Q": 1, "W": 1, "E": 1, "R": 0}
+    v6 = ek.make_enemy("Vex", 6)
+    assert v6.ranks["R"] == 1 and v6.ranks["Q"] == 3
+
+
+# ------------------------------------------------------------ CC on the jungler
+def test_stun_stops_his_actions_for_its_length():
+    eng, tgt, f = _fight(gap=100.0)
+    f.stun(1.0)
+    t0 = eng.t
+    while eng.t < t0 + 0.95:
+        eng.step(KNOBS["dt"])
+    assert eng.dmg_dealt == 0.0                   # nothing while stunned
+    assert f.move_mult() == 0.0 or eng.t >= f.stun_until
+    while eng.t < t0 + 3.0:
+        eng.step(KNOBS["dt"])
+    assert eng.dmg_dealt > 0.0                    # acts again after
+
+
+def test_root_stops_moving_not_casting():
+    eng, tgt, f = _fight(gap=100.0)
+    f.root(1.0)
+    assert f.move_mult() == 0.0
+    t0 = eng.t
+    while eng.t < t0 + 0.9:
+        eng.step(KNOBS["dt"])
+    assert eng.dmg_dealt > 0.0
+
+
+def test_silence_holds_abilities_not_basics():
+    eng, tgt, f = _fight(gap=100.0)
+    f.silence(1.0)
+    assert all(v >= eng.t + 1.0 - 1e-9 for v in eng.ready.values())
+    t0 = eng.t
+    while eng.t < t0 + 0.9:
+        eng.step(KNOBS["dt"])
+    assert sum(eng.casts.values()) == 0           # no Q/W/E/R
+    assert eng.dmg_dealt > 0.0                    # but basic attacks
+
+
+def test_slow_and_zone_cut_his_speed():
+    eng, tgt, f = _fight(gap=300.0)
+    f.slow(0.4, 2.0)
+    assert abs(f.move_mult() - 0.6) < 1e-9
+    f.zone(100.0, 3.0, slow=0.5)
+    assert abs(f.move_mult() - 0.3) < 1e-9
+
+
+# ------------------------------------------------------------ dash
+def test_dash_moves_the_enemy_out_of_range():
+    eng, tgt, f = _fight(enemy="Amarynth", gap=200.0)
+    t = eng.t
+    tgt.next_swing = t
+    assert tgt.dash_ready(t)
+    assert tgt.act(f) == "dash"
+    assert tgt.dash_used_at == t
+    moved = tgt.run_speed(t) * (tgt.dash_until - t)
+    assert abs(moved - ek.AMA["W_DASH"]) < 1e-6
+    assert 200.0 + moved > bk.W_RANGE             # Basko's W (500) can't reach now
+
+
+def test_gank_vs_a_dasher_uses_the_dash():
+    s = search2.shaper_setup("freia")
+    r = ek.gank_result(s, "Amarynth", 3)
+    assert r["dash_used_at"] is not None
+    assert r["outcome"] in ("kill", "safe", "time", "died")
+
+
+def test_enemy_cc_reaches_the_jungler_in_a_gank():
+    s = search2.shaper_setup("basko")
+    r = ek.gank_result(s, "Desecrator", 3)
+    kinds = {c[1] for c in r["cc_on_jungler"]}
+    assert "knock-up" in kinds and "root" in kinds
+
+
+# ------------------------------------------------------------ old results kept
+def test_default_enemy_leaves_old_gank_and_duel():
+    s = search2.shaper_setup("basko")
+    for lv in (3, 6):
+        assert sim.best_gank(s, lv) == sim.best_gank(s, lv, enemy=None)
+    chk = dict(KNOBS["core_phase"], dmg_mult=1.3)
+    dt = KNOBS["dt"]
+    a = lg.duel(s, chk, dt)
+    b = lg.duel(s, chk, dt, enemy=None)
+    KNOBS["dt"] = dt
+    assert a == b
+    assert sim.make_target(3).name == "Average shaper"
+
+
+def test_named_enemy_is_a_different_fight():
+    s = search2.shaper_setup("basko")
+    old = sim.best_gank(s, 3)
+    new = sim.best_gank(s, 3, enemy="Vex")
+    assert new["enemy"] == "Vex" and new["lost_pct"] != old["lost_pct"]
+    d = lg.run_duel(s, dict(KNOBS["core_phase"]), enemy="Zeri")
+    assert d["enemy"] == "Zeri" and d["enemy_dealt"] > 0
+
+
+def test_kit_enemy_is_never_swung_by_the_engine():
+    """The engine swings aggro enemies with attack > 0 on its own clock;
+    the kit swings itself, so its attack stays 0 outside swing()."""
+    for n in ek.ENEMY_NAMES:
+        e = ek.make_enemy(n, 4)
+        assert e.attack == 0.0 and e.aggro and e.basic_ad > 0
+
+
+# ------------------------------------------------------------ hold to bait
+def test_hold_knob_runs_both_ways():
+    s = search2.shaper_setup("basko")
+    for n in ek.ENEMY_NAMES:
+        off = ek.gank_result(s, n, 4, hold=False)
+        on = ek.gank_result(s, n, 4, hold=True)
+        assert off["hold"] is False
+        if ek.KITS[n].HAS_DASH:
+            assert on["hold"] is True and on["hold_slot"] == "W"
+        else:                                     # nothing to bait: the same gank
+            assert on["hold"] is False
+            assert on["net"] == off["net"] and on["hp_end"] == off["hp_end"]
+
+
+def test_hold_knob_default_off():
+    assert KNOBS["gank_hold_bait"] is False
+    s = search2.shaper_setup("petrus")
+    assert ek.run_kit_gank(s, 4, "Amarynth")["hold"] is False
