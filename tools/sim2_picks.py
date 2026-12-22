@@ -287,6 +287,11 @@ def run_goal(key, goal, vv_all, save_vv=None):
     fin = [tuple(r["order"]) for r in legal_sorted[:KNOBS["sim2_finalists"]]]
     if live_t and live_t not in fin:
         fin.append(live_t)
+    # goal "compare": builds always put on the grid (e.g. an earlier pick)
+    cmp_new = [tuple(o) for o in goal.get("compare", []) if tuple(o) not in by]
+    for r in (s2.judge_builds(goal, setup, curves, cmp_new, goal_key=key) if cmp_new else []):
+        by[tuple(r["order"])] = r
+    fin += [tuple(o) for o in goal.get("compare", []) if tuple(o) not in fin]
     pool = s2.goal_pool(goal)
     n_alts = 0
 

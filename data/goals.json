@@ -12,7 +12,7 @@
     "  reach    - how much sooner it reaches a fight (the walk from the last camp to the lane brush: move speed, Haste's move speed, Outrider, grass)",
     "judge_why: one line per weight. study: items to test with vs without on the whole grid (Glory is always studied when the goal may use it).",
     "knobs: knob values for this goal's run only (tools/knobs.py), e.g. weave_modes = the ways of weaving basic attacks into the combo the judges try (best kept per judge).",
-    "stage2_by_set: judge EVERY legal item set in stage 2 (its best stage-1 order), then the best refine_sets sets in their next refine_orders orders (for goals stage 1 predicts poorly).",
+    "stage2_by_set: judge EVERY legal item set in stage 2 (its best stage-1 order), then the best refine_sets sets in their next refine_orders orders (for goals stage 1 predicts poorly). compare: builds always put on the robustness grid (earlier picks).",
     "Muzzy 2026-12-22: judge the WHOLE item, never one number (move speed gets you to the fight and gets the kill).",
     "A build is judged after every legendary buy, at the time the vim curve says it is bought."
   ],
@@ -80,6 +80,9 @@
       "study": ["Conquest"],
       "knobs": {"weave_modes": ["off", "aftermath", "always"]},
       "stage2_by_set": {"refine_sets": 30, "refine_orders": 12},
+      "compare": [["Destruction", "Judgement", "Rage", "Potency", "Divinity", "Hostility"],
+                  ["Destruction", "Judgement", "Rage", "Potency", "Divinity", "Wisdom"],
+                  ["Destruction", "Judgement", "Rage", "Conquest", "Potency", "Divinity"]],
       "notes": [
         "Muzzy 2026-12-21: 'high dmg output on hit with my Q and items that reduce their resistances so the hit is stronger'; Potency 'is more for nuke build'.",
         "No Decay: 'it takes 3 seconds for the dmg to come through'. No Glory: 'glory is literally a slow burn'. Judgement stays: 'yes. fits my 2'.",
