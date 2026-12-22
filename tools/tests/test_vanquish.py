@@ -32,7 +32,8 @@ def test_vanquish_cooldown():
     camp = sim.camps_for(dict(SETUP))[0]["camp"]["creatures"][0]
     e1 = [sim.make_creature(camp["creature_id"], 0.0)]
     first = eng.vanquish(e1)
-    assert abs(first - min(e1[0].max_hp, 330.0)) < 1e-6 or not e1[0].alive
+    # 330 at level 1, +10% Hunter bonus vs creatures = 363 (the game's log, match 4)
+    assert abs(first - min(e1[0].max_hp, 363.0)) < 1e-6 or not e1[0].alive
     e2 = [sim.make_creature(camp["creature_id"], 0.0)]
     eng.t = 74.0
     assert eng.vanquish(e2) == 0.0

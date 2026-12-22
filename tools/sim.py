@@ -781,7 +781,10 @@ class Engine:
         if not alive:
             return 0.0
         tgt = max(alive, key=lambda e: e.hp)
-        dmg = min(tgt.hp, KNOBS["vanquish_base"] + KNOBS["vanquish_per_level"] * self.level)
+        # the Hunter bonus (+10% vs creatures) applies to Vanquish too: Muzzy's match 4 log (2026-12-21)
+        # shows "base 330.00 ... outgoing 363.00" on the first buff at level 1
+        raw = KNOBS["vanquish_base"] + KNOBS["vanquish_per_level"] * self.level
+        dmg = min(tgt.hp, raw * (1.0 if tgt.is_shaper else HUNTER_DMG))
         tgt.hp -= dmg
         if not tgt.aggro:
             tgt.aggro = True
