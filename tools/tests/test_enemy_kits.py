@@ -402,3 +402,17 @@ def test_gank_result_has_the_same_keys_for_every_enemy():
         assert old["cc_on_jungler"] == [] and old["enemy_casts"] == [] and old["enemy_dealt"] == 0.0
         for n in ek.ENEMY_NAMES:
             assert set(ek.gank_result(s, n, lv)) == keys
+
+
+def test_gank_result_follows_the_hold_knob():
+    """Fix 8: gank_result's default hold reads knob gank_hold_bait, as
+    sim.best_gank(enemy=...) does."""
+    s = search2.shaper_setup("basko")
+    assert ek.gank_result(s, "Freia", 4)["hold"] is False
+    KNOBS["gank_hold_bait"] = True
+    try:
+        assert ek.gank_result(s, "Freia", 4)["hold"] is True
+        assert ek.gank_result(s, "Freia", 4)["hold"] == sim.best_gank(s, 4, enemy="Freia")["run"]["hold"]
+        assert ek.gank_result(s, "Freia", 4, hold=False)["hold"] is False
+    finally:
+        KNOBS["gank_hold_bait"] = False

@@ -37,7 +37,7 @@ cooldown (a dash that deals damage is used for its damage) and basics on
 every swing.
 
 Entry points:
-  gank_result(setup, enemy_name, level, hold=False) -> dict (for step e2)
+  gank_result(setup, enemy_name, level, hold=None, start_health=None) -> dict (for step e2)
   run_kit_gank / best_gank_vs (called by sim.run_gank / sim.best_gank)
   run_kit_duel (called by late_game.run_duel)
   python tools/enemy_kits.py --table   (the gank table, hold off vs on)
@@ -1049,12 +1049,14 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
             "run_units": f.run}
 
 
-def gank_result(setup, enemy_name, level, hold=False, approach=None, start_health=None):
+def gank_result(setup, enemy_name, level, hold=None, approach=None, start_health=None):
     """THE call for step (e2): one gank vs `enemy_name` at `level`, the
     better R timing kept at level 6+ (as sim.best_gank). Returns the
     run_kit_gank dict plus "policy". enemy_name None = the old average
     shaper (sim.run_gank over the roster speeds is NOT used here: one run
     at the roster's average speed).
+    hold: None = knob gank_hold_bait (as sim.best_gank); True / False
+    forces it.
     start_health: None = full Health; a share of his max (0.4 = 40%,
     capped at 1) = he starts the gank that low. `setup` is not changed."""
     ap = approach or sim.gank_approach(setup, level)
