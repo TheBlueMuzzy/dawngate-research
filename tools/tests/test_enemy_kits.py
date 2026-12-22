@@ -389,3 +389,16 @@ def test_outcome_never_safe_when_he_died():
         r = ek.gank_result(search2.shaper_setup("basko"), enemy, 4, start_health=0.03)
         assert r["died"] is True and r["outcome"] == "died", enemy
         assert r["net"] < -KNOBS["gank_death_penalty"]
+
+
+def test_gank_result_has_the_same_keys_for_every_enemy():
+    """Fix 7: enemy None returns every key a named enemy does (empty / 0
+    where the old target does nothing), so r["cc_on_jungler"] never fails."""
+    s = search2.shaper_setup("basko")
+    for lv in (3, 6):
+        keys = set(ek.gank_result(s, "Vex", lv))
+        old = ek.gank_result(s, None, lv)
+        assert set(old) == keys
+        assert old["cc_on_jungler"] == [] and old["enemy_casts"] == [] and old["enemy_dealt"] == 0.0
+        for n in ek.ENEMY_NAMES:
+            assert set(ek.gank_result(s, n, lv)) == keys

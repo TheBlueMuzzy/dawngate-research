@@ -1079,7 +1079,9 @@ def gank_result(setup, enemy_name, level, hold=False, approach=None, start_healt
     if enemy_name is None:
         out.update(enemy="Average shaper", hp_end=max(0.0, start - r["lost_pct"]),
                    ttk=r["chase_s"] if r["killed"] else None,
-                   dash_used_at=None, hold=False)
+                   dash_used_at=None, hold=False, hold_slot=None, hold_released_at=None,
+                   # the old target never hits back, casts or crowd-controls
+                   enemy_dealt=0.0, enemy_casts=[], cc_on_jungler=[])
     return out
 
 
