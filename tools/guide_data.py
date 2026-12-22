@@ -158,7 +158,7 @@ _tabs = [
     {"id": "armor", "name": "Armor Bruiser", "first_back": _INV(_PT["tabs"]["armor"]["first_back"]),
      # Sim 2.0 pick with weaving (Muzzy 2026-12-22 "1. sims"; results/sim2_picks.md: +0.096, top share 100%;
      # his earlier Decay > Ambition > Justice > Faith > Adamance > Defiance ties at +0.085 / 88%). Alt sells:
-     # .scratch/dawngate-weave/alt_sells.py (60% magic game; Stability's anti-stun passive is not in the sim).
+     # tools/alt_sells.py (results/alt_sells.json) (60% magic game; Stability's anti-stun passive is not in the sim).
      "full": ["Decay", "Vengeance", "Ambition", "Subjugation", "Adamance", "Defiance"],
      "defence": _alt({"Faith": "Defiance", "Stability": "Defiance"}),
      "note": "Armor bruiser: Decay, then Vengeance (Health, Armor, and basic attacks that burn), then Ambition "
@@ -190,7 +190,7 @@ _tabs = [
      # Conquest 4th (Muzzy 2026-12-23 "2. yes"; ground-truth sim: level-11 kill 2.85 s vs 3.88 s with
      # Conquest 3rd, level 16 the same 2.83 s, results/ground_truth_rerun.md "Burst H").
      # Burst check pick (notes/sim2/BURST_CHECK.md: +0.987, top share 78%; Muzzy 2026-12-22 "1. sims").
-     # Alt sells: .scratch/dawngate-weave/alt_sells.py (Faith sells Divinity; Stability sells Conquest on stats
+     # Alt sells: tools/alt_sells.py (results/alt_sells.json) (Faith sells Divinity; Stability sells Conquest on stats
      # only, its anti-stun passive is not in the sim).
      "full": ["Destruction", "Judgement", "Rage", "Potency", "Conquest", "Divinity"],
      "defence": _alt({"Faith": "Divinity", "Stability": "Conquest"}),
