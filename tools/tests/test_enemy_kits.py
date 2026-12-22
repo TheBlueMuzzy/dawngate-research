@@ -106,12 +106,15 @@ def test_stun_stops_his_actions_for_its_length():
 
 
 def test_root_stops_moving_not_casting():
+    """Rooted next to the target he still casts (not only basic attacks);
+    the gap-closer side is test_enemy_root_stops_his_dashes_and_leaps."""
     eng, tgt, f = _fight(gap=100.0)
     f.root(1.0)
     assert f.move_mult() == 0.0
     t0 = eng.t
     while eng.t < t0 + 0.9:
         eng.step(KNOBS["dt"])
+    assert eng.casts.get("W", 0) >= 1              # Basko's W: no movement, allowed
     assert eng.dmg_dealt > 0.0
 
 
@@ -147,11 +150,27 @@ def test_dash_moves_the_enemy_out_of_range():
     assert 200.0 + moved > bk.W_RANGE             # Basko's W (500) can't reach now
 
 
+def _no_dash():
+    """Knobs that stop every enemy from dashing (restore with the result)."""
+    old = (KNOBS["enemy_dash_gap_units"], KNOBS["enemy_dash_below_hp"])
+    KNOBS["enemy_dash_gap_units"], KNOBS["enemy_dash_below_hp"] = -1, -1
+    return old
+
+
 def test_gank_vs_a_dasher_uses_the_dash():
+    """In the real gank loop the dash gets the enemy to its tower sooner
+    and he deals less (the same gank with the dash switched off)."""
     s = search2.shaper_setup("freia")
-    r = ek.gank_result(s, "Amarynth", 3)
-    assert r["dash_used_at"] is not None
-    assert r["outcome"] in ("kill", "safe", "time", "died")
+    for enemy in ("Amarynth", "Freia"):
+        r = ek.gank_result(s, enemy, 3)
+        old = _no_dash()
+        try:
+            nd = ek.gank_result(s, enemy, 3)
+        finally:
+            KNOBS["enemy_dash_gap_units"], KNOBS["enemy_dash_below_hp"] = old
+        assert r["dash_used_at"] is not None and nd["dash_used_at"] is None
+        assert r["enemy_escaped"] and nd["enemy_escaped"]
+        assert r["chase_s"] < nd["chase_s"] and r["pct"] < nd["pct"], enemy
 
 
 def test_enemy_cc_reaches_the_jungler_in_a_gank():
@@ -162,16 +181,46 @@ def test_enemy_cc_reaches_the_jungler_in_a_gank():
 
 
 # ------------------------------------------------------------ old results kept
-def test_default_enemy_leaves_old_gank_and_duel():
-    s = search2.shaper_setup("basko")
-    for lv in (3, 6):
-        assert sim.best_gank(s, lv) == sim.best_gank(s, lv, enemy=None)
-    chk = dict(KNOBS["core_phase"], dmg_mult=1.3)
+# Golden numbers saved from the code BEFORE step (e1) (commit 7fec8a3,
+# .scratch/dawngate-e1-fix/golden.py). enemy=None must give exactly these.
+GOLDEN_GANK = {   # (jungler, level): (net, pct, lost_pct, chase_s)
+    ("basko", 3): (0.1519764567101177, 0.5323562069995973, 0.3803797502894795, 5.126470588235283),
+    ("freia", 6): (0.4111027574960435, 0.8215094578555528, 0.4104067003595093, 4.883823529411755),
+    ("salous", 4): (0.06319286639350964, 0.5215206186500204, 0.4583277522565108, 4.988235294117637),
+}
+GOLDEN_DUEL = {   # (jungler, phase, dmg_mult): (margin, ttk)
+    ("basko", "core_phase", 1.0): (0.6034211828652862, 8.699999999992087),
+    ("petrus", "full_phase", 1.7): (0.22957158787124182, 8.749999999992042),
+}
+GOLDEN_CLEAR = {  # jungler: (clear_time, hp_left, lowest_hp)
+    "basko": (239.5877115384888, 763.5187520075896, 549.5),
+    "viridian": (257.76433991857175, 869.8, 557.8),
+}
+
+
+def _same(a, b):
+    return abs(a - b) <= 1e-12 * max(1.0, abs(b))
+
+
+def test_default_enemy_gives_the_numbers_from_before_e1():
+    """enemy=None (and no enemy at all) = the pre-e1 code's exact numbers."""
+    for (sh, lv), want in GOLDEN_GANK.items():
+        for g in (sim.best_gank(search2.shaper_setup(sh), lv),
+                  sim.best_gank(search2.shaper_setup(sh), lv, enemy=None)):
+            got = (g["net"], g["pct"], g["lost_pct"], g["chase_s"])
+            assert all(_same(x, y) for x, y in zip(got, want)), (sh, lv, got)
     dt = KNOBS["dt"]
-    a = lg.duel(s, chk, dt)
-    b = lg.duel(s, chk, dt, enemy=None)
-    KNOBS["dt"] = dt
-    assert a == b
+    try:
+        for (sh, ph, m), want in GOLDEN_DUEL.items():
+            d = lg.duel(search2.shaper_setup(sh), dict(KNOBS[ph], dmg_mult=m), dt, enemy=None)
+            KNOBS["dt"] = dt
+            assert _same(d["margin"], want[0]) and _same(d["ttk"], want[1]), (sh, ph, m)
+    finally:
+        KNOBS["dt"] = dt
+    for sh, want in GOLDEN_CLEAR.items():
+        c = sim.run_clear(search2.shaper_setup(sh), recall=True)
+        got = (c["clear_time"], c["hp_left"], c["lowest_hp"])
+        assert all(_same(x, y) for x, y in zip(got, want)), (sh, got)
     assert sim.make_target(3).name == "Average shaper"
 
 
@@ -193,7 +242,30 @@ def test_kit_enemy_is_never_swung_by_the_engine():
 
 
 # ------------------------------------------------------------ hold to bait
-def test_hold_knob_runs_both_ways():
+def _gank_casts(monkeypatch, setup, enemy, level, hold):
+    """run_kit_gank plus the jungler's casts as (seconds from the gank's
+    start, slot), read off the engine the gank builds."""
+    made = []
+    real = sim.make_engine
+
+    def spy(*a, **k):
+        eng = real(*a, **k)
+        eng.cast_log, eng.log_start = [], eng.t
+        inner = eng.used_ability
+
+        def used(slot, st):
+            eng.cast_log.append((eng.t - eng.log_start, slot))
+            return inner(slot, st)
+        eng.used_ability = used
+        made.append(eng)
+        return eng
+    monkeypatch.setattr(sim, "make_engine", spy)
+    r = ek.run_kit_gank(setup, level, enemy, approach=sim.gank_approach(setup, level), hold=hold)
+    monkeypatch.undo()
+    return r, made[-1].cast_log
+
+
+def test_hold_knob_runs_both_ways(monkeypatch):
     s = search2.shaper_setup("basko")
     for n in ek.ENEMY_NAMES:
         off = ek.gank_result(s, n, 4, hold=False)
@@ -204,6 +276,16 @@ def test_hold_knob_runs_both_ways():
         else:                                     # nothing to bait: the same gank
             assert on["hold"] is False
             assert on["net"] == off["net"] and on["hp_end"] == off["hp_end"]
+    # held = Basko's W is not cast before the release (the enemy's dash or
+    # 3 s); without the hold it goes out earlier than that
+    for n in ("Amarynth", "Freia"):
+        on, log_on = _gank_casts(monkeypatch, s, n, 4, True)
+        off, log_off = _gank_casts(monkeypatch, s, n, 4, False)
+        rel = on["hold_released_at"]
+        assert rel is not None and off["hold_released_at"] is None
+        assert all(t >= rel - 1e-9 for t, slot in log_on if slot == "W"), (n, log_on, rel)
+        w_off = [t for t, slot in log_off if slot == "W"]
+        assert w_off and w_off[0] < rel, (n, w_off, rel)
 
 
 def test_hold_knob_default_off():
