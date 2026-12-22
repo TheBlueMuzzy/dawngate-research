@@ -47,10 +47,10 @@ for sh, route in routes.items():
         path, m = terrain.path_px(pts[a], pts[b])
         legs.append({"from": a, "to": b, "m": round(m), "pts": path[::4] + [path[-1]]})
     seq = []
-    for lvl in range(1, 19):
+    for lvl in range(1, 21):   # levels 10 and 20 give a spell point, no ability rank (game files) -> ""
         mo = MAX_ORDER.get(sh)
         r0, r1 = bk.ranks_at(orders[sh], lvl - 1, mo), bk.ranks_at(orders[sh], lvl, mo)
-        seq.append(next(a for a in "QWER" if r1[a] > r0[a]))
+        seq.append(next((a for a in "QWER" if r1[a] > r0[a]), ""))
     out["shapers"][sh] = {"route": route, "lane": lane, "legs": legs,
                           "stops": [{"id": s, "x": px(s)[0], "y": px(s)[1]} for s in stops],
                           "levels": seq}
@@ -167,23 +167,26 @@ _tabs = [
     # of the original resilience ... subjugation as the 2nd legendary item. then maybe decay (building off that
     # might), then back to justice, then rampancy, then faith." Sim: 1.525 (ties the other orders, <= .006).
     {"id": "scaling", "name": "Scaling", "first_back": ["Might", "Life"],
-     "full": ["Strife", "Subjugation", "Decay", "Justice", "Rampancy", "Faith"],
+     # Justice before Decay (Muzzy 2026-12-23 "1. yes"; ground-truth sim: +1.506 vs +1.306, core +1.364 vs
+     # +0.964, results/ground_truth_rerun.md "Scaling A").
+     "full": ["Strife", "Subjugation", "Justice", "Decay", "Rampancy", "Faith"],
      "defence": _alt({"Stability": "Faith"}),
      "note": "Strife first. Then buy a second Might straight away: Strife replaces Might's Soul Collector, so a "
              "new Might starts its stacks again (up to 30: +120 Health, +15 Power) and carries them into Decay. "
              "Turn your starting Resilience into Discipline, then Subjugation: it cuts the damage of whoever you "
-             "hit, so you don't need to stay on them. Then Decay, Justice, and Rampancy (Power = 1.5% of your "
-             "max Health). Health 3643, Armor 131, Magic Resist 133 at 25:00."},
+             "hit, so you don't need to stay on them. Then Justice (shorter cooldowns), Decay, and Rampancy "
+             "(Power = 1.5% of your max Health). Health 3643, Armor 131, Magic Resist 133 at 25:00."},
     {"id": "burst", "name": "Burst", "first_back": _INV(_PB["first_back"]),
-     "full": _PB["pick"]["order"], "defence": _alt({a: v["sell"] for a, v in _PB["alt"].items()}),
+     # Conquest 4th (Muzzy 2026-12-23 "2. yes"; ground-truth sim: level-11 kill 2.85 s vs 3.88 s with
+     # Conquest 3rd, level 16 the same 2.83 s, results/ground_truth_rerun.md "Burst H").
+     "full": ["Potency", "Destruction", "Judgement", "Conquest", "Divinity", "Rage"],
+     "defence": _alt({a: v["sell"] for a, v in _PB["alt"].items()}),
      # Muzzy (2026-12-21): Decay out ("it takes 3 seconds for the dmg to come through ... a great dmg item for
-     # when you're tanky"), Conquest in (Aftermath). Sim: kill at 16 3.3 s vs 2.7 s with Decay (Decay's edge
-     # was its kill stacks + Pen, not the burn), told him. Conquest 3rd (Muzzy 1.b; sim: level-11 kill 3.9 s
-     # vs 2.85 s bought later, told him). Alt sells Divinity (Conquest kept: his pick).
-     "note": "Nuke: Potency's lightning on your Q, Conquest early so the basic attack after each ability hits hard, "
-             "then Armor cut by Destruction, Judgement and Rage so the combo hits harder. Weave a basic attack "
-             "between abilities. Kills a level-16 enemy in about 3.3 s. Power 239 but only 1948 Health: get in, "
-             "kill, get out."},
+     # when you're tanky"), Conquest in (Aftermath). Alt sells Divinity (Conquest kept: his pick).
+     "note": "Nuke: Potency's lightning on your Q, then Armor cut by Destruction and Judgement so the combo hits "
+             "harder. Conquest 4th makes the basic attack after each ability hit hard; Divinity and Rage finish it. "
+             "Weave a basic attack between abilities. Kills a level-11 enemy in about 2.9 s, level 16 in about "
+             "2.8 s. Power 239 but only 1948 Health: get in, kill, get out."},
 ]
 for t in _tabs:
     t["core"] = t["full"][:3]
