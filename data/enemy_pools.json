@@ -1,0 +1,62 @@
+{
+  "what": "The enemy shapers a gank can meet, in two pools with a switch (knob enemy_pool: \"bots\" | \"human2014\" | \"both\"). Muzzy may edit: add or remove a name in a pool's slot lists, or change a weight. Every lane name needs a kit in tools/enemy_kits.py (a test checks). Step (e1b), notes/sim2/STEP_E1B.md.",
+  "map_note": "Dawngate has TWO lanes (top, bottom), no mid lane (data/map_and_objectives.json lanes 2). A team is 2 laners top + 1 jungler + 2 laners bottom ('2-1-2'). A lane gank meets one laner (the target) and its lane partner. The enemy jungler is not in lane: it is not a gank target here (step e2: counter-jungling).",
+  "slots": {
+    "carry": "carry / ranged (the bot plan's slot 1)",
+    "mage": "mage or magical assassin (slot 2)",
+    "tank": "tank or melee support (slot 3)",
+    "rsupport": "ranged support (slot 4)",
+    "bruiser": "bruiser or physical assassin (slot 5)",
+    "jungle": "the enemy jungler (not a lane target)"
+  },
+  "pools": {
+    "bots": {
+      "what": "Who Muzzy meets on the fan server: the bot draft.",
+      "lane_rule": "Each lane = one gladiator (a carry) + one tactician (mage, support, tank or the bruiser as predator). Seen in all 4 logged drafts (8 teams) and his 3 matches. So a bot team has TWO carries and no lane has a mage + support pair.",
+      "gladiators": ["Vex", "Mikella", "Nissa"],
+      "tacticians": ["Amarynth", "Desecrator", "Raina", "Cerulean", "Zeri", "Renzo"],
+      "jungle": ["Freia"],
+      "weights_seen": {"Vex": 6, "Mikella": 6, "Nissa": 4, "Desecrator": 4, "Amarynth": 4, "Raina": 3, "Cerulean": 3, "Zeri": 1, "Renzo": 1, "Freia": 4},
+      "weights_why": "Times drawn in the 4 logged bot drafts (B:/Dawngate/logs/hosts/1-4/dgsim.log 'BOTDRAFT: player n draws', both teams, 32 laner draws + the enemy jungler 4 of 4). Used only with comp weighting 'seen'; the default sample is even (every shaper as often)."
+    },
+    "human2014": {
+      "what": "What 2014 players picked (live game, before it closed).",
+      "lane_rule": "One lane = carry + a support or tank, the other = mage/assassin + a support or tank; plus a jungler (r/dawngate Feb 2014: 'one lane with adc-support/tank and then a mage/assassin with a support/tank in the other lane. And then a jungler.'). A team has one tank/melee support and one ranged support; either can go with the carry.",
+      "carry": ["Nissa", "Mikella", "Varion"],
+      "mage": ["Amarynth", "Faris", "Fenmore"],
+      "tank": ["Desecrator", "Raina", "Renzo"],
+      "rsupport": ["Dibs", "Viyana", "Mina"],
+      "jungle": ["Voluc", "Salous", "Kahgen"],
+      "weights_seen": {"Nissa": 4, "Mikella": 5, "Varion": 1, "Amarynth": 4, "Faris": 5, "Fenmore": 3, "Desecrator": 2, "Raina": 1, "Renzo": 0, "Dibs": 4, "Viyana": 2, "Mina": 0, "Voluc": 5, "Salous": 1, "Kahgen": 0},
+      "weights_why": "Dawnscout 2014 scoreboard picks (of 40) + times named in the Race to the Gate recap (damage_mix.md table). Used only with comp weighting 'seen'."
+    }
+  },
+  "shapers": {
+    "Vex":        {"slot": "carry",    "phys": 0.90, "code": "PC_Creature",          "bots": "gladiator; drawn 6 of 32; enemy in 3 of his 3 matches", "human2014": "1 Dawnscout pick, MOBA-Champion RC T2, named 1x at Race to the Gate: below Varion"},
+    "Mikella":    {"slot": "carry",    "phys": 1.00, "code": "PC_MerchantPrincess",  "bots": "gladiator (bot profile PC_MerchantPrincess_Gladiator); drawn 6 of 32; enemy in 2 of 3", "human2014": "3 Dawnscout picks, RC T1 (Apr 2014), named 2x at Race to the Gate"},
+    "Nissa":      {"slot": "carry",    "phys": 1.00, "code": "PC_HighHuntress",      "bots": "gladiator; the bot plan's own carry bot; drawn 4 of 32; enemy in 1 of 3", "human2014": "4 Dawnscout picks (most picked carry), RC T1 (Apr 2014)"},
+    "Varion":     {"slot": "carry",    "phys": 1.00, "code": "PC_Gunman",            "human2014": "RC T1 (Apr 2014), lane T2 (Aug 2014 competitive list), named 1x at Race to the Gate, 'Delivery Systems' with Mina in tournament talk (June 2014)"},
+    "Amarynth":   {"slot": "mage",     "phys": 0.15, "code": "PC_TidalQueen",        "bots": "tactician; the bot plan's own mage bot; drawn 4 of 32; enemy in 1 of 3", "human2014": "4 Dawnscout picks (most picked mage), Mage/Assassin T1, lane T1 (Aug 2014)"},
+    "Faris":      {"slot": "mage",     "phys": 0.30, "code": "PC_Golem",             "human2014": "3 Dawnscout picks, Mage/Assassin T2, lane T2 (Aug 2014), named 2x at Race to the Gate"},
+    "Fenmore":    {"slot": "mage",     "phys": 0.15, "code": "PC_Alpha",             "human2014": "3 Dawnscout picks, Mage/Assassin T2"},
+    "Desecrator": {"slot": "tank",     "phys": 0.25, "code": "PC_Desecrator",        "bots": "tactician (bot profile PC_Desecrator_Tactician); drawn 4 of 32; enemy in 2 of 3", "human2014": "1 Dawnscout pick, 'high priority' in tournaments (June 2014), named at Race to the Gate, Tank T2"},
+    "Raina":      {"slot": "tank",     "phys": 1.00, "code": "PC_Guardian",          "bots": "tactician; the bot plan's own tank bot; drawn 3 of 32", "human2014": "1 Dawnscout pick, Tank T1 (Apr 2014)"},
+    "Renzo":      {"slot": "tank",     "phys": 1.00, "code": "PC_Sculptor",          "bots": "tactician; drawn 1 of 32; enemy in 1 of 3 (match 3)", "human2014": "Support T2 (Apr 2014), lane T2 (Aug 2014). UNSURE pick over Kel (Tank T1, 0 picks, more a jungler in Aug 2014)"},
+    "Zeri":       {"slot": "rsupport", "phys": 0.15, "code": "PC_Artist",            "bots": "tactician; the bot plan's own ranged-support bot; drawn 1 of 32; enemy in 1 of 3", "human2014": "Support T1 (Apr 2014) but 0 picks in the 8 scoreboards: below Dibs, Viyana, Mina"},
+    "Dibs":       {"slot": "rsupport", "phys": 0.15, "code": "PC_Dreamer",           "human2014": "2 Dawnscout picks, Support T1, lane T1 (Aug 2014), named 2x at Race to the Gate"},
+    "Viyana":     {"slot": "rsupport", "phys": 0.15, "code": "PC_BloodMage",         "human2014": "2 Dawnscout picks, Support T1 (Apr 2014)"},
+    "Mina":       {"slot": "rsupport", "phys": 0.15, "code": "PC_Doll",              "human2014": "lane T1 (Aug 2014 competitive list), 'Mina Delivery Systems' in tournament talk (June 2014); 0 scoreboard picks (UNSURE: Mina may have come out after the scoreboards, Dec 2013-Feb 2014)"},
+    "Cerulean":   {"slot": "bruiser",  "phys": 1.00, "code": "PC_Warden",            "bots": "tactician or predator (bot profile PC_Warden_Predator); the bot plan's own bruiser bot; drawn 3 of 32 (2x as the predator in the top lane); enemy in 1 of 3"},
+    "Freia":      {"slot": "jungle",   "phys": 1.00, "code": "PC_Survivor",          "bots": "hunter (bot profile PC_Survivor_Hunter): the enemy JUNGLER in all 4 logged drafts and all 3 of his matches (accounts.db role 3). Never a lane bot."},
+    "Voluc":      {"slot": "jungle",   "phys": 0.45, "code": "PC_WarlockKnight",     "human2014": "3 Dawnscout picks, Jungle T1 (Apr 2014), named 2x at Race to the Gate"},
+    "Salous":     {"slot": "jungle",   "phys": 1.00, "code": "PC_Penitent",          "human2014": "1 Dawnscout pick, Jungle T1 (Apr and Aug 2014)"},
+    "Kahgen":     {"slot": "jungle",   "phys": 1.00, "code": "PC_Raider",            "human2014": "Jungle T1 (Aug 2014 competitive list), Jungle T2 (Apr 2014)"}
+  },
+  "phys_source": "notes/sim2/damage_mix.md table, column 'Est. physical share (kit)' (basics counted physical).",
+  "mix_types": [
+    {"name": "physical-heavy", "min_phys": 0.65, "target_share": 0.35},
+    {"name": "mixed", "min_phys": 0.50, "target_share": 0.40},
+    {"name": "magic-heavy", "min_phys": 0.0, "target_share": 0.25}
+  ],
+  "mix_why": "Bands and weights from data/damage_mix.json (75/55/45% physical, weights .35/.40/.25). A comp's mix = the mean of its 5 shapers' physical shares. A bot team can never be magic-heavy (two carries + Freia: lowest 64%), so the bots pool splits its share between the other two."
+}
