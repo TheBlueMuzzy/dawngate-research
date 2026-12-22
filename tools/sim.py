@@ -466,8 +466,11 @@ class Engine:
             others = [e for e in self.alive_enemies() if e is not tgt]
             if others:
                 self.hit(others[0], 0.5 * (basic_dmg + d), "magic", "item", st=st)
-        if fx.get("aftermath") and t - self.last_ability <= 6 and t >= self.aftermath_ready:
-            self.aftermath_ready = t + 3
+        # Conquest (Aftermath), game files: a cast while the 3 s timer is free
+        # arms the next basic for 6 s and starts the timer AT THE CAST
+        # (used_ability); the basic uses it up.
+        if fx.get("aftermath") and getattr(self, "aftermath_until", -1.0) >= t:
+            self.aftermath_until = -1.0
             self.hit(tgt, 70 + 1.2 * st.power, "phys", "item", st=st)
 
     def basic_attack(self, tgt, st):
@@ -524,6 +527,9 @@ class Engine:
         t = self.t
         self.casts[slot] = self.casts.get(slot, 0) + 1
         self.last_ability = t
+        if self.fx.get("aftermath") and t >= self.aftermath_ready:
+            self.aftermath_ready = t + 3
+            self.aftermath_until = t + 6
         if slot != "Q":
             self.last_other_ability = t
         self.haste_burst_until = t + BUFFS["haste_buff"]["numbers"]["on_ability_duration_s"]
