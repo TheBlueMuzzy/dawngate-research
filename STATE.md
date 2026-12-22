@@ -1,8 +1,10 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, night): step (d) PARASITE built (e642082, a874fc7, 188 tests) — independent review running (helper sim2d-review, diff c7779d3..a874fc7)
-- Builder headline (notes/sim2/STEP_D.md): scripts show fire stacks REFRESH + Mortal Strike IS in (map_vim wrong). With refresh: Basko + Salous never solo it, Viridian barely, Petrus safe ~8-10:00, Freia safe 6:00, Desecrator safe 8:00. Without refresh everyone safe ~5-6:00 -> the fire reading decides it. Solo take vim/min ~ farming; team gets 5x.
-- NEXT: act on the review findings, fix, then hand-off to Muzzy.
+## ▶ RESUME HERE (2026-12-22, night): step (d) PARASITE DONE + reviewed on dev/sim2-c — NEXT: /develop Sim 2.0 step (e) (real enemy kits + first-clear decision tree), same branch, after Muzzy's OK
+- Reviewed through: 7c4077f (independent audit sim2d-review: no code bugs; numbers match the scripts line by line; old clears byte-for-byte the same). 189 tests.
+- Review fixes (c347433, 7c4077f): on the fan server the Parasite fights ONLY its attackers (objective_aggro_on_sight = 0) -> step (e) must not make ganks through centre pull it (data AGGRO_ON_SIGHT False); Hunter applies to it + Mortal Strike cuts regen/lifesteal (fan server code, settled); a "back" take now pays for recall + shop and any wait for 5:00; camp_type cleared after a take; map_vim.md + REPORT.md corrected.
+- Headline (notes/sim2/STEP_D.md): fire stacks REFRESH (script). Solo safe: Freia 6:00, Petrus 8:00 (after a back), Desecrator 8:00 (after a back); Basko + Salous never before 15:00, Viridian never safe. Without refresh everyone safe ~5-6:00 -> the fire reading decides it. Jungler's vim/min from a take ~ farming from the farm, worse after a back; team gets 5x (750-1225).
+- ASK MUZZY: one solo Parasite take in game - does the fire count keep climbing past 2? (STEP_D "What a logged real Parasite take should check"). Still open: one logged clear each on Desecrator + Viridian.
 
 ## (earlier) step (d) brief
 - Doing: step (d) building. Brief: Parasite data + enemy (stage 1 full), solo-take judge for all 6 shapers at 5/6/7/8/10/12/14 min, `parasite_take()` hook for step (e), tools/tests/test_parasite.py, notes/sim2/STEP_D.md. No build searches, site untouched. If the helper died: read its commits on dev/sim2-c + STEP_D.md, finish from there. After it lands: independent audit helper, fix, hand-off.
