@@ -232,10 +232,10 @@ def test_our_root_lets_the_enemy_cast_and_swing():
     eng, tgt, f = _fight_as("salous", level=3, enemy="Vex", gap=100.0)
     t = eng.t
     eng.cast_E(tgt, eng.stats())
-    assert tgt.rooted(t + 0.1) and tgt.stunned_until <= t
     tgt.next_swing = t
     assert tgt.can_act(t)
     assert tgt.act(f) in ("E", "Q", "basic")      # Vex fights back while rooted
+    assert tgt.stunned_until <= t and tgt.rooted(t + 0.1)
     # a rooted dasher does not dash, even with him on top of it
     eng, tgt, f = _fight_as("salous", level=3, enemy="Amarynth", gap=100.0)
     eng.cast_E(tgt, eng.stats())
@@ -247,4 +247,36 @@ def test_desecrator_root_is_a_root_on_any_enemy():
     eng, tgt, f = _fight_as("desecrator", level=3, enemy="Zeri", gap=100.0)
     eng.e_pending = [(eng.t, 1)]
     eng.e_land(eng.stats())
-    assert tgt.rooted_until > eng.t and tgt.stunned_until < eng.t
+    assert tgt.stunned_until < eng.t and tgt.rooted_until > eng.t
+
+
+def _rooted_steps(eng, f, seconds):
+    """Step the engine `seconds` the way the gank loop does while rooted
+    (his walk is 0: move_mult)."""
+    assert f.move_mult() == 0.0
+    t0 = eng.t
+    while eng.t < t0 + seconds - 1e-9:
+        eng.step(KNOBS["dt"])
+
+
+def test_enemy_root_stops_his_dashes_and_leaps():
+    """Fix 2: rooted, Basko casts W (chains, no movement) but not Q (rush),
+    E (step / leap) or R (pull), and the gap stays. Free again, he closes."""
+    eng, tgt, f = _fight_as("basko", level=6, enemy="Vex", gap=240.0)
+    f.root(1.0)
+    _rooted_steps(eng, f, 0.95)
+    assert eng.gap == 240.0
+    assert eng.casts.get("W", 0) == 1
+    assert sum(eng.casts.get(s, 0) for s in ("Q", "E", "R")) == 0
+    while eng.t < f.root_until + 0.5:
+        eng.step(KNOBS["dt"])
+    assert eng.gap <= bk.ATTACK_RANGE                # the rush / leap goes once free
+
+
+def test_enemy_root_stops_every_junglers_gap_closer():
+    """Fix 2: Petrus W, Freia W, Viridian W, Salous lunge: none moves him."""
+    for sh, gap in (("petrus", 400.0), ("freia", 500.0), ("viridian", 450.0), ("salous", 600.0)):
+        eng, tgt, f = _fight_as(sh, level=4, enemy="Vex", gap=gap)
+        f.root(1.0)
+        _rooted_steps(eng, f, 0.95)
+        assert eng.gap == gap, sh

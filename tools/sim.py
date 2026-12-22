@@ -214,6 +214,9 @@ class Engine:
         self.travel_bonus = 0.0
         # Gank-only state (None / 0 during the clear):
         self.gap = None              # distance to the target in units; None = in melee
+        # an enemy kit's root on him (enemy_kits.Fight.root): no walking,
+        # dashing or leaping until then (see can_move); -1 = never rooted
+        self.rooted_until = -1.0
         self.enemy_shapers_near = 0  # Brawler counts these
         self.grass_share = KNOBS["grass_fraction_of_travel"]   # Adventurer
         self.last_hit_shaper = -99.0  # Berserker: last time he damaged a shaper
@@ -629,8 +632,15 @@ class Engine:
 
     def close_gap(self):
         """A dash or pull: Basko ends up in melee range (gank chase only)."""
-        if self.gap is not None:
+        if self.gap is not None and self.can_move():
             self.gap = min(self.gap, bk.ATTACK_RANGE)
+
+    def can_move(self):
+        """False while an enemy kit roots him (enemy_kits.Fight.root): his
+        dashes, leaps and pulls wait for it to end; his other abilities and
+        basic attacks go on. Only kit enemies root, so the old fights never
+        see False."""
+        return self.t >= self.rooted_until
 
     def cast_E1(self, st):
         r = self.ranks["E"]
@@ -708,6 +718,8 @@ class Engine:
         canE1 = rk["E"] > 0 and t >= self.ready["E"] and self.e2_until < t and aoe_ok
         canE2 = self.e2_from <= t <= self.e2_until and aoe_ok
         canR = rk["R"] > 0 and t >= self.ready["R"] and tgt.is_shaper
+        if not self.can_move():          # rooted: Q rushes, E steps / leaps, R pulls him
+            canQ = canE1 = canE2 = canR = False
         can_attack = True
         if self.gap is not None:
             # Gank chase: each ability needs the target within its range.
@@ -1195,7 +1207,7 @@ class PetrusEngine(Engine):
         rk = self.ranks
         spinning = self.spinning()
         canQ = rk["Q"] > 0 and t >= self.ready["Q"]
-        canW = rk["W"] > 0 and t >= self.ready["W"] and aoe_ok
+        canW = rk["W"] > 0 and t >= self.ready["W"] and aoe_ok and self.can_move()   # W leaps
         canE = rk["E"] > 0 and t >= self.ready["E"] and aoe_ok and not spinning
         canR = rk["R"] > 0 and t >= self.ready["R"] and tgt.is_shaper
         can_attack = KNOBS["petrus_e_can_attack"] or not spinning
@@ -1486,7 +1498,7 @@ class SalousEngine(Engine):
         # Tactic one_by_one: the shockwave is aimed so only the target is
         # hit (cast_Q1 with aoe_ok False), so Q1 is allowed either way.
         canQ1 = rk["Q"] > 0 and t >= self.ready["Q"]
-        canQ2 = lunge_to is not None
+        canQ2 = lunge_to is not None and self.can_move()          # the lunge moves him
         canW = rk["W"] > 0 and t >= self.ready["W"] and aoe_ok
         canE = rk["E"] > 0 and t >= self.ready["E"]
         canR = rk["R"] > 0 and t >= self.ready["R"] and tgt.is_shaper
@@ -1803,6 +1815,8 @@ class FreiaEngine(Engine):
             "W2": self.recast_open("W") and aoe_ok,
             "E2": self.recast_open("E"),
         }
+        if not self.can_move():          # rooted: W leaps / dashes
+            can["W1"] = can["W2"] = False
         can_attack = True
         if self.gap is not None:
             # Gank chase: each ability needs the target within its range.
@@ -1816,7 +1830,7 @@ class FreiaEngine(Engine):
                 # Impulse (Zealous Charge): an attack order out of melee range
                 # dashes her to the enemy shaper; 20 s cooldown. Used first,
                 # so W stays for damage. Range not in the data: knob.
-                if ("Impulse" in self.setup.get("items", []) and self.t >= self.charge_ready
+                if ("Impulse" in self.setup.get("items", []) and self.t >= self.charge_ready and self.can_move()
                         and g <= self.setup.get("zealous_charge_range", KNOBS["zealous_charge_range"])):
                     self.close_gap()
                     self.charge_ready = self.t + 20.0
@@ -2274,7 +2288,7 @@ class ViridianEngine(Engine):
 
     def dash(self):
         """W's dash: 500 toward the target (gank chase only)."""
-        if self.gap is not None:
+        if self.gap is not None and self.can_move():
             self.gap = max(bk.ATTACK_RANGE, self.gap - vr.W_DASH)
 
     def cast_W1(self, st):
@@ -2368,6 +2382,8 @@ class ViridianEngine(Engine):
             kill = self.est_dmg(self.e_raw(st), big, st) >= big.hp
             canE = self.rage >= KNOBS["viridian_e_min_rage"] or kill
         canR = rk["R"] > 0 and t >= self.ready["R"] and tgt.is_shaper
+        if not self.can_move():          # rooted: W dashes, R charges
+            canW1 = canW2 = canR = False
         can_attack = True
         if self.gap is not None:
             g = self.gap

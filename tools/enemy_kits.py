@@ -290,7 +290,10 @@ class Fight:
         self.cc_log.append((self.t, kind, seconds))
 
     def root(self, seconds):
+        """No walking, dashing or leaping (Engine.can_move); he still casts
+        his other abilities and basic-attacks if the target is in reach."""
         self.root_until = max(self.root_until, self.t + seconds)
+        self.eng.rooted_until = max(self.eng.rooted_until, self.root_until)
         self.cc_log.append((self.t, "root", seconds))
 
     def silence(self, seconds):
