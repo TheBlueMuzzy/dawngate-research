@@ -326,3 +326,22 @@ def test_power_debuff_lowers_a_kit_hit():
         tgt.use("Q", f)
         return hp - eng.hp
     assert q_dmg(True) < q_dmg(False)
+
+
+def test_no_hold_before_the_enemy_has_its_dash():
+    """Fix 4: Amarynth learns her dash (W) at 3, Freia at 2. Before that
+    there is nothing to bait, so holding changes nothing."""
+    s = search2.shaper_setup("desecrator")
+    for enemy, lv in (("Amarynth", 1), ("Amarynth", 2), ("Freia", 1)):
+        assert ek.make_enemy(enemy, lv).ranks["W"] == 0
+        off = ek.gank_result(s, enemy, lv, hold=False)
+        on = ek.gank_result(s, enemy, lv, hold=True)
+        assert on["hold"] is False and on["hold_released_at"] is None
+        assert on["pct"] == off["pct"] and on["hp_end"] == off["hp_end"]
+
+
+def test_no_hold_of_a_slot_he_has_not_learned():
+    """Fix 4: Viridian's hold slot is R, learned at 6: at 4 nothing is held."""
+    s = search2.shaper_setup("viridian")
+    assert ek.gank_result(s, "Freia", 4, hold=True)["hold"] is False
+    assert ek.gank_result(s, "Freia", 6, hold=True)["hold"] is True

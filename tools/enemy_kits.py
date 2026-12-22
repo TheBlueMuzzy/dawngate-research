@@ -370,6 +370,7 @@ class KitEnemy(sim.Enemy):
     target_item_* knobs (0 by default: base stats only, as before)."""
     NAME = ""
     HAS_DASH = False
+    DASH_SLOT = None   # the ability slot of its dash (held-bait waits for it)
     CC = ()            # ability slots used as crowd control, in priority order
     DAMAGE = ()        # ability slots used for damage
     DUEL_DAMAGE = ()   # extra slots used for damage in a duel (a dash)
@@ -606,6 +607,7 @@ class Amarynth(KitEnemy):
     takes 1 s off her other cooldowns."""
     NAME = "Amarynth"
     HAS_DASH = True
+    DASH_SLOT = "W"
     CC = ("E", "R")
     DAMAGE = ("Q",)
     DUEL_DAMAGE = ("W",)
@@ -810,6 +812,7 @@ class Freia(KitEnemy):
     +10 per ability hit, +5 per basic."""
     NAME = "Freia"
     HAS_DASH = True
+    DASH_SLOT = "W"
     CC = ("E", "R")
     DAMAGE = ("Q",)
     DUEL_DAMAGE = ("W",)
@@ -937,7 +940,10 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     contact = None
     outcome = "time"
     slot = hold_slot(setup) if hold else None
-    held = slot is not None and tgt.HAS_DASH
+    # hold only if there is something to bait (the enemy has learned its
+    # dash at this level) and something to hold (he has learned the slot)
+    held = (slot is not None and tgt.HAS_DASH and tgt.ranks[tgt.DASH_SLOT] > 0
+            and eng.ranks.get(slot, 0) > 0)
     hold_end = None
     while eng.t < end - 1e-9:
         t = eng.t
