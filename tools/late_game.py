@@ -131,7 +131,9 @@ def run_duel(setup, check, r_policy=None):
             "max_hp": mx, "enemy_hp": tgt.max_hp,
             "casts": dict(eng.casts), "q_emp": getattr(eng, "q_emp", 0),
             "burst3": 1 - max(0.0, hp_at_3) / tgt.max_hp,
-            "dealt": eng.dmg_dealt, "dealt_by": dict(eng.dealt_by), "glory": getattr(eng, "glory_dealt", 0.0)}
+            "dealt": eng.dmg_dealt, "dealt_by": dict(eng.dealt_by), "glory": getattr(eng, "glory_dealt", 0.0),
+            "dealt_src": {f"{t}:{s}": v for (t, s), v in getattr(eng, "dealt_src", {}).items()},
+            "hp_end": eng.hp / mx, "healed": getattr(eng, "ld_healed", 0.0), "taken": getattr(eng, "dmg_taken", 0.0)}
 
 
 def duel(setup, check, dt):

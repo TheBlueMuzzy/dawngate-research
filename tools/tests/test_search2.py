@@ -285,3 +285,66 @@ def test_attack_interval_ratio_shape_and_floor(haste_knobs):
     assert bk.haste_attack_interval(1.0, 0.6, 1000) == 0.4                         # the 0.4 s floor
     KNOBS["haste_cap_attacks"], KNOBS["haste_cut_cap"] = True, 0.4
     assert bk.haste_attack_interval(1.4, 0.6, 200) == pytest.approx(1.4 * 0.6)
+
+
+# ------------------------------------------------------------ playstyle layer + gap flags
+def test_stacked_stat_threshold():
+    # burst Petrus: Power 64% of its stat vim, 3.3x Mastery -> stacked
+    assert s2.stacked_stat(["Divinity", "Destruction", "Judgement", "Rage", "Potency", "Wisdom"])[0] == "Power"
+    # the armor Petrus pick spreads Health / Power / Armor -> not stacked
+    assert s2.stacked_stat(["Decay", "Glory", "Faith", "Justice", "Adamance", "Defiance"]) is None
+
+
+def test_haste_past_cap_both_models(haste_knobs):
+    KNOBS["haste_cut_cap"] = 0.4
+    KNOBS["haste_model"] = "flat_pct"
+    cap, past = s2.haste_past_cap(155, 0.0, 0.6)
+    assert cap == pytest.approx(66.667, abs=1e-3) and past == pytest.approx(88.333, abs=1e-3)
+    assert s2.haste_past_cap(140, 0.0, 0.2) == (pytest.approx(200.0), 0.0)
+    assert s2.haste_past_cap(50, 0.1, 0.6)[0] == pytest.approx(50.0)      # CDR uses up part of the cap
+    KNOBS["haste_model"] = "ratio"
+    cap, _ = s2.haste_past_cap(0, 0.0, 0.6)
+    assert 100 / (100 + 0.6 * cap) == pytest.approx(0.6)                   # the ratio model hits 40% off there
+
+
+def test_damage_sources_and_identity():
+    src = s2.damage_sources({"basic:basic_attack>choose_and_act": 60.0, "item:on_hit>basic_attack": 25.0,
+                             "ability:ability_hit>cast_Q2>choose_and_act": 10.0, "item:tick>step": 5.0})
+    assert src["attacks"] == pytest.approx(0.85) and src["Q"] == pytest.approx(0.10)
+    assert src["item_dot"] == pytest.approx(0.05) and src["on_hit_part"] == pytest.approx(25 / 85)
+    text, clarity, parts = s2.identity(src, 1.0, 1.0, 0.3, {"Q": "Gouge"})
+    assert text == "on-hit bruiser with sustain" and clarity == pytest.approx(0.85)
+    spin = s2.damage_sources({"ability:ability_hit>spin_tick>step": 70.0, "basic:basic_attack": 30.0})
+    assert s2.identity(spin, 1.3, 1.0, 0.0)[0] == "spin-to-win tank"
+    q = s2.damage_sources({"ability:ability_hit>cast_Q>x": 50.0, "ability:ability_hit>cast_R>x": 50.0})
+    assert s2.identity(q, 0.8, 1.5, 0.0, {"Q": "Reprimand", "R": "Maridian Education"})[0].endswith("assassin")
+    flat = s2.damage_sources({"basic:a": 30.0, "ability:ability_hit>cast_Q>x": 30.0,
+                              "ability:ability_hit>cast_W>x": 20.0, "item:tick>s": 20.0})
+    assert s2.identity(flat, 1.0, 1.0, 0.0)[0] == "all-round bruiser"
+
+
+def test_power_spikes_hand_curve():
+    a = [{"t": 400, "k": 1, "score": 0.0}, {"t": 700, "k": 2, "score": 0.3}, {"t": 1000, "k": 3, "score": 0.3}]
+    b = [{"t": 400, "k": 1, "score": 0.1}, {"t": 700, "k": 2, "score": 0.1}, {"t": 1000, "k": 3, "score": 0.2}]
+    c = [{"t": 400, "k": 1, "score": 0.0}, {"t": 700, "k": 2, "score": 0.1}, {"t": 1000, "k": 3, "score": 0.1}]
+    spikes, peak = s2.power_spikes(a, {"a": a, "b": b, "c": c})
+    # field median at 700 = 0.1, so a jumps from -0.1 vs the field (at 400... median 0.0 -> 0) to +0.2
+    assert spikes[0]["t"] == 700 and spikes[0]["jump"] == pytest.approx(0.2)
+    assert peak["t"] == 700 and peak["vs_field"] == pytest.approx(0.2)
+
+
+def test_tie_break_prefers_fewer_flags_then_clarity():
+    stats = {"A": {"top_share": 0.85, "mean": 0.075}, "B": {"top_share": 0.80, "mean": 0.074},
+             "C": {"top_share": 0.80, "mean": 0.074}, "D": {"top_share": 0.40, "mean": 0.074}}
+    info = {"A": {"flags": [1], "clarity": 0.9}, "B": {"flags": [], "clarity": 0.4},
+            "C": {"flags": [], "clarity": 0.6}, "D": {"flags": [], "clarity": 0.99}}
+    pick, group = s2.tie_break(stats, info, "A")
+    assert pick == "C" and group == ["C", "B", "A"]          # D is not tied (top share 40%)
+    info["A"]["flags"] = []
+    assert s2.tie_break(stats, info, "A")[0] == "A"
+
+
+def test_identity_family_when_no_single_source_leads():
+    src = s2.damage_sources({"ability:ability_hit>spin_tick>s": 30.0, "ability:ability_hit>cast_R>x": 28.0,
+                             "ability:ability_hit>cast_Q>x": 27.0, "item:ability_hit>cast_R": 9.0, "basic:a": 6.0})
+    assert s2.identity(src, 0.8, 1.5, 0.0)[0] == "ability-combo assassin"

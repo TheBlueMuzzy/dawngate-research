@@ -29,6 +29,7 @@ Ability use in the jungle (Basko pays only cooldowns, so: use everything):
 """
 import copy
 import math
+import sys
 
 import basko as bk
 import gamedata
@@ -207,6 +208,7 @@ class Engine:
         self.ld_healed = 0.0          # Health gained from Lifedrain
         self.dmg_taken = 0.0          # damage taken after Armor/MR, before shields
         self.dealt_by = {}            # damage dealt by tag: basic / ability / item
+        self.dealt_src = {}           # (tag, calling function) -> damage, if setup["trace_sources"]
         self.casts = {"Q": 0, "W": 0, "E": 0, "R": 0}
         self.q_emp = 0                # Basko: empowered Revolts (another ability in the last 3 s)
         st = self.stats()
@@ -382,7 +384,10 @@ class Engine:
         # Rage, Furious Assault: basics + abilities pierce 50% of the target's
         # BONUS defences (item Armor/MR; only the duel enemy has any: bonus_armor/bonus_mr)
         if self.fx.get("furious_assault") and tag in ("basic", "ability") and kind != "true":
-            d -= 0.5 * getattr(tgt, "bonus_armor" if kind == "phys" else "bonus_mr", 0.0)
+            if not tgt.is_shaper and KNOBS.get("rage_pierce_creatures"):
+                d *= 0.5      # what-if: a creature's whole Armor/MR counts as bonus
+            else:
+                d -= 0.5 * getattr(tgt, "bonus_armor" if kind == "phys" else "bonus_mr", 0.0)
         eff = max(0.0, d * (1 - st.pen_pct) - st.pen_flat) if kind != "true" else 0.0
         dmg = raw * 100.0 / (100.0 + eff)
         if not tgt.is_shaper:
@@ -406,6 +411,15 @@ class Engine:
             self.heal(dmg * ld * (0.33 if aoe else 1.0))
             self.ld_healed += self.hp - before       # Health actually gained
         self.dealt_by[tag] = self.dealt_by.get(tag, 0.0) + dmg
+        if self.setup.get("trace_sources"):
+            # Sim 2.0 (b) playstyle layer: the calling function = the source
+            # (opt-in: detail runs only; a frame lookup per hit is slow)
+            f, names = sys._getframe(1), []
+            while f is not None and len(names) < 4:
+                names.append(f.f_code.co_name)
+                f = f.f_back
+            src = ">".join(names)
+            self.dealt_src[(tag, src)] = self.dealt_src.get((tag, src), 0.0) + dmg
         if procs and tag in ("basic", "ability"):
             self.on_damage(tgt, dmg, kind, tag, st)
             if tgt.is_shaper:

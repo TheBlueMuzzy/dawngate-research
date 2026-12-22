@@ -75,6 +75,11 @@ KNOBS = {
     # Also cap the basic-attack interval cut (False: attack speed keeps the
     # ratio shape with only the 0.4 s floor above).
     "haste_cap_attacks": False,
+    # UNSURE (real-engine test bench): does Rage (Furious Assault) pierce a
+    # jungle creature's defences? False = no (creatures have no bonus
+    # Armor/MR, the sim's reading); True = a what-if where half of a
+    # creature's Armor/MR is pierced. Used by the gap flags (sim2_picks).
+    "rage_pierce_creatures": False,
     # GAME FILES (Artificer ability wind-ups): how long each Petrus cast locks
     # him (Q 0.2, W 0.4 jump, R 0.15); E has none listed, so the default.
     "petrus_cast_time_s": {"Q": 0.2, "W": 0.4, "E": 0.25, "R": 0.15},
@@ -478,6 +483,27 @@ KNOBS = {
     "sim2_finalists": 10,
     # A slot 4-6 item is "confident" when it wins this share of scenarios.
     "sim2_confident_share": 0.7,
+    # Playstyle layer + gap flags (search2 section 5; why per line there).
+    # Identity: the biggest damage source must be >= this share, else "all-round".
+    "sim2_identity_min_share": 0.35,
+    # Body / tempo vs the ref (the bundle shaper at the same vim): effective
+    # Health >= 1.2x = tank, <= 0.9x = glass; kills >= 1.25x faster = fast.
+    "sim2_tank_ehp": 1.2, "sim2_glass_ehp": 0.9, "sim2_fast_kill": 1.25,
+    # "with sustain": heals >= 25% of max Health in the even duel.
+    "sim2_sustain_share": 0.25,
+    # Stacked stat: >= 50% of the build's stat vim in one stat and >= 2.5x the next.
+    "sim2_stack_share": 0.5, "sim2_stack_ratio": 2.5,
+    # Haste past the cooldown cap worth a flag (Haste points).
+    "sim2_haste_waste_flag": 15,
+    # A lead "comes mostly from" a weak part when the other reading takes
+    # away more than this share of it; leads under lead_min are no lead.
+    "sim2_lead_lost": 0.5, "sim2_lead_min": 0.02,
+    # No-CC proxy: share of damage from attacks + spin that CC would stop.
+    "sim2_cc_exposed": 0.6,
+    # No-Parasite proxy: damage per second on the tanky check below this x the field.
+    "sim2_parasite_dps": 0.9,
+    # Tie-break group: top share within this of the robust pick (and mean within TIE).
+    "sim2_tiebreak_share": 0.1,
 }
 
 

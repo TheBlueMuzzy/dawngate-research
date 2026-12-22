@@ -294,6 +294,30 @@ def run_goal(key, goal, vv_all, save_vv=None):
         w = pick
     res["timings_s"]["grid"] = round(time.time() - t, 1)
     res["alternatives_judged"] = n_alts
+
+    # playstyle layer + gap flags, then the tie-break inside the pick's tie group
+    t = time.time()
+    info, res["whatif"] = playstyle_layer(goal, key, setup, curves, fin, by, table)
+    legal_stats = s2.top_share_table(legal_table)
+    robust = pick
+    pick, tied = s2.tie_break(legal_stats, info, robust)
+    res["robust_pick_before_tiebreak"] = list(robust)
+    res["tie_group"] = [{"order": list(b), "flags": len(info[b]["flags"]), "clarity": info[b]["clarity"],
+                         "top_share": round(legal_stats[b]["top_share"], 4), "mean": round(legal_stats[b]["mean"], 4)}
+                        for b in tied]
+    if pick != robust:
+        log(f"  tie-break: {list(pick)} over {list(robust)} (fewer flags / clearer identity)")
+    res["timings_s"]["playstyle"] = round(time.time() - t, 1)
+    # the same finalists on the whole grid under the other Haste model
+    t = time.time()
+    other, alt_pick, alt_stats = other_model_pick(goal, setup, curves, fin, grid_scen, key)
+    res["other_haste_model"] = {"model": other, "robust_pick": list(alt_pick),
+                                **{k: round(v, 4) for k, v in alt_stats[alt_pick].items()},
+                                "same_as_robust_pick": alt_pick == robust,
+                                "robust_pick_there": {k: round(v, 4) for k, v in alt_stats[robust].items()}}
+    res["timings_s"]["other_haste_model"] = round(time.time() - t, 1)
+    log(f"  under '{other}': robust pick {list(alt_pick)} ({'same' if alt_pick == robust else 'CHANGES'})")
+    res["playstyle"] = [{"order": list(b), **info[b]} for b in sorted(info, key=lambda b: -info[b]["lead"])]
     stats_all = s2.top_share_table(table)    # with the live build too, for the comparison
     slots = s2.slot_confidence(legal_table, [{k: v for k, v in g.items()} for g in grid_scen], pick[:3])
     res["late_items"] = slots.pop("late_items", {})
@@ -305,6 +329,10 @@ def run_goal(key, goal, vv_all, save_vv=None):
     res["pick"] = {"order": list(pick), **{k: round(v, 4) for k, v in stats_all[pick].items()},
                    "centre_score": round(by[pick]["score"], 4) if pick in by else None,
                    "per_buy": by[pick].get("per_buy") if pick in by else None}
+    keep = ("identity", "clarity", "spikes", "peak", "flags", "lead", "haste_past_cap")
+    res["pick"].update({k: info[pick][k] for k in keep})
+    if live_t and live_t in info:
+        res["live_playstyle"] = {k: info[live_t][k] for k in keep}
     if live_t:
         res["live_stats"] = {"order": live, **{k: round(v, 4) for k, v in stats_all[live_t].items()},
                              "legal_for_goal": s2.legal(live_t, goal),
@@ -343,6 +371,150 @@ def judge_grid(goal, setup, curves, orders, grid_scen, key):
     return list(rows.values())
 
 
+# ------------------------------------------------------------ playstyle layer + gap flags
+CENTRE = {"mix": 0.5, "enemy": 1.0, "timing": 1.0}
+
+
+def ability_names(sh):
+    s = next(x for x in gamedata.shapers() if x["name"].lower() == sh)
+    return {a["slot"]: a["name"] for a in s["abilities"] if a["slot"] in ("Q", "W", "E", "R")}
+
+
+def centre_scores(goal, setup, curves, orders, key, overrides=None):
+    """Each build at the grid's centre (mix 0.5, enemy 1, timing 1; the 3
+    time steps), with knob overrides for a what-if. Returns {build: score}."""
+    old = {k: KNOBS.get(k) for k in (overrides or {})}
+    KNOBS.update(overrides or {})
+    try:
+        scen = [dict(CENTRE, dt=dt) for dt in s2.STEPS]
+        rows = judge_grid(goal, setup, curves, orders, scen, key)
+    finally:
+        KNOBS.update(old)
+    return {tuple(r["order"]): float(np.mean(r["scores"])) for r in rows}
+
+
+def leads(scores):
+    """Each build's lead over the field (the median finalist)."""
+    med = float(np.median(list(scores.values())))
+    return {b: v - med for b, v in scores.items()}
+
+
+def comp_leads(goal, by, fin):
+    """Per judge: each build's weighted judge number (centre per_buy, the
+    time-held weights) minus the field median, scaled by the judge's weight
+    share, so the parts add up to the combined lead."""
+    w = {k: v for k, v in goal["judge"].items() if v}
+    tot = sum(w.values())
+    out = {}
+    for k in w:
+        vals = {}
+        for b in fin:
+            pb = by[b]["per_buy"]
+            vals[b] = sum(p["weight"] * p[k] for p in pb) / sum(p["weight"] for p in pb) * w[k] / tot
+        med = float(np.median(list(vals.values())))
+        for b in fin:
+            out.setdefault(b, {})[k] = vals[b] - med
+    return out
+
+
+def playstyle_layer(goal, key, setup, curves, fin, by, table):
+    """Identity, power spikes and gap flags for every finalist; the what-if
+    runs behind the flags. Returns (info {build: {...}}, whatif summary)."""
+    sh = goal["shaper"]
+    t0 = time.time()
+    # the what-if centre runs: today's knobs, the other Haste model, Armor/MR
+    # vim rates x1.5 and /1.5, and (only if a finalist holds Rage and the
+    # goal judges a creature fight) Rage piercing creature defences
+    other = "ratio" if KNOBS["haste_model"] == "flat_pct" else "flat_pct"
+    rates = dict(KNOBS["stat_vim"])
+    what = {"base": None, "haste_" + other: {"haste_model": other},
+            "armor_mr_x1.5": {"stat_vim": dict(rates, Armor=rates["Armor"] * 1.5, MagicResist=rates["MagicResist"] * 1.5)},
+            "armor_mr_/1.5": {"stat_vim": dict(rates, Armor=rates["Armor"] / 1.5, MagicResist=rates["MagicResist"] / 1.5)}}
+    if goal["judge"].get("clear_hp") and any("Rage" in b for b in fin):
+        what["rage_pierces_creatures"] = {"rage_pierce_creatures": True}
+    sc = {name: centre_scores(goal, setup, curves, fin, key, ov) for name, ov in what.items()}
+    ld = {name: leads(v) for name, v in sc.items()}
+    log(f"  playstyle: what-if centre runs {list(what)} in {time.time() - t0:.0f} s")
+
+    # one detail run per finalist at its last buy (full build), centre
+    jobs = []
+    for b in fin:
+        _, js = s2.build_jobs(setup, list(b), curves, key, ("duel",), {"mix": None, "enemy": 1.0, "timing": 1.0}, (0.025,))
+        cand, ref, ctx = js[-1][:3]
+        jobs.append((cand, ref, ctx, 0.025))
+    det = dict(zip(fin, s2.pmap(s2.detail_job, jobs)))
+    names = ability_names(sh)
+    cl = comp_leads(goal, by, fin)
+    dps_med = float(np.median([d["cand"]["dps_long"] for d in det.values()]))
+    field = {b: by[b]["per_buy"] for b in fin}
+    lmin, lost = KNOBS["sim2_lead_min"], KNOBS["sim2_lead_lost"]
+    info = {}
+    for b in fin:
+        d, r = det[b]["cand"], det[b]["ref"]
+        src = s2.damage_sources(d["dealt_src"])
+        text, clarity, parts = s2.identity(src, d["ehp"] / r["ehp"], r["ttk"] / max(1e-6, d["ttk"]),
+                                           d["healed_share"], names)
+        spikes, peak = s2.power_spikes(by[b]["per_buy"], field)
+        lead = ld["base"][b]
+        flags = []
+        st = s2.stacked_stat(b)
+        if st:
+            flags.append({"flag": "stacked_stat", "text": f"stacks {st[0]}: {st[1]:.0%} of its stat vim, {st[2]}x the next stat"})
+        h_cap, past = s2.haste_past_cap(d["haste"], d["cdr"], d["cdr_coef"])
+        if past >= KNOBS["sim2_haste_waste_flag"]:
+            flags.append({"flag": "haste_past_cap",
+                          "text": f"{past:.0f} of its {d['haste']:.0f} Haste is past the cooldown cap "
+                                  f"({h_cap:.0f}); it still gives attack and move speed"})
+        whatif = {}
+        for name in what:
+            if name == "base":
+                continue
+            alt = ld[name][b]
+            whatif[name] = round(alt, 4)
+            if lead >= lmin and alt < (1 - lost) * lead:
+                why = {"haste_" + other: f"the Haste formula (UNSURE): lead {lead:+.3f} now, {alt:+.3f} under '{other}'",
+                       "armor_mr_x1.5": f"the Armor/MR vim rates (UNSURE): lead {lead:+.3f} now, {alt:+.3f} at x1.5",
+                       "armor_mr_/1.5": f"the Armor/MR vim rates (UNSURE): lead {lead:+.3f} now, {alt:+.3f} at /1.5",
+                       "rage_pierces_creatures": f"Rage vs creature defences (UNSURE): lead {lead:+.3f} now, "
+                                                 f"{alt:+.3f} if Rage pierces creatures"}[name]
+                flags.append({"flag": "lead_from_" + name, "text": "lead mostly from " + why})
+        exposed = src.get("attacks", 0.0) + src.get("spin", 0.0)
+        duel_part = cl[b].get("duel", 0.0)
+        if lead >= lmin and goal["judge"].get("duel") and exposed >= KNOBS["sim2_cc_exposed"] and duel_part >= 0.5 * lead:
+            flags.append({"flag": "no_cc_enemy",
+                          "text": f"lead mostly from the duel ({duel_part:+.3f} of {lead:+.3f}) and {exposed:.0%} of its "
+                                  f"damage is attacks/spin that CC would stop; the duel enemy has no CC"})
+        if lead >= lmin and d["dps_long"] < KNOBS["sim2_parasite_dps"] * dps_med:
+            flags.append({"flag": "no_parasite",
+                          "text": f"wins the sim's fights but deals {d['dps_long'] / dps_med:.0%} of the field's damage "
+                                  f"per second on a long single-target fight (the Parasite is not in the sim)"})
+        info[b] = {"identity": text, "clarity": clarity, "identity_parts": parts,
+                   "damage_sources": {k: round(v, 3) for k, v in src.items()},
+                   "spikes": spikes, "peak": peak, "flags": flags, "lead": round(lead, 4), "lead_by_judge":
+                   {k: round(v, 4) for k, v in cl[b].items()}, "whatif_leads": whatif,
+                   "stats_full": d["stats"], "haste_cap": round(h_cap, 1) if h_cap is not None else None,
+                   "haste_past_cap": round(past, 1), "dps_long_vs_field": round(d["dps_long"] / dps_med, 3)}
+    summary = {"field_median": {n: round(float(np.median(list(v.values()))), 4) for n, v in sc.items()},
+               "runs": list(what), "seconds": round(time.time() - t0, 1)}
+    return info, summary
+
+
+def other_model_pick(goal, setup, curves, fin, grid_scen, key):
+    """The robust pick when the finalists are re-judged on the whole grid
+    under the other Haste model (no new search)."""
+    other = "ratio" if KNOBS["haste_model"] == "flat_pct" else "flat_pct"
+    old = KNOBS["haste_model"]
+    KNOBS["haste_model"] = other
+    try:
+        rows = judge_grid(goal, setup, curves, fin, grid_scen, key)
+    finally:
+        KNOBS["haste_model"] = old
+    table = {tuple(r["order"]): r["scores"] for r in rows if s2.legal(tuple(r["order"]), goal)}
+    stats = s2.top_share_table(table)
+    pick = s2.robust_pick(stats)
+    return other, pick, stats
+
+
 # ------------------------------------------------------------ report
 def fmt(o):
     return " > ".join(o)
@@ -369,6 +541,16 @@ def when_text(opt, overall):
     return ", ".join(f"{w} ({v})" for _, w, v in rows[:3]) or "no clear pattern (spread over the games)"
 
 
+def spikes_text(x):
+    """'9:10 (#2) +0.12, 15:40 (#4) +0.08; best vs the field at 15:40'."""
+    sp = x.get("spikes") or []
+    t = ", ".join(f"{s['t'] // 60}:{s['t'] % 60:02d} (#{s['k']}) {s['jump']:+.2f}" for s in sp) or "none"
+    pk = x.get("peak")
+    if pk:
+        t += f"; best vs the field at {pk['t'] // 60}:{pk['t'] % 60:02d} ({pk['vs_field']:+.2f})"
+    return t
+
+
 def write_picks_md(allres):
     L = ["# Sim 2.0 picks (step b): robust build per goal vs the live tab", "",
          "Made by `tools/sim2_picks.py` (method `tools/search2.py`, goals `data/goals.json`). Raw: `results/sim2_picks.json`.",
@@ -390,6 +572,18 @@ def write_picks_md(allres):
         p = r["pick"]
         L.append(f"- **Robust pick:** {fmt(p['order'])}")
         L.append(f"  - mean {p['mean']:+.3f}, worst {p['worst']:+.3f}, top share {p['top_share']:.0%}")
+        if p.get("identity"):
+            L.append(f"  - plays as: **{p['identity']}** ({p['clarity']:.0%} of its damage from one source)")
+            L.append(f"  - power spikes: {spikes_text(p)}")
+            L.append("  - gap flags: " + ("; ".join(f["text"] for f in p["flags"]) if p["flags"] else "none"))
+        rb = r.get("robust_pick_before_tiebreak")
+        if rb and list(rb) != list(p["order"]):
+            L.append(f"  - tie-break: picked over {fmt(rb)} (tied; fewer gap flags, then the clearer identity)")
+        om = r.get("other_haste_model")
+        if om:
+            L.append(f"  - under the other Haste model ('{om['model']}'): robust pick "
+                     + ("the same" if om["same_as_robust_pick"] else
+                        f"**changes** to {fmt(om['robust_pick'])} (mean {om['mean']:+.3f}, top share {om['top_share']:.0%})"))
         if r.get("live_stats"):
             ls = r["live_stats"]
             L.append(f"- **Live tab:** {fmt(ls['order'])}" + ("" if ls["legal_for_goal"] else " (breaks this goal's rules)"))
@@ -437,12 +631,23 @@ def write_picks_md(allres):
                  + (f"; cut widened {c['widened']}x" if c["widened"] else "") + ".")
         L.append(f"- Run time: {r['timings_s']}")
         L.append("")
-        L.append("| Finalist | Mean | Worst | Top share |")
-        L.append("|---|---|---|---|")
-        for row in r["grid"]["stats"][:14]:
+        ps = {tuple(x["order"]): x for x in r.get("playstyle", [])}
+        L.append("| Finalist | Mean | Worst | Top share | Plays as | Spikes | Gap flags |")
+        L.append("|---|---|---|---|---|---|---|")
+        for row in r["grid"]["stats"]:
             tag = " (live)" if r.get("live") and row["order"] == r["live"] else ""
-            L.append(f"| {fmt(row['order'])}{tag} | {row['mean']:+.3f} | {row['worst']:+.3f} | {row['top_share']:.0%} |")
+            x = ps.get(tuple(row["order"]), {})
+            fl = ", ".join(f["flag"] for f in x.get("flags", [])) or "-"
+            L.append(f"| {fmt(row['order'])}{tag} | {row['mean']:+.3f} | {row['worst']:+.3f} | {row['top_share']:.0%} | "
+                     f"{x.get('identity', '?')} ({x.get('clarity', 0):.0%}) | {spikes_text(x) if x else '?'} | {fl} |")
         L.append("")
+        if r.get("tie_group") and len(r["tie_group"]) > 1:
+            L.append("Tie group of the robust pick (top share within "
+                     f"{KNOBS['sim2_tiebreak_share']:.0%} and mean within {s2.TIE}), in tie-break order:")
+            for g in r["tie_group"]:
+                L.append(f"- {fmt(g['order'])}: {g['flags']} flags, clarity {g['clarity']:.0%}, "
+                         f"top share {g['top_share']:.0%}, mean {g['mean']:+.3f}")
+            L.append("")
     open(os.path.join(RESULTS, "sim2_picks.md"), "w", encoding="utf-8", newline="").write("\n".join(L) + "\n")
 
 

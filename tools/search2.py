@@ -297,8 +297,11 @@ def _ref(ref_setup, ctx, need):
     """The yardstick at one moment (cached per worker): calibrated duels
     (ref_setup ends the duel even vs an enemy of ctx['enemy_vim'] at enemy_f 1;
     enemy_f then makes it weaker / stronger) and its own judge numbers."""
+    # the worker pool lives across runs: every knob that moves the ref is in the key
     key = (ctx["key"], ctx["level"], round(ctx["t"]), round(ctx["kills"]), round(ctx["enemy_vim"]),
-           ctx.get("enemy_f", 1.0), KNOBS.get("enemy_magic_share"), KNOBS["dt"], tuple(sorted(need)))
+           ctx.get("enemy_f", 1.0), KNOBS.get("enemy_magic_share"), KNOBS["dt"], tuple(sorted(need)),
+           KNOBS.get("haste_model"), KNOBS.get("haste_cut_cap"), KNOBS.get("rage_pierce_creatures"),
+           tuple(sorted((ref_setup.get("page") or {}).items())))
     if key in _REF:
         return _REF[key]
     base = {"level": ctx["level"], "game_time_s": ctx["t"], "creature_kills": ctx["kills"],
@@ -783,3 +786,199 @@ def spearman(a, b):
     if len(a) < 3:
         return float("nan")
     return float(np.corrcoef(ra, rb)[0, 1])
+
+
+
+# ------------------------------------------------------------ 5. playstyle layer + gap flags
+# Engineering calls (Sim 2.0 (b), 2026-12-22), the why in one line each:
+# - identity = where the damage comes from (biggest source) + body (Health x
+#   resists vs the ref's) + tempo (kill time vs the ref's): the three things
+#   a player feels in a fight.
+# - "clearer" identity = a bigger share of the damage from its single biggest
+#   source: one thing to press to win is easier to play and to write a guide for.
+# - stacked stat: >= sim2_stack_share of the build's stat vim in one stat AND
+#   >= sim2_stack_ratio x the next stat. The average legendary's biggest
+#   stat is a third (Power 0.33), so half in one line at 2.5x the next is a
+#   one-stat build, far from the mixes the vim values were measured in.
+def stat_vim_shares(items):
+    """Share of the build's stat vim (stat_vim prices) per stat, biggest first."""
+    rates = KNOBS["stat_vim"]
+    tot = collections.Counter()
+    for n in items:
+        for k, v in item_stats(n).items():
+            tot[k] += v * rates.get(k, 0.0)
+    s = sum(tot.values()) or 1.0
+    return dict(sorted(((k, v / s) for k, v in tot.items() if v > 0), key=lambda x: -x[1]))
+
+
+def stacked_stat(items):
+    """(stat, share, x next) if one stat is stacked far past the others, else None."""
+    sh = list(stat_vim_shares(items).items())
+    if len(sh) < 2:
+        return (sh[0][0], 1.0, float("inf")) if sh else None
+    (k, a), (_, b) = sh[0], sh[1]
+    if a >= KNOBS["sim2_stack_share"] and a >= KNOBS["sim2_stack_ratio"] * b:
+        return k, round(a, 3), round(a / b, 2)
+    return None
+
+
+def haste_past_cap(haste, cdr, coef):
+    """(Haste where cooldowns stop shrinking, Haste past it). Past the cap
+    Haste still gives attack speed and move speed, not shorter cooldowns.
+    flat_pct: cap = (cap - CDR) / coef x 100. ratio: 100/(100 + coef x H)
+    x (1 - CDR) = 1 - cap."""
+    cap = KNOBS.get("haste_cut_cap")
+    if cap is None or coef <= 0:
+        return None, 0.0
+    if KNOBS.get("haste_model", "flat_pct") == "ratio":
+        need = (1 - cdr) / (1 - cap)
+        h_cap = max(0.0, (need - 1) * 100.0 / coef)
+    else:
+        h_cap = max(0.0, (cap - cdr) * 100.0 / coef)
+    return h_cap, max(0.0, haste - h_cap)
+
+
+def source_group(src):
+    """'tag:fn1>fn2>...' (sim.Engine.dealt_src) -> a damage source:
+    attacks / item_on_hit (folded into attacks later) / spin / Q W E R /
+    item_dot / item_spell / other."""
+    tag, _, chain = src.partition(":")
+    fns = chain.split(">")
+    if tag == "basic":
+        return "attacks"
+    if tag == "item":
+        if fns[0] in ("on_hit", "basic_attack"):
+            return "item_on_hit"
+        if fns[0] == "tick":
+            return "item_dot"
+        if fns[0] == "ability_hit":
+            return "item_spell"
+        return "other"
+    if tag == "ability":
+        for f in fns:
+            if f == "spin_tick":
+                return "spin"
+            for pre in ("cast_", "w_", "q_", "e_", "r_"):
+                if f.startswith(pre) and len(f) > len(pre):
+                    letter = (f[len(pre)] if pre == "cast_" else pre[0]).upper()
+                    if letter in "QWER":
+                        return letter
+        return "other"
+    return "other"
+
+
+def damage_sources(dealt_src):
+    """{group: share of damage}; on-hit item damage counts with the attacks
+    (it needs the attack), kept separately as 'on_hit_part' of it."""
+    tot = sum(dealt_src.values()) or 1.0
+    g = collections.Counter()
+    for k, v in dealt_src.items():
+        g[source_group(k)] += v / tot
+    on_hit = g.pop("item_on_hit", 0.0)
+    if on_hit:
+        g["attacks"] += on_hit
+    out = dict(sorted(g.items(), key=lambda x: -x[1]))
+    out["on_hit_part"] = on_hit / out["attacks"] if out.get("attacks") else 0.0
+    return out
+
+
+SOURCE_WORDS = {"attacks": "auto-attack", "spin": "spin-to-win", "item_dot": "burn",
+                "item_spell": "spell-proc", "other": "mixed"}
+
+
+def identity(sources, ehp_ratio, kill_ratio, healed_share, ability_names=None):
+    """One line + clarity. sources = damage_sources(); ehp_ratio = its
+    effective Health / the ref's; kill_ratio = the ref's kill time / its
+    own (> 1 = kills faster); healed_share = Health healed in the duel /
+    max Health. Returns (text, clarity, parts)."""
+    ability_names = ability_names or {}
+    groups = [(k, v) for k, v in sources.items() if k != "on_hit_part"]
+    top, share = groups[0] if groups else ("other", 0.0)
+    fam = {"abilities": sum(v for k, v in groups if len(k) == 1 or k == "spin"),
+           "items": sum(v for k, v in groups if k.startswith("item"))}
+    if share < KNOBS["sim2_identity_min_share"]:
+        # no single source leads: name the family if one carries the fight
+        word = ("ability-combo" if fam["abilities"] >= 0.6 else
+                "item-proc" if fam["items"] >= 0.4 else "all-round")
+    elif top == "attacks":
+        word = "on-hit" if sources.get("on_hit_part", 0.0) >= 0.25 else "auto-attack"
+    elif len(top) == 1 and top in "QWER":
+        word = f"{ability_names.get(top, top)} ({top})"
+    else:
+        word = SOURCE_WORDS.get(top, top)
+    tank = ehp_ratio >= KNOBS["sim2_tank_ehp"]
+    glass = ehp_ratio <= KNOBS["sim2_glass_ehp"]
+    fast = kill_ratio >= KNOBS["sim2_fast_kill"]
+    role = {(True, False, True): "juggernaut", (True, False, False): "tank",
+            (False, True, True): "assassin", (False, True, False): "glass cannon",
+            (False, False, True): "skirmisher", (False, False, False): "bruiser"}[(tank, glass, fast)]
+    text = f"{word} {role}" + (" with sustain" if healed_share >= KNOBS["sim2_sustain_share"] else "")
+    return text, round(share, 3), {"source": top, "role": role, "ehp_ratio": round(ehp_ratio, 3),
+                                   "kill_ratio": round(kill_ratio, 3), "healed_share": round(healed_share, 3)}
+
+
+def power_spikes(per_buy, field, n=2):
+    """per_buy: [{t, k, score}] of one build; field: {build: per_buy} (the
+    finalists). The field curve at time t = the median of every build's
+    score at t (each build holds its last checkpoint's score). Spike = a
+    buy where (own - field) jumps most. Returns the n biggest positive jumps
+    [{t, k, jump, vs_field}] in time order, and the moment it is strongest
+    vs the field."""
+    def at(pb, t):
+        v = pb[0]["score"]
+        for p in pb:
+            if p["t"] <= t + 1e-9:
+                v = p["score"]
+        return v
+
+    def rel(t):
+        return at(per_buy, t) - float(np.median([at(pb, t) for pb in field.values()]))
+
+    jumps = []
+    for i, p in enumerate(per_buy):
+        before = rel(p["t"] - 1) if i else 0.0
+        now = rel(p["t"])
+        jumps.append({"t": p["t"], "k": p["k"], "jump": round(now - before, 4), "vs_field": round(now, 4)})
+    up = sorted([j for j in jumps if j["jump"] > 0], key=lambda j: -j["jump"])[:n]
+    peak = max(jumps, key=lambda j: j["vs_field"]) if jumps else None
+    return sorted(up, key=lambda j: j["t"]), peak
+
+
+def tie_break(stats, info, pick, tie=TIE):
+    """Among builds tied with the robust pick (top share within
+    sim2_tiebreak_share of it AND mean within `tie`): fewest gap flags
+    first, then the clearer identity (bigger share from one damage source),
+    then the old order (top share, mean). info[build] = {"flags": [...],
+    "clarity": x}. Returns (pick, the tied group in the new order)."""
+    p = stats[pick]
+    group = [b for b in stats if b in info
+             and stats[b]["top_share"] >= p["top_share"] - KNOBS["sim2_tiebreak_share"] - 1e-9
+             and stats[b]["mean"] >= p["mean"] - tie - 1e-12]
+    if pick not in group:
+        group.append(pick)
+    group.sort(key=lambda b: (len(info.get(b, {}).get("flags", [])), -info.get(b, {}).get("clarity", 0.0),
+                              -stats[b]["top_share"], -stats[b]["mean"]))
+    return group[0], group
+
+
+def detail_job(cand, ref_setup, ctx, dt):
+    """One centre look at a build at one moment: damage sources, body and
+    tempo vs the ref, sustained damage on the tanky check (Health x2, a
+    stand-in for long single-target fights like the Parasite)."""
+    KNOBS["dt"] = dt
+    KNOBS["enemy_magic_share"] = None
+    checks, _ = _ref(ref_setup, ctx, ("duel",))
+    pol = "opener" if ctx["level"] >= 6 else None
+    out = {}
+    for name, setup in (("cand", cand), ("ref", ref_setup)):
+        r1 = lg.run_duel(dict(setup, trace_sources=True), checks[0], pol)
+        r2 = lg.run_duel(setup, checks[1], pol)
+        e = sim.make_engine(dict(setup, kills0=ctx["kills"]), level=ctx["level"], t=ctx["t"])
+        st = e.stats()
+        ehp = st.max_hp * (2 + (st.armor + st.mr) / 100.0) / 2.0
+        out[name] = {"ttk": r1["ttk"], "dps_long": r2["dealt"] / max(1e-6, r2["ttk"]), "ehp": ehp,
+                     "healed_share": r1["healed"] / max(1.0, r1["max_hp"]), "dealt_src": r1["dealt_src"],
+                     "haste": st.haste, "cdr": st.cdr, "cdr_coef": getattr(st, "cdr_coef", 0.0),
+                     "stats": {k: round(getattr(st, k), 2) for k in ("max_hp", "armor", "mr", "power", "haste",
+                                                                      "mastery", "attack_interval")}}
+    return out
