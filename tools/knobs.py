@@ -509,6 +509,8 @@ KNOBS = {
     "sim2_clarity_margin": 0.05,
     # Finalists re-judged on the grid under the other Haste model (best by mean).
     "sim2_other_model_n": 15,
+    # Gap-flag field: the finalists + this many stage-2 builds spread over its ranking.
+    "sim2_field_extra": 30,
 }
 
 

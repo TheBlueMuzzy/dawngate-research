@@ -423,9 +423,17 @@ def comp_leads(goal, by, fin):
 
 def playstyle_layer(goal, key, setup, curves, fin, by, table):
     """Identity, power spikes and gap flags for every finalist; the what-if
-    runs behind the flags. Returns (info {build: {...}}, whatif summary)."""
+    runs behind the flags. Returns (info {build: {...}}, whatif summary).
+    "The field" = the finalists + sim2_field_extra stage-2 builds spread
+    evenly over stage 2's ranking (the finalists alone are mostly near-copies
+    of the pick, so a lead over them says little). Power spikes use every
+    stage-2 build (their curves are already there)."""
     sh = goal["shaper"]
     t0 = time.time()
+    ranked2 = sorted((b for b in by if s2.legal(b, goal) and b not in fin), key=lambda b: -by[b]["score"])
+    n_extra = min(KNOBS["sim2_field_extra"], len(ranked2))
+    extra = [ranked2[i] for i in np.unique(np.linspace(0, len(ranked2) - 1, n_extra).astype(int))] if n_extra else []
+    allb = list(fin) + extra
     # the what-if centre runs: today's knobs, the other Haste model, Armor/MR
     # vim rates x1.5 and /1.5, and (only if a finalist holds Rage and the
     # goal judges a creature fight) Rage piercing creature defences
@@ -434,23 +442,23 @@ def playstyle_layer(goal, key, setup, curves, fin, by, table):
     what = {"base": None, "haste_" + other: {"haste_model": other},
             "armor_mr_x1.5": {"stat_vim": dict(rates, Armor=rates["Armor"] * 1.5, MagicResist=rates["MagicResist"] * 1.5)},
             "armor_mr_/1.5": {"stat_vim": dict(rates, Armor=rates["Armor"] / 1.5, MagicResist=rates["MagicResist"] / 1.5)}}
-    if goal["judge"].get("clear_hp") and any("Rage" in b for b in fin):
+    if goal["judge"].get("clear_hp") and any("Rage" in b for b in allb):
         what["rage_pierces_creatures"] = {"rage_pierce_creatures": True}
-    sc = {name: centre_scores(goal, setup, curves, fin, key, ov) for name, ov in what.items()}
+    sc = {name: centre_scores(goal, setup, curves, allb, key, ov) for name, ov in what.items()}
     ld = {name: leads(v) for name, v in sc.items()}
     log(f"  playstyle: what-if centre runs {list(what)} in {time.time() - t0:.0f} s")
 
     # one detail run per finalist at its last buy (full build), centre
     jobs = []
-    for b in fin:
+    for b in allb:
         _, js = s2.build_jobs(setup, list(b), curves, key, ("duel",), {"mix": None, "enemy": 1.0, "timing": 1.0}, (0.025,))
         cand, ref, ctx = js[-1][:3]
         jobs.append((cand, ref, ctx, 0.025))
-    det = dict(zip(fin, s2.pmap(s2.detail_job, jobs)))
+    det = dict(zip(allb, s2.pmap(s2.detail_job, jobs)))
     names = ability_names(sh)
-    cl = comp_leads(goal, by, fin)
+    cl = comp_leads(goal, by, allb)
     dps_med = float(np.median([d["cand"]["dps_long"] for d in det.values()]))
-    field = {b: by[b]["per_buy"] for b in fin}
+    field = {b: by[b]["per_buy"] for b in by if s2.legal(b, goal) and by[b].get("per_buy")}
     lmin, lost = KNOBS["sim2_lead_min"], KNOBS["sim2_lead_lost"]
     info = {}
     for b in fin:
@@ -499,7 +507,8 @@ def playstyle_layer(goal, key, setup, curves, fin, by, table):
                    "stats_full": d["stats"], "haste_cap": round(h_cap, 1) if h_cap is not None else None,
                    "haste_past_cap": round(past, 1), "dps_long_vs_field": round(d["dps_long"] / dps_med, 3)}
     summary = {"field_median": {n: round(float(np.median(list(v.values()))), 4) for n, v in sc.items()},
-               "runs": list(what), "seconds": round(time.time() - t0, 1)}
+               "runs": list(what), "field": len(allb), "field_extra": [list(b) for b in extra],
+               "spike_field": len(field), "seconds": round(time.time() - t0, 1)}
     return info, summary
 
 
