@@ -108,13 +108,41 @@ def test_desecrator_q_knocks_up_every_creature():
 
 
 def test_desecrator_q_cooldown_with_haste():
-    # flat % model: 13 s x (1 - 0.5 x 40 / 100) = 10.4 s (Basko's 0.6 would give 9.88)
+    # flat % model: 13 s x (1 - 0.5 x 40 / 100) = 10.4 s (Basko's 0.6 would give 9.88),
+    # paid 0.1 s into the cast (kits.md)
     eng = sim.make_engine(setup("desecrator", "QEWQQ", page={"Haste": 40}))
     eng.enemies = [creature()]
     only(eng, "Q")
     eng.attack_ready = 1e9
     eng.step(0.05)
-    assert eng.ready["Q"] == pytest.approx(13 * (1 - 0.5 * 40 / 100))
+    assert eng.ready["Q"] == pytest.approx(0.1 + 13 * (1 - 0.5 * 40 / 100))
+
+
+def test_desecrator_q_one_by_one_hits_the_angry_creature():
+    # review 2026-12-22: with one target allowed, the angry creature is hit, the calm one stays calm
+    eng = sim.make_engine(setup("desecrator", "QEWQQ"))
+    calm, angry = creature(), creature()
+    calm.aggro = False
+    eng.enemies = [calm, angry]
+    eng.cast_Q(eng.stats(), aoe_ok=False)
+    assert lost(angry) > 0 and lost(calm) == 0 and not calm.aggro
+
+
+def test_desecrator_r_casts_three_clouds_in_14_s():
+    # kits.md: up to 3 casts within 14 s; clouds last 8 s and don't stack
+    eng = sim.make_engine(setup("desecrator", "QEWQQ"))
+    eng.ranks = {"Q": 0, "W": 0, "E": 0, "R": 1}
+    eng.enemies = [shaper()]
+    eng.attack_ready = 1e9
+    casts = []
+    real = eng.cast_R
+    eng.cast_R = lambda tgt, st: (casts.append(eng.t), real(tgt, st))
+    end = eng.t + 20
+    while eng.t < end - 1e-9:
+        eng.step(0.05, r_policy="opener")
+    assert len(casts) == 3
+    assert casts[-1] - casts[0] <= 14.0
+    assert casts[1] - casts[0] >= 8 - 1.05 - 1e-6 - 0.1     # no stacking until the window forces it
 
 
 def test_desecrator_mindrot_doubled_vs_creatures_once_per_5s():

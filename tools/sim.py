@@ -1882,6 +1882,7 @@ class DesecratorEngine(Engine):
         self.r_casts_left = 0
         self.r_window_until = -1.0
         self.r_next_tick = 1e9
+        self.r_last_cast = -1e9
         self.r_rank = 0
         self.camp_type = None
         self.mindrot_dealt = 0.0      # bookkeeping: passive damage dealt
@@ -1919,11 +1920,13 @@ class DesecratorEngine(Engine):
     def cast_Q(self, st, aoe_ok=True):
         r = self.ranks["Q"]
         self.used_ability("Q", st)
-        self.ready["Q"] = self.t + bk.ability_cooldown(ds.cd_value(ds.Q_CD, r), st)
+        self.ready["Q"] = self.t + ds.CD_PAID_AT + bk.ability_cooldown(ds.cd_value(ds.Q_CD, r), st)
         hits = [e for e in self.alive_enemies() if self.in_reach(e, ds.Q_RANGE)]
+        # angry first, then lowest Health; one_by_one keeps only that one (review 2026-12-22:
+        # cutting before sorting hit and woke a calm creature)
+        hits.sort(key=lambda e: (not e.aggro, e.hp))
         if not aoe_ok:
             hits = hits[:1]
-        hits.sort(key=lambda e: (not e.aggro, e.hp))
         n_big = KNOBS["desecrator_q_big_hits"]
         for i, e in enumerate(hits):
             big = (n_big is None or i < n_big) and (self.gap is None or not e.is_shaper or self.gap <= ds.Q_BIG_REACH)
@@ -1950,7 +1953,7 @@ class DesecratorEngine(Engine):
     def cast_E(self, st):
         r = self.ranks["E"]
         self.used_ability("E", st)
-        self.ready["E"] = self.t + bk.ability_cooldown(ds.cd_value(ds.E_CD, r), st)
+        self.ready["E"] = self.t + ds.CD_PAID_AT + bk.ability_cooldown(ds.cd_value(ds.E_CD, r), st)
         self.e_pending.append([self.t + KNOBS["desecrator_e_delay_s"], r])
 
     def e_land(self, st):
@@ -1970,12 +1973,17 @@ class DesecratorEngine(Engine):
                 e.slow_pct, e.slow_until = ds.E_ZONE_SLOW, t + ds.E_ROOT + ds.E_ZONE_S
 
     def r_open(self):
-        """A Deathfog recast is open: casts left, inside the 14 s window,
-        and the last cloud is about to end (clouds don't stack)."""
+        """A Deathfog recast is open: casts left, inside the 14 s window, and
+        either the last cloud is about to end (clouds don't stack) or waiting
+        that long would leave no room for the casts still left. The casts left
+        share the rest of the window evenly, so all 3 land: about 0 / 7 / 13.9 s
+        (review 2026-12-22: waiting for each cloud to end lost the 3rd cast)."""
         if self.r_casts_left <= 0 or self.t > self.r_window_until:
             return False
-        last_end = max(c[1] for c in self.r_clouds) if self.r_clouds else -1.0
-        return self.t + KNOBS["desecrator_r_land_s"] >= last_end
+        land_s = KNOBS["desecrator_r_land_s"]
+        wait = ds.R_CLOUD_S - land_s                           # next cloud lands as the last one ends
+        share = (self.r_window_until - 0.1 - self.r_last_cast) / self.r_casts_left
+        return self.t >= self.r_last_cast + min(wait, share) - 1e-9
 
     def cast_R(self, tgt, st):
         t = self.t
@@ -1994,6 +2002,7 @@ class DesecratorEngine(Engine):
             self.r_casts_left -= 1
             if self.r_casts_left <= 0:
                 self.ready["R"] = t + cd
+        self.r_last_cast = t
         land = t + KNOBS["desecrator_r_land_s"]
         self.r_clouds.append([land, land + ds.R_CLOUD_S])
         if self.r_next_tick >= 1e9:               # no ticks running: start at the landing
@@ -2096,6 +2105,7 @@ class DesecratorEngine(Engine):
     def fight(self, enemies, max_s=180.0, no_death=False):
         out = super().fight(enemies, max_s=max_s, no_death=no_death)
         self.e_pending = []                        # a late E has nothing left to hit
+        self.r_clouds, self.r_next_tick = [], 1e9  # nor a cloud still up (review: it ticked on the next fight)
         return out
 
 

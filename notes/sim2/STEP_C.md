@@ -12,7 +12,7 @@ No build searches run for them yet (main chat decides). The site is untouched.
   - Q: every creature in the camp takes the big hit (90-290 + 80% Power) and is knocked up 0.75 s (no swings).
   - W: creatures swing 15-35% slower for 2 s (new small hook in the shared engine: "attack-speed slow").
   - E: lands **1 s after** the cast on the whole camp.
-  - R (Deathfog): up to 3 clouds in 14 s, % max Health a second, capped 125/200/275 a tick on creatures. Shapers only for now
+  - R (Deathfog): up to 3 clouds in 14 s (the casts share the window: about 0 / 7 / 13.9 s), % max Health a second, capped 125/200/275 a tick on creatures. Shapers only for now
     (knob `desecrator_r_camp_types` turns it on for buff camps / Parasite later).
 - **Viridian** (`tools/viridian.py`, `sim.ViridianEngine`):
   - His own base stats (530 Health, 19.5 Armor, 59 attack, 395 speed), Haste 0.6 on cooldowns, 0.3 on attack speed.
@@ -40,7 +40,7 @@ No build searches run for them yet (main chat decides). The site is untouched.
 |---|---|---|---|---|---|---|---|
 | Petrus | Ravager | EQWQQ | **100.7 s** | 16.7 s | 462 | 497 / 851 | 5:18, 1672 |
 | Freia | Duelist | QEWQQ | 115.0 s | 14.8 s | 270 | 298 / 860 | 5:26, 1693 |
-| Desecrator | Warden | QEWQQ | 138.1 s | 20.4 s | 480 | 633 / 876 | 6:00, 1780 |
+| Desecrator | Warden | QEWQQ | 138.8 s | 20.6 s | 480 | 645 / 876 | 6:01, 1783 |
 | Basko | Warden | QEWQQ | 142.2 s | 19.6 s | 527 | 764 / 858 | 6:03, 1786 |
 | Salous | Warden | WQWEW | 146.7 s | 14.2 s | 421 | 671 / 858 | 6:38, 1878 (his route is longer) |
 | Viridian | Ravager | QEWEE | 159.5 s | 22.8 s | 558 | **870 / 870** (full) | 6:21, 1833 |
@@ -54,7 +54,15 @@ No build searches run for them yet (main chat decides). The site is untouched.
     Rage drained on every walk heals him ~1100 Health over the clear, so he reaches the lane full.
 - First back = when the second loop recalls (no buys), and the vim he holds then.
 
+## Review fixes (2026-12-22, after an independent review; 158 tests)
+- Deathfog never cast its 3rd cloud (each recast waited for the last cloud to end, so the 3rd fell past 14 s). Now the casts left share the rest of the window. Test: `test_desecrator_r_casts_three_clouds_in_14_s`.
+- Q with one target allowed hit the first creature in the list (and woke a calm one). Now it hits the angry one. Test: `test_desecrator_q_one_by_one_hits_the_angry_creature`.
+- Q and E cooldowns now start 0.1 s into the cast (kits.md), and Deathfog clouds no longer carry into the next fight.
+- Effect on his first clear: fights 138.1 -> 138.8 s, Health at the lane 633 -> 645, first back 6:01 with 1783 vim. Other five shapers unchanged.
+
 ## UNSURE numbers (not in the extracted game scripts)
+- Deathfog's per-tick cap (125/200/275 vs creatures) is applied to the raw number, before Mastery, Vanguard and Hunter +10%, so a tick can land a little above it. Where the game applies the cap: not known.
+- E's slow zone lasts 3 s after the 1 s root (4 s from the landing). kits.md "the zone then stays 3 s" could also mean 3 s from the landing. Only matters in gank chases.
 - **Desecrator's basic attack** (script missing): 61 + 2.85/level, Power ratio 0.8, 1.5 s, +2.4% attack speed a level,
   Haste -> attack speed 0.5 are the wiki's. Assumed physical, like every melee basic. No wind-up.
 - **Mindrot's 5 s per-target limit on creatures**: the logic sits in the missing basic script (wiki says every target).

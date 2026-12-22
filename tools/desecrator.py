@@ -54,6 +54,7 @@ Q_BIG_REACH = 374                                   # 11 m (firstGraveSpacing 6 
 Q_KNOCKUP = 0.75                                    # modifier_Desecrator_Q_Knockup duration
 Q_RANGE = ABIL["Q"]["range_units"][0]               # 985
 Q_CD = ABIL["Q"]["cooldown_seconds"]                # 13..11
+CD_PAID_AT = 0.1                                    # Q and E cooldowns are paid 0.1 s into the cast (kits.md)
 
 # W Chilling Presence (ability_Desecrator_W_FrozenAura, _W_Slow, _W_TargetSlow)
 W_SLOW = [p / 100.0 for p in _ranks("W", 0)]        # 0.15..0.35 move AND attack speed
