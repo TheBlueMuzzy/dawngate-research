@@ -1,6 +1,10 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, night): DELIVERED — Petrus tabs (Sim 2.0 + weaving) merged to main and live
+## ▶ RESUME HERE (2026-12-22, night): Sim 2.0 step (c) BUILDING on dev/sim2-c — helper sim2c-builder adds Desecrator + Viridian
+- Brief: engines in tools/sim.py from notes/sim2/kits.md §3-4, wired into run_clear/search2/vim_values/sim2_picks, tests tools/tests/test_sim2_shapers.py, first clears -> notes/sim2/STEP_C.md. Not touching guide_data/site/goals; no build searches yet (main decides). If the helper died: read its commits on dev/sim2-c + STEP_C.md, finish from there.
+- After it lands: check its numbers against kits.md myself, review the diff, then ask Muzzy for one logged real clear each (Desecrator, Viridian) to check against.
+
+## (earlier) DELIVERED — Petrus tabs (Sim 2.0 + weaving) merged to main and live
 - Live: https://thebluemuzzy.github.io/dawngate-research/#petrus (Pages deploys on push to main touching site/). No version numbers in this project (research repo, no version.json / tags).
 - NEXT: Sim 2.0 step (c) Desecrator + Viridian, then (d) Parasite, (e) real enemy kits + first-clear decision tree (+ "hold an ability to bait their dash" idea, Muzzy 2026-12-22). Still open in his queue: logged clears for Basko/Salous/Freia. New sim work goes on a fresh dev/<name> branch.
 - Log 2026-12-22: merged dev/ground-truth -> main (2de4adf); site diff = guide.json + one space in App.tsx (read by me, no bugs; static page, no security surface). No GitHub Checks workflow (merge.mjs warned).
