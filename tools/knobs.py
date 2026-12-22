@@ -69,6 +69,11 @@ KNOBS = {
     "vanquish_base": 300.0,
     "vanquish_per_level": 30.0,
     "vanquish_cooldown_s": 75.0,
+    # Vanquish again the moment it is ready mid-fight on a listed camp (Muzzy's match 4, 2026-12-21)
+    "vanquish_mid_fight": True,
+    # Petrus' basic attacks: "biggest" = on the big creature while the spin finishes the small ones (how
+    # Muzzy plays: match 4 small fish died at 14 s, the big one at 17 s), "smallest" = the old rule
+    "petrus_basic_target": "biggest",
     # Which camps get it (data/jungle.json camp "type"). Muzzy (2026-12-19):
     # "usually on the big camps and money pigs and the center monster
     # (parasite). The small camps are easy enough. Always on the biggest

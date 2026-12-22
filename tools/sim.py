@@ -888,7 +888,13 @@ class Engine:
         self.start_fight(enemies)
         dt = KNOBS["dt"]
         end = self.t + max_s
+        camp_type = getattr(self, "fight_camp_type", None)
         while self.alive_enemies() and (self.hp > 0 or no_death) and self.t < end:
+            # Vanquish the moment it comes back mid-fight, not only at the start of a camp (knob
+            # vanquish_mid_fight; Muzzy's match 4: the fungus buff died in 10.2 s, the sim needed 15+)
+            if (KNOBS.get("vanquish_mid_fight", True) and camp_type is not None
+                    and self.t >= self.vanq_ready and KNOBS["vanquish"]):
+                self.vanquish(self.alive_enemies(), camp_type)
             self.step(dt)
         self.in_combat = False
         self.out_of_combat_since = self.t
@@ -1043,8 +1049,13 @@ class PetrusEngine(Engine):
         if not foes:
             return False
         angry = [e for e in foes if e.aggro]
-        tgt = min(angry or foes, key=lambda e: e.hp)          # basic attacks: smallest first
         big = max(foes, key=lambda e: (e.max_hp, e.hp))        # Q: most max Health
+        # basic attacks: smallest first, or (knob petrus_basic_target "biggest") on the big creature the way
+        # Muzzy plays it (match 4 log: the small ones die late, from the spin, the big one early)
+        if KNOBS.get("petrus_basic_target", "smallest") == "biggest":
+            tgt = big
+        else:
+            tgt = min(angry or foes, key=lambda e: e.hp)
         aoe_ok = self.tactic == "all_in" or len(foes) == 1 or all(e.aggro for e in foes)
         rk = self.ranks
         spinning = self.spinning()
@@ -1846,7 +1857,11 @@ def run_clear(setup, start_level=1, start_time=0.0, start_xp=0.0, recall=False, 
                 enemies.append(make_creature(cr["creature_id"], e.t))
         t0 = e.t
         e.vanq_used = e.vanquish(enemies, camp["camp"].get("type")) > 0
-        return t0, e.fight(enemies, no_death=not recall)
+        e.fight_camp_type = camp["camp"].get("type")
+        try:
+            return t0, e.fight(enemies, no_death=not recall)
+        finally:
+            e.fight_camp_type = None
 
     for c in camps:
         if not recall:
