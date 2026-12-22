@@ -1,0 +1,33 @@
+build (Glory slot)           score  core   full   duel16  vs Glory
+Glory (his match-1 build)    +1.493 +1.611 +1.375 -0.007  +0.000
+Glory, Stability last        +1.498 +1.611 +1.385 -0.012  +0.005
+Potency                      +1.531 +1.639 +1.422 +0.027  +0.038
+Subjugation                  +1.531 +1.603 +1.458 +0.130  +0.038
+Conquest                     +1.529 +1.675 +1.382 -0.118  +0.036
+Judgement                    +1.525 +1.617 +1.432 +0.103  +0.032
+Destruction                  +1.508 +1.570 +1.446 +0.046  +0.015
+Rebirth                      +1.502 +1.546 +1.459 +0.118  +0.009
+Equilibrium                  +1.499 +1.564 +1.434 +0.073  +0.006
+Adamance                     +1.463 +1.588 +1.337 -0.071  -0.030
+Influence                    +1.462 +1.544 +1.379 -0.108  -0.031
+Vengeance                    +1.461 +1.592 +1.331 -0.047  -0.032
+Empathy                      +1.444 +1.514 +1.375 +0.008  -0.049
+Valor                        +1.439 +1.566 +1.312 -0.060  -0.054
+Rage                         +1.429 +1.514 +1.343 -0.021  -0.064
+Stability                    +1.423 +1.534 +1.312 -0.118  -0.069
+Zeal                         +1.408 +1.474 +1.342 -0.106  -0.085
+Grace                        +1.397 +1.479 +1.316 -0.146  -0.095
+Hope                         +1.396 +1.461 +1.331 -0.059  -0.097
+Ambition                     +1.341 +1.258 +1.425 +0.035  -0.151
+Devotion                     +1.326 +1.395 +1.256 -0.180  -0.167
+Momentum                     +1.222 +1.138 +1.307 -0.135  -0.270
+Oppression                   +1.106 +0.940 +1.273 -0.147  -0.387
+  Glory (his match-1 build)  25:00 {'max_hp': 4043, 'armor': 116, 'mr': 98, 'power': 195, 'haste': 20}  duel16 {'ttk': 6.05, 'dps': 413, 'glory_dps': 47, 'glory_share': 0.114}
+  Potency                    25:00 {'max_hp': 3643, 'armor': 76, 'mr': 98, 'power': 199, 'haste': 50}  duel16 {'ttk': 5.05, 'dps': 499, 'glory_dps': 0, 'glory_share': 0.0}
+  Subjugation                25:00 {'max_hp': 3643, 'armor': 131, 'mr': 133, 'power': 189, 'haste': 45}  duel16 {'ttk': 7.25, 'dps': 359, 'glory_dps': 0, 'glory_share': 0.0}
+  Conquest                   25:00 {'max_hp': 3643, 'armor': 76, 'mr': 98, 'power': 219, 'haste': 45}  duel16 {'ttk': 5.68, 'dps': 455, 'glory_dps': 0, 'glory_share': 0.0}
+  Judgement                  25:00 {'max_hp': 3893, 'armor': 76, 'mr': 98, 'power': 232, 'haste': 20}  duel16 {'ttk': 5.01, 'dps': 501, 'glory_dps': 0, 'glory_share': 0.0}
+  slot for Potency      #1 +1.241  #2 +1.531  #3 +1.531  #4 +1.185  #5 +1.185  #6 +1.185
+  slot for Subjugation  #1 +1.236  #2 +1.531  #3 +1.531  #4 +1.203  #5 +1.203  #6 +1.203
+  slot for Conquest     #1 +1.521  #2 +1.529  #3 +1.529  #4 +1.165  #5 +1.165  #6 +1.165
+  slot for Judgement    #1 +1.519  #2 +1.525  #3 +1.525  #4 +1.190  #5 +1.190  #6 +1.190
