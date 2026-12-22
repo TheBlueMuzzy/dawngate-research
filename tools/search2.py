@@ -947,8 +947,9 @@ def power_spikes(per_buy, field, n=2):
 def tie_break(stats, info, pick, tie=TIE):
     """Among builds tied with the robust pick (top share within
     sim2_tiebreak_share of it AND mean within `tie`): fewest gap flags
-    first, then the clearer identity (bigger share from one damage source),
-    then the old order (top share, mean). info[build] = {"flags": [...],
+    first, then the clearer identity (bigger share from one damage source;
+    only a gap over sim2_clarity_margin counts), then the old order (top
+    share, mean). info[build] = {"flags": [...],
     "clarity": x}. Returns (pick, the tied group in the new order)."""
     p = stats[pick]
     group = [b for b in stats if b in info
@@ -956,8 +957,17 @@ def tie_break(stats, info, pick, tie=TIE):
              and stats[b]["mean"] >= p["mean"] - tie - 1e-12]
     if pick not in group:
         group.append(pick)
-    group.sort(key=lambda b: (len(info.get(b, {}).get("flags", [])), -info.get(b, {}).get("clarity", 0.0),
-                              -stats[b]["top_share"], -stats[b]["mean"]))
+    # clarity only counts when it is clearly bigger: within sim2_clarity_margin
+    # of the clearest build with as few flags, the old order decides
+    nflags = {b: len(info.get(b, {}).get("flags", [])) for b in group}
+    best_c = {n: max(info.get(b, {}).get("clarity", 0.0) for b in group if nflags[b] == n) for n in set(nflags.values())}
+    margin = KNOBS["sim2_clarity_margin"]
+
+    def key(b):
+        c = info.get(b, {}).get("clarity", 0.0)
+        clear_enough = c >= best_c[nflags[b]] - margin - 1e-12
+        return (nflags[b], not clear_enough, -stats[b]["top_share"], -stats[b]["mean"], -c)
+    group.sort(key=key)
     return group[0], group
 
 

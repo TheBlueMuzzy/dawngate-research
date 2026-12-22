@@ -504,6 +504,11 @@ KNOBS = {
     "sim2_parasite_dps": 0.9,
     # Tie-break group: top share within this of the robust pick (and mean within TIE).
     "sim2_tiebreak_share": 0.1,
+    # "Clearer identity" only when its biggest damage source is this much bigger
+    # a share than the other build's (else the old order decides).
+    "sim2_clarity_margin": 0.05,
+    # Finalists re-judged on the grid under the other Haste model (best by mean).
+    "sim2_other_model_n": 15,
 }
 
 

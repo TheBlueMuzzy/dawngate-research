@@ -342,6 +342,11 @@ def test_tie_break_prefers_fewer_flags_then_clarity():
     assert pick == "C" and group == ["C", "B", "A"]          # D is not tied (top share 40%)
     info["A"]["flags"] = []
     assert s2.tie_break(stats, info, "A")[0] == "A"
+    # a clarity gap under the margin (0.05) does not count: the old order decides
+    info = {"A": {"flags": [], "clarity": 0.40}, "B": {"flags": [], "clarity": 0.43},
+            "C": {"flags": [], "clarity": 0.30}, "D": {"flags": [], "clarity": 0.99}}
+    pick, group = s2.tie_break(stats, info, "A")
+    assert pick == "A" and group == ["A", "B", "C"]
 
 
 def test_identity_family_when_no_single_source_leads():

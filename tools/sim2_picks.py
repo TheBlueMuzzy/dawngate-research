@@ -310,7 +310,11 @@ def run_goal(key, goal, vv_all, save_vv=None):
     res["timings_s"]["playstyle"] = round(time.time() - t, 1)
     # the same finalists on the whole grid under the other Haste model
     t = time.time()
-    other, alt_pick, alt_stats = other_model_pick(goal, setup, curves, fin, grid_scen, key)
+    # (the best sim2_other_model_n finalists by mean, + the robust pick: the
+    # whole field doubles the run time and past them nothing is near the top)
+    alt_fin = sorted(legal_stats, key=lambda b: -legal_stats[b]["mean"])[:KNOBS["sim2_other_model_n"]]
+    alt_fin += [b for b in (robust, pick) if b not in alt_fin]
+    other, alt_pick, alt_stats = other_model_pick(goal, setup, curves, alt_fin, grid_scen, key)
     res["other_haste_model"] = {"model": other, "robust_pick": list(alt_pick),
                                 **{k: round(v, 4) for k, v in alt_stats[alt_pick].items()},
                                 "same_as_robust_pick": alt_pick == robust,
