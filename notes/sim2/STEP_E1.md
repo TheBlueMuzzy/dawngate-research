@@ -198,6 +198,10 @@ Result (6 junglers x 2 dashers x levels 3/4/6 = 36 ganks): **holding never turns
 - Same duel, but the enemy is the named shaper at the check's level, with the old enemy's item stats for the same vim (`late_game.enemy_items`), and no damage calibration (the kit's own damage).
 - First look (Basko, Petrus, Freia, Desecrator; guide setups with starting items only; core phase L9): all four win vs every enemy; margins 0.22-0.69 (old average enemy: 0.42-0.73). Enemy Desecrator's R (% max Health clouds) is the hardest: Basko loses to it at the full phase (L16).
 - Not used by any judge yet (search2 still calls the old duel).
+- **Never rank a kit-duel margin next to an old-duel margin.** They are on different scales:
+  - kit duel: stops when either one dies; a loss = minus the enemy's Health left
+  - old duel: fights on below 0; a loss = how far short he was
+- The old duel's calibration (`dmg_mult`, `hp_mult`) does not apply to a kit: anything but 1 now raises an error (it used to be ignored without a word).
 
 ## For step (e2): the function to call
 ```

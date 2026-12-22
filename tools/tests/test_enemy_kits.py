@@ -416,3 +416,17 @@ def test_gank_result_follows_the_hold_knob():
         assert ek.gank_result(s, "Freia", 4, hold=False)["hold"] is False
     finally:
         KNOBS["gank_hold_bait"] = False
+
+
+def test_kit_duel_refuses_calibration_multipliers():
+    """Fix 9: dmg_mult / hp_mult were silently ignored with a kit enemy;
+    now anything but 1 raises (1 or missing is fine)."""
+    s = search2.shaper_setup("basko")
+    for k in ("dmg_mult", "hp_mult"):
+        try:
+            lg.run_duel(s, dict(KNOBS["core_phase"], **{k: 1.3}), enemy="Vex")
+            assert False, k + " should raise"
+        except ValueError:
+            pass
+    d = lg.run_duel(s, dict(KNOBS["core_phase"], dmg_mult=1.0, hp_mult=1.0), enemy="Vex")
+    assert d["enemy"] == "Vex"

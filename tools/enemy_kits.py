@@ -1118,7 +1118,16 @@ def run_kit_duel(setup, check, r_policy=None, enemy_name="Vex"):
     check["level"], its items the same vim-worth of average legendary
     stats as the old enemy (late_game.enemy_items). No dmg_mult / hp_mult
     calibration: the kit's own damage. It uses every ability on cooldown
-    and swings on every attack; no running, no escape."""
+    and swings on every attack; no running, no escape.
+    Its margin is NOT on the old duel's scale: it stops when either one
+    dies, so a loss = minus the enemy's Health left (the old duel fights on
+    below 0: a loss = how far short he was). Never rank the two together.
+    check dmg_mult / hp_mult (the old enemy's calibration) don't apply to a
+    kit: anything but 1 raises instead of being silently ignored."""
+    for k in ("dmg_mult", "hp_mult"):
+        if check.get(k, 1.0) != 1.0:
+            raise ValueError(f"{k}={check[k]}: the kit duel uses the kit's own damage and Health; "
+                             "calibration multipliers are for the old average enemy only")
     import late_game as lg
     lv = check["level"]
     eng = sim.make_engine(dict(setup, kills0=check["creature_kills"]), level=lv, t=check["game_time_s"])
