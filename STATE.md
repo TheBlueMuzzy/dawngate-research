@@ -1,6 +1,11 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (2026-12-22, night): PARASITE DEV CYCLE DONE (steps d + d2, reviewed, 215 tests) on dev/sim2-c — NEXT: /develop Sim 2.0 step (e) (real enemy kits + first-clear decision tree), after Muzzy's OK
+## ▶ RESUME HERE (2026-12-22, late): Sim 2.0 step (e1) REAL ENEMY KITS building (helper sim2e1-builder) on dev/sim2-c
+- Doing: step (e1) building. Step (e) split (my engineering call): (e1) real enemy kits for ganks/duels first, then (e2) the first-clear decision tree (keep clearing / gank / pig / Parasite / back), which needs (e1)'s gank results to judge a gank.
+- (e1) brief: enemy shapers that fight back with their real kits (damage, CC, dash/escape) from data/shapers_*.json, one per bot-plan slot, picked from the bot pool in his matches (notes/sim2/damage_mix.md); best_gank / duel against each; "hold an ability to bait their dash" rule tested both ways (like weaving); tests tools/tests/test_enemy_kits.py; notes/sim2/STEP_E1.md. No build searches, site untouched.
+- If the helper died: read its commits on dev/sim2-c + STEP_E1.md, finish from there. After: independent review helper (like sim2d-review), fix, hand-off.
+
+## (earlier) PARASITE DEV CYCLE DONE (steps d + d2, reviewed, 215 tests) on dev/sim2-c
 - Reviewed through: the d2 review-fix commit (independent audit sim2d2-review of 526c785..7232911: no bug changed a table; numbers + GreaterFire-never-applied confirmed line by line; clears byte-identical to 295b56d).
 - Review fixes: team vim now reaches members who died (XP only to the living); six item slots on a back (knob item_slots; first-back items sold first, no refund) - Petrus/Freia held 7 at 32:00; Desecrator W's attack-speed slow stretches a swing under way on the Parasite too (attack-speed slows LIKELY get through the immunity: no IsSlow descriptor on the attack-speed parts); doc nits (flag name, test count, Freia 37%, front member, Salous R, jungle.json respawn rule disproved, Hunter settled). Moved: Desecrator farm 10:00 dies -> win 16%, back 8:00 safe 36% -> 47%; a few 32:00 cells.
 - Left as small edge cases (STEP_D UNSURE): a stun before the first swing is scheduled; Breath fallback target = aggro list's best (fan server [assumed]).
