@@ -60,7 +60,7 @@ RESULTS = os.path.join(gamedata.ROOT, "results", "first_clear_tree.json")
 # The search's own settings (not the game's): each with its why.
 TREE = {
     "horizon_s": 480.0,      # 8:00: past every jungler's fixed first back (5:00-6:05) and a minute of the second loop, so an early back and a late one are judged at the same clock
-    "beam": 8,               # nodes kept per depth; 8 vs 16 gave the same best path in the checks (STEP_E2B.md)
+    "beam": 16,              # nodes kept per depth (+ the seeds of --polish). 32 found a better path on Basko human/human2014 (+51: a second gank) but takes ~115 s per branch vs ~40 s (16) and ~25 s (8): the table at 32 would be ~2.5 h, so 16 + seeds, with the runner-up and its gap reported per cell (STEP_E2B.md)
     "max_ganks": 2,          # ganks before the first back (the default path has 1, at the end): a third never paid in the checks
     "min_gank_level": 2,     # a level-1 gank has no second ability: never worth it in e1b's tables
     "min_gank_hp": 0.35,     # below this share of Health he doesn't gank (he'd be the one killed)
