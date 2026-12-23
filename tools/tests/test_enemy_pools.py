@@ -142,6 +142,19 @@ def test_the_partner_walks_at_its_own_speed_and_can_fall_behind():
     assert ek.partner_speed(kp, t) == 0.0                                 # rooted: no walking
 
 
+def test_the_escape_partner_uses_its_kit():
+    # e1b review A2: before, the kit partner chased him out with basics only
+    s = search2.shaper_setup("basko")
+    r = ek.run_kit_gank(s, 6, "Mikella", "finisher", partner="Renzo", partner_mode="help")
+    assert r["outcome"] == "safe"
+    in_escape = [c for c in r["partner_casts"] if c[0] > r["chase_s"]]
+    assert ("Q" in [c[1] for c in in_escape]), r["partner_casts"]
+    assert r["escape_lost_pct"] > 0.05
+    # a partner that left does nothing in the escape (the walk only)
+    r2 = ek.run_kit_gank(s, 6, "Mikella", "finisher", partner="Renzo", partner_mode="leave")
+    assert r2["partner_casts"] == [] and r2["escape_lost_pct"] < 0.02
+
+
 def test_gank_value_charges_vision_once():
     # e1b review A1: under a preset the ward is in net already (called-off
     # ganks); ev must not take p_seen off a second time.

@@ -604,7 +604,7 @@ class KitEnemy(sim.Enemy):
         if mode == "leave" or not self.can_act(t) or getattr(self, "gone", False):
             return None
         peel_hp = self.beh["peel_below_hp"] if self.beh is not None else 0.6
-        if hasattr(self, "help_ally") and ally.hp / ally.base_max_hp <= peel_hp:
+        if hasattr(self, "help_ally") and 0 < ally.hp <= peel_hp * ally.base_max_hp:     # not on a dead ally
             s = self.help_ally(f, ally)
             if s:
                 return s
@@ -1272,14 +1272,10 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
         esc = sim.escape(eng, KNOBS["gank_escape_to_fog_units"] + KNOBS["gank_brush_depth_units"],
                          partner_e, p_int, magic_dps, near - 1)
     elif outcome != "died":
-        # e1b: the named partner chases him out with its basics (its
-        # abilities are left out here; its speed is the roster's, as before)
-        pe = sim.Enemy(partner, 1e9, 0, 0, attack=kp.basic_ad, interval=kp.interval, is_shaper=True,
-                       power=kp.power)
-        pe.next_swing = max(eng.t, kp.next_swing)
-        chasers = 0 if mode == "leave" or getattr(kp, "gone", False) else 1
-        esc = sim.escape(eng, KNOBS["gank_escape_to_fog_units"] + KNOBS["gank_brush_depth_units"],
-                         pe, kp.interval, 0.0, chasers)
+        # e1b review: the named partner chases him out with its whole kit
+        # (the chase's cast logic, its ranges and cooldowns) at its own speed
+        esc = kit_escape(eng, f, kp, pv, pl, mode, tgt, want,
+                         KNOBS["gank_escape_to_fog_units"] + KNOBS["gank_brush_depth_units"])
     else:
         esc = {"escape_s": 0.0, "escaped": False}
     mx = eng.stats().max_hp
@@ -1315,6 +1311,50 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
                    called_off=False, walk_s=ap["walk_s"],
                    partner_gap_end=p_gap_end)
     return out
+
+
+def kit_escape(eng, f, kp, pv, pl, mode, ally, want, distance):
+    """sim.escape with a named lane partner (e1b review): he walks
+    `distance` back into the brush (kit speed-ups first; the last
+    gank_brush_depth_units are tall grass) while the partner chases at its
+    own speed (partner_speed) and acts as in the chase (act_partner: CC,
+    damage spells in "help", basics, peel), each within its range and off
+    cooldown. Its CC on him applies (slows, stuns, roots, zones). Hits
+    already on their way (delayed hits, damage over time) still land.
+    He runs straight away from the partner: its distance grows by his step
+    and shrinks by its own (it walks to its attack range, `want`)."""
+    dt = KNOBS["dt"]
+    brush = KNOBS["gank_brush_depth_units"]
+    chasing = mode != "leave" and not getattr(kp, "gone", False)
+    eng.enemies = []               # the target is dead or under its tower
+    eng.enemy_shapers_near = 1 if chasing else 0
+    eng.in_combat = True
+    pl["esc"] = pv.gap()           # from here on: its distance to him (one number)
+    st = eng.stats()
+    eng._last_max_hp = st.max_hp
+    eng.escape_boost(st)
+    t0 = eng.t
+    left = distance
+    while left > 1e-9 and eng.t - t0 < KNOBS["gank_escape_max_s"] - 1e-9 and eng.hp > 0:
+        t = eng.t
+        eng.grass_share = 1.0 if left <= brush else 0.0
+        quiet_since = max(eng.last_dealt, eng.last_taken)
+        eng.in_combat = t - quiet_since < KNOBS["outrider_refresh_s"]
+        eng.out_of_combat_since = quiet_since
+        st = eng.stats()
+        eng._last_max_hp = st.max_hp
+        eng.tick(dt, st)
+        f.update()
+        moved = st.move * f.move_mult() * dt if t >= eng.cast_lock else 0.0
+        left -= moved
+        eng.gap = f.gap() + moved      # away from the target too (he leaves its zones)
+        pl["esc"] += moved
+        if chasing and not getattr(kp, "gone", False):
+            if pl["esc"] > want:
+                pl["esc"] = max(want, pl["esc"] - partner_speed(kp, t) * dt)
+            kp.act_partner(pv, mode, ally)
+        eng.t += dt
+    return {"escape_s": eng.t - t0, "escaped": left <= 1e-9}
 
 
 def partner_speed(kp, t):
