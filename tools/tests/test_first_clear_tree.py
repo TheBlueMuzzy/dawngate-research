@@ -249,3 +249,34 @@ def test_what_if_moves_the_first_ward_and_the_join_then_restores():
 def test_parasite_is_not_a_choice_before_it_is_up():
     n = ft.new_root(search2.shaper_setup("freia"), "freia")
     assert ft.do_parasite(n) is False and not n.parasite_done
+
+
+# ------------------------------------------------------------ review fixes (e2b review)
+def test_fixed_end_gank_is_valued_on_the_lane_he_walks_to():
+    # Salous's route ends at fish-se (a bottom camp), then his pigs (boar-nw),
+    # then he walks to the TOP lane: the end gank is valued on top, from the
+    # more-seen of the two top camps nearest the pigs, and the sighting is on top
+    s = search2.shaper_setup("salous")
+    m = ft.finish(ft.new_root(s, "salous"), 480.0, fixed=True)
+    ev = next(e for e in m.events if e["kind"] == "gank" and e["default"])
+    camps = [e for e in m.events if e["kind"] == "camp"]
+    assert camps[-1]["place"] == m.pigs and camps[-2]["place"] == "fish-se"
+    lane = sim.nearest_lane(m.pigs)[0]
+    assert ev["place"] == ev["lane"] == lane == "lane-top"
+    assert ev["from"] is None and len(ev["from_options"]) == 2
+    assert all(sim.nearest_lane(c)[0] == lane for c in ev["from_options"])
+    frm = ft.end_gank_from(ev, "human")
+    seen = {c: ft.p_seen_way(lane, c, ev["t0"], "human", ev["move_mps"]) for c in ev["from_options"]}
+    assert seen[frm] == max(seen.values())
+    asked = []
+
+    def fake(level, camp, t, hp):
+        asked.append(camp)
+        return _g(net3=0.2, lane=sim.nearest_lane(camp)[0])
+    ctx = {"mv": _mv(), "preset": "human", "horizon": 480.0, "invaded": None, "gank": fake}
+    r = ft.rollout_job(ft.new_root(s, "salous"), 480.0, True)
+    d = ft.score(r, ctx)[1]
+    if ev["hp"] >= ft.TREE["min_gank_hp"]:
+        assert asked == [frm] and d["gank_list"][0]["lane"] == "lane-top"
+    # the knowledge source is on the same lane's side
+    assert ("top" in [k[2] for k in ft.knowledge(r["events"], "human", _mv())])

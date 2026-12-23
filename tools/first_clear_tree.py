@@ -513,21 +513,55 @@ def finish(n, horizon, fixed=False):
     if not n.done:
         if n.last_kind != "gank":
             e = n.eng
+            here = n.pos
+            lane, lane_m = sim.nearest_lane(here)
+            t = e.t
             if KNOBS["clear_ends_at_lane"]:
-                lane, lane_m = sim.nearest_lane(n.pos)
-                t = e.t
                 e.walk(lane_m)
                 n.pos = lane
-            else:
-                t = e.t
-            n.events.append({"kind": "gank", "default": True, "from": n.last_own, "t_from": t, "t0": e.t,
-                             "level": e.level, "hp": e.hp / e.stats().max_hp, "place": n.pos})
+            frm, opts = end_gank_way_in(here, lane)
+            n.events.append({"kind": "gank", "default": True, "from": frm, "from_options": opts, "lane": lane,
+                             "move_mps": e.stats().move / sim.UNITS_PER_M, "t_from": t, "t0": e.t,
+                             "level": e.level, "hp": e.hp / e.stats().max_hp, "place": lane})
             e.wait(KNOBS["loop2_gank_s"])
             n.events[-1]["t1"] = e.t
         recall_and_shop(n)
         n.done = True
     second_loop_to(n, horizon)
     return n
+
+
+def end_gank_way_in(here, lane):
+    """The default end gank's way in: (camp, None) when he walks to the lane
+    from one of his camps; else (None, options) - he walks in from his pigs
+    (or the Parasite), which no gank sim has as a start, so the score values
+    it from the more-seen (the conservative pick) of the two camps of that
+    lane's side nearest where he is (the pigs: ugger-wnw and buff-ugger-w)."""
+    if here in own_camps():
+        return here, None
+    side = [p for p in own_camps() if sim.nearest_lane(p)[0] == lane]
+    side.sort(key=lambda p: (sim.walk_m(here, p), p))
+    return None, side[:2]
+
+
+_SEEN = {}
+
+
+def p_seen_way(lane, camp, t, preset, move_mps):
+    """vision.p_seen's p (the lane's wards + Flask see this way in), cached."""
+    import vision
+    key = (lane, camp, round(t), preset, round(move_mps, 3), json.dumps(WHAT_IF, sort_keys=True))
+    if key not in _SEEN:
+        _SEEN[key] = float(vision.p_seen(lane, camp, t, preset, move_mps)["p"])
+    return _SEEN[key]
+
+
+def end_gank_from(ev, preset):
+    """The camp the default end gank is valued from (end_gank_way_in)."""
+    if ev.get("from") is not None or not ev.get("from_options"):
+        return ev.get("from")
+    opts = ev["from_options"]
+    return max(opts, key=lambda c: (p_seen_way(ev["lane"], c, ev["t0"], preset, ev["move_mps"]), c))
 
 
 def rollout_job(n, horizon, fixed=False):
@@ -818,12 +852,14 @@ def score(r, ctx):
         if ev["kind"] != "gank":
             continue
         g = ev.get("g")
+        frm = ev["from"]
         if g is None:
             # the default gank at the end of the clear: he goes in only with
             # enough Health (else he only waits at the lane, as the second loop)
-            if ev["from"] is None or ev["hp"] < TREE["min_gank_hp"]:
+            frm = end_gank_from(ev, ctx["preset"])
+            if frm is None or ev["hp"] < TREE["min_gank_hp"]:
                 continue
-            g = ctx["gank"](ev["level"], ev["from"], ev["t0"], ev["hp"])
+            g = ctx["gank"](ev["level"], frm, ev["t0"], ev["hp"])
         kp = known_at(kn, ev["t0"], before=ev["t0"])[0] if mv else 0.0
         v, cl = gank_vim(g, kp, mv)
         if ev["default"] and v < 0:
@@ -833,7 +869,7 @@ def score(r, ctx):
             v, cl = 0.0, 0.0
         gv += v
         coll += cl
-        ganks.append({"t": ev["t0"], "lane": g["lane"], "from": ev["from"], "level": ev["level"],
+        ganks.append({"t": ev["t0"], "lane": g["lane"], "from": frm, "level": ev["level"],
                       "vim": v, "called_off": g["called_off"], "up": g["up"], "default": ev["default"],
                       "known": kp})
     team = 0.0
