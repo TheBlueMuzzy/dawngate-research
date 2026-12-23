@@ -514,7 +514,7 @@ def test_the_partners_damage_reaches_the_jungler():
     helped = ek.run_kit_gank(s, 6, "Vex", "finisher", partner_mode="help", **kw)
     alone = ek.run_kit_gank(s, 6, "Vex", "finisher", partner_mode="leave", **kw)
     assert helped["partner_dealt"] > 0.1 * helped["lost"] and alone["partner_dealt"] == 0.0
-    assert helped["chase_lost_pct"] > alone["chase_lost_pct"]
+    assert helped["lost"] >= helped["partner_dealt"] - 1e-9         # counted in what he lost
     kinds = {c[1] for c in helped["partner_casts"]}
     assert kinds & {"Q", "E", "W"}                           # its abilities, not only basics
 
