@@ -288,6 +288,82 @@ KNOBS = {
     # Step e1b: how the enemy behaves (data/enemy_behaviour.json):
     # "human" | "passive" | "aggressive" | "e1" (step e1's rule).
     "enemy_preset": "human",
+    # ------------------------------------------- Sim 2.0 (e2a): vision + gank value v3
+    # (tools/vision.py, data/vision.json, notes/sim2/STEP_E2A.md)
+    # How the lane sees him coming under a preset:
+    #   "wards" = the enemy laners' wards on cooldown in smart spots, his
+    #             walk in, the minute of the gank (tools/vision.py);
+    #   "flat"  = step e1b's flat ward_chance per preset (kept to re-make
+    #             e1b's numbers byte-for-byte).
+    # Preset "e1" has no wards either way.
+    "vision_model": "wards",
+    # Game time of a gank at each level when no time is given (s): the mean
+    # time the 6 junglers' own clear + second loop first reach that level
+    # (sim.run_clear / second_loop.run logs, 2026-12-22: L2 107-118,
+    # L3 140-168, L4 184-232, L5 235-303, L6 349-432, L7 418-515,
+    # L8 520-602). Step e2b passes the real time.
+    "vision_time_by_level": {1: 90, 2: 113, 3: 155, 4: 205, 5: 265, 6: 392, 7: 467, 8: 565},
+    # ... and above the last level, this much more per level (s): the loop's
+    # pace at levels 7-9 (~100 s a level).
+    "vision_time_per_level_after_s": 100.0,
+    # Which gank value enemy_pools.gank_value reports next to the old one:
+    #   "v3" = adds net3 / ev3 (what a gank buys, below) to every result;
+    #   "v2" = step e1b's value only (net / ev), the dicts byte-identical.
+    # net / ev are ALWAYS the old (v2) value; v3 only adds keys.
+    "gank_value_version": "v3",
+    # GANK VALUE v3. One currency: "share of a target's Health", as net.
+    # Prices come from the kill bonus (gank_kill_bonus 0.5 = what a kill buys
+    # beyond its damage): a kill = the kill's Vim + the target's lane time
+    # lost while it is dead and walks back. So 1 Vim (or Vim's worth) is
+    # worth gank_kill_bonus / (v3_kill_vim + v3_kill_out_s x lane Vim/s).
+    # The kill's Vim: RewardsTuning playerKillStreakGold[0] = 300 (ad_dump).
+    "v3_kill_vim": 300.0,
+    # Seconds a killed laner is out of lane: respawn ~21 s at L4 / 3.5 min
+    # (map data respawn: 15 + 0.5 x level + 1.25 x minute) + the walk from
+    # its fountain to the lane middle ~34 s (382 m, terrain.walk_m, at the
+    # roster's average 382.5 units/s).
+    "v3_kill_out_s": 55.0,
+    # A laner's income per second in lane. Vim: a wave (every 30 s) is
+    # 3 melee x 4 + 3 ranged x 3 Vim, x3 on a last hit (map data "rw" g,
+    # RewardsTuning playerMinionFatalHitGoldBonusRatio 3) = 63 Vim per lane
+    # per wave; the role bonuses (Gladiator +200% on last hits, Tactician
+    # proximity +200%, patch 26 notes) raise it -> ~3 Vim/s per laner
+    # (between 2.1 and 6.3). XP: 3 x 58 + 3 x 28 = 258 XP a wave (map data
+    # "rw" x), two laners near share 0.65 each (minionXPRewardNearbyShare)
+    # -> 5.6 XP/s.
+    "v3_lane_vim_per_s": 3.0,
+    "v3_lane_xp_per_s": 5.6,
+    # What 1 XP is worth in Vim. Guess (UNSURE): half a Vim - XP buys
+    # levels, Vim buys items; both matter early.
+    "v3_xp_in_vim": 0.5,
+    # His own income per second while he clears (what a gank's time costs
+    # him): Vim ~1.9/s (first back at 6:01 with 1783 Vim, STEP_C, minus the
+    # 500 start and ~600 passive -> ~683 over 360 s); XP ~5.3/s (level 5,
+    # 1580 XP, at ~300 s: LevelUpTuning + the clear logs).
+    "v3_jungle_vim_per_s": 1.9,
+    "v3_jungle_xp_per_s": 5.3,
+    # Count his time (walk in + back, brush wait, chase, escape, any detour)
+    # as farm he didn't get. False = the old view (time is free).
+    "v3_count_time": True,
+    # A target that ends the gank below this share of its Health recalls
+    # (8 s channel + the walk back): it can't hold a lane against two.
+    # Guess. Above it, it only loses the chase + the walk back from its
+    # tower to the lane middle.
+    "v3_target_recall_below": 0.35,
+    # A gank the lane saw coming (called off): the laner still backs off
+    # for this long (s) of lost farm. Guess: one or two last hits.
+    "v3_seen_backoff_s": 5.0,
+    # A burnt dash: for each second of its cooldown left after the gank the
+    # target plays this much "out of lane" (it can't step up into our
+    # laners' all-in without its escape). Guess.
+    "v3_dash_burn_share": 0.5,
+    # Summoner spells: the kits don't use any (none in the enemy kits), so
+    # none can be burnt. UNSURE in STEP_E2A.md.
+    # OUR LANERS JOIN: the chance our own two laners of that lane join the
+    # gank (they are there, but often too far or busy with the wave), and
+    # the share of the target's Health their hits add when they do. Guesses.
+    "v3_our_laners_join": 0.3,
+    "v3_our_laners_damage": 0.3,
     # Enemy Freia's Rage at the start of a gank: where it settles out of
     # combat (as our Freia's engine, freia.RAGE_SPLIT).
     "freia_enemy_rage_start": 50,

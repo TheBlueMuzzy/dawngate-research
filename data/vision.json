@@ -1,0 +1,83 @@
+{
+  "what": "Sim 2.0 step (e2a): how the enemy laners see our jungler coming. Ward mechanics from the game files, the game's own ward spots, and how each behaviour preset wards. Read by tools/vision.py. Muzzy may edit any value. notes/sim2/STEP_E2A.md.",
+  "ward": {
+    "what": "Every shaper's innate ward (slot 1, F key): ability_Item_Ward. Files: .scratch/dg_scripts/dis/ability_Item_Ward.txt (line = the [pc] of the main function), ad_dump/PlayerClass/PlayerClass.json.",
+    "cooldown_s": {"value": 180, "source": "ability_Item_Ward.txt [6] LOADK 180 -> cooldown; modifier_Item_Ward_Cooldown.txt [10] duration 180"},
+    "duration_s": {"value": 180, "source": "ability_Item_Ward.txt [87] effectTimeOut = 180 (the ward is deleted when the ability's effect ends, main.1)"},
+    "sight_m": {"value": 29, "source": "ability_Item_Ward.txt [91] visionRadius = 29 (metres; the radius [26] is 29 too)"},
+    "cast_range_m": {"value": 15.8, "source": "ability_Item_Ward.txt [19] range = 15.8 (metres from the caster, ground-targeted: interfaceType TerrainPoint [11])"},
+    "visible_for_s": {"value": 3, "source": "ability_Item_Ward.txt [89] visibilityTimeOut = 3; main.0 [76-86]: after 3 s SetStealthType FullyInvisible. So the enemy sees the ward land, then it is invisible."},
+    "haste_scaling": {"value": 0, "source": "ability_Item_Ward.txt [63] hasteCoefficient = 0 and [73] hasStaticCooldown = True: no cooldown reduction. data/sparks.json: Patch 29 fixed loadout CDR reducing ward cooldowns."},
+    "every_shaper": {"value": true, "source": "ad_dump/PlayerClass/PlayerClass.json: every PC_* has wardAbility = ability_Item_Ward"},
+    "killable": {"value": "only if revealed", "source": "ad_dump/NonPlayerClass/NonPlayerClass.json wardskin_default: targetable true, wantsHealthBar true; but FullyInvisible after 3 s. No item in ad_dump/Item/Item.json carries a reveal (modifier_Item_Wisp_Reveal / modifier_Item_Smolder_Vision exist in the scripts but no item uses them). So the sim never clears a ward."},
+    "spacing_m": {"value": 29, "source": "condition_Bot_Ward wardSearchRadius = 29 (raw/3681D755-A3AD6CBB-000000000AB0416B.bin, disassembled in .scratch/dawngate-e2a/condition_Bot_Ward.txt [16]): the game's own bots never place a ward within 29 m of an allied ward. The sim's two laners of a lane keep their wards this far apart (no overlap of their centres)."}
+  },
+  "flask": {
+    "what": "Flask of Foresight (Consumable_Flask_Vision, 150 Vim): the only vision item in the shop (data/items.json; ad_dump/Item/Item.json ActiveModifier modifier_Item_Consumable_ForesightPotion).",
+    "duration_s": {"value": 240, "source": "dis/modifier_Item_Consumable_ForesightPotion.txt [10] duration 240; data/items.json text"},
+    "sense_m": {"value": 36, "source": "dis/modifier_Item_Consumable_ForesightPotion.txt [47] yellowRadius 36 (red 24 [49]): the eye turns yellow when an enemy shaper is within 36 m, through fog and grass"},
+    "cost_vim": {"value": 150, "source": "data/items.json Flask of Foresight cost_total"}
+  },
+  "not_in_shop": {
+    "what": "Vision abilities found in the scripts but not on any item of ad_dump/Item/Item.json (not modelled): ability_Item_Vision (35 s cooldown, a 15 m reveal for 6 s anywhere on the minimap), ability_Item_Foresight (75 s, 8 s of an enemy-near eye at 48/32 m). Kept here so nobody looks again."
+  },
+  "kits": {
+    "what": "Laner kits that see: only Nissa's is counted (as the presets' pet_vision_chance, unchanged).",
+    "Nissa": "modifier_HighHuntress_Pet_Ward.txt [11] wardDuration 120: her pet Tal'ah sits as a ward in a bush she passed for 120 s. Counted: pet_vision_chance in data/enemy_behaviour.json.",
+    "Varion": "ability_Gunman_E_Vision.txt: E flare, range 30.89 m [40], cooldown 18/17/16/15/14 s [50-56], flight vision 12 m [87]; modifier_Gunman_E_Vision.txt reveal 10 m for 5 s [6],[47]. Not counted: a flare must be aimed at the bush he is in (UNSURE).",
+    "Fenmore": "modifier_Alpha_Pet_Ward is the wolf following him (followDistance 8 [11]), not a ward. Nothing to count."
+  },
+  "game_spots": {
+    "what": "The game's own ward spots: condition_Bot_Ward (the bots' ward rule, written by the game's designers), 18 points in metres, same frame as data/opendawngate_map-data.json. Source: raw/3681D755-A3AD6CBB-000000000AB0416B.bin, disassembled .scratch/dawngate-e2a/condition_Bot_Ward.txt [25-168]; also the fan server's gms/core/bots2/data.h DataWardSpots. Used only as extra candidate spots and to compare: enemy BEHAVIOUR is never taken from bots (Muzzy 2026-12-22).",
+    "spots": {
+      "MortalTopBaseBush": [-117, -99], "MortalTopWell": [-143, 4], "MortalTopShroom": [-78, -20],
+      "SpiritTopTower": [-4, 85], "SpiritTopWell": [-4, 143], "SpiritTopBaseBush": [98, 119],
+      "MortalBotBaseBush": [-99, -117], "MortalBotWell": [4, -143], "MortalBotTower": [9, -87],
+      "SpiritMidShroom": [78, 20], "SpiritBotWell": [143, -4], "SpiritBotBaseBush": [117, 99],
+      "MortalMidJungle": [-88, -85], "SpiritMidJungle": [85, 88], "MiddleTopOuter": [-125, 127],
+      "SpiritTopMid": [-21, 38], "MortalBotMid": [21, -38], "MiddleBotOuter": [136, -116]
+    },
+    "bot_first_ward_s": {"value": 120, "source": "ad_dump/AIDefinition.json line ~866: the bots' ward plan needs condition_MatchTime gameTime 120. Designer intent only; not used."},
+    "tutorial_tip_s": {"value": 300, "source": "dis/tutorial_wards.txt [2] SleepForXSeconds 300 then the 'Wards' tip. Not used."}
+  },
+  "model": {
+    "what": "How the sim picks ward spots and judges a gank as seen. Each value: tools/vision.py.",
+    "grid_m": {"value": 2.0, "why": "Candidate ward spots every 2 m on walkable ground (the terrain map is 0.73 m a pixel); finer changes no pick by more than a step."},
+    "warn_from_m": {"value": "knob gank_exposed_m", "why": "A ward only warns if it sees him where the laner itself can't: farther than the laner's own sight (35.3 m, BattlegroundsGameplayTuning playerFoWVisibleRadius) from the lane middle where the laner stands. Seen closer than that is the old 'exposed' stretch, not an early warning."},
+    "walls_block_sight": {"value": true, "why": "Walls of the terrain map block a ward's sight (a straight line to the point must stay on walkable ground). Tall grass is not on any map we have: not modelled (UNSURE)."},
+    "own_side_camps_only": {"value": true, "why": "His gank paths start at his own side's camps (sim.side_camps), the ones the sim clears; each lane's paths come from the camps whose nearest lane it is (sim.nearest_lane)."}
+  },
+  "presets": {
+    "what": "How each behaviour preset wards. 'e1' has no wards (step e1's rule). Muzzy 2026-12-22: 'wards were used on cooldown, and placed in smart spots that saw the most and/or gave the most information about an incoming gank, OR about which buff they were at.'",
+    "human": {
+      "notice_rate_per_s": {"value": 0.5, "why": "A ward only warns if the laner looks: a decent laner glances at the minimap about every 2 s, so a blip shown for t seconds is noticed with 1 - exp(-0.5 t) (0.9 s -> 36%, 3 s -> 78%). Guess (UNSURE)."},
+      "first_ward_s": {"value": 90, "why": "On cooldown from the start of the lane: the first waves meet at about 1:28 (waves from 0:60, 9.56 m/s, map data) and a decent laner drops the first ward then."},
+      "cooldown_use": {"value": 0.95, "why": "On cooldown (Muzzy), but each new ward waits for a quiet moment to walk to its spot: ~10 s lost per 180 s cycle."},
+      "walk_off_lane_m": {"value": 20, "why": "How far off the lane a laner walks to place a ward (it can then throw 15.8 m more): a few seconds' walk into the jungle edge, back before the next wave."},
+      "own_half_only": {"value": false, "why": "Wards either end of the lane (its own and our side of the lane middle)."},
+      "buff_weight": {"value": 0.5, "why": "A spot that also shows one of his buff camps is worth half a gank path more (Muzzy: 'OR about which buff they were at'). Paths first: the laner's own life comes before the map."},
+      "flask_chance": {"value": 0.0, "why": "A decent laner spends its first 150 Vim on stats, not the Flask. Guess."}
+    },
+    "passive": {
+      "notice_rate_per_s": {"value": 1.0, "why": "Watches the minimap all the time (it is playing safe): 0.9 s -> 59%. Guess."},
+      "first_ward_s": {"value": 60, "why": "Wards the moment it reaches the lane (first wave 0:60)."},
+      "cooldown_use": {"value": 0.97, "why": "Never forgets; re-wards a little faster than human (stays near its tower)."},
+      "walk_off_lane_m": {"value": 10, "why": "Defensive: places wards close to the lane, never deep in the jungle."},
+      "own_half_only": {"value": true, "why": "Defensive: only on its own tower's side of the lane middle."},
+      "buff_weight": {"value": 0.0, "why": "Only cares about its own safety (gank paths)."},
+      "flask_chance": {"value": 0.25, "why": "A scared laner sometimes buys the Flask of Foresight. Guess."}
+    },
+    "aggressive": {
+      "notice_rate_per_s": {"value": 0.25, "why": "Eyes on the trade, not the minimap: 0.9 s -> 20%. Guess."},
+      "first_ward_s": {"value": 210, "why": "Busy trading: the first ward comes late, after the first back-and-forth (about 3:30)."},
+      "cooldown_use": {"value": 0.6, "why": "'Sometimes late or forgets': a ward up only 60% of the time."},
+      "walk_off_lane_m": {"value": 25, "why": "Walks deeper (also hunting for kills): wards farther out."},
+      "own_half_only": {"value": false, "why": "Anywhere along the lane."},
+      "buff_weight": {"value": 0.5, "why": "As human: wants to know where he is to play forward."},
+      "flask_chance": {"value": 0.0, "why": "Buys damage."}
+    }
+  },
+  "jungler": {
+    "detour_max_s": {"value": 5.0, "why": "He knows the smart spots and that wards are kept up (they are invisible, so he can't check): he walks around a likely ward's sight if that adds at most 5 s to the walk in (two auto-attacks of farming time). Longer detours: he takes the short path and risks it. A rule, not a value judgement: step e2b can weigh it with the gank value."}
+  }
+}

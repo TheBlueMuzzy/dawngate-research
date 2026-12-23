@@ -93,8 +93,15 @@ def _build_graph():
     global _graph
     if _graph is not None:
         return _graph
+    _graph = graph_from(_load_grid())
+    return _graph
+
+
+def graph_from(g):
+    """The 8-neighbour graph of any walkable grid (bool array, True =
+    walkable). Step e2a uses it with a ward's sight taken out, to find a
+    way around it (tools/vision.py)."""
     from scipy.sparse import coo_matrix
-    g = _load_grid()
     h, w = g.shape
     idx = np.arange(h * w).reshape(h, w)
     rows, cols, wts = [], [], []
@@ -120,9 +127,8 @@ def _build_graph():
     r = np.concatenate(rows)
     c = np.concatenate(cols)
     wt = np.concatenate(wts)
-    _graph = coo_matrix((np.concatenate([wt, wt]), (np.concatenate([r, c]), np.concatenate([c, r]))),
-                        shape=(h * w, h * w)).tocsr()
-    return _graph
+    return coo_matrix((np.concatenate([wt, wt]), (np.concatenate([r, c]), np.concatenate([c, r]))),
+                      shape=(h * w, h * w)).tocsr()
 
 
 def _field(col, row):

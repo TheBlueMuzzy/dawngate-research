@@ -1,0 +1,1754 @@
+{
+ "what": "tools/vision.py plans (enemy ward spots + his ways in); rebuilt when the key changes",
+ "key": "6c6366aaa9afb10db97d315af9a8ae123f2ff336",
+ "plans": {
+  "human|lane-top": {
+   "lane": "lane-top",
+   "preset": "human",
+   "camps": [
+    "buff-fungus-sw",
+    "buff-ugger-w",
+    "fungus-w",
+    "fungus-wsw",
+    "ugger-w",
+    "ugger-wnw"
+   ],
+   "wards": [
+    {
+     "px": [
+      234,
+      339
+     ],
+     "xy": [
+      -91.95,
+      15.32
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MortalTopShroom",
+     "nearest_game_spot_m": 37.7,
+     "off_lane_m": 26.0,
+     "paths_seen": [
+      "buff-fungus-sw",
+      "fungus-w",
+      "fungus-wsw",
+      "ugger-w"
+     ],
+     "notice": {
+      "buff-fungus-sw": 0.61,
+      "buff-ugger-w": 0.0,
+      "fungus-w": 0.711,
+      "fungus-wsw": 0.597,
+      "ugger-w": 0.76,
+      "ugger-wnw": 0.0
+     },
+     "seen_m": {
+      "buff-fungus-sw": 21.2,
+      "buff-ugger-w": 0.0,
+      "fungus-w": 28.0,
+      "fungus-wsw": 20.4,
+      "ugger-w": 32.1,
+      "ugger-wnw": 0.0
+     },
+     "buffs_seen": []
+    },
+    {
+     "px": [
+      165,
+      288
+     ],
+     "xy": [
+      -142.31,
+      52.53
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MortalTopWell",
+     "nearest_game_spot_m": 48.9,
+     "off_lane_m": 35.1,
+     "paths_seen": [
+      "buff-ugger-w",
+      "ugger-wnw"
+     ],
+     "notice": {
+      "buff-fungus-sw": 0.0,
+      "buff-ugger-w": 0.915,
+      "fungus-w": 0.0,
+      "fungus-wsw": 0.0,
+      "ugger-w": 0.0,
+      "ugger-wnw": 0.902
+     },
+     "seen_m": {
+      "buff-fungus-sw": 0.0,
+      "buff-ugger-w": 55.3,
+      "fungus-w": 0.0,
+      "fungus-wsw": 0.0,
+      "ugger-w": 0.0,
+      "ugger-wnw": 52.2
+     },
+     "buffs_seen": [
+      "buff-ugger-w"
+     ]
+    }
+   ],
+   "ways": {
+    "buff-fungus-sw": [
+     {
+      "avoid": [],
+      "metres": 140.8,
+      "seen_m": [
+       21.16,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 174.7,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 140.8,
+      "seen_m": [
+       21.16,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 174.7,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "buff-ugger-w": [
+     {
+      "avoid": [],
+      "metres": 103.18,
+      "seen_m": [
+       0.0,
+       55.34
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 103.18,
+      "seen_m": [
+       0.0,
+       55.34
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": null,
+      "seen_m": null
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": null,
+      "seen_m": null
+     }
+    ],
+    "fungus-w": [
+     {
+      "avoid": [],
+      "metres": 70.27,
+      "seen_m": [
+       27.96,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 110.09,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 70.27,
+      "seen_m": [
+       27.96,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 110.09,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fungus-wsw": [
+     {
+      "avoid": [],
+      "metres": 127.67,
+      "seen_m": [
+       20.43,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 161.57,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 127.67,
+      "seen_m": [
+       20.43,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 161.57,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "ugger-w": [
+     {
+      "avoid": [],
+      "metres": 132.75,
+      "seen_m": [
+       32.12,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 135.31,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 132.75,
+      "seen_m": [
+       32.12,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 135.31,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "ugger-wnw": [
+     {
+      "avoid": [],
+      "metres": 159.88,
+      "seen_m": [
+       0.0,
+       52.22
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 159.88,
+      "seen_m": [
+       0.0,
+       52.22
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 172.58,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 172.58,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "n_candidates": 1978,
+   "buffs": [
+    "buff-fish-s",
+    "buff-fungus-sw",
+    "buff-ugger-w"
+   ]
+  },
+  "human|lane-bottom": {
+   "lane": "lane-bottom",
+   "preset": "human",
+   "camps": [
+    "buff-fish-s",
+    "fish-s",
+    "fish-se",
+    "fungus-ssw"
+   ],
+   "wards": [
+    {
+     "px": [
+      435,
+      504
+     ],
+     "xy": [
+      54.73,
+      -105.06
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MortalBotTower",
+     "nearest_game_spot_m": 49.5,
+     "off_lane_m": 13.2,
+     "paths_seen": [
+      "buff-fish-s",
+      "fish-s",
+      "fish-se"
+     ],
+     "notice": {
+      "buff-fish-s": 0.631,
+      "fish-s": 0.71,
+      "fish-se": 0.61,
+      "fungus-ssw": 0.0
+     },
+     "seen_m": {
+      "buff-fish-s": 22.4,
+      "fish-s": 27.9,
+      "fish-se": 21.2,
+      "fungus-ssw": 0.0
+     },
+     "buffs_seen": []
+    },
+    {
+     "px": [
+      384,
+      492
+     ],
+     "xy": [
+      17.51,
+      -96.3
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MortalBotTower",
+     "nearest_game_spot_m": 12.9,
+     "off_lane_m": 21.4,
+     "paths_seen": [
+      "fish-s",
+      "fungus-ssw"
+     ],
+     "notice": {
+      "buff-fish-s": 0.0,
+      "fish-s": 0.848,
+      "fish-se": 0.0,
+      "fungus-ssw": 0.896
+     },
+     "seen_m": {
+      "buff-fish-s": 0.0,
+      "fish-s": 42.3,
+      "fish-se": 0.0,
+      "fungus-ssw": 50.9
+     },
+     "buffs_seen": []
+    }
+   ],
+   "ways": {
+    "buff-fish-s": [
+     {
+      "avoid": [],
+      "metres": 127.6,
+      "seen_m": [
+       22.42,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 173.51,
+      "seen_m": [
+       0.0,
+       51.65
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 127.6,
+      "seen_m": [
+       22.42,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 196.04,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fish-s": [
+     {
+      "avoid": [],
+      "metres": 126.86,
+      "seen_m": [
+       27.87,
+       42.31
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 137.12,
+      "seen_m": [
+       0.0,
+       52.33
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 134.55,
+      "seen_m": [
+       32.42,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 215.15,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fish-se": [
+     {
+      "avoid": [],
+      "metres": 77.87,
+      "seen_m": [
+       21.16,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 146.3,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 77.87,
+      "seen_m": [
+       21.16,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 146.3,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fungus-ssw": [
+     {
+      "avoid": [],
+      "metres": 132.4,
+      "seen_m": [
+       0.0,
+       50.86
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 132.4,
+      "seen_m": [
+       0.0,
+       50.86
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 174.71,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 174.71,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "n_candidates": 2018,
+   "buffs": [
+    "buff-fish-s",
+    "buff-fungus-sw",
+    "buff-ugger-w"
+   ]
+  },
+  "passive|lane-top": {
+   "lane": "lane-top",
+   "preset": "passive",
+   "camps": [
+    "buff-fungus-sw",
+    "buff-ugger-w",
+    "fungus-w",
+    "fungus-wsw",
+    "ugger-w",
+    "ugger-wnw"
+   ],
+   "wards": [
+    {
+     "px": [
+      240,
+      291
+     ],
+     "xy": [
+      -87.57,
+      50.34
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "SpiritTopMid",
+     "nearest_game_spot_m": 67.6,
+     "off_lane_m": 2.0,
+     "paths_seen": [
+      "buff-fungus-sw",
+      "buff-ugger-w",
+      "fungus-w",
+      "fungus-wsw",
+      "ugger-w",
+      "ugger-wnw"
+     ],
+     "notice": {
+      "buff-fungus-sw": 0.597,
+      "buff-ugger-w": 0.597,
+      "fungus-w": 0.477,
+      "fungus-wsw": 0.51,
+      "ugger-w": 0.817,
+      "ugger-wnw": 0.442
+     },
+     "seen_m": {
+      "buff-fungus-sw": 10.2,
+      "buff-ugger-w": 10.2,
+      "fungus-w": 7.3,
+      "fungus-wsw": 8.0,
+      "ugger-w": 19.1,
+      "ugger-wnw": 6.6
+     },
+     "buffs_seen": []
+    },
+    {
+     "px": [
+      237,
+      249
+     ],
+     "xy": [
+      -89.76,
+      80.98
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MiddleTopOuter",
+     "nearest_game_spot_m": 57.8,
+     "off_lane_m": 23.0,
+     "paths_seen": [
+      "buff-ugger-w",
+      "ugger-wnw"
+     ],
+     "notice": {
+      "buff-fungus-sw": 0.0,
+      "buff-ugger-w": 0.365,
+      "fungus-w": 0.0,
+      "fungus-wsw": 0.0,
+      "ugger-w": 0.0,
+      "ugger-wnw": 0.541
+     },
+     "seen_m": {
+      "buff-fungus-sw": 0.0,
+      "buff-ugger-w": 5.1,
+      "fungus-w": 0.0,
+      "fungus-wsw": 0.0,
+      "ugger-w": 0.0,
+      "ugger-wnw": 8.8
+     },
+     "buffs_seen": []
+    }
+   ],
+   "ways": {
+    "buff-fungus-sw": [
+     {
+      "avoid": [],
+      "metres": 140.8,
+      "seen_m": [
+       10.22,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 150.48,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 140.8,
+      "seen_m": [
+       10.22,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 150.48,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "buff-ugger-w": [
+     {
+      "avoid": [],
+      "metres": 103.18,
+      "seen_m": [
+       10.22,
+       5.11
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 172.0,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 106.2,
+      "seen_m": [
+       5.29,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 172.0,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fungus-w": [
+     {
+      "avoid": [],
+      "metres": 70.27,
+      "seen_m": [
+       7.3,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 77.52,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 70.27,
+      "seen_m": [
+       7.3,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 77.52,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fungus-wsw": [
+     {
+      "avoid": [],
+      "metres": 127.67,
+      "seen_m": [
+       8.03,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 137.34,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 127.67,
+      "seen_m": [
+       8.03,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 137.34,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "ugger-w": [
+     {
+      "avoid": [],
+      "metres": 132.75,
+      "seen_m": [
+       19.13,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 166.79,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 132.75,
+      "seen_m": [
+       19.13,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 166.79,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "ugger-wnw": [
+     {
+      "avoid": [],
+      "metres": 159.88,
+      "seen_m": [
+       6.57,
+       8.76
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 201.8,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 162.9,
+      "seen_m": [
+       5.29,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 201.8,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "n_candidates": 885,
+   "buffs": [
+    "buff-fish-s",
+    "buff-fungus-sw",
+    "buff-ugger-w"
+   ]
+  },
+  "passive|lane-bottom": {
+   "lane": "lane-bottom",
+   "preset": "passive",
+   "camps": [
+    "buff-fish-s",
+    "fish-s",
+    "fish-se",
+    "fungus-ssw"
+   ],
+   "wards": [
+    {
+     "px": [
+      447,
+      486
+     ],
+     "xy": [
+      63.49,
+      -91.92
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MortalBotTower",
+     "nearest_game_spot_m": 55.0,
+     "off_lane_m": 11.8,
+     "paths_seen": [
+      "buff-fish-s",
+      "fish-s",
+      "fish-se"
+     ],
+     "notice": {
+      "buff-fish-s": 0.785,
+      "fish-s": 0.697,
+      "fish-se": 0.76,
+      "fungus-ssw": 0.0
+     },
+     "seen_m": {
+      "buff-fish-s": 17.3,
+      "fish-s": 13.4,
+      "fish-se": 16.1,
+      "fungus-ssw": 0.0
+     },
+     "buffs_seen": []
+    },
+    {
+     "px": [
+      420,
+      456
+     ],
+     "xy": [
+      43.79,
+      -70.04
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MortalBotTower",
+     "nearest_game_spot_m": 38.8,
+     "off_lane_m": 17.2,
+     "paths_seen": [
+      "fish-s",
+      "fungus-ssw"
+     ],
+     "notice": {
+      "buff-fish-s": 0.0,
+      "fish-s": 0.423,
+      "fish-se": 0.0,
+      "fungus-ssw": 0.836
+     },
+     "seen_m": {
+      "buff-fish-s": 0.0,
+      "fish-s": 6.2,
+      "fish-se": 0.0,
+      "fungus-ssw": 20.3
+     },
+     "buffs_seen": []
+    }
+   ],
+   "ways": {
+    "buff-fish-s": [
+     {
+      "avoid": [],
+      "metres": 127.6,
+      "seen_m": [
+       17.32,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 173.51,
+      "seen_m": [
+       0.0,
+       14.45
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 127.6,
+      "seen_m": [
+       17.32,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 196.04,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fish-s": [
+     {
+      "avoid": [],
+      "metres": 126.86,
+      "seen_m": [
+       13.42,
+       6.19
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 137.12,
+      "seen_m": [
+       0.0,
+       14.88
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 131.13,
+      "seen_m": [
+       15.48,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 229.44,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fish-se": [
+     {
+      "avoid": [],
+      "metres": 77.87,
+      "seen_m": [
+       16.05,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 146.3,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 77.87,
+      "seen_m": [
+       16.05,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 146.3,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fungus-ssw": [
+     {
+      "avoid": [],
+      "metres": 132.4,
+      "seen_m": [
+       0.0,
+       20.34
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 132.4,
+      "seen_m": [
+       0.0,
+       20.34
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 149.59,
+      "seen_m": [
+       16.66,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 189.0,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "n_candidates": 832,
+   "buffs": [
+    "buff-fish-s",
+    "buff-fungus-sw",
+    "buff-ugger-w"
+   ]
+  },
+  "aggressive|lane-top": {
+   "lane": "lane-top",
+   "preset": "aggressive",
+   "camps": [
+    "buff-fungus-sw",
+    "buff-ugger-w",
+    "fungus-w",
+    "fungus-wsw",
+    "ugger-w",
+    "ugger-wnw"
+   ],
+   "wards": [
+    {
+     "px": [
+      159,
+      288
+     ],
+     "xy": [
+      -146.68,
+      52.53
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MortalTopWell",
+     "nearest_game_spot_m": 49.0,
+     "off_lane_m": 38.5,
+     "paths_seen": [
+      "buff-ugger-w",
+      "ugger-wnw"
+     ],
+     "notice": {
+      "buff-fungus-sw": 0.0,
+      "buff-ugger-w": 0.678,
+      "fungus-w": 0.0,
+      "fungus-wsw": 0.0,
+      "ugger-w": 0.0,
+      "ugger-wnw": 0.717
+     },
+     "seen_m": {
+      "buff-fungus-sw": 0.0,
+      "buff-ugger-w": 51.0,
+      "fungus-w": 0.0,
+      "fungus-wsw": 0.0,
+      "ugger-w": 0.0,
+      "ugger-wnw": 56.8
+     },
+     "buffs_seen": [
+      "buff-ugger-w"
+     ]
+    },
+    {
+     "px": [
+      258,
+      345
+     ],
+     "xy": [
+      -74.44,
+      10.94
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MortalTopShroom",
+     "nearest_game_spot_m": 30.9,
+     "off_lane_m": 40.6,
+     "paths_seen": [
+      "buff-fungus-sw",
+      "fungus-w",
+      "fungus-wsw"
+     ],
+     "notice": {
+      "buff-fungus-sw": 0.679,
+      "buff-ugger-w": 0.0,
+      "fungus-w": 0.497,
+      "fungus-wsw": 0.54,
+      "ugger-w": 0.0,
+      "ugger-wnw": 0.0
+     },
+     "seen_m": {
+      "buff-fungus-sw": 51.1,
+      "buff-ugger-w": 0.0,
+      "fungus-w": 30.9,
+      "fungus-wsw": 34.9,
+      "ugger-w": 0.0,
+      "ugger-wnw": 0.0
+     },
+     "buffs_seen": []
+    }
+   ],
+   "ways": {
+    "buff-fungus-sw": [
+     {
+      "avoid": [],
+      "metres": 140.8,
+      "seen_m": [
+       0.0,
+       51.08
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 140.8,
+      "seen_m": [
+       0.0,
+       51.08
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 164.98,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 164.98,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "buff-ugger-w": [
+     {
+      "avoid": [],
+      "metres": 103.18,
+      "seen_m": [
+       50.96,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": null,
+      "seen_m": null
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 103.18,
+      "seen_m": [
+       50.96,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": null,
+      "seen_m": null
+     }
+    ],
+    "fungus-w": [
+     {
+      "avoid": [],
+      "metres": 70.27,
+      "seen_m": [
+       0.0,
+       30.88
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 70.27,
+      "seen_m": [
+       0.0,
+       30.88
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": null,
+      "seen_m": null
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": null,
+      "seen_m": null
+     }
+    ],
+    "fungus-wsw": [
+     {
+      "avoid": [],
+      "metres": 127.67,
+      "seen_m": [
+       0.0,
+       34.9
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 127.67,
+      "seen_m": [
+       0.0,
+       34.9
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 143.39,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 143.39,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "ugger-w": [
+     {
+      "avoid": [],
+      "metres": 132.75,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 132.75,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 132.75,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 132.75,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "ugger-wnw": [
+     {
+      "avoid": [],
+      "metres": 159.88,
+      "seen_m": [
+       56.78,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 172.58,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 159.88,
+      "seen_m": [
+       56.78,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 172.58,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "n_candidates": 2347,
+   "buffs": [
+    "buff-fish-s",
+    "buff-fungus-sw",
+    "buff-ugger-w"
+   ]
+  },
+  "aggressive|lane-bottom": {
+   "lane": "lane-bottom",
+   "preset": "aggressive",
+   "camps": [
+    "buff-fish-s",
+    "fish-s",
+    "fish-se",
+    "fungus-ssw"
+   ],
+   "wards": [
+    {
+     "px": [
+      384,
+      495
+     ],
+     "xy": [
+      17.51,
+      -98.49
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MortalBotTower",
+     "nearest_game_spot_m": 14.6,
+     "off_lane_m": 20.0,
+     "paths_seen": [
+      "fish-s",
+      "fungus-ssw"
+     ],
+     "notice": {
+      "buff-fish-s": 0.0,
+      "fish-s": 0.633,
+      "fish-se": 0.0,
+      "fungus-ssw": 0.659
+     },
+     "seen_m": {
+      "buff-fish-s": 0.0,
+      "fish-s": 45.1,
+      "fish-se": 0.0,
+      "fungus-ssw": 48.4
+     },
+     "buffs_seen": []
+    },
+    {
+     "px": [
+      441,
+      501
+     ],
+     "xy": [
+      59.11,
+      -102.87
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MortalBotTower",
+     "nearest_game_spot_m": 52.9,
+     "off_lane_m": 15.2,
+     "paths_seen": [
+      "buff-fish-s",
+      "fish-s",
+      "fish-se"
+     ],
+     "notice": {
+      "buff-fish-s": 0.412,
+      "fish-s": 0.396,
+      "fish-se": 0.395,
+      "fungus-ssw": 0.0
+     },
+     "seen_m": {
+      "buff-fish-s": 23.9,
+      "fish-s": 22.7,
+      "fish-se": 22.6,
+      "fungus-ssw": 0.0
+     },
+     "buffs_seen": []
+    }
+   ],
+   "ways": {
+    "buff-fish-s": [
+     {
+      "avoid": [],
+      "metres": 127.6,
+      "seen_m": [
+       0.0,
+       23.88
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 127.6,
+      "seen_m": [
+       0.0,
+       23.88
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 172.23,
+      "seen_m": [
+       52.85,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 196.04,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fish-s": [
+     {
+      "avoid": [],
+      "metres": 126.86,
+      "seen_m": [
+       45.11,
+       22.71
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 135.84,
+      "seen_m": [
+       0.0,
+       21.19
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 135.84,
+      "seen_m": [
+       52.63,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 215.15,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fish-se": [
+     {
+      "avoid": [],
+      "metres": 77.87,
+      "seen_m": [
+       0.0,
+       22.62
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 77.87,
+      "seen_m": [
+       0.0,
+       22.62
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 146.3,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 146.3,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "fungus-ssw": [
+     {
+      "avoid": [],
+      "metres": 132.4,
+      "seen_m": [
+       48.37,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0
+      ],
+      "metres": 174.71,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       1
+      ],
+      "metres": 132.4,
+      "seen_m": [
+       48.37,
+       0.0
+      ]
+     },
+     {
+      "avoid": [
+       0,
+       1
+      ],
+      "metres": 174.71,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "n_candidates": 2392,
+   "buffs": [
+    "buff-fish-s",
+    "buff-fungus-sw",
+    "buff-ugger-w"
+   ]
+  }
+ }
+}
