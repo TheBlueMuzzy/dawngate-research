@@ -378,6 +378,85 @@ def test_the_parasite_needs_its_safe_margin(monkeypatch):
     assert ft.do_parasite(_parasite_node(monkeypatch, 0.9)) is False               # the no-Parasite reading
 
 
+# ------------------------------------------------------------ golden numbers (e2b review: the core scoring pinned)
+def _golden_path():
+    """A hand-made path: farm, a gank from the clear (with Health and time
+    parts), the team's Parasite, a back, a camp still in progress at 8:00,
+    and the human preset's steals (counter-jungling, a dip camp, the enemy
+    jungler's ward, sightings)."""
+    g = _g(net3=0.12, v3_time=-0.06, v3_dmg=0.22, v3_kill=0.03, v3_burn=0.01, v3_out=0.02, v3_hp=-0.10,
+           called_off=0.2, hp_end=0.7, detour_s=2.0, up=1.0, lane="lane-top")
+    ev = [
+        _camp_event("buff-fish-s", 90.0, 110.0, vim=100.0, xp=200.0),
+        _camp_event("buff-fungus-sw", 150.0, 172.0, vim=100.0, xp=200.0),      # the enemy jungler's ward sees it (from 2:30)
+        _camp_event("fungus-w", 190.0, 200.0, vim=60.0, xp=120.0),             # top; a dip camp
+        {"kind": "gank", "default": False, "from": "fungus-w", "t_from": 200.0, "t0": 210.0, "t1": 225.0,
+         "level": 3, "hp": 0.9, "place": "lane-top", "g": g},
+        _camp_event("fish-s", 280.0, 295.0, vim=70.0, xp=140.0),               # bottom side
+        {"kind": "parasite", "place": "parasite", "t_from": 296.0, "t0": 300.0, "t1": 320.0, "vim": 158.0,
+         "xp": 300.0, "team_vim": 750.0, "level": 4, "hp": 0.4},
+        {"kind": "back", "place": sim.FOUNTAIN_ID, "t_from": 330.0, "t0": 330.0, "t1": 345.0, "spent": 900.0,
+         "items": []},
+        _camp_event("fish-se", 400.0, 415.0, vim=70.0, xp=140.0, kind="loop"),  # bottom; a dip camp
+        _camp_event("fungus-ssw", 470.0, 490.0, vim=50.0, xp=100.0, kind="loop"),  # half of it after 8:00
+    ]
+    vim = sum(e.get("vim", 0.0) for e in ev if e["kind"] != "gank")
+    xp = sum(e.get("xp", 0.0) for e in ev if e["kind"] != "gank")
+    r = {"dead": False, "vim": vim, "xp": xp, "level": 4, "items": [], "events": ev}
+    ctx = {"mv": ft.map_values("human"), "preset": "human", "horizon": 480.0, "invaded": None,
+           "gank": lambda *a: None}
+    return r, ctx
+
+
+# computed by the fixed code (e2b review fixes) and checked by hand where the
+# rules allow above; steals per camp: by_<camp>
+GOLDEN = {"total": 1634.8123538442226, "farm": 1158.0, "ganks": 188.98155075291837,
+          "collapse": 148.55844924708163, "team_parasite": 600.0, "steals": 312.16919690869577,
+          "by_buff-fungus-sw": 1.555024, "by_buff-ugger-w": 31.468851, "by_boar-nw": 35.955374,
+          "by_fish-s": 62.661209, "by_fish-se": 79.052522, "by_fungus-ssw": 14.209741,
+          "by_fungus-wsw": 18.641187, "by_fungus-w": 20.095013, "by_ugger-w": 24.265138}
+
+
+def test_golden_score_of_a_hand_made_path():
+    r, ctx = _golden_path()
+    v, d = ft.score(r, ctx)
+    x = KNOBS["v3_xp_in_vim"]
+    # the parts that follow from the rules by hand
+    assert d["overhang"] == pytest.approx(0.5 * (50.0 + 100.0 * x))
+    assert d["farm"] == pytest.approx(r["vim"] + r["xp"] * x - d["overhang"])
+    assert d["team_parasite"] == pytest.approx(750.0 * 4 / 5)
+    per = __import__("enemy_pools").v3_prices()["per_vim"]
+    g = r["events"][3]["g"]
+    no_coll = (g["net3"] - g["v3_time"] - g["v3_hp"]) / per - g["detour_s"] * ft.jungle_vim_per_s()
+    assert d["ganks"] == pytest.approx(no_coll - d["collapse"])
+    assert d["collapse"] > 0
+    # the pinned numbers (any change to the scoring rules moves one of them)
+    for k, want in GOLDEN.items():
+        got = v if k == "total" else (d["steals_by"].get(k[3:], 0.0) if k.startswith("by_") else d[k])
+        assert got == pytest.approx(want, rel=1e-6, abs=1e-6), k
+
+
+def test_a_gank_from_the_clear_walks_on_the_clock_and_costs_his_health():
+    s = search2.shaper_setup("basko")
+    n = ft.new_root(s, "basko")
+    while n.eng.level < 2 or n.pos not in ft.own_camps():
+        assert ft.step_clear_camp(n, n.route_left[0])
+    g = _g(start=1.0, hp_end=0.6, lane=sim.nearest_lane(n.pos)[0])
+    ctx = {"gank": lambda *a: g}
+    hp0 = n.eng.hp / n.eng.stats().max_hp
+    trial = __import__("copy").deepcopy(n.eng)
+    lane, lane_m = sim.nearest_lane(n.pos)
+    trial.walk(lane_m)
+    c = ft.apply(n, "gank", ctx)
+    ev = c.events[-1]
+    assert ev["kind"] == "gank" and ev["place"] == lane and c.pos == lane
+    assert ev["t0"] == pytest.approx(trial.t) and ev["t0"] - ev["t_from"] > 5.0      # the walk is on his clock
+    assert c.eng.t == pytest.approx(ev["t0"] + KNOBS["loop2_gank_s"])
+    hp_in = trial.hp / trial.stats().max_hp                  # his Health when he reaches the lane
+    assert hp_in >= hp0
+    assert c.eng.hp / c.eng.stats().max_hp == pytest.approx(max(0.05, hp_in - 0.4))  # the Health he lost
+
+
 def test_runner_up_is_a_different_path_and_a_small_gap_is_a_tie(monkeypatch):
     monkeypatch.setitem(ft.TREE, "max_depth", 3)
     res = ft.search("basko", "human", "human2014", parallel_ok=False,
