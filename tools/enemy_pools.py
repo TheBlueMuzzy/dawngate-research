@@ -235,11 +235,13 @@ def _pair_stats(setup, level, preset, target, partner, seeds, start_health, ap):
             for m in ("help", "peel", "leave"):
                 pm = beh["partner"][m]
                 if pw * pm > 0:
-                    branches.append((seen, m, pw * pm, seeds))
+                    # a seen gank is called off (no random draws): one run is enough
+                    branches.append((seen, m, pw * pm, 1 if seen else seeds))
     policies = ("finisher", "opener") if level >= 6 else (None,)
     best = None
     for pol in policies:
-        acc = {"net": 0.0, "kill": 0.0, "died": 0.0, "hp_end": 0.0, "pct": 0.0, "escaped": 0.0}
+        acc = {"net": 0.0, "kill": 0.0, "died": 0.0, "hp_end": 0.0, "pct": 0.0, "escaped": 0.0,
+               "called_off": 0.0}
         for seen, mode, wgt, ns in branches:
             for sd in range(ns):
                 r = ek.run_kit_gank(setup, level, target, pol, approach=ap, start_health=start_health,
@@ -253,6 +255,7 @@ def _pair_stats(setup, level, preset, target, partner, seeds, start_health, ap):
                 acc["hp_end"] += k * r["hp_end"]
                 acc["pct"] += k * r["pct"]
                 acc["escaped"] += k * (1.0 if r["enemy_escaped"] else 0.0)
+                acc["called_off"] += k * (1.0 if r.get("called_off") else 0.0)
         acc["policy"] = pol
         if best is None or acc["net"] > best["net"]:
             best = acc
@@ -299,7 +302,7 @@ def _ordered(comps):
     return sorted(need)
 
 
-KEYS = ("net", "kill", "died", "hp_end", "pct", "escaped")
+KEYS = ("net", "kill", "died", "hp_end", "pct", "escaped", "called_off")
 
 
 def lane_value(table, lane):
@@ -347,9 +350,14 @@ def gank_value(setup, level, comp=None, lane=None, preset=None, start_health=Non
     Returns: net (gank value: damage share + kill bonus - Health lost,
     death penalty included), kill, died (rates), hp_end, pct (damage
     share), escaped (rate the target got away), sd (spread over comps;
-    0 for one lane), n (comps), p_seen + ev (as sim.best_gank: a gank
-    spotted on the walk in is called off, knob gank_seen_value), and
-    by_comp / lanes for the detail."""
+    0 for one lane), n (comps), called_off (share of ganks the lane saw
+    coming and he called off: they are in net at knob gank_seen_value),
+    p_seen + ev, walk_s (the walk in, s), and by_comp / lanes for the
+    detail.
+    ev: under a preset the ward is already in net (called-off ganks), so
+    ev = net and p_seen = called_off (vision is charged once, e1b
+    review). Under "e1" (no wards) ev = (1 - p_seen) x net + p_seen x
+    gank_seen_value with p_seen from the walk in, as sim.best_gank."""
     preset = KNOBS["enemy_preset"] if preset is None else preset
     pool = KNOBS["enemy_pool"] if pool is None else pool
     if lane is not None:
@@ -362,9 +370,15 @@ def gank_value(setup, level, comp=None, lane=None, preset=None, start_health=Non
     out = summarize(table, comps)
     if len(comps) == 1:
         out["sd"] = 0.0
-    p = sim.gank_approach(setup, level)["p_seen"]
-    out["p_seen"] = p
-    out["ev"] = (1 - p) * out["net"] + p * KNOBS["gank_seen_value"]
+    ap = sim.gank_approach(setup, level)
+    if ek.behaviour(preset) is not None:
+        out["p_seen"] = out["called_off"]
+        out["ev"] = out["net"]
+    else:
+        p = ap["p_seen"]
+        out["p_seen"] = p
+        out["ev"] = (1 - p) * out["net"] + p * KNOBS["gank_seen_value"]
+    out["walk_s"] = ap["walk_s"]
     out["preset"], out["pool"], out["level"] = preset, pool, level
     return out
 

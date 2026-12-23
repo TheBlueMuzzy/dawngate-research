@@ -1090,7 +1090,10 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
                partner as before.
       seed     the random draws of a preset run (ward, partner mode,
                skillshots): the same seed gives the same gank.
-      seen     force the ward branch (True / False); None = draw it.
+      seen     force the ward branch (True / False); None = draw it. A
+               seen gank is called off (e1b review): outcome "called
+               off", net = knob gank_seen_value, called_off True, walk_s
+               = the walk in (presets only; the e1 rule has no wards).
       partner_mode  force "help" / "peel" / "leave"; None = draw it."""
     if hold is None:
         hold = KNOBS["gank_hold_bait"]
@@ -1111,8 +1114,7 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     eng.last_taken = start - quiet
     eng.grass_share = 0.0
     reveal = float(KNOBS["gank_reveal_gap_units"])
-    # e1b: a warded lane sees him coming -> it starts backing off earlier
-    # (farther away) and reacts at once
+    # e1b: a warded lane sees him coming -> he calls the gank off (below)
     ward_seen = False
     if beh is not None:
         tgt.beh, tgt.rng = beh, rng
@@ -1120,9 +1122,6 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
         if "Nissa" in (enemy_name, partner):     # her pet sits in a bush (passive)
             w = 1 - (1 - w) * (1 - beh["pet_vision_chance"])
         ward_seen = (rng.random() < w) if seen is None else bool(seen)
-        if ward_seen:
-            reveal += beh["head_start_s"] * tgt.move
-            reaction = 0.0
     eng.gap = reveal
     near = KNOBS["gank_enemies_near"]
     eng.enemy_shapers_near = near
@@ -1162,6 +1161,11 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     if start_health is not None:
         eng.hp = sim.start_hp(start_health, st.max_hp)
     hp0 = eng.hp
+    if ward_seen:
+        # e1b review: a lane that sees him coming backs off, so he calls the
+        # gank off (the old sim.best_gank rule: worth knob gank_seen_value).
+        # What it cost him is the walk in (walk_s, for step e2).
+        return called_off_result(enemy_name, tgt, ap, hp0, st.max_hp, preset, partner, mode, seed)
     f = Fight(eng, tgt, "gank")
     flee = ap["flee_units"]
     if beh is not None or kp is not None:
@@ -1291,8 +1295,26 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     if beh is not None or kp is not None:
         out.update(preset=preset, partner=partner, partner_mode=mode, ward_seen=ward_seen, seed=seed,
                    partner_dealt=kp.dealt if kp is not None else None,
-                   partner_casts=[(round(c[0] - start, 2), c[1]) for c in kp.casts] if kp is not None else [])
+                   partner_casts=[(round(c[0] - start, 2), c[1]) for c in kp.casts] if kp is not None else [],
+                   called_off=False, walk_s=ap["walk_s"])
     return out
+
+
+def called_off_result(enemy_name, tgt, ap, hp0, max_hp, preset, partner, mode, seed):
+    """A gank the lane saw coming (e1b review): he turns back before the
+    fight. Value knob gank_seen_value (0: as sim.best_gank's p_seen
+    branch), no damage either way. walk_s = the walk in it cost him (step
+    e2 counts the time)."""
+    return {"enemy": enemy_name, "damage": 0.0, "target_hp": tgt.base_max_hp, "pct": 0.0,
+            "lost": 0.0, "lost_pct": 0.0, "chase_lost_pct": 0.0, "escape_lost_pct": 0.0,
+            "net": KNOBS["gank_seen_value"], "killed": False, "outcome": "called off", "died": False,
+            "ttk": None, "hp_end": hp0 / max_hp, "enemy_escaped": False,
+            "dash_used_at": None, "hold": False, "hold_slot": None, "hold_released_at": None,
+            "enemy_dealt": 0.0, "enemy_casts": [], "cc_on_jungler": [],
+            "contact_s": 0.0, "chase_s": 0.0, "escape_s": 0.0, "escaped": True, "run_units": 0.0,
+            "preset": preset, "partner": partner, "partner_mode": mode, "ward_seen": True, "seed": seed,
+            "partner_dealt": 0.0 if partner is not None else None, "partner_casts": [],
+            "called_off": True, "walk_s": ap["walk_s"]}
 
 
 def gank_result(setup, enemy_name, level, hold=None, approach=None, start_health=None,

@@ -111,14 +111,35 @@ def test_presets_load_with_a_why_for_every_value():
     assert ek.behaviour("human")["accuracy"] < 1.0
 
 
-def test_vision_starts_the_gank_farther_back():
+def test_a_seen_gank_is_called_off():
+    # e1b review A1: the lane sees him coming -> he turns back. Before the fix
+    # he walked in anyway and the partner hit him for 17-35% of his Health.
+    s = search2.shaper_setup("viridian")
+    for mode in ("help", "peel", "leave"):
+        kw = dict(preset="human", partner="Desecrator", partner_mode=mode, seed=3)
+        seen = ek.run_kit_gank(s, 6, "Vex", "finisher", **kw, seen=True)
+        blind = ek.run_kit_gank(s, 6, "Vex", "finisher", **kw, seen=False)
+        assert seen["ward_seen"] and not blind["ward_seen"]
+        assert seen["called_off"] and seen["outcome"] == "called off"
+        assert not blind["called_off"]
+        assert seen["net"] == ek.KNOBS["gank_seen_value"]
+        assert seen["lost_pct"] == 0.0 and seen["pct"] == 0.0 and seen["partner_dealt"] == 0.0
+        assert seen["hp_end"] == 1.0
+        assert seen["walk_s"] == sim.gank_approach(s, 6)["walk_s"] > 0
+
+
+def test_gank_value_charges_vision_once():
+    # e1b review A1: under a preset the ward is in net already (called-off
+    # ganks); ev must not take p_seen off a second time.
     s = search2.shaper_setup("basko")
-    kw = dict(preset="human", partner="Desecrator", partner_mode="leave", seed=3)
-    seen = ek.run_kit_gank(s, 3, "Vex", **kw, seen=True)
-    blind = ek.run_kit_gank(s, 3, "Vex", **kw, seen=False)
-    assert seen["ward_seen"] and not blind["ward_seen"]
-    assert seen["contact_s"] > blind["contact_s"]
-    assert seen["pct"] < blind["pct"]
+    v = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="human", seeds=1)
+    assert v["ev"] == v["net"]
+    assert abs(v["p_seen"] - v["called_off"]) < 1e-12
+    assert abs(v["called_off"] - 0.5) < 1e-9          # human ward_chance, no Nissa in the lane
+    e1 = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="e1", seeds=1)
+    p = sim.gank_approach(s, 3)["p_seen"]
+    assert e1["called_off"] == 0.0
+    assert abs(e1["ev"] - ((1 - p) * e1["net"] + p * ek.KNOBS["gank_seen_value"])) < 1e-12
 
 
 def _fight(level=3, enemy="Vex", preset="human"):
