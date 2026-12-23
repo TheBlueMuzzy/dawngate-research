@@ -813,11 +813,34 @@ def steals(events, horizon, preset, mv, invaded=None, dt=2.0):
             if ev is None:
                 loss += pg * camp_value(p, a) * gain
             else:
-                loss += pg * (ev["vim"] + ev["xp"] * KNOBS["v3_xp_in_vim"]) * (1.0 + gain)
+                loss += pg * (ev["vim"] + ev["xp"] * KNOBS["v3_xp_in_vim"]) * (share_before(ev, horizon) + gain)
         if loss:
             by[p] = loss
         total += loss
     return total, by
+
+
+def share_before(ev, horizon):
+    """The share of a camp's (or the Parasite's) fight before the horizon: a
+    fight in progress at 8:00 pays only that share of its Vim and XP (the
+    engine, as second_loop.run, counts any camp started before 8:00 in full;
+    the tree's score pro-rates it, so a path isn't picked for a camp that
+    happens to straddle 8:00)."""
+    t0, t1 = ev["t0"], ev.get("t1", ev["t0"])
+    if t1 <= horizon:
+        return 1.0
+    if t0 >= horizon:
+        return 0.0
+    return (horizon - t0) / (t1 - t0)
+
+
+def overhang(events, horizon):
+    """Vim + XP x v3_xp_in_vim earned in fights after the horizon."""
+    o = 0.0
+    for ev in events:
+        if ev["kind"] in ("camp", "loop", "parasite"):
+            o += (1.0 - share_before(ev, horizon)) * (ev["vim"] + ev["xp"] * KNOBS["v3_xp_in_vim"])
+    return o
 
 
 def jungle_vim_per_s():
@@ -846,7 +869,8 @@ def score(r, ctx):
     mv = ctx["mv"]
     events = r["events"]
     kn = knowledge(events, ctx["preset"], mv) if mv else []
-    farm = r["vim"] + r["xp"] * KNOBS["v3_xp_in_vim"]
+    over = overhang(events, ctx["horizon"])
+    farm = r["vim"] + r["xp"] * KNOBS["v3_xp_in_vim"] - over
     gv, coll, ganks = 0.0, 0.0, []
     for ev in events:
         if ev["kind"] != "gank":
@@ -874,11 +898,12 @@ def score(r, ctx):
                       "known": kp})
     team = 0.0
     if TREE["team_parasite_vim"]:
-        team = sum(ev["team_vim"] * 4 / 5 for ev in events if ev["kind"] == "parasite")
+        team = sum(ev["team_vim"] * 4 / 5 * share_before(ev, ctx["horizon"]) for ev in events
+                   if ev["kind"] == "parasite")
     st, st_by = steals(events, ctx["horizon"], ctx["preset"], mv, ctx["invaded"]) if mv else (0.0, {})
     backs = [ev for ev in events if ev["kind"] == "back"]
     total = farm + gv + team - st
-    return total, {"farm": farm, "ganks": gv, "collapse": coll, "team_parasite": team, "steals": st,
+    return total, {"farm": farm, "overhang": over, "ganks": gv, "collapse": coll, "team_parasite": team, "steals": st,
                    "steals_by": st_by, "gank_list": ganks,
                    "first_back_t": backs[0]["t0"] if backs else None,
                    "first_back_spent": backs[0]["spent"] if backs else 0.0, "level": r["level"],
@@ -886,11 +911,11 @@ def score(r, ctx):
 
 
 # ------------------------------------------------------------------ the search
-def make_ctx(sh, preset, pool, invaded=None, disk=True):
+def make_ctx(sh, preset, pool, invaded=None, disk=True, horizon=None):
     import search2
     setup = search2.shaper_setup(sh)
     ctx = {"sh": sh, "setup": setup, "preset": preset, "pool": pool, "mv": map_values(preset),
-           "horizon": TREE["horizon_s"], "invaded": invaded}
+           "horizon": horizon or TREE["horizon_s"], "invaded": invaded}
     ctx["gank"] = lambda level, camp, t, hp: gank_lookup(setup, level, preset, pool, camp, t, hp, disk=disk)
     return ctx
 
@@ -969,10 +994,11 @@ def search(sh, preset, pool, invaded=None, beam=None, parallel_ok=True, disk=Tru
     return {"root": root, "best": best, "ctx": ctx, "n_eval": n_eval}
 
 
-def replay(sh, preset, pool, acts, invaded=None):
+def replay(sh, preset, pool, acts, invaded=None, horizon=None):
     """One policy (an action list) in this cell: its node, or None if one of
-    its choices isn't possible here."""
-    ctx = make_ctx(sh, preset, pool, invaded)
+    its choices isn't possible here. horizon: score it at another end time
+    (the choices are still judged as at TREE's horizon)."""
+    ctx = make_ctx(sh, preset, pool, invaded, horizon=horizon)
     n = new_root(ctx["setup"], sh, invaded)
     for a in acts:
         if a not in actions(n):
@@ -1078,6 +1104,27 @@ def key_decisions(best, k=3):
     return (dev + other)[:k]
 
 
+HORIZONS = (450.0, 480.0, 510.0)      # 7:30 / 8:00 / 8:30: the gain at each, so ties made by the end time show
+
+
+def fixed_value(sh, preset, pool, invaded=None, horizon=None):
+    """The fixed route's score (the root) at a horizon."""
+    ctx = make_ctx(sh, preset, pool, invaded, horizon=horizon)
+    r = rollout_job(new_root(ctx["setup"], sh, invaded), ctx["horizon"], True)
+    return score(r, ctx)[0]
+
+
+def horizon_gains(sh, preset, pool, acts, invaded=None):
+    """{horizon: (policy, fixed, gain)} for one policy (both pro-rated)."""
+    out = {}
+    for h in HORIZONS:
+        n = replay(sh, preset, pool, acts, invaded, horizon=h)
+        f = fixed_value(sh, preset, pool, invaded, horizon=h)
+        v = n.value if n is not None else None
+        out[f"{h:g}"] = {"value": v, "fixed": f, "gain": None if v is None else v - f}
+    return out
+
+
 def summarize(res):
     best, root = res["best"], res["root"]
     return {"value": best.value, "fixed": root.value, "gain": best.value - root.value,
@@ -1109,14 +1156,26 @@ def run_combo(sh, preset, pool, beam=None, log=None, seeds=None):
     t0 = time.time()
     normal = search(sh, preset, pool, beam=beam, log=log, seeds=seeds)
     out["normal"] = summarize(normal)
+    out["normal"]["horizons"] = horizon_gains(sh, preset, pool, out["normal"]["actions"])
     if p_inv > 0:
         inv = {"camp": invade_camp(), "done_s": mv["invade_done_s"]}
         res = search(sh, preset, pool, invaded=inv, beam=beam, log=log, seeds=seeds)
         out["invaded"] = summarize(res)
         out["invaded"]["camp"] = inv["camp"]
+        out["invaded"]["horizons"] = horizon_gains(sh, preset, pool, out["invaded"]["actions"], inv)
     ev = (1 - p_inv) * out["normal"]["value"] + p_inv * out.get("invaded", out["normal"])["value"]
     fx = (1 - p_inv) * out["normal"]["fixed"] + p_inv * out.get("invaded", out["normal"])["fixed"]
-    out.update(ev=ev, ev_fixed=fx, gain=ev - fx, seconds=time.time() - t0)
+    out.update(ev=ev, ev_fixed=fx, gain=ev - fx)
+    hz = {}
+    for h in out["normal"]["horizons"]:
+        b = [out[br]["horizons"][h] for br in ("normal", "invaded") if br in out]
+        if any(x["gain"] is None for x in b):
+            hz[h] = None
+            continue
+        w = [1 - p_inv, p_inv] if len(b) == 2 else [1.0]
+        hz[h] = sum(wi * x["gain"] for wi, x in zip(w, b))
+    out["gain_at"] = hz
+    out["seconds"] = time.time() - t0
     return out
 
 
@@ -1137,6 +1196,10 @@ def print_combo(o):
             print(f"    gank {g['lane'].split('-')[1]} from {g['from']} at {mmss(g['t'])} L{g['level']}: "
                   f"{g['vim']:+.0f} Vim (called off {g['called_off']:.0%}, enemy knew {g['known']:.0%})"
                   f"{' [the default end gank]' if g['default'] else ''}")
+        hz = b.get("horizons") or {}
+        if hz:
+            print("    gain at " + ", ".join(f"{mmss(float(h))} {x['gain']:+.0f}" if x["gain"] is not None else
+                                           f"{mmss(float(h))} -" for h, x in hz.items()) + " (pro-rated)")
         for kd in b["key"]:
             print(f"    * {kd['say']} at {mmss(kd['t'])} (L{kd['level']}) beats '{kd['alt_say']}' by {kd['regret']:.0f}")
 

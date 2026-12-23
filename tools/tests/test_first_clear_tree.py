@@ -280,3 +280,14 @@ def test_fixed_end_gank_is_valued_on_the_lane_he_walks_to():
         assert asked == [frm] and d["gank_list"][0]["lane"] == "lane-top"
     # the knowledge source is on the same lane's side
     assert ("top" in [k[2] for k in ft.knowledge(r["events"], "human", _mv())])
+
+
+def test_a_camp_in_progress_at_the_horizon_pays_only_its_share_before_it():
+    ev = _camp_event("fish-s", 470.0, 490.0, vim=80.0, xp=150.0, kind="loop")
+    r = {"dead": False, "vim": 80.0, "xp": 150.0, "level": 3, "items": [], "events": [ev]}
+    ctx = {"mv": None, "preset": "human", "horizon": 480.0, "invaded": None, "gank": None}
+    full = 80.0 + 150.0 * KNOBS["v3_xp_in_vim"]
+    v, d = ft.score(r, ctx)
+    assert d["overhang"] == pytest.approx(full / 2) and v == pytest.approx(full / 2)
+    assert ft.score(r, dict(ctx, horizon=500.0))[0] == pytest.approx(full)
+    assert ft.share_before(ev, 460.0) == 0.0 and ft.share_before(ev, 485.0) == pytest.approx(0.75)
