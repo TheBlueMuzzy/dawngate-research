@@ -466,3 +466,24 @@ def test_runner_up_is_a_different_path_and_a_small_gap_is_a_tie(monkeypatch):
     assert ru is not None and ru["value"] <= s["value"]
     assert ft.path_signature(res["runner_up"].raw) != ft.path_signature(res["best"].raw)
     assert ru["tie"] == (ru["gap"] < ft.TREE["tie_vim"])
+
+
+def test_mid_clear_gank_health_is_charged_once_at_the_larger_price(monkeypatch):
+    # his Health lost in a mid-clear gank: charged at max(v3_hp's price, the
+    # engine's own charge = the same policy without the loss, scored)
+    per = __import__("enemy_pools").v3_prices()["per_vim"]
+    g = _g(v3_hp=-0.2)
+    price = 0.2 / per
+    gank = {"kind": "gank", "default": False, "from": "fungus-w", "t_from": 200.0, "t0": 210.0, "t1": 225.0,
+            "level": 3, "hp": 0.9, "place": "lane-top", "g": g}
+    real = {"dead": False, "events": [gank], "actions": ["gank"], "tag": "real"}
+    ctx = {"setup": None, "sh": "basko", "invaded": None, "horizon": 480.0}
+    for shadow_gain, want_cut in ((0.0, price), (price / 2, price / 2), (2 * price, 0.0), (-50.0, price)):
+        monkeypatch.setattr(ft, "shadow_job", lambda *a: {"dead": False, "events": [], "tag": "shadow"})
+        monkeypatch.setattr(ft, "score", lambda r, c, sg=shadow_gain: (1000.0 + (sg if r["tag"] == "shadow" else 0.0), {}))
+        v, d = ft.score_all([real], ctx, parallel_ok=False)[0]
+        assert v == pytest.approx(1000.0 - want_cut), shadow_gain
+        assert d["hp_price"] == pytest.approx(price)
+    # no mid-clear gank: nothing changes
+    monkeypatch.setattr(ft, "score", lambda r, c: (7.0, {}))
+    assert ft.score_all([dict(real, events=[])], ctx, False)[0][0] == 7.0

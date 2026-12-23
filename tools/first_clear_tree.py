@@ -652,7 +652,7 @@ def apply(n, a, ctx):
                          "level": e.level, "hp": hp, "place": lane, "g": g})
         e.wait(KNOBS["loop2_gank_s"])
         c.events[-1]["t1"] = e.t
-        loss = max(0.0, g["start"] - g["hp_end"])
+        loss = 0.0 if ctx.get("no_gank_hp") else max(0.0, g["start"] - g["hp_end"])
         e.hp = max(0.05, hp - loss) * e.stats().max_hp
         if loss > 0:
             e.last_taken = e.t
@@ -946,6 +946,64 @@ def make_ctx(sh, preset, pool, invaded=None, disk=True, horizon=None):
     return ctx
 
 
+def shadow_job(setup, sh, invaded, acts, gs, horizon, tree):
+    """Top-level for the process pool: the same policy with its ganks'
+    Health loss NOT applied (each gank keeps its value g, in order). None if
+    one of its choices isn't possible that way."""
+    TREE.update(tree)
+    it = iter(gs)
+    ctx = {"gank": lambda *a: next(it), "no_gank_hp": True}
+    n = new_root(setup, sh, invaded)
+    for a in acts:
+        c = apply(n, a, ctx)
+        if c is None:
+            return None
+        n = c
+    return rollout_job(n, horizon)
+
+
+def mid_gank_hp_price(r):
+    """His Health lost in the ganks he took mid-clear, at the gank value's
+    own price (-v3_hp, in Vim)."""
+    import enemy_pools as ep
+    per = ep.v3_prices()["per_vim"]
+    return sum(-ev["g"]["v3_hp"] / per for ev in r["events"] if ev["kind"] == "gank" and ev.get("g") is not None)
+
+
+def score_all(rs, ctx, parallel_ok=True):
+    """[(value, detail)] for finished paths, with each mid-clear gank's
+    Health charged once, at the larger of two prices (e2b review, fix 11):
+      the engine's own charge: what the lower Health cost him on the path
+        (the same policy replayed without the ganks' Health loss: its
+        score minus this one), and
+      the gank value's price for it (-v3_hp).
+    The engine only charges for low Health when a camp would kill him (he
+    clears on at 10% for free), so where it charges less than v3_hp the
+    rest is taken off the score."""
+    sf = ctx.get("score_fn")
+    if sf is not None:
+        return [sf(r, ctx) for r in rs]
+    out = [score(r, ctx) for r in rs]
+    jobs, idx = [], []
+    for i, r in enumerate(rs):
+        if r["dead"] or not any(ev["kind"] == "gank" and ev.get("g") is not None for ev in r["events"]):
+            continue
+        gs = [ev["g"] for ev in r["events"] if ev["kind"] == "gank" and ev.get("g") is not None]
+        jobs.append((ctx["setup"], ctx["sh"], ctx["invaded"], list(r["actions"]), gs, ctx["horizon"], dict(TREE)))
+        idx.append(i)
+    if jobs:
+        import parallel
+        sh_rs = parallel.pmap(shadow_job, jobs) if parallel_ok and len(jobs) > 2 else [shadow_job(*j) for j in jobs]
+        for i, r2 in zip(idx, sh_rs):
+            v, d = out[i]
+            price = mid_gank_hp_price(rs[i])
+            eng = max(0.0, score(r2, ctx)[0] - v) if r2 is not None and not r2["dead"] else 0.0
+            unpaid = max(0.0, price - eng)
+            d = dict(d, hp_price=price, hp_engine=eng, hp_unpaid=unpaid)
+            out[i] = (v - unpaid, d)
+    return out
+
+
 def _rollouts(nodes, horizon, parallel_ok=True, fixed=False):
     import parallel
     args = [(n, horizon, fixed) for n in nodes]
@@ -995,8 +1053,9 @@ def search(sh, preset, pool, invaded=None, beam=None, parallel_ok=True, disk=Tru
             break
         res = _rollouts(kids, ctx["horizon"], parallel_ok)
         n_eval += len(kids)
-        for c, r in zip(kids, res):
-            c.value, c.detail = ctx.get("score_fn", score)(r, ctx)
+        scored = score_all(res, ctx, parallel_ok)
+        for c, r, (v, d) in zip(kids, res, scored):
+            c.value, c.detail = v, d
             c.raw = r
             if (c.value, c.detail.get("first_back_spent", 0)) > (best.value, best.detail.get("first_back_spent", 0)):
                 best = c
@@ -1059,7 +1118,8 @@ def replay(sh, preset, pool, acts, invaded=None, horizon=None):
         c.parent = n
         n = c
     r = rollout_job(n, ctx["horizon"])
-    n.value, n.detail = score(r, ctx)
+    n.value, n.detail = score_all([r], ctx, False)[0]
+    n.raw = r
     return n
 
 
