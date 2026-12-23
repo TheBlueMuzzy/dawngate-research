@@ -192,6 +192,23 @@ def test_v3_laners_join_can_kill(monkeypatch):
     assert v["v3_burn"] == 0 and v["v3_out"] == 0                      # dead: in the kill bonus
 
 
+def test_v3_laners_join_only_what_he_landed(monkeypatch):
+    # e2a review A1: our laners join only a gank where he hit the target,
+    # and add at most what he landed
+    monkeypatch.setitem(KNOBS, "v3_our_laners_join", 1.0)
+    monkeypatch.setitem(KNOBS, "v3_our_laners_damage", 0.3)
+    c = _ctx()
+    nothing = ep.v3_run(_run(pct=0.0, lost_pct=0.0), c)
+    assert nothing["v3_dmg"] == 0.0 and nothing["v3_kill"] == 0.0
+    small = ep.v3_run(_run(pct=0.1), c)
+    assert abs(small["v3_dmg"] - 0.2) < 1e-12                          # 0.1 + min(0.3, 0.1)
+    big = ep.v3_run(_run(pct=0.5), c)
+    assert abs(big["v3_dmg"] - 0.8) < 1e-12                            # 0.5 + 0.3 (capped)
+    # no join at all = his own damage
+    monkeypatch.setitem(KNOBS, "v3_our_laners_join", 0.0)
+    assert ep.v3_run(_run(pct=0.1), c)["v3_dmg"] == 0.1
+
+
 def test_extras_leave_the_run_unchanged():
     s = search2.shaper_setup("basko")
     a = ek.run_kit_gank(s, 3, "Vex", None, partner="Zeri", preset="human", seen=False,

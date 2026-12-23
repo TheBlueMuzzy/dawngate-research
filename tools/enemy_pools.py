@@ -307,9 +307,12 @@ def v3_context(setup, level, ap):
 def v3_run(r, ctx):
     """Gank value v3 of one run: v2's net (damage share + kill bonus -
     Health lost - death cost) plus what the gank buys and costs:
-      dmg / kill   our laners join (chance v3_our_laners_join) and add
-                   v3_our_laners_damage of the target's Health; a kill
-                   when that reaches 100%
+      dmg / kill   our laners join (chance v3_our_laners_join) only a gank
+                   where he reached the target and hit it (pct > 0), and
+                   add what he landed, at most v3_our_laners_damage of the
+                   target's Health: min(v3_our_laners_damage, pct). A gank
+                   that lands nothing gets no help. A kill when the total
+                   reaches 100%
       hp           Health lost, minus what comes back walking out (his
                    regen over the walk back, walk_s)
       burn         the target's dash cooldown left (at most
@@ -331,7 +334,10 @@ def v3_run(r, ctx):
         out["net3"] = sum(out[x] for x in V3_KEYS[1:])
         return out
     died = bool(r["died"])
-    pj, add = k["v3_our_laners_join"], k["v3_our_laners_damage"]
+    # our laners join only a gank where he landed damage, and add at most
+    # what he landed (e2a review A1: a flat +0.3 paid for ganks that hit nothing)
+    pj = k["v3_our_laners_join"] if r["pct"] > 0 else 0.0
+    add = min(k["v3_our_laners_damage"], r["pct"])
     acc = {x: 0.0 for x in V3_KEYS}
     for w, extra in ((1.0 - pj, 0.0), (pj, add)):
         if w <= 0:

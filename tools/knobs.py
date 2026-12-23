@@ -365,7 +365,12 @@ KNOBS = {
     # none can be burnt. UNSURE in STEP_E2A.md.
     # OUR LANERS JOIN: the chance our own two laners of that lane join the
     # gank (they are there, but often too far or busy with the wave), and
-    # the share of the target's Health their hits add when they do. Guesses.
+    # the most of the target's Health their hits add when they do. They only
+    # join a gank where he reached the target and hit it, and add at most
+    # what he landed: min(v3_our_laners_damage, his share). A gank that lands
+    # nothing gets nothing (e2a review A1). GUESSES, and the lever the v3
+    # rankings rest on (STEP_E2A.md UNSURE, first line): Muzzy will be asked
+    # how often his laners follow up a gank, and for how much.
     "v3_our_laners_join": 0.3,
     "v3_our_laners_damage": 0.3,
     # Enemy Freia's Rage at the start of a gank: where it settles out of
