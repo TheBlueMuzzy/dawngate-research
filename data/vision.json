@@ -15,7 +15,7 @@
   "flask": {
     "what": "Flask of Foresight (Consumable_Flask_Vision, 150 Vim): the only vision item in the shop (data/items.json; ad_dump/Item/Item.json ActiveModifier modifier_Item_Consumable_ForesightPotion).",
     "duration_s": {"value": 240, "source": "dis/modifier_Item_Consumable_ForesightPotion.txt [10] duration 240; data/items.json text"},
-    "sense_m": {"value": 36, "source": "dis/modifier_Item_Consumable_ForesightPotion.txt [47] yellowRadius 36 (red 24 [49]): the eye turns yellow when an enemy shaper is within 36 m, through fog and grass"},
+    "sense_m": {"value": 36, "source": "dis/modifier_Item_Consumable_ForesightPotion.txt [47] yellowRadius 36 (red 24 [49]): the eye turns yellow when an enemy shaper is within 36 m, through fog and grass. 36 m is about the laner's own sight (35.3 m), so the Flask is not an early warning: it shows him in the gank brush (tools/vision.py, knob flask_brush_share)."},
     "cost_vim": {"value": 150, "source": "data/items.json Flask of Foresight cost_total"}
   },
   "not_in_shop": {
@@ -68,7 +68,7 @@
       "walk_off_lane_m": {"value": 10, "why": "Defensive: places wards close to the lane, never deep in the jungle."},
       "own_half_only": {"value": true, "why": "Defensive: only on its own tower's side of the lane middle."},
       "buff_weight": {"value": 0.0, "why": "Only cares about its own safety (gank paths)."},
-      "flask_chance": {"value": 0.25, "why": "A scared laner sometimes buys the Flask of Foresight. Guess."}
+      "flask_chance": {"value": 0.25, "why": "The share of the time one of the lane's two laners has a Flask of Foresight on (150 Vim, lasts 240 s). 25% = each laner keeps one up about 1/8 of the time: one Flask per ~32 min each, cheap for a scared laner (about 5 Vim a minute, under 3% of a laner's ~180 Vim a minute, knob v3_lane_vim_per_s). It does not warn early: its eye senses him within 36 m, so it means 'sees him in the gank brush, the gank is called off' (knob flask_brush_share, e2a review A4). Counted from the lane's first minute (a Flask can be bought with the starting Vim). Guess."}
     },
     "aggressive": {
       "notice_rate_per_s": {"value": 0.25, "why": "Eyes on the trade, not the minimap: 0.9 s -> 20%. Guess."},

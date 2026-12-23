@@ -31,8 +31,13 @@ The model, in short:
   5. HIS WALK. He can't see wards (invisible after 3 s) but knows the smart
      spots: he walks around their sight when that adds at most detour_max_s;
      of the ways in within that budget he takes the least seen one.
-  6. P(seen) = 1 - (1 - P(wards)) x (1 - flask_chance), with
-     P(wards) = 1 - product over the lane's wards of (1 - up x noticed).
+  6. P(seen) = 1 - (1 - P(wards)) x (1 - flask_chance x flask_brush_share),
+     with P(wards) = 1 - product over the lane's wards of (1 - up x noticed).
+     The Flask is NOT an early warning: its eye only senses him within 36 m,
+     about the laner's own sight (35.3 m). What it adds is seeing through
+     the gank brush and fog: a gank the wards missed is still spotted in the
+     brush and called off (e2a review A4). flask_brush_share (knob) = the
+     share of his last 36 m that is brush or fog; no grass map, so 1.0.
      Nissa's pet is added on top by enemy_pools (as in e1b).
 
 Entry points (step e2b). UNITS: every t here is game time in SECONDS;
@@ -576,7 +581,9 @@ def p_seen(lane, camp, t, preset, speed_mps=None):
         if best is None or key < best[0]:
             best = (key, wy, pw, extra_s)
     _, wy, pw, extra_s = best
-    pf = float(pv["flask_chance"])
+    # the Flask: sees him in the gank brush (within 36 m), so the gank is
+    # called off - a late catch, not an early warning (e2a review A4)
+    pf = float(pv["flask_chance"]) * float(KNOBS["flask_brush_share"])
     return {"p": 1.0 - (1.0 - pw) * (1.0 - pf), "p_wards": pw, "p_flask": pf, "up": u,
             "detour_s": extra_s, "via": wy["via"], "metres": wy["metres"], "way_seen_m": wy["seen_m"]}
 

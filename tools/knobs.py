@@ -310,6 +310,15 @@ KNOBS = {
     # ... and above the last level, this much more per level (s): the loop's
     # pace at levels 7-9 (~100 s a level).
     "vision_time_per_level_after_s": 100.0,
+    # THE FLASK OF FORESIGHT (data/vision.json flask, presets' flask_chance)
+    # is not an early warning: its eye only senses an enemy within 36 m
+    # (modifier_Item_Consumable_ForesightPotion [47]), about the laner's own
+    # sight (35.3 m). What it adds is seeing him through the gank brush and
+    # fog, so a gank the wards missed is still spotted at the brush and
+    # called off. Its chance is flask_chance x this: the share of his last
+    # 36 m that is brush or fog, where the laner couldn't see him without
+    # it. No grass map, so 1.0 (all of it: the gank brush). UNSURE.
+    "flask_brush_share": 1.0,
     # Which gank value enemy_pools.gank_value reports next to the old one:
     #   "v3" = adds net3 / ev3 (what a gank buys, below) to every result;
     #   "v2" = step e1b's value only (net / ev), the dicts byte-identical.

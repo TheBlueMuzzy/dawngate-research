@@ -427,3 +427,15 @@ def test_each_jungler_gets_his_own_level_time():
     # from_camp keeps his own time (from his own route)
     w = ep.gank_value(s, 4, lane=("Vex", "Desecrator"), preset="aggressive", seeds=1, from_camp="fish-s")
     assert abs(w["minute"] * 60 - own[4]) < 1e-9
+
+
+def test_flask_is_a_catch_in_the_brush(monkeypatch):
+    # e2a review A4: the Flask's chance = flask_chance x flask_brush_share
+    r = vision.p_seen("lane-top", "ugger-wnw", 400, "passive", 11.25)     # no ward sees this way
+    assert r["p_wards"] == 0.0 and r["p"] == vision.preset_values("passive")["flask_chance"]
+    monkeypatch.setitem(KNOBS, "flask_brush_share", 0.4)
+    r = vision.p_seen("lane-top", "ugger-wnw", 400, "passive", 11.25)
+    assert abs(r["p_flask"] - 0.25 * 0.4) < 1e-12 and abs(r["p"] - 0.1) < 1e-12
+    monkeypatch.setitem(KNOBS, "flask_brush_share", 0.0)
+    r = vision.p_seen("lane-bottom", "fish-s", 400, "passive", 11.25)
+    assert r["p"] == r["p_wards"] > 0
