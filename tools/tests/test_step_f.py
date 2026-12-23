@@ -198,6 +198,33 @@ def test_picks_policy_keeps_the_readings_apart(tmp_path):
         ft.picks_policy("petrus", path=str(old))
 
 
+def test_a_tie_at_8_is_broken_by_7_30_and_8_30(tmp_path, monkeypatch):
+    """Petrus human / human2014 in step f: the 8:00 best is 6 Vim ahead of
+    its runner-up, which is ahead at 7:30 and 8:30: the picks take it."""
+    best_h = {"450": {"value": 100.0}, "480": {"value": 106.0}, "510": {"value": 100.0}}
+    path = _table(tmp_path, ru_gap=6.0)
+    rows = json.loads(open(path, encoding="utf-8").read())
+    rows[0]["normal"].update(horizons=best_h, value=106.0, gain=6.0)
+    rows[0]["normal"]["runner_up"]["value"] = 100.0
+    open(path, "w", encoding="utf-8").write(json.dumps(rows))
+    ru_acts = rows[0]["normal"]["runner_up"]["actions"]
+    monkeypatch.setattr(ft, "horizon_gains", lambda sh, pr, po, acts, inv=None: (
+        {"450": {"value": 142.0}, "480": {"value": 100.0}, "510": {"value": 252.0}} if acts == ru_acts else best_h))
+    pol = ft.picks_policy("petrus", path=path)
+    assert pol["actions"] == ru_acts and "broken by 7:30 / 8:30" in pol["chosen"]
+    assert pol["runner_up"]["actions"] == PETRUS_NO_PARASITE        # the 8:00 best is kept as the alternative
+    assert pol["gain"] == pytest.approx(0.0)                         # 100 - (106 - 6)
+    # behind on the mean: the 8:00 best stays
+    monkeypatch.setattr(ft, "horizon_gains", lambda sh, pr, po, acts, inv=None: (
+        {"450": {"value": 101.0}, "480": {"value": 100.0}, "510": {"value": 100.0}} if acts == ru_acts else best_h))
+    pol = ft.picks_policy("petrus", path=path)
+    assert pol["actions"] == PETRUS_NO_PARASITE and pol["chosen"] == "best at 8:00"
+    # not a tie at 8:00 (40 behind): never replaces the best, whatever 7:30 / 8:30 say
+    monkeypatch.setattr(ft, "horizon_gains", lambda sh, pr, po, acts, inv=None:
+                        {h: {"value": 999.0} for h in ("450", "480", "510")})
+    assert ft.picks_policy("petrus", path=_table(tmp_path, ru_gap=40.0))["actions"] == PETRUS_NO_PARASITE
+
+
 def test_a_runner_up_under_25_vim_is_an_alternative(tmp_path, monkeypatch):
     monkeypatch.setattr(ft, "horizon_gains", lambda sh, pr, po, acts, inv=None:
                         {h: {"value": 1.0, "fixed": 0.0, "gain": 1.0} for h in ("450", "480", "510")})

@@ -1318,9 +1318,38 @@ def picks_policy(sh, preset="human", pool="human2014", reading="default", path=N
                 "runner_up": sp["runner_up"], "parasite": True, "reading": reading,
                 "hp_kept": sp.get("hp_kept"), "cell": [sh, preset, pool]}
     b = o["normal"]
-    return {"actions": b["actions"], "value": b["value"], "gain": b["gain"], "horizons": b["horizons"],
-            "runner_up": b["runner_up"], "parasite": reading == "solo_parasite", "reading": reading,
-            "same_as_default": reading == "solo_parasite", "cell": [sh, preset, pool]}
+    pol = {"actions": b["actions"], "value": b["value"], "gain": b["gain"], "horizons": b["horizons"],
+           "runner_up": b["runner_up"], "parasite": reading == "solo_parasite", "reading": reading,
+           "same_as_default": reading == "solo_parasite", "cell": [sh, preset, pool]}
+    return horizon_tie_break(sh, pol)
+
+
+def horizon_tie_break(sh, pol):
+    """A tie at 8:00 (runner-up within TREE tie_vim) is broken by the three
+    end times: the policy with the higher mean value at 7:30 / 8:00 / 8:30
+    is the picks' policy (an 8:00-only winner by a few Vim can be behind at
+    both other times: Petrus human / human2014 in step f). A runner-up
+    behind by tie_vim or more at 8:00 never replaces the best (it is only
+    flagged, policy_alternatives). Adds 'chosen' (why this policy)."""
+    pol = dict(pol)
+    ru = pol.get("runner_up")
+    pol["chosen"] = "best at 8:00"
+    if not ru or not ru.get("actions") or ru["gap"] >= TREE["tie_vim"]:
+        return pol
+    _, preset, pool = pol["cell"]
+    with parasite_allowed(pol["parasite"]):
+        hz = horizon_gains(sh, preset, pool, ru["actions"])
+    mine = [(pol["horizons"].get(h) or {}).get("value") for h in hz]
+    theirs = [x["value"] for x in hz.values()]
+    if None in mine or None in theirs or sum(theirs) <= sum(mine):
+        return pol
+    old = {"actions": pol["actions"], "value": pol["value"], "gap": ru["gap"], "tie": True,
+           "note": "the best at 8:00, behind on the mean of 7:30 / 8:00 / 8:30"}
+    pol.update(actions=ru["actions"], value=ru["value"], gain=ru["value"] - (pol["value"] - pol["gain"]),
+               horizons=hz, runner_up=old,
+               chosen=f"a tie at 8:00 ({ru['gap']:.0f} Vim behind) broken by 7:30 / 8:30: "
+                      + ", ".join(f"{mmss(float(h))} {t - m:+.0f}" for h, t, m in zip(hz, theirs, mine)))
+    return pol
 
 
 def policy_alternatives(sh, pol):
