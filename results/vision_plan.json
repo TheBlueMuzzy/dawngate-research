@@ -1,6 +1,6 @@
 {
  "what": "tools/vision.py plans (enemy ward spots + his ways in); rebuilt when the key changes",
- "key": "ba2866d8dfacaaac1f3241bb07a57b0967586183",
+ "key": "05b704a82468a5f8f340d38d32bbe2f68b4f0377",
  "plans": {
   "human|lane-top": {
    "lane": "lane-top",

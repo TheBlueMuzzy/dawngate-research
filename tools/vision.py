@@ -21,10 +21,11 @@ The model, in short:
      his speed), he is noticed with 1 - exp(-notice_rate_per_s x s).
   3. SMART SPOTS. Candidate spots every grid_m on walkable ground the laner
      can reach (walk_off_lane_m off the lane + the ward's 15.8 m throw), plus
-     the game's own 18 spots. The first laner takes the spot with the best
-     mean chance to notice him over his gank paths (+ buff_weight per buff
-     camp of his in sight, per path); the second laner the best spot for
-     what the first one misses, at least 29 m away.
+     the game's own 18 spots. The two laners pick their spots TOGETHER, as
+     a pair at least 29 m apart: the pair that best catches his least-seen
+     way in from each of his camps, averaged over the camps (+ buff_weight
+     per buff camp of his the pair sees). Picking one spot at a time left a
+     free way round the first ward (_plan_lane).
   4. ON COOLDOWN. A laner's ward is up with chance up(t): 0 before
      first_ward_s, 1 for the first 180 s, then cooldown_use (the ward lasts
      180 s and its cooldown is 180 s, so "on cooldown" = always up).
@@ -125,7 +126,9 @@ def lane_line(lane, own_half_only=False, walk_off_m=None):
     own_half_only: only the Spirit piece (a defensive laner stays on its own
     tower's side). walk_off_m: our end is cut back so that a laner walking
     that far off the line never enters our Binding's range (knob
-    gank_tower_range_units, 28 m): nobody wards under the enemy tower.
+    gank_tower_range_units, 28 m): no laner WALKS into our tower's range
+    to ward. It may still throw a ward into it (the throw is 15.8 m): the
+    human bottom ward lands 20.1 m from our outer tower. Legal in game.
     None = the whole piece (to measure how far a spot is off the lane)."""
     side = lane.split("-", 1)[1]
     pl = _places()
