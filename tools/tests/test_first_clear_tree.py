@@ -291,3 +291,12 @@ def test_a_camp_in_progress_at_the_horizon_pays_only_its_share_before_it():
     assert d["overhang"] == pytest.approx(full / 2) and v == pytest.approx(full / 2)
     assert ft.score(r, dict(ctx, horizon=500.0))[0] == pytest.approx(full)
     assert ft.share_before(ev, 460.0) == 0.0 and ft.share_before(ev, 485.0) == pytest.approx(0.75)
+
+
+def test_route_then_pigs_then_back_is_reachable():
+    s = search2.shaper_setup("petrus")
+    k = len(ft.new_root(s, "petrus").route_left)
+    n = ft.replay("petrus", "human", "human2014", ["next"] * k + ["pigs", "back"])
+    assert n is not None and n.pigs_done and n.done
+    kinds = [e["kind"] for e in n.events]
+    assert "gank" not in kinds[:kinds.index("back")]        # straight back from the pigs: no lane trip

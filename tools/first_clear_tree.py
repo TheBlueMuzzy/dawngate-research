@@ -597,7 +597,7 @@ def actions(n):
         if up:
             near = min(up, key=lambda p: sim.walk_m(n.pos, p))
             out.append("camp:" + near)
-    if n.pigs and not n.pigs_done and n.route_left:
+    if n.pigs and not n.pigs_done:            # also once his route is done (e2b review: "route, pigs, back")
         if n.up_at[n.pigs] - (e.t + sim.walk_m(n.pos, n.pigs) * 34.0 / e.stats().move) <= TREE["wait_max_s"]:
             out.append("pigs")
     if (n.pos in own_camps() and n.ganks < TREE["max_ganks"] and n.last_kind != "gank"
