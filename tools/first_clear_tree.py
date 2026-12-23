@@ -242,7 +242,7 @@ def gank_lookup(setup, level, preset, pool, from_camp, t_s, hp_share, disk=True)
     import enemy_pools as ep
     hb = hp_bucket(hp_share)
     key = (json.dumps(setup, sort_keys=True, default=str), level, preset, pool, from_camp, round(t_s), hb,
-           json.dumps(KNOBS, sort_keys=True, default=str))
+           json.dumps(KNOBS, sort_keys=True, default=str), json.dumps(WHAT_IF, sort_keys=True))
     if key not in _GCACHE:
         g = ep.gank_value(setup, level, preset=preset, pool=pool, minute=round(t_s) / 60.0, from_camp=from_camp,
                           start_health=hb, cache=parts_cache() if disk else None)
@@ -963,8 +963,11 @@ def decision_list(best):
     run = []
     for c in path_of(best):
         i = c.info
+        prev = c.parent.actions[-1] if c.parent.actions else None
+        at = "the Parasite" if prev == "parasite" else \
+            (f"the gank {i['at'].split('-')[1]}" if i["at"].startswith("lane-") else i["at"])
         where = "0:00" if i["at"] == sim.FOUNTAIN_ID and i["t"] == 0 else \
-            f"after {i['at']} at {mmss(i['t'])}, L{i['level']}, {i['hp']:.0%} Health"
+            f"after {at} at {mmss(i['t'])}, L{i['level']}, {i['hp']:.0%} Health"
         if c.label == "next":
             ev = [e for e in c.events if e["kind"] == "camp"][-1]
             run.append(ev["place"])
@@ -988,20 +991,26 @@ def decision_list(best):
 
 
 def key_decisions(best, k=3):
-    """The decisions on the best path that matter most: best value minus the
-    best value reachable from any other choice at that node."""
-    out = []
+    """The decisions on the best path that matter most. First the places it
+    leaves the default (keep clearing his route): what that choice is worth
+    against the best path that keeps clearing there ('vs default'). Then, to
+    fill k, the other decisions by regret: best value minus the best value
+    reachable from any other choice at that node."""
+    dev, other = [], []
     for c in path_of(best):
         p = c.parent
         alts = [s for s in p.children if s is not c]
         if not alts:
             continue
-        alt = max(alts, key=lambda s: s.best_desc)
-        out.append({"at": c.info["at"], "t": c.info["t"], "level": c.info["level"], "choice": c.label,
-                    "say": say(c.label, c.info), "alt": alt.label, "alt_say": say(alt.label, alt.info),
-                    "regret": best.value - alt.best_desc})
-    out.sort(key=lambda x: -x["regret"])
-    return out[:k]
+        default = [s for s in alts if s.label == "next"]
+        alt = default[0] if c.label != "next" and default else max(alts, key=lambda s: s.best_desc)
+        row = {"at": c.info["at"], "t": c.info["t"], "level": c.info["level"], "choice": c.label,
+               "say": say(c.label, c.info), "alt": alt.label, "alt_say": say(alt.label, alt.info),
+               "regret": best.value - alt.best_desc, "vs_default": bool(default) and c.label != "next"}
+        (dev if row["vs_default"] else other).append(row)
+    dev.sort(key=lambda x: -x["regret"])
+    other.sort(key=lambda x: -x["regret"])
+    return (dev + other)[:k]
 
 
 def summarize(res):
@@ -1047,6 +1056,10 @@ def print_combo(o):
               f"ganks {d['ganks']:+.0f}, Parasite team {d['team_parasite']:.0f}, steals -{d['steals']:.0f}")
         for line in b["decisions"]:
             print(f"    - {line}")
+        for g in d.get("gank_list", []):
+            print(f"    gank {g['lane'].split('-')[1]} from {g['from']} at {mmss(g['t'])} L{g['level']}: "
+                  f"{g['vim']:+.0f} Vim (called off {g['called_off']:.0%}, enemy knew {g['known']:.0%})"
+                  f"{' [the default end gank]' if g['default'] else ''}")
         for kd in b["key"]:
             print(f"    * {kd['say']} at {mmss(kd['t'])} (L{kd['level']}) beats '{kd['alt_say']}' by {kd['regret']:.0f}")
 
@@ -1075,9 +1088,84 @@ def print_table(rows):
               f"+{o['gain']:.0f} | {', '.join(acts[:4])} |")
 
 
+# ------------------------------------------------------------------ the two open questions
+WHAT_IF = {}          # in force: {"first_ward_s": {preset: seconds}} (part of the gank cache key)
+
+
+class what_if:
+    """Run with our laners' join rate (knob v3_our_laners_join) and / or a
+    preset's first-ward time changed (vision.up patched in this process:
+    the gank values mix vision in the main process; nothing on disk
+    changes). Restores both on exit."""
+
+    def __init__(self, join=None, first_ward_s=None, preset="human"):
+        self.join, self.fw, self.preset = join, first_ward_s, preset
+
+    def __enter__(self):
+        import vision
+        self.old_join = KNOBS["v3_our_laners_join"]
+        self.old_up = vision.up
+        if self.join is not None:
+            KNOBS["v3_our_laners_join"] = self.join
+        if self.fw is not None:
+            fw, pr, orig = float(self.fw), self.preset, vision.up
+
+            def up(t, preset):
+                if preset != pr:
+                    return orig(t, preset)
+                pv = vision.preset_values(preset)
+                if t < fw:
+                    return 0.0
+                if t < fw + vision.ward("duration_s"):
+                    return 1.0
+                return float(pv["cooldown_use"])
+
+            vision.up = up
+            WHAT_IF["first_ward_s"] = {pr: fw}
+        return self
+
+    def __exit__(self, *a):
+        import vision
+        KNOBS["v3_our_laners_join"] = self.old_join
+        vision.up = self.old_up
+        WHAT_IF.pop("first_ward_s", None)
+
+
+SENS = {"join": (0.0, 0.3, 0.6), "first_ward_s": (60.0, 90.0, 180.0)}
+
+
+def sensitivity(junglers=SHAPERS, pools=POOLS, base=None, log=print):
+    """The best policy (normal branch, human preset) at each value of the two
+    open questions. base: the table's rows for the default values (else run)."""
+    out = []
+    for sh in junglers:
+        for pool in pools:
+            row = {"jungler": sh, "pool": pool}
+            for what, vals in SENS.items():
+                for v in vals:
+                    default = (what == "join" and v == KNOBS["v3_our_laners_join"]) or \
+                        (what == "first_ward_s" and v == 90.0)
+                    if default and base is not None:
+                        b = next(o for o in base if o["jungler"] == sh and o["preset"] == "human"
+                                 and o["pool"] == pool)["normal"]
+                    else:
+                        kw = {"join": v} if what == "join" else {"first_ward_s": v}
+                        with what_if(**kw):
+                            b = summarize(search(sh, "human", pool))
+                    row[f"{what}={v:g}"] = {"value": b["value"], "fixed": b["fixed"], "gain": b["gain"],
+                                            "actions": b["actions"], "decisions": b["decisions"],
+                                            "ganks": b["detail"]["gank_list"]}
+                    if log:
+                        acts = [a for a in b["actions"] if a != "next"]
+                        log(f"{sh} {pool} {what}={v:g}: {b['value']:.0f} (fixed {b['fixed']:.0f}) {acts}")
+            out.append(row)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--table", action="store_true")
+    ap.add_argument("--sens", action="store_true")
     ap.add_argument("--jungler", nargs="*")
     ap.add_argument("--preset", nargs="*")
     ap.add_argument("--pool", nargs="*")
@@ -1089,6 +1177,13 @@ def main(argv=None):
         js = tuple(a.jungler) if a.jungler else SHAPERS
         ps = tuple(a.preset) if a.preset else PRESETS
         pl = tuple(a.pool) if a.pool else POOLS
+        if a.sens:
+            base = json.load(open(RESULTS, encoding="utf-8")) if os.path.exists(RESULTS) else None
+            rows = sensitivity(js, pl, base)
+            path = a.out or RESULTS.replace(".json", "_sens.json")
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                json.dump(rows, f, indent=1, default=float)
+            return
         path = a.out if a.out else (RESULTS if a.table else None)
         rows = table(js, ps, pl, beam=a.beam, path=path)
         print_table(rows)

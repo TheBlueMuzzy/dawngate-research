@@ -215,6 +215,18 @@ def test_enemy_jungler_ward_sees_a_buff_and_tells_where_he_is():
     assert not kn0                              # no ward yet at 1:40 (from 2:30)
 
 
+def test_what_if_moves_the_first_ward_and_the_join_then_restores():
+    import vision
+    j0 = KNOBS["v3_our_laners_join"]
+    assert vision.up(120.0, "human") == 1.0              # first ward 1:30
+    with ft.what_if(join=0.6, first_ward_s=180.0):
+        assert KNOBS["v3_our_laners_join"] == 0.6
+        assert vision.up(120.0, "human") == 0.0 and vision.up(200.0, "human") == 1.0
+        assert vision.up(120.0, "passive") == 1.0      # only the human preset moves
+        assert ft.WHAT_IF == {"first_ward_s": {"human": 180.0}}
+    assert vision.up(120.0, "human") == 1.0 and KNOBS["v3_our_laners_join"] == j0 and not ft.WHAT_IF
+
+
 def test_parasite_is_not_a_choice_before_it_is_up():
     n = ft.new_root(search2.shaper_setup("freia"), "freia")
     assert ft.do_parasite(n) is False and not n.parasite_done
