@@ -872,10 +872,15 @@ def _signature(n):
             round(n.eng.t / 5.0))
 
 
-def search(sh, preset, pool, invaded=None, beam=None, parallel_ok=True, disk=True, log=None, score_fn=None):
+def search(sh, preset, pool, invaded=None, beam=None, parallel_ok=True, disk=True, log=None, score_fn=None,
+           seeds=None):
     """Beam search of one jungler's first clear. Returns the root (with its
     tree), the best path's node, its score and the fixed route's.
-    score_fn (tests): a stand-in for score(r, ctx)."""
+    score_fn (tests): a stand-in for score(r, ctx).
+    seeds: action lists (best policies found elsewhere, e.g. the jungler's
+    other cells): every node on a seed's path stays in the beam, so the
+    result is at least as good as each seed that is possible here (a beam
+    can drop the best path early; seeds make the cells consistent)."""
     beam = beam or TREE["beam"]
     ctx = make_ctx(sh, preset, pool, invaded, disk)
     if score_fn is not None:
@@ -915,11 +920,35 @@ def search(sh, preset, pool, invaded=None, beam=None, parallel_ok=True, disk=Tru
             if sig not in open_ or c.value > open_[sig].value:
                 open_[sig] = c
         frontier = sorted(open_.values(), key=lambda c: -c.value)[:beam]
+        if seeds:
+            for c in kids:
+                if c in frontier or c.done or c.dead or c.end_now:
+                    continue
+                if any(list(sd[:len(c.actions)]) == c.actions for sd in seeds):
+                    frontier.append(c)
         depth += 1
         if log:
             log(f"    depth {depth}: {len(kids)} children, best {best.value:.0f}")
     _best_desc(root)
     return {"root": root, "best": best, "ctx": ctx, "n_eval": n_eval}
+
+
+def replay(sh, preset, pool, acts, invaded=None):
+    """One policy (an action list) in this cell: its node, or None if one of
+    its choices isn't possible here."""
+    ctx = make_ctx(sh, preset, pool, invaded)
+    n = new_root(ctx["setup"], sh, invaded)
+    for a in acts:
+        if a not in actions(n):
+            return None
+        c = apply(n, a, ctx)
+        if c is None:
+            return None
+        c.parent = n
+        n = c
+    r = rollout_job(n, ctx["horizon"])
+    n.value, n.detail = score(r, ctx)
+    return n
 
 
 def _best_desc(n):
@@ -1024,17 +1053,29 @@ def _clean(d):
     return {k: v for k, v in d.items() if k not in ("items",)}
 
 
-def run_combo(sh, preset, pool, beam=None, log=None):
+def seeds_from(rows, sh):
+    """Every best policy (both branches) the table found for jungler sh."""
+    out = []
+    for o in rows or []:
+        if o["jungler"] != sh:
+            continue
+        for br in ("normal", "invaded"):
+            if br in o and o[br]["actions"] and o[br]["actions"] not in out:
+                out.append(o[br]["actions"])
+    return out
+
+
+def run_combo(sh, preset, pool, beam=None, log=None, seeds=None):
     """Both branches (invaded at the start or not) and their expected value."""
     mv = map_values(preset)
     p_inv = mv["invade_chance"]
     out = {"jungler": sh, "preset": preset, "pool": pool, "p_invade": p_inv}
     t0 = time.time()
-    normal = search(sh, preset, pool, beam=beam, log=log)
+    normal = search(sh, preset, pool, beam=beam, log=log, seeds=seeds)
     out["normal"] = summarize(normal)
     if p_inv > 0:
         inv = {"camp": invade_camp(), "done_s": mv["invade_done_s"]}
-        res = search(sh, preset, pool, invaded=inv, beam=beam, log=log)
+        res = search(sh, preset, pool, invaded=inv, beam=beam, log=log, seeds=seeds)
         out["invaded"] = summarize(res)
         out["invaded"]["camp"] = inv["camp"]
     ev = (1 - p_inv) * out["normal"]["value"] + p_inv * out.get("invaded", out["normal"])["value"]
@@ -1064,12 +1105,16 @@ def print_combo(o):
             print(f"    * {kd['say']} at {mmss(kd['t'])} (L{kd['level']}) beats '{kd['alt_say']}' by {kd['regret']:.0f}")
 
 
-def table(junglers=SHAPERS, presets=PRESETS, pools=POOLS, beam=None, path=RESULTS):
+def table(junglers=SHAPERS, presets=PRESETS, pools=POOLS, beam=None, path=RESULTS, seed_rows=None):
+    """Every cell. seed_rows: an earlier table; each jungler's best policies
+    there seed every cell of his (the second pass of --table --polish)."""
     rows = []
     for sh in junglers:
+        sd = seeds_from(seed_rows, sh)
         for pr in presets:
             for pool in pools:
-                o = run_combo(sh, pr, pool, beam=beam)
+                o = run_combo(sh, pr, pool, beam=beam, seeds=sd)
+                o["seeded"] = len(sd)
                 print_combo(o)
                 print(f"  ({o['seconds']:.0f} s)", flush=True)
                 rows.append(o)
@@ -1136,11 +1181,17 @@ SENS = {"join": (0.0, 0.3, 0.6), "first_ward_s": (60.0, 90.0, 180.0)}
 
 def sensitivity(junglers=SHAPERS, pools=POOLS, base=None, log=print):
     """The best policy (normal branch, human preset) at each value of the two
-    open questions. base: the table's rows for the default values (else run)."""
+    open questions. base: the table's rows for the default values (else run);
+    its best policies seed the searches, and the default cell's best policy
+    is replayed at each value ('kept': what it is worth there)."""
     out = []
     for sh in junglers:
+        sd = seeds_from(base, sh)
         for pool in pools:
             row = {"jungler": sh, "pool": pool}
+            d0 = next((o for o in base or [] if o["jungler"] == sh and o["preset"] == "human"
+                       and o["pool"] == pool), None)
+            keep_acts = d0["normal"]["actions"] if d0 else None
             for what, vals in SENS.items():
                 for v in vals:
                     default = (what == "join" and v == KNOBS["v3_our_laners_join"]) or \
@@ -1148,16 +1199,21 @@ def sensitivity(junglers=SHAPERS, pools=POOLS, base=None, log=print):
                     if default and base is not None:
                         b = next(o for o in base if o["jungler"] == sh and o["preset"] == "human"
                                  and o["pool"] == pool)["normal"]
+                        kept = b["value"]
                     else:
                         kw = {"join": v} if what == "join" else {"first_ward_s": v}
                         with what_if(**kw):
-                            b = summarize(search(sh, "human", pool))
+                            b = summarize(search(sh, "human", pool, seeds=sd))
+                            kn = replay(sh, "human", pool, keep_acts) if keep_acts is not None else None
+                            kept = kn.value if kn is not None else None
                     row[f"{what}={v:g}"] = {"value": b["value"], "fixed": b["fixed"], "gain": b["gain"],
                                             "actions": b["actions"], "decisions": b["decisions"],
-                                            "ganks": b["detail"]["gank_list"]}
+                                            "ganks": b["detail"]["gank_list"], "kept": kept,
+                                            "same": b["actions"] == keep_acts}
                     if log:
                         acts = [a for a in b["actions"] if a != "next"]
-                        log(f"{sh} {pool} {what}={v:g}: {b['value']:.0f} (fixed {b['fixed']:.0f}) {acts}")
+                        log(f"{sh} {pool} {what}={v:g}: {b['value']:.0f} (fixed {b['fixed']:.0f}; the default's "
+                            f"best policy here {kept if kept is None else round(kept)}) {acts}")
             out.append(row)
     return out
 
@@ -1166,6 +1222,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--table", action="store_true")
     ap.add_argument("--sens", action="store_true")
+    ap.add_argument("--polish", action="store_true", help="seed every cell with the jungler's best policies from --seed-from (default: the results file)")
+    ap.add_argument("--seed-from")
     ap.add_argument("--jungler", nargs="*")
     ap.add_argument("--preset", nargs="*")
     ap.add_argument("--pool", nargs="*")
@@ -1185,7 +1243,10 @@ def main(argv=None):
                 json.dump(rows, f, indent=1, default=float)
             return
         path = a.out if a.out else (RESULTS if a.table else None)
-        rows = table(js, ps, pl, beam=a.beam, path=path)
+        seed_rows = None
+        if a.polish:
+            seed_rows = json.load(open(a.seed_from or RESULTS, encoding="utf-8"))
+        rows = table(js, ps, pl, beam=a.beam, path=path, seed_rows=seed_rows)
         print_table(rows)
     finally:
         parallel.shutdown()

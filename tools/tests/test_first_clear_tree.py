@@ -116,6 +116,25 @@ def test_tree_finds_a_better_choice(monkeypatch):
     assert "back" in res["best"].actions and res["best"].value == 5.0
 
 
+def test_replay_gives_the_search_value_and_seeds_keep_a_path(monkeypatch):
+    monkeypatch.setitem(ft.TREE, "max_depth", 2)
+    res = ft.search("basko", "human", "human2014", parallel_ok=False)
+    b = res["best"]
+    n = ft.replay("basko", "human", "human2014", b.actions)
+    assert n is not None and n.value == pytest.approx(b.value, abs=1e-9)
+    # a seed that the beam would drop (a back at the first camp) is kept in the frontier
+    root_acts = ft.actions(ft.new_root(search2.shaper_setup("basko"), "basko"))
+    res = ft.search("basko", "human", "human2014", parallel_ok=False, beam=1)
+    kept = res["root"].children
+    top = [c for c in kept if c.children]                 # beam 1: only one first choice is expanded
+    assert len(top) == 1
+    other = next(a for a in root_acts if a != top[0].label)
+    seed = [other, "back"]
+    res = ft.search("basko", "human", "human2014", parallel_ok=False, beam=1, seeds=[seed])
+    found = [c for c in res["root"].children if c.actions == [other]][0]
+    assert any(c.actions == seed for c in found.children)
+
+
 # ------------------------------------------------------------ ganks
 def test_gank_before_the_first_ward_beats_one_after():
     # aggressive laners ward first at 3:30: the same gank at 3:00 and 4:00
