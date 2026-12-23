@@ -46,7 +46,8 @@ LOG = []
 #   python tools/sim2_picks.py petrus_armor                 tree, default reading -> results/sim2_picks_tree.*
 #   python tools/sim2_picks.py petrus_armor --risky         tree, solo Parasite   -> results/sim2_picks_risky.*
 #   python tools/sim2_picks.py petrus_armor --fixed-route   the old path          -> results/sim2_picks.*
-#   --tree-preset P / --tree-pool Q: another tree cell (default human / human2014)
+#   --tree-preset P / --tree-pool Q: another tree cell (default human / human2014),
+#           its own files: results/sim2_picks_tree_P_Q.* (risky: _risky_P_Q)
 #   (the module docstring is left as it was: it is written into the json's "note")
 CURVES = {"from": "tree", "preset": "human", "pool": "human2014", "reading": "default"}
 CURVE_FLAG_S, CURVE_FLAG_VIM = 15.0, 100.0     # a tied tree policy that moves the first back by this much or the Vim at 10:00 by this much is flagged

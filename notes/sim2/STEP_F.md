@@ -10,7 +10,7 @@ Branch `dev/sim2-c`.
   - First ward 1:30: no change.
 - **The tree, re-run (36 cells)**: the tree beats the fixed route in every cell, **+141 to +691 Vim** at 8:00, **mean +359** (e2b +449). At 7:30 mean +281, at 8:30 mean +406. The end time never flips a sign.
   - **Petrus and Freia lost the "back at ~4:20 + Parasite at 5:00" line**, as expected: Petrus mean gain +263 (was +580), Freia +353 (was +533).
-  - **Ganks are back in places** (the 60% join): a mid-clear gank on the best path in 8 cells (e2b: 1), the default end gank (walk to the lane, gank, back) in 10. Mostly against the human2014 pool.
+  - **Ganks are back in places** (the 60% join): a mid-clear gank on the best path in 8 cells (e2b: 2, Basko passive in both pools), the default end gank (walk to the lane, gank, back) in 11; 15 cells in all (4 have both). Mostly against the human2014 pool.
   - **Basko human / human2014 changed** to "buff-ugger-w, pigs, then the end gank" (+190), as e2b's join-0.6 check said it would.
   - 17 of 36 cells keep e2b's policy. 10 of 36 are ties (runner-up within 25 Vim).
 - **The risky option (solo Parasite)**: only Petrus and Freia can ever take it safely (the other four tried it 300-450 times per cell, never won). Petrus +460 to +688 (keeps 36.1% Health), Freia +407 to +679 (30.6-31.5%): **+76 to +502 over the default**, of which 600 is the team's Vim.
@@ -22,7 +22,7 @@ Branch `dev/sim2-c`.
 - **Old results unchanged**: the old picks path (`--fixed-route`) is byte-identical to the code before step (f) (proof at the end). Tests: **361 pass**. Code breaks: **12 of 12 caught**.
 - Run it:
   - Tree: `python tools/first_clear_tree.py --table --polish` (seeded from results/first_clear_tree.json). Petrus and Freia take 6-19 min per cell (the risky search), the others 3-10. Run one jungler (or preset / pool) per process with `--out`. **At most 4 at once**: each process holds ~49 GB of Windows memory (30 workers); 6 at once ran out.
-  - Picks: `python tools/sim2_picks.py <goal>` (tree, default reading -> results/sim2_picks_tree.*), `--risky` (-> results/sim2_picks_risky.*), `--fixed-route` (the old path -> results/sim2_picks.*). `--tree-preset` / `--tree-pool` pick another cell.
+  - Picks: `python tools/sim2_picks.py <goal>` (tree, default reading -> results/sim2_picks_tree.*), `--risky` (-> results/sim2_picks_risky.*), `--fixed-route` (the old path -> results/sim2_picks.*). `--tree-preset` / `--tree-pool` pick another cell, written to its own files (results/sim2_picks_tree_<preset>_<pool>.*, risky likewise) so cells never merge.
 
 ## 1. What changed in the code
 | piece | what | where |
@@ -59,7 +59,7 @@ Branch `dev/sim2-c`.
 | freia | human | bots | +253 (+518) | +129 / +291 | 4:45 (4:39) | buff-ugger-w, pigs, back | = e2b's no-Parasite | 36 | +518, 30.6% |
 | freia | human | human2014 | +376 (+539) | +476 / +426 | 5:19 (4:39) | buff-ugger-w, pigs, end gank | NO | 100 | +556, 30.6% |
 | freia | passive | bots | +310 (+659) | +240 / +376 | 5:27 (4:17) | buff-fungus-sw, gank, fungus-w, pigs, back | = e2b's no-Parasite | **tie** (16) | +666, 31.5% |
-| freia | passive | human2014 | +511 (+670) | +478 / +707 | 5:26 (4:17) | gank, fungus-w, gank, pigs | NO | **tie** (5) | +679, 31.5% |
+| freia | passive | human2014 | +511 (+670) | +478 / +707 | 5:26 (4:17) | gank, fungus-w, gank, pigs, end gank | NO | **tie** (5) | +679, 31.5% |
 | freia | aggressive | bots | +316 (+407) | +126 / +323 | 4:45 (4:39) | buff-ugger-w, pigs, back | = e2b's no-Parasite | 95 | +407, 30.6% |
 | freia | aggressive | human2014 | +351 (+405) | +292 / +424 | 3:58 (4:39) | gank, fungus-w, back | NO | 51 | +427, 30.6% |
 | desecrator | human | bots | +343 (+395) | +199 / +294 | 5:16 (5:16) | fungus-w, pigs, back | yes | 34 | no safe take |
@@ -75,10 +75,10 @@ Branch `dev/sim2-c`.
 ### What moved vs e2b, and why
 - **Petrus and Freia (12 cells)**: the Parasite line is gone. They now back without the Parasite (Petrus: his pigs, then ugger-wnw and buff-ugger-w, back at 4:33) or walk to the lane for the end gank.
 - **The 60% join makes ganks worth more** (our laners add their hits more often, so more ganks kill or make the target recall). Two effects:
-  - The default end gank pays again in 10 cells (+134 to +836 Vim), so "skip, pigs, then the lane" beats "pigs, back" there.
+  - The default end gank pays again in 11 cells (+134 to +836 Vim was measured on 10 of them, without Freia passive / human2014), so "skip, pigs, then the lane" beats "pigs, back" there.
   - Mid-clear ganks: 8 cells (Basko passive both pools + aggressive human2014, Salous aggressive human2014, Freia passive both + aggressive human2014, Desecrator passive human2014).
   - The fixed route's own end gank is worth more too (the fixed route scores ~+50 more than in e2b): that is why Desecrator and Viridian gain a little less with the same policy (−6 to −75).
-- **Human2014 vs bots now differ** in 10 of 18 preset pairs (e2b: 1): the human2014 pool has more targets a gank can finish.
+- **Human2014 vs bots now differ** in 9 of 18 preset pairs by the normal branch's policy (Basko x3, Petrus human, Salous aggressive, Freia x3, Desecrator passive; e2b: 1): the human2014 pool has more targets a gank can finish.
 - **Salous, Desecrator, Viridian**: mostly as e2b. Salous's big gain is still the lane trip saved + fewer steals.
 
 ## 3. The risky option: the solo Parasite at 5:00
@@ -124,7 +124,7 @@ Branch `dev/sim2-c`.
 
 ## 5. Which saved results the 60% join changes
 - results/first_clear_tree.json: re-run (this note).
-- results/first_clear_tree_sens.json: **stale**. It was made at join 0.3; its "join=0.6" column is today's default. Not re-run (~50 min).
+- results/first_clear_tree_sens.json: **stale, made at join 0.3**: its "(default)" labels mean e2b's 0.3; its "join=0.6" column is today's default. Not re-run (~50 min). STEP_E2B.md section 7 now says so too.
 - The v3 gank numbers in STEP_E2A.md and STEP_E2B.md (tables, levers) are at join 0.3. Not re-run.
 - The build picks don't use the join (their gank judge is search2's own).
 
@@ -137,15 +137,19 @@ Branch `dev/sim2-c`.
 ## UNSURE
 - **The policy for the picks is one cell** (human laners, human2014 pool). Other cells give other first backs (Petrus 4:33-5:07, Freia 3:58-5:27). The picks were not re-run per cell.
 - **Petrus's policy is a tie at 8:00** broken by 7:30 / 8:30. The other policy gives first back 5:25 and 276 less Vim at 10:00. Scaling's 6th item is a coin flip either way. The picks were not run on that other curve: that they'd be the same there is a guess (they are the same on the fixed route's curve too).
-- **The 60% join** brings ganks back in 18 cells (8 mid-clear, 10 end gank). The damage our laners add (`v3_our_laners_damage` 0.3) is still a guess, and it now matters more.
+- **The 60% join** brings ganks back in 15 cells (8 mid-clear, 11 end gank, 4 with both). The damage our laners add (`v3_our_laners_damage` 0.3) is still a guess, and it now matters more.
 - **The risky reading needs his first back to fit**: Petrus can't take the Parasite with Armor's or Burst's back. A goal that wants the Parasite would have to change its first back.
 - **The first back buys only the goal's items** in the picks; the tree itself shops the guide's build list. The policy was chosen with the tree's shopping (the same as e2b).
 - **Hash order**: two runs of the same picks code can list equal-share slot items in another order (Python's string hashing changes per run). The pick never changed. Fixed with PYTHONHASHSEED=0 for these runs; not fixed in the code (old behaviour, left as it was).
 - **Machine memory**: an older pool of 30 Python workers from 08:04 this morning (not this step's) holds ~49 GB; left running.
+- **The picks trust the stored tree table** (f review 4): which policy they start from is read from results/first_clear_tree.json, with no check that it was made on today's knobs and code. Change a knob that moves values (e.g. the join back to 0.3) without re-running the tree, and the picks still start from the 0.6 policies.
+  - Fixed in part: the curves themselves are always a replay now (policy_curves), and the tie at 8:00 now replays both policies (it used to compare the table's stored numbers with a fresh replay). When a replay doesn't match the table, the goal gets an UNSURE flag ("the table may be from other knobs or code").
+  - Not fixed: a table row carries no knobs / code hash, so a stale table with no tie isn't noticed. That needs a tree re-run to add (~95 min). Today the table is current: the reviewer replayed 3 cells at 0.6 and all matched exactly.
+- **Freia's risky reading has almost no cushion** (f review): she keeps 30.6% Health after the solo Parasite, against the 30% line the tree uses (25% "safe" + 5 points). That is 0.6 points to spare. The 5 points were sized to absorb one item swap at the first back, which moved her Health by about 7 points in e2b. So one small change to her first back or her numbers could flip her risky line to "not safe" and remove it. Treat Freia's risky numbers as fragile; Petrus's (36.1%) are not.
 - Everything in STEP_E2B's UNSURE still holds (steal rates, collapses, the 8:00 horizon, ...).
 
 ## Proof old results are unchanged
-- The old picks path: freia_onhit run on the code before step (f) (cd82ed3) and with `--fixed-route` on step (f) (3067ff5, and again on the final code 2b90c8f: 948,410 bytes, the 8 extra bytes are run-time digits), each in its own worktree, cold cache, PYTHONHASHSEED=0: results/sim2_picks.json **948,402 bytes, the same sha256 with the run times taken out** (486b6dcf...); sim2_picks.md the same apart from its "Run time" line.
+- The old picks path: freia_onhit run on the code before step (f) (cd82ed3) and with `--fixed-route` on step (f) (3067ff5, and again on the final code 2b90c8f: 948,410 bytes, the 8 extra bytes are run-time digits), each in its own worktree, PYTHONHASHSEED=0 (the old-code run had a warm cache; the cache key holds the code hash, so it can't serve another code's results): results/sim2_picks.json **948,402 bytes, the same sha256 with the run times taken out** (486b6dcf...); sim2_picks.md the same apart from its "Run time" line.
 - The fixed route through the tree's curves = search2.make_curves, all 6 junglers x 3 first backs (test).
 - The tree with TREE `parasite` True is e2b's path: the old readings (no_parasite, parasite_at_25) run as before; e2b's 35 tree tests pass (one now sets `parasite` True itself).
 - Tests: **361 pass** (345 + 16 in tools/tests/test_step_f.py).

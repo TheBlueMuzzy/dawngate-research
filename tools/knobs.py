@@ -389,8 +389,9 @@ KNOBS = {
     # join a gank where he reached the target and hit it, and add at most
     # what he landed: min(v3_our_laners_damage, his share). A gank that lands
     # nothing gets nothing (e2a review A1). GUESSES, and the lever the v3
-    # rankings rest on (STEP_E2A.md UNSURE, first line): Muzzy will be asked
-    # how often his laners follow up a gank, and for how much.
+    # rankings rest on (STEP_E2A.md UNSURE, first line). Superseded: join is
+    # 0.6 since step (f) (Muzzy answered, below); the damage share is still
+    # a guess.
     # Muzzy (2026-12-23), how often our laners joined his ganks: "Often
     # (~60%)" -> join 0.6 (was 0.3, a guess). The damage share stays a guess.
     "v3_our_laners_join": 0.6,

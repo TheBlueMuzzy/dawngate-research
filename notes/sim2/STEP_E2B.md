@@ -263,6 +263,7 @@ Branch `dev/sim2-c`.
 - (After fixes 1-9 the doc said ganks paid in 22 cells; that came from the two artefacts fixed in rows 10 and 11.)
 
 ## 7. Sensitivity: the two open questions (human preset, normal branch, both pools)
+- **Superseded: join is 0.6 since step (f)** (Muzzy: "Often (~60%)"). "(default)" below means the default at e2b (0.3); this table and results/first_clear_tree_sens.json were made at 0.3 and not re-run (notes/sim2/STEP_F.md section 5).
 - Each value is a fresh search (seeded); a change under 25 Vim is a tie.
 
 | jungler, pool | join 0 | join 0.3 (default) | join 0.6 | first ward 1:00 | 1:30 (default) | 3:00 |
