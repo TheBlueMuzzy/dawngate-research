@@ -600,10 +600,48 @@ def p_knows_camp(camp, t, preset):
     return {"p": 1.0 - q, "by": by}
 
 
-def seconds_for_level(level):
+_LEVEL_TIMES = {}
+
+
+def level_times(setup):
+    """When this jungler first reaches each level (game time, SECONDS): the
+    end of the camp that took him there, in his own first clear
+    (sim.run_clear, recall on, no Money Pigs, as second_loop) and then his
+    second loop (second_loop.run, to 11:40). {level: seconds}, level 2 up."""
+    import second_loop
+    import sim
+    key = (json.dumps(setup, sort_keys=True, default=str), json.dumps(KNOBS, sort_keys=True, default=str))
+    if key not in _LEVEL_TIMES:
+        old = KNOBS["include_money_pigs"]
+        KNOBS["include_money_pigs"] = False
+        try:
+            clear = sim.run_clear(dict(setup), recall=True)
+        finally:
+            KNOBS["include_money_pigs"] = old
+        loop = second_loop.run(dict(setup), None, end_s=700.0)
+        ev = [(row["end"], row["level"]) for row in clear["log"]] + \
+             [(row["end"], row["level"]) for row in loop["log"] if "start" in row]
+        out = {}
+        for t, lv in ev:
+            for L in range(2, lv + 1):
+                out.setdefault(L, float(t))
+        _LEVEL_TIMES[key] = out
+    return _LEVEL_TIMES[key]
+
+
+def seconds_for_level(level, setup=None):
     """Game time in SECONDS (not minutes) of a gank at this level when no
-    time is given: knob vision_time_by_level (the junglers' mean first
-    reach of the level)."""
+    time is given.
+    setup given (a jungler): his own first reach of the level (level_times,
+    e2a review A3: the junglers reach L4 between 3:04 and 3:48, so one mean
+    time hid which of them meet the aggressive laners' first ward).
+    No setup, or a level his clear + loop doesn't reach: knob
+    vision_time_by_level (the junglers' mean), + vision_time_per_level_after_s
+    a level above its last entry."""
+    if setup is not None:
+        own = level_times(setup)
+        if level in own:
+            return own[level]
     tb = {int(k): float(v) for k, v in KNOBS["vision_time_by_level"].items()}
     if level in tb:
         return tb[level]
@@ -613,10 +651,10 @@ def seconds_for_level(level):
     return tb[ks[-1]] + (level - ks[-1]) * KNOBS["vision_time_per_level_after_s"]
 
 
-def minute_for_level(level):
+def minute_for_level(level, setup=None):
     """The old name of seconds_for_level, kept so old calls work. It
     returns SECONDS despite its name (e2a review B3)."""
-    return seconds_for_level(level)
+    return seconds_for_level(level, setup)
 
 
 # ------------------------------------------------------------------ report

@@ -343,7 +343,7 @@ def test_from_camp_is_honoured():
     assert sim.gank_approach(s, 3)["lane"] != "lane-bottom"                # the default route ends elsewhere
     assert abs(v["walk_s"] - ap["walk_s"]) < 1e-12 and v["walk_s"] != base["walk_s"]
     move = sim.make_engine(s, level=3).stats().move / sim.UNITS_PER_M
-    want = vision.p_seen("lane-bottom", "fish-s", vision.seconds_for_level(3), "human", move)
+    want = vision.p_seen("lane-bottom", "fish-s", vision.seconds_for_level(3, s), "human", move)
     assert abs(v["vision"]["p"] - want["p"]) < 1e-12
 
 
@@ -407,3 +407,23 @@ def test_enemy_side_camp_is_a_clear_error():
         vision.p_seen("lane-top", "ugger-e", 300, "human", 11.0)
     with pytest.raises(ValueError, match="own side"):
         vision.p_knows_camp("ugger-e", 300, "human")
+
+
+def test_each_jungler_gets_his_own_level_time():
+    # e2a review A3: the gank's minute is the jungler's own first reach of
+    # the level (clear + second loop), the knob only when no jungler is given
+    s = search2.shaper_setup("basko")
+    own = vision.level_times(s)
+    assert own[2] < own[3] < own[4] < own[6]
+    assert vision.seconds_for_level(4, s) == own[4]
+    assert vision.seconds_for_level(4) == KNOBS["vision_time_by_level"][4]
+    assert vision.seconds_for_level(1, s) == KNOBS["vision_time_by_level"][1]   # he starts at 1
+    # Basko reaches L4 after the aggressive laners' first ward (3:30), the
+    # knob's mean (3:25) doesn't: his L4 gank meets a ward
+    first = vision.preset_values("aggressive")["first_ward_s"]
+    assert own[4] > first > vision.seconds_for_level(4)
+    v = ep.gank_value(s, 4, lane=("Vex", "Desecrator"), preset="aggressive", seeds=1)
+    assert abs(v["minute"] * 60 - own[4]) < 1e-9 and v["vision"]["up"] == 1.0
+    # from_camp keeps his own time (from his own route)
+    w = ep.gank_value(s, 4, lane=("Vex", "Desecrator"), preset="aggressive", seeds=1, from_camp="fish-s")
+    assert abs(w["minute"] * 60 - own[4]) < 1e-9

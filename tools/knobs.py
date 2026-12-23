@@ -301,7 +301,11 @@ KNOBS = {
     # time the 6 junglers' own clear + second loop first reach that level
     # (sim.run_clear / second_loop.run logs, 2026-12-22: L2 107-118,
     # L3 140-168, L4 184-232, L5 235-303, L6 349-432, L7 418-515,
-    # L8 520-602). Step e2b passes the real time.
+    # L8 520-602). Only the FALLBACK since the e2a review (A3): gank_value
+    # uses each jungler's own time (vision.level_times: Basko reaches L4 at
+    # 215 s, after the aggressive laners' first ward at 210 s; the mean
+    # 205 s is before it). This table is for calls with no jungler.
+    # Step e2b passes the real time.
     "vision_time_by_level": {1: 90, 2: 113, 3: 155, 4: 205, 5: 265, 6: 392, 7: 467, 8: 565},
     # ... and above the last level, this much more per level (s): the loop's
     # pace at levels 7-9 (~100 s a level).
