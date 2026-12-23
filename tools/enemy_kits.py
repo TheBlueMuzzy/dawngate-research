@@ -1130,8 +1130,10 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     partner_e = sim.Enemy("Lane partner", 1e9, 0, 0, attack=p_dmg * phys_k, interval=p_int, is_shaper=True)
     partner_e.next_swing = start + reaction
     magic_dps = magic_k * p_dmg / p_int
-    # e1b: a named lane partner with its own kit
-    kp, mode, pv, dp = None, None, None, [0.0]
+    # e1b: a named lane partner with its own kit. pl["x"] = where it stands
+    # on the chase line (the target starts at 0, he at -gap); it walks at its
+    # own speed and can fall behind (e1b review A4)
+    kp, mode, pv, pl = None, None, None, {"x": 0.0, "esc": None}
     if partner is not None:
         kp = make_enemy(partner, level)
         kp.beh, kp.rng = beh, rng
@@ -1151,7 +1153,7 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
         kp.next_swing = start + reaction
         for s in kp.ready:
             kp.ready[s] = start + reaction
-        dp[0] = float(beh["partner_start_units"]) if beh is not None else 450.0
+        pl["x"] = -reveal + (float(beh["partner_start_units"]) if beh is not None else 450.0)
     tgt.next_swing = start + reaction
     for s in tgt.ready:
         tgt.ready[s] = start + reaction        # it reacts before it casts
@@ -1171,7 +1173,18 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
     if beh is not None or kp is not None:
         f.t0, f.hp0, f.flee, f.closer_used = start + reaction, hp0, flee, False
     if kp is not None:
-        pv = PartnerView(f, kp, lambda: dp[0], lambda: max(dp[0], f.gap()))
+        def p_gap():
+            """The partner's distance to him (in the escape: its own number)."""
+            if pl["esc"] is not None:
+                return pl["esc"]
+            return abs(pl["x"] - f.x_jungler())
+
+        def p_ally_gap():
+            """The partner's distance to the gank target."""
+            if pl["esc"] is not None:
+                return pl["esc"] + f.gap()
+            return abs(pl["x"] - f.run)
+        pv = PartnerView(f, kp, p_gap, p_ally_gap)
         want = kp.attack_range if kp.attack_range > 200 else 130.0
     end = start + KNOBS["gank_max_s"]
     contact = None
@@ -1203,13 +1216,15 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
         f.update()
         # the enemy acts (after its reaction time)
         if kp is not None:
-            tgt.ally_near = mode != "leave" and dp[0] <= 600.0
+            tgt.ally_near = mode != "leave" and p_gap() <= 600.0
         if t - start >= reaction and tgt.hp > 0:
             tgt.act(f)
         # e1b: the named lane partner walks in (help / peel) and acts
         if kp is not None and t - start >= reaction and mode != "leave":
-            if dp[0] > want and t >= kp.lock_until and kp.stunned_until <= t:
-                dp[0] = max(want, dp[0] - kp.move * dt)
+            d = pl["x"] - f.x_jungler()
+            if abs(d) > want:
+                step = min(partner_speed(kp, t) * dt, abs(d) - want)
+                pl["x"] -= step if d > 0 else -step
             kp.act_partner(pv, mode, tgt)
         st = eng.stats()
         # the target runs: not while stunned, rooted, casting or swinging; a
@@ -1248,6 +1263,7 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
             outcome = "safe"
             break
     chase_s = eng.t - start
+    p_gap_end = pv.gap() if kp is not None else None
     base = tgt.base_max_hp
     dealt = min(1.0, eng.dmg_dealt / base)
     killed = outcome == "kill"
@@ -1296,8 +1312,21 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
         out.update(preset=preset, partner=partner, partner_mode=mode, ward_seen=ward_seen, seed=seed,
                    partner_dealt=kp.dealt if kp is not None else None,
                    partner_casts=[(round(c[0] - start, 2), c[1]) for c in kp.casts] if kp is not None else [],
-                   called_off=False, walk_s=ap["walk_s"])
+                   called_off=False, walk_s=ap["walk_s"],
+                   partner_gap_end=p_gap_end)
     return out
+
+
+def partner_speed(kp, t):
+    """The lane partner's own speed now (e1b review): 0 while it casts,
+    swings, is stunned or rooted, or has left (Mina in her host); its
+    sprint counts and any slow on it applies."""
+    if t < kp.lock_until or kp.stunned_until > t or kp.rooted(t) or getattr(kp, "gone", False):
+        return 0.0
+    v = kp.run_speed(t)
+    if kp.slow_until > t:
+        v *= 1 - kp.slow_pct
+    return v
 
 
 def called_off_result(enemy_name, tgt, ap, hp0, max_hp, preset, partner, mode, seed):
@@ -1314,7 +1343,7 @@ def called_off_result(enemy_name, tgt, ap, hp0, max_hp, preset, partner, mode, s
             "contact_s": 0.0, "chase_s": 0.0, "escape_s": 0.0, "escaped": True, "run_units": 0.0,
             "preset": preset, "partner": partner, "partner_mode": mode, "ward_seen": True, "seed": seed,
             "partner_dealt": 0.0 if partner is not None else None, "partner_casts": [],
-            "called_off": True, "walk_s": ap["walk_s"]}
+            "called_off": True, "walk_s": ap["walk_s"], "partner_gap_end": None}
 
 
 def gank_result(setup, enemy_name, level, hold=None, approach=None, start_health=None,

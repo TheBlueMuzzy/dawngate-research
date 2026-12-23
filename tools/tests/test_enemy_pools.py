@@ -128,6 +128,20 @@ def test_a_seen_gank_is_called_off():
         assert seen["walk_s"] == sim.gank_approach(s, 6)["walk_s"] > 0
 
 
+def test_the_partner_walks_at_its_own_speed_and_can_fall_behind():
+    # e1b review A4: before, its distance to him only ever shrank
+    s = search2.shaper_setup("freia")
+    r = ek.run_kit_gank(s, 6, "Vex", "finisher", partner="Desecrator", partner_mode="help")
+    assert r["partner_gap_end"] > ek.make_enemy("Desecrator", 6).attack_range + 100   # left behind
+    kp = ek.make_enemy("Raina", 6)
+    t = 10.0
+    assert ek.partner_speed(kp, t) == kp.move
+    kp.slow_pct, kp.slow_until = 0.4, t + 1
+    assert abs(ek.partner_speed(kp, t) - 0.6 * kp.move) < 1e-9          # a slow on it applies
+    kp.rooted_until = t + 1
+    assert ek.partner_speed(kp, t) == 0.0                                 # rooted: no walking
+
+
 def test_gank_value_charges_vision_once():
     # e1b review A1: under a preset the ward is in net already (called-off
     # ganks); ev must not take p_seen off a second time.
