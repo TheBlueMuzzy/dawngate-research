@@ -1,0 +1,252 @@
+"""
+Sim 2.0 step (e2a) tests: the vision model (tools/vision.py,
+data/vision.json) and gank value v3 (tools/enemy_pools.py). Run from the
+repo folder:
+    python -m pytest tools/tests -q
+
+  - ward numbers are the game files' (data/vision.json)
+  - wards over time: none before the first, then on cooldown
+  - P(seen) stays in 0..1, follows the presets, and the detour rule holds
+  - the mix of seen + unseen runs gives e1b's numbers bit for bit
+  - gank value v3's parts do what their doc says
+  - the old paths (flat ward chance, value v2, preset e1) are unchanged
+"""
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = os.path.dirname(HERE)
+sys.path.insert(0, TOOLS)
+
+import numpy as np  # noqa: E402
+
+import enemy_kits as ek  # noqa: E402
+import enemy_pools as ep  # noqa: E402
+import search2  # noqa: E402
+import sim  # noqa: E402
+import terrain  # noqa: E402
+import vision  # noqa: E402
+
+KNOBS = ek.KNOBS
+
+
+# ------------------------------------------------------------------ ward data
+def test_ward_numbers_are_the_game_files():
+    # ability_Item_Ward.txt: cooldown [6], duration [87], sight [91], cast range [19]
+    assert vision.ward("cooldown_s") == 180
+    assert vision.ward("duration_s") == 180
+    assert vision.ward("sight_m") == 29
+    assert vision.ward("cast_range_m") == 15.8
+    assert vision.ward("visible_for_s") == 3
+    # condition_Bot_Ward wardSearchRadius: the bots never stack two wards
+    assert vision.ward("spacing_m") == 29
+
+
+def test_wards_over_time():
+    for pr in vision.PRESETS:
+        pv = vision.preset_values(pr)
+        first = pv["first_ward_s"]
+        assert vision.up(first - 1, pr) == 0.0                         # not yet
+        assert vision.up(first, pr) == 1.0                              # the first one
+        assert vision.up(first + vision.ward("duration_s") - 1, pr) == 1.0
+        assert vision.up(first + vision.ward("duration_s"), pr) == pv["cooldown_use"]
+    assert vision.up(1000, "e1") == 0.0                                 # e1: no wards
+    # aggressive wards late, passive early
+    assert vision.preset_values("passive")["first_ward_s"] < vision.preset_values("human")["first_ward_s"] \
+        < vision.preset_values("aggressive")["first_ward_s"]
+
+
+def test_minute_for_level():
+    assert vision.minute_for_level(3) == KNOBS["vision_time_by_level"][3]
+    top = max(KNOBS["vision_time_by_level"])
+    assert vision.minute_for_level(top + 2) == \
+        KNOBS["vision_time_by_level"][top] + 2 * KNOBS["vision_time_per_level_after_s"]
+
+
+def test_notice_grows_with_metres_and_shrinks_with_speed():
+    a = vision.notice(10, "human", 10.0)
+    assert 0 < a < vision.notice(20, "human", 10.0) < 1
+    assert vision.notice(10, "human", 20.0) < a
+    assert vision.notice(0, "human", 10.0) == 0
+    # the passive laner watches more, the aggressive one less
+    assert vision.notice(10, "aggressive", 10.0) < a < vision.notice(10, "passive", 10.0)
+
+
+# ------------------------------------------------------------------ P(seen)
+def test_p_seen_bounds_and_presets():
+    for lane in vision.LANES:
+        for camp in vision.plan(lane, "human")["camps"]:
+            for pr in vision.PRESETS:
+                for t in (60, 155, 392, 900):
+                    r = vision.p_seen(lane, camp, t, pr, 11.0)
+                    assert 0.0 <= r["p_wards"] <= r["p"] <= 1.0
+                    assert abs(r["p"] - (1 - (1 - r["p_wards"]) * (1 - r["p_flask"]))) < 1e-12
+    # aggressive: no ward before its first; flask only on passive
+    r = vision.p_seen("lane-top", "buff-ugger-w", 155, "aggressive", 11.0)
+    assert r["p_wards"] == 0.0 and r["up"] == 0.0
+    assert vision.p_seen("lane-top", "buff-ugger-w", 155, "passive", 11.0)["p_flask"] == 0.25
+    assert vision.p_seen("lane-top", "buff-ugger-w", 155, "e1", 11.0)["p"] == 0.0
+
+
+def test_wards_down_means_p_seen_down():
+    for lane in vision.LANES:
+        for camp in vision.plan(lane, "human")["camps"]:
+            early = vision.p_seen(lane, camp, 200, "human", 11.0)       # first ward up (100%)
+            late = vision.p_seen(lane, camp, 600, "human", 11.0)        # on cooldown (95%)
+            assert late["p_wards"] <= early["p_wards"] + 1e-12
+
+
+def test_detour_rule(monkeypatch):
+    for lane in vision.LANES:
+        for camp in vision.plan(lane, "human")["camps"]:
+            r = vision.p_seen(lane, camp, 400, "human", 11.0)
+            assert r["detour_s"] <= vision.detour_max_s() + 1e-9
+            # no speed given: the shortest walk, no detour
+            r0 = vision.p_seen(lane, camp, 400, "human")
+            assert r0["via"] is None and r0["detour_s"] == 0.0
+    # he only detours when it pays: with no detour budget P(seen) can only go up
+    before = {(ln, c): vision.p_seen(ln, c, 400, "human", 11.0)["p"]
+              for ln in vision.LANES for c in vision.plan(ln, "human")["camps"]}
+    monkeypatch.setattr(vision, "detour_max_s", lambda: 0.0)
+    for (ln, c), p in before.items():
+        assert vision.p_seen(ln, c, 400, "human", 11.0)["p"] >= p - 1e-12
+
+
+def test_plan_wards_are_reachable_and_spaced():
+    for pr in vision.PRESETS:
+        reach = vision.preset_values(pr)["walk_off_lane_m"] + vision.ward("cast_range_m")
+        for lane in vision.LANES:
+            w = vision.plan(lane, pr)["wards"]
+            assert len(w) == 2                                          # two laners, one ward each
+            assert all(x["off_lane_m"] <= reach + 1e-6 for x in w)
+            d = math.dist(w[0]["xy"], w[1]["xy"])
+            assert d >= vision.ward("spacing_m") - 1.0                  # 1 m: pixel rounding
+
+
+def test_p_knows_camp_bounds():
+    for pr in vision.PRESETS + ("e1",):
+        for camp in vision.own_camps():
+            r = vision.p_knows_camp(camp, 400, pr)
+            assert 0.0 <= r["p"] <= 1.0
+            if not r["by"]:
+                assert r["p"] == 0.0
+
+
+def test_graph_from_is_the_old_graph():
+    g = terrain._load_grid()
+    a, b = terrain._build_graph(), terrain.graph_from(g)
+    assert a.shape == b.shape and a.nnz == b.nnz
+    assert abs(a.sum() - b.sum()) < 1e-6
+
+
+# ------------------------------------------------------------------ gank value
+def _ctx():
+    return {"walk_s": 10.0, "brush_wait_s": 2.0, "regen_share_per_s": 0.002, "move_mps": 11.0,
+            "lane_s": 0.004, "jungle_s": 0.003, "recall_out_s": 30.0, "target_units_per_s": 340.0}
+
+
+def _run(**kw):
+    r = {"called_off": False, "died": False, "killed": False, "pct": 0.4, "lost_pct": 0.2,
+         "chase_s": 4.0, "escape_s": 6.0, "run_units": 680.0, "dash_cd_left": None}
+    r.update(kw)
+    return r
+
+
+def test_v3_called_off(monkeypatch):
+    monkeypatch.setitem(KNOBS, "v3_our_laners_join", 0.0)
+    c = _ctx()
+    v = ep.v3_run({"called_off": True}, c)
+    assert v["v3_dmg"] == 0 and v["v3_kill"] == 0 and v["v3_hp"] == 0
+    assert abs(v["v3_out"] - c["lane_s"] * KNOBS["v3_seen_backoff_s"]) < 1e-12
+    assert abs(v["v3_time"] + c["jungle_s"] * 2 * c["walk_s"]) < 1e-12
+    assert abs(v["net3"] - (v["v3_out"] + v["v3_time"])) < 1e-12
+
+
+def test_v3_parts(monkeypatch):
+    monkeypatch.setitem(KNOBS, "v3_our_laners_join", 0.0)
+    c = _ctx()
+    v = ep.v3_run(_run(), c)
+    # Health back on the walk out
+    assert abs(v["v3_hp"] + KNOBS["gank_hp_weight"] * (0.2 - 0.002 * 10.0)) < 1e-12
+    # out of lane: the chase + the walk back from where it ran
+    assert abs(v["v3_out"] - c["lane_s"] * (4.0 + 680.0 / 340.0)) < 1e-12
+    # his time: walk in + back, brush wait, chase, escape
+    assert abs(v["v3_time"] + c["jungle_s"] * (20.0 + 2.0 + 4.0 + 6.0)) < 1e-12
+    # low target recalls
+    lo = ep.v3_run(_run(pct=1.0 - KNOBS["v3_target_recall_below"] + 0.01), c)
+    assert abs(lo["v3_out"] - c["lane_s"] * c["recall_out_s"]) < 1e-12
+    # burnt dash, capped
+    b = ep.v3_run(_run(dash_cd_left=100.0), c)
+    assert abs(b["v3_burn"] - KNOBS["v3_dash_burn_max_s"] * c["lane_s"] * KNOBS["v3_dash_burn_share"]) < 1e-12
+    # time off: no time part
+    monkeypatch.setitem(KNOBS, "v3_count_time", False)
+    assert ep.v3_run(_run(), c)["v3_time"] == 0
+
+
+def test_v3_laners_join_can_kill(monkeypatch):
+    monkeypatch.setitem(KNOBS, "v3_our_laners_join", 1.0)
+    monkeypatch.setitem(KNOBS, "v3_our_laners_damage", 0.3)
+    v = ep.v3_run(_run(pct=0.75), _ctx())
+    assert v["v3_dmg"] == 1.0 and v["v3_kill"] == KNOBS["gank_kill_bonus"]
+    assert v["v3_burn"] == 0 and v["v3_out"] == 0                      # dead: in the kill bonus
+
+
+def test_extras_leave_the_run_unchanged():
+    s = search2.shaper_setup("basko")
+    a = ek.run_kit_gank(s, 3, "Vex", None, partner="Zeri", preset="human", seen=False,
+                        partner_mode="help", seed=3)
+    b = ek.run_kit_gank(s, 3, "Vex", None, partner="Zeri", preset="human", seen=False,
+                        partner_mode="help", seed=3, extras=True)
+    assert "dash_cd_left" not in a and "dash_cd_left" in b
+    b.pop("dash_cd_left")
+    assert repr(a) == repr(b)
+
+
+def test_mix_is_pair_stats_bit_for_bit():
+    s = search2.shaper_setup("freia")
+    for lv in (3, 6):
+        ap = sim.gank_approach(s, lv)
+        ctx = ep.v3_context(s, lv, ap)
+        for pr in ("human", "aggressive", "e1"):
+            old = ep._pair_stats(s, lv, pr, "Vex", "Zeri", 2, None, ap)
+            parts = ep._pair_parts(s, lv, pr, "Vex", "Zeri", 2, None, ap, ctx)
+            beh = ek.behaviour(pr)
+            w = 0.0 if beh is None else beh["ward_chance"]
+            new = ep._mix(parts, pr, w, ep.KEYS + ep.V3_KEYS)
+            assert old["policy"] == new["policy"]
+            for k in ep.KEYS:
+                assert old[k] == new[k], (lv, pr, k)
+
+
+def test_v3_keeps_the_v2_numbers(monkeypatch):
+    s = search2.shaper_setup("basko")
+    monkeypatch.setitem(KNOBS, "vision_model", "flat")
+    monkeypatch.setitem(KNOBS, "gank_value_version", "v2")
+    v2 = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="human", seeds=1)
+    monkeypatch.setitem(KNOBS, "gank_value_version", "v3")
+    v3 = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="human", seeds=1)
+    for k in ep.KEYS + ("ev", "p_seen", "walk_s"):
+        assert v2[k] == v3[k], k
+    assert "net3" in v3 and "net3" not in v2
+
+
+def test_e1_preset_unchanged_by_the_vision_model(monkeypatch):
+    s = search2.shaper_setup("basko")
+    new = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="e1", seeds=1)
+    monkeypatch.setitem(KNOBS, "vision_model", "flat")
+    monkeypatch.setitem(KNOBS, "gank_value_version", "v2")
+    old = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="e1", seeds=1)
+    for k in ep.KEYS + ("ev", "p_seen", "walk_s"):
+        assert old[k] == new[k], k
+
+
+def test_wards_drive_called_off():
+    # the ward model's P(seen) is what calls the gank off (no Nissa in the lane)
+    s = search2.shaper_setup("basko")
+    v = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="human", seeds=1)
+    assert abs(v["called_off"] - v["vision"]["p"]) < 1e-9
+    assert v["ev"] == v["net"] and v["ev3"] == v["net3"]
+    late = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="aggressive", seeds=1, minute=1.0)
+    assert late["vision"]["p"] == 0.0 and late["called_off"] == 0.0     # no ward yet
+    assert abs(late["minute"] - 1.0) < 1e-12
