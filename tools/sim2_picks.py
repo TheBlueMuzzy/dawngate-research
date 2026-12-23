@@ -80,7 +80,8 @@ def goal_curves(sh, setup, fb):
         raise NoCurve(f"the tree policy {[a for a in pol['actions'] if a != 'next']} is not possible with "
                       f"first back {fb} (a choice on it fails: e.g. the solo Parasite is not safe with these items)")
     fixed = s2.make_curves(setup, fb)
-    info = {"policy": c.pop("policy"), "tree": {k: pol[k] for k in ("value", "gain", "horizons", "reading", "cell")},
+    info = {"policy": c.pop("policy"),
+            "tree": {k: pol.get(k) for k in ("value", "gain", "horizons", "reading", "cell", "chosen", "hp_kept")},
             "fixed_curve": {k: fixed[k] for k in ("fb_t", "vim_at_fb", "vim_10", "kills_10", "level_10")},
             "alternatives": [], "flags": []}
     for acts, why, gaps in ft.policy_alternatives(sh, pol):
@@ -253,7 +254,7 @@ def run_goal(key, goal, vv_all, save_vv=None):
         log(f"  curves from the tree ({cinfo['tree']['reading']}, {'/'.join(cinfo['tree']['cell'])}): "
             f"{[a for a in cinfo['policy']['actions'] if a != 'next']}; first back {curves['fb_t']:.0f} s "
             f"(fixed {fc['fb_t']:.0f}), Vim then {curves['vim_at_fb']:.0f} (fixed {fc['vim_at_fb']:.0f}), "
-            f"at 10:00 {curves['vim_10']:.0f} (fixed {fc['vim_10']:.0f})")
+            f"at 10:00 {curves['vim_10']:.0f} (fixed {fc['vim_10']:.0f}); chosen: {cinfo['tree']['chosen']}")
         for f_ in cinfo["flags"]:
             log(f"  UNSURE: {f_}")
 

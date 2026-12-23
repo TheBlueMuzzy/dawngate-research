@@ -1314,9 +1314,9 @@ def picks_policy(sh, preset="human", pool="human2014", reading="default", path=N
         raise ValueError("the tree table predates step f (no solo_parasite reading): re-run it")
     if reading == "solo_parasite" and not o["solo_parasite"]["same"]:
         sp = o["solo_parasite"]
-        return {"actions": sp["actions"], "value": sp["value"], "gain": sp["gain"], "horizons": sp["horizons"],
-                "runner_up": sp["runner_up"], "parasite": True, "reading": reading,
-                "hp_kept": sp.get("hp_kept"), "cell": [sh, preset, pool]}
+        return horizon_tie_break(sh, {"actions": sp["actions"], "value": sp["value"], "gain": sp["gain"],
+                                      "horizons": sp["horizons"], "runner_up": sp["runner_up"], "parasite": True,
+                                      "reading": reading, "hp_kept": sp.get("hp_kept"), "cell": [sh, preset, pool]})
     b = o["normal"]
     pol = {"actions": b["actions"], "value": b["value"], "gain": b["gain"], "horizons": b["horizons"],
            "runner_up": b["runner_up"], "parasite": reading == "solo_parasite", "reading": reading,
