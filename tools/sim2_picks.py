@@ -59,6 +59,10 @@ def out_paths():
         tag = ""
     else:
         tag = "_tree" if CURVES["reading"] == "default" else "_risky"
+        # another tree cell gets its own files: goals merge into one file, and
+        # its header names one cell (f review 2)
+        if (CURVES["preset"], CURVES["pool"]) != ("human", "human2014"):
+            tag += f"_{CURVES['preset']}_{CURVES['pool']}"
     return (os.path.join(RESULTS, f"sim2_picks{tag}.json"), os.path.join(RESULTS, f"sim2_picks{tag}.md"),
             os.path.join(RESULTS, f"sim2_picks{tag}.log"))
 
@@ -84,6 +88,10 @@ def goal_curves(sh, setup, fb):
             "tree": {k: pol.get(k) for k in ("value", "gain", "horizons", "reading", "cell", "chosen", "hp_kept")},
             "fixed_curve": {k: fixed[k] for k in ("fb_t", "vim_at_fb", "vim_10", "kills_10", "level_10")},
             "alternatives": [], "flags": []}
+    if "ev_gain" in pol:                    # the risky reading: its EV gain too ("gain" = normal branch, f review 3)
+        info["tree"]["ev_gain"] = pol["ev_gain"]
+    if pol.get("stale"):                    # the tie-break's replay doesn't match the table (f review 4)
+        info["flags"].append(pol["stale"])
     for acts, why, gaps in ft.policy_alternatives(sh, pol):
         with ft.parasite_allowed(pol["parasite"]):
             ca = ft.policy_curves(setup, fb, sh, acts, CURVES["preset"], CURVES["pool"])

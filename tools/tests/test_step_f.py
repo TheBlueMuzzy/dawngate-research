@@ -174,7 +174,7 @@ def test_fixed_route_switch_is_the_old_path(monkeypatch):
 
 def _table(tmp_path, ru_gap=40.0):
     row = {"jungler": "petrus", "preset": "human", "pool": "human2014",
-           "normal": {"actions": PETRUS_NO_PARASITE, "value": 1.0, "gain": 1.0,
+           "normal": {"actions": PETRUS_NO_PARASITE, "value": 1.0, "gain": 1.0, "fixed": 0.0,
                       "horizons": {"450": {"value": 1.0}, "480": {"value": 1.0}, "510": {"value": 1.0}},
                       "runner_up": {"actions": PETRUS_NO_PARASITE[:-1] + ["end"], "gap": ru_gap, "tie": ru_gap < 25}},
            "solo_parasite": {"same": False, "actions": PETRUS_SOLO, "value": 2.0, "gain": 2.0, "horizons": {},
@@ -239,3 +239,248 @@ def test_a_runner_up_under_25_vim_is_an_alternative(tmp_path, monkeypatch):
     pol = ft.picks_policy("petrus", path=_table(tmp_path, ru_gap=40.0))
     alt = ft.policy_alternatives("petrus", pol)
     assert len(alt) == 1 and "ahead at 7:30" in alt[0][1]
+
+
+# ------------------------------------------------------------ f review: the picks side of the risky reading
+def _rows(path):
+    return json.loads(open(path, encoding="utf-8").read())
+
+
+def _write(path, rows):
+    open(path, "w", encoding="utf-8").write(json.dumps(rows))
+    return path
+
+
+def test_goal_curves_in_tree_mode_reads_the_reading(tmp_path, monkeypatch):
+    """The risky reading's curves are the solo-Parasite policy, replayed with
+    the take allowed: Scaling's first back (Might + Life) keeps 30%+; Armor's
+    (Might) can't take it, so the goal is skipped (NoCurve)."""
+    monkeypatch.setattr(ft, "RESULTS", _table(tmp_path))
+    monkeypatch.setattr(ft, "horizon_gains", lambda sh, pr, po, acts, inv=None:
+                        {h: {"value": 1.0, "fixed": 0.0, "gain": 1.0} for h in ("450", "480", "510")})
+    setup = search2.shaper_setup("petrus")
+    monkeypatch.setitem(sim2_picks.CURVES, "from", "tree")
+    monkeypatch.setitem(sim2_picks.CURVES, "reading", "solo_parasite")
+    c, info = sim2_picks.goal_curves("petrus", setup, ["Might", "Life"])
+    assert info["policy"]["actions"] == PETRUS_SOLO
+    assert info["policy"]["parasite_hp"] >= KNOBS["parasite_safe_hp_share"] + ft.TREE["parasite_safe_margin"]
+    assert info["tree"]["reading"] == "solo_parasite" and info["tree"]["hp_kept"] == 0.36
+    assert ft.TREE["parasite"] is False                                  # restored
+    with pytest.raises(sim2_picks.NoCurve):
+        sim2_picks.goal_curves("petrus", setup, ["Might"])
+    monkeypatch.setitem(sim2_picks.CURVES, "reading", "default")
+    c, info = sim2_picks.goal_curves("petrus", setup, ["Might"])
+    assert info["policy"]["actions"] == PETRUS_NO_PARASITE and info["policy"]["parasite_hp"] is None
+    assert "ev_gain" not in info["tree"]                                 # the default's record is as before
+
+
+def _main_env(tmp_path, monkeypatch):
+    """main() with the heavy parts stubbed: run_goal records the CURVES it saw."""
+    seen = []
+    monkeypatch.setattr(sim2_picks, "CURVES", dict(sim2_picks.CURVES, **{"from": "tree", "preset": "human",
+                                                                        "pool": "human2014", "reading": "default"}))
+    monkeypatch.setattr(sim2_picks, "RESULTS", str(tmp_path))
+    vv = tmp_path / "vv.json"
+    vv.write_text(json.dumps({"shapers": {}}), encoding="utf-8")
+    monkeypatch.setattr(sim2_picks, "VV_PATH", str(vv))
+    monkeypatch.setattr(sim2_picks.s2, "load_goals", lambda: {"petrus_scaling": {"name": "S", "shaper": "petrus"}})
+
+    def run_goal(k, goal, vv_all, save_vv=None):
+        seen.append(dict(sim2_picks.CURVES))
+        return {"name": goal["name"], "shaper": goal["shaper"]}
+
+    class Cache:
+        hits = misses = 0
+
+        def __init__(self, *a, **kw):
+            pass
+
+        def pmap(self, *a, **kw):
+            raise AssertionError("not used")
+
+    monkeypatch.setattr(sim2_picks, "run_goal", run_goal)
+    monkeypatch.setattr(sim2_picks.sim2_cache, "Cache", Cache)
+    monkeypatch.setattr(sim2_picks.parallel, "shutdown", lambda: None)
+    monkeypatch.setattr(sim2_picks, "write_picks_md", lambda res, path=None: open(path, "w").write("md"))
+    monkeypatch.setattr(sim2_picks.s2, "pmap", sim2_picks.s2.pmap)       # main sets it back to parallel.pmap
+    return seen
+
+
+def test_main_parses_the_curve_flags(tmp_path, monkeypatch):
+    seen = _main_env(tmp_path, monkeypatch)
+    sim2_picks.main(["petrus_scaling", "--risky"])
+    assert seen[-1]["from"] == "tree" and seen[-1]["reading"] == "solo_parasite"
+    assert (tmp_path / "sim2_picks_risky.json").exists() and not (tmp_path / "sim2_picks_tree.json").exists()
+    seen = _main_env(tmp_path, monkeypatch)
+    sim2_picks.main(["petrus_scaling", "--fixed-route"])
+    assert seen[-1]["from"] == "fixed" and (tmp_path / "sim2_picks.json").exists()
+    seen = _main_env(tmp_path, monkeypatch)
+    sim2_picks.main(["petrus_scaling"])
+    assert seen[-1]["from"] == "tree" and seen[-1]["reading"] == "default"
+    assert (tmp_path / "sim2_picks_tree.json").exists()
+    seen = _main_env(tmp_path, monkeypatch)
+    sim2_picks.main(["--tree-preset", "passive", "petrus_scaling", "--tree-pool", "bots"])   # "passive" isn't a goal
+    assert len(seen) == 1 and (seen[0]["preset"], seen[0]["pool"]) == ("passive", "bots")
+    assert (tmp_path / "sim2_picks_tree_passive_bots.json").exists()
+
+
+def test_another_tree_cell_writes_its_own_files(tmp_path, monkeypatch):
+    """f review 2: Armor from passive / human2014 must not merge into the
+    human / human2014 file (its header names one cell)."""
+    monkeypatch.setitem(sim2_picks.CURVES, "from", "tree")
+    names = []
+    for reading in ("default", "solo_parasite"):
+        for cell in (("human", "human2014"), ("passive", "human2014"), ("human", "bots")):
+            monkeypatch.setitem(sim2_picks.CURVES, "reading", reading)
+            monkeypatch.setitem(sim2_picks.CURVES, "preset", cell[0])
+            monkeypatch.setitem(sim2_picks.CURVES, "pool", cell[1])
+            names.append(os.path.basename(sim2_picks.out_paths()[0]))
+    assert names == ["sim2_picks_tree.json", "sim2_picks_tree_passive_human2014.json", "sim2_picks_tree_human_bots.json",
+                     "sim2_picks_risky.json", "sim2_picks_risky_passive_human2014.json",
+                     "sim2_picks_risky_human_bots.json"]
+    assert len(set(names)) == 6
+    monkeypatch.setitem(sim2_picks.CURVES, "from", "fixed")             # the old path ignores the cell
+    assert os.path.basename(sim2_picks.out_paths()[0]) == "sim2_picks.json"
+    # through main: the second cell's run leaves the first cell's file alone
+    _main_env(tmp_path, monkeypatch)
+    sim2_picks.main(["petrus_scaling", "--tree-preset", "passive"])
+    _main_env(tmp_path, monkeypatch)
+    monkeypatch.setattr(sim2_picks.s2, "load_goals", lambda: {"freia_onhit": {"name": "F", "shaper": "freia"}})
+    sim2_picks.main(["freia_onhit"])
+    a = json.load(open(tmp_path / "sim2_picks_tree_passive_human2014.json", encoding="utf-8"))["goals"]
+    b = json.load(open(tmp_path / "sim2_picks_tree.json", encoding="utf-8"))["goals"]
+    assert list(a) == ["petrus_scaling"] and list(b) == ["freia_onhit"]
+
+
+def _risky_tie_table(tmp_path, same=False):
+    """A risky record whose runner-up (6 Vim behind at 8:00) needs the solo
+    take too; table gain = the EV gain (500), normal branch = 300 - 100."""
+    path = _table(tmp_path)
+    rows = _rows(path)
+    rows[0]["normal"].update(value=250.0, fixed=100.0, gain=150.0)
+    ru = {"actions": PETRUS_SOLO[:-1] + ["fish-s", "back+parasite"], "gap": 6.0, "tie": True, "value": 294.0}
+    rows[0]["solo_parasite"].update(value=300.0, gain=500.0, runner_up=ru,
+                                    horizons={"450": {"value": 290.0}, "480": {"value": 300.0}, "510": {"value": 310.0}})
+    if same:
+        rows[0]["solo_parasite"] = {"same": True}
+        rows[0]["normal"]["runner_up"] = dict(ru, actions=PETRUS_NO_PARASITE[:-1] + ["end"])
+        rows[0]["normal"]["horizons"] = {"450": {"value": 240.0}, "480": {"value": 250.0}, "510": {"value": 260.0}}
+    return _write(path, rows), ru
+
+
+def _parasite_only_gains(best, ru_acts, ru_vals, calls):
+    """horizon_gains stub: a policy with the solo take replays only with TREE
+    parasite on (None otherwise), as the real replay."""
+    def hg(sh, pr, po, acts, inv=None):
+        calls.append(ft.TREE["parasite"])
+        if not ft.TREE["parasite"]:
+            return {h: {"value": None} for h in ("450", "480", "510")}
+        vals = ru_vals if acts == ru_acts else best
+        return {h: {"value": v} for h, v in zip(("450", "480", "510"), vals)}
+    return hg
+
+
+def test_the_risky_tie_break_replays_with_the_parasite_on(tmp_path, monkeypatch):
+    path, ru = _risky_tie_table(tmp_path)
+    calls = []
+    monkeypatch.setattr(ft, "horizon_gains", _parasite_only_gains((290.0, 300.0, 310.0), ru["actions"],
+                                                                  (330.0, 294.0, 350.0), calls))
+    pol = ft.picks_policy("petrus", reading="solo_parasite", path=path)
+    assert calls and all(calls)                                          # every replay had the take allowed
+    assert pol["actions"] == ru["actions"] and "broken by 7:30 / 8:30" in pol["chosen"]
+    assert "stale" not in pol
+    # f review 3: "gain" is the normal branch's in both readings, the tie-break re-bases it on the same
+    assert pol["gain"] == pytest.approx(294.0 - 100.0) and pol["ev_gain"] == 500.0
+    no_tie = ft.picks_policy("petrus", reading="solo_parasite", path=_table(tmp_path))
+    assert no_tie["gain"] == pytest.approx(2.0 - 0.0) and no_tie["ev_gain"] == 2.0
+
+
+def test_the_risky_gain_is_the_normal_branch_gain(tmp_path):
+    """f review 3: the table's solo_parasite gain is the EV gain; the picks'
+    is value - the fixed route (normal branch), or the table's normal_gain."""
+    path = _table(tmp_path)
+    rows = _rows(path)
+    rows[0]["normal"].update(value=3596.0, fixed=3376.0, gain=220.0)
+    rows[0]["solo_parasite"].update(value=3997.0, gain=537.0)
+    _write(path, rows)
+    d = ft.picks_policy("petrus", reading="default", path=path)
+    r = ft.picks_policy("petrus", reading="solo_parasite", path=path)
+    assert d["gain"] == pytest.approx(220.0) and r["gain"] == pytest.approx(621.0) and r["ev_gain"] == 537.0
+    assert d["value"] - d["gain"] == pytest.approx(r["value"] - r["gain"])  # the same fixed route under both
+    rows[0]["solo_parasite"]["normal_gain"] = 600.0
+    assert ft.picks_policy("petrus", reading="solo_parasite", path=_write(path, rows))["gain"] == 600.0
+
+
+def test_the_same_as_default_risky_branch_replays_with_the_parasite_on(tmp_path, monkeypatch):
+    path, ru = _risky_tie_table(tmp_path, same=True)
+    calls = []
+    ru_acts = _rows(path)[0]["normal"]["runner_up"]["actions"]
+    monkeypatch.setattr(ft, "horizon_gains", _parasite_only_gains((240.0, 250.0, 260.0), ru_acts,
+                                                                  (280.0, 244.0, 300.0), calls))
+    pol = ft.picks_policy("petrus", reading="solo_parasite", path=path)
+    assert pol["parasite"] is True and pol["same_as_default"] is True
+    assert calls and all(calls) and pol["actions"] == ru_acts
+
+
+def test_the_tie_break_compares_two_replays_and_flags_a_stale_table(tmp_path, monkeypatch):
+    """f review 4: the best is replayed too (not its stored numbers); a
+    replay that doesn't match the table is flagged."""
+    path, ru = _risky_tie_table(tmp_path)
+    calls = []
+    # stored best 290 / 300 / 310 would beat the runner-up's 280 / 294 / 300; replayed now it is 270 / 280 / 290
+    monkeypatch.setattr(ft, "horizon_gains", _parasite_only_gains((270.0, 280.0, 290.0), ru["actions"],
+                                                                  (280.0, 294.0, 300.0), calls))
+    pol = ft.picks_policy("petrus", reading="solo_parasite", path=path)
+    assert pol["actions"] == ru["actions"]
+    assert "differ from a replay now" in pol["stale"]
+    calls = []
+    monkeypatch.setattr(ft, "horizon_gains", _parasite_only_gains((290.0, 300.0, 310.0), ru["actions"],
+                                                                  (280.0, 294.0, 300.0), calls))
+    pol = ft.picks_policy("petrus", reading="solo_parasite", path=path)
+    assert pol["actions"] == PETRUS_SOLO and "stale" not in pol
+
+
+# ------------------------------------------------------------ f review 5: the risky search's gates
+def test_solo_ok_keeps_the_5_point_margin():
+    line, m = KNOBS["parasite_safe_hp_share"], ft.TREE["parasite_safe_margin"]
+    assert ft.solo_ok([("n", line + m - 0.03, True, True)]) == []        # 27%: won and "safe", not by enough
+    assert ft.solo_ok([("n", line + m + 0.01, True, True)]) != []        # 31%
+    assert ft.solo_ok([("n", 0.9, False, False), ("n", 0.9, True, False)]) == []
+
+
+def test_the_risky_reading_counts_ok_tries_in_both_branches(monkeypatch):
+    calls = []
+
+    def run_both(*a, **kw):
+        calls.append(ft.TREE["parasite"])
+        out = _fake_out(0, 0.36)
+        out["normal"]["actions"] = ["next", "back+parasite"]
+        return out
+
+    monkeypatch.setattr(ft, "_run_both", run_both)
+    monkeypatch.setattr(ft, "parasite_hp_on", lambda *a, **kw: 0.36)
+    out = _fake_out(0, None)
+    out["invaded"] = _fake_branch(["next"], ok=2, best_hp=0.36)          # the take shows only when invaded
+    out = ft._solo_reading("petrus", "human", "human2014", None, None, out)
+    assert calls == [True] and not out["solo_parasite"]["same"] and out["solo_probe"]["ok"] == 2
+
+
+def test_a_tied_policy_that_moves_the_curve_is_flagged(monkeypatch):
+    """sim2_picks' UNSURE line: a tied policy whose first back moves by 15 s
+    or whose Vim at 10:00 moves by 100 is flagged."""
+    fields = {"fb_t": 290.0, "vim_at_fb": 1600.0, "vim_10": 3900.0, "kills_10": 80, "level_10": 9}
+    moved = {}
+    monkeypatch.setitem(sim2_picks.CURVES, "from", "tree")
+    monkeypatch.setattr(ft, "picks_policy", lambda *a, **kw: {"actions": ["a"], "parasite": False,
+                                                             "cell": ["petrus", "human", "human2014"]})
+    monkeypatch.setattr(ft, "policy_alternatives", lambda sh, pol: [(["b"], "a tie at 8:00 (6 Vim)", {})])
+    monkeypatch.setattr(ft, "policy_curves", lambda setup, fb, sh, acts, pr=None, po=None: dict(
+        fields, **(moved if acts == ["b"] else {}), policy={"actions": acts}))
+    monkeypatch.setattr(sim2_picks.s2, "make_curves", lambda setup, fb: dict(fields))
+    for change, flagged in (({"vim_10": 3950.0}, False), ({"vim_10": 4000.0}, True), ({"fb_t": 300.0}, False),
+                            ({"fb_t": 305.0}, True), ({"vim_10": 3800.0}, True)):
+        moved.clear()
+        moved.update(change)
+        _, info = sim2_picks.goal_curves("petrus", None, ["Might"])
+        assert bool(info["flags"]) is flagged, change
+        assert len(info["alternatives"]) == 1

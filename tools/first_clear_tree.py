@@ -1314,8 +1314,13 @@ def picks_policy(sh, preset="human", pool="human2014", reading="default", path=N
         raise ValueError("the tree table predates step f (no solo_parasite reading): re-run it")
     if reading == "solo_parasite" and not o["solo_parasite"]["same"]:
         sp = o["solo_parasite"]
-        return horizon_tie_break(sh, {"actions": sp["actions"], "value": sp["value"], "gain": sp["gain"],
-                                      "horizons": sp["horizons"], "runner_up": sp["runner_up"], "parasite": True,
+        # "gain" = the normal branch's (value - the fixed route), as the default's
+        # (f review 3). The table's solo_parasite "gain" is the EV with the invade
+        # branch: kept as "ev_gain". The fixed route is the same in both readings
+        # (it never takes the Parasite).
+        gain = sp.get("normal_gain", sp["value"] - o["normal"]["fixed"])
+        return horizon_tie_break(sh, {"actions": sp["actions"], "value": sp["value"], "gain": gain,
+                                      "ev_gain": sp["gain"], "horizons": sp["horizons"], "runner_up": sp["runner_up"], "parasite": True,
                                       "reading": reading, "hp_kept": sp.get("hp_kept"), "cell": [sh, preset, pool]})
     b = o["normal"]
     pol = {"actions": b["actions"], "value": b["value"], "gain": b["gain"], "horizons": b["horizons"],
@@ -1339,7 +1344,16 @@ def horizon_tie_break(sh, pol):
     _, preset, pool = pol["cell"]
     with parasite_allowed(pol["parasite"]):
         hz = horizon_gains(sh, preset, pool, ru["actions"])
-    mine = [(pol["horizons"].get(h) or {}).get("value") for h in hz]
+        live = horizon_gains(sh, preset, pool, pol["actions"])
+    # both policies replayed now (f review 4): a table made on other knobs or
+    # code would otherwise be compared, stored numbers vs a replay today
+    stored = [(pol["horizons"].get(h) or {}).get("value") for h in hz]
+    mine = [(live.get(h) or {}).get("value") for h in hz]
+    if any(a is None or b is None or abs(a - b) > 1.0 for a, b in zip(stored, mine)):
+        pol["stale"] = ("the tree table's numbers for this policy differ from a replay now (stored "
+                        + ", ".join("-" if v is None else f"{v:.0f}" for v in stored) + "; now "
+                        + ", ".join("-" if v is None else f"{v:.0f}" for v in mine)
+                        + "): the table may be from other knobs or code; re-run the tree")
     theirs = [x["value"] for x in hz.values()]
     if None in mine or None in theirs or sum(theirs) <= sum(mine):
         return pol
@@ -1573,7 +1587,8 @@ def _solo_reading(sh, preset, pool, beam, seeds, out):
     rd.update(uses=uses_parasite(rd["actions"]), same=rd["actions"] == out["normal"]["actions"],
               hp_kept=parasite_hp_on(sh, preset, pool, so["normal"]["actions"]), value=so["normal"]["value"],
               detail=so["normal"]["detail"], runner_up=so["normal"]["runner_up"],
-              horizons=so["normal"]["horizons"], first_back=so["normal"]["detail"]["first_back_t"])
+              horizons=so["normal"]["horizons"], first_back=so["normal"]["detail"]["first_back_t"],
+              normal_gain=so["normal"]["gain"])   # "gain" stays the EV (as the cell's); the picks use normal_gain (f review 3)
     out["solo_parasite"] = rd
     out["parasite_flip_margin"] = max(hps) - line if hps else None
     if hps and line <= max(hps) < line + margin:
