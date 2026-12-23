@@ -160,3 +160,4 @@ first_clear_tree.parasite_allowed(on)   # context manager for the risky reading'
 sim2_picks.CURVES  {"from": "tree"|"fixed", "preset", "pool", "reading"}
 ```
 - Not done: team Parasite takes (a laner helps); picks per tree cell; the sensitivity file at the new join.
+- **Basko, Salous, Desecrator and Viridian have no goal yet** in data/goals.json, so they have no build picks. None were made up: Muzzy wants a plain basic build per shaper first (items that fit the kit and role); playstyle goals come only when he names one.
