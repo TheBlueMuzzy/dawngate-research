@@ -62,7 +62,9 @@ class GenericKit(ek.KitEnemy):
                  centred on the caster (damage while he is within r)
       stun / kind, root, silence (seconds), slow / slow_s / decays
       escape     {"kind": "dash"|"blink"|"sprint"|"fly"|"hop", "dist", "speed",
-                  "pct", "s", "decays", "cleanse"}
+                  "windup" (s standing still before it moves), "pct", "s",
+                  "decays", "cleanse"}
+      channel    True = its hits / ticks stop when the caster dies
       shield     {"hp": [..], "ratio": r, "s": s}   on itself
       ally       {"shield": [..], "ratio": r, "s": s, "heal": [..]}  on the partner
       hp_cost    Health it pays to cast (Fenmore, Viyana)
@@ -142,8 +144,10 @@ class GenericKit(ek.KitEnemy):
         if kind in ("dash", "blink", "fly"):
             dist = float(e["dist"])
             speed = float(e.get("speed") or dist / 0.1)     # a blink lands in 0.1 s
+            wind = float(e.get("windup", 0.0))
             self.dash_speed = speed
-            self.dash_until = t + dist / speed
+            self.dash_start = t + wind
+            self.dash_until = t + wind + dist / speed
             self.lock_until = self.dash_until
         elif kind == "sprint":
             self.sprint_pct = _r(e["pct"], r)
@@ -243,6 +247,8 @@ class GenericKit(ek.KitEnemy):
             hits = sp["hits"] if "hits" in sp else ([{"at": 0.0, "mult": 1.0}] if base else [])
             for h in hits:
                 def hit(h=h):
+                    if sp.get("channel") and not self.up():
+                        return            # a channel ends when the caster dies
                     self.deal(f, base * h.get("mult", 1.0), kind)
                     if h.get("slow"):
                         f.slow(_r(h["slow"], r), h["slow_s"], decays=h.get("decays", False))
@@ -321,23 +327,27 @@ class Nissa(GenericKit):
     DASH_SLOT = "W"
     SPEC = {
         # ability_HighHuntress_Q_DoubleBlade: range 16.18 m = 550, damage 60..200, damageCoefficient 0.6,
-        # cooldown 10..6; targeted projectile (lands). The split hits others behind him: none in a 1v1.
+        # cooldown 10..6, timeToHit 0.15; targeted projectile (lands). The split hits others behind him:
+        # none in a 1v1.
         "Q": {"role": "damage", "range": 16.18 * U, "cd": [10, 9, 8, 7, 6],
-              "dmg": [60, 95, 130, 165, 200], "ratio": 0.6, "type": "phys"},
+              "dmg": [60, 95, 130, 165, 200], "ratio": 0.6, "type": "phys", "delay": 0.15},
         # ability_HighHuntress_E_AoEBlade: range 19.86 m = 675, radius 4 m = 136, 8 ticks every 0.5 s of
         # damagePerTick 10..40 (= 80..320 total, shaper file) + damageCoefficient 0.15 a tick (= 120%);
-        # modifier_HighHuntress_E_Slow speedAdjustment 0.30..0.50 while he is in it; 4 s; cd 14..10.
+        # modifier_HighHuntress_E_Slow speedAdjustment 0.30..0.50 while he is in it; 4 s; cd 14..10;
+        # timeToHit 0.1.
         "E": {"role": "cc", "range": 19.86 * U, "cd": [14, 13, 12, 11, 10], "skillshot": True, "type": "phys",
+              "delay": 0.1,
               "zone": {"r": 4.0 * U, "s": 4.0, "slow": [0.30, 0.35, 0.40, 0.45, 0.50],
                        "per_tick": [10, 17.5, 25, 32.5, 40], "ratio": 0.15, "ticks": 8, "every": 0.5}},
         # ability_HighHuntress_W_Steroid: moveSpeedIncrease 0.6, "decaying quickly over 3 seconds"
         # (shaper file); cooldown 12.
         "W": {"role": "escape", "cd": 12, "escape": {"kind": "sprint", "pct": 0.6, "s": 3.0, "decays": True}},
         # ability_HighHuntress_R_GiantBoomerang: length 55.89 m = 1900, damage 125/225/325 out and
-        # returnDamage 125/225/325 back, damageCoefficient 0.65, cooldown 100/90/80. Return hit taken
-        # 1.0 s later (speed 38 m/s; UNSURE: he must still be on its line).
+        # returnDamage 125/225/325 back, damageCoefficient 0.65, cooldown 100/90/80, timeToHit 0.2.
+        # Return hit taken 1.0 s later (speed 38 m/s; UNSURE: he must still be on its line).
         "R": {"role": "damage", "range": 1900.0, "cd": [100, 90, 80], "skillshot": True, "type": "phys",
-              "dmg": [125, 225, 325], "ratio": 0.65, "hits": [{"at": 0.0, "mult": 1.0}, {"at": 1.0, "mult": 1.0}]},
+              "dmg": [125, 225, 325], "ratio": 0.65, "delay": 0.2,
+              "hits": [{"at": 0.0, "mult": 1.0}, {"at": 1.0, "mult": 1.0}]},
     }
     NOT_MODELLED = ("W's 35% slow resistance", "Tal'ah the pet's bush vision (counted as lane vision in the presets)",
                     "Focus (Q 40 + W 20 + E 30 = 90 of her 100: never short in one gank)")
@@ -363,9 +373,9 @@ class Mikella(GenericKit):
         # ability_MerchantPrincess_Q_Return: length 24.27 m = 825, damage 50..170, damageCoefficient 0.4,
         # cd 10..8. Out and back, full damage each way on one target (drop resets on the return).
         # modifier_MerchantPrincess_Q_Slow 0.15..0.25 then _Q_Slow_RankTwo 0.30..0.50, 2 s each.
-        # Return hit 0.8 s later (projectileSpeed 15, accel 50: UNSURE).
+        # timeToHit 0.2. Return hit 0.8 s later (projectileSpeed 15, accel 50: UNSURE).
         "Q": {"role": "cc", "range": 24.27 * U, "cd": [10, 9.5, 9, 8.5, 8], "skillshot": True, "type": "phys",
-              "dmg": [50, 80, 110, 140, 170], "ratio": 0.4,
+              "dmg": [50, 80, 110, 140, 170], "ratio": 0.4, "delay": 0.2,
               "hits": [{"at": 0.0, "mult": 1.0, "slow": [0.15, 0.175, 0.20, 0.225, 0.25], "slow_s": 2.0},
                        {"at": 0.8, "mult": 1.0, "slow": [0.30, 0.35, 0.40, 0.45, 0.50], "slow_s": 2.0}]},
         # ability_MerchantPrincess_E_Spin: length 11.77 m = 400 at chargeSpeed 50 m/s (dash), 3 coins of
@@ -375,7 +385,9 @@ class Mikella(GenericKit):
               "escape": {"kind": "dash", "dist": 11.77 * U, "speed": 50.0 * U}},
         # ability_MerchantPrincess_R_Barrage: range 55.89 m = 1900, timeToCast 1 s, 6 shots 0.15 s apart of
         # damage 45/80/115 + damageCoefficient 0.1833 (= 270/480/690 + 110%, shaper file). Targeted.
-        "R": {"role": "damage", "range": 1900.0, "cd": [140, 120, 100], "type": "phys", "lock": 1.9,
+        # timetorelease 2: she stands 2 s; a channel (no shots once she is dead).
+        "R": {"role": "damage", "range": 1900.0, "cd": [140, 120, 100], "type": "phys", "lock": 2.0,
+              "channel": True,
               "dmg": [45, 80, 115], "ratio": 0.183333,
               "hits": [{"at": 1.0 + 0.15 * k, "mult": 1.0} for k in range(6)]},
     }
@@ -419,7 +431,8 @@ class Mikella(GenericKit):
         self.on_hit(f, "basic")
 
     def on_hit(self, f, slot):
-        # Compound Interest: 4th hit within 2 s of the last -> 20 + 4 x level + 30% Power physical
+        # Compound Interest: 4th hit within 2 s of the last -> "20 (+4 per level)" + 30% Power physical.
+        # 20 is the level-1 value (as Renzo's fist: armorBase = its level-1 number), so 16 + 4 x level.
         t = f.t
         if t - self.last_mark > 2.0:
             self.marks = 0
@@ -427,7 +440,7 @@ class Mikella(GenericKit):
         self.last_mark = t
         if self.marks >= 4:
             self.marks = 0
-            self.deal(f, 20 + 4 * self.lvl + 0.3 * self.power_now(t), "phys")
+            self.deal(f, 16 + 4 * self.lvl + 0.3 * self.power_now(t), "phys")
 
 
 Mikella.CC, Mikella.DAMAGE = Mikella.roles("cc"), Mikella.roles("damage")
@@ -502,11 +515,11 @@ class Raina(GenericKit):
               "dmg": [65, 100, 135, 170, 205], "ratio": 0.5, "stun": 0.25, "kind": "knock-back"},
         # ability_Guardian_E_ChainLightning: range 14.27 m = 485, damage 50..190, damageCoefficient 0.4,
         # timeToHit 0.18, cd 12..8; modifier_Guardian_E_Slow 0.30..0.50 for 3 s. Targeted (lands).
-        "E": {"role": "cc", "range": 14.27 * U, "cd": [12, 11, 10, 9, 8], "type": "phys",
+        "E": {"role": "cc", "range": 14.27 * U, "cd": [12, 11, 10, 9, 8], "type": "phys", "delay": 0.18,
               "dmg": [50, 85, 120, 155, 190], "ratio": 0.4, "slow": [0.30, 0.35, 0.40, 0.45, 0.50], "slow_s": 3.0},
         # ability_Guardian_R_StunHammer: length 25 m = 850, damage 150/225/300, damageCoefficient 0.7,
-        # modifier_Guardian_R_Stun 1.5 s, cd 130..110. Skillshot.
-        "R": {"role": "cc", "range": 25.0 * U, "cd": [130, 120, 110], "skillshot": True, "type": "phys",
+        # modifier_Guardian_R_Stun 1.5 s, cd 130..110, timeToHit 0.16. Skillshot.
+        "R": {"role": "cc", "range": 25.0 * U, "cd": [130, 120, 110], "skillshot": True, "type": "phys", "delay": 0.16,
               "dmg": [150, 225, 300], "ratio": 0.7, "stun": 1.5},
     }
     NOT_MODELLED = ("W active (frontal damage cut, damage boost on one target: needs facing)", "Discipline")
@@ -603,8 +616,8 @@ class Cerulean(GenericKit):
     SPEC = {
         # ability_Warden_Q_Spin: radius 11.19 m = 380 around him, damage 60..220, damageCoefficient 0.55,
         # cd 9..5; sweetSpotBonus 1.35 and modifier_Warden_Q_Slow 0.16..0.32 for 3 s within sweetSpotDistance
-        # 7 m = 238 (applied in after_land).
-        "Q": {"role": "damage", "range": 11.19 * U, "cd": [9, 8, 7, 6, 5], "type": "phys",
+        # 7 m = 238 (applied in after_land). timeToHit 0.1.
+        "Q": {"role": "damage", "range": 11.19 * U, "cd": [9, 8, 7, 6, 5], "type": "phys", "delay": 0.1,
               "dmg": [60, 100, 140, 180, 220], "ratio": 0.55, "hits": []},
         # ability_Warden_E_Flip: range 5.89 m = 200, damage 70..250, damageCoefficient 0.6, timeToFlip 0.25,
         # cd 12; modifier_Warden_E_Flip_MovementMod 0.5 s (IsStun) then _Flip_Stun 0.3 s (IsRoot).
@@ -658,11 +671,14 @@ class Faris(GenericKit):
         # 12..32 + damageCoefficient 0.07 (= 120..320 + 70%), timeToHit 0.3, cd 14..10. A cone: skillshot.
         "W": {"role": "damage", "range": 25.0 * U, "cd": [14, 13, 12, 11, 10], "skillshot": True, "type": "magic",
               "dot": {"per_tick": [12, 17, 22, 27, 32], "ratio": 0.07, "ticks": 10, "every": 0.2, "at": 0.1}},
-        # ability_Golem_E_RecallDash: range 16.92 m = 575 (castBeyond), cd 14..8. Escape dash (no damage on
-        # him when he dashes away).
-        "E": {"role": "escape", "cd": [14, 12.5, 11, 9.5, 8], "escape": {"kind": "dash", "dist": 16.92 * U}},
+        # ability_Golem_E_RecallDash: range 16.92 m = 575 (castBeyond), chargeSpeed 75 m/s = 2550,
+        # timeToRelease 0.25 (he stands, then dashes), cd 14..8. Escape dash (no damage on him when he dashes
+        # away).
+        "E": {"role": "escape", "cd": [14, 12.5, 11, 9.5, 8],
+              "escape": {"kind": "dash", "dist": 16.92 * U, "speed": 75.0 * U, "windup": 0.25}},
         # ability_Golem_R_Barrage: range 17.65 m = 600, timeBeforeFiring 2.45, 5 shots of 75/120/165 +
-        # damageCoefficient 0.25, consecutiveHitDR 0.5 (1 + 4 x 0.5 = 3x on one target). Targeted.
+        # damageCoefficient 0.25, consecutiveHitDR 0.5 (1 + 4 x 0.5 = 3x on one target: the shaper text says
+        # all 5 on one target = 225/360/495 + 75%, so 3x). Targeted.
         "R": {"role": "damage", "range": 17.65 * U, "cd": [130, 115, 100], "type": "magic",
               "dmg": [75, 120, 165], "ratio": 0.25, "hits": [{"at": 2.45 + 0.25, "mult": 3.0}]},
     }
@@ -710,10 +726,13 @@ class Fenmore(GenericKit):
         "E": {"role": "damage", "range": 29.42 * U, "cd": [14, 12.5, 11, 9.5, 8], "skillshot": True,
               "type": "magic", "hp_cost": [30, 50, 70, 90, 110], "dmg": [40, 70, 100, 130, 160], "ratio": 0.5,
               "hits": [{"at": 0.25, "mult": 1.0}, {"at": 1.0, "mult": 1.0}]},
-        # ability_Alpha_R_WolfPack: radius 18.39 m = 625, cd 120..100; shaper file: each second for 5 s,
-        # 45/75/105 + 60% Power to each enemy near him.
-        "R": {"role": "damage", "range": 18.39 * U, "cd": [120, 110, 100], "type": "magic",
-              "aura": {"r": 18.39 * U, "per_tick": [45, 75, 105], "ratio": 0.6, "ticks": 5, "every": 1.0}},
+        # ability_Alpha_R_WolfPack radius 18.39 m (the cast's area), cd 120..100. The wolves fire at enemies
+        # within modifier_Alpha_R_WolfPackHandler range 17.77 m = 604: damage 45/75/105 + damageCoefficient
+        # 0.6 a round. Timing: shaper file "each second for 5 s". The handler's initShots 5 / wolfGenAmount 5
+        # / shotGenRate 0.5 / totalRounds 5 can't be decoded without its code (5 rounds every 0.5 s would be
+        # the same damage in 2.5 s): UNSURE, kept at the shaper file's 1 s.
+        "R": {"role": "damage", "range": 17.77 * U, "cd": [120, 110, 100], "type": "magic",
+              "aura": {"r": 17.77 * U, "per_tick": [45, 75, 105], "ratio": 0.6, "ticks": 5, "every": 1.0}},
     }
     NOT_MODELLED = ("Q's soul-fragment shield",)
 
@@ -754,8 +773,10 @@ class Dibs(GenericKit):
         # range 700 (shaper file); cd 14..10. Allies only: 3 casts in a row on the partner.
         "W": {"role": "ally", "range": 700.0, "cd": [14, 13, 12, 11, 10],
               "ally": {"shield": [105, 150, 195, 240, 285], "ratio": 1.05, "s": 3.0}},
-        # ability_Dreamer_R_Dreamzone: recast = fly to any place on the map (IsHighMobility); cd 140..120.
-        "R": {"role": "escape", "cd": [140, 130, 120], "escape": {"kind": "fly", "dist": 3000.0, "speed": 3000.0}},
+        # ability_Dreamer_R_Dreamzone: recast = fly to any place on the map (IsHighMobility), flySpeed 80 m/s
+        # = 2720, teleportCastTime 0.5 (he stands 0.5 s first); cd 140..120. Flies 3000 (past his tower).
+        "R": {"role": "escape", "cd": [140, 130, 120],
+              "escape": {"kind": "fly", "dist": 3000.0, "speed": 80.0 * U, "windup": 0.5}},
     }
     NOT_MODELLED = ("E's push-back (no duration in the dump)", "W's speed on the ally",
                     "R's Power for allies")
@@ -772,8 +793,10 @@ Dibs.CC, Dibs.DAMAGE = Dibs.roles("cc"), Dibs.roles("damage")
 
 class Viyana(GenericKit):
     """Support, magic (PC_BloodMage). Pays Health for Q/E. Q line bolt
-    (heals allies), W blood orbs (damage), E drain over 2.5 s (shields an
-    ally), R suppression 2 s + drain + self-heal."""
+    (heals allies), W blood orbs (damage, one per 0.5 s while she holds
+    one), E drain over 2.5 s (each tick shields herself, or the gank target
+    when she is the partner), R suppression 2 s + drain + self-heal.
+    Pulse: heals on her up to 25% stronger as her Health drops."""
     NAME = "Viyana"
     SPEC = {
         # ability_BloodMage_Q_Atonement: length 23.53 m = 800, damage 70..230, damageCoefficient 0.6,
@@ -784,6 +807,12 @@ class Viyana(GenericKit):
         # 5 ticks every 0.5 s of 15..39 + damageCoefficient 0.1 (= 75..195 + 50%). Targeted.
         "E": {"role": "damage", "range": 16.92 * U, "cd": 14, "type": "magic", "hp_cost": [25, 35, 45, 55, 65],
               "dot": {"per_tick": [15, 21, 27, 33, 39], "ratio": 0.1, "ticks": 5, "every": 0.5, "at": 0.25}},
+        # ability_BloodMage_W_BloodOrb: damage 55..155 + damageCoefficient 0.5, range 22.8 m = 775, cooldown 0.5
+        # (hasStaticCooldown), timeToHit 0.2, a ground circle (radius 6 m): skillshot. One orb per cast; she
+        # holds up to 5 (modifier_BloodMage_W_OrbGenerator: one every 22..14 s, too slow to matter in a
+        # gank). damageReduction 0.6: an enemy hit by another orb within 3 s takes 60% (shaper text).
+        "W": {"role": "damage", "range": 22.8 * U, "cd": 0.5, "skillshot": True, "type": "magic",
+              "dmg": [55, 80, 105, 130, 155], "ratio": 0.5, "delay": 0.2},
         # ability_BloodMage_R_ForceChoke: range 19.12 m = 650, cd 140..110; modifier_BloodMage_R_Stun 2 s
         # (IsSuppression); modifier_BloodMage_R_StunHeal 8 ticks every 0.25 s of 18.75/31.25/43.75 +
         # damageCoefficient 0.075 (= 150/250/350 + 60%), heals her 18/27/36 a tick. She channels 2 s.
@@ -791,37 +820,70 @@ class Viyana(GenericKit):
               "stun": 2.0, "kind": "suppress", "channel": True,
               "dot": {"per_tick": [18.75, 31.25, 43.75], "ratio": 0.075, "ticks": 8, "every": 0.25, "at": 0.15}},
     }
-    NOT_MODELLED = ("W orbs' healing cut on him (no heal in his gank kit matters)",
-                    "E's shield on the lowest ally (UNSURE whether it can be herself; left out)")
-    # ability_BloodMage_W_BloodOrb: damage 55..155 + damageCoefficient 0.5, range 22.8 m = 775, cd 0.5,
-    # one orb each; modifier_BloodMage_W_OrbGenerator: an orb every 22..14 s, max 5.
+    NOT_MODELLED = ("W orbs' healing / shielding cut on him (no heal in his gank kit matters)",
+                    "W orbs that heal allies below 30% (they seek allies, not him)",
+                    "bonus Health parts of her heals and shields (no items: 0)")
     W_DMG = [55, 80, 105, 130, 155]
     ORBS_AT_START = 2        # UNSURE: orbs she holds when the gank starts (knob-free guess: 2 of 5)
+    # modifier_BloodMage_E_Shield shieldStrength 26..74 (+2.5% bonus Health: 0), 2 s, up to 5 stacks;
+    # modifier_BloodMage_E_DoT cooldownReduction -0.5 a shield. Each of the 5 ticks shields "the nearest
+    # allied Shaper with the lowest Health": herself when she is the target (the text doesn't exclude her),
+    # the gank target when she is the partner.
+    E_SHIELD = [26, 38, 50, 62, 74]
 
     def after_kit(self):
         self.orbs = self.ORBS_AT_START if self.ranks["W"] > 0 else 0
+        self.last_orb_hit = -9.0
+
+    def has(self, slot, t):
+        if slot == "W" and self.orbs <= 0:
+            return False
+        return super().has(slot, t)
+
+    def pulse(self):
+        """Pulse (passive, healIncreasePerPercent 0.0025): heals on her up
+        to 25% stronger as her Health drops (+0.25% per % missing)."""
+        return 1.0 + 0.25 * max(0.0, 1.0 - self.hp / self.base_max_hp)
+
+    def use(self, slot, f):
+        if slot == "W":
+            self.orbs -= 1
+        return super().use(slot, f)
+
+    def apply(self, f, slot, sp, r, P):
+        if slot != "W":
+            return super().apply(f, slot, sp, r, P)
+
+        def land():
+            mult = 0.6 if f.t - self.last_orb_hit < 3.0 else 1.0    # another orb within 3 s: 60%
+            self.last_orb_hit = f.t
+            self.deal(f, (_r(sp["dmg"], r) + sp["ratio"] * P) * mult, "magic")
+        f.at(sp["delay"], land)
 
     def after_land(self, f, slot, sp, r, P):
         if slot == "R":
             def heal(r=r):
                 if self.up():                  # the channel ends when she dies
-                    self.hp = min(self.max_hp, self.hp + [18, 27, 36][r - 1])
+                    self.hp = min(self.max_hp, self.hp + [18, 27, 36][r - 1] * self.pulse())
             for k in range(8):
                 f.at(0.15 + 0.25 * (k + 1), heal)
+        elif slot == "E":
+            d = sp["dot"]
 
-    def fight_back(self, f):
-        # throws a blood orb with each swing while she has one (range 775)
-        t = f.t
-        if self.orbs > 0 and f.gap() <= 22.8 * U:
-            self.orbs -= 1
-            self.casts.append((round(t, 3), "W orb"))
-            self.deal(f, self.W_DMG[self.ranks["W"] - 1] + 0.5 * self.power_now(t), "magic")
+            def shield(r=r):
+                if not self.up():
+                    return
+                who = self.ally if self.ally is not None and self.ally.hp > 0 else self
+                self.add_shield(f, {"hp": self.E_SHIELD, "s": 2.0}, r, who=who)
+                self.ready["E"] -= 0.5
+            for k in range(d["ticks"]):
+                f.at(d["at"] + d["every"] * (k + 1), shield)
 
     # Q's heal bolts are her peel on the lane partner. Script
     # (ability_BloodMage_Q_Atonement healShots 2, aoeRadius 29 m = 986): the
     # bolts only fly when Q hits an enemy shaper, so to heal the target she
     # must hit HIM; the target must be within 986 of him. No hit, no heal.
-    def help_ally(self, f, ally):
+    def help_q(self, f, ally):
         t = f.t
         if (not self.has("Q", t) or f.gap() > self.range_of("Q")
                 or f.ally_to_jungler() > 29.0 * U):
@@ -840,6 +902,17 @@ class Viyana(GenericKit):
                 ally.hp = min(ally.max_hp, ally.hp + [40, 55, 70, 85, 100][r - 1])
         f.at(sp.get("delay", 0.0), heal)
         return "Q"
+
+    def help_ally(self, f, ally):
+        """Peel: Q's heal bolts first, else E (Leech: its ticks shield the target)."""
+        s = self.help_q(f, ally)
+        if s:
+            return s
+        t = f.t
+        if self.has("E", t) and f.gap() <= self.range_of("E") and self.use("E", f):
+            self.casts.append((round(t, 3), "E for its shield"))
+            return "E"
+        return None
 
 
 Viyana.CC, Viyana.DAMAGE = Viyana.roles("cc"), Viyana.roles("damage")

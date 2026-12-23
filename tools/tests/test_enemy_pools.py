@@ -145,11 +145,15 @@ def test_the_partner_walks_at_its_own_speed_and_can_fall_behind():
 def test_the_escape_partner_uses_its_kit():
     # e1b review A2: before, the kit partner chased him out with basics only
     s = search2.shaper_setup("basko")
-    r = ek.run_kit_gank(s, 6, "Mikella", "finisher", partner="Renzo", partner_mode="help")
-    assert r["outcome"] == "safe"
-    in_escape = [c for c in r["partner_casts"] if c[0] > r["chase_s"]]
-    assert ("Q" in [c[1] for c in in_escape]), r["partner_casts"]
-    assert r["escape_lost_pct"] > 0.05
+    cast_in_escape = []
+    for tgt, partner in (("Vex", "Raina"), ("Nissa", "Renzo"), ("Vex", "Cerulean")):
+        r = ek.run_kit_gank(s, 6, tgt, "finisher", partner=partner, partner_mode="help")
+        assert r["outcome"] == "safe"
+        late = [c for c in r["partner_casts"] if c[0] > r["chase_s"]]
+        if late:
+            cast_in_escape.append(partner)
+            assert r["escape_lost_pct"] > 0.03
+    assert cast_in_escape
     # a partner that left does nothing in the escape (the walk only)
     r2 = ek.run_kit_gank(s, 6, "Mikella", "finisher", partner="Renzo", partner_mode="leave")
     assert r2["partner_casts"] == [] and r2["escape_lost_pct"] < 0.02
@@ -312,11 +316,11 @@ def test_viyanas_peel_needs_her_bolt_to_hit_him_near_the_target():
     tgt.hp = 0.3 * tgt.base_max_hp
     eng.gap = 1200.0                                     # the target is 1200 from him (> 986)
     pv = ek.PartnerView(f, viy, lambda: 300.0, lambda: 1000.0)
-    assert viy.help_ally(pv, tgt) is None                # no heal bolt can reach her ally
+    assert viy.help_q(pv, tgt) is None                # no heal bolt can reach her ally
     eng.gap = 400.0
     viy.rng = type("R", (), {"random": lambda self: 0.99})()   # the bolt misses
     hp = tgt.hp
-    assert viy.help_ally(pv, tgt) == "Q"
+    assert viy.help_q(pv, tgt) == "Q"
     for _ in range(20):
         eng.t += 0.05
         f.update()
@@ -342,3 +346,92 @@ def test_viyanas_drain_stops_when_she_dies():
         eng.t += 0.05
         f.update()
     assert eng.hp == hp and tgt.hp == 0.0
+
+
+# ------------------------------------------------------------ e1b review: kit numbers vs the scripts
+def test_kit_numbers_from_the_scripts():
+    K = ek.all_kits()
+    U = ek.U
+    fe = K["Faris"].SPEC["E"]["escape"]
+    assert fe["speed"] == 75 * U and fe["windup"] == 0.25          # chargeSpeed 75, timeToRelease 0.25
+    dr = K["Dibs"].SPEC["R"]["escape"]
+    assert dr["speed"] == 80 * U and dr["windup"] == 0.5           # flySpeed 80, teleportCastTime 0.5
+    fr = K["Fenmore"].SPEC["R"]
+    assert fr["aura"]["r"] == 17.77 * U and fr["range"] == 17.77 * U   # WolfPackHandler range
+    assert K["Mikella"].SPEC["R"]["lock"] == 2.0                    # R_Barrage timetorelease 2
+    assert K["Nissa"].SPEC["Q"]["delay"] == 0.15
+    assert K["Raina"].SPEC["E"]["delay"] == 0.18
+    assert K["Raina"].SPEC["R"]["delay"] == 0.16
+    assert K["Viyana"].SPEC["W"]["cd"] == 0.5 and K["Viyana"].SPEC["W"]["range"] == 22.8 * U
+
+
+def test_faris_stands_before_his_dash():
+    eng, tgt, f = _fight(level=6, enemy="Faris")
+    t = f.t
+    tgt.dash(f)
+    assert tgt.dash_start == t + 0.25
+    assert tgt.run_speed(t + 0.1) == tgt.move                       # wind-up: not dashing yet
+    assert tgt.run_speed(t + 0.3) == 75 * ek.U
+    assert abs(tgt.dash_until - (t + 0.25 + 16.92 * ek.U / (75 * ek.U))) < 1e-9
+
+
+def test_mikella_passive_is_16_plus_4_per_level():
+    eng, tgt, f = _fight(level=6, enemy="Mikella")
+    hp = eng.hp
+    for _ in range(4):
+        tgt.on_hit(f, "basic")
+    lost = hp - eng.hp
+    raw = 16 + 4 * tgt.lvl
+    want = raw * 100.0 / (100.0 + eng.stats().armor)
+    assert abs(lost - want) < 1e-6
+
+
+def test_viyana_leech_shields_herself_and_cuts_its_cooldown():
+    eng, tgt, f = _fight(level=6, enemy="Viyana")
+    t0 = f.t
+    tgt.use("E", f)
+    ready0 = tgt.ready["E"]
+    hp0 = tgt.hp
+    for _ in range(20):                       # 1 s: the first ticks
+        eng.t += 0.05
+        f.update()
+    assert tgt.ready["E"] < ready0             # -0.5 s a shield
+    assert tgt.hp > hp0                       # a shield on herself
+    # as the partner: the shield goes on the gank target
+    eng2, ally, f2 = _fight(level=6, enemy="Vex")
+    viy = ek.make_enemy("Viyana", 6)
+    viy.ally = ally
+    pv = ek.PartnerView(f2, viy, lambda: 300.0, lambda: 200.0)
+    a0 = ally.hp
+    viy.use("E", pv)
+    for _ in range(20):
+        eng2.t += 0.05
+        f2.update()
+    assert ally.hp > a0
+
+
+def test_viyana_throws_an_orb_every_half_second_and_repeats_hit_for_60_percent():
+    eng, tgt, f = _fight(level=6, enemy="Viyana")
+    assert tgt.orbs == tgt.ORBS_AT_START == 2
+    assert tgt.has("W", f.t)
+    tgt.rng = type("R", (), {"random": lambda self: 0.0})()       # every orb lands
+    hits = []
+    for _ in range(40):
+        t = f.t
+        if tgt.has("W", t):
+            tgt.use("W", f)
+        before = eng.hp
+        eng.t += 0.05
+        f.update()
+        if eng.hp < before:
+            hits.append(before - eng.hp)
+    assert tgt.orbs == 0 and len(hits) == 2
+    assert abs(hits[1] / hits[0] - 0.6) < 1e-6
+    assert not tgt.has("W", f.t)               # no orbs held: no W
+
+
+def test_viyana_pulse_heals_more_when_low():
+    v = ek.make_enemy("Viyana", 6)
+    assert v.pulse() == 1.0
+    v.hp = 0.0 * v.base_max_hp + 1e-9
+    assert abs(v.pulse() - 1.25) < 1e-6

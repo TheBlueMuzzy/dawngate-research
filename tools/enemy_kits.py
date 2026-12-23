@@ -459,6 +459,7 @@ class KitEnemy(sim.Enemy):
         self.lock_until = -1.0           # casting or swinging: not running
         self.dash_used_at = None
         self.dash_until, self.dash_speed = -1.0, 0.0
+        self.dash_start = -1.0           # e1b review: a dash with a wind-up moves from here (Faris E, Dibs R)
         self.sprint_pct, self.sprint_until = 0.0, -1.0
         self.casts = []                  # (t, slot)
         self.dealt = 0.0                 # bookkeeping: damage it dealt to our jungler
@@ -506,7 +507,7 @@ class KitEnemy(sim.Enemy):
 
     def run_speed(self, t):
         """Running speed now (the chase moves it), before the jungler's slows."""
-        if self.dash_until > t:
+        if self.dash_until > t and t >= self.dash_start:
             return self.dash_speed
         sp = self.move
         if self.sprint_until > t:
@@ -1243,7 +1244,7 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
         # the target runs: not while stunned, rooted, casting or swinging; a
         # dash ignores slows
         if t - start >= reaction and tgt.stunned_until <= t and not tgt.rooted(t) and tgt.hp > 0:
-            if tgt.dash_until > t:
+            if tgt.dash_until > t and t >= tgt.dash_start:
                 speed = tgt.dash_speed
             elif t >= tgt.lock_until:
                 chained = eng.w_until >= t and tgt in eng.w_links
