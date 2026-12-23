@@ -175,6 +175,12 @@ Review fixes: e01168e (seen gank called off) · f2e8e4d (partner speed) · 7f5b0
 - No credit yet for: the target's dash or summoner spell burnt, the target pushed out of lane (lost farm and XP), our own laners joining in, or his Health coming back on the walk out. Step e2 adds those.
 - So a slightly negative value means "the trade of Health for damage was even or a little worse", not "ganks don't pay".
 
+### Viyana's E shield on herself: SETTLED from the code (2026-12-22, main chat)
+- Script `modifier_BloodMage_E_DoT` tick (.scratch/dg_scripts/dis/modifier_BloodMage_E_DoT.txt ~lines 284-310): `GetObjectsInRadius(enemy's position, shieldingRadius 16.16 m, sort none, AllyPlayers, Viyana's team, kObjIDNone, self = the ENEMY carrying the DoT, ...)`, sorted by `compareHealth`, first one only.
+- The fan server's query layout (ods repo gms/engine/game.h:866-876, dgsim_bots_api.lua:107) names that argument `self` = the asking object, used for the Self bit and "allied". Here `self` is the enemy, so Viyana counts as an allied player and can be picked.
+- So: each tick shields the lowest-Health allied shaper within 16.16 m of the drained enemy, Viyana included. If she is farther than 16.16 m from the enemy (her E reaches 16.92 m), she can't shield herself.
+- The sim's reading (b48bcf5) stands; check the 16.16 m condition is in the code in step e2's review.
+
 ## UNSURE
 - Ward chance, accuracy, partner mode chances: reasoned guesses, no data (whys in the file). The ward chance is now the biggest single lever: it sets how many ganks are called off.
 - A seen gank is always called off (the lead's rule). A jungler who goes in anyway (Viridian's R reaches a backing-off laner) is not modelled.
