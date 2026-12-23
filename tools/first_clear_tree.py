@@ -68,6 +68,8 @@ TREE = {
     "team_parasite_vim": True,   # count the teammates' Parasite Vim (4 of the 5 shares): a gank's value counts the team too
     "steal_enemy_gain": 1.0,     # a stolen camp: his loss + the enemy's gain at the same price (a gank counts the target's loss too)
     "max_depth": 24,
+    "parasite": True,            # the Parasite is a choice (False: the "no solo Parasite at 5:00" reading, every cell reported both ways)
+    "parasite_safe_margin": 0.05,  # Health share he must keep ABOVE the 25% "safe" line (knob parasite_safe_hp_share) for the tree to take the Parasite: the tree picks the one back time + items out of ~10 that clears the line (a selection, like the horizon), and one item swap at the first back moves his Health left by 7 points (Freia Time -> Clarity: 24% -> 31%; Petrus Power -> Might: dies -> 25.4%); 5 points is about half of that, so a take kept by less is noise (e2b review doubt 1)
 }
 
 ACTION_WORDS = {"next": "keep clearing his route", "pigs": "take his Money Pigs", "gank": "gank",
@@ -468,17 +470,22 @@ def second_loop_to(n, end_s):
         _record_camp(n, p, t_from, t0, vim0, xp0, "loop")
 
 
+PARASITE_TRIES = []      # (time, Health left, won) of every Parasite take tried (main process; search() resets it)
+
+
 def do_parasite(n, from_fountain=False):
     """A solo Parasite take from where he is (parasite.parasite_take). Only
-    when it is 'safe' (wins with >= parasite_safe_hp_share Health)."""
+    when it is 'safe' (wins with >= parasite_safe_hp_share Health) with
+    TREE's parasite_safe_margin on top, and TREE["parasite"] is on."""
     import parasite
-    if n.parasite_done or n.pos not in parasite.WALK_M:
+    if not TREE["parasite"] or n.parasite_done or n.pos not in parasite.WALK_M:
         return False
     e = n.eng
     if e.t + parasite.WALK_M[n.pos] * 34.0 / e.stats().move < 300.0 - TREE["wait_max_s"]:
         return False
     r = parasite.parasite_take(engine=e, from_place=n.pos)
-    if not r["safe"]:
+    PARASITE_TRIES.append((e.t, float(r["hp_share"]), bool(r["won"]), bool(r["safe"])))
+    if not r["safe"] or r["hp_share"] < KNOBS["parasite_safe_hp_share"] + TREE["parasite_safe_margin"]:
         return False
     t_from = e.t
     n.eng = r["engine"]
@@ -961,6 +968,7 @@ def search(sh, preset, pool, invaded=None, beam=None, parallel_ok=True, disk=Tru
     result is at least as good as each seed that is possible here (a beam
     can drop the best path early; seeds make the cells consistent)."""
     beam = beam or TREE["beam"]
+    del PARASITE_TRIES[:]
     ctx = make_ctx(sh, preset, pool, invaded, disk)
     if score_fn is not None:
         ctx["score_fn"] = score_fn
@@ -1009,7 +1017,7 @@ def search(sh, preset, pool, invaded=None, beam=None, parallel_ok=True, disk=Tru
         if log:
             log(f"    depth {depth}: {len(kids)} children, best {best.value:.0f}")
     _best_desc(root)
-    return {"root": root, "best": best, "ctx": ctx, "n_eval": n_eval}
+    return {"root": root, "best": best, "ctx": ctx, "n_eval": n_eval, "parasite_tries": list(PARASITE_TRIES)}
 
 
 def replay(sh, preset, pool, acts, invaded=None, horizon=None):
@@ -1145,9 +1153,15 @@ def horizon_gains(sh, preset, pool, acts, invaded=None):
 
 def summarize(res):
     best, root = res["best"], res["root"]
+    won = [hp for _, hp, w, _s in res.get("parasite_tries", []) if w]
     return {"value": best.value, "fixed": root.value, "gain": best.value - root.value,
             "actions": best.actions, "decisions": decision_list(best), "key": key_decisions(best),
-            "detail": _clean(best.detail), "fixed_detail": _clean(root.detail), "n_eval": res["n_eval"]}
+            "detail": _clean(best.detail), "fixed_detail": _clean(root.detail), "n_eval": res["n_eval"],
+            "parasite_best_hp": max(won) if won else None}
+
+
+def uses_parasite(acts):
+    return any("parasite" in a for a in acts or [])
 
 
 def _clean(d):
@@ -1166,8 +1180,52 @@ def seeds_from(rows, sh):
     return out
 
 
-def run_combo(sh, preset, pool, beam=None, log=None, seeds=None):
-    """Both branches (invaded at the start or not) and their expected value."""
+def run_combo(sh, preset, pool, beam=None, log=None, seeds=None, readings=True):
+    """Both branches (invaded at the start or not) and their expected value.
+    readings: also the cell without the Parasite branch ("no_parasite") and
+    with it at the plain 25% line ("parasite_at_25", margin 0), each run only
+    when it can differ; plus the margin at which the Parasite flips."""
+    out = _run_both(sh, preset, pool, beam, log, seeds)
+    if not readings:
+        return out
+    t0 = time.time()
+    brs = [out[br] for br in ("normal", "invaded") if br in out]
+    uses = any(uses_parasite(b["actions"]) for b in brs)
+    hps = [b["parasite_best_hp"] for b in brs if b["parasite_best_hp"] is not None]
+    line = KNOBS["parasite_safe_hp_share"]
+    margin = TREE["parasite_safe_margin"]
+    # the Parasite is allowed for every margin below this (his best Health left after a won take, minus 25%)
+    out["parasite_flip_margin"] = max(hps) - line if hps else None
+    if uses:
+        old = TREE["parasite"]
+        TREE["parasite"] = False
+        try:
+            out["no_parasite"] = _reading(_run_both(sh, preset, pool, beam, None, seeds))
+        finally:
+            TREE["parasite"] = old
+    else:
+        out["no_parasite"] = dict(_reading(out), same=True)
+    if margin > 0 and hps and line <= max(hps) < line + margin:
+        old = TREE["parasite_safe_margin"]
+        TREE["parasite_safe_margin"] = 0.0
+        try:
+            out["parasite_at_25"] = _reading(_run_both(sh, preset, pool, beam, None, seeds))
+        finally:
+            TREE["parasite_safe_margin"] = old
+    else:
+        out["parasite_at_25"] = dict(_reading(out), same=True)
+    out["seconds"] += time.time() - t0
+    return out
+
+
+def _reading(o):
+    """The short form of one reading of a cell."""
+    return {"ev": o["ev"], "ev_fixed": o["ev_fixed"], "gain": o["gain"], "gain_at": o["gain_at"],
+            "actions": o["normal"]["actions"], "decisions": o["normal"]["decisions"],
+            "invaded_actions": o["invaded"]["actions"] if "invaded" in o else None, "same": False}
+
+
+def _run_both(sh, preset, pool, beam=None, log=None, seeds=None):
     mv = map_values(preset)
     p_inv = mv["invade_chance"]
     out = {"jungler": sh, "preset": preset, "pool": pool, "p_invade": p_inv}
@@ -1200,6 +1258,19 @@ def run_combo(sh, preset, pool, beam=None, log=None, seeds=None):
 def print_combo(o):
     print(f"\n## {o['jungler']} | {o['preset']} | {o['pool']}: {o['ev']:.0f} Vim vs fixed route {o['ev_fixed']:.0f} "
           f"(+{o['gain']:.0f}); invaded at the start {o['p_invade']:.0%}")
+    ga = o.get("gain_at") or {}
+    if ga:
+        print("  gain at " + ", ".join(f"{mmss(float(h))} {g:+.0f}" if g is not None else f"{mmss(float(h))} -"
+                                       for h, g in ga.items()) + " (pro-rated)")
+    for name, what in (("no_parasite", "without the Parasite"), ("parasite_at_25", "Parasite at the plain 25% line")):
+        rd = o.get(name)
+        if rd is not None:
+            acts = [a for a in rd["actions"] if a != "next"]
+            txt = "same" if rd["same"] else "%.0f (%+.0f) %s" % (rd["ev"], rd["gain"], acts)
+            print(f"  {what}: {txt}")
+    if o.get("parasite_flip_margin") is not None:
+        print(f"  Parasite: best Health left after a won take {o['parasite_flip_margin'] + KNOBS['parasite_safe_hp_share']:.1%}"
+              f" (allowed for a margin under {o['parasite_flip_margin']:+.3f}; knob {TREE['parasite_safe_margin']:.2f})")
     for br in ("normal", "invaded"):
         if br not in o:
             continue

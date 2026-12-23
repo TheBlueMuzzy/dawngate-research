@@ -352,3 +352,27 @@ def test_a_steal_counts_at_most_one_respawn_before_his_take(monkeypatch):
     ev2 = _camp_event("fish-s", spawn + 60.0, spawn + 70.0)
     _, by2 = ft.steals([ev2], spawn + 80.0, "human", _mv(), dt=1.0)
     assert by2["fish-s"] == pytest.approx((1 - math.exp(-lam * 60.0 / 60.0)) * value, rel=0.02)
+
+
+def _parasite_node(monkeypatch, hp, won=True, safe=None):
+    n = ft.new_root(search2.shaper_setup("petrus"), "petrus")
+    n.eng.t = 290.0
+    safe = (won and hp >= KNOBS["parasite_safe_hp_share"]) if safe is None else safe
+    fake = {"won": won, "safe": safe, "hp_share": hp, "engine": n.eng, "start_t": 300.0, "fight_s": 20.0,
+            "vim": 158.0, "xp": 300.0, "team_vim": 750.0}
+    monkeypatch.setattr(parasite, "parasite_take", lambda **kw: dict(fake))
+    return n
+
+
+def test_the_parasite_needs_its_safe_margin(monkeypatch):
+    m = ft.TREE["parasite_safe_margin"]
+    assert m > 0
+    line = KNOBS["parasite_safe_hp_share"]
+    assert ft.do_parasite(_parasite_node(monkeypatch, line + m / 2)) is False      # 'safe', but inside the margin
+    assert ft.do_parasite(_parasite_node(monkeypatch, line + m + 0.01)) is True
+    # won but not 'safe' (parasite.py's own rule) is refused whatever its Health
+    assert ft.do_parasite(_parasite_node(monkeypatch, 0.9, won=True, safe=False)) is False
+    monkeypatch.setitem(ft.TREE, "parasite_safe_margin", 0.0)
+    assert ft.do_parasite(_parasite_node(monkeypatch, line + 0.004)) is True       # Petrus's 25.4% at the plain line
+    monkeypatch.setitem(ft.TREE, "parasite", False)
+    assert ft.do_parasite(_parasite_node(monkeypatch, 0.9)) is False               # the no-Parasite reading
