@@ -170,6 +170,11 @@ Review fixes: e01168e (seen gank called off) · f2e8e4d (partner speed) · 7f5b0
 - Positive cells: human 4 → 32 of 36, passive 7 → 36, aggressive 10 → 22, e1 5 → 8.
 - Step e1's own results (no preset, no partner, and every old path) are byte-identical: the review's dump, 781,163 bytes, old = new.
 
+### What the gank value does and doesn't count
+- `gank_value` is a narrow score: damage dealt to the target, +0.5 for a kill, minus his Health lost, minus a cost if he dies.
+- No credit yet for: the target's dash or summoner spell burnt, the target pushed out of lane (lost farm and XP), our own laners joining in, or his Health coming back on the walk out. Step e2 adds those.
+- So a slightly negative value means "the trade of Health for damage was even or a little worse", not "ganks don't pay".
+
 ## UNSURE
 - Ward chance, accuracy, partner mode chances: reasoned guesses, no data (whys in the file). The ward chance is now the biggest single lever: it sets how many ganks are called off.
 - A seen gank is always called off (the lead's rule). A jungler who goes in anyway (Viridian's R reaches a backing-off laner) is not modelled.
