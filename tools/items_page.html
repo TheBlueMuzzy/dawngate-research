@@ -1,0 +1,405 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.dg{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.dg-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.dg-sub{margin:var(--cds-gap-xs) 0 0;max-width:70ch}
+.dg-muted{color:var(--color-fg-muted)}
+.dg-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.dg-controls label{display:flex;flex-direction:column;gap:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dg-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.dg-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.dg-card p{margin:0 0 var(--cds-gap-sm)}
+.dg-chart{position:relative;min-height:400px}
+.dg-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.dg-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm);font-size:var(--cds-font-size-caption);width:300px;max-width:calc(100% - 8px);z-index:2}
+.dg-tip b{display:block}
+.dg-tiphead{display:flex;gap:var(--cds-gap-sm);align-items:center;margin-bottom:var(--cds-gap-xs)}
+#table-card{position:relative}
+.dg-tipbox{position:absolute;inset:0;pointer-events:none}
+.dg-table td .dg-ic{cursor:help}
+.st-power{color:color-mix(in srgb,#55fe55 55%,var(--color-fg))}.st-haste{color:color-mix(in srgb,#7070ff 75%,var(--color-fg))}
+.st-health{color:color-mix(in srgb,#fe2929 80%,var(--color-fg))}.st-regen{color:color-mix(in srgb,#fe5561 75%,var(--color-fg))}
+.st-armor{color:color-mix(in srgb,#fe8800 75%,var(--color-fg))}.st-mr{color:color-mix(in srgb,#c08bff 70%,var(--color-fg))}
+.st-lifedrain{color:color-mix(in srgb,#f7df54 50%,var(--color-fg))}.st-move{color:color-mix(in srgb,#55d8fe 55%,var(--color-fg))}
+.st-mastery{color:color-mix(in srgb,#befed3 40%,var(--color-fg))}.st-pen{font-weight:var(--cds-font-weight-medium)}
+.dg-tip hr{border:0;border-top:1px solid var(--cds-border);margin:var(--cds-gap-sm) 0}
+.dg-tip ul{margin:var(--cds-gap-xs) 0 0;padding-left:1em;white-space:normal}
+.dg-ic{display:inline-block;flex:none;width:32px;height:32px;border-radius:4px;background-image:url(/_blob/347a2621b6676c6f9124c205e83105b1);background-size:320px 288px;vertical-align:middle;margin-right:6px}
+.dg-ic.big{width:48px;height:48px;background-size:480px 432px;margin:0}
+.dg-table td.dg-does{white-space:normal;min-width:280px;max-width:420px}
+.dg-hi{background:color-mix(in srgb,var(--color-fg) 6%,transparent)}
+.dg-bad{color:var(--color-bad)}
+.dg-legend{display:flex;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.dg-sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.dg-tablewrap{overflow-x:auto;max-height:640px;overflow-y:auto}
+.dg-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.dg-table th,.dg-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:left;white-space:nowrap}
+.dg-table th{position:sticky;top:0;background:var(--color-panel)}
+.dg-table .n{text-align:right}
+.dg-table th button{all:unset;cursor:pointer}
+.dg-table th button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.dg-good{color:var(--color-ok)}
+.dg-notes summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.dg-notes ul{margin:var(--cds-gap-sm) 0 0;padding-left:1.2em}
+.dg-notes li{margin-bottom:var(--cds-gap-xs)}
+</style>
+
+<div class="dg">
+  <header id="top">
+    <h1 class="dg-title">Dawngate items: what the Vim buys</h1>
+    <p class="dg-sub"><b data-draw="n100" data-source="summary" data-field="at_price" data-row="0" class="dash-skeleton">—</b> of the <b data-draw="nshown" data-source="summary" data-field="shown" data-row="0" class="dash-skeleton">—</b> items shown are worth exactly their price in plain stats. The one that puts the most Vim into its special effect is <b data-draw="topname" data-source="summary" data-field="top_name" data-row="0" class="dash-skeleton">—</b> (<b data-draw="topvim" data-source="summary" data-field="top_vim" data-row="0" class="dash-skeleton">—</b> Vim).</p>
+    <p class="dg-sub dg-muted">Efficiency = what the item's stats would cost bought as plain stats ÷ its price. 100% = pure stats. Below 100% = the rest of the price pays for its passive or aura, so low isn't bad: it means the effect carries the item. Prices from the game files, patch 37.1.</p>
+  </header>
+
+  <section class="dg-controls" id="filters" aria-label="Filters">
+    <label>Tier
+      <select class="dash-select" data-param="tier" aria-label="Tier">
+        <option value="">All tiers</option><option>Basic</option><option>Advanced</option><option>Legendary</option>
+      </select>
+    </label>
+    <label>Builds from (basic item)
+      <select class="dash-select" data-param="root" aria-label="Builds from">
+        <option value="">Any root</option><option>Life</option><option>Resilience</option><option>Will</option><option>Power</option><option>Time</option><option>Hunger</option>
+      </select>
+    </label>
+    <label>Item type (by its stats)
+      <select class="dash-select" data-param="profile" aria-label="Item type">
+        <option value="">All types</option><option>Damage</option><option>Bruiser</option><option>Tank</option><option>Haste / caster</option><option>Support (aura)</option><option>Mixed</option>
+      </select>
+    </label>
+    <label>Game recommends it for
+      <select class="dash-select" data-param="lean" aria-label="Game recommends it for">
+        <option value="">Anyone</option><option>Mage</option><option>Carry (ADC)</option><option>Bruiser</option><option>Tank</option><option>Assassin</option><option>Support</option>
+      </select>
+    </label>
+    <label>Shop tag
+      <select class="dash-select" data-param="tag" aria-label="Shop tag">
+        <option value="">Any tag</option><option>Power</option><option>Haste</option><option>Mastery</option><option>DefensePenetration</option><option>LifeDrain</option><option>MovementSpeedPercentIncrease</option><option>MaxHealth</option><option>PhysicalDamageReduction</option><option>MagicalDamageReduction</option><option>DisableReduction</option><option>Aura</option><option>DebuffingEffect</option>
+      </select>
+    </label>
+    <label>Judge for a shaper (sim)
+      <select class="dash-select" data-param="shaper" aria-label="Judge for a shaper">
+        <option value="">Plain stats (no shaper)</option><option value="basko">Basko</option><option value="petrus">Petrus</option><option value="salous">Salous</option><option value="freia">Freia</option>
+      </select>
+    </label>
+    <label>Armor worth (Vim per point): <span data-draw="armorv">—</span>
+      <input type="range" min="10" max="22" step="0.5" value="15" data-param="armor_rate" aria-label="Armor Vim per point">
+    </label>
+    <label>Magic Resist worth (Vim per point): <span data-draw="mrv">—</span>
+      <input type="range" min="8" max="17" step="0.5" value="10" data-param="mr_rate" aria-label="Magic Resist Vim per point">
+    </label>
+  </section>
+
+  <section class="dg-card" id="chart-card" data-embeddable>
+    <h2>Efficiency against price</h2>
+    <p class="dg-muted">Each dot is an item. The line is 100%. Point at a dot for its icon, stats and what it does. With a shaper picked, the height is what the item is worth to him (stats and passive, in his fights) ÷ its price, and only the 59 legendaries have that.</p>
+    <div class="dg-legend" aria-hidden="true">
+      <span><i class="dg-sw" data-tier-sw="0"></i>Basic</span>
+      <span><i class="dg-sw" data-tier-sw="1"></i>Advanced</span>
+      <span><i class="dg-sw" data-tier-sw="2"></i>Legendary</span>
+    </div>
+    <div class="dg-chart dash-skeleton" data-draw="chart" data-source="items efficiency"></div>
+  </section>
+
+  <section class="dg-card" id="table-card" data-embeddable>
+    <h2>Every item</h2>
+    <p class="dg-muted">Click a column name to sort.</p>
+    <div class="dg-tablewrap">
+      <table class="dg-table" data-source="items" data-row-key="name">
+        <thead><tr>
+          <th data-field="name"><button data-sort="name">Item</button></th>
+          <th data-field="tier"><button data-sort="tier">Tier</button></th>
+          <th class="n" data-field="price"><button data-sort="price">Price</button></th>
+          <th class="n" data-source="efficiency" data-field="stat_value"><button data-sort="stat_value">Stats worth</button></th>
+          <th class="n" data-source="efficiency" data-field="efficiency_pct"><button data-sort="efficiency_pct">Efficiency</button></th>
+          <th class="n" data-source="efficiency" data-field="passive_vim"><button data-sort="passive_vim">Paid for passive</button></th>
+          <th data-field="value_basko" class="n" data-col="basko"><button data-sort="value_basko">Worth to Basko</button></th>
+          <th data-field="value_petrus" class="n" data-col="petrus"><button data-sort="value_petrus">Worth to Petrus</button></th>
+          <th data-field="value_salous" class="n" data-col="salous"><button data-sort="value_salous">Worth to Salous</button></th>
+          <th data-field="value_freia" class="n" data-col="freia"><button data-sort="value_freia">Worth to Freia</button></th>
+          <th data-field="effects"><button data-sort="passives">What it does</button></th>
+          <th data-field="profile"><button data-sort="profile">Type</button></th>
+          <th data-field="roots"><button data-sort="roots">Builds from</button></th>
+          <th data-field="leans"><button data-sort="leans">Game recommends for</button></th>
+          <th data-field="shop_tags"><button data-sort="shop_tags">Shop tags</button></th>
+        </tr></thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+    <div class="dg-tipbox" data-draw="tabletip"></div>
+  </section>
+
+  <details class="dg-notes" id="notes">
+    <summary>How the numbers are worked out</summary>
+    <ul>
+      <li><b>Vim per stat point</b> (worked out from the items' own prices, notes/sim2/items_economy.md): Power 30, Haste 30, Mastery 60, Penetration 40, Move speed 60 per 1%, Lifedrain 45 per 1%, Health 2, Health regen 18. These come out exact on the items that are pure stats.</li>
+      <li><b>Armor and Magic Resist are the unsure ones.</b> The items only pin them to a range: Armor 15–21.6, Magic Resist 10–17. The sliders move them inside that range. 15 and 10 are the highest round values that leave no item with a negative passive.</li>
+      <li><b>Why defense feels like it falls off:</b> damage taken = damage × 100 ÷ (100 + Armor). The first 100 Armor halves physical damage, and the next 100 only takes it from half to a third. But every point still adds the same 1% of your max Health as effective Health against that damage type, so Armor isn't really worth less as you stack it. It's worth more the more Health you have.</li>
+      <li><b>Item type</b> is a rule of mine, not the game's: where the item's stat Vim goes. 60%+ damage stats = Damage, 60%+ defense stats = Tank, 25%+ of each = Bruiser, 40%+ Haste or move speed = Haste / caster, and an aura = Support. Power is one stat for every kind of damage in Dawngate, so stats can't tell a mage item from a carry's.</li>
+      <li><b>Game recommends for</b> comes from the game's own recommended lists and the shapers' class tags. Only 22 of 88 items have enough of those to lean anywhere; the rest show "-".</li>
+      <li><b>Worth to a shaper</b> (the sim's item values, results/vim_values.md): what the item's stats and passive do in his duels and ganks at 9:00, 15:00 and 25:00, turned into Vim, ÷ its price. Above 110% = a bargain for him, below 90% = overpriced for him. The tooltip also gives the passive alone: what it does for him ÷ what it costs.</li>
+      <li><b>Careful with these:</b> they come from 2026-12-22, before the enemy kits and the first-clear tree were added. Only Basko, Petrus, Salous and Freia have them (Desecrator and Viridian come with the basic builds). Items whose bonus grows over time (Prosperity, Strife) look poor here because they're judged as if bought late.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+window.dgSort = { key: 'efficiency_pct', dir: -1 };
+window.dgIcon = function (i, big) {
+  const c = big ? 48 : 32, s = document.createElement('i');
+  s.className = 'dg-ic' + (big ? ' big' : '');
+  s.setAttribute('aria-hidden', 'true');
+  s.style.backgroundPosition = `${-(i % 10) * c}px ${-Math.floor(i / 10) * c}px`;
+  return s;
+};
+window.dgPct = (v) => (v === null || v === undefined ? '-' : Math.round(v * 100) + '%');
+window.dgName = { basko: 'Basko', petrus: 'Petrus', salous: 'Salous', freia: 'Freia' };
+// The game's stat colors (as on the guide site): each stat name, with the number before it, gets its color.
+window.dgStatClass = [
+  ['Health Regen per 5 Seconds', 'regen'], ['Health Regen', 'regen'], ['Health regeneration', 'regen'],
+  ['Magic Resistance', 'mr'], ['Magic Resist', 'mr'], ['Movement Speed (%)', 'move'], ['Movement Speed', 'move'],
+  ['Move speed', 'move'], ['Lifedrain (%)', 'lifedrain'], ['Lifedrain', 'lifedrain'], ['Defense Penetration', 'pen'],
+  ['Penetration', 'pen'], ['Power', 'power'], ['Haste', 'haste'], ['Health', 'health'], ['Armor', 'armor'], ['Mastery', 'mastery'],
+];
+window.dgColor = function (parent, text) {
+  const names = window.dgStatClass.map(([n]) => n.replace(/[()%]/g, (c) => '\\' + c)).join('|');
+  const re = new RegExp(`([+-]?\\d+(?:\\.\\d+)?%?\\s)?(${names})`, 'g');
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+    const span = document.createElement('span');
+    span.className = 'st-' + window.dgStatClass.find(([n]) => n === m[2])[1];
+    span.textContent = m[0];
+    parent.appendChild(span);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+};
+window.dgFillTip = function (tip, d, sh) {
+  tip.replaceChildren();
+  const head = document.createElement('div'); head.className = 'dg-tiphead';
+  head.appendChild(window.dgIcon(d.icon_i, true));
+  const hb = document.createElement('div');
+  const b = document.createElement('b'); b.textContent = d.name; hb.appendChild(b);
+  const hs = document.createElement('div'); hs.textContent = `${d.tier} \u00b7 ${d3.format(',')(d.price)} Vim \u00b7 ${d.profile}`; hb.appendChild(hs);
+  head.appendChild(hb); tip.appendChild(head);
+  const lines = [`Efficiency ${d.efficiency_pct}% \u00b7 ${d3.format(',')(d.passive_vim)} Vim paid for the passive`];
+  if (sh && d['value_' + sh] !== null) lines.push(`Worth to ${window.dgName[sh]}: ${window.dgPct(d['value_' + sh])} of its price (passive alone ${window.dgPct(d['worth_' + sh])})`);
+  lines.forEach((t) => { const s = document.createElement('div'); s.textContent = t; tip.appendChild(s); });
+  tip.appendChild(document.createElement('hr'));
+  const st = document.createElement('div'); window.dgColor(st, d.stats_text); tip.appendChild(st);
+  if (d.effects !== '-') {
+    const ul = document.createElement('ul');
+    d.effects.split(' | ').forEach((t) => { const li = document.createElement('li'); window.dgColor(li, t); ul.appendChild(li); });
+    tip.appendChild(ul);
+  }
+  tip.hidden = false;
+};
+window.dgPlace = function (tip, ev, box_el) {
+  const box = box_el.getBoundingClientRect();
+  let px = ev.clientX - box.left + 12, py = ev.clientY - box.top + 12;
+  if (px + 300 > box.width) px = Math.max(0, px - 324);
+  if (py + tip.offsetHeight > box.height) py = Math.max(0, py - tip.offsetHeight - 24);
+  tip.style.left = px + 'px'; tip.style.top = py + 'px';
+};
+window.dgFilter = function (rows) {
+  const p = dash.params();
+  return rows.filter((r) =>
+    (!p.tier || r.tier === p.tier) &&
+    (!p.root || String(r.roots).split(' + ').includes(p.root)) &&
+    (!p.profile || r.profile === p.profile) &&
+    (!p.lean || String(r.leans).split(', ').includes(p.lean)) &&
+    (!p.tag || String(r.shop_tags).split(', ').includes(p.tag)));
+};
+
+dash.calc('efficiency', {
+  inputs: ['items'],
+  title: 'Stats worth, efficiency and what is paid for the passive',
+  description: 'Each item\u2019s stats priced in Vim per point (Armor and Magic Resist from the sliders), divided by its price.',
+  fn: (items) => {
+    const p = dash.params();
+    const ar = Number(p.armor_rate ?? 15), mr = Number(p.mr_rate ?? 10);
+    return items.map((r) => {
+      const v = r.power * 30 + r.haste * 30 + r.mastery * 60 + r.pen * 40 + r.move_pct * 60 +
+        r.lifedrain_pct * 45 + r.health * 2 + r.regen * 18 + r.armor * ar + r.mr * mr;
+      return { name: r.name, stat_value: Math.round(v), efficiency: v / r.price,
+        efficiency_pct: Math.round((v / r.price) * 100), passive_vim: Math.round(r.price - v) };
+    });
+  },
+});
+
+dash.calc('summary', {
+  inputs: ['items', 'efficiency'],
+  title: 'Items shown, items at their stat price, biggest passive',
+  description: 'Over the items the filters show: how many have 95\u2013105% efficiency, and which pays the most Vim for its passive.',
+  fn: (items, efficiency) => {
+    const E = new Map(efficiency.map((e) => [e.name, e]));
+    const shown = window.dgFilter(items).map((r) => E.get(r.name)).filter(Boolean);
+    const top = shown.reduce((a, b) => (!a || b.passive_vim > a.passive_vim ? b : a), null);
+    return [{ shown: shown.length, at_price: shown.filter((e) => e.efficiency_pct >= 95 && e.efficiency_pct <= 105).length,
+      top_name: top ? top.name : '-', top_vim: top ? top.passive_vim : 0 }];
+  },
+});
+
+document.querySelectorAll('[data-param]').forEach((el) => {
+  const ev = el.tagName === 'INPUT' ? 'input' : 'change';
+  el.addEventListener(ev, () => {
+    const v = el.value;
+    dash.setParams({ [el.dataset.param]: v === '' ? null : (el.tagName === 'INPUT' ? Number(v) : v) });
+  });
+});
+
+document.querySelectorAll('[data-sort]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const k = b.dataset.sort;
+    window.dgSort = { key: k, dir: window.dgSort.key === k ? -window.dgSort.dir : (['name', 'tier', 'passives', 'profile', 'roots', 'leans', 'shop_tags'].includes(k) ? 1 : -1) };
+    document.querySelectorAll('[data-sort]').forEach((o) => o.closest('th') && o.closest('th').setAttribute('aria-sort', o === b ? (window.dgSort.dir > 0 ? 'ascending' : 'descending') : 'none'));
+    dash.draw('table');
+  });
+});
+
+dash.onData(() => {
+  const p = dash.params();
+  document.querySelectorAll('[data-param]').forEach((el) => {
+    if (document.activeElement === el) return;
+    const v = p[el.dataset.param];
+    if (v !== undefined && v !== null) el.value = String(v);
+    else if (el.tagName === 'SELECT') el.value = '';
+  });
+  document.querySelectorAll('th[data-col]').forEach((th) => th.classList.toggle('dg-hi', th.dataset.col === (p.shaper || '')));
+  document.querySelectorAll('[data-tier-sw]').forEach((s) => { s.style.background = dash.colors[Number(s.dataset.tierSw)]; });
+});
+
+function dgSummary(name, field, fmt) {
+  dash.draw(name, (el) => {
+    const s = dash.data('summary');
+    if (s.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    el.textContent = s.status === 'ok' && s.data[0] ? fmt(s.data[0][field]) : '—';
+  });
+}
+dgSummary('n100', 'at_price', (v) => String(v));
+dgSummary('nshown', 'shown', (v) => String(v));
+dgSummary('topname', 'top_name', (v) => String(v));
+dgSummary('topvim', 'top_vim', (v) => d3.format(',')(v));
+
+dash.draw('armorv', (el) => { el.textContent = String(dash.params().armor_rate ?? 15); });
+dash.draw('mrv', (el) => { el.textContent = String(dash.params().mr_rate ?? 10); });
+</script>
+
+<script>
+dash.draw('chart', (el) => {
+  const it = dash.data('items'), ef = dash.data('efficiency');
+  if (it.status === 'loading' || ef.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  el.replaceChildren();
+  if (it.status !== 'ok' || ef.status !== 'ok') {
+    el.textContent = it.status === 'error' ? 'The item list didn\u2019t load.' : '—';
+    return;
+  }
+  const E = new Map(ef.data.map((e) => [e.name, e]));
+  const all = it.data.map((r) => Object.assign({}, r, E.get(r.name)));
+  const shown = new Set(window.dgFilter(it.data).map((r) => r.name));
+  const tiers = ['Basic', 'Advanced', 'Legendary'];
+  const sh = dash.params().shaper || '';
+  const yv = (d) => (sh ? d['value_' + sh] : d.efficiency);
+  const W = Math.max(280, el.clientWidth), H = 400, m = { t: 14, r: 18, b: 44, l: 52 };
+  const x = d3.scaleLinear().domain([0, d3.max(all, (d) => d.price) * 1.04]).nice().range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([Math.min(0, d3.min(all, (d) => yv(d) ?? 0)), Math.max(1.15, d3.max(all, (d) => yv(d) ?? 0) * 1.05)]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Scatter chart: each item\u2019s efficiency (stats worth divided by price) against its price in Vim. A line marks 100%.');
+  const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 110))).tickFormat(d3.format(',')));
+  const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(d3.format('.0%')));
+  [xa, ya].forEach((a) => { a.selectAll('path,line').style('stroke', 'var(--cds-chart-axis)'); });
+  svg.append('g').selectAll('line').data(y.ticks(6)).join('line')
+    .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(1)).attr('y2', y(1))
+    .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3').style('stroke-width', 1.5);
+  svg.append('text').attr('x', W - m.r).attr('y', y(1) - 6).attr('text-anchor', 'end').text(sh ? `100% = worth its price to ${window.dgName[sh]}` : '100% = pure stats');
+  svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 8).attr('text-anchor', 'middle').text('Price (Vim)');
+  svg.append('text').attr('transform', `translate(14,${(m.t + H - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(sh ? `Worth to ${window.dgName[sh]} \u00f7 price` : 'Efficiency');
+  const tip = document.createElement('div');
+  tip.className = 'dg-tip'; tip.hidden = true; el.appendChild(tip);
+  function show(ev, d) {
+    window.dgFillTip(tip, d, sh);
+    window.dgPlace(tip, ev, el);
+  }
+  svg.append('g').selectAll('circle').data(all.filter((d) => yv(d) !== null && yv(d) !== undefined).sort((a, b) => shown.has(a.name) - shown.has(b.name))).join('circle')
+    .attr('cx', (d) => x(d.price)).attr('cy', (d) => y(yv(d))).attr('r', (d) => (shown.has(d.name) ? 6 : 3))
+    .style('fill', (d) => dash.colors[tiers.indexOf(d.tier)])
+    .style('opacity', (d) => (shown.has(d.name) ? 0.9 : 0.12))
+    .style('stroke', 'var(--color-bg)').style('stroke-width', 1)
+    .on('pointerenter pointermove', (ev, d) => show(ev, d))
+    .on('pointerleave', () => { tip.hidden = true; });
+});
+</script>
+
+<script>
+// The table's hover box: the same box as the chart's, opened from an item's icon.
+dash.draw('tabletip', {
+  mount: (el) => {
+    const tip = document.createElement('div');
+    tip.className = 'dg-tip'; tip.hidden = true; el.appendChild(tip);
+    const card = el.closest('.dg-card') || el.parentElement;
+    window.dgTableTip = {
+      show: (ev, d, sh) => { window.dgFillTip(tip, d, sh); window.dgPlace(tip, ev, card); },
+      hide: () => { tip.hidden = true; },
+    };
+    return tip;
+  },
+  update: () => {},
+  unmount: () => { window.dgTableTip = null; },
+});
+
+dash.draw('table', (el) => {
+  const it = dash.data('items'), ef = dash.data('efficiency');
+  if (it.status === 'loading' || ef.status === 'loading') return;
+  el.replaceChildren();
+  if (it.status !== 'ok' || ef.status !== 'ok') {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 15; td.textContent = it.status === 'error' ? 'The item list didn\u2019t load.' : '—';
+    tr.appendChild(td); el.appendChild(tr); return;
+  }
+  const E = new Map(ef.data.map((e) => [e.name, e]));
+  const rows = window.dgFilter(it.data).map((r) => Object.assign({}, r, E.get(r.name)));
+  const { key, dir } = window.dgSort;
+  rows.sort((a, b) => {
+    const A = a[key], B = b[key];
+    if ((A === null) !== (B === null)) return A === null ? 1 : -1;
+    return (typeof A === 'number' ? A - B : String(A).localeCompare(String(B))) * dir || a.name.localeCompare(b.name);
+  });
+  const f = d3.format(',');
+  const sh = dash.params().shaper || '';
+  const judge = (v) => (v === null || v === undefined ? '' : v >= 1.1 ? ' dg-good' : v < 0.9 ? ' dg-bad' : '');
+  rows.forEach((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r.name;
+    const cells = [[r.name], [r.tier], [f(r.price), 'n'], [f(r.stat_value), 'n'], [r.efficiency_pct + '%', 'n' + (r.efficiency_pct >= 100 ? ' dg-good' : '')],
+      [f(r.passive_vim), 'n']];
+    ['basko', 'petrus', 'salous', 'freia'].forEach((k) => cells.push([window.dgPct(r['value_' + k]), 'n' + judge(r['value_' + k]) + (k === sh ? ' dg-hi' : '')]));
+    cells.push(['', 'dg-does'], [r.profile], [r.roots], [r.leans], [r.shop_tags]);
+    cells.forEach(([t, c], i) => {
+      const td = document.createElement('td');
+      if (i === 0) {
+        const ic = window.dgIcon(r.icon_i, false);
+        ic.addEventListener('pointerenter', (ev) => window.dgTableTip && window.dgTableTip.show(ev, r, sh));
+        ic.addEventListener('pointermove', (ev) => window.dgTableTip && window.dgTableTip.show(ev, r, sh));
+        ic.addEventListener('pointerleave', () => window.dgTableTip && window.dgTableTip.hide());
+        td.appendChild(ic); td.appendChild(document.createTextNode(t));
+      } else if (c === 'dg-does') {
+        [r.stats_text].concat(r.effects === '-' ? [] : r.effects.split(' | ')).forEach((line) => {
+          const dv = document.createElement('div'); window.dgColor(dv, line); td.appendChild(dv);
+        });
+      } else td.textContent = t;
+      if (c) td.className = c;
+      tr.appendChild(td);
+    });
+    el.appendChild(tr);
+  });
+  if (!rows.length) {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 15; td.textContent = 'No item matches these filters.'; tr.appendChild(td); el.appendChild(tr);
+  }
+});
+</script>
