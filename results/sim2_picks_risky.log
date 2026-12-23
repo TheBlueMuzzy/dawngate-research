@@ -1,0 +1,40 @@
+
+=== petrus_armor: SKIPPED: the tree policy ['camp:fungus-wsw', 'camp:buff-ugger-w', 'pigs', 'back+parasite'] is not possible with first back ['Might'] (a choice on it fails: e.g. the solo Parasite is not safe with these items)
+
+=== petrus_burst: SKIPPED: the tree policy ['camp:fungus-wsw', 'camp:buff-ugger-w', 'pigs', 'back+parasite'] is not possible with first back ['Power', 'Time'] (a choice on it fails: e.g. the solo Parasite is not safe with these items)
+
+=== Scaling (petrus); first back ['Might', 'Life']; vim curve [(0, 0), (279, 1479), (600, 3649), (1500, 17100)]
+  curves from the tree (solo_parasite, petrus/human/human2014): ['camp:fungus-wsw', 'camp:buff-ugger-w', 'pigs', 'back+parasite']; first back 279 s (fixed 318), Vim then 1479 (fixed 1672), at 10:00 3649 (fixed 3625); chosen: best at 8:00
+  stage 1: 5712 legal ordered builds ranked in 0.0 s; best ['Strife', 'Subjugation', 'Judgement', 'Justice', 'Decay', 'Inevitability'] est -0.1526
+  stage 2 by set: 238 item sets, each in its best stage-1 order
+  stage 2 by set: the best 30 sets, 327 more orders
+  stage 2: 604 builds judged in 355.3 s; best ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Justice'] +0.0613 (stage-1 rank 64); rank correlation all 0.417, top-N 0.391
+  grid: 12 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 169 s
+  tie group: 12 builds within 0.04 of the best mean; pick ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy']: the highest mean (+0.061) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x0.5', 'duel off', 'gank x2', 'reach x2'] of 9 variants
+  under 'ratio': pick ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] (same)
+  PICK ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] mean +0.0606 worst -0.1241 top share 100%
+  LIVE ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] mean +0.0606 worst -0.1241 top share 100%
+  slot 4: Rampancy tops 100% of scenarios -> options ['Rampancy', 'Justice']
+  slot 5: Rampancy tops 100% of scenarios -> options ['Rampancy', 'Justice']
+  slot 6: Rebirth tops 100% of scenarios -> options ['Rebirth', 'Justice']
+  timings {'pairs': 0.0, 'stage1': 0.0, 'stage2': 355.3, 'grid': 485.9, 'playstyle': 171.8, 'other_haste_model': 407.5, 'total': 1463.0}
+  cache: 4740 jobs reused, 19998 judged
+
+=== On-hit sustain (example goal) (freia); first back ['Hunger', 'Clarity']; vim curve [(0, 0), (297, 1525), (600, 3757), (1500, 17100)]
+  curves from the tree (solo_parasite, freia/human/human2014): ['camp:fungus-w', 'camp:buff-ugger-w', 'pigs', 'back+parasite']; first back 297 s (fixed 326), Vim then 1525 (fixed 1693), at 10:00 3757 (fixed 3453); chosen: best at 8:00
+  stage 1: 514080 legal ordered builds ranked in 4.0 s; best ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Furor'] est -0.0285
+  stage 2: 189 builds judged in 198.8 s; best ['Ambition', 'Creation', 'Voracity', 'Finesse', 'Betrayal', 'Ruin'] +0.0111 (stage-1 rank 7); rank correlation all 0.684, top-N 0.630
+  grid: 13 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 181 s
+  tie group: 12 builds within 0.04 of the best mean; pick ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin']: the highest mean (-0.010) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x2', 'duel off', 'clear_hp x0.5', 'clear_hp off', 'reach off'] of 9 variants
+  under 'ratio': pick ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin'] (same)
+  PICK ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin'] mean -0.0100 worst -0.2570 top share 100%
+  LIVE ['Voracity', 'Ambition', 'Creation', 'Justice', 'Zeal', 'Rebirth'] mean -0.0779 worst -0.2767 top share 7%
+  slot 4: Betrayal tops 100% of scenarios -> options ['Betrayal', 'Finesse']
+  slot 5: Ruin tops 100% of scenarios -> options ['Ruin', 'Betrayal']
+  slot 6: Finesse tops 100% of scenarios -> options ['Finesse', 'Ruin']
+  timings {'pairs': 0.0, 'stage1': 4.0, 'stage2': 198.8, 'grid': 428.1, 'playstyle': 184.2, 'other_haste_model': 369.1, 'total': 1194.6}
+  cache: 951 jobs reused, 17002 judged
