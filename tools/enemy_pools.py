@@ -43,7 +43,7 @@ POOLS = ("bots", "human2014", "both")
 LEVELS = (3, 4, 6)
 MIN_PER_SHAPER = 3          # coverage: every lane shaper in at least this many comps
 DEFAULT_N = 40              # comps per pool sample (set from the noise check: STEP_E1B.md)
-SEEDS = 4                   # skillshot seeds per branch (set from the noise check: 4 keeps net within 0.015)
+SEEDS = 4                   # skillshot seeds per branch: vs 8 seeds, net within 0.012 (human), 0.029 (aggressive); STEP_E1B.md
 
 
 # ------------------------------------------------------------------ pools
