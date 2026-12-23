@@ -59,5 +59,67 @@
       "partner_start_units": {"value": 400, "why": "Plays close to its lane mate."},
       "peel_below_hp": {"value": 0.4, "why": "Peels late (it is busy hitting)."}
     }
+  },
+  "map": {
+    "what": "Step (e2b): what the enemy does on the map while our jungler clears (tools/first_clear_tree.py, notes/sim2/STEP_E2B.md). A competent human by default, never bot behaviour (Muzzy 2026-12-22). Every rate is a guess with its why; STEP_E2B.md says how strong each lever is. Counter-jungle rates are steals per minute on his whole far side (one enemy jungler), shared by the far camps that are up; a laner's dip is per minute for the one camp nearest its lane.",
+    "presets": {
+      "human": {
+        "what": "A decent 2014 team.",
+        "invade_chance": {"value": 0.15, "why": "Now and then a decent team walks into his jungle at the start and takes the buff nearest them (strong early lanes, a fast jungler). Most 2014 games started on their own buffs. Guess."},
+        "invade_done_s": {"value": 115, "why": "The camp spawns at 1:30; the enemy jungler + a laner take it in about 25 s (a buff fight takes 15-30 s in the sim)."},
+        "cj_from_s": {"value": 180, "why": "The enemy jungler counter-jungles once its own first camps are done (about level 3, 3:00)."},
+        "cj_blind_per_min": {"value": 0.1, "why": "Not knowing where he is, walking into his jungle is a risk (he may be there): about one steal every 10 minutes. Steals per minute on his whole far side (one enemy jungler), shared by the far camps that are up."},
+        "cj_known_per_min": {"value": 0.4, "why": "Knowing he is on the other side (seen ganking, or on its ward), it takes one of his far camps on its way when it is near: about a 1 in 3 chance of a steal in the minute after he is seen (1 - exp(-0.4)). Steals per minute on his whole far side, shared by the far camps that are up."},
+        "know_window_s": {"value": 60, "why": "How long a sighting tells the enemy where he is: a minute later he can be anywhere in his jungle."},
+        "ej_ward_from_s": {"value": 150, "why": "The enemy jungler's own ward: placed on his buff side after its first camps (2:30), then kept up on cooldown."},
+        "ej_ward_use": {"value": 0.6, "why": "The enemy jungler's ward also goes on its own objectives and lanes: on his buff side about 60% of the time after the first."},
+        "ej_notice_rate_per_s": {"value": 0.5, "why": "As the human laner: a glance at the minimap every 2 s. A camp fight shows him for 15-30 s, so it is almost always noticed while the ward is up."},
+        "dip_from_s": {"value": 120, "why": "Laners dip into a camp between waves once the lane has settled (after the 2nd wave)."},
+        "dip_per_min": {"value": 0.03, "why": "Between waves a laner takes the camp nearest its lane now and then (humans do; bots never do: Muzzy): once in about 30 minutes of it being up. Per minute, for that camp."},
+        "dip_camps_per_lane": {"value": 1, "why": "Only the camp nearest each lane middle is close enough to take between waves (fungus-w 70 m from top, fish-se 78 m from bottom; the next ones are 103-128 m)."},
+        "collapse_base": {"value": 0.15, "why": "The chance someone arrives during his gank (the enemy jungler, or the mid laner rotating) when the enemy doesn't know where he is."},
+        "collapse_known": {"value": 0.25, "why": "Added to collapse_base x the chance the enemy knew where he was before the gank (its ward, an earlier gank): they were already walking there."},
+        "collapse_cut": {"value": 0.5, "why": "A collapse cuts what the gank buys (damage, kill, burn, out of lane) by half: he has to leave early."},
+        "collapse_death": {"value": 0.10, "why": "A collapse adds a 10% chance he dies (two on one, his dash used)."}
+      },
+      "passive": {
+        "what": "A careful team: wards, stays home.",
+        "invade_chance": {"value": 0.05, "why": "Careful teams rarely invade."},
+        "invade_done_s": {"value": 115, "why": "As human."},
+        "cj_from_s": {"value": 240, "why": "Counter-jungles late, after its own camps and a back."},
+        "cj_blind_per_min": {"value": 0.03, "why": "Won't walk into the unknown: one steal in 30 minutes. Per minute on his whole far side."},
+        "cj_known_per_min": {"value": 0.2, "why": "Takes a far camp only when sure he is away: 1 in 5 in the minute after he is seen. Per minute on his whole far side."},
+        "know_window_s": {"value": 60, "why": "As human."},
+        "ej_ward_from_s": {"value": 120, "why": "Wards early: careful players ward first."},
+        "ej_ward_use": {"value": 0.9, "why": "Keeps its ward on his jungle almost all the time."},
+        "ej_notice_rate_per_s": {"value": 1.0, "why": "Watches the minimap (as the passive laner)."},
+        "dip_from_s": {"value": 120, "why": "As human."},
+        "dip_per_min": {"value": 0.01, "why": "Rarely leaves the lane."},
+        "dip_camps_per_lane": {"value": 1, "why": "As human."},
+        "collapse_base": {"value": 0.05, "why": "Rarely rotates."},
+        "collapse_known": {"value": 0.15, "why": "Comes when it knows (it watches its wards)."},
+        "collapse_cut": {"value": 0.5, "why": "As human."},
+        "collapse_death": {"value": 0.05, "why": "Arrives to save, not to kill."}
+      },
+      "aggressive": {
+        "what": "An over-aggressive team: invades, steals, collapses.",
+        "invade_chance": {"value": 0.35, "why": "Aggressive teams invade at the start often."},
+        "invade_done_s": {"value": 115, "why": "As human."},
+        "cj_from_s": {"value": 150, "why": "Starts counter-jungling early."},
+        "cj_blind_per_min": {"value": 0.2, "why": "Walks into his jungle even without knowing: a steal every 5 minutes. Per minute on his whole far side."},
+        "cj_known_per_min": {"value": 0.7, "why": "Goes for his far camps whenever it knows: about 1 in 2 in the minute after he is seen. Per minute on his whole far side."},
+        "know_window_s": {"value": 60, "why": "As human."},
+        "ej_ward_from_s": {"value": 240, "why": "Wards late (busy fighting)."},
+        "ej_ward_use": {"value": 0.4, "why": "Often forgets to re-ward."},
+        "ej_notice_rate_per_s": {"value": 0.25, "why": "Watches the minimap less (as the aggressive laner)."},
+        "dip_from_s": {"value": 120, "why": "As human."},
+        "dip_per_min": {"value": 0.06, "why": "Takes his nearest camp whenever it can."},
+        "dip_camps_per_lane": {"value": 1, "why": "As human."},
+        "collapse_base": {"value": 0.25, "why": "Rotates to every fight."},
+        "collapse_known": {"value": 0.25, "why": "As human."},
+        "collapse_cut": {"value": 0.5, "why": "As human."},
+        "collapse_death": {"value": 0.15, "why": "Comes to kill, not to save."}
+      }
+    }
   }
 }

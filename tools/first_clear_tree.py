@@ -1,0 +1,1100 @@
+"""
+Sim 2.0 step (e2b): the first clear as a decision tree.
+
+    python tools/first_clear_tree.py --table              every jungler x preset x pool (writes results/first_clear_tree.json)
+    python tools/first_clear_tree.py --jungler freia      one jungler, every preset x pool, with the decision lists
+    python tools/first_clear_tree.py --sens               the two open questions (our laners join; human first-ward time)
+
+What it does (notes/sim2/STEP_E2B.md):
+  From 0:00 to 8:00 he makes a choice after every camp:
+    next        keep clearing his route (the default)
+    camp:X      skip ahead to the nearest camp that is up (X)
+    route:X     (at 0:00 only) start one of the existing route options (first camp X, then the shortest walk)
+    pigs        take his Money Pigs now
+    gank        gank the lane nearest this camp (enemy_pools.gank_value at this level, minute, camp, Health)
+    parasite    take the Parasite (parasite.parasite_take), only when it is safe
+    back        recall + shop (the second loop's back), then the second loop to 8:00
+    back+parasite   back, then the Parasite, then the second loop
+  Every path is finished by the DEFAULT policy (his route in order, his pigs,
+  the gank at the lane, back, the second loop's farming to 8:00), so the
+  root's path is the fixed route = second_loop.run() exactly.
+  The search is a beam search: each depth keeps the BEAM best nodes, each
+  judged by its finished path's score.
+
+Score (in Vim, at 8:00): his kill Vim + XP x v3_xp_in_vim + every gank's v3
+value without its time part (the clock already pays his time: what he did
+not farm) / v3 per_vim, minus a detour's time, minus a collapse; + the
+teammates' Parasite Vim; minus the expected camp steals (his loss + the
+enemy's gain). Ties: Vim spent at the first back (power).
+
+Enemy map behaviour (data/enemy_behaviour.json "map", per preset, each value with its why):
+  invade at the start (a root chance branch), the enemy jungler's counter-
+  jungling (a chance per camp-minute on his far side; higher when it knows
+  where he is: its ward on his buff side, or seeing him gank), laners dipping
+  into the camp nearest their lane between waves, and collapses on his ganks.
+Every old path is unchanged: nothing outside this file calls it.
+"""
+import argparse
+import copy
+import hashlib
+import json
+import math
+import os
+import sys
+import time
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import gamedata  # noqa: E402
+import sim  # noqa: E402
+from knobs import KNOBS, passive_vim  # noqa: E402
+
+SHAPERS = ("basko", "petrus", "salous", "freia", "desecrator", "viridian")
+PRESETS = ("human", "passive", "aggressive")
+POOLS = ("bots", "human2014")
+RESULTS = os.path.join(gamedata.ROOT, "results", "first_clear_tree.json")
+
+# The search's own settings (not the game's): each with its why.
+TREE = {
+    "horizon_s": 480.0,      # 8:00: past every jungler's fixed first back (5:00-6:05) and a minute of the second loop, so an early back and a late one are judged at the same clock
+    "beam": 8,               # nodes kept per depth; 8 vs 16 gave the same best path in the checks (STEP_E2B.md)
+    "max_ganks": 2,          # ganks before the first back (the default path has 1, at the end): a third never paid in the checks
+    "min_gank_level": 2,     # a level-1 gank has no second ability: never worth it in e1b's tables
+    "min_gank_hp": 0.35,     # below this share of Health he doesn't gank (he'd be the one killed)
+    "wait_max_s": 30.0,      # a camp or the Parasite is a choice only if he waits at most this long for it
+    "team_parasite_vim": True,   # count the teammates' Parasite Vim (4 of the 5 shares): a gank's value counts the team too
+    "steal_enemy_gain": 1.0,     # a stolen camp: his loss + the enemy's gain at the same price (a gank counts the target's loss too)
+    "max_depth": 24,
+}
+
+ACTION_WORDS = {"next": "keep clearing his route", "pigs": "take his Money Pigs", "gank": "gank",
+                "parasite": "take the Parasite", "back": "go back (recall + shop)",
+                "back+parasite": "go back, then take the Parasite"}
+
+
+# ------------------------------------------------------------------ data
+_MAP = None
+
+
+def map_values(preset):
+    """The map-level enemy behaviour of a preset (flat dict). None for 'e1'."""
+    global _MAP
+    if preset in (None, "e1"):
+        return None
+    if _MAP is None:
+        with open(os.path.join(gamedata.ROOT, "data", "enemy_behaviour.json"), encoding="utf-8") as fh:
+            _MAP = json.load(fh)["map"]
+    p = _MAP["presets"][preset]
+    return {k: (v["value"] if isinstance(v, dict) and "value" in v else v) for k, v in p.items() if k != "what"}
+
+
+def _with_pigs(fn, *a):
+    old = KNOBS["include_money_pigs"]
+    KNOBS["include_money_pigs"] = True
+    try:
+        return fn(*a)
+    finally:
+        KNOBS["include_money_pigs"] = old
+
+
+_PLACES = {}
+
+
+def all_places():
+    """His side's camps + his Money Pigs, as the second loop sees them."""
+    if "all" not in _PLACES:
+        _PLACES["all"] = {c["place"]: c for c in _with_pigs(sim.side_camps)}
+    return _PLACES["all"]
+
+
+def own_camps():
+    """His side's camps without the pigs (vision's and gank_value's camps)."""
+    if "own" not in _PLACES:
+        old = KNOBS["include_money_pigs"]
+        KNOBS["include_money_pigs"] = False
+        try:
+            _PLACES["own"] = [c["place"] for c in sim.side_camps()]
+        finally:
+            KNOBS["include_money_pigs"] = old
+    return _PLACES["own"]
+
+
+def side_of(place):
+    """'top' / 'bottom' (the lane nearest it), 'base', or 'mid' (the Parasite)."""
+    if place == sim.FOUNTAIN_ID:
+        return "base"
+    if place == "parasite":
+        return "mid"
+    if place.startswith("lane-"):
+        return place.split("-", 1)[1]
+    return sim.nearest_lane(place)[0].split("-", 1)[1]
+
+
+def invade_camp():
+    """The buff an invading team takes at the start: his buff nearest their
+    fountain by walk (buff-ugger-w: 486 m, the other two 500 m)."""
+    buffs = [p for p in own_camps() if p.startswith("buff-")]
+    return min(buffs, key=lambda p: sim.walk_m("fountain-spirit", p))
+
+
+def dip_camps(n_per_lane):
+    """The camps a laner can take between waves: the n nearest each lane middle."""
+    out = []
+    for lane in ("lane-top", "lane-bottom"):
+        out += sorted(own_camps(), key=lambda p: sim.walk_m(p, lane))[:int(n_per_lane)]
+    return out
+
+
+_EJ = {}
+
+
+def ej_ward():
+    """The enemy jungler's smart ward on his jungle (vision model: walls block
+    sight, 29 m): of every walkable spot within 29 m of one of his buffs, the
+    one that sees the most of his camps (buff 1, small camp 0.5; ties: the
+    buff nearest the enemy fountain). Returns {spot, sees: [camps]}."""
+    if "w" in _EJ:
+        return _EJ["w"]
+    import terrain
+    import vision
+    sight = vision.ward("sight_m")
+    camps = {p: np.array([terrain.snap(*xy)], dtype=float) for p, xy in vision.own_camps().items()}
+    g = vision._grid()
+    step = max(1, int(round(2.0 / terrain.m_per_px())))
+    rad = int(math.ceil(sight / terrain.m_per_px()))
+    best = None
+    order = sorted([p for p in camps if p.startswith("buff-")],
+                   key=lambda p: sim.walk_m("fountain-spirit", p))
+    for rank, b in enumerate(order):
+        bc, br = camps[b][0]
+        for dc in range(-rad, rad + 1, step):
+            for dr in range(-rad, rad + 1, step):
+                c, r = int(bc + dc), int(br + dr)
+                if not (0 <= r < g.shape[0] and 0 <= c < g.shape[1]) or not g[r, c]:
+                    continue
+                sees = [p for p, px in camps.items() if vision.visible((c, r), px, sight)[0]]
+                if b not in sees:
+                    continue
+                score = sum(1.0 if p.startswith("buff-") else 0.5 for p in sees)
+                key = (score, -rank)
+                if best is None or key > best[0]:
+                    best = (key, (c, r), sees)
+    _EJ["w"] = {"spot_px": best[1], "sees": sorted(best[2]), "score": best[0][0]}
+    return _EJ["w"]
+
+
+def ej_up(t, mv):
+    """Chance the enemy jungler's ward is on his buff side at time t (s)."""
+    if t < mv["ej_ward_from_s"]:
+        return 0.0
+    if t < mv["ej_ward_from_s"] + 180.0:     # its first ward lives 180 s (ability_Item_Ward)
+        return 1.0
+    return float(mv["ej_ward_use"])
+
+
+# ------------------------------------------------------------------ the gank values
+_GCACHE = {}
+
+
+def _code_hash():
+    """Every tools/*.py except this file + every data/*.json: the parts cache
+    (sim2_cache) key, so editing the tree doesn't throw away gank sims."""
+    h = hashlib.sha1()
+    for sub, ext in (("tools", ".py"), ("data", ".json")):
+        d = os.path.join(gamedata.ROOT, sub)
+        for n in sorted(os.listdir(d)):
+            if n.endswith(ext) and n != "first_clear_tree.py":
+                with open(os.path.join(d, n), "rb") as f:
+                    blob = f.read().replace(b"\r\n", b"\n")
+                if n == "enemy_behaviour.json":      # the map section is read only here
+                    j = json.loads(blob)
+                    j.pop("map", None)
+                    blob = json.dumps(j, sort_keys=True).encode("utf-8")
+                h.update(n.encode("utf-8") + b"\0" + blob)
+    return h.hexdigest()
+
+
+_PARTS_CACHE = []
+
+
+def parts_cache():
+    if not _PARTS_CACHE:
+        import sim2_cache
+        c = sim2_cache.Cache("first_clear_tree_parts")
+        c.code = _code_hash()
+        _PARTS_CACHE.append(c)
+    return _PARTS_CACHE[0]
+
+
+def hp_bucket(share):
+    """Gank start Health in three buckets (each one a set of gank sims):
+    >= 0.85 full (None), >= 0.55 -> 0.7, else 0.4."""
+    if share >= 0.85:
+        return None
+    return 0.7 if share >= 0.55 else 0.4
+
+
+def gank_lookup(setup, level, preset, pool, from_camp, t_s, hp_share, disk=True):
+    """The v3 gank value of one gank (enemy_pools.gank_value), trimmed."""
+    import enemy_pools as ep
+    hb = hp_bucket(hp_share)
+    key = (json.dumps(setup, sort_keys=True, default=str), level, preset, pool, from_camp, round(t_s), hb,
+           json.dumps(KNOBS, sort_keys=True, default=str))
+    if key not in _GCACHE:
+        g = ep.gank_value(setup, level, preset=preset, pool=pool, minute=round(t_s) / 60.0, from_camp=from_camp,
+                          start_health=hb, cache=parts_cache() if disk else None)
+        vis = g.get("vision") or {}
+        _GCACHE[key] = {k: float(g[k]) for k in ("net3", "v3_time", "v3_dmg", "v3_kill", "v3_burn", "v3_out",
+                                                 "v3_hp", "v3_death", "called_off", "died", "hp_end", "kill",
+                                                 "net")}
+        _GCACHE[key].update(start=1.0 if hb is None else hb, detour_s=float(vis.get("detour_s") or 0.0),
+                            p_wards=float(vis.get("p_wards") or 0.0), up=float(vis.get("up") or 0.0),
+                            lane=sim.nearest_lane(from_camp)[0])
+    return _GCACHE[key]
+
+
+# ------------------------------------------------------------------ the state
+class Node:
+    """One point in the tree: his engine + where he is + the camps' timers."""
+
+    def __init__(self):
+        self.eng = None
+        self.pos = sim.FOUNTAIN_ID
+        self.up_at = {}          # place -> time it is (next) up
+        self.route_left = []     # his route's camps not yet taken
+        self.pigs = None         # his pigs' place
+        self.pigs_done = False
+        self.last_own = None     # the last own camp he took (the gank's way in)
+        self.last_kind = None
+        self.ganks = 0
+        self.parasite_done = False
+        self.events = []
+        self.owned = []
+        self.spent = 0.0
+        self.start_pots = 0
+        self.done = False        # backed: the rest is the second loop
+        self.dead = False
+        self.actions = []        # the decisions that led here (labels)
+        self.targets = []
+        self.invaded = None
+        # search bookkeeping (main process only)
+        self.value = None
+        self.detail = None
+        self.children = []
+        self.best_desc = None
+        self.parent = None
+        self.label = None
+        self.info = None
+
+
+def new_root(setup, sh, invaded=None):
+    import parasite
+    n = Node()
+    n.setup = dict(setup)
+    n.sh = sh
+    n.eng = sim.make_engine(dict(setup))
+    places = all_places()
+    route = [c["place"] for c in sim.camps_for(setup)]
+    n.pigs = sim.own_pigs_after(route[-1])["place"] if KNOBS["pigs_after_clear"] else None
+    for p, c in places.items():
+        n.up_at[p] = c["spawn_s"]
+    n.route_left = list(route)
+    n.start_pots = setup.get("consumables", []).count("Vitality Potion")
+    n.spent = KNOBS["starting_vim"]
+    n.owned = list(setup.get("items", []))
+    n.targets = parasite.build_list(sh)
+    if invaded:
+        n.invaded = invaded
+        n.up_at[invaded["camp"]] = invaded["done_s"] + sim._mmss(places[invaded["camp"]]["camp"]["respawn"])
+        n.route_left = [p for p in n.route_left if p != invaded["camp"]]
+    return n
+
+
+def _child(n):
+    """A copy of n for one action (engine copied; search fields reset)."""
+    keep = (n.children, n.parent, n.value, n.detail, n.best_desc)
+    n.children, n.parent, n.value, n.detail, n.best_desc = [], None, None, None, None
+    try:
+        c = copy.deepcopy(n)
+    finally:
+        n.children, n.parent, n.value, n.detail, n.best_desc = keep
+    return c
+
+
+def _creatures(place, t):
+    c = all_places()[place]
+    return [sim.make_creature(cr["creature_id"], t) for cr in c["camp"]["creatures"] for _ in range(cr["count"])]
+
+
+def _go_clear(e, here, place, up_at):
+    """One camp, as sim.run_clear's go_and_fight (recall on)."""
+    c = all_places()[place]
+    t_walk = e.t
+    e.walk(sim.walk_m(here, place))
+    e.leg_walk_s = e.t - t_walk
+    if e.t < up_at:
+        e.wait(up_at - e.t)
+    e.quiet_s = e.t - e.last_taken
+    enemies = _creatures(place, e.t)
+    t0 = e.t
+    e.vanq_used = e.vanquish(enemies, c["camp"].get("type")) > 0
+    e.fight_camp_type = c["camp"].get("type")
+    try:
+        return t0, e.fight(enemies, no_death=False)
+    finally:
+        e.fight_camp_type = None
+
+
+def _go_loop(e, here, place, up_at):
+    """One camp, as second_loop.run's go()."""
+    c = all_places()[place]
+    e.walk(sim.walk_m(here, place))
+    if e.t < up_at:
+        e.wait(up_at - e.t)
+    e.quiet_s = e.t - e.last_taken
+    enemies = _creatures(place, e.t)
+    e.vanquish(enemies, c["camp"].get("type"))
+    t0 = e.t
+    return t0, e.fight(enemies, no_death=False)
+
+
+def total_xp(e):
+    """His XP since 0:00 (the engine keeps only the XP into this level)."""
+    need = KNOBS["xp_to_next_level"]
+    return sum(need[:e.level - 1]) + e.xp
+
+
+def _record_camp(n, place, t_from, t0, vim0, xp0, kind):
+    e = n.eng
+    c = all_places()[place]
+    n.events.append({"kind": kind, "place": place, "t_from": t_from, "t0": t0, "t1": e.t,
+                     "vim": e.vim - vim0, "xp": total_xp(e) - xp0, "level": e.level,
+                     "hp": e.hp / e.stats().max_hp})
+    n.up_at[place] = e.t + sim._mmss(c["camp"]["respawn"])
+    if place in n.route_left:
+        n.route_left.remove(place)
+    if place == n.pigs:
+        n.pigs_done = True
+    if place in own_camps():
+        n.last_own = place
+    n.last_kind = "camp"
+    n.pos = place
+
+
+def step_clear_camp(n, place, on_death="heal"):
+    """Take one camp in the first clear. If it would kill him:
+      "heal"   as run_clear (recall on): he recalls and heals (no shop) when
+               he is out, then takes it (the fixed route)
+      "back"   he goes back instead (recall + shop) and the clear is over
+               (the rollout's default after a choice)
+      "refuse" it is not a choice (returns False)"""
+    e = n.eng
+    trial = copy.deepcopy(e)
+    _, ok = _go_clear(trial, n.pos, place, n.up_at[place])
+    if not ok:
+        if on_death == "refuse":
+            return False
+        if on_death == "back":
+            recall_and_shop(n)
+            n.done = True
+            return True
+        if n.pos != sim.FOUNTAIN_ID:
+            t = e.t
+            e.wait(KNOBS["recall_channel_s"])
+            n.pos = sim.FOUNTAIN_ID
+            e.wait(KNOBS["fountain_heal_s"])
+            e.hp = e.stats().max_hp
+            n.events.append({"kind": "heal", "place": sim.FOUNTAIN_ID, "t_from": t, "t0": t, "t1": e.t})
+    t_from, vim0, xp0 = e.t, e.vim, total_xp(e)
+    t0, alive = _go_clear(e, n.pos, place, n.up_at[place])
+    if not alive:
+        n.dead = True
+        return False
+    _record_camp(n, place, t_from, t0, vim0, xp0, "camp")
+    return True
+
+
+def recall_and_shop(n):
+    """second_loop.run's recall_and_shop (targets = parasite.build_list)."""
+    import second_loop
+    e = n.eng
+    t = e.t
+    e.wait(KNOBS["recall_channel_s"])
+    e.wait(KNOBS["loop2_shop_s"])
+    e.hp = e.stats().max_hp
+    e.potions = n.start_pots
+    vim_now = KNOBS["starting_vim"] + e.vim + passive_vim(e.t) - n.spent
+    left = vim_now
+    owned = n.owned
+    for tg in n.targets:
+        owned, left = second_loop.shop(owned, tg, left)
+        if tg not in owned:
+            break
+    n.owned = owned
+    n.spent += vim_now - left
+    second_loop.set_items(e, owned)
+    n.events.append({"kind": "back", "place": sim.FOUNTAIN_ID, "t_from": t, "t0": t, "t1": e.t,
+                     "spent": vim_now - left, "items": list(owned)})
+    n.pos = sim.FOUNTAIN_ID
+    n.last_kind = "back"
+
+
+def second_loop_to(n, end_s):
+    """second_loop.run's farming: the camp he can start soonest, recall when a
+    camp would kill him, until end_s."""
+    e = n.eng
+    places = all_places()
+    while e.t < end_s:
+        best = None
+        for p in places:
+            arrive = e.t + sim.walk_m(n.pos, p) * 34.0 / e.stats().move
+            start = max(arrive, n.up_at[p])
+            key = (start, sim.walk_m(n.pos, p))
+            if best is None or key < best[0]:
+                best = (key, p)
+        (start, _), p = best
+        if start >= end_s:
+            e.wait(end_s - e.t)
+            break
+        trial = copy.deepcopy(e)
+        if not _go_loop(trial, n.pos, p, n.up_at[p])[1]:
+            recall_and_shop(n)
+            continue
+        t_from, vim0, xp0 = e.t, e.vim, total_xp(e)
+        t0, _ = _go_loop(e, n.pos, p, n.up_at[p])
+        _record_camp(n, p, t_from, t0, vim0, xp0, "loop")
+
+
+def do_parasite(n, from_fountain=False):
+    """A solo Parasite take from where he is (parasite.parasite_take). Only
+    when it is 'safe' (wins with >= parasite_safe_hp_share Health)."""
+    import parasite
+    if n.parasite_done or n.pos not in parasite.WALK_M:
+        return False
+    e = n.eng
+    if e.t + parasite.WALK_M[n.pos] * 34.0 / e.stats().move < 300.0 - TREE["wait_max_s"]:
+        return False
+    r = parasite.parasite_take(engine=e, from_place=n.pos)
+    if not r["safe"]:
+        return False
+    t_from = e.t
+    n.eng = r["engine"]
+    n.parasite_done = True
+    n.events.append({"kind": "parasite", "place": "parasite", "t_from": t_from, "t0": r["start_t"],
+                     "t1": r["start_t"] + r["fight_s"], "vim": r["vim"], "xp": r["xp"],
+                     "team_vim": r["team_vim"], "level": n.eng.level,
+                     "hp": r["hp_share"]})
+    n.pos = KNOBS["parasite_walk_out_to"]
+    n.last_kind = "parasite"
+    return True
+
+
+def finish(n, horizon, fixed=False):
+    """The default policy from n to the horizon (engine only; the gank at the
+    end is a query valued later): his route in order, his pigs, the walk to
+    the lane, the gank there (second loop: loop2_gank_s), back + shop, the
+    second loop's farming.
+    fixed=True: the fixed route exactly (a camp that would kill him: recall,
+    heal, take it, as run_clear): the root's finish = second_loop.run.
+    fixed=False (after a choice): a camp that would kill him ends the clear
+    with a back instead (he wouldn't walk back out for one camp)."""
+    mode = "heal" if fixed else "back"
+    if not n.done:
+        while n.route_left and not n.dead and not n.done:
+            step_clear_camp(n, n.route_left[0], mode)
+        if n.dead:
+            return n
+        if n.pigs and not n.pigs_done and not n.done:
+            if not step_clear_camp(n, n.pigs, mode):
+                return n
+    if not n.done:
+        if n.last_kind != "gank":
+            e = n.eng
+            if KNOBS["clear_ends_at_lane"]:
+                lane, lane_m = sim.nearest_lane(n.pos)
+                t = e.t
+                e.walk(lane_m)
+                n.pos = lane
+            else:
+                t = e.t
+            n.events.append({"kind": "gank", "default": True, "from": n.last_own, "t_from": t, "t0": e.t,
+                             "level": e.level, "hp": e.hp / e.stats().max_hp, "place": n.pos})
+            e.wait(KNOBS["loop2_gank_s"])
+            n.events[-1]["t1"] = e.t
+        recall_and_shop(n)
+        n.done = True
+    second_loop_to(n, horizon)
+    return n
+
+
+def rollout_job(n, horizon, fixed=False):
+    """Top-level for the process pool: finish a copy of n; return what the
+    score needs (events + the end state), not the engine."""
+    m = finish(copy.deepcopy(n), horizon, fixed)
+    e = m.eng
+    return {"events": m.events, "dead": m.dead, "vim": e.vim, "xp": total_xp(e), "level": e.level, "t": e.t,
+            "items": list(m.owned), "hp": e.hp, "actions": list(m.actions)}
+
+
+# ------------------------------------------------------------------ the choices
+def actions(n):
+    """The choices at node n (labels)."""
+    if n.done or n.dead:
+        return []
+    e = n.eng
+    out = []
+    horizon = TREE["horizon_s"]
+    if not n.events and not n.actions:
+        # 0:00: the existing route options (every first camp, then the shortest walk)
+        import route_order
+        cur = list(n.route_left)
+        for r in route_order.routes():
+            r = [p for p in r if p in n.route_left]
+            if r and r != cur:
+                out.append("route:" + ",".join(r))
+        return ["next"] + out
+    if n.route_left:
+        out.append("next")
+        up = [p for p in n.route_left[1:]
+              if n.up_at[p] - (e.t + sim.walk_m(n.pos, p) * 34.0 / e.stats().move) <= TREE["wait_max_s"]]
+        if up:
+            near = min(up, key=lambda p: sim.walk_m(n.pos, p))
+            out.append("camp:" + near)
+    if n.pigs and not n.pigs_done and n.route_left:
+        if n.up_at[n.pigs] - (e.t + sim.walk_m(n.pos, n.pigs) * 34.0 / e.stats().move) <= TREE["wait_max_s"]:
+            out.append("pigs")
+    if (n.pos in own_camps() and n.ganks < TREE["max_ganks"] and n.last_kind != "gank"
+            and e.level >= TREE["min_gank_level"] and e.hp / e.stats().max_hp >= TREE["min_gank_hp"]
+            and e.t < horizon - 60):
+        out.append("gank")
+    if not n.parasite_done:
+        out.append("parasite")
+    if n.pos != sim.FOUNTAIN_ID:
+        out.append("back")
+        if not n.parasite_done:
+            out.append("back+parasite")
+    if not n.route_left and (not n.pigs or n.pigs_done):
+        out.append("end")          # the default end (walk to the lane, gank, back)
+    return out
+
+
+def apply(n, a, ctx):
+    """The child of n after choice a, or None if a isn't possible."""
+    c = _child(n)
+    c.actions = n.actions + [a]
+    e = c.eng
+    info = {"t": e.t, "level": e.level, "hp": e.hp / e.stats().max_hp, "at": n.pos}
+    if a == "next":
+        if not step_clear_camp(c, c.route_left[0], "refuse"):
+            return None
+    elif a.startswith("route:"):
+        c.route_left = a.split(":", 1)[1].split(",")
+        if not step_clear_camp(c, c.route_left[0], "refuse"):
+            return None
+    elif a.startswith("camp:"):
+        if not step_clear_camp(c, a.split(":", 1)[1], "refuse"):
+            return None
+    elif a == "pigs":
+        if not step_clear_camp(c, c.pigs, "refuse"):
+            return None
+    elif a == "gank":
+        lane, lane_m = sim.nearest_lane(c.pos)
+        t = e.t
+        e.walk(lane_m)
+        hp = e.hp / e.stats().max_hp
+        g = ctx["gank"](e.level, c.pos, e.t, hp)
+        c.events.append({"kind": "gank", "default": False, "from": c.pos, "t_from": t, "t0": e.t,
+                         "level": e.level, "hp": hp, "place": lane, "g": g})
+        e.wait(KNOBS["loop2_gank_s"])
+        c.events[-1]["t1"] = e.t
+        loss = max(0.0, g["start"] - g["hp_end"])
+        e.hp = max(0.05, hp - loss) * e.stats().max_hp
+        if loss > 0:
+            e.last_taken = e.t
+        c.pos = lane
+        c.ganks += 1
+        c.last_kind = "gank"
+        info.update(p_seen=g["called_off"], up=g["up"], lane=lane)
+    elif a == "parasite":
+        if not do_parasite(c):
+            return None
+    elif a in ("back", "back+parasite"):
+        recall_and_shop(c)
+        c.done = True
+        if a == "back+parasite":
+            if not do_parasite(c):
+                return None
+    elif a == "end":
+        c.end_now = True             # the default end is the rollout itself
+    else:
+        raise ValueError(a)
+    c.label, c.info = a, info
+    return c
+
+
+Node.end_now = False
+
+
+# ------------------------------------------------------------------ the score
+def timeline(events, horizon):
+    """[(t_start, t_end, place)]: where he is (a walk counts as being at
+    where he walks to)."""
+    out = []
+    t = 0.0
+    for ev in events:
+        t_from = ev.get("t_from", ev["t0"])
+        if t_from > t:
+            out.append((t, t_from, out[-1][2] if out else sim.FOUNTAIN_ID))
+        out.append((t_from, max(t_from, ev.get("t1", ev["t0"])), ev["place"]))
+        t = max(t, ev.get("t1", ev["t0"]))
+    if t < horizon:
+        out.append((t, horizon, out[-1][2] if out else sim.FOUNTAIN_ID))
+    return out
+
+
+def knowledge(events, preset, mv):
+    """[(t_start, t_end, side, p)]: when the enemy knows where he is.
+    A gank (seen by a ward or done in the open): p 1 on that lane's side.
+    A camp the enemy jungler's ward sees: p = ward up x notice. A camp a
+    laner's ward sees: vision.p_knows_camp. The Parasite: p 1, the centre."""
+    import vision
+    w = ej_ward()
+    win = mv["know_window_s"]
+    out = []
+    for ev in events:
+        k = ev["kind"]
+        if k == "gank":
+            out.append((ev["t0"], ev["t0"] + win, side_of(ev["place"]), 1.0))
+        elif k == "parasite":
+            out.append((ev["t0"], ev["t1"] + win, "mid", 1.0))
+        elif k in ("camp", "loop") and ev["place"] in own_camps():
+            fight = max(0.0, ev["t1"] - ev["t0"])
+            p = 0.0
+            if ev["place"] in w["sees"]:
+                p = ej_up(ev["t0"], mv) * (1.0 - math.exp(-mv["ej_notice_rate_per_s"] * fight))
+            q = vision.p_knows_camp(ev["place"], ev["t0"], preset)["p"]
+            p = 1.0 - (1.0 - p) * (1.0 - q)
+            if p > 0:
+                out.append((ev["t0"], ev["t1"] + win, side_of(ev["place"]), p))
+    return out
+
+
+def known_at(kn, t, before=None):
+    """(p, side) the enemy knows where he is at t (sources that started
+    before `before`, if given)."""
+    q, side, last = 1.0, None, -1.0
+    for a, b, s, p in kn:
+        if a <= t < b and (before is None or a < before):
+            q *= 1.0 - p
+            if a > last:
+                side, last = s, a
+    return 1.0 - q, side
+
+
+def steal_rates(place, t, my_side, known, mv, dips, n_far):
+    """Steal chance per minute of one of his camps at t. known = (p, side)
+    the enemy knows where he is (known_at). n_far = (far camps up from his
+    side, far camps up from the known side): the enemy jungler's rate is for
+    his whole far side, shared by the far camps that are up."""
+    lam = 0.0
+    camp_side = side_of(place)
+    if t >= mv["cj_from_s"]:
+        if my_side in ("base", "mid") or camp_side != my_side:
+            lam += mv["cj_blind_per_min"] / max(1, n_far[0])
+        p, ks = known
+        if p > 0 and (ks in ("base", "mid") or camp_side != ks):
+            lam += p * mv["cj_known_per_min"] / max(1, n_far[1])
+    if place in dips and t >= mv["dip_from_s"]:
+        lam += mv["dip_per_min"]
+    return lam
+
+
+def camp_value(place, t):
+    """Vim + XP x v3_xp_in_vim of a camp's creatures at time t (Hunter bonus included)."""
+    v = 0.0
+    for cr in _creatures(place, t):
+        v += cr.vim + (KNOBS["hunter_bonus_vim_expected"] if sim.hunter_on(cr) else 0.0) + \
+            cr.xp * KNOBS["v3_xp_in_vim"]
+    return v
+
+
+def steals(events, horizon, preset, mv, invaded=None, dt=2.0):
+    """Expected Vim lost to camp steals: for each camp, the chance it is gone
+    when he arrives (1 - exp(-sum of rates)) x (his Vim + XP from it) x
+    (1 + steal_enemy_gain); a camp still up at the horizon: the chance it
+    was taken x its value x steal_enemy_gain."""
+    places = all_places()
+    tl = timeline(events, horizon)
+    kn = knowledge(events, preset, mv)
+    dips = set(dip_camps(mv["dip_camps_per_lane"]))
+    gain = TREE["steal_enemy_gain"]
+    takes = {}
+    for ev in events:
+        if ev["kind"] in ("camp", "loop"):
+            takes.setdefault(ev["place"], []).append(ev)
+    grid = np.arange(0.0, horizon, dt)
+    where, kat = [], []
+    j = 0
+    for t in grid:
+        while j < len(tl) - 1 and tl[j][1] <= t:
+            j += 1
+        where.append(side_of(tl[j][2]))
+        kat.append(known_at(kn, t))
+    # each camp's up intervals: from its spawn (or respawn) to his take
+    intervals = {}
+    for p, c in places.items():
+        spawn = c["spawn_s"]
+        if invaded and p == invaded["camp"]:
+            spawn = invaded["done_s"] + sim._mmss(c["camp"]["respawn"])
+        start, iv = spawn, []
+        for ev in sorted(takes.get(p, []), key=lambda ev: ev["t0"]):
+            iv.append((start, ev["t0"], ev))
+            start = ev["t1"] + sim._mmss(c["camp"]["respawn"])
+        iv.append((start, horizon, None))
+        intervals[p] = iv
+    up = {p: np.zeros(len(grid), dtype=bool) for p in places}
+    for p, iv in intervals.items():
+        for a, b, _ in iv:
+            if b > a:
+                up[p] |= (grid >= a) & (grid < b)
+    sides = {p: side_of(p) for p in places}
+
+    def n_far_up(i, s):
+        return sum(1 for p in places if up[p][i] and (s in ("base", "mid", None) or sides[p] != s))
+
+    nf = [(n_far_up(i, where[i]), n_far_up(i, kat[i][1])) for i in range(len(grid))]
+    total, by = 0.0, {}
+    for p, iv in intervals.items():
+        loss = 0.0
+        for a, b, ev in iv:
+            if b <= a:
+                continue
+            h = 0.0
+            for i in np.nonzero((grid >= a) & (grid < b))[0]:
+                h += steal_rates(p, grid[i], where[i], kat[i], mv, dips, nf[i]) * dt / 60.0
+            pg = 1.0 - math.exp(-h)
+            if ev is None:
+                loss += pg * camp_value(p, a) * gain
+            else:
+                loss += pg * (ev["vim"] + ev["xp"] * KNOBS["v3_xp_in_vim"]) * (1.0 + gain)
+        if loss:
+            by[p] = loss
+        total += loss
+    return total, by
+
+
+def jungle_vim_per_s():
+    return KNOBS["v3_jungle_vim_per_s"] + KNOBS["v3_jungle_xp_per_s"] * KNOBS["v3_xp_in_vim"]
+
+
+def gank_vim(g, known_p, mv):
+    """One gank in Vim: v3 without its time part (the clock pays for it),
+    minus a detour's time, minus a collapse."""
+    import enemy_kits as ek
+    import enemy_pools as ep
+    per_vim = ep.v3_prices()["per_vim"]
+    base = g["net3"] - g["v3_time"]
+    coll = 0.0
+    if mv is not None:
+        pc = min(1.0, mv["collapse_base"] + mv["collapse_known"] * known_p)
+        gains = g["v3_dmg"] + g["v3_kill"] + max(0.0, g["v3_burn"]) + max(0.0, g["v3_out"])
+        coll = pc * (mv["collapse_cut"] * gains + mv["collapse_death"] * (1.0 - g["called_off"]) * ek.death_cost())
+    return (base - coll) / per_vim - g["detour_s"] * jungle_vim_per_s(), coll / per_vim
+
+
+def score(r, ctx):
+    """The path's score (Vim at the horizon) and its parts."""
+    if r["dead"]:
+        return -1e9, {"dead": True}
+    mv = ctx["mv"]
+    events = r["events"]
+    kn = knowledge(events, ctx["preset"], mv) if mv else []
+    farm = r["vim"] + r["xp"] * KNOBS["v3_xp_in_vim"]
+    gv, coll, ganks = 0.0, 0.0, []
+    for ev in events:
+        if ev["kind"] != "gank":
+            continue
+        g = ev.get("g")
+        if g is None:
+            # the default gank at the end of the clear: he goes in only with
+            # enough Health (else he only waits at the lane, as the second loop)
+            if ev["from"] is None or ev["hp"] < TREE["min_gank_hp"]:
+                continue
+            g = ctx["gank"](ev["level"], ev["from"], ev["t0"], ev["hp"])
+        kp = known_at(kn, ev["t0"], before=ev["t0"])[0] if mv else 0.0
+        v, cl = gank_vim(g, kp, mv)
+        if ev["default"] and v < 0:
+            # the default gank at the lane: he goes in only if it pays (as
+            # best_gank's "gank or not"); else he waits there (the clock is
+            # the second loop's either way)
+            v, cl = 0.0, 0.0
+        gv += v
+        coll += cl
+        ganks.append({"t": ev["t0"], "lane": g["lane"], "from": ev["from"], "level": ev["level"],
+                      "vim": v, "called_off": g["called_off"], "up": g["up"], "default": ev["default"],
+                      "known": kp})
+    team = 0.0
+    if TREE["team_parasite_vim"]:
+        team = sum(ev["team_vim"] * 4 / 5 for ev in events if ev["kind"] == "parasite")
+    st, st_by = steals(events, ctx["horizon"], ctx["preset"], mv, ctx["invaded"]) if mv else (0.0, {})
+    backs = [ev for ev in events if ev["kind"] == "back"]
+    total = farm + gv + team - st
+    return total, {"farm": farm, "ganks": gv, "collapse": coll, "team_parasite": team, "steals": st,
+                   "steals_by": st_by, "gank_list": ganks,
+                   "first_back_t": backs[0]["t0"] if backs else None,
+                   "first_back_spent": backs[0]["spent"] if backs else 0.0, "level": r["level"],
+                   "items": r["items"]}
+
+
+# ------------------------------------------------------------------ the search
+def make_ctx(sh, preset, pool, invaded=None, disk=True):
+    import search2
+    setup = search2.shaper_setup(sh)
+    ctx = {"sh": sh, "setup": setup, "preset": preset, "pool": pool, "mv": map_values(preset),
+           "horizon": TREE["horizon_s"], "invaded": invaded}
+    ctx["gank"] = lambda level, camp, t, hp: gank_lookup(setup, level, preset, pool, camp, t, hp, disk=disk)
+    return ctx
+
+
+def _rollouts(nodes, horizon, parallel_ok=True, fixed=False):
+    import parallel
+    args = [(n, horizon, fixed) for n in nodes]
+    if parallel_ok and len(args) > 2:
+        return parallel.pmap(rollout_job, args)
+    return [rollout_job(*a) for a in args]
+
+
+def _signature(n):
+    return (n.pos, tuple(sorted(n.route_left)), n.pigs_done, n.ganks, n.parasite_done, n.done,
+            round(n.eng.t / 5.0))
+
+
+def search(sh, preset, pool, invaded=None, beam=None, parallel_ok=True, disk=True, log=None, score_fn=None):
+    """Beam search of one jungler's first clear. Returns the root (with its
+    tree), the best path's node, its score and the fixed route's.
+    score_fn (tests): a stand-in for score(r, ctx)."""
+    beam = beam or TREE["beam"]
+    ctx = make_ctx(sh, preset, pool, invaded, disk)
+    if score_fn is not None:
+        ctx["score_fn"] = score_fn
+    root = new_root(ctx["setup"], sh, invaded)
+    r0 = _rollouts([root], ctx["horizon"], False, fixed=True)[0]
+    root.value, root.detail = ctx.get("score_fn", score)(r0, ctx)
+    root.raw = r0
+    best = root
+    frontier = [root]
+    depth = 0
+    n_eval = 1
+    while frontier and depth < TREE["max_depth"]:
+        kids = []
+        for n in frontier:
+            for a in actions(n):
+                c = apply(n, a, ctx)
+                if c is None:
+                    continue
+                c.parent = n
+                n.children.append(c)
+                kids.append(c)
+        if not kids:
+            break
+        res = _rollouts(kids, ctx["horizon"], parallel_ok)
+        n_eval += len(kids)
+        for c, r in zip(kids, res):
+            c.value, c.detail = ctx.get("score_fn", score)(r, ctx)
+            c.raw = r
+            if (c.value, c.detail.get("first_back_spent", 0)) > (best.value, best.detail.get("first_back_spent", 0)):
+                best = c
+        open_ = {}
+        for c in kids:
+            if c.done or c.dead or c.end_now:
+                continue
+            sig = _signature(c)
+            if sig not in open_ or c.value > open_[sig].value:
+                open_[sig] = c
+        frontier = sorted(open_.values(), key=lambda c: -c.value)[:beam]
+        depth += 1
+        if log:
+            log(f"    depth {depth}: {len(kids)} children, best {best.value:.0f}")
+    _best_desc(root)
+    return {"root": root, "best": best, "ctx": ctx, "n_eval": n_eval}
+
+
+def _best_desc(n):
+    n.best_desc = n.value
+    for c in n.children:
+        n.best_desc = max(n.best_desc, _best_desc(c))
+    return n.best_desc
+
+
+# ------------------------------------------------------------------ the report
+def mmss(t):
+    t = int(round(t))
+    return f"{t // 60}:{t % 60:02d}"
+
+
+def say(label, info=None):
+    if label.startswith("route:"):
+        r = label.split(":", 1)[1].split(",")
+        return f"start at {r[0]} (route {' > '.join(r)})"
+    if label.startswith("camp:"):
+        return f"skip ahead to {label.split(':', 1)[1]} (the nearest camp up)"
+    if label == "gank" and info:
+        return f"gank {info['lane'].split('-')[1]} (lane ward up {info['up']:.0%}, called off {info['p_seen']:.0%})"
+    if label == "end":
+        return "end the clear (walk to the lane, gank, back)"
+    return ACTION_WORDS.get(label, label)
+
+
+def path_of(node):
+    out = []
+    while node.parent is not None:
+        out.append(node)
+        node = node.parent
+    return out[::-1]
+
+
+def decision_list(best):
+    """The best path as plain lines, consecutive 'next' merged, then what
+    the default does after the last decision."""
+    lines = []
+    run = []
+    for c in path_of(best):
+        i = c.info
+        where = "0:00" if i["at"] == sim.FOUNTAIN_ID and i["t"] == 0 else \
+            f"after {i['at']} at {mmss(i['t'])}, L{i['level']}, {i['hp']:.0%} Health"
+        if c.label == "next":
+            ev = [e for e in c.events if e["kind"] == "camp"][-1]
+            run.append(ev["place"])
+            continue
+        if run:
+            lines.append(f"keep clearing: {', '.join(run)}")
+            run = []
+        lines.append(f"{where}: {say(c.label, c.info)}")
+        if c.label.startswith("route:") or c.label.startswith("camp:"):
+            pass
+    if run:
+        lines.append(f"keep clearing: {', '.join(run)}")
+    d = best.detail
+    rest = []
+    if not best.done:
+        rest.append("then the default: the rest of his route, his pigs, the gank at the lane, back")
+    if d.get("first_back_t") is not None:
+        rest.append(f"first back {mmss(d['first_back_t'])} ({d['first_back_spent']:.0f} Vim spent)")
+    lines.append("; ".join(rest) + "; then the second loop to 8:00")
+    return lines
+
+
+def key_decisions(best, k=3):
+    """The decisions on the best path that matter most: best value minus the
+    best value reachable from any other choice at that node."""
+    out = []
+    for c in path_of(best):
+        p = c.parent
+        alts = [s for s in p.children if s is not c]
+        if not alts:
+            continue
+        alt = max(alts, key=lambda s: s.best_desc)
+        out.append({"at": c.info["at"], "t": c.info["t"], "level": c.info["level"], "choice": c.label,
+                    "say": say(c.label, c.info), "alt": alt.label, "alt_say": say(alt.label, alt.info),
+                    "regret": best.value - alt.best_desc})
+    out.sort(key=lambda x: -x["regret"])
+    return out[:k]
+
+
+def summarize(res):
+    best, root = res["best"], res["root"]
+    return {"value": best.value, "fixed": root.value, "gain": best.value - root.value,
+            "actions": best.actions, "decisions": decision_list(best), "key": key_decisions(best),
+            "detail": _clean(best.detail), "fixed_detail": _clean(root.detail), "n_eval": res["n_eval"]}
+
+
+def _clean(d):
+    return {k: v for k, v in d.items() if k not in ("items",)}
+
+
+def run_combo(sh, preset, pool, beam=None, log=None):
+    """Both branches (invaded at the start or not) and their expected value."""
+    mv = map_values(preset)
+    p_inv = mv["invade_chance"]
+    out = {"jungler": sh, "preset": preset, "pool": pool, "p_invade": p_inv}
+    t0 = time.time()
+    normal = search(sh, preset, pool, beam=beam, log=log)
+    out["normal"] = summarize(normal)
+    if p_inv > 0:
+        inv = {"camp": invade_camp(), "done_s": mv["invade_done_s"]}
+        res = search(sh, preset, pool, invaded=inv, beam=beam, log=log)
+        out["invaded"] = summarize(res)
+        out["invaded"]["camp"] = inv["camp"]
+    ev = (1 - p_inv) * out["normal"]["value"] + p_inv * out.get("invaded", out["normal"])["value"]
+    fx = (1 - p_inv) * out["normal"]["fixed"] + p_inv * out.get("invaded", out["normal"])["fixed"]
+    out.update(ev=ev, ev_fixed=fx, gain=ev - fx, seconds=time.time() - t0)
+    return out
+
+
+def print_combo(o):
+    print(f"\n## {o['jungler']} | {o['preset']} | {o['pool']}: {o['ev']:.0f} Vim vs fixed route {o['ev_fixed']:.0f} "
+          f"(+{o['gain']:.0f}); invaded at the start {o['p_invade']:.0%}")
+    for br in ("normal", "invaded"):
+        if br not in o:
+            continue
+        b = o[br]
+        extra = f" ({b['camp']} taken by the enemy at the start)" if br == "invaded" else ""
+        d = b["detail"]
+        print(f"  {br}{extra}: {b['value']:.0f} vs {b['fixed']:.0f} (+{b['gain']:.0f}); farm {d['farm']:.0f}, "
+              f"ganks {d['ganks']:+.0f}, Parasite team {d['team_parasite']:.0f}, steals -{d['steals']:.0f}")
+        for line in b["decisions"]:
+            print(f"    - {line}")
+        for kd in b["key"]:
+            print(f"    * {kd['say']} at {mmss(kd['t'])} (L{kd['level']}) beats '{kd['alt_say']}' by {kd['regret']:.0f}")
+
+
+def table(junglers=SHAPERS, presets=PRESETS, pools=POOLS, beam=None, path=RESULTS):
+    rows = []
+    for sh in junglers:
+        for pr in presets:
+            for pool in pools:
+                o = run_combo(sh, pr, pool, beam=beam)
+                print_combo(o)
+                print(f"  ({o['seconds']:.0f} s)", flush=True)
+                rows.append(o)
+    if path:
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            json.dump(rows, f, indent=1, default=float)
+    return rows
+
+
+def print_table(rows):
+    print("\n| jungler | preset | pool | tree | fixed | gain | first decisions |")
+    print("|---|---|---|---|---|---|---|")
+    for o in rows:
+        acts = [a for a in o["normal"]["actions"] if a != "next"]
+        print(f"| {o['jungler']} | {o['preset']} | {o['pool']} | {o['ev']:.0f} | {o['ev_fixed']:.0f} | "
+              f"+{o['gain']:.0f} | {', '.join(acts[:4])} |")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--table", action="store_true")
+    ap.add_argument("--jungler", nargs="*")
+    ap.add_argument("--preset", nargs="*")
+    ap.add_argument("--pool", nargs="*")
+    ap.add_argument("--beam", type=int)
+    ap.add_argument("--out")
+    a = ap.parse_args(argv)
+    import parallel
+    try:
+        js = tuple(a.jungler) if a.jungler else SHAPERS
+        ps = tuple(a.preset) if a.preset else PRESETS
+        pl = tuple(a.pool) if a.pool else POOLS
+        path = a.out if a.out else (RESULTS if a.table else None)
+        rows = table(js, ps, pl, beam=a.beam, path=path)
+        print_table(rows)
+    finally:
+        parallel.shutdown()
+
+
+if __name__ == "__main__":
+    main()

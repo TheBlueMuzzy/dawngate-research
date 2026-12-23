@@ -1,0 +1,219 @@
+"""
+Sim 2.0 step (e2b) tests: the first clear as a decision tree
+(tools/first_clear_tree.py, data/enemy_behaviour.json "map"). Run from the
+repo folder:
+    python -m pytest tools/tests -q
+
+  - the fixed route is the second loop exactly, and the tree keeps it when
+    every other choice is worse
+  - the search finds a better choice when there is one
+  - a gank before the lane's first ward beats the same gank after it
+  - a counter-jungled camp isn't there to take; steals cost what they say
+  - being seen on one side frees the other side for the enemy jungler
+  - collapses cut a gank; the default end gank goes in only if it pays
+  - importing the tree changes no knob (old paths byte-identical)
+"""
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = os.path.dirname(HERE)
+ROOT = os.path.dirname(TOOLS)
+sys.path.insert(0, TOOLS)
+
+import pytest  # noqa: E402
+
+import first_clear_tree as ft  # noqa: E402
+import parasite  # noqa: E402
+import search2  # noqa: E402
+import second_loop  # noqa: E402
+import sim  # noqa: E402
+from knobs import KNOBS  # noqa: E402
+
+
+def _mv(**kw):
+    mv = dict(ft.map_values("human"))
+    mv.update(kw)
+    return mv
+
+
+# ------------------------------------------------------------ data
+def test_map_values_have_a_why():
+    with open(os.path.join(ROOT, "data", "enemy_behaviour.json"), encoding="utf-8") as fh:
+        d = json.load(fh)["map"]["presets"]
+    for name in ("human", "passive", "aggressive"):
+        for k, v in d[name].items():
+            if k == "what":
+                continue
+            assert "value" in v and v.get("why"), (name, k)
+    assert ft.map_values("e1") is None
+    # the presets order the way their names say
+    h, p, a = (ft.map_values(x) for x in ("human", "passive", "aggressive"))
+    assert p["invade_chance"] < h["invade_chance"] < a["invade_chance"]
+    assert p["cj_known_per_min"] < h["cj_known_per_min"] < a["cj_known_per_min"]
+
+
+def test_importing_the_tree_changes_no_knob():
+    code = ("import sys; sys.path.insert(0, r'%s'); from knobs import KNOBS; import json; "
+            "a = json.dumps(KNOBS, sort_keys=True, default=str); import first_clear_tree; "
+            "b = json.dumps(KNOBS, sort_keys=True, default=str); print(a == b)") % TOOLS
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=ROOT)
+    assert out.stdout.strip() == "True", out.stderr
+
+
+def test_total_xp_counts_past_levels():
+    e = sim.make_engine(search2.shaper_setup("basko"))
+    need = KNOBS["xp_to_next_level"]
+    e.gain_xp(need[0] + 10)
+    assert e.level == 2 and ft.total_xp(e) == pytest.approx(need[0] + 10)
+
+
+# ------------------------------------------------------------ the fixed route
+@pytest.mark.parametrize("sh", ["freia", "salous"])
+def test_fixed_route_is_the_second_loop(sh):
+    s = search2.shaper_setup(sh)
+    r = second_loop.run(dict(s), None, end_s=480.0, targets=parasite.build_list(sh))
+    m = ft.finish(ft.new_root(s, sh), 480.0, fixed=True)
+    assert m.eng.vim == r["vim_from_kills"]
+    assert m.eng.xp == r["xp"] and m.eng.level == r["level"]
+    assert m.owned == r["items"] and m.eng.t == r["t"]
+
+
+def test_root_offers_the_existing_routes():
+    import route_order
+    root = ft.new_root(search2.shaper_setup("basko"), "basko")
+    acts = ft.actions(root)
+    assert acts[0] == "next"
+    assert len(acts) == len(route_order.routes())     # 'next' = his own route, + the other 9
+    assert all(a.startswith("route:") for a in acts[1:])
+
+
+def _fake_score(bonus):
+    def f(r, ctx):
+        acts = r.get("actions", [])
+        v = sum(bonus.get(a.split(":")[0], -1.0) for a in acts)
+        return v, {"first_back_spent": 0.0}
+    return f
+
+
+def test_tree_keeps_the_fixed_route_when_every_alternative_is_worse(monkeypatch):
+    # every choice but 'keep clearing' costs 1: the best path is the root
+    monkeypatch.setitem(ft.TREE, "max_depth", 2)
+    res = ft.search("basko", "human", "human2014", parallel_ok=False, score_fn=_fake_score({"next": 0.0}))
+    assert res["best"] is res["root"]
+    s = ft.summarize(res)
+    assert s["gain"] == 0 and s["actions"] == []
+
+
+def test_tree_finds_a_better_choice(monkeypatch):
+    # a back pays: the tree must find it
+    monkeypatch.setitem(ft.TREE, "max_depth", 3)
+    res = ft.search("basko", "human", "human2014", parallel_ok=False,
+                    score_fn=_fake_score({"next": 0.0, "back": 5.0}))
+    assert "back" in res["best"].actions and res["best"].value == 5.0
+
+
+# ------------------------------------------------------------ ganks
+def test_gank_before_the_first_ward_beats_one_after():
+    # aggressive laners ward first at 3:30: the same gank at 3:00 and 4:00
+    s = search2.shaper_setup("freia")
+    mv = ft.map_values("aggressive")
+    early = ft.gank_lookup(s, 3, "aggressive", "human2014", "fish-s", 180.0, 1.0)
+    late = ft.gank_lookup(s, 3, "aggressive", "human2014", "fish-s", 240.0, 1.0)
+    assert early["up"] == 0.0 and late["up"] == 1.0
+    assert early["called_off"] < late["called_off"]
+    assert ft.gank_vim(early, 0.0, mv)[0] > ft.gank_vim(late, 0.0, mv)[0]
+
+
+def _g(**kw):
+    g = {"net3": 0.10, "v3_time": -0.07, "v3_dmg": 0.25, "v3_kill": 0.02, "v3_burn": 0.0, "v3_out": 0.01,
+         "v3_hp": -0.15, "v3_death": 0.0, "called_off": 0.3, "died": 0.0, "hp_end": 0.8, "kill": 0.0,
+         "net": 0.1, "start": 1.0, "detour_s": 0.0, "p_wards": 0.3, "up": 1.0, "lane": "lane-top"}
+    g.update(kw)
+    return g
+
+
+def test_collapse_cuts_a_gank_more_when_they_know():
+    mv = _mv()
+    blind, _ = ft.gank_vim(_g(), 0.0, mv)
+    known, _ = ft.gank_vim(_g(), 1.0, mv)
+    none, _ = ft.gank_vim(_g(), 0.0, None)
+    assert known < blind < none
+    # a detour costs his clearing time
+    assert ft.gank_vim(_g(detour_s=4.0), 0.0, mv)[0] < blind
+
+
+def test_default_end_gank_goes_in_only_if_it_pays():
+    bad = _g(net3=-0.5, v3_death=-0.4)
+    ctx = {"mv": _mv(), "preset": "human", "horizon": 480.0, "invaded": None,
+           "gank": lambda *a: bad}
+    ev = {"kind": "gank", "from": "buff-ugger-w", "t_from": 290.0, "t0": 300.0, "t1": 315.0,
+          "level": 5, "hp": 0.9, "place": "lane-top"}
+    r = {"dead": False, "vim": 0.0, "xp": 0.0, "level": 5, "items": [], "events": [dict(ev, default=True)]}
+    assert ft.score(r, ctx)[1]["ganks"] == 0.0
+    r["events"] = [dict(ev, default=False, g=bad)]
+    assert ft.score(r, ctx)[1]["ganks"] < 0.0
+
+
+# ------------------------------------------------------------ the enemy on the map
+def test_invaded_camp_is_not_there_to_take():
+    s = search2.shaper_setup("basko")
+    inv = {"camp": ft.invade_camp(), "done_s": 115}
+    root = ft.new_root(s, "basko", inv)
+    assert inv["camp"] not in root.route_left
+    assert root.up_at[inv["camp"]] == 115 + 300          # buffs respawn 5:00 after the take
+    m = ft.finish(ft.new_root(s, "basko", inv), 480.0)
+    takes = [ev for ev in m.events if ev["place"] == inv["camp"]]
+    assert all(ev["t0"] >= 415 for ev in takes)
+    # a counter-jungled camp is not a choice while it is down
+    n = ft.new_root(s, "basko", inv)
+    ft.step_clear_camp(n, n.route_left[0])
+    assert not any(a == "camp:" + inv["camp"] for a in ft.actions(n))
+
+
+def _camp_event(place, t0, t1, vim=80.0, xp=150.0, kind="camp"):
+    return {"kind": kind, "place": place, "t_from": t0 - 5, "t0": t0, "t1": t1, "vim": vim, "xp": xp,
+            "level": 3, "hp": 0.8}
+
+
+def test_a_steal_costs_the_camp_and_the_enemy_gain():
+    # a huge steal rate: the camp is surely gone -> his Vim + XP x 0.5, twice
+    mv = _mv(cj_from_s=0, cj_blind_per_min=1e4, cj_known_per_min=0.0, dip_per_min=0.0)
+    ev = _camp_event("fish-s", 200.0, 215.0)
+    gone, by = ft.steals([_camp_event("buff-ugger-w", 100.0, 120.0), ev], 220.0, "human", mv)
+    want = (80.0 + 150.0 * KNOBS["v3_xp_in_vim"]) * (1 + ft.TREE["steal_enemy_gain"])
+    assert by["fish-s"] == pytest.approx(want, rel=1e-6)
+    # no rates, no loss
+    zero = _mv(cj_blind_per_min=0.0, cj_known_per_min=0.0, dip_per_min=0.0)
+    assert ft.steals([ev], 220.0, "human", zero)[0] == 0.0
+
+
+def test_seen_on_top_frees_his_bottom_side():
+    mv = _mv(cj_from_s=0, cj_blind_per_min=0.0, cj_known_per_min=2.0, dip_per_min=0.0)
+    take = _camp_event("fish-s", 280.0, 295.0)            # bottom side
+    gank = {"kind": "gank", "default": False, "from": "fungus-w", "t_from": 200.0, "t0": 210.0,
+            "t1": 225.0, "level": 3, "hp": 0.9, "place": "lane-top"}
+    near = _camp_event("fungus-w", 190.0, 200.0)          # top side, where he is
+    seen = ft.steals([near, gank, take], 300.0, "human", mv)[1]
+    unseen = ft.steals([near, take], 300.0, "human", mv)[1]
+    assert seen.get("fish-s", 0) > 0 and unseen.get("fish-s", 0) == 0
+    # the side he was seen on is not the one robbed while it is known
+    assert seen.get("fungus-wsw", 0) == 0 or seen["fungus-wsw"] < seen["fish-s"]
+
+
+def test_enemy_jungler_ward_sees_a_buff_and_tells_where_he_is():
+    w = ft.ej_ward()
+    assert any(p.startswith("buff-") for p in w["sees"])
+    mv = ft.map_values("human")
+    camp = next(p for p in w["sees"] if p.startswith("buff-"))
+    kn = ft.knowledge([_camp_event(camp, 200.0, 220.0)], "human", mv)
+    assert kn and kn[0][3] > 0.9                # its first ward is up at 3:20, a 20 s fight is seen
+    kn0 = ft.knowledge([_camp_event(camp, 100.0, 120.0)], "human", mv)
+    assert not kn0                              # no ward yet at 1:40 (from 2:30)
+
+
+def test_parasite_is_not_a_choice_before_it_is_up():
+    n = ft.new_root(search2.shaper_setup("freia"), "freia")
+    assert ft.do_parasite(n) is False and not n.parasite_done
