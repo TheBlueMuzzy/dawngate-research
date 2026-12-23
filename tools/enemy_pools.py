@@ -624,6 +624,7 @@ def _gank_value_e2a(setup, level, comps, preset, pool, start_health, seeds, cach
     """gank_value with the vision model and / or gank value v3 (see its doc)."""
     import vision
     if from_camp is not None:
+        vision.check_own_camp(from_camp)
         # the walk in from that camp: the route's last camp decides the lane
         # and the walk (sim.lane_and_tower), so make it the route
         setup = dict(setup, route=[from_camp])

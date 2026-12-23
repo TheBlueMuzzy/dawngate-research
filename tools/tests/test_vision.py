@@ -394,3 +394,16 @@ def test_plan_key_ignores_line_endings(monkeypatch):
         keys.append(vision._key())
         monkeypatch.setattr(builtins, "open", real_open)
     assert keys[0] == keys[1]
+
+
+def test_enemy_side_camp_is_a_clear_error():
+    # e2a review B1: a counter-jungle gank (enemy-side camp) is step e2b
+    import pytest
+    s = search2.shaper_setup("basko")
+    assert "ugger-e" not in vision.own_camps()
+    with pytest.raises(ValueError, match="own side"):
+        ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="human", seeds=1, from_camp="ugger-e")
+    with pytest.raises(ValueError, match="own side"):
+        vision.p_seen("lane-top", "ugger-e", 300, "human", 11.0)
+    with pytest.raises(ValueError, match="own side"):
+        vision.p_knows_camp("ugger-e", 300, "human")

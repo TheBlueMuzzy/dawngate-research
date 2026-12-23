@@ -153,6 +153,18 @@ def own_camps():
     return {c["place"]: c["pos"] for c in sim.side_camps()}
 
 
+def check_own_camp(camp):
+    """Gank paths start only at his own side's camps (sim.side_camps). An
+    enemy-side camp (a counter-jungle gank, step e2b) raises a clear
+    ValueError instead of a KeyError deep in sim.camps_for (e2a review B1)."""
+    camps = own_camps()
+    if camp not in camps:
+        raise ValueError(f"{camp!r} is not one of his own side's camps ({', '.join(sorted(camps))}): "
+                         "vision and gank_value(from_camp=) take own-side camps only; "
+                         "counter-jungle ganks come in step e2b")
+    return camps[camp]
+
+
 def own_buffs():
     return {k: v for k, v in own_camps().items() if k.startswith("buff-")}
 
@@ -547,6 +559,7 @@ def p_seen(lane, camp, t, preset, speed_mps=None):
     ways = pl["ways"].get(camp)
     if ways is None:
         # a camp not on this lane's side: its ways in, measured now
+        check_own_camp(camp)
         lane_xy = _places()[lane]
         raw, _ = _ways_in(lane, [camp])
         ways = [{"via": wy["via"], "metres": round(wy["metres"], 2),
@@ -575,7 +588,7 @@ def p_knows_camp(camp, t, preset):
     pv = preset_values(preset)
     if pv is None:
         return {"p": 0.0, "by": []}
-    xy = own_camps()[camp]
+    xy = check_own_camp(camp)
     cpx = np.array([terrain.snap(*xy)], dtype=float)
     u = up(t, preset)
     q, by = 1.0, []
