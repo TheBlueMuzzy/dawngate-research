@@ -19,7 +19,7 @@ Branch `dev/sim2-c`.
   - Freia: "buff-ugger-w, his pigs, then the end gank, back": first back 5:37 (5:26), Vim at 10:00 3,574 (3,453, +121).
 - **Picks: 3 of 4 goals pick the same build**. Petrus Scaling's 6th item moves **Justice -> Rampancy**: a tie flip (0.0001 of score apart; a tie is 0.04). Rampancy is what the live Scaling tab already has.
 - **The risky reading's picks**: Scaling also Rampancy; Freia the same build. **Armor and Burst can't take the solo Parasite at all**: with their first back (Might; Power + Time) he doesn't keep 30% Health.
-- **Old results unchanged**: the old picks path (`--fixed-route`) is byte-identical to the code before step (f) (proof at the end). Tests: **361 pass**. Code breaks: **12 of 12 caught**.
+- **Old results unchanged**: the old picks path (`--fixed-route`) is byte-identical to the code before step (f) (proof at the end). Tests: **361 pass**. Code breaks: **12 of 12 caught**. After the review fixes: **371 pass**, and the review's 12 breaks + 3 new are all caught (see "Review fixes").
 - Run it:
   - Tree: `python tools/first_clear_tree.py --table --polish` (seeded from results/first_clear_tree.json). Petrus and Freia take 6-19 min per cell (the risky search), the others 3-10. Run one jungler (or preset / pool) per process with `--out`. **At most 4 at once**: each process holds ~49 GB of Windows memory (30 workers); 6 at once ran out.
   - Picks: `python tools/sim2_picks.py <goal>` (tree, default reading -> results/sim2_picks_tree.*), `--risky` (-> results/sim2_picks_risky.*), `--fixed-route` (the old path -> results/sim2_picks.*). `--tree-preset` / `--tree-pool` pick another cell, written to its own files (results/sim2_picks_tree_<preset>_<pool>.*, risky likewise) so cells never merge.
@@ -154,6 +154,16 @@ Branch `dev/sim2-c`.
 - The tree with TREE `parasite` True is e2b's path: the old readings (no_parasite, parasite_at_25) run as before; e2b's 35 tree tests pass (one now sets `parasite` True itself).
 - Tests: **361 pass** (345 + 16 in tools/tests/test_step_f.py).
 - Code breaks (.scratch/dawngate-f/mutate.py, in a separate worktree): **12 of 12 caught**: Parasite back on · join 0.3 · the probe takes the Parasite · risky never searched · risky searched with it off · Vim at the back after shopping · the first back buys at every back (caught by its own test, added after it was missed) · the first clear's end from the back · picks ignore the switch · the fixed route writes the tree's files · the risky reading reads the default policy · alternatives only at 8:00.
+
+## Review fixes (f review, .scratch/dawngate-f-review/REPORT.md)
+- Commits 5405eae (code + 10 tests), 8a63d63 (risky json), c993e4a (docs), and this one.
+- **Tests for the picks side of the risky reading**: goal_curves in tree mode (Scaling's back gives the solo-Parasite curve, Armor's is skipped), main()'s flags, the risky tie-break and the "same as default" branch replaying with the Parasite on.
+- **Another tree cell gets its own files** (`sim2_picks_tree_<preset>_<pool>.*`): no more mixing cells in one file.
+- **`gain` means one thing**: in the picks' `curves_from.tree`, gain = the normal branch's gain in both readings (value minus the fixed route); the risky's EV gain is kept as `ev_gain`. The tie-break re-bases on the same.
+  - Stored result changed: results/sim2_picks_risky.json, only those fields (Petrus Scaling 537 -> 621, Freia 556 -> 569; ev_gain added). Written from picks_policy, not a picks re-run: gain feeds no curve and no pick. The tree file's records are unchanged (checked: all 4 goals the same, Petrus's tie-break replays the same).
+- **The tie at 8:00 replays both policies** and flags a stale table (see UNSURE).
+- **Code breaks**: the review's 8 missed breaks are all caught now, plus 3 new ones (each fix undone): **15 of 15** of the review's set + new (.scratch/dawngate-f-fix/mutate.py).
+- Tests: **371 pass** (361 + 10).
 
 ## For the next step
 ```
