@@ -34,6 +34,68 @@ SHAPERS = ("basko", "petrus", "salous", "freia", "desecrator", "viridian")   # S
 PETRUS_GOALS = ("petrus_armor", "petrus_scaling", "petrus_burst")
 LOG = []
 
+# Step (f): where the vim / level / kill curves come from.
+#   "tree"  (default): the jungler's best first-clear policy from the tree
+#           table (results/first_clear_tree.json, cell preset x pool, normal
+#           branch): its route order, first back time and the Vim he carries
+#           into it (first_clear_tree.policy_curves). reading "solo_parasite"
+#           = the risky option (a solo Parasite at 5:00), kept apart in its
+#           own files.
+#   "fixed" (--fixed-route): the fixed route + fixed first back
+#           (search2.make_curves), the old path: byte-identical outputs.
+#   python tools/sim2_picks.py petrus_armor                 tree, default reading -> results/sim2_picks_tree.*
+#   python tools/sim2_picks.py petrus_armor --risky         tree, solo Parasite   -> results/sim2_picks_risky.*
+#   python tools/sim2_picks.py petrus_armor --fixed-route   the old path          -> results/sim2_picks.*
+#   --tree-preset P / --tree-pool Q: another tree cell (default human / human2014)
+#   (the module docstring is left as it was: it is written into the json's "note")
+CURVES = {"from": "tree", "preset": "human", "pool": "human2014", "reading": "default"}
+CURVE_FLAG_S, CURVE_FLAG_VIM = 15.0, 100.0     # a tied tree policy that moves the first back by this much or the Vim at 10:00 by this much is flagged
+
+
+def out_paths():
+    """(json, md, log) for the current CURVES mode: the old path writes the
+    old files; the tree's readings write their own, so results stay apart."""
+    if CURVES["from"] == "fixed":
+        tag = ""
+    else:
+        tag = "_tree" if CURVES["reading"] == "default" else "_risky"
+    return (os.path.join(RESULTS, f"sim2_picks{tag}.json"), os.path.join(RESULTS, f"sim2_picks{tag}.md"),
+            os.path.join(RESULTS, f"sim2_picks{tag}.log"))
+
+
+class NoCurve(Exception):
+    """This goal can't start from the tree policy (e.g. the risky reading's
+    solo Parasite isn't safe with the goal's first back)."""
+
+
+def goal_curves(sh, setup, fb):
+    """(curves, info) for one goal. Fixed: search2.make_curves, info None."""
+    if CURVES["from"] == "fixed":
+        return s2.make_curves(setup, fb), None
+    import first_clear_tree as ft
+    pol = ft.picks_policy(sh, CURVES["preset"], CURVES["pool"], CURVES["reading"])
+    with ft.parasite_allowed(pol["parasite"]):
+        c = ft.policy_curves(setup, fb, sh, pol["actions"], CURVES["preset"], CURVES["pool"])
+    if c is None:
+        raise NoCurve(f"the tree policy {[a for a in pol['actions'] if a != 'next']} is not possible with "
+                      f"first back {fb} (a choice on it fails: e.g. the solo Parasite is not safe with these items)")
+    fixed = s2.make_curves(setup, fb)
+    info = {"policy": c.pop("policy"), "tree": {k: pol[k] for k in ("value", "gain", "horizons", "reading", "cell")},
+            "fixed_curve": {k: fixed[k] for k in ("fb_t", "vim_at_fb", "vim_10", "kills_10", "level_10")},
+            "alternatives": [], "flags": []}
+    for acts, why, gaps in ft.policy_alternatives(sh, pol):
+        with ft.parasite_allowed(pol["parasite"]):
+            ca = ft.policy_curves(setup, fb, sh, acts, CURVES["preset"], CURVES["pool"])
+        row = {"actions": acts, "why": why, "gaps": gaps}
+        if ca is not None:
+            ca.pop("policy")
+            row.update({k: ca[k] for k in ("fb_t", "vim_at_fb", "vim_10", "kills_10", "level_10")})
+            if abs(ca["fb_t"] - c["fb_t"]) >= CURVE_FLAG_S or abs(ca["vim_10"] - c["vim_10"]) >= CURVE_FLAG_VIM:
+                info["flags"].append(f"a tied policy ({why}) moves the curve: first back {c['fb_t']:.0f} -> "
+                                     f"{ca['fb_t']:.0f} s, Vim at 10:00 {c['vim_10']:.0f} -> {ca['vim_10']:.0f}")
+        info["alternatives"].append(row)
+    return c, info
+
 
 def log(m=""):
     print(m, flush=True)
@@ -181,10 +243,19 @@ def run_goal(key, goal, vv_all, save_vv=None):
     setup = s2.shaper_setup(sh)
     live, live_fb, live_src = live_build(goal)
     fb = goal.get("first_back") or live_fb or s2.default_first_back(sh)
-    curves = s2.make_curves(setup, fb)
+    curves, cinfo = goal_curves(sh, setup, fb)
     log(f"\n=== {goal['name']} ({sh}); first back {fb}; vim curve {[(round(t), round(v)) for t, v in curves['vim']]}")
     res = {"name": goal["name"], "shaper": sh, "judge": goal["judge"], "first_back": fb, "curves": curves,
            "live": live, "live_source": live_src, "timings_s": {}}
+    if cinfo is not None:
+        res["curves_from"] = cinfo
+        fc = cinfo["fixed_curve"]
+        log(f"  curves from the tree ({cinfo['tree']['reading']}, {'/'.join(cinfo['tree']['cell'])}): "
+            f"{[a for a in cinfo['policy']['actions'] if a != 'next']}; first back {curves['fb_t']:.0f} s "
+            f"(fixed {fc['fb_t']:.0f}), Vim then {curves['vim_at_fb']:.0f} (fixed {fc['vim_at_fb']:.0f}), "
+            f"at 10:00 {curves['vim_10']:.0f} (fixed {fc['vim_10']:.0f})")
+        for f_ in cinfo["flags"]:
+            log(f"  UNSURE: {f_}")
 
     # pair interactions for this goal's pool (kept in vim_values.json)
     t = time.time()
@@ -761,7 +832,7 @@ def spikes_text(x):
     return t
 
 
-def write_picks_md(allres):
+def write_picks_md(allres, path=None):
     mixes = next((r.get("grid_mixes") for r in allres.values() if r.get("grid_mixes")), None) or []
     mix_txt = ", ".join(f"{1 - m['magic']:.0%} physical ({m['label']}, weight {m['weight']:.0%})" for m in mixes) or "?"
     L = ["# Sim 2.0 picks (step b): the pick per goal vs the live tab", "",
@@ -932,12 +1003,27 @@ def write_picks_md(allres):
                 L.append(f"| {c['item']} | {c['price']} | {c['stat_price']} | {c['passive_worth']:+.0f} | "
                          f"{c['efficiency']:.2f} | {c['verdict']} |")
             L.append("")
-    open(os.path.join(RESULTS, "sim2_picks.md"), "w", encoding="utf-8", newline="").write("\n".join(L) + "\n")
+    if CURVES["from"] != "fixed":
+        L[1:1] = ["", f"**Step (f): the curves start from the first-clear tree** (reading '{CURVES['reading']}', cell "
+                      f"{CURVES['preset']} / {CURVES['pool']}): each goal's 'curves_from' in the json has the policy, "
+                      "its first back and Vim vs the fixed route's, and any tied policy that would move them. "
+                      "The fixed-route picks: results/sim2_picks.md."]
+    open(path or os.path.join(RESULTS, "sim2_picks.md"), "w", encoding="utf-8", newline="").write("\n".join(L) + "\n")
 
 
 def main(argv):
     goals = s2.load_goals()
     only_values = "--values" in argv
+    if "--fixed-route" in argv:
+        CURVES["from"] = "fixed"
+    if "--risky" in argv:
+        CURVES["reading"] = "solo_parasite"
+    for flag in ("--tree-preset", "--tree-pool"):
+        if flag in argv:
+            i = argv.index(flag)
+            CURVES[flag[7:]] = argv[i + 1]
+            argv = argv[:i] + argv[i + 2:]
+    picks_path, md_path, log_path = out_paths()
     keys = [a for a in argv if not a.startswith("--")]
     if only_values or not keys:
         vv = run_values()
@@ -947,7 +1033,7 @@ def main(argv):
         parallel.shutdown()
         return
     keys = keys or list(PETRUS_GOALS)
-    allres = json.load(open(PICKS_PATH, encoding="utf-8"))["goals"] if os.path.exists(PICKS_PATH) else {}
+    allres = json.load(open(picks_path, encoding="utf-8"))["goals"] if os.path.exists(picks_path) else {}
     def save_vv():
         json.dump(vv, open(VV_PATH, "w", encoding="utf-8", newline=""), indent=1)
 
@@ -963,9 +1049,15 @@ def main(argv):
         s2.pmap = cache.pmap
         try:
             allres[k] = run_goal(k, goals[k], vv["shapers"], save_vv)
+        except NoCurve as e:
+            log(f"\n=== {k}: SKIPPED: {e}")
+            allres[k] = {"name": goals[k]["name"], "shaper": goals[k]["shaper"], "skipped": str(e)}
+            json.dump({"note": __doc__.strip(), "goals": allres}, open(picks_path, "w", encoding="utf-8", newline=""),
+                      indent=1, default=str)
+            continue
         except sim2_cache.BudgetSpent as e:
             log(f"  PARTIAL: time budget spent ({e}); {cache.misses} jobs judged and cached. Re-run to continue.")
-            with open(os.path.join(RESULTS, "sim2_picks.log"), "a", encoding="utf-8", newline="") as f:
+            with open(log_path, "a", encoding="utf-8", newline="") as f:
                 f.write("\n".join(LOG) + "\n")
             parallel.shutdown()
             sys.exit(3)
@@ -974,10 +1066,10 @@ def main(argv):
             s2.pmap = parallel.pmap
         log(f"  cache: {cache.hits} jobs reused, {cache.misses} judged")
         allres[k]["knobs"] = gk
-        json.dump({"note": __doc__.strip(), "goals": allres}, open(PICKS_PATH, "w", encoding="utf-8", newline=""),
+        json.dump({"note": __doc__.strip(), "goals": allres}, open(picks_path, "w", encoding="utf-8", newline=""),
                   indent=1, default=str)
-        write_picks_md(allres)
-    with open(os.path.join(RESULTS, "sim2_picks.log"), "a", encoding="utf-8", newline="") as f:
+        write_picks_md({g: r for g, r in allres.items() if not r.get("skipped")}, md_path)
+    with open(log_path, "a", encoding="utf-8", newline="") as f:
         f.write("\n".join(LOG) + "\n")
     parallel.shutdown()
 

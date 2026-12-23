@@ -391,7 +391,9 @@ KNOBS = {
     # nothing gets nothing (e2a review A1). GUESSES, and the lever the v3
     # rankings rest on (STEP_E2A.md UNSURE, first line): Muzzy will be asked
     # how often his laners follow up a gank, and for how much.
-    "v3_our_laners_join": 0.3,
+    # Muzzy (2026-12-23), how often our laners joined his ganks: "Often
+    # (~60%)" -> join 0.6 (was 0.3, a guess). The damage share stays a guess.
+    "v3_our_laners_join": 0.6,
     "v3_our_laners_damage": 0.3,
     # Enemy Freia's Rage at the start of a gank: where it settles out of
     # combat (as our Freia's engine, freia.RAGE_SPLIT).

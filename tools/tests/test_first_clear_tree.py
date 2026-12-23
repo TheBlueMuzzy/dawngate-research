@@ -365,6 +365,7 @@ def _parasite_node(monkeypatch, hp, won=True, safe=None):
 
 
 def test_the_parasite_needs_its_safe_margin(monkeypatch):
+    monkeypatch.setitem(ft.TREE, "parasite", True)       # the risky reading's rule (off by default since step f)
     m = ft.TREE["parasite_safe_margin"]
     assert m > 0
     line = KNOBS["parasite_safe_hp_share"]

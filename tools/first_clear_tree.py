@@ -71,7 +71,8 @@ TREE = {
     "min_camp_start_hp": 0.20,   # below this share of Health he doesn't START a camp after a choice: it counts as "would kill him" (refused as a choice; ends the default clear with a back). The engine lets him clear on to ~5% (it only checks he survives), which a player wouldn't risk: an enemy jungler or laner showing up kills him (e2b review: Freia cleared ugger-w down to 6%). 20% ~ one camp's worth of damage margin. 0 = off. The fixed route (the baseline, = second_loop.run) is not changed
     "target_dmg_by_effect": True,  # the target's damage counts only when it kills or makes it recall (e2b review fix 10): damage that does neither regenerates; what it costs the target in lane is already in 'out' / the recall, the kill in 'kill'. False = v3 as it is (damage share at the currency rate)
     "tie_vim": 25.0,             # a runner-up policy within this many Vim of the best is a tie (the table says so): smaller than one small camp (fungus ~60 Vim with its XP) and than the model's guessed parts
-    "parasite": True,            # the Parasite is a choice (False: the "no solo Parasite at 5:00" reading, every cell reported both ways)
+    "parasite": False,           # a SOLO Parasite take is a choice. Off by default (step f): Muzzy (2026-12-23): "Some builds and shapers could do it, but it's a big risk. Generally the debuffs and damage that the parasite do mean you need someone else to also help. solo sometimes, but not usually". The solo take stays reachable: every cell also reports it as the "risky option" reading (solo_parasite: its Vim and the Health he keeps). True = e2b's default (the old path, no_parasite reading instead). Team takes (a laner helps): a later step
+    "parasite_probe": True,      # with "parasite" off: the take is still simulated where it would be a choice and noted (PARASITE_TRIES), never taken: the search is the same, and the notes say whether the risky reading can differ (run_combo searches it only then)
     "parasite_safe_margin": 0.05,  # Health share he must keep ABOVE the 25% "safe" line (knob parasite_safe_hp_share) for the tree to take the Parasite: the tree picks the one back time + items out of ~10 that clears the line (a selection, like the horizon), and one item swap at the first back moves his Health left by 7 points (Freia Time -> Clarity: 24% -> 31%; Petrus Power -> Might: dies -> 25.4%); 5 points is about half of that, so a take kept by less is noise (e2b review doubt 1)
 }
 
@@ -494,15 +495,23 @@ def recall_and_shop(n):
     vim_now = KNOBS["starting_vim"] + e.vim + passive_vim(e.t) - n.spent
     left = vim_now
     owned = n.owned
-    for tg in n.targets:
-        owned, left = second_loop.shop(owned, tg, left)
-        if tg not in owned:
-            break
+    if n.buys is not None:
+        # policy_curves (step f): as second_loop.run's `buys`: the first
+        # back buys exactly these, later backs buy nothing (the Vim is kept)
+        if not n.bought:
+            for b in n.buys:
+                owned, left = second_loop.shop(owned, b, left)
+            n.bought = True
+    else:
+        for tg in n.targets:
+            owned, left = second_loop.shop(owned, tg, left)
+            if tg not in owned:
+                break
     n.owned = owned
     n.spent += vim_now - left
     second_loop.set_items(e, owned)
     n.events.append({"kind": "back", "place": sim.FOUNTAIN_ID, "t_from": t, "t0": t, "t1": e.t,
-                     "spent": vim_now - left, "items": list(owned)})
+                     "spent": vim_now - left, "items": list(owned), "vim_now": vim_now})
     n.pos = sim.FOUNTAIN_ID
     n.last_kind = "back"
 
@@ -541,13 +550,15 @@ def do_parasite(n, from_fountain=False):
     when it is 'safe' (wins with >= parasite_safe_hp_share Health) with
     TREE's parasite_safe_margin on top, and TREE["parasite"] is on."""
     import parasite
-    if not TREE["parasite"] or n.parasite_done or n.pos not in parasite.WALK_M:
+    if not (TREE["parasite"] or TREE["parasite_probe"]) or n.parasite_done or n.pos not in parasite.WALK_M:
         return False
     e = n.eng
     if e.t + parasite.WALK_M[n.pos] * 34.0 / e.stats().move < 300.0 - TREE["wait_max_s"]:
         return False
     r = parasite.parasite_take(engine=e, from_place=n.pos)
     PARASITE_TRIES.append((e.t, float(r["hp_share"]), bool(r["won"]), bool(r["safe"])))
+    if not TREE["parasite"]:
+        return False               # the probe: tried and noted, never taken
     if not r["safe"] or r["hp_share"] < KNOBS["parasite_safe_hp_share"] + TREE["parasite_safe_margin"]:
         return False
     t_from = e.t
@@ -740,6 +751,8 @@ def apply(n, a, ctx):
 
 
 Node.end_now = False
+Node.buys = None        # policy_curves: the first back's buys (None: shop n.targets, the tree's own rule)
+Node.bought = False
 
 
 # ------------------------------------------------------------------ the score
@@ -1192,6 +1205,153 @@ def _best_desc(n):
     return n.best_desc
 
 
+# ------------------------------------------------------------------ the build picks' curves (step f)
+def _policy_run(setup, sh, acts, buys, end_s, preset, pool, invaded=None):
+    """One policy played to end_s with the first back buying `buys`
+    (later backs buy nothing), as second_loop.run(buys=...). acts == []:
+    the fixed route exactly (finish(fixed=True), = second_loop.run).
+    Returns the finished node (None: a choice isn't possible)."""
+    ctx = make_ctx(sh, preset, pool, invaded)
+    ctx["setup"] = dict(setup)
+    n = new_root(ctx["setup"], sh, invaded)
+    n.buys = list(buys)
+    for a in acts:
+        if a not in actions(n):
+            return None
+        c = apply(n, a, ctx)
+        if c is None:
+            return None
+        n = c
+    return finish(n, end_s, fixed=not acts)
+
+
+def _curve_logs(n):
+    """second_loop.run's log, rebuilt from a finished node: the first clear's
+    end ('end', level), each loop camp (rounded 'end', level), and the first
+    back's event (its 'vim_now' = the Vim before he shops). The first clear's end = the end of his last
+    fight before the first back (a camp, a gank's 15 s or the Parasite)."""
+    ev = n.events
+    backs = [i for i, x in enumerate(ev) if x["kind"] == "back"]
+    i0 = backs[0] if backs else len(ev)
+    log = []
+    before = [x for x in ev[:i0] if x["kind"] in ("camp", "parasite")]
+    if before:
+        log.append({"what": "first clear", "end": before[-1]["t1"], "level": before[-1]["level"]})
+    for x in ev[i0 + 1:]:
+        if x["kind"] in ("loop", "camp", "parasite"):
+            log.append({"what": x["place"], "end": round(x["t1"]), "level": x["level"]})
+    return log, (ev[i0] if backs else None)
+
+
+def policy_curves(setup, first_back, sh, acts, preset="human", pool="human2014", invaded=None):
+    """search2.make_curves for one tree policy (an action list from
+    results/first_clear_tree.json): his route order, his first back's time
+    and the Vim he carries into it come from the policy, not the fixed
+    route. Same fields as make_curves, plus 'policy' facts. acts == [] gives
+    make_curves' numbers (the fixed route; tested).
+    The Parasite on a policy (the risky reading) needs TREE parasite on."""
+    end_s = 600.0
+    n1 = _policy_run(setup, sh, acts, first_back, end_s, preset, pool, invaded)
+    if n1 is None or n1.dead:
+        return None
+    log1, fb0 = _curve_logs(n1)
+    e = n1.eng
+    vim_total = KNOBS["starting_vim"] + e.vim + passive_vim(e.t)
+    start_spend = sum(_full_cost(x) for x in setup.get("items", []) + setup.get("consumables", []))
+    v10 = vim_total - start_spend
+    fb_t = float(round(fb0["t1"]))
+    vim_left = float(round(fb0["vim_now"]))        # = make_curves' run without buys: the Vim before he shops
+    vim_pts = [(0.0, 0.0), (fb_t, vim_left), (600.0, float(v10))]
+    vim_pts += [tuple(map(float, p)) for p in KNOBS["sim2_vim_after_10"]]
+    lv = [(0.0, 1.0)]
+    for row in log1:
+        lv.append((float(row["end"]), float(row["level"])))
+    lv.append((600.0, float(e.level)))
+    lv += [tuple(map(float, p)) for p in KNOBS["sim2_level_after_10"]]
+    lv.sort()
+    lv = [(t, float(v)) for t, v in zip([p[0] for p in lv], np.maximum.accumulate([p[1] for p in lv]))]
+    kp = [(0.0, 0.0), (600.0, float(e.kills))]
+    kp += [(float(t), float(max(k, e.kills))) for t, k in KNOBS["sim2_kills_after_10"]]
+    pe = [x for x in n1.events if x["kind"] == "parasite"]
+    return {"vim": vim_pts, "level": lv, "kills": kp, "fb_t": fb_t, "vim_at_fb": vim_left, "vim_10": float(v10),
+            "kills_10": e.kills, "level_10": e.level,
+            "policy": {"actions": list(acts), "preset": preset, "pool": pool,
+                       "route": [x["place"] for x in n1.events if x["kind"] == "camp"],
+                       "ganks": sum(1 for x in n1.events if x["kind"] == "gank"),
+                       "parasite_hp": pe[0]["hp"] if pe else None}}
+
+
+class parasite_allowed:
+    """TREE parasite set for a block (the risky reading's replays)."""
+
+    def __init__(self, on):
+        self.on = on
+
+    def __enter__(self):
+        self.old = TREE["parasite"]
+        TREE["parasite"] = self.on
+        return self
+
+    def __exit__(self, *a):
+        TREE["parasite"] = self.old
+
+
+READINGS = ("default", "solo_parasite")
+
+
+def picks_policy(sh, preset="human", pool="human2014", reading="default", path=None):
+    """The policy the build picks start from: one cell of the tree table
+    (normal branch: not invaded). reading "default" = the best policy (no
+    solo Parasite since step f); "solo_parasite" = the risky option's.
+    Returns {actions, value, gain, horizons (7:30 / 8:00 / 8:30), runner_up,
+    parasite (bool: the risky reading's replays need TREE parasite on)}."""
+    assert reading in READINGS, reading
+    rows = json.load(open(path or RESULTS, encoding="utf-8"))
+    o = next((r for r in rows if r["jungler"] == sh and r["preset"] == preset and r["pool"] == pool), None)
+    if o is None:
+        raise KeyError(f"no tree cell {sh}/{preset}/{pool} in {path or RESULTS}")
+    if "solo_parasite" not in o:
+        raise ValueError("the tree table predates step f (no solo_parasite reading): re-run it")
+    if reading == "solo_parasite" and not o["solo_parasite"]["same"]:
+        sp = o["solo_parasite"]
+        return {"actions": sp["actions"], "value": sp["value"], "gain": sp["gain"], "horizons": sp["horizons"],
+                "runner_up": sp["runner_up"], "parasite": True, "reading": reading,
+                "hp_kept": sp.get("hp_kept"), "cell": [sh, preset, pool]}
+    b = o["normal"]
+    return {"actions": b["actions"], "value": b["value"], "gain": b["gain"], "horizons": b["horizons"],
+            "runner_up": b["runner_up"], "parasite": reading == "solo_parasite", "reading": reading,
+            "same_as_default": reading == "solo_parasite", "cell": [sh, preset, pool]}
+
+
+def policy_alternatives(sh, pol):
+    """Policies that tie the picks' policy: its runner-up when the gap at
+    8:00 is under TREE tie_vim, or when the runner-up is ahead by at least
+    tie_vim at 7:30 or 8:30 (each replayed at the three end times, gains
+    over the fixed route pro-rated). [(actions, why, {horizon: gap})]."""
+    ru = pol.get("runner_up")
+    if not ru or not ru.get("actions"):
+        return []
+    _, preset, pool = pol["cell"]
+    with parasite_allowed(pol["parasite"]):
+        hz = horizon_gains(sh, preset, pool, ru["actions"])
+    gaps = {}
+    for h, x in hz.items():
+        mine = (pol["horizons"].get(h) or {}).get("value")
+        gaps[h] = None if x["value"] is None or mine is None else mine - x["value"]
+    why = []
+    if ru["gap"] < TREE["tie_vim"]:
+        why.append(f"a tie at 8:00 ({ru['gap']:.0f} Vim)")
+    for h in ("450", "510"):
+        if gaps.get(h) is not None and gaps[h] <= -TREE["tie_vim"]:
+            why.append(f"ahead at {mmss(float(h))} by {-gaps[h]:.0f}")
+    return [(ru["actions"], "; ".join(why), gaps)] if why else []
+
+
+def _full_cost(name):
+    import items as itm
+    return itm.full_cost(name)
+
+
 # ------------------------------------------------------------------ the report
 def mmss(t):
     t = int(round(t))
@@ -1300,10 +1460,14 @@ def horizon_gains(sh, preset, pool, acts, invaded=None):
 def summarize(res):
     best, root = res["best"], res["root"]
     won = [hp for _, hp, w, _s in res.get("parasite_tries", []) if w]
-    return {"value": best.value, "fixed": root.value, "gain": best.value - root.value,
-            "actions": best.actions, "decisions": decision_list(best), "key": key_decisions(best),
-            "detail": _clean(best.detail), "fixed_detail": _clean(root.detail), "n_eval": res["n_eval"],
-            "parasite_best_hp": max(won) if won else None, "runner_up": _runner(res)}
+    out = {"value": best.value, "fixed": root.value, "gain": best.value - root.value,
+           "actions": best.actions, "decisions": decision_list(best), "key": key_decisions(best),
+           "detail": _clean(best.detail), "fixed_detail": _clean(root.detail), "n_eval": res["n_eval"],
+           "parasite_best_hp": max(won) if won else None, "runner_up": _runner(res)}
+    if not TREE["parasite"]:
+        out["parasite_n_tries"] = len(res.get("parasite_tries", []))
+        out["parasite_ok_tries"] = len(solo_ok(res.get("parasite_tries", [])))
+    return out
 
 
 def _runner(res):
@@ -1335,15 +1499,102 @@ def seeds_from(rows, sh):
     return out
 
 
+def solo_ok(tries):
+    """A try the tree would take (won, 'safe', above the line + margin)."""
+    return [t for t in tries if t[2] and t[3] and t[1] >= KNOBS["parasite_safe_hp_share"] + TREE["parasite_safe_margin"]]
+
+
+def _solo_reading(sh, preset, pool, beam, seeds, out):
+    """The risky option (TREE parasite off by default, step f): the cell
+    searched with the solo Parasite allowed. The default search already
+    tried the take at every node it reached (TREE parasite_probe) without
+    taking it: if no try there is one the tree would accept, the search
+    with the take allowed is the same search (every Parasite choice fails
+    the same way), so it is not run again. Health kept = his Health left
+    after the take on the risky path; parasite_at_25 = the cell at the
+    plain 25% line, run only when the best take sits between the lines."""
+    line, margin = KNOBS["parasite_safe_hp_share"], TREE["parasite_safe_margin"]
+    brs = [out[br] for br in ("normal", "invaded") if br in out]
+    won = [b["parasite_best_hp"] for b in brs if b["parasite_best_hp"] is not None]
+    n_ok = sum(b.get("parasite_ok_tries", 0) for b in brs)
+    out["solo_probe"] = {"tries": sum(b.get("parasite_n_tries", 0) for b in brs), "ok": n_ok,
+                         "best_hp": max(won) if won else None}
+    if not n_ok:
+        out["solo_parasite"] = dict(_reading(out), same=True, hp_kept=None, uses=False)
+        out["parasite_flip_margin"] = max(won) - line if won else None
+        if won and line <= max(won) < line + margin:
+            old = (TREE["parasite"], TREE["parasite_safe_margin"])
+            TREE["parasite"], TREE["parasite_safe_margin"] = True, 0.0
+            try:
+                out["parasite_at_25"] = _reading(_run_both(sh, preset, pool, beam, None, seeds))
+            finally:
+                TREE["parasite"], TREE["parasite_safe_margin"] = old
+        else:
+            out["parasite_at_25"] = dict(_reading(out), same=True)
+        return out
+    old = TREE["parasite"]
+    TREE["parasite"] = True
+    try:
+        so = _run_both(sh, preset, pool, beam, None, seeds)
+    finally:
+        TREE["parasite"] = old
+    brs = [so[br] for br in ("normal", "invaded") if br in so]
+    hps = [b["parasite_best_hp"] for b in brs if b["parasite_best_hp"] is not None] + won
+    rd = _reading(so)
+    rd.update(uses=uses_parasite(rd["actions"]), same=rd["actions"] == out["normal"]["actions"],
+              hp_kept=parasite_hp_on(sh, preset, pool, so["normal"]["actions"]), value=so["normal"]["value"],
+              detail=so["normal"]["detail"], runner_up=so["normal"]["runner_up"],
+              horizons=so["normal"]["horizons"], first_back=so["normal"]["detail"]["first_back_t"])
+    out["solo_parasite"] = rd
+    out["parasite_flip_margin"] = max(hps) - line if hps else None
+    if hps and line <= max(hps) < line + margin:
+        old = (TREE["parasite"], TREE["parasite_safe_margin"])
+        TREE["parasite"], TREE["parasite_safe_margin"] = True, 0.0
+        try:
+            out["parasite_at_25"] = _reading(_run_both(sh, preset, pool, beam, None, seeds))
+        finally:
+            TREE["parasite"], TREE["parasite_safe_margin"] = old
+    else:
+        out["parasite_at_25"] = dict(rd, same=True)
+    return out
+
+
+def parasite_hp_on(sh, preset, pool, acts, invaded=None):
+    """The Health share he keeps after the Parasite on this policy (None: no
+    take on it), replayed with the solo take allowed."""
+    if not uses_parasite(acts):
+        return None
+    old = TREE["parasite"]
+    TREE["parasite"] = True
+    try:
+        n = replay(sh, preset, pool, acts, invaded)
+    finally:
+        TREE["parasite"] = old
+    if n is None:
+        return None
+    hp = [ev["hp"] for ev in n.raw["events"] if ev["kind"] == "parasite"]
+    return hp[0] if hp else None
+
+
 def run_combo(sh, preset, pool, beam=None, log=None, seeds=None, readings=True):
     """Both branches (invaded at the start or not) and their expected value.
-    readings: also the cell without the Parasite branch ("no_parasite") and
-    with it at the plain 25% line ("parasite_at_25", margin 0), each run only
-    when it can differ; plus the margin at which the Parasite flips."""
+    readings, TREE parasite on (e2b): also the cell without the Parasite
+    branch ("no_parasite") and with it at the plain 25% line
+    ("parasite_at_25", margin 0), each run only when it can differ; plus the
+    margin at which the Parasite flips.
+    readings, TREE parasite off (step f default): the risky option
+    ("solo_parasite": the solo take allowed, its Vim and the Health he
+    keeps), searched only when a probe along his best path finds a take the
+    tree would accept; "no_parasite" is the default itself."""
     out = _run_both(sh, preset, pool, beam, log, seeds)
     if not readings:
         return out
     t0 = time.time()
+    if not TREE["parasite"]:
+        out["no_parasite"] = dict(_reading(out), same=True)
+        _solo_reading(sh, preset, pool, beam, seeds, out)
+        out["seconds"] += time.time() - t0
+        return out
     brs = [out[br] for br in ("normal", "invaded") if br in out]
     uses = any(uses_parasite(b["actions"]) for b in brs)
     hps = [b["parasite_best_hp"] for b in brs if b["parasite_best_hp"] is not None]
@@ -1417,8 +1668,21 @@ def print_combo(o):
     if ga:
         print("  gain at " + ", ".join(f"{mmss(float(h))} {g:+.0f}" if g is not None else f"{mmss(float(h))} -"
                                        for h, g in ga.items()) + " (pro-rated)")
+    sp = o.get("solo_parasite")
+    if sp is not None:
+        if sp["same"]:
+            pr = o.get("solo_probe") or {}
+            bh = "-" if pr.get("best_hp") is None else f"{pr['best_hp']:.1%}"
+            print(f"  risky option (solo Parasite): same as the default ({pr.get('tries', 0)} takes tried in the "
+                  f"search, {pr.get('ok', 0)} the tree would take; best Health left after a won take {bh})")
+        else:
+            acts = [a for a in sp["actions"] if a != "next"]
+            print(f"  risky option (solo Parasite): {sp['ev']:.0f} ({sp['gain']:+.0f} over fixed, "
+                  f"{sp['ev'] - o['ev']:+.0f} over the default); Health kept {sp['hp_kept'] or 0:.1%}; {acts}")
     for name, what in (("no_parasite", "without the Parasite"), ("parasite_at_25", "Parasite at the plain 25% line")):
         rd = o.get(name)
+        if name == "no_parasite" and sp is not None:
+            continue
         if rd is not None:
             acts = [a for a in rd["actions"] if a != "next"]
             txt = "same" if rd["same"] else "%.0f (%+.0f) %s" % (rd["ev"], rd["gain"], acts)
