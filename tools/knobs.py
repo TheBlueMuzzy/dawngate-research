@@ -360,9 +360,16 @@ KNOBS = {
     "v3_count_time": True,
     # A target that ends the gank below this share of its Health recalls
     # (8 s channel + the walk back): it can't hold a lane against two.
-    # Guess. Above it, it only loses the chase + the walk back from its
-    # tower to the lane middle.
+    # Guess. Above it, it only loses the time it spends beyond the wave's
+    # XP radius (below). A recall is how it pays back the Health already
+    # counted as damage, so it is credited only beyond that damage
+    # (max(damage, recall), e2a review A5), and burns no dash.
     "v3_target_recall_below": 0.35,
+    # The wave's XP radius (m): a laner within it of a dying minion still
+    # gets its XP (RewardsTuning radiusForMinionKillRewards 32.9). A chased
+    # target is "out of lane" only beyond it: the part of its run past
+    # 32.9 m, out and back (e2a review A5).
+    "v3_lane_xp_radius_m": 32.9,
     # A gank the lane saw coming (called off): the laner still backs off
     # for this long (s) of lost farm. Guess: one or two last hits.
     "v3_seen_backoff_s": 5.0,

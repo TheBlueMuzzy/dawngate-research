@@ -172,13 +172,24 @@ def test_v3_parts(monkeypatch):
     v = ep.v3_run(_run(), c)
     # Health back on the walk out
     assert abs(v["v3_hp"] + KNOBS["gank_hp_weight"] * (0.2 - 0.002 * 10.0)) < 1e-12
-    # out of lane: the chase + the walk back from where it ran
-    assert abs(v["v3_out"] - c["lane_s"] * (4.0 + 680.0 / 340.0)) < 1e-12
+    # out of lane: only beyond the wave's XP radius (32.9 m = 1118.6 units);
+    # a 680-unit run never leaves it
+    r_units = KNOBS["v3_lane_xp_radius_m"] * sim.UNITS_PER_M
+    assert v["v3_out"] == 0.0
+    far = ep.v3_run(_run(run_units=2000.0), c)
+    beyond = (2000.0 - r_units) / 340.0                                     # 2.6 s past it, < the 4 s chase
+    assert abs(far["v3_out"] - c["lane_s"] * 2 * beyond) < 1e-12           # out and back
     # his time: walk in + back, brush wait, chase, escape
     assert abs(v["v3_time"] + c["jungle_s"] * (20.0 + 2.0 + 4.0 + 6.0)) < 1e-12
-    # low target recalls
-    lo = ep.v3_run(_run(pct=1.0 - KNOBS["v3_target_recall_below"] + 0.01), c)
-    assert abs(lo["v3_out"] - c["lane_s"] * c["recall_out_s"]) < 1e-12
+    # low target recalls: credited only beyond the damage (max of the two)
+    pct_lo = 1.0 - KNOBS["v3_target_recall_below"] + 0.01
+    lo = ep.v3_run(_run(pct=pct_lo, run_units=2000.0, dash_cd_left=20.0), c)
+    assert c["lane_s"] * c["recall_out_s"] < pct_lo                          # 0.12 < 0.66: the damage is bigger
+    assert abs(lo["v3_out"] - c["lane_s"] * beyond) < 1e-12                 # only the chase past the radius
+    assert lo["v3_burn"] == 0.0                                             # recalled: the dash is back by then
+    c2 = dict(c, recall_out_s=200.0)                                        # a recall worth 0.8 > 0.66
+    lo2 = ep.v3_run(_run(pct=pct_lo), c2)
+    assert abs(lo2["v3_dmg"] + lo2["v3_out"] - c["lane_s"] * 200.0) < 1e-12
     # burnt dash, capped
     b = ep.v3_run(_run(dash_cd_left=100.0), c)
     assert abs(b["v3_burn"] - KNOBS["v3_dash_burn_max_s"] * c["lane_s"] * KNOBS["v3_dash_burn_share"]) < 1e-12
@@ -439,3 +450,19 @@ def test_flask_is_a_catch_in_the_brush(monkeypatch):
     monkeypatch.setitem(KNOBS, "flask_brush_share", 0.0)
     r = vision.p_seen("lane-bottom", "fish-s", 400, "passive", 11.25)
     assert r["p"] == r["p_wards"] > 0
+
+
+def test_v3_longer_empty_chase_does_not_score_higher(monkeypatch):
+    # e2a review A5: chasing longer with no more damage, the target kiting
+    # inside the wave's XP radius, must not pay more than a short chase
+    monkeypatch.setitem(KNOBS, "v3_our_laners_join", 0.0)
+    c = _ctx()
+    short = ep.v3_run(_run(chase_s=4.0, run_units=1000.0), c)
+    long_ = ep.v3_run(_run(chase_s=9.0, run_units=1000.0), c)
+    assert long_["net3"] < short["net3"]
+    # and the recall cliff is gone: just under / over the recall line
+    # differ by about the damage step, not by a whole recall
+    lo = 1.0 - KNOBS["v3_target_recall_below"]
+    a = ep.v3_run(_run(pct=lo - 0.01, run_units=1000.0), c)
+    b = ep.v3_run(_run(pct=lo + 0.01, run_units=1000.0), c)
+    assert abs((b["net3"] - a["net3"]) - 0.02) < 1e-9

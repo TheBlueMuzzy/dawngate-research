@@ -317,10 +317,13 @@ def v3_run(r, ctx):
                    regen over the walk back, walk_s)
       burn         the target's dash cooldown left (at most
                    v3_dash_burn_max_s) x lane value x v3_dash_burn_share
-                   (it can't step up without it)
-      out          target out of lane: below v3_target_recall_below it
-                   recalls (channel + walk back), else it lost the chase +
-                   the walk back from where it ran to
+                   (it can't step up without it); none if it recalls
+      out          target out of lane, counted only while it is beyond the
+                   wave's XP radius (v3_lane_xp_radius_m): the part of its
+                   run past it, going out (at most the chase) and walking
+                   back. Below v3_target_recall_below Health it recalls:
+                   that part of the chase + the recall's lane time beyond
+                   the damage already counted (dmg + out = max of the two)
       time         his time: walk in + back, brush wait, chase, escape
                    (x his clearing value per second), if v3_count_time
     A called-off gank: the laner backs off v3_seen_backoff_s, he loses
@@ -356,13 +359,23 @@ def v3_run(r, ctx):
         if killed:
             burn, out_ = 0.0, 0.0             # dead: its lane time is in the kill bonus
         else:
-            cd = r.get("dash_cd_left")
-            burn = min(cd or 0.0, k["v3_dash_burn_max_s"]) * ctx["lane_s"] * k["v3_dash_burn_share"]
+            # out of lane = only while it is beyond the wave's XP radius
+            # (e2a review A5): the part of its run past v3_lane_xp_radius_m,
+            # going out (at most the chase) and walking back
+            v = ctx["target_units_per_s"]
+            beyond_s = max(0.0, r["run_units"] - k["v3_lane_xp_radius_m"] * sim.UNITS_PER_M) / v
             if 1.0 - pct < k["v3_target_recall_below"]:
-                out_s = ctx["recall_out_s"]
+                # it recalls: no dash burn (its dash is back before it is),
+                # and the recall's lane time is the way it pays back the
+                # Health already counted in dmg: credit max(dmg, recall),
+                # i.e. only the recall's value beyond the damage
+                burn = 0.0
+                out_ = ctx["lane_s"] * min(r["chase_s"], beyond_s) + \
+                    max(0.0, ctx["lane_s"] * ctx["recall_out_s"] - pct)
             else:
-                out_s = r["chase_s"] + r["run_units"] / ctx["target_units_per_s"]
-            out_ = ctx["lane_s"] * out_s
+                cd = r.get("dash_cd_left")
+                burn = min(cd or 0.0, k["v3_dash_burn_max_s"]) * ctx["lane_s"] * k["v3_dash_burn_share"]
+                out_ = ctx["lane_s"] * (min(r["chase_s"], beyond_s) + beyond_s)
         time = -t_on * ctx["jungle_s"] * (2 * ctx["walk_s"] + ctx["brush_wait_s"] + r["chase_s"] + r["escape_s"])
         for key, v in (("v3_dmg", dmg), ("v3_kill", kill), ("v3_hp", hp), ("v3_death", death),
                        ("v3_burn", burn), ("v3_out", out_), ("v3_time", time)):
