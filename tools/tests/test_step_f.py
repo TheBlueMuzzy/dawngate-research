@@ -141,6 +141,21 @@ def test_a_tree_policy_moves_the_first_back_and_the_route():
         assert ft.policy_curves(setup, ["Power", "Time"], "petrus", PETRUS_SOLO) is None   # not safe with Burst's back
 
 
+def test_only_the_first_back_buys_the_goals_items():
+    """As second_loop.run(buys=...): the first back buys exactly these,
+    a later back buys nothing (the Vim is kept for the legendaries)."""
+    n = ft.new_root(search2.shaper_setup("petrus"), "petrus")
+    n.buys = ["Might"]
+    n.eng.vim += 5000.0
+    ft.recall_and_shop(n)
+    first = list(n.owned)
+    assert "Might" in first and n.events[-1]["spent"] > 0
+    n.buys = ["Might", "Life"]                 # a second back: nothing more, whatever the list says
+    ft.recall_and_shop(n)
+    assert n.owned == first and n.events[-1]["spent"] == 0
+    assert n.events[-1]["vim_now"] > 1000      # ... and he carries the Vim on
+
+
 # ------------------------------------------------------------ the picks' switch
 def test_fixed_route_switch_is_the_old_path(monkeypatch):
     monkeypatch.setitem(sim2_picks.CURVES, "from", "fixed")
