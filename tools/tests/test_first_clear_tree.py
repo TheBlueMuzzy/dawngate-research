@@ -71,7 +71,7 @@ def test_total_xp_counts_past_levels():
 
 
 # ------------------------------------------------------------ the fixed route
-@pytest.mark.parametrize("sh", ["freia", "salous"])
+@pytest.mark.parametrize("sh", list(ft.SHAPERS))
 def test_fixed_route_is_the_second_loop(sh):
     s = search2.shaper_setup(sh)
     r = second_loop.run(dict(s), None, end_s=480.0, targets=parasite.build_list(sh))
@@ -79,6 +79,7 @@ def test_fixed_route_is_the_second_loop(sh):
     assert m.eng.vim == r["vim_from_kills"]
     assert m.eng.xp == r["xp"] and m.eng.level == r["level"]
     assert m.owned == r["items"] and m.eng.t == r["t"]
+    assert m.eng.hp == r["hp"]          # potions refilled on a back (Petrus, Salous end lower without)
 
 
 def test_root_offers_the_existing_routes():
