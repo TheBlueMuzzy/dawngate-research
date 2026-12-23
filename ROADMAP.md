@@ -1,0 +1,41 @@
+# ROADMAP — Dawngate research
+
+North star (Muzzy, 2026-12-23): the **Live Coach** is a big separate step later. "Any work we do now should be in support of building a foundation for that."
+Live Coach = an app that watches his match and suggests the next item, when to back, when to go for a milestone (Parasite, spirit well), against the enemy team's state. Heavy sims run ahead of time into tables; the live part only looks things up (+ a few sims under 1 s).
+
+So every step below is judged by one question: **does it give the coach a table it can look up, or a sim it can trust?**
+
+## ✅ Done — live on the guide (thebluemuzzy.github.io/dawngate-research)
+- Loadout page solver + the 3 loadouts (built in game)
+- Basko — the sim's pick = his cooldown-engager build
+- Freia — guide page
+- Petrus — 3 build tabs (Armor Bruiser / Scaling / Burst) on Sim 2.0
+
+## ✅ Done — on the work branch `dev/sim2-c` (not on the site yet)
+Coach foundation: a sim that plays the early game like a real match.
+- (c) Desecrator + Viridian kits — 6 junglers in the sim
+- (d, d2) Parasite, all 3 stages, solo + team takes
+- (e1, e1b) real enemy kits, 2 enemy pools (bots / 2014 humans), 3 behaviour presets, team-comp sampler
+- (e2a, e2b) ward/vision model + first-clear decision tree (beats the fixed route in all 36 cells)
+- (f) Muzzy's answers applied; build picks start from each jungler's best opening
+
+## 🔨 Now — step (g): basic build for all 6 + the coach's first tables
+- Item pool per shaper (kit + role rules), worth refreshed on the new sim, two-stage search with a swap tried per slot at its buy time
+- Beats (or honestly doesn't beat) the game's suggested build
+- Coach tables, as JSON lookups: item worth / price per shaper and minute · item value vs enemy threat (physical/magic, burst/steady, cc) · item type tags
+- Items page worth column for all 6
+
+## ⏭ Next — more foundation (order = my pick, Muzzy can reorder)
+1. `/deliver` — Salous, Desecrator, Viridian on the guide; refresh the other 3
+2. Matchup builds — "what to buy vs this team" per shaper (the threat table, used in the build search) → the coach's core lookup
+3. Back-timing table — when a back pays (Vim carried, minute, Health) → the coach's "back now?"
+4. Milestone table — when Parasite / spirit wells pay, solo or with a laner → the coach's "go now?"
+5. Playstyle builds — only for playstyles Muzzy names (e.g. on-hit Salous)
+
+## 🚀 Later — the Live Coach (separate project step)
+- First hurdle: getting live data out of the game (self-hosted match logs: dgsim.log + matchrec_*.txt; the main server's API needs a token)
+- Then: read the match state → look up the tables → suggest. Design it in /ideate → /define when we get there.
+
+## 🙋 Open on Muzzy's side
+- One logged real clear each on Desecrator and Viridian (later Basko, Salous, Freia)
+- Freia Defiance bug (from step c)
