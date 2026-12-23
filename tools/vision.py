@@ -59,7 +59,8 @@ from knobs import KNOBS         # noqa: E402
 LANES = ("lane-top", "lane-bottom")
 PRESETS = ("human", "passive", "aggressive")
 ENTRY_POINTS = 16              # ways into a lane: through 16 points around the laner
-CACHE = os.path.join(gamedata.ROOT, "results", "vision_plan.json")
+CACHE = os.path.join(gamedata.ROOT, "results", "vision_plan.json")          # tracked: written by --build only
+WORK_CACHE = os.path.join(gamedata.ROOT, "results", "_cache", "vision_plan.json")   # untracked: what-ifs
 UNITS_PER_M = 34.0              # game units per metre (map data "unit")
 
 _DATA = None
@@ -256,7 +257,7 @@ def _key():
     with open(terrain.IMAGE, "rb") as fh:
         h.update(fh.read())
     with open(os.path.join(gamedata.ROOT, "tools", "vision.py"), "rb") as fh:
-        h.update(fh.read())
+        h.update(fh.read().replace(b"\r\n", b"\n"))     # same key in an LF or a CRLF checkout
     return h.hexdigest()
 
 
@@ -452,25 +453,32 @@ def _plan_lane(lane, preset):
 
 
 def build(force=False):
-    """Every lane x preset plan, cached in results/vision_plan.json (keyed by
-    data/vision.json, the knobs it reads, the terrain map and this file)."""
+    """Every lane x preset plan, keyed by data/vision.json, the knobs it
+    reads, the terrain map and this file (line endings ignored).
+    Looked up in results/vision_plan.json (tracked), then
+    results/_cache/vision_plan.json (untracked). A rebuild is written to the
+    untracked one, so a what-if never rewrites the tracked file; only
+    force=True (`python tools/vision.py --build`) writes the tracked one."""
     global _PLAN
     key = _key()
     if _PLAN is not None and _PLAN.get("key") == key and not force:
         return _PLAN
-    if os.path.exists(CACHE) and not force:
-        with open(CACHE, encoding="utf-8") as fh:
-            p = json.load(fh)
-        if p.get("key") == key:
-            _PLAN = p
-            return p
+    if not force:
+        for path in (CACHE, WORK_CACHE):
+            if os.path.exists(path):
+                with open(path, encoding="utf-8") as fh:
+                    p = json.load(fh)
+                if p.get("key") == key:
+                    _PLAN = p
+                    return p
     p = {"what": "tools/vision.py plans (enemy ward spots + his ways in); rebuilt when the key changes",
          "key": key, "plans": {}}
     for pr in PRESETS:
         for lane in LANES:
             p["plans"][f"{pr}|{lane}"] = _plan_lane(lane, pr)
-    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-    with open(CACHE, "w", encoding="utf-8", newline="") as fh:
+    out = CACHE if force else WORK_CACHE
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8", newline="") as fh:
         json.dump(p, fh, indent=1)
     _PLAN = p
     return p

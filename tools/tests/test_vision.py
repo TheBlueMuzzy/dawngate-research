@@ -354,3 +354,40 @@ def test_ev3_under_the_e1_rule():
     off = ep.v3_run({"called_off": True}, ep.v3_context(s, 3, ap))["net3"]
     assert abs(v["ev3"] - ((1 - p) * v["net3"] + p * off)) < 1e-12
     assert v["ev3"] != v["net3"]
+
+
+def test_a_rebuild_never_rewrites_the_tracked_plan(monkeypatch, tmp_path):
+    # e2a review A7 / B7: a what-if that changes the key rebuilds into the
+    # untracked cache; only --build (force) writes results/vision_plan.json
+    tracked, work = tmp_path / "vision_plan.json", tmp_path / "_cache" / "vision_plan.json"
+    monkeypatch.setattr(vision, "CACHE", str(tracked))
+    monkeypatch.setattr(vision, "WORK_CACHE", str(work))
+    monkeypatch.setattr(vision, "_PLAN", None)
+    monkeypatch.setattr(vision, "_plan_lane", lambda lane, pr: {"lane": lane, "preset": pr})
+    monkeypatch.setattr(vision, "_key", lambda: "what-if")
+    vision.build()
+    assert work.exists() and not tracked.exists()
+    monkeypatch.setattr(vision, "_PLAN", None)
+    assert vision.build()["key"] == "what-if"                              # read back from the work cache
+    vision.build(force=True)
+    assert tracked.exists()
+    monkeypatch.setattr(vision, "_PLAN", None)                              # put the real plan back after
+
+
+def test_plan_key_ignores_line_endings(monkeypatch):
+    real_open = open
+    src = real_open(os.path.join(TOOLS, "vision.py"), "rb").read()
+    lf, crlf = src.replace(b"\r\n", b"\n"), src.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    keys = []
+    for body in (lf, crlf):
+        import io
+        import builtins
+
+        def fake_open(path, mode="r", *a, **kw):
+            if str(path).endswith("vision.py") and "b" in mode:
+                return io.BytesIO(body)
+            return real_open(path, mode, *a, **kw)
+        monkeypatch.setattr(builtins, "open", fake_open)
+        keys.append(vision._key())
+        monkeypatch.setattr(builtins, "open", real_open)
+    assert keys[0] == keys[1]
