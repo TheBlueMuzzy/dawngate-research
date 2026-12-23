@@ -68,6 +68,7 @@ TREE = {
     "team_parasite_vim": True,   # count the teammates' Parasite Vim (4 of the 5 shares): a gank's value counts the team too
     "steal_enemy_gain": 1.0,     # a stolen camp: his loss + the enemy's gain at the same price (a gank counts the target's loss too)
     "max_depth": 24,
+    "min_camp_start_hp": 0.20,   # below this share of Health he doesn't START a camp after a choice: it counts as "would kill him" (refused as a choice; ends the default clear with a back). The engine lets him clear on to ~5% (it only checks he survives), which a player wouldn't risk: an enemy jungler or laner showing up kills him (e2b review: Freia cleared ugger-w down to 6%). 20% ~ one camp's worth of damage margin. 0 = off. The fixed route (the baseline, = second_loop.run) is not changed
     "target_dmg_by_effect": True,  # the target's damage counts only when it kills or makes it recall (e2b review fix 10): damage that does neither regenerates; what it costs the target in lane is already in 'out' / the recall, the kill in 'kill'. False = v3 as it is (damage share at the currency rate)
     "tie_vim": 25.0,             # a runner-up policy within this many Vim of the best is a tie (the table says so): smaller than one small camp (fungus ~60 Vim with its XP) and than the model's guessed parts
     "parasite": True,            # the Parasite is a choice (False: the "no solo Parasite at 5:00" reading, every cell reported both ways)
@@ -450,10 +451,14 @@ def step_clear_camp(n, place, on_death="heal"):
                he is out, then takes it (the fixed route)
       "back"   he goes back instead (recall + shop) and the clear is over
                (the rollout's default after a choice)
-      "refuse" it is not a choice (returns False)"""
+      "refuse" it is not a choice (returns False)
+    In "back" and "refuse", starting it under TREE min_camp_start_hp of
+    his Health (before the walk) counts as "would kill him" too."""
     e = n.eng
     trial = copy.deepcopy(e)
     _, ok = _go_clear(trial, n.pos, place, n.up_at[place])
+    if on_death != "heal" and e.hp / e.stats().max_hp < TREE["min_camp_start_hp"]:
+        ok = False                 # too low to start a camp (TREE min_camp_start_hp); not on the fixed route
     if not ok:
         if on_death == "refuse":
             return False

@@ -527,3 +527,22 @@ def test_target_damage_that_neither_kills_nor_recalls_is_worth_only_its_lane_tim
     # a called-off gank is untouched
     c = {"called_off": 1.0, "v3_dmg": 0.0, "net3": -0.1}
     assert ft.dmg_by_effect(c) is c
+
+
+def test_he_does_not_start_a_camp_below_the_minimum_health(monkeypatch):
+    # TREE min_camp_start_hp: below it a camp counts as "would kill him"
+    # after a choice; the fixed route (heal) is unchanged
+    def low_node():
+        n = ft.new_root(search2.shaper_setup("basko"), "basko")
+        assert ft.step_clear_camp(n, n.route_left[0], "refuse")
+        n.eng.hp = 0.15 * n.eng.stats().max_hp
+        return n
+    n = low_node()
+    assert ft.step_clear_camp(n, n.route_left[0], "refuse") is False
+    n = low_node()
+    assert ft.step_clear_camp(n, n.route_left[0], "back") and n.done and n.events[-1]["kind"] == "back"
+    monkeypatch.setitem(ft.TREE, "min_camp_start_hp", 0.0)
+    n = low_node()
+    left = len(n.route_left)
+    ft.step_clear_camp(n, n.route_left[0], "refuse")
+    assert len(n.route_left) == left - 1 or n.dead
