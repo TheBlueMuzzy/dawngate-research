@@ -487,3 +487,43 @@ def test_mid_clear_gank_health_is_charged_once_at_the_larger_price(monkeypatch):
     # no mid-clear gank: nothing changes
     monkeypatch.setattr(ft, "score", lambda r, c: (7.0, {}))
     assert ft.score_all([dict(real, events=[])], ctx, False)[0][0] == 7.0
+
+
+def _v3_vals(pct, killed=False, run_m=45.0):
+    import enemy_pools as ep
+    pr = ep.v3_prices()
+    ctx = {"walk_s": 20.0, "brush_wait_s": 2.0, "regen_share_per_s": 0.002, "lane_s": pr["lane_s"],
+           "jungle_s": pr["jungle_s"], "recall_out_s": 30.0, "target_units_per_s": 3.0 * ft.sim.UNITS_PER_M}
+    r = {"net": 0.0, "killed": killed, "died": False, "hp_end": 0.8, "pct": pct, "enemy_escaped": not killed,
+         "lost_pct": 0.2, "run_units": run_m * ft.sim.UNITS_PER_M, "chase_s": 3.0, "escape_s": 2.0,
+         "dash_cd_left": 4.0}
+    return ep._run_vals(r, ctx), ctx
+
+
+def test_target_damage_that_neither_kills_nor_recalls_is_worth_only_its_lane_time(monkeypatch):
+    # e2b review fix 10: a 40% gank, no kill, no recall (our laners don't
+    # join here, so it stays at 40%): worth at most the lane time it costs
+    monkeypatch.setitem(ft.KNOBS, "v3_our_laners_join", 0.0)
+    v, ctx = _v3_vals(0.40)
+    assert v["v3_dmg"] == pytest.approx(0.40)          # the old price: the damage share
+    w = ft.dmg_by_effect(v)
+    assert w["v3_dmg"] == 0.0
+    gain = w["net3"] - w["v3_time"] - w["v3_hp"] - w["v3_death"]
+    beyond = (45.0 - ft.KNOBS["v3_lane_xp_radius_m"]) / 3.0     # its run past the wave's XP radius, s
+    assert beyond > 0
+    lane_time = ctx["lane_s"] * (min(3.0, beyond) + beyond) + w["v3_burn"]
+    assert gain == pytest.approx(w["v3_out"] + w["v3_burn"])
+    assert gain <= lane_time + 1e-12
+    # with our laners joining sometimes: only the join branch that makes it
+    # recall (40% + 30% leaves 30% < 35%) keeps its damage
+    monkeypatch.setitem(ft.KNOBS, "v3_our_laners_join", 0.3)
+    v, _ = _v3_vals(0.40)
+    assert ft.dmg_by_effect(v)["v3_dmg"] == pytest.approx(0.3 * 0.70)
+    # a kill and a forced recall keep the damage (the recall rule max(dmg, recall) stays)
+    for pct, killed in ((1.0, True), (0.70, False)):
+        v, _ = _v3_vals(pct, killed)
+        assert ft.dmg_by_effect(v)["v3_dmg"] == pytest.approx(v["v3_dmg"])
+        assert ft.dmg_by_effect(v)["net3"] == pytest.approx(v["net3"])
+    # a called-off gank is untouched
+    c = {"called_off": 1.0, "v3_dmg": 0.0, "net3": -0.1}
+    assert ft.dmg_by_effect(c) is c

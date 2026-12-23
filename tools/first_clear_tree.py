@@ -68,6 +68,7 @@ TREE = {
     "team_parasite_vim": True,   # count the teammates' Parasite Vim (4 of the 5 shares): a gank's value counts the team too
     "steal_enemy_gain": 1.0,     # a stolen camp: his loss + the enemy's gain at the same price (a gank counts the target's loss too)
     "max_depth": 24,
+    "target_dmg_by_effect": True,  # the target's damage counts only when it kills or makes it recall (e2b review fix 10): damage that does neither regenerates; what it costs the target in lane is already in 'out' / the recall, the kill in 'kill'. False = v3 as it is (damage share at the currency rate)
     "tie_vim": 25.0,             # a runner-up policy within this many Vim of the best is a tie (the table says so): smaller than one small camp (fungus ~60 Vim with its XP) and than the model's guessed parts
     "parasite": True,            # the Parasite is a choice (False: the "no solo Parasite at 5:00" reading, every cell reported both ways)
     "parasite_safe_margin": 0.05,  # Health share he must keep ABOVE the 25% "safe" line (knob parasite_safe_hp_share) for the tree to take the Parasite: the tree picks the one back time + items out of ~10 that clears the line (a selection, like the horizon), and one item swap at the first back moves his Health left by 7 points (Freia Time -> Clarity: 24% -> 31%; Petrus Power -> Might: dies -> 25.4%); 5 points is about half of that, so a take kept by less is noise (e2b review doubt 1)
@@ -240,15 +241,71 @@ def hp_bucket(share):
     return 0.7 if share >= 0.55 else 0.4
 
 
+DMG_CHECK = {"runs": 0, "mismatch": 0}     # the damage rebuilt per run vs the stored v3_dmg
+
+
+def dmg_by_effect(run):
+    """One gank run (enemy_pools._run_vals) with the target's damage priced
+    by its effect: kept only in the branches (our laners join or not, as
+    v3_run) where the gank kills or makes the target recall
+    (Health under v3_target_recall_below); else 0. Our laners' added damage
+    counts only through those two checks. net3 moves with it. The damage
+    is rebuilt from pct and kill exactly as v3_run does (checked against the
+    stored v3_dmg: DMG_CHECK)."""
+    if "v3_dmg" not in run or run.get("called_off"):
+        return run
+    k = KNOBS
+    pct = run["pct"]
+    pj = k["v3_our_laners_join"] if pct > 0 else 0.0
+    add = min(k["v3_our_laners_damage"], pct)
+    full = eff = 0.0
+    for w, extra in ((1.0 - pj, 0.0), (pj, add)):
+        if w <= 0:
+            continue
+        p = min(1.0, pct + extra)
+        killed = run["kill"] >= 1.0 or pct + extra >= 1.0 - 1e-12
+        recall = (not killed) and 1.0 - p < k["v3_target_recall_below"]
+        full += w * p
+        eff += w * (p if (killed or recall) else 0.0)
+    DMG_CHECK["runs"] += 1
+    if abs(full - run["v3_dmg"]) > 1e-9:
+        DMG_CHECK["mismatch"] += 1
+        return run
+    out = dict(run)
+    out["v3_dmg"] = eff
+    out["net3"] = run["net3"] - run["v3_dmg"] + eff
+    return out
+
+
+def _parts_by_effect(parts):
+    out = {"policies": parts["policies"], "seen": {m: dmg_by_effect(r) for m, r in parts["seen"].items()},
+           "unseen": {pol: {m: [dmg_by_effect(r) for r in runs] for m, runs in ms.items()}
+                      for pol, ms in parts["unseen"].items()}}
+    return out
+
+
 def gank_lookup(setup, level, preset, pool, from_camp, t_s, hp_share, disk=True):
-    """The v3 gank value of one gank (enemy_pools.gank_value), trimmed."""
+    """The v3 gank value of one gank (enemy_pools.gank_value), trimmed. With
+    TREE target_dmg_by_effect the runs' damage is priced by its effect
+    (dmg_by_effect) on the way out of parts_table (copies; nothing cached
+    or used by old paths changes)."""
     import enemy_pools as ep
     hb = hp_bucket(hp_share)
     key = (json.dumps(setup, sort_keys=True, default=str), level, preset, pool, from_camp, round(t_s), hb,
-           json.dumps(KNOBS, sort_keys=True, default=str), json.dumps(WHAT_IF, sort_keys=True))
+           json.dumps(KNOBS, sort_keys=True, default=str), json.dumps(WHAT_IF, sort_keys=True),
+           TREE["target_dmg_by_effect"])
     if key not in _GCACHE:
-        g = ep.gank_value(setup, level, preset=preset, pool=pool, minute=round(t_s) / 60.0, from_camp=from_camp,
-                          start_health=hb, cache=parts_cache() if disk else None)
+        orig = ep.parts_table
+        if TREE["target_dmg_by_effect"]:
+            def parts_table(*a, **kw):
+                tab, ap, ctx = orig(*a, **kw)
+                return {tp: _parts_by_effect(pp) for tp, pp in tab.items()}, ap, ctx
+            ep.parts_table = parts_table
+        try:
+            g = ep.gank_value(setup, level, preset=preset, pool=pool, minute=round(t_s) / 60.0,
+                              from_camp=from_camp, start_health=hb, cache=parts_cache() if disk else None)
+        finally:
+            ep.parts_table = orig
         vis = g.get("vision") or {}
         _GCACHE[key] = {k: float(g[k]) for k in ("net3", "v3_time", "v3_dmg", "v3_kill", "v3_burn", "v3_out",
                                                  "v3_hp", "v3_death", "called_off", "died", "hp_end", "kill",
