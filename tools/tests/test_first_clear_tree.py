@@ -300,3 +300,25 @@ def test_route_then_pigs_then_back_is_reachable():
     assert n is not None and n.pigs_done and n.done
     kinds = [e["kind"] for e in n.events]
     assert "gank" not in kinds[:kinds.index("back")]        # straight back from the pigs: no lane trip
+
+
+def test_a_wait_at_the_lane_is_seen_only_with_the_wards_chance():
+    # the default end gank that doesn't pay: he only waits at the lane, so the
+    # enemy knows where he is only if a ward saw him (called_off), not for sure
+    mv = _mv(cj_from_s=0, cj_blind_per_min=0.0, cj_known_per_min=2.0, dip_per_min=0.0)
+    near = _camp_event("fungus-w", 190.0, 200.0)          # top side
+    gank = {"kind": "gank", "default": True, "from": "fungus-w", "t_from": 200.0, "t0": 210.0,
+            "t1": 225.0, "level": 3, "hp": 0.9, "place": "lane-top", "lane": "lane-top"}
+    take = _camp_event("fish-s", 280.0, 295.0)            # bottom side
+    events = [near, gank, take]
+    for vim_ok, want_p in ((False, 0.3), (True, 1.0)):
+        g = _g(called_off=0.3) if vim_ok else _g(net3=-0.5, v3_death=-0.4, called_off=0.3)
+        ctx = {"mv": mv, "preset": "human", "horizon": 300.0, "invaded": None, "gank": lambda *a, g=g: g}
+        r = {"dead": False, "vim": 160.0, "xp": 300.0, "level": 3, "items": [], "events": events}
+        d = ft.score(r, ctx)[1]
+        want = ft.steals(events, 300.0, "human", mv, seen={1: want_p})[0]
+        assert d["steals"] == pytest.approx(want)
+        assert (d["ganks"] > 0) == vim_ok
+    full = ft.steals(events, 300.0, "human", mv)[0]
+    part = ft.steals(events, 300.0, "human", mv, seen={1: 0.3})[0]
+    assert 0 < part < full

@@ -689,19 +689,24 @@ def timeline(events, horizon):
     return out
 
 
-def knowledge(events, preset, mv):
+def knowledge(events, preset, mv, seen=None):
     """[(t_start, t_end, side, p)]: when the enemy knows where he is.
     A gank (seen by a ward or done in the open): p 1 on that lane's side.
+    seen: {event index: p} for ganks he didn't go in on (the default end
+    gank when it doesn't pay: he only waits at the lane, seen with the
+    lane's ward chance; score() fills it).
     A camp the enemy jungler's ward sees: p = ward up x notice. A camp a
     laner's ward sees: vision.p_knows_camp. The Parasite: p 1, the centre."""
     import vision
     w = ej_ward()
     win = mv["know_window_s"]
     out = []
-    for ev in events:
+    for i, ev in enumerate(events):
         k = ev["kind"]
         if k == "gank":
-            out.append((ev["t0"], ev["t0"] + win, side_of(ev["place"]), 1.0))
+            p = 1.0 if seen is None else seen.get(i, 1.0)
+            if p > 0:
+                out.append((ev["t0"], ev["t0"] + win, side_of(ev["place"]), p))
         elif k == "parasite":
             out.append((ev["t0"], ev["t1"] + win, "mid", 1.0))
         elif k in ("camp", "loop") and ev["place"] in own_camps():
@@ -755,14 +760,14 @@ def camp_value(place, t):
     return v
 
 
-def steals(events, horizon, preset, mv, invaded=None, dt=2.0):
+def steals(events, horizon, preset, mv, invaded=None, dt=2.0, seen=None):
     """Expected Vim lost to camp steals: for each camp, the chance it is gone
     when he arrives (1 - exp(-sum of rates)) x (his Vim + XP from it) x
     (1 + steal_enemy_gain); a camp still up at the horizon: the chance it
     was taken x its value x steal_enemy_gain."""
     places = all_places()
     tl = timeline(events, horizon)
-    kn = knowledge(events, preset, mv)
+    kn = knowledge(events, preset, mv, seen)
     dips = set(dip_camps(mv["dip_camps_per_lane"]))
     gain = TREE["steal_enemy_gain"]
     takes = {}
@@ -872,7 +877,8 @@ def score(r, ctx):
     over = overhang(events, ctx["horizon"])
     farm = r["vim"] + r["xp"] * KNOBS["v3_xp_in_vim"] - over
     gv, coll, ganks = 0.0, 0.0, []
-    for ev in events:
+    seen = {}            # the ganks he didn't go in on: seen only with the lane's ward chance
+    for i, ev in enumerate(events):
         if ev["kind"] != "gank":
             continue
         g = ev.get("g")
@@ -882,6 +888,8 @@ def score(r, ctx):
             # enough Health (else he only waits at the lane, as the second loop)
             frm = end_gank_from(ev, ctx["preset"])
             if frm is None or ev["hp"] < TREE["min_gank_hp"]:
+                seen[i] = 0.0 if frm is None or not mv else \
+                    p_seen_way(ev["lane"], frm, ev["t0"], ctx["preset"], ev["move_mps"])
                 continue
             g = ctx["gank"](ev["level"], frm, ev["t0"], ev["hp"])
         kp = known_at(kn, ev["t0"], before=ev["t0"])[0] if mv else 0.0
@@ -889,8 +897,9 @@ def score(r, ctx):
         if ev["default"] and v < 0:
             # the default gank at the lane: he goes in only if it pays (as
             # best_gank's "gank or not"); else he waits there (the clock is
-            # the second loop's either way)
+            # the second loop's either way), seen only if a ward sees him
             v, cl = 0.0, 0.0
+            seen[i] = g["called_off"]
         gv += v
         coll += cl
         ganks.append({"t": ev["t0"], "lane": g["lane"], "from": frm, "level": ev["level"],
@@ -900,11 +909,11 @@ def score(r, ctx):
     if TREE["team_parasite_vim"]:
         team = sum(ev["team_vim"] * 4 / 5 * share_before(ev, ctx["horizon"]) for ev in events
                    if ev["kind"] == "parasite")
-    st, st_by = steals(events, ctx["horizon"], ctx["preset"], mv, ctx["invaded"]) if mv else (0.0, {})
+    st, st_by = steals(events, ctx["horizon"], ctx["preset"], mv, ctx["invaded"], seen=seen) if mv else (0.0, {})
     backs = [ev for ev in events if ev["kind"] == "back"]
     total = farm + gv + team - st
     return total, {"farm": farm, "overhang": over, "ganks": gv, "collapse": coll, "team_parasite": team, "steals": st,
-                   "steals_by": st_by, "gank_list": ganks,
+                   "steals_by": st_by, "gank_list": ganks, "waited_seen": {str(k): v for k, v in seen.items()},
                    "first_back_t": backs[0]["t0"] if backs else None,
                    "first_back_spent": backs[0]["spent"] if backs else 0.0, "level": r["level"],
                    "items": r["items"]}
