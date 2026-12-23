@@ -322,3 +322,13 @@ def test_a_wait_at_the_lane_is_seen_only_with_the_wards_chance():
     full = ft.steals(events, 300.0, "human", mv)[0]
     part = ft.steals(events, 300.0, "human", mv, seen={1: 0.3})[0]
     assert 0 < part < full
+
+
+def test_a_gank_is_not_charged_for_health_the_engine_already_pays():
+    # v3_hp is left out of the gank's value: mid-clear the engine takes the
+    # Health off him (apply), and at the end gank he recalls at once
+    per = __import__("enemy_pools").v3_prices()["per_vim"]
+    a = ft.gank_vim(_g(v3_hp=-0.15), 0.0, None)[0]
+    b = ft.gank_vim(_g(v3_hp=0.0, net3=0.10 + 0.15), 0.0, None)[0]
+    assert a == pytest.approx(b)
+    assert a == pytest.approx((0.10 + 0.07 + 0.15) / per)

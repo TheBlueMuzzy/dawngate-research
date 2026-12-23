@@ -853,12 +853,16 @@ def jungle_vim_per_s():
 
 
 def gank_vim(g, known_p, mv):
-    """One gank in Vim: v3 without its time part (the clock pays for it),
-    minus a detour's time, minus a collapse."""
+    """One gank in Vim: v3 without its time part (the clock pays for it) and
+    without its Health part (v3_hp; e2b review doubt 3): a gank taken
+    mid-clear has its Health loss taken off his engine (apply), which pays
+    for it in the camps after; at the default end gank he recalls at once,
+    so he pays nothing for the Health. Minus a detour's time, minus a
+    collapse."""
     import enemy_kits as ek
     import enemy_pools as ep
     per_vim = ep.v3_prices()["per_vim"]
-    base = g["net3"] - g["v3_time"]
+    base = g["net3"] - g["v3_time"] - g["v3_hp"]
     coll = 0.0
     if mv is not None:
         pc = min(1.0, mv["collapse_base"] + mv["collapse_known"] * known_p)
