@@ -68,6 +68,7 @@ TREE = {
     "team_parasite_vim": True,   # count the teammates' Parasite Vim (4 of the 5 shares): a gank's value counts the team too
     "steal_enemy_gain": 1.0,     # a stolen camp: his loss + the enemy's gain at the same price (a gank counts the target's loss too)
     "max_depth": 24,
+    "tie_vim": 25.0,             # a runner-up policy within this many Vim of the best is a tie (the table says so): smaller than one small camp (fungus ~60 Vim with its XP) and than the model's guessed parts
     "parasite": True,            # the Parasite is a choice (False: the "no solo Parasite at 5:00" reading, every cell reported both ways)
     "parasite_safe_margin": 0.05,  # Health share he must keep ABOVE the 25% "safe" line (knob parasite_safe_hp_share) for the tree to take the Parasite: the tree picks the one back time + items out of ~10 that clears the line (a selection, like the horizon), and one item swap at the first back moves his Health left by 7 points (Freia Time -> Clarity: 24% -> 31%; Petrus Power -> Might: dies -> 25.4%); 5 points is about half of that, so a take kept by less is noise (e2b review doubt 1)
 }
@@ -1017,7 +1018,30 @@ def search(sh, preset, pool, invaded=None, beam=None, parallel_ok=True, disk=Tru
         if log:
             log(f"    depth {depth}: {len(kids)} children, best {best.value:.0f}")
     _best_desc(root)
-    return {"root": root, "best": best, "ctx": ctx, "n_eval": n_eval, "parasite_tries": list(PARASITE_TRIES)}
+    return {"root": root, "best": best, "ctx": ctx, "n_eval": n_eval, "parasite_tries": list(PARASITE_TRIES),
+            "runner_up": runner_up(root, best)}
+
+
+def path_signature(r):
+    """What a finished path does (every event's kind, place and second): two
+    action lists with the same signature are the same policy."""
+    return tuple((ev["kind"], ev.get("place"), round(ev["t0"])) for ev in r["events"])
+
+
+def runner_up(root, best):
+    """The best evaluated node whose finished path differs from best's."""
+    bs = path_signature(best.raw)
+    out, stack = None, [root]
+    while stack:
+        n = stack.pop()
+        stack.extend(n.children)
+        if n.value is None or getattr(n, "raw", None) is None or n.value <= -1e8:
+            continue
+        if path_signature(n.raw) == bs:
+            continue
+        if out is None or n.value > out.value:
+            out = n
+    return out
 
 
 def replay(sh, preset, pool, acts, invaded=None, horizon=None):
@@ -1157,7 +1181,16 @@ def summarize(res):
     return {"value": best.value, "fixed": root.value, "gain": best.value - root.value,
             "actions": best.actions, "decisions": decision_list(best), "key": key_decisions(best),
             "detail": _clean(best.detail), "fixed_detail": _clean(root.detail), "n_eval": res["n_eval"],
-            "parasite_best_hp": max(won) if won else None}
+            "parasite_best_hp": max(won) if won else None, "runner_up": _runner(res)}
+
+
+def _runner(res):
+    ru = res.get("runner_up")
+    if ru is None:
+        return None
+    gap = res["best"].value - ru.value
+    return {"value": ru.value, "gap": gap, "tie": gap < TREE["tie_vim"], "actions": ru.actions,
+            "decisions": decision_list(ru) if ru.parent is not None else ["the fixed route"]}
 
 
 def uses_parasite(acts):
@@ -1285,6 +1318,10 @@ def print_combo(o):
             print(f"    gank {g['lane'].split('-')[1]} from {g['from']} at {mmss(g['t'])} L{g['level']}: "
                   f"{g['vim']:+.0f} Vim (called off {g['called_off']:.0%}, enemy knew {g['known']:.0%})"
                   f"{' [the default end gank]' if g['default'] else ''}")
+        ru = b.get("runner_up")
+        if ru:
+            acts = [a for a in ru["actions"] if a != "next"] or ["the fixed route"]
+            print(f"    runner-up {ru['value']:.0f} ({ru['gap']:.0f} behind{', a TIE' if ru['tie'] else ''}): {acts}")
         hz = b.get("horizons") or {}
         if hz:
             print("    gain at " + ", ".join(f"{mmss(float(h))} {x['gain']:+.0f}" if x["gain"] is not None else
@@ -1313,12 +1350,16 @@ def table(junglers=SHAPERS, presets=PRESETS, pools=POOLS, beam=None, path=RESULT
 
 
 def print_table(rows):
-    print("\n| jungler | preset | pool | tree | fixed | gain | first decisions |")
-    print("|---|---|---|---|---|---|---|")
+    print("\n| jungler | preset | pool | tree | fixed | gain | 7:30 / 8:30 | runner-up gap | first decisions |")
+    print("|---|---|---|---|---|---|---|---|---|")
     for o in rows:
         acts = [a for a in o["normal"]["actions"] if a != "next"]
+        ru = o["normal"].get("runner_up")
+        gap = "-" if not ru else (f"{ru['gap']:.0f} TIE" if ru["tie"] else f"{ru['gap']:.0f}")
+        ga = o.get("gain_at") or {}
+        hz = " / ".join("-" if ga.get(h) is None else f"{ga[h]:+.0f}" for h in ("450", "510"))
         print(f"| {o['jungler']} | {o['preset']} | {o['pool']} | {o['ev']:.0f} | {o['ev_fixed']:.0f} | "
-              f"+{o['gain']:.0f} | {', '.join(acts[:4])} |")
+              f"{o['gain']:+.0f} | {hz} | {gap} | {', '.join(acts[:4])} |")
 
 
 # ------------------------------------------------------------------ the two open questions

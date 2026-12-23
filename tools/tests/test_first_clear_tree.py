@@ -376,3 +376,14 @@ def test_the_parasite_needs_its_safe_margin(monkeypatch):
     assert ft.do_parasite(_parasite_node(monkeypatch, line + 0.004)) is True       # Petrus's 25.4% at the plain line
     monkeypatch.setitem(ft.TREE, "parasite", False)
     assert ft.do_parasite(_parasite_node(monkeypatch, 0.9)) is False               # the no-Parasite reading
+
+
+def test_runner_up_is_a_different_path_and_a_small_gap_is_a_tie(monkeypatch):
+    monkeypatch.setitem(ft.TREE, "max_depth", 3)
+    res = ft.search("basko", "human", "human2014", parallel_ok=False,
+                    score_fn=_fake_score({"next": 0.0, "back": 5.0, "pigs": 4.99}))
+    s = ft.summarize(res)
+    ru = s["runner_up"]
+    assert ru is not None and ru["value"] <= s["value"]
+    assert ft.path_signature(res["runner_up"].raw) != ft.path_signature(res["best"].raw)
+    assert ru["tie"] == (ru["gap"] < ft.TREE["tie_vim"])
