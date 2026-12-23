@@ -25,3 +25,11 @@ Branch `dev/sim2-c`. (Being written: measurements land here as they come.)
 - Picks: fixed-route baseline on today's code in .scratch/dawngate-f/wt-new (petrus_armor, petrus_scaling running; PYTHONHASHSEED=0). Tree-mode picks (default + --risky) to run in the main repo once memory allows (each run commits ~49 GB of Windows memory: 30 workers; the machine's limit is ~346 GB, and an older pool from 08:04 that isn't mine holds ~49 GB).
 - First curves (human / human2014 cell): Petrus default backs 5:25 (fixed 5:18) because the end gank pays with laners joining 60%; its runner-up ties at 8:00 (6 Vim) and is ahead at 7:30 (+42) and 8:30 (+152): "pigs, ugger-wnw, buff-ugger-w, back", first back 4:51, Vim at 10:00 3,942 (fixed 3,625). The tie rule (commit df40d66) picks that one. Freia default: first back 5:37 (fixed 5:26), Vim at 10:00 3,574 (3,453).
 - Risky reading curves: Petrus's solo Parasite is safe only with Scaling's first back (Might + Life), not Armor's (Might) or Burst's (Power + Time); Freia's is safe with her Hunger + Clarity (first back 4:57, Vim at 10:00 3,757).
+
+## Tree table re-run (done 15:48; numbers for the final write-up)
+- 36 cells, all with Muzzy's answers. Gain over the fixed route at 8:00: +141 to +691, mean +359 (e2b +449). 7:30: mean +281; 8:30: mean +406.
+- Same best policy as e2b in 17 of 36 cells. Ties (runner-up < 25 Vim): 10 of 36.
+- Petrus mean gain +263 (e2b +580), Freia +353 (+533): the solo Parasite is gone from the default. As the risky option: Petrus +460..+688 (36.1% Health kept), Freia +407..+679 (30.6-31.5%).
+- Ganks are back in places, from the 60% join: a mid-clear gank on the best path in 8 cells (e2b: 1); the default end gank (walk to the lane, gank, back) on the best path in 10 cells, worth +134..+836 Vim. Mostly the human2014 pool.
+- The risky reading was searched only in the 12 Petrus / Freia cells: in the other 24 the default search tried the take 300-450 times per cell and never once won it (so the search with it allowed is the same search).
+- Full table: .scratch/dawngate-f/an_tree.txt (compare_tree.py). Run time: ~95 min wall clock in 5-6 processes (one crashed out of memory and was re-run in pieces).
