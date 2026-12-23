@@ -267,3 +267,90 @@ def test_wards_drive_called_off():
     late = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="aggressive", seeds=1, minute=1.0)
     assert late["vision"]["p"] == 0.0 and late["called_off"] == 0.0     # no ward yet
     assert abs(late["minute"] - 1.0) < 1e-12
+
+
+# ------------------------------------------------------------------ e2a review A2: the gaps
+def test_wall_blocks_a_wards_sight():
+    # buff-ugger-w's camp pixel (128, 276) seen from two walkable spots 20 m
+    # away: one in the open, one with a wall in between
+    g = terrain._load_grid()
+    camp = (128, 276)
+    assert terrain.snap(*vision.own_camps()["buff-ugger-w"]) == camp
+    open_spot, walled = (155, 278), (130, 303)
+    assert g[open_spot[1], open_spot[0]] and g[walled[1], walled[0]]       # both walkable
+    f = np.linspace(0, 1, 200)
+    line = [(int(round(walled[0] + (camp[0] - walled[0]) * x)), int(round(walled[1] + (camp[1] - walled[1]) * x)))
+            for x in f]
+    assert not all(g[r, c] for c, r in line)                                # a wall on the straight line
+    assert vision.visible(open_spot, np.array([camp]), 29)[0]
+    assert not vision.visible(walled, np.array([camp]), 29)[0]
+
+
+def test_p_knows_camp_sees_a_ward_20m_from_the_camp(monkeypatch):
+    # today no smart ward sees a camp (p = 0 everywhere), so put one there
+    real = vision.plan
+    near = {"px": [155, 278]}                      # 20 m from buff-ugger-w, in the open
+
+    def fake(lane, preset):
+        p = dict(real(lane, preset))
+        p["wards"] = [near] if lane == "lane-top" else []
+        return p
+    monkeypatch.setattr(vision, "plan", fake)
+    for t in (100, 400):
+        r = vision.p_knows_camp("buff-ugger-w", t, "human")
+        assert r["by"] == [("lane-top", 0)]
+        assert abs(r["p"] - vision.up(t, "human")) < 1e-12 and r["p"] > 0
+    assert vision.p_knows_camp("buff-ugger-w", 400, "e1")["p"] == 0.0
+
+
+def test_detour_is_charged_to_net3(monkeypatch):
+    # from ugger-wnw into top he walks a ~3.7 s detour round both wards;
+    # it costs his clearing time whether the gank is seen or not
+    s = search2.shaper_setup("basko")
+    v = ep.gank_value(s, 6, lane=("Vex", "Desecrator"), preset="human", seeds=1, from_camp="ugger-wnw")
+    d = v["vision"]["detour_s"]
+    assert 3.0 < d <= vision.detour_max_s()
+    real = vision.p_seen
+
+    def no_detour(*a, **kw):
+        return dict(real(*a, **kw), detour_s=0.0)
+    monkeypatch.setattr(vision, "p_seen", no_detour)
+    v0 = ep.gank_value(s, 6, lane=("Vex", "Desecrator"), preset="human", seeds=1, from_camp="ugger-wnw")
+    charge = ep.v3_prices()["jungle_s"] * d
+    assert abs((v0["net3"] - v["net3"]) - charge) < 1e-12
+    assert abs((v0["v3_time"] - v["v3_time"]) - charge) < 1e-12
+    assert v0["net"] == v["net"]                                           # v2 doesn't price time
+
+
+def test_nissa_pet_counted_once_on_the_wards_path():
+    s = search2.shaper_setup("basko")
+    v = ep.gank_value(s, 3, lane=("Nissa", "Desecrator"), preset="human", seeds=1)
+    pet = ek.behaviour("human")["pet_vision_chance"]
+    want = 1 - (1 - v["vision"]["p"]) * (1 - pet)
+    assert 0 < v["vision"]["p"] < want < 1
+    assert abs(v["called_off"] - want) < 1e-9
+
+
+def test_from_camp_is_honoured():
+    s = search2.shaper_setup("basko")
+    base = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="human", seeds=1)
+    v = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="human", seeds=1, from_camp="fish-s")
+    ap = sim.gank_approach(dict(s, route=["fish-s"]), 3)
+    assert ap["lane"] == "lane-bottom" and ap["last_camp"] == "fish-s"
+    assert sim.gank_approach(s, 3)["lane"] != "lane-bottom"                # the default route ends elsewhere
+    assert abs(v["walk_s"] - ap["walk_s"]) < 1e-12 and v["walk_s"] != base["walk_s"]
+    move = sim.make_engine(s, level=3).stats().move / sim.UNITS_PER_M
+    want = vision.p_seen("lane-bottom", "fish-s", vision.minute_for_level(3), "human", move)
+    assert abs(v["vision"]["p"] - want["p"]) < 1e-12
+
+
+def test_ev3_under_the_e1_rule():
+    # e1 has no wards: ev3 = (1 - p) net3 + p x (a called-off gank's net3)
+    s = search2.shaper_setup("basko")
+    v = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="e1", seeds=1)
+    p = v["p_seen"]
+    assert 0 < p < 1
+    ap = sim.gank_approach(s, 3)
+    off = ep.v3_run({"called_off": True}, ep.v3_context(s, 3, ap))["net3"]
+    assert abs(v["ev3"] - ((1 - p) * v["net3"] + p * off)) < 1e-12
+    assert v["ev3"] != v["net3"]
