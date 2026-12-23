@@ -246,7 +246,7 @@ def test_sampler_follows_the_damage_mix_weights():
     assert cv["mix"] == {"physical-heavy": 14, "mixed": 16, "magic-heavy": 10}     # .35 / .40 / .25
 
 
-def test_gank_value_on_one_lane_and_a_comp():
+def test_gank_value_on_one_lane():
     s = search2.shaper_setup("basko")
     v = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="passive", seeds=1)
     assert v["n"] == 1 and v["sd"] == 0.0
@@ -435,3 +435,100 @@ def test_viyana_pulse_heals_more_when_low():
     assert v.pulse() == 1.0
     v.hp = 0.0 * v.base_max_hp + 1e-9
     assert abs(v.pulse() - 1.25) < 1e-6
+
+
+# ------------------------------------------------------------ e1b review: the 8 kits with no spot check yet
+def _pct_of(s):
+    return float(str(s).rstrip("%")) / 100.0
+
+
+def test_mikella_varion_renzo_mina_numbers_from_data():
+    K = ek.all_kits()
+    mk = K["Mikella"].SPEC
+    q = _ranks("Mikella", "Q")
+    assert mk["Q"]["dmg"] == q["physical_damage"] and mk["Q"]["cd"] == q["cooldown_s"]
+    assert round(mk["Q"]["range"]) == q["range"][0]
+    r = _ranks("Mikella", "R")
+    assert [6 * d for d in mk["R"]["dmg"]] == r["total_physical_damage"]
+    assert abs(6 * mk["R"]["ratio"] - _pct_of(r["power_ratio"][0])) < 1e-3
+    assert mk["E"]["cd"] == _ranks("Mikella", "E")["cooldown_s"]
+    assert K["Mikella"].W_CD == _ranks("Mikella", "W")["cooldown_s"]
+    vr = K["Varion"]
+    q = _ranks("Varion", "Q")
+    assert vr.SPEC["Q"]["dmg"] == q["physical_damage"] and vr.SPEC["Q"]["cd"] == q["cooldown_s"]
+    assert vr.SPEC["Q"]["ratio"] == _pct_of(q["power_ratio"][0])
+    w = _ranks("Varion", "W")
+    assert vr.SPEC["W"]["cd"] == w["cooldown_s"] and round(vr.SPEC["W"]["escape"]["dist"]) == w["range"][0]
+    r = _ranks("Varion", "R")
+    assert [10 * d for d in vr.SPEC["R"]["dot"]["per_tick"]] == r["physical_damage_total"]
+    e = _ranks("Varion", "E")
+    assert vr.E_BONUS == e["bonus_physical_damage"] and vr.E_AS == e["haste_per_stack"]
+    rz = K["Renzo"].SPEC
+    for slot, key in (("Q", "physical_damage"), ("E", "physical_damage"), ("R", "physical_damage")):
+        assert rz[slot]["dmg"] == _ranks("Renzo", slot)[key], slot
+        assert rz[slot]["cd"] == _ranks("Renzo", slot)["cooldown_s"], slot
+    w = _ranks("Renzo", "W")
+    assert rz["W"]["shield"]["hp"] == w["shield"] and rz["W"]["shield"]["armor"] == w["armor_bonus"]
+    assert rz["R"]["zone"]["slow"] == [p / 100 for p in _ranks("Renzo", "R")["slow_pct"]]
+    mn = K["Mina"].SPEC
+    for slot in ("Q", "E", "R"):
+        assert mn[slot]["dmg"] == _ranks("Mina", slot)["magic_damage"], slot
+        assert mn[slot]["cd"] == _ranks("Mina", slot)["cooldown_s"], slot
+        assert mn[slot]["ratio"] == _pct_of(_ranks("Mina", slot)["power_ratio"][0]), slot
+    assert mn["W"]["range"] == _ranks("Mina", "W")["range"][0]
+
+
+# Cerulean, Faris, Fenmore, Dibs: the shaper file has no rank data; the
+# numbers are the scripts' (.scratch/dg_scripts/data.json), copied here.
+SCRIPT = {
+    ("Cerulean", "Q"): ([60, 100, 140, 180, 220], 0.55, [9, 8, 7, 6, 5]),        # ability_Warden_Q_Spin
+    ("Cerulean", "E"): ([70, 115, 160, 205, 250], 0.6, 12),                      # ability_Warden_E_Flip
+    ("Cerulean", "R"): ([240, 360, 480], 0.8, [110, 100, 90]),                   # ability_Warden_R_Execute
+    ("Faris", "R"): ([75, 120, 165], 0.25, [130, 115, 100]),                     # ability_Golem_R_Barrage
+    ("Fenmore", "Q"): ([65, 115, 165, 215, 265], 0.65, [11, 9.5, 8, 6.5, 5]),    # ability_Alpha_Q_SoulTear
+    ("Fenmore", "E"): ([40, 70, 100, 130, 160], 0.5, [14, 12.5, 11, 9.5, 8]),    # ability_Alpha_E_HealWolf
+    ("Dibs", "Q"): ([60, 100, 140, 180, 220], 0.5, [6, 5.5, 5, 4.5, 4]),         # ability_Dreamer_Q_Nightmare
+    ("Dibs", "E"): ([75, 125, 175, 225, 275], 0.6, [13, 12, 11, 10, 9]),         # ability_Dreamer_E_Bump
+}
+
+
+def test_cerulean_faris_fenmore_dibs_numbers_from_the_scripts():
+    K = ek.all_kits()
+    for (name, slot), (dmg, ratio, cd) in SCRIPT.items():
+        sp = K[name].SPEC[slot]
+        assert (sp["dmg"], sp["ratio"], sp["cd"]) == (dmg, ratio, cd), (name, slot)
+    U = ek.U
+    fw = K["Faris"].SPEC["W"]
+    assert fw["dot"]["per_tick"] == [12, 17, 22, 27, 32] and fw["dot"]["ratio"] == 0.07     # shotDamage
+    assert fw["dot"]["ticks"] == 10 and fw["dot"]["every"] == 0.2 and fw["cd"] == [14, 13, 12, 11, 10]
+    assert K["Faris"].SPEC["R"]["hits"][0]["mult"] == 3.0
+    assert K["Cerulean"].SPEC["R"]["range"] == 17.21 * U
+    assert K["Fenmore"].SPEC["W"]["hp_cost"] == [25, 40, 55, 70, 85]
+    assert K["Dibs"].SPEC["E"]["slow"] == [0.40, 0.45, 0.50, 0.55, 0.60]
+
+
+# ------------------------------------------------------------ e1b review: what a gank and gank_value do
+def test_the_partners_damage_reaches_the_jungler():
+    s = search2.shaper_setup("basko")
+    kw = dict(preset=None, partner="Desecrator")
+    helped = ek.run_kit_gank(s, 6, "Vex", "finisher", partner_mode="help", **kw)
+    alone = ek.run_kit_gank(s, 6, "Vex", "finisher", partner_mode="leave", **kw)
+    assert helped["partner_dealt"] > 0.1 * helped["lost"] and alone["partner_dealt"] == 0.0
+    assert helped["chase_lost_pct"] > alone["chase_lost_pct"]
+    kinds = {c[1] for c in helped["partner_casts"]}
+    assert kinds & {"Q", "E", "W"}                           # its abilities, not only basics
+
+
+def test_gank_value_on_one_comp_and_a_pool():
+    s = search2.shaper_setup("basko")
+    comp = ep.enumerate_comps("bots")[0]
+    v = ep.gank_value(s, 3, comp=comp, preset="passive", seeds=1)
+    assert v["n"] == 1 and v["sd"] == 0.0 and len(v["by_comp"][0]["lanes"]) == 2
+    lanes = v["by_comp"][0]["lanes"]
+    assert abs(v["net"] - sum(l["net"] for l in lanes) / 2) < 1e-12
+    for l in lanes:                                          # he hit the better laner of each lane
+        assert {l["target"], l["partner"]} in [set(x) for x in comp["lanes"]]
+    p = ep.gank_value(s, 3, pool="bots", n=2, preset="passive", seeds=1)
+    assert p["n"] == 2 and p["pool"] == "bots"
+    assert abs(p["net"] - sum(c["net"] for c in p["by_comp"]) / 2) < 1e-12
+    assert p["ev"] == p["net"] and p["walk_s"] > 0
