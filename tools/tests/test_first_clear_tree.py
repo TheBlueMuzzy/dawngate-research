@@ -14,6 +14,7 @@ repo folder:
   - importing the tree changes no knob (old paths byte-identical)
 """
 import json
+import math
 import os
 import subprocess
 import sys
@@ -332,3 +333,22 @@ def test_a_gank_is_not_charged_for_health_the_engine_already_pays():
     b = ft.gank_vim(_g(v3_hp=0.0, net3=0.10 + 0.15), 0.0, None)[0]
     assert a == pytest.approx(b)
     assert a == pytest.approx((0.10 + 0.07 + 0.15) / per)
+
+
+def test_a_steal_counts_at_most_one_respawn_before_his_take(monkeypatch):
+    # fish-s is up from its spawn; he takes it far later: only a steal in the
+    # last respawn before his take costs him (an earlier one would be back up)
+    lam = 0.2                                              # steals per minute, fish-s only
+    monkeypatch.setattr(ft, "steal_rates", lambda place, *a: lam if place == "fish-s" else 0.0)
+    c = ft.all_places()["fish-s"]
+    spawn, respawn = c["spawn_s"], sim._mmss(c["camp"]["respawn"])
+    t_take = spawn + respawn + 200.0
+    ev = _camp_event("fish-s", t_take, t_take + 10.0)
+    _, by = ft.steals([ev], t_take + 20.0, "human", _mv(), dt=1.0)
+    value = (80.0 + 150.0 * KNOBS["v3_xp_in_vim"]) * (1 + ft.TREE["steal_enemy_gain"])
+    want = (1 - math.exp(-lam * respawn / 60.0)) * value
+    assert by["fish-s"] == pytest.approx(want, rel=0.01)
+    # a take sooner than one respawn after the spawn: its whole up time counts
+    ev2 = _camp_event("fish-s", spawn + 60.0, spawn + 70.0)
+    _, by2 = ft.steals([ev2], spawn + 80.0, "human", _mv(), dt=1.0)
+    assert by2["fish-s"] == pytest.approx((1 - math.exp(-lam * 60.0 / 60.0)) * value, rel=0.02)

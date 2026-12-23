@@ -808,7 +808,12 @@ def steals(events, horizon, preset, mv, invaded=None, dt=2.0, seen=None):
     total, by = 0.0, {}
     for p, iv in intervals.items():
         loss = 0.0
+        respawn = sim._mmss(places[p]["camp"]["respawn"])
         for a, b, ev in iv:
+            if ev is not None:
+                # a steal more than one respawn before his take would be back
+                # up by then (e2b review doubt 2): only that last stretch counts
+                a = max(a, b - respawn)
             if b <= a:
                 continue
             h = 0.0
