@@ -35,9 +35,12 @@ The model, in short:
      P(wards) = 1 - product over the lane's wards of (1 - up x noticed).
      Nissa's pet is added on top by enemy_pools (as in e1b).
 
-Entry points (step e2b):
-  p_seen(lane, camp, t, preset, speed_mps)      a gank from `camp` at time t
-  p_knows_camp(camp, t, preset)                 the enemy sees him at a camp
+Entry points (step e2b). UNITS: every t here is game time in SECONDS;
+enemy_pools.gank_value(minute=) is in MINUTES.
+  p_seen(lane, camp, t, preset, speed_mps)      a gank from `camp` at t (s), speed in m/s
+  p_knows_camp(camp, t, preset)                 the enemy sees him at a camp at t (s)
+  seconds_for_level(level)                      game time (s) of a gank at a level
+                                                (minute_for_level: the old name, same thing)
   plan(lane, preset)                            the ward spots and why
   python tools/vision.py                        the report (spots, P by minute)
 """
@@ -490,7 +493,7 @@ def plan(lane, preset):
 
 # ------------------------------------------------------------------ over time
 def up(t, preset):
-    """Chance one laner's ward is up at game time t (s)."""
+    """Chance one laner's ward is up at game time t (SECONDS)."""
     pv = preset_values(preset)
     if pv is None or t < pv["first_ward_s"]:
         return 0.0
@@ -523,7 +526,7 @@ def _p_wards(seen, u, preset, speed_mps):
 
 
 def p_seen(lane, camp, t, preset, speed_mps=None):
-    """A gank on `lane` from `camp` at game time t (s): the chance the lane
+    """A gank on `lane` from `camp` at game time t (SECONDS): the chance the lane
     sees it coming (wards + Flask; Nissa's pet is added by enemy_pools).
     speed_mps: his walking speed (m/s): how long a ward shows him, and the
     price of a detour (None: the roster's average speed and no detours).
@@ -567,8 +570,8 @@ def p_seen(lane, camp, t, preset, speed_mps=None):
 
 def p_knows_camp(camp, t, preset):
     """The chance the enemy laners' wards (both lanes) see him at his camp
-    `camp` at game time t: the info they get for a counter-jungle or a
-    collapse (step e2b). Returns p and the wards that see it."""
+    `camp` at game time t (SECONDS): the info they get for a counter-jungle
+    or a collapse (step e2b). Returns p and the wards that see it."""
     pv = preset_values(preset)
     if pv is None:
         return {"p": 0.0, "by": []}
@@ -584,9 +587,10 @@ def p_knows_camp(camp, t, preset):
     return {"p": 1.0 - q, "by": by}
 
 
-def minute_for_level(level):
-    """Game time (s) of a gank at this level when no time is given: knob
-    vision_time_by_level (the junglers' mean first reach of the level)."""
+def seconds_for_level(level):
+    """Game time in SECONDS (not minutes) of a gank at this level when no
+    time is given: knob vision_time_by_level (the junglers' mean first
+    reach of the level)."""
     tb = {int(k): float(v) for k, v in KNOBS["vision_time_by_level"].items()}
     if level in tb:
         return tb[level]
@@ -594,6 +598,12 @@ def minute_for_level(level):
     if level < ks[0]:
         return tb[ks[0]]
     return tb[ks[-1]] + (level - ks[-1]) * KNOBS["vision_time_per_level_after_s"]
+
+
+def minute_for_level(level):
+    """The old name of seconds_for_level, kept so old calls work. It
+    returns SECONDS despite its name (e2a review B3)."""
+    return seconds_for_level(level)
 
 
 # ------------------------------------------------------------------ report

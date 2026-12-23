@@ -57,11 +57,14 @@ def test_wards_over_time():
         < vision.preset_values("aggressive")["first_ward_s"]
 
 
-def test_minute_for_level():
-    assert vision.minute_for_level(3) == KNOBS["vision_time_by_level"][3]
+def test_seconds_for_level():
+    assert vision.seconds_for_level(3) == KNOBS["vision_time_by_level"][3]
     top = max(KNOBS["vision_time_by_level"])
-    assert vision.minute_for_level(top + 2) == \
+    assert vision.seconds_for_level(top + 2) == \
         KNOBS["vision_time_by_level"][top] + 2 * KNOBS["vision_time_per_level_after_s"]
+    # the old name still works and gives the same seconds (e2a review B3)
+    for lv in (1, 3, 6, top + 2):
+        assert vision.minute_for_level(lv) == vision.seconds_for_level(lv)
 
 
 def test_notice_grows_with_metres_and_shrinks_with_speed():
@@ -340,7 +343,7 @@ def test_from_camp_is_honoured():
     assert sim.gank_approach(s, 3)["lane"] != "lane-bottom"                # the default route ends elsewhere
     assert abs(v["walk_s"] - ap["walk_s"]) < 1e-12 and v["walk_s"] != base["walk_s"]
     move = sim.make_engine(s, level=3).stats().move / sim.UNITS_PER_M
-    want = vision.p_seen("lane-bottom", "fish-s", vision.minute_for_level(3), "human", move)
+    want = vision.p_seen("lane-bottom", "fish-s", vision.seconds_for_level(3), "human", move)
     assert abs(v["vision"]["p"] - want["p"]) < 1e-12
 
 

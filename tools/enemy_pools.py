@@ -582,7 +582,7 @@ def gank_value(setup, level, comp=None, lane=None, preset=None, start_health=Non
 
     Step e2a (knob vision_model "wards", the default): under a preset the
     chance the lane sees him comes from tools/vision.py - the enemy
-    laners' wards at game time `minute` (None = knob vision_time_by_level
+    laners' wards at game time `minute` (MINUTES; None = knob vision_time_by_level
     for `level`), his walk in from `from_camp` (None = the route's last
     camp, as the walk in walk_s) into the lane nearest it; Nissa's pet on
     top. "flat" = e1b's ward_chance. Adds "vision" (vision.p_seen's dict:
@@ -630,7 +630,7 @@ def _gank_value_e2a(setup, level, comps, preset, pool, start_health, seeds, cach
     parts, ap, ctx = parts_table(setup, level, preset, _ordered(comps), seeds, start_health, cache, v3=v3)
     beh = ek.behaviour(preset)
     keys = KEYS + (V3_KEYS if v3 else ())
-    t = minute * 60.0 if minute is not None else vision.minute_for_level(level)
+    t = minute * 60.0 if minute is not None else vision.seconds_for_level(level)
     vis = None
     if beh is None:
         w0 = 0.0
