@@ -1,0 +1,680 @@
+{
+ "_about": [
+  "Sim 2.0 step (g): the item pool per shaper for his BASIC build = the legendaries that fit his kit and the Hunter (jungler) role.",
+  "Plain rules, each with its reason; kit facts from notes/sim2/kits.md and notes/sim2/damage_mix.md; item tags from data/item_types.json.",
+  "Not a cut by worth: the pool says what CAN go in; stage 1 ranks it by his measured worth (soft) and stage 2 plays the fights.",
+  "Edit traits / rules by hand, then: python tools/item_pools.py  (fills 'measured' and 'pools'; tests: tools/tests/test_step_g.py).",
+  "'measured' = his share of duel damage from basic attacks / abilities / items, from the sim (tools/item_pools.py measure_shares):",
+  "  the 15:00 moment (knobs sim2_anchors[1]), a shaper holding plain stats worth the moment's vim, the centre damage mix, mean of the time steps."
+ ],
+ "traits": {
+  "basko": {
+   "melee": true,
+   "magic_share": 0.17,
+   "haste_to_attack_speed": 0.6,
+   "resource": "none",
+   "sticks": [
+    "Q charge 300",
+    "E dash 250 + leap 400 + stun 0.75 s",
+    "W slow 25%",
+    "R hook 1000"
+   ],
+   "source": "kits.md 1 + base stats; magic share = damage_mix.md 'Est. physical share' 83%"
+  },
+  "petrus": {
+   "melee": true,
+   "magic_share": 0.0,
+   "haste_to_attack_speed": 0.6,
+   "resource": "none",
+   "sticks": [
+    "W leap 450 + stun 0.75 s",
+    "R knock-back"
+   ],
+   "source": "kits.md 5 + base stats; damage_mix.md 100% physical"
+  },
+  "salous": {
+   "melee": true,
+   "magic_share": 0.0,
+   "haste_to_attack_speed": 0.6,
+   "resource": "none",
+   "sticks": [
+    "Q lunges 950",
+    "E root 1.5 s",
+    "R stun 1.5 s + slow",
+    "passive +8-20% speed on hit"
+   ],
+   "source": "kits.md 2 + base stats; damage_mix.md 100% physical"
+  },
+  "freia": {
+   "melee": true,
+   "magic_share": 0.0,
+   "haste_to_attack_speed": 1.0,
+   "resource": "Rage",
+   "sticks": [
+    "W leap 600 + 60% speed",
+    "E slow 40% -> stun 1 s",
+    "R fear 1.5 s"
+   ],
+   "source": "kits.md 6 + base stats; damage_mix.md 100% physical"
+  },
+  "desecrator": {
+   "melee": true,
+   "magic_share": 0.75,
+   "haste_to_attack_speed": 0.5,
+   "resource": "none",
+   "sticks": [
+    "Q knock-up 0.75 s from 985",
+    "E root 1 s",
+    "W slow 35% (move + attack)"
+   ],
+   "source": "kits.md 3 + base stats; damage_mix.md 25% physical"
+  },
+  "viridian": {
+   "melee": true,
+   "magic_share": 0.0,
+   "haste_to_attack_speed": 0.3,
+   "resource": "Rage",
+   "sticks": [
+    "W dash 500 x2 + 20% speed",
+    "R impale 1000"
+   ],
+   "source": "kits.md 4 + base stats; damage_mix.md 100% physical"
+  }
+ },
+ "rules": [
+  {
+   "id": "hunter_alone",
+   "kind": "drop_if_every_tagged_passive",
+   "tag": "for-allies-only",
+   "why": "a jungler is alone most of the game: an item whose passives only help allies does nothing for him"
+  },
+  {
+   "id": "hunter_alone_named",
+   "kind": "drop_items",
+   "items": [
+    "Harmony"
+   ],
+   "why": "Harmony's cooldown cut comes only from allies' damage and its regen / Power go to allies (its text names 'your cooldowns', so the tag rule keeps it)"
+  },
+  {
+   "id": "melee_range",
+   "kind": "drop_if_any_passive",
+   "tag": "basic-range",
+   "when": {
+    "melee": true
+   },
+   "why": "+20% basic range on a melee shaper is a sliver, and it is most of Insight's price"
+  },
+  {
+   "id": "caster_stats",
+   "kind": "drop_if_no_stats",
+   "stats": [
+    "Power",
+    "Health",
+    "Armor",
+    "Magic Resistance"
+   ],
+   "unless": {
+    "haste_to_attack_speed_at_least": 1.0
+   },
+   "why": "every one of the six scales his damage with Power and must live through a gank: an item with no Power and no Health / Armor / MR (only Haste / Mastery) is a caster's; kept when Haste turns fully into attack speed (Freia)"
+  },
+  {
+   "id": "on_hit_needs_basics",
+   "kind": "needs_share",
+   "item_test": "basic_attack_item",
+   "share": "basic",
+   "at_least": 0.35,
+   "needs_sticks": true,
+   "why": "on-hit passives pay per basic attack: they need a shaper whose basics are a third of his damage or more AND who can stick to a target (Muzzy: Vengeance 'needs to be on a shaper that can stick to an enemy and attack fast')"
+  },
+  {
+   "id": "ability_items_need_abilities",
+   "kind": "needs_share",
+   "item_test": "every_tagged_passive:ability-hit",
+   "share": "ability",
+   "at_least": 0.35,
+   "why": "passives that pay only when abilities hit need a shaper whose abilities are a third of his damage or more"
+  },
+  {
+   "id": "magic_only_boost",
+   "kind": "needs_trait",
+   "item_test": "every_tagged_passive:mr-shred",
+   "trait": "magic_share",
+   "at_least": 0.4,
+   "why": "a passive that only cuts Magic Resist helps only magic damage"
+  }
+ ],
+ "item_tests": {
+  "basic_attack_item": "every passive with a tag is tagged on-hit, and none is tagged after-cast (one basic after each cast = a weave item, Conquest: it fits ability shapers too)"
+ },
+ "measured": {
+  "basko": {
+   "basic": 0.44,
+   "ability": 0.56,
+   "item": 0.0
+  },
+  "petrus": {
+   "basic": 0.249,
+   "ability": 0.751,
+   "item": 0.0
+  },
+  "salous": {
+   "basic": 0.588,
+   "ability": 0.412,
+   "item": 0.0
+  },
+  "freia": {
+   "basic": 0.682,
+   "ability": 0.249,
+   "item": 0.069
+  },
+  "desecrator": {
+   "basic": 0.411,
+   "ability": 0.589,
+   "item": 0.0
+  },
+  "viridian": {
+   "basic": 0.437,
+   "ability": 0.563,
+   "item": 0.0
+  }
+ },
+ "pools": {
+  "basko": [
+   "Prosperity",
+   "Defiance",
+   "Rampancy",
+   "Devotion",
+   "Glory",
+   "Vengeance",
+   "Rebirth",
+   "Creation",
+   "Vibrance",
+   "Preservation",
+   "Order",
+   "Equilibrium",
+   "Subjugation",
+   "Faith",
+   "Retribution",
+   "Betrayal",
+   "Strife",
+   "Adamance",
+   "Valor",
+   "Supremacy",
+   "Wisdom",
+   "Justice",
+   "Judgement",
+   "Rage",
+   "Destruction",
+   "Inevitability",
+   "Pursuit",
+   "Hostility",
+   "Pain",
+   "Dominance",
+   "Divinity",
+   "Fluidity",
+   "Influence",
+   "Impulse",
+   "Stability",
+   "Momentum",
+   "Conquest",
+   "Ruin",
+   "Finesse",
+   "Decay",
+   "Corruption",
+   "Furor",
+   "Grace",
+   "Zeal",
+   "Fate",
+   "Potency",
+   "Hope",
+   "Passion",
+   "Ambition",
+   "Voracity",
+   "Assimilation"
+  ],
+  "petrus": [
+   "Prosperity",
+   "Defiance",
+   "Rampancy",
+   "Devotion",
+   "Glory",
+   "Rebirth",
+   "Creation",
+   "Vibrance",
+   "Preservation",
+   "Order",
+   "Equilibrium",
+   "Subjugation",
+   "Faith",
+   "Retribution",
+   "Betrayal",
+   "Strife",
+   "Adamance",
+   "Valor",
+   "Supremacy",
+   "Wisdom",
+   "Justice",
+   "Judgement",
+   "Rage",
+   "Destruction",
+   "Inevitability",
+   "Pursuit",
+   "Hostility",
+   "Pain",
+   "Dominance",
+   "Divinity",
+   "Fluidity",
+   "Influence",
+   "Impulse",
+   "Stability",
+   "Momentum",
+   "Conquest",
+   "Decay",
+   "Corruption",
+   "Grace",
+   "Potency",
+   "Hope",
+   "Passion",
+   "Ambition",
+   "Assimilation"
+  ],
+  "salous": [
+   "Prosperity",
+   "Defiance",
+   "Rampancy",
+   "Devotion",
+   "Glory",
+   "Vengeance",
+   "Rebirth",
+   "Creation",
+   "Vibrance",
+   "Preservation",
+   "Order",
+   "Equilibrium",
+   "Subjugation",
+   "Faith",
+   "Retribution",
+   "Betrayal",
+   "Strife",
+   "Adamance",
+   "Valor",
+   "Supremacy",
+   "Wisdom",
+   "Justice",
+   "Judgement",
+   "Rage",
+   "Destruction",
+   "Inevitability",
+   "Pursuit",
+   "Hostility",
+   "Pain",
+   "Dominance",
+   "Divinity",
+   "Fluidity",
+   "Influence",
+   "Impulse",
+   "Stability",
+   "Momentum",
+   "Conquest",
+   "Ruin",
+   "Finesse",
+   "Decay",
+   "Corruption",
+   "Furor",
+   "Grace",
+   "Zeal",
+   "Fate",
+   "Potency",
+   "Hope",
+   "Passion",
+   "Ambition",
+   "Voracity",
+   "Assimilation"
+  ],
+  "freia": [
+   "Prosperity",
+   "Defiance",
+   "Rampancy",
+   "Devotion",
+   "Glory",
+   "Vengeance",
+   "Rebirth",
+   "Creation",
+   "Vibrance",
+   "Preservation",
+   "Order",
+   "Equilibrium",
+   "Subjugation",
+   "Faith",
+   "Retribution",
+   "Betrayal",
+   "Strife",
+   "Adamance",
+   "Valor",
+   "Supremacy",
+   "Wisdom",
+   "Justice",
+   "Judgement",
+   "Rage",
+   "Destruction",
+   "Inevitability",
+   "Pursuit",
+   "Hostility",
+   "Pain",
+   "Dominance",
+   "Fluidity",
+   "Influence",
+   "Impulse",
+   "Stability",
+   "Momentum",
+   "Conquest",
+   "Ruin",
+   "Finesse",
+   "Decay",
+   "Corruption",
+   "Furor",
+   "Grace",
+   "Zeal",
+   "Fate",
+   "Duress",
+   "Chaos",
+   "Resonance",
+   "Hope",
+   "Ambition",
+   "Voracity",
+   "Assimilation"
+  ],
+  "desecrator": [
+   "Prosperity",
+   "Defiance",
+   "Rampancy",
+   "Devotion",
+   "Glory",
+   "Vengeance",
+   "Rebirth",
+   "Creation",
+   "Vibrance",
+   "Preservation",
+   "Order",
+   "Equilibrium",
+   "Subjugation",
+   "Faith",
+   "Retribution",
+   "Betrayal",
+   "Oppression",
+   "Strife",
+   "Adamance",
+   "Valor",
+   "Supremacy",
+   "Wisdom",
+   "Justice",
+   "Judgement",
+   "Rage",
+   "Destruction",
+   "Inevitability",
+   "Pursuit",
+   "Hostility",
+   "Pain",
+   "Dominance",
+   "Divinity",
+   "Fluidity",
+   "Influence",
+   "Impulse",
+   "Stability",
+   "Momentum",
+   "Conquest",
+   "Ruin",
+   "Finesse",
+   "Decay",
+   "Corruption",
+   "Furor",
+   "Grace",
+   "Zeal",
+   "Fate",
+   "Potency",
+   "Hope",
+   "Passion",
+   "Ambition",
+   "Voracity",
+   "Assimilation"
+  ],
+  "viridian": [
+   "Prosperity",
+   "Defiance",
+   "Rampancy",
+   "Devotion",
+   "Glory",
+   "Vengeance",
+   "Rebirth",
+   "Creation",
+   "Vibrance",
+   "Preservation",
+   "Order",
+   "Equilibrium",
+   "Subjugation",
+   "Faith",
+   "Retribution",
+   "Betrayal",
+   "Strife",
+   "Adamance",
+   "Valor",
+   "Supremacy",
+   "Wisdom",
+   "Justice",
+   "Judgement",
+   "Rage",
+   "Destruction",
+   "Inevitability",
+   "Pursuit",
+   "Hostility",
+   "Pain",
+   "Dominance",
+   "Divinity",
+   "Fluidity",
+   "Influence",
+   "Impulse",
+   "Stability",
+   "Momentum",
+   "Conquest",
+   "Ruin",
+   "Finesse",
+   "Decay",
+   "Corruption",
+   "Furor",
+   "Grace",
+   "Zeal",
+   "Fate",
+   "Potency",
+   "Hope",
+   "Passion",
+   "Ambition",
+   "Voracity",
+   "Assimilation"
+  ]
+ },
+ "dropped": {
+  "basko": {
+   "Harmony": [
+    "hunter_alone_named"
+   ],
+   "Pestilence": [
+    "hunter_alone"
+   ],
+   "Oppression": [
+    "magic_only_boost"
+   ],
+   "Insight": [
+    "melee_range",
+    "caster_stats"
+   ],
+   "Duress": [
+    "caster_stats"
+   ],
+   "Chaos": [
+    "caster_stats"
+   ],
+   "Resonance": [
+    "caster_stats"
+   ],
+   "Empathy": [
+    "hunter_alone"
+   ]
+  },
+  "petrus": {
+   "Harmony": [
+    "hunter_alone_named"
+   ],
+   "Pestilence": [
+    "hunter_alone"
+   ],
+   "Vengeance": [
+    "on_hit_needs_basics"
+   ],
+   "Oppression": [
+    "magic_only_boost"
+   ],
+   "Ruin": [
+    "on_hit_needs_basics"
+   ],
+   "Finesse": [
+    "on_hit_needs_basics"
+   ],
+   "Furor": [
+    "on_hit_needs_basics"
+   ],
+   "Zeal": [
+    "on_hit_needs_basics"
+   ],
+   "Fate": [
+    "on_hit_needs_basics"
+   ],
+   "Insight": [
+    "melee_range",
+    "caster_stats"
+   ],
+   "Duress": [
+    "caster_stats",
+    "on_hit_needs_basics"
+   ],
+   "Chaos": [
+    "caster_stats"
+   ],
+   "Resonance": [
+    "caster_stats",
+    "on_hit_needs_basics"
+   ],
+   "Empathy": [
+    "hunter_alone"
+   ],
+   "Voracity": [
+    "on_hit_needs_basics"
+   ]
+  },
+  "salous": {
+   "Harmony": [
+    "hunter_alone_named"
+   ],
+   "Pestilence": [
+    "hunter_alone"
+   ],
+   "Oppression": [
+    "magic_only_boost"
+   ],
+   "Insight": [
+    "melee_range",
+    "caster_stats"
+   ],
+   "Duress": [
+    "caster_stats"
+   ],
+   "Chaos": [
+    "caster_stats"
+   ],
+   "Resonance": [
+    "caster_stats"
+   ],
+   "Empathy": [
+    "hunter_alone"
+   ]
+  },
+  "freia": {
+   "Harmony": [
+    "hunter_alone_named"
+   ],
+   "Pestilence": [
+    "hunter_alone"
+   ],
+   "Oppression": [
+    "magic_only_boost"
+   ],
+   "Divinity": [
+    "ability_items_need_abilities"
+   ],
+   "Insight": [
+    "melee_range"
+   ],
+   "Potency": [
+    "ability_items_need_abilities"
+   ],
+   "Empathy": [
+    "hunter_alone"
+   ],
+   "Passion": [
+    "ability_items_need_abilities"
+   ]
+  },
+  "desecrator": {
+   "Harmony": [
+    "hunter_alone_named"
+   ],
+   "Pestilence": [
+    "hunter_alone"
+   ],
+   "Insight": [
+    "melee_range",
+    "caster_stats"
+   ],
+   "Duress": [
+    "caster_stats"
+   ],
+   "Chaos": [
+    "caster_stats"
+   ],
+   "Resonance": [
+    "caster_stats"
+   ],
+   "Empathy": [
+    "hunter_alone"
+   ]
+  },
+  "viridian": {
+   "Harmony": [
+    "hunter_alone_named"
+   ],
+   "Pestilence": [
+    "hunter_alone"
+   ],
+   "Oppression": [
+    "magic_only_boost"
+   ],
+   "Insight": [
+    "melee_range",
+    "caster_stats"
+   ],
+   "Duress": [
+    "caster_stats"
+   ],
+   "Chaos": [
+    "caster_stats"
+   ],
+   "Resonance": [
+    "caster_stats"
+   ],
+   "Empathy": [
+    "hunter_alone"
+   ]
+  }
+ }
+}

@@ -124,8 +124,23 @@ def live_tabs():
     return {t["id"]: t for t in ns["_tabs"]}
 
 
+SUGGESTED_PATH = os.path.join(gamedata.ROOT, "data", "suggested_builds.json")
+
+
+def suggested_build(sh):
+    """The game's suggested full build (data/suggested_builds.json): 3 core
+    + 2 offensive + the first defensive, in that order (= three_loadouts'
+    'full')."""
+    b = json.load(open(SUGGESTED_PATH, encoding="utf-8"))["shapers"][sh]
+    return list(b["core"]) + list(b["offensive"]) + list(b["defensive"][:1])
+
+
 def live_build(goal):
     lv = goal.get("live") or {}
+    if lv.get("suggested"):
+        # step (g): the basic goals compare with the game's suggested build,
+        # under the same judge; no first back of its own (the goal's is used)
+        return suggested_build(goal["shaper"]), None, "data/suggested_builds.json (3 core + 2 offensive + 1st defensive)"
     if lv.get("shaper") == "petrus" and lv.get("tab"):
         t = live_tabs()[lv["tab"]]
         return list(t["full"]), list(t["first_back"]), f"guide_data.py _tabs['{lv['tab']}']"

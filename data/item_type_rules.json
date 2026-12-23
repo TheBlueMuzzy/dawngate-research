@@ -1,0 +1,370 @@
+{
+ "_about": [
+  "Sim 2.0 step (g): item TYPE tags from what each passive does, read from the passive text in data/items.json (game files, patch 37.1).",
+  "Edit by hand, then run: python tools/item_types.py  (rewrites data/item_types.json; tests: tools/tests/test_step_g.py).",
+  "Each rule: tag, plain words (what the tag means), patterns (regular expressions, case ignored; any one matching a passive's text gives the tag),",
+  "unless (patterns that cancel it for that passive), why (one line: why the rule reads that phrase).",
+  "Tags are per passive; an item's tags = the tags of all its passives. Stats are never read here: a tag says what the passive DOES."
+ ],
+ "rules": [
+  {
+   "tag": "on-hit",
+   "words": "pays out on his basic attacks",
+   "patterns": [
+    "your basic attacks",
+    "with basic attacks",
+    "your next basic attack",
+    "when attacking",
+    "basic attacks and melee abilities against"
+   ],
+   "unless": [
+    "taken from basic attacks",
+    "basic attacks and abilities"
+   ],
+   "why": "the passive names his own basic attacks as the trigger ('damage taken from basic attacks' is a defence; 'basic attacks and abilities' is both, not on-hit)"
+  },
+  {
+   "tag": "ability-hit",
+   "words": "pays out when his abilities hit",
+   "patterns": [
+    "damage with abilities",
+    "your abilities will",
+    "your abilities have",
+    "single-target ability"
+   ],
+   "unless": [
+    "spellbook"
+   ],
+   "why": "the trigger is ability damage (Spirit Burn, Prodigy, Stormcall, Blood Fever, Vanguard)"
+  },
+  {
+   "tag": "after-cast",
+   "words": "a buff after he casts an ability",
+   "patterns": [
+    "using an ability",
+    "after using an ability"
+   ],
+   "unless": [],
+   "why": "the trigger is casting, whatever the ability hits (Justice, Conquest's Aftermath)"
+  },
+  {
+   "tag": "burst",
+   "words": "a big extra hit on a cooldown, or more damage on crits / overloads",
+   "patterns": [
+    "next basic attack within",
+    "struck by lightning",
+    "chain lightning",
+    "critical strike damage",
+    "overload for an additional"
+   ],
+   "unless": [],
+   "why": "front-loaded damage: one strong hit every few seconds, or bigger spikes"
+  },
+  {
+   "tag": "dot",
+   "words": "damage over time (a burn or an aura)",
+   "patterns": [
+    "over \\d+ seconds as magical",
+    "damage over \\d+ seconds",
+    "magical damage per second",
+    "over \\d+ seconds\\.",
+    "ignite"
+   ],
+   "unless": [
+    "regenerate",
+    "recovering"
+   ],
+   "why": "the damage ticks over seconds instead of landing at once"
+  },
+  {
+   "tag": "aoe",
+   "words": "hits or affects several enemies around",
+   "patterns": [
+    "each enemy within",
+    "nearby enemies",
+    "up to \\d+ (nearby )?enemies",
+    "arcing to",
+    "enemies near the target",
+    "any nearby enemies"
+   ],
+   "unless": [],
+   "why": "the text names more than one enemy (spirit wells, team fights, camps of 3)"
+  },
+  {
+   "tag": "sustain",
+   "words": "heals him (healing, regen, Lifedrain)",
+   "patterns": [
+    "you will be healed",
+    "regenerate",
+    "lifedrain",
+    "health regen is increased",
+    "recovering",
+    "instantly healed",
+    "healing effects on you"
+   ],
+   "unless": [
+    "reducing the effect of heals"
+   ],
+   "why": "the passive gives him Health back"
+  },
+  {
+   "tag": "anti-heal",
+   "words": "cuts the enemy's healing and shields",
+   "patterns": [
+    "reducing the effect of heals"
+   ],
+   "unless": [],
+   "why": "Mortal Strike: -50% heals, shields, regen and Lifedrain on the target"
+  },
+  {
+   "tag": "shield",
+   "words": "gives him a shield",
+   "patterns": [
+    "gain a shield",
+    "shield that absorbs",
+    "a shield that"
+   ],
+   "unless": [],
+   "why": "a shield takes damage before his Health"
+  },
+  {
+   "tag": "cc",
+   "words": "slows, roots or cuts the enemy's attack speed",
+   "patterns": [
+    "slow the target",
+    "reduce their movement speed",
+    "reduces the victim's movement speed",
+    "movespeed by \\d+%",
+    "attack speed by \\d+%",
+    "\\brooted\\b"
+   ],
+   "unless": [],
+   "why": "crowd control he puts on enemies (sticks to a target, stops it running)"
+  },
+  {
+   "tag": "anti-cc",
+   "words": "shorter or blocked crowd control on him",
+   "patterns": [
+    "disabling effects?",
+    "slows are reduced"
+   ],
+   "unless": [],
+   "why": "Tenacity, Unshakable, Unstoppable: enemy stuns / slows hold him less"
+  },
+  {
+   "tag": "shred",
+   "words": "cuts the enemy's Armor / Magic Resist",
+   "patterns": [
+    "armor or magic resist by",
+    "magic resist reduced",
+    "steal the target's magic resistance",
+    "penetrate",
+    "defense penetration"
+   ],
+   "unless": [],
+   "why": "his damage goes through more of the enemy's defences"
+  },
+  {
+   "tag": "mr-shred",
+   "words": "cuts only the enemy's Magic Resist",
+   "patterns": [
+    "magic resist reduced",
+    "steal the target's magic resistance"
+   ],
+   "unless": [],
+   "why": "helps magic damage only (a physical shaper gets nothing from the cut itself)"
+  },
+  {
+   "tag": "amp",
+   "words": "the target takes more damage",
+   "patterns": [
+    "take \\d+% increased",
+    "damage you deal to the target to be increased"
+   ],
+   "unless": [],
+   "why": "a damage-taken increase on the target"
+  },
+  {
+   "tag": "weaken",
+   "words": "cuts the enemy's damage",
+   "patterns": [
+    "reduce the target's power",
+    "reduces the target's power",
+    "all damage they deal"
+   ],
+   "unless": [],
+   "why": "Subdue, Power Lock: the enemy hits softer"
+  },
+  {
+   "tag": "damage-reduction",
+   "words": "he takes less damage",
+   "patterns": [
+    "damage taken from",
+    "damage reduction",
+    "reduced in damage",
+    "bonus armor and magic resistance equal"
+   ],
+   "unless": [],
+   "why": "the passive itself cuts the damage he takes"
+  },
+  {
+   "tag": "anti-magic",
+   "words": "a defence against magic damage only",
+   "patterns": [
+    "absorbs up to \\d+ magical damage",
+    "raw magical damage that would be dealt to you"
+   ],
+   "unless": [],
+   "why": "works only when the enemy deals magic damage"
+  },
+  {
+   "tag": "mobility",
+   "words": "makes him move faster or dash",
+   "patterns": [
+    "increase your movement speed",
+    "\\d+% (bonus |increased )?movement speed",
+    "power and movespeed",
+    "dash to",
+    "move through units",
+    "move \\d+% faster"
+   ],
+   "unless": [
+    "allied shapers within"
+   ],
+   "why": "gets him to the fight, the chase and away"
+  },
+  {
+   "tag": "scaling",
+   "words": "grows over the game",
+   "patterns": [
+    "permanent",
+    "every 60 seconds",
+    "stack up to 10 times",
+    "stacks up to 10 times",
+    "stack up to 30 times"
+   ],
+   "unless": [],
+   "why": "stacks that build with kills or minutes: worth more the earlier it is bought"
+  },
+  {
+   "tag": "health-scaling",
+   "words": "scales with his maximum Health",
+   "patterns": [
+    "\\(\\+[\\d.]+% of maximum health\\)",
+    "power equal to [\\d.]+% of your maximum health"
+   ],
+   "unless": [],
+   "why": "pays more on a tanky build (Glory, Rampancy)"
+  },
+  {
+   "tag": "low-health",
+   "words": "turns on when his Health is low",
+   "patterns": [
+    "drop below",
+    "missing health",
+    "health you are missing",
+    "remain below"
+   ],
+   "unless": [],
+   "why": "a comeback / last-stand effect (Rebirth, Hope, Valor, Defiance, Ambition, Vibrance)"
+  },
+  {
+   "tag": "cooldown",
+   "words": "his abilities come back sooner",
+   "patterns": [
+    "cooldowns? (have their cooldowns )?reset",
+    "reduces the cooldown",
+    "cooldown reduction",
+    "cooldowns are reduced",
+    "have their cooldowns reset"
+   ],
+   "unless": [
+    "spellbook"
+   ],
+   "why": "more casts per fight (spellbook-only cuts are left out: Brilliance)"
+  },
+  {
+   "tag": "anti-tank",
+   "words": "deals % of the target's Health",
+   "patterns": [
+    "target's maximum health",
+    "targets maximum health",
+    "target's bonus health"
+   ],
+   "unless": [],
+   "why": "pays more against big targets (tanks, buff camps, the Parasite)"
+  },
+  {
+   "tag": "basic-range",
+   "words": "longer basic-attack range",
+   "patterns": [
+    "basic attack range"
+   ],
+   "unless": [
+    "melee basic attack range"
+   ],
+   "why": "range on his basics (melee shapers get only a sliver of it); Impulse's 'outside of melee basic attack range' is its dash trigger, not range"
+  },
+  {
+   "tag": "shaper-fights",
+   "words": "works only against enemy shapers (never in camps)",
+   "patterns": [
+    "from enemy shapers",
+    "from an enemy shaper",
+    "against enemy shapers",
+    "on an enemy shaper",
+    "to the target enemy shaper",
+    "enemy shaper basic attacks"
+   ],
+   "unless": [],
+   "why": "the trigger names an enemy shaper: nothing in the jungle"
+  },
+  {
+   "tag": "stat-aura",
+   "words": "a stat bonus for him and nearby allies",
+   "patterns": [
+    "gain \\d+ armor and \\d+ magic resistance",
+    "are granted \\d+ power"
+   ],
+   "unless": [],
+   "why": "an aura that gives stats to him too (Devotion, Hostility): the passive is priced as stats"
+  },
+  {
+   "tag": "stat-boost",
+   "words": "more of his own stats",
+   "patterns": [
+    "bonus power equal to \\d+% of your total power",
+    "increasing your power by"
+   ],
+   "unless": [],
+   "why": "the passive is plain stats for him (Enlightenment, Ablative Armor)"
+  },
+  {
+   "tag": "team",
+   "words": "helps his allies",
+   "patterns": [
+    "allied shapers?",
+    "allies"
+   ],
+   "unless": [],
+   "why": "the text gives allies something (an aura, a heal, speed)"
+  },
+  {
+   "tag": "for-allies-only",
+   "words": "only his allies get it",
+   "patterns": [
+    "allied shapers?",
+    "allies"
+   ],
+   "unless": [
+    "\\byou and\\b",
+    "\\byou gain\\b",
+    "\\byour (basic|abilities|cooldowns|next|critical|spellbook|power)",
+    "grants you",
+    "you are wreathed",
+    "increasing your"
+   ],
+   "why": "allies are named and nothing in the text is for him (Pestilence's Plague Host, Empathy's Life Link, Influence's Commanding Presence)"
+  }
+ ]
+}

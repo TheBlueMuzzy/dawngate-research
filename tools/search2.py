@@ -63,10 +63,18 @@ def load_goals(path=GOALS_PATH):
         return json.load(f)["goals"]
 
 
+ITEM_POOLS_PATH = os.path.join(gamedata.ROOT, "data", "item_pools.json")
+
+
 def goal_pool(goal):
     """The legendaries a goal may use: its pool (or all), minus forbidden,
-    plus required and fixed-first items."""
-    pool = list(goal.get("pool") or LEGENDARY)
+    plus required and fixed-first items. Step (g): pool "item_pools" = the
+    shaper's kit + role pool in data/item_pools.json (tools/item_pools.py)."""
+    pool = goal.get("pool")
+    if pool == "item_pools":
+        with open(ITEM_POOLS_PATH, encoding="utf-8") as f:
+            pool = json.load(f)["pools"][goal["shaper"]]
+    pool = list(pool or LEGENDARY)
     for n in goal.get("required", []) + goal.get("first", []):
         if n not in pool:
             pool.append(n)
@@ -498,10 +506,13 @@ def _anchor_ctx(sh, j):
             "enemy_vim": a["other_vim"] + 2850.0}
 
 
-def vim_values(sh, setup=None, steps=STEPS, log=print):
+def vim_values(sh, setup=None, steps=STEPS, log=print, mix=None):
     """Per shaper: every legendary's value in vim at each anchor, per judge,
     with its passive and with its stats alone, and each stat's value per
-    1000 vim. Returns a dict (saved to results/vim_values.json)."""
+    1000 vim. Returns a dict (saved to results/vim_values.json).
+    mix (step g): the enemy's magic share for every job (None = the centre
+    mix, as before): the coach table's physical-heavy / magic-heavy reads."""
+    mix = centre_mix() if mix is None else mix
     setup = dict(setup or shaper_setup(sh))
     anchors = KNOBS["sim2_anchors"]
     ladder = KNOBS["sim2_bundle_ladder"]
@@ -530,7 +541,7 @@ def vim_values(sh, setup=None, steps=STEPS, log=print):
     for (kind, j, i, n, x), s in zip(variants, jobs):
         ref = ctx_setup(j, 2850.0)
         for dt in steps:
-            args.append((s, ref, _anchor_ctx(sh, j), JUDGES, dt, centre_mix()))
+            args.append((s, ref, _anchor_ctx(sh, j), JUDGES, dt, mix))
     log(f"  vim values {sh}: {len(variants)} variants x {len(steps)} steps = {len(args)} sims")
     res = pmap(eval_job, args)
     n = len(steps)

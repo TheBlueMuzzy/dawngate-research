@@ -1,0 +1,318 @@
+"""
+Sim 2.0 step (g) tests: item type tags, the kit + role item pools, the basic
+goals, the slot swaps, the suggested-build comparison and the coach tables.
+Run from the repo folder:
+    python -m pytest tools/tests -q
+"""
+import copy
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = os.path.dirname(HERE)
+sys.path.insert(0, TOOLS)
+
+import pytest  # noqa: E402
+
+import basic_builds as bb  # noqa: E402
+import coach_tables as ct  # noqa: E402
+import item_pools as ip  # noqa: E402
+import item_types as ity  # noqa: E402
+import search2 as s2  # noqa: E402
+import sim2_picks as sp  # noqa: E402
+from knobs import KNOBS  # noqa: E402
+
+TYPES = ity.build()["items"]
+
+
+def tags(n):
+    return set(TYPES[n]["tags"])
+
+
+# ------------------------------------------------------------ item type tags
+def test_every_tag_rule_has_a_reason_and_words():
+    for r in ity.load_rules():
+        assert r["why"].strip() and r.get("words", "").strip(), r["tag"]
+
+
+def test_tags_come_from_the_text_not_the_stats():
+    # Supremacy is 90 Power and no passive: no tag at all
+    assert tags("Supremacy") == set()
+    # a passive that is just stats for him
+    assert "stat-boost" in tags("Wisdom")
+
+
+def test_on_hit_and_its_exceptions():
+    assert {"on-hit", "aoe", "dot"} <= tags("Vengeance")
+    for n in ("Ruin", "Finesse", "Fate", "Voracity", "Zeal", "Resonance", "Betrayal", "Conquest"):
+        assert "on-hit" in tags(n), n
+    # 'damage taken from basic attacks' is a defence, not on-hit
+    assert "on-hit" not in tags("Order") and "damage-reduction" in tags("Order")
+    # 'basic attacks and abilities' (Rage) is both, not on-hit
+    assert "on-hit" not in tags("Rage") and "shred" in tags("Rage")
+
+
+def test_anti_heal_is_not_sustain():
+    for n in ("Pain", "Corruption"):
+        assert "anti-heal" in tags(n) and "sustain" not in tags(n), n
+
+
+def test_allies_only_vs_self():
+    for n in ("Pestilence", "Empathy"):
+        assert "for-allies-only" in tags(n), n
+    for n in ("Devotion", "Hostility", "Grace", "Furor"):
+        assert "team" in tags(n) and "for-allies-only" not in tags(n), n
+    # Influence: one passive for allies (Commanding Presence), one for him (Unstoppable)
+    per = TYPES["Influence"]["from"]
+    assert "for-allies-only" in per["Commanding Presence"] and "for-allies-only" not in per["Unstoppable"]
+
+
+def test_small_misreads_fixed():
+    assert "basic-range" in tags("Insight") and "basic-range" not in tags("Impulse")   # Impulse's 'melee basic attack range' = its dash trigger
+    assert "cooldown" not in tags("Corruption")                                        # Brilliance = spellbook only
+    assert {"anti-magic", "shield"} <= tags("Faith")
+    assert "after-cast" in tags("Justice") and "after-cast" in tags("Conquest")
+    assert "mr-shred" in tags("Oppression") and "mr-shred" not in tags("Judgement")
+
+
+def test_unless_cancels_a_tag_for_that_passive():
+    rules = [{"tag": "x", "patterns": ["basic attack"], "unless": ["taken from"], "why": "-"}]
+    assert ity.passive_tags("Your basic attack burns", rules) == {"x": "basic attack"}
+    assert ity.passive_tags("damage taken from basic attacks", rules) == {}
+
+
+def test_stored_item_types_are_current():
+    stored = json.load(open(ity.OUT_PATH, encoding="utf-8"))
+    assert stored["items"] == ity.build()["items"], "data/item_types.json is stale: run python tools/item_types.py"
+
+
+# ------------------------------------------------------------ item pools
+POOLS = ip.load()
+
+
+def drops(rule_id, name, trait=None, shares=None, sh="basko"):
+    rule = next(r for r in POOLS["rules"] if r["id"] == rule_id)
+    trait = dict(POOLS["traits"][sh], **(trait or {}))
+    shares = dict(POOLS["measured"][sh], **(shares or {}))
+    return ip.rule_drops(rule, name, trait, shares, TYPES)
+
+
+def test_every_pool_rule_has_a_reason_and_every_shaper_traits():
+    for r in POOLS["rules"]:
+        assert r["why"].strip(), r["id"]
+    assert set(POOLS["traits"]) == set(ip.SHAPERS)
+    for sh, t in POOLS["traits"].items():
+        assert t["source"] and "magic_share" in t and "haste_to_attack_speed" in t, sh
+
+
+def test_on_hit_items_need_basics_and_sticking():
+    assert drops("on_hit_needs_basics", "Vengeance", shares={"basic": 0.25})
+    assert not drops("on_hit_needs_basics", "Vengeance", shares={"basic": 0.5})
+    # a shaper with no way to stick to a target gets no on-hit items
+    assert drops("on_hit_needs_basics", "Vengeance", trait={"sticks": []}, shares={"basic": 0.9})
+    # Conquest: one basic after each cast (a weave item), kept for an ability shaper
+    assert not ip.item_test("Conquest", "basic_attack_item", TYPES)
+    assert not drops("on_hit_needs_basics", "Conquest", shares={"basic": 0.1})
+    # Betrayal's Will Thief works on any damage: not a basic-attack-only item
+    assert not drops("on_hit_needs_basics", "Betrayal", shares={"basic": 0.1})
+
+
+def test_ability_items_need_abilities():
+    assert drops("ability_items_need_abilities", "Divinity", shares={"ability": 0.25})
+    assert not drops("ability_items_need_abilities", "Divinity", shares={"ability": 0.5})
+    # Decay also has Soul Collector (stacks on kills): not ability-only
+    assert not drops("ability_items_need_abilities", "Decay", shares={"ability": 0.1})
+
+
+def test_caster_items_and_the_attack_speed_exception():
+    assert drops("caster_stats", "Duress", trait={"haste_to_attack_speed": 0.6})
+    assert not drops("caster_stats", "Duress", trait={"haste_to_attack_speed": 1.0})
+    assert not drops("caster_stats", "Fate", trait={"haste_to_attack_speed": 0.6})    # 200 Health
+
+
+def test_magic_only_boosts_need_magic_damage():
+    assert drops("magic_only_boost", "Oppression", trait={"magic_share": 0.17})
+    assert not drops("magic_only_boost", "Oppression", trait={"magic_share": 0.75})
+    assert not drops("magic_only_boost", "Valor", trait={"magic_share": 0.0})         # Last Stand is for him
+
+
+def test_hunter_alone_and_melee_range():
+    for n in ("Pestilence", "Empathy"):
+        assert drops("hunter_alone", n), n
+    assert not drops("hunter_alone", "Devotion")
+    assert drops("hunter_alone_named", "Harmony")
+    assert drops("melee_range", "Insight") and not drops("melee_range", "Insight", trait={"melee": False})
+
+
+def test_stored_pools_are_current_and_follow_the_kits():
+    for sh in ip.SHAPERS:
+        pool, dropped = ip.pool_for(sh, POOLS, TYPES)
+        assert POOLS["pools"][sh] == pool, f"{sh}: data/item_pools.json is stale: run python tools/item_pools.py --no-measure"
+        assert set(pool) | set(dropped) == set(s2.LEGENDARY) and not set(pool) & set(dropped)
+    p = POOLS["pools"]
+    # Petrus's basics are under a third of his damage: no basic-attack-only items
+    assert "Vengeance" not in p["petrus"] and "Ruin" not in p["petrus"] and "Conquest" in p["petrus"]
+    assert "Vengeance" in p["salous"] and "Vengeance" in p["freia"]
+    # Freia's Haste is attack speed: she keeps Duress; her abilities are under a third: no Divinity
+    assert "Duress" in p["freia"] and "Divinity" not in p["freia"]
+    # only the magic shaper keeps Oppression
+    assert [sh for sh in ip.SHAPERS if "Oppression" in p[sh]] == ["desecrator"]
+
+
+def test_goal_pool_reads_item_pools_and_old_goals_keep_their_lists():
+    goals = s2.load_goals()
+    for sh in ip.SHAPERS:
+        g = goals[f"{sh}_basic"]
+        assert g["pool"] == "item_pools" and s2.goal_pool(g) == POOLS["pools"][sh]
+        assert g["judge"] == {"duel": 1.0, "gank": 1.0, "reach": 0.25} and "clear_hp" not in g["judge"]
+        assert g["live"].get("suggested") is True
+    # the old goals: their pools as written in the file (unchanged by step g)
+    assert s2.goal_pool(goals["petrus_burst"])[:3] == ["Potency", "Judgement", "Destruction"]
+    assert len(s2.goal_pool(goals["freia_onhit"])) == 12
+
+
+# ------------------------------------------------------------ the suggested build
+def test_suggested_build_is_core_offensive_first_defensive():
+    assert sp.suggested_build("basko") == ["Glory", "Rebirth", "Subjugation", "Adamance", "Betrayal", "Faith"]
+    full, fb, src = sp.live_build({"shaper": "viridian", "live": {"shaper": "viridian", "suggested": True}})
+    assert full == ["Conquest", "Passion", "Divinity", "Rage", "Adamance", "Subjugation"] and fb is None and "suggested" in src
+    # the old goals still read their live tabs, not the suggested build
+    goals = s2.load_goals()
+    full, fb, src = sp.live_build(goals["freia_onhit"])
+    assert "freia_last_slot" in src
+
+
+def test_vs_suggested_verdicts():
+    res = {"pick": {"order": list("ABCDEF"), "mean": 0.10, "top_share": 0.5, "worst": 0.0},
+           "live_stats": {"order": list("GHIJKL"), "mean": 0.05, "top_share": 0.2, "worst": -0.1, "legal_for_goal": False}}
+    v = bb.vs_suggested(res, tie=0.04)
+    assert v["verdict"] == "beats it" and v["margin"] == pytest.approx(0.05)
+    res["live_stats"]["mean"] = 0.08
+    assert bb.vs_suggested(res, tie=0.04)["verdict"] == "tie (within the threshold)"
+    res["live_stats"]["mean"] = 0.20
+    assert bb.vs_suggested(res, tie=0.04)["verdict"] == "loses to it"
+
+
+# ------------------------------------------------------------ anchors from his curve
+def test_tree_anchors_read_his_curve():
+    curves = {"level": [(0.0, 1.0), (500.0, 7.0), (600.0, 9.0), (900.0, 11.0), (1500.0, 16.0)],
+              "kills": [(0.0, 0.0), (600.0, 80.0), (900.0, 150.0), (1500.0, 250.0)]}
+    anc = bb.tree_anchors(curves, [{"t": 540, "level": 8, "kills": 75, "other_vim": 0},
+                                   {"t": 900, "level": 11, "kills": 150, "other_vim": 5700}])
+    assert anc[0] == {"t": 540, "level": 7, "kills": 72, "other_vim": 0}
+    assert anc[1] == {"t": 900, "level": 11, "kills": 150, "other_vim": 5700}
+
+
+def test_anchors_set_restores_even_on_error():
+    before = copy.deepcopy(KNOBS["sim2_anchors"])
+    with pytest.raises(RuntimeError):
+        with bb.anchors_set([{"t": 1, "level": 1, "kills": 0, "other_vim": 0}]):
+            assert KNOBS["sim2_anchors"][0]["t"] == 1
+            raise RuntimeError
+    assert KNOBS["sim2_anchors"] == before
+
+
+def test_vim_values_mix_switch(monkeypatch):
+    seen = []
+
+    class Stop(Exception):
+        pass
+
+    def fake_pmap(func, args, chunksize=1):
+        seen.append({a[5] for a in args})
+        raise Stop
+    monkeypatch.setattr(s2, "pmap", fake_pmap)
+    for mix, want in ((None, s2.centre_mix()), (0.55, 0.55)):
+        with pytest.raises(Stop):
+            s2.vim_values("basko", mix=mix, log=lambda m: None)
+        assert seen[-1] == {want}
+
+
+# ------------------------------------------------------------ slot swaps
+GOAL = {"name": "t", "shaper": "basko", "required": [], "forbidden": [], "first": [],
+        "pool": ["Glory", "Rebirth", "Subjugation", "Adamance", "Betrayal", "Faith", "Order", "Prosperity", "Defiance"]}
+
+
+def test_swap_orders_every_slot_every_other_item_legal_only():
+    pick = ("Glory", "Rebirth", "Subjugation", "Adamance", "Betrayal", "Faith")
+    sw = bb.swap_orders(pick, s2.goal_pool(GOAL), GOAL)
+    # 3 other items x 6 slots, minus the clash (Prosperity + Defiance share Consume III: each alone is fine)
+    assert len(sw) == 18
+    assert all(o[k] == new and o[:k] == pick[:k] and o[k + 1:] == pick[k + 1:] for k, old, new, o in sw)
+    assert all(s2.legal(o, GOAL) for *_, o in sw)
+    pick2 = ("Glory", "Rebirth", "Subjugation", "Adamance", "Betrayal", "Prosperity")
+    sw2 = bb.swap_orders(pick2, s2.goal_pool(GOAL), GOAL)
+    assert not any("Defiance" in o and "Prosperity" in o for *_, o in sw2)        # the Consume III clash
+
+
+def _row(order, score, per):
+    return {"order": list(order), "score": score,
+            "per_buy": [{"k": i + 1, "t": 600 + 100 * i, "level": 8 + i, "score": s} for i, s in enumerate(per)]}
+
+
+def test_swap_report_margins_and_tie():
+    base = _row("ABCDEF", 0.10, [0.0, 0.1, 0.1, 0.1, 0.1, 0.1])
+    swaps = [(0, "A", "X", _row("XBCDEF", 0.16, [0.05, 0.1, 0.1, 0.1, 0.1, 0.1])),     # wins, beats the tie
+             (2, "C", "Y", _row("ABYDEF", 0.12, [0.0, 0.1, 0.13, 0.1, 0.1, 0.1])),     # wins, inside the tie
+             (2, "C", "Z", _row("ABZDEF", 0.05, [0.0, 0.1, 0.0, 0.1, 0.1, 0.1]))]      # loses
+    rep = bb.swap_report(base, swaps, tie=0.04)
+    assert [x["new"] for x in rep["swaps"]] == ["X", "Y", "Z"]
+    x, y, z = rep["swaps"]
+    assert x["wins"] and x["beats_tie"] and x["margin"] == pytest.approx(0.06) and x["at_buy"] == pytest.approx(0.05)
+    assert y["wins"] and not y["beats_tie"] and y["slot"] == 3 and y["t"] == 800 and y["at_buy"] == pytest.approx(0.03)
+    assert not z["wins"]
+    assert [w["new"] for w in rep["wins"]] == ["X", "Y"]
+    assert [(b["slot"], b["new"]) for b in rep["best_per_slot"]] == [(1, "X"), (3, "Y")]
+
+
+def test_scenario_wins_groups():
+    scen = [{"label": "phys", "enemy": 0.85, "timing": 1.0, "w": 1.0}, {"label": "phys", "enemy": 1.15, "timing": 1.0, "w": 1.0},
+            {"label": "magic", "enemy": 0.85, "timing": 1.0, "w": 1.0}, {"label": "magic", "enemy": 1.15, "timing": 1.0, "w": 1.0}]
+    pick = [0.0, 0.0, 0.0, 0.0]
+    swap = [0.10, 0.0, 0.10, -0.02]          # wins by > tie when the enemy is behind (0.85)
+    r = bb.scenario_wins(pick, swap, scen, tie=0.04)
+    assert r["win_share"] == pytest.approx(0.5)
+    assert r["by"]["enemy=0.85"]["win_share"] == 1.0 and r["by"]["enemy=1.15"]["win_share"] == 0.0
+    assert r["by"]["mix=phys"]["mean_margin"] == pytest.approx(0.05) and r["by"]["mix=magic"]["mean_margin"] == pytest.approx(0.04)
+
+
+# ------------------------------------------------------------ coach tables
+def test_profile_from_book():
+    book = [(10.0, "physical", 100.0), (11.0, "magic", 100.0), (12.9, "magic", 100.0), (14.0, "physical", 100.0)]
+    cc = [(10.0, "stun", 0.75), (11.0, "slow", 2.0), (12.0, "root", 1.0), (13.0, "knock-up", 0.5)]
+    p = ct.profile_from_book(book, cc, 10.0)
+    assert p["magic_share"] == 0.5 and p["burst_share"] == 0.75 and p["hard_cc_s"] == 2.25 and p["slow_s"] == 2.0
+
+
+def test_classify_thresholds():
+    assert ct.classify({"magic_share": 0.8, "burst_share": 0.6, "hard_cc_s": 0.0}) == ["magic", "burst"]
+    assert ct.classify({"magic_share": 0.1, "burst_share": 0.2, "hard_cc_s": 2.0}) == ["physical", "sustained", "cc_heavy"]
+    assert ct.classify({"magic_share": 0.5, "burst_share": 0.4, "hard_cc_s": 1.0}) == []
+
+
+def test_group_values_relative_to_all_kits():
+    vs = {"A": {"items": {"X": 100.0}}, "B": {"items": {"X": 300.0}}, "C": {"items": {"X": None}}}
+    prof = {"A": {"groups": ["magic"]}, "B": {"groups": ["physical", "burst"]}, "C": {"groups": ["magic"]}}
+    g = ct.group_values(vs, prof, ["X"])["X"]
+    assert g["all"] == 200.0 and g["n_kits"] == 2
+    assert g["groups"]["magic"] == {"vs_all": -100.0, "n": 1} and g["groups"]["physical"]["vs_all"] == 100.0
+    assert g["groups"]["sustained"] is None
+
+
+def test_ladder_reader_flat_ladder_says_nothing():
+    lad = KNOBS["sim2_bundle_ladder"]
+    f = ct.ladder_reader(lad, [0.5] * len(lad))
+    assert f(0.6) is None
+    g = ct.ladder_reader(lad, [x / 10000.0 for x in lad])
+    assert g(0.3) == pytest.approx(3000.0)
+
+
+def test_worth_rows_per_goal_never_one_number():
+    vv = {"anchors": [{"t": 540}], "items": {"X": {"price": 3000, "stat_price": 1500, "passive_price": 1500,
+                                                    "with": {"0/0": {"duel": 3000.0, "gank": 1500.0, "kill": None, "clear_hp": 0.0, "reach": 1500.0}},
+                                                    "stats_only": {"0": {"duel": 1500.0, "gank": 1500.0, "kill": None, "clear_hp": 0.0, "reach": 1500.0}}}}}
+    goals = {"a": {"judge": {"duel": 1.0}}, "b": {"judge": {"gank": 1.0}}}
+    r = ct.worth_rows(vv, goals)[0]
+    assert r["goals"]["a"]["efficiency"] == pytest.approx(1.0) and r["goals"]["b"]["efficiency"] == pytest.approx(0.5)
+    assert r["passive_by_judge"]["duel"] == 1500.0 and r["passive_by_judge"]["kill"] is None
