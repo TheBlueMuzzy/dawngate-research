@@ -119,7 +119,7 @@ Branch `dev/sim2-c`.
 - **Why Scaling's 6th item moves**: Justice and Rampancy are a coin flip in this goal. On the tree's grid the fixed pick is 0.0001 behind; on the fixed grid the tree pick is 0.0002 behind (a tie is 0.04). Both are in each other's tie group, and the tie-break order (flags, clarity, top share, mean) lands on Rampancy now. The weave check already said Scaling's 6th is soft (Justice tied Rebirth).
   - Rampancy is the live Scaling tab's 6th item: the tree pick equals the live build.
 - **Why so little moves**: the tree moves his first back by −27 s (Petrus) / +11 s (Freia) and his Vim at 10:00 by +317 / +121. The picks compare builds against a shaper with the same Vim in plain stats, at the same minutes: a curve that is a bit earlier lifts every build about the same.
-- The fixed-route picks on today's code are the stored ones (Armor, Scaling, Freia: checked; Burst: see "Runs").
+- The fixed-route picks on today's code are the stored ones (all 4 checked: the same builds).
 - Files: results/sim2_picks_tree.* and results/sim2_picks_risky.* (new). results/sim2_picks.* untouched. Nothing live changed: the site and tools/guide_data.py are untouched.
 
 ## 5. Which saved results the 60% join changes
@@ -131,7 +131,7 @@ Branch `dev/sim2-c`.
 ## 6. Runs (how long)
 - Tree table: 14:12 -> 15:48 (~95 min wall clock), 5-6 processes at once. Per cell: 2.5-19 min (Petrus / Freia with the risky search are the long ones). One process (Petrus + Freia together) died out of memory; re-run in pieces.
 - Picks, tree mode: Armor 24 min, Scaling 29 min, Freia 16 min, Burst 57 min (every item set judged). Risky: Scaling 24 min, Freia 20 min. All cold cache, with other runs at once.
-- Picks, fixed route on today's code (for the fair comparison): Armor 18 min, Scaling 12 min, Freia 11 min. Burst: BURST_FIXED.
+- Picks, fixed route on today's code (for the fair comparison): Armor 18 min, Scaling 12 min, Freia 11 min, Burst 46 min (the first try died when the machine ran out of memory; re-run).
 - Every picks run used PYTHONHASHSEED=0 (see UNSURE).
 
 ## UNSURE
@@ -145,7 +145,7 @@ Branch `dev/sim2-c`.
 - Everything in STEP_E2B's UNSURE still holds (steal rates, collapses, the 8:00 horizon, ...).
 
 ## Proof old results are unchanged
-- The old picks path: freia_onhit run on the code before step (f) (cd82ed3) and with `--fixed-route` on step (f) (3067ff5, and again on the final code FINAL_PROOF), each in its own worktree, cold cache, PYTHONHASHSEED=0: results/sim2_picks.json **948,402 bytes, the same sha256 with the run times taken out** (486b6dcf...); sim2_picks.md the same apart from its "Run time" line.
+- The old picks path: freia_onhit run on the code before step (f) (cd82ed3) and with `--fixed-route` on step (f) (3067ff5, and again on the final code 2b90c8f: 948,410 bytes, the 8 extra bytes are run-time digits), each in its own worktree, cold cache, PYTHONHASHSEED=0: results/sim2_picks.json **948,402 bytes, the same sha256 with the run times taken out** (486b6dcf...); sim2_picks.md the same apart from its "Run time" line.
 - The fixed route through the tree's curves = search2.make_curves, all 6 junglers x 3 first backs (test).
 - The tree with TREE `parasite` True is e2b's path: the old readings (no_parasite, parasite_at_25) run as before; e2b's 35 tree tests pass (one now sets `parasite` True itself).
 - Tests: **361 pass** (345 + 16 in tools/tests/test_step_f.py).
