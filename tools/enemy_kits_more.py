@@ -263,8 +263,11 @@ class GenericKit(ek.KitEnemy):
                 d = sp["dot"]
                 per = _r(d["per_tick"], r) + d.get("ratio", 0.0) * P
                 for k in range(d["ticks"]):
-                    f.at(d.get("at", 0.0) + d["every"] * (k + 1),
-                         _Dot(lambda per=per: self.deal(f, per, kind)))
+                    def tick(per=per):
+                        if sp.get("channel") and not self.up():
+                            return            # a channel ends when the caster dies
+                        self.deal(f, per, kind)
+                    f.at(d.get("at", 0.0) + d["every"] * (k + 1), _Dot(tick))
             if sp.get("zone"):
                 z = sp["zone"]
                 slow = _r(z.get("slow", 0.0), r) if z.get("slow") else 0.0
@@ -294,6 +297,10 @@ class GenericKit(ek.KitEnemy):
 
     def stun_s(self, sp, r, P):
         return _r(sp["stun"], r)
+
+    def up(self):
+        """Alive (a channel or a heal on itself stops when it is not)."""
+        return self.alive and self.hp > 0
 
     def after_land(self, f, slot, sp, r, P):
         """Extra effects of a hit (custom kits)."""
@@ -781,7 +788,7 @@ class Viyana(GenericKit):
         # (IsSuppression); modifier_BloodMage_R_StunHeal 8 ticks every 0.25 s of 18.75/31.25/43.75 +
         # damageCoefficient 0.075 (= 150/250/350 + 60%), heals her 18/27/36 a tick. She channels 2 s.
         "R": {"role": "cc", "range": 19.12 * U, "cd": [140, 125, 110], "type": "magic", "lock": 2.0,
-              "stun": 2.0, "kind": "suppress",
+              "stun": 2.0, "kind": "suppress", "channel": True,
               "dot": {"per_tick": [18.75, 31.25, 43.75], "ratio": 0.075, "ticks": 8, "every": 0.25, "at": 0.15}},
     }
     NOT_MODELLED = ("W orbs' healing cut on him (no heal in his gank kit matters)",
@@ -796,9 +803,11 @@ class Viyana(GenericKit):
 
     def after_land(self, f, slot, sp, r, P):
         if slot == "R":
+            def heal(r=r):
+                if self.up():                  # the channel ends when she dies
+                    self.hp = min(self.max_hp, self.hp + [18, 27, 36][r - 1])
             for k in range(8):
-                f.at(0.15 + 0.25 * (k + 1), lambda r=r: setattr(self, "hp", min(self.max_hp,
-                                                                            self.hp + [18, 27, 36][r - 1])))
+                f.at(0.15 + 0.25 * (k + 1), heal)
 
     def fight_back(self, f):
         # throws a blood orb with each swing while she has one (range 775)
@@ -808,22 +817,36 @@ class Viyana(GenericKit):
             self.casts.append((round(t, 3), "W orb"))
             self.deal(f, self.W_DMG[self.ranks["W"] - 1] + 0.5 * self.power_now(t), "magic")
 
-    # Q's heal bolts are her peel on the lane partner
+    # Q's heal bolts are her peel on the lane partner. Script
+    # (ability_BloodMage_Q_Atonement healShots 2, aoeRadius 29 m = 986): the
+    # bolts only fly when Q hits an enemy shaper, so to heal the target she
+    # must hit HIM; the target must be within 986 of him. No hit, no heal.
     def help_ally(self, f, ally):
         t = f.t
-        if not self.has("Q", t) or f.gap() > self.range_of("Q"):
+        if (not self.has("Q", t) or f.gap() > self.range_of("Q")
+                or f.ally_to_jungler() > 29.0 * U):
             return None
-        if self.use("Q", f):
-            ally.hp = min(ally.max_hp, ally.hp + [40, 55, 70, 85, 100][self.rank("Q") - 1])
+        sp, r = self.SPEC["Q"], self.rank("Q")
+        self.cast("Q", cd_at(sp["cd"], r), t)
+        self.hp = max(1.0, self.hp - _r(sp["hp_cost"], r))
+        self.on_cast(f, "Q")
+        if not self.landed(f):
             return "Q"
-        return None
+        self.apply(f, "Q", sp, r, self.power_now(t))
+
+        def heal():
+            # heal 40..100 + healCoefficient 0.12 x bonus Health (0: no items)
+            if ally.hp > 0:
+                ally.hp = min(ally.max_hp, ally.hp + [40, 55, 70, 85, 100][r - 1])
+        f.at(sp.get("delay", 0.0), heal)
+        return "Q"
 
 
 Viyana.CC, Viyana.DAMAGE = Viyana.roles("cc"), Viyana.roles("damage")
 
 
 class Mina(GenericKit):
-    """Support, magic (PC_Doll). Q line + empowers her next hit (support:
+    """Support, magic (PC_Doll). Q line + empowers her next basic (support:
     + damage and a slow), E targeted damage, W hops into her ally
     (untargetable; shields the ally), R area damage."""
     NAME = "Mina"
@@ -832,7 +855,7 @@ class Mina(GenericKit):
     SPEC = {
         # ability_Doll_Q_ZoneControl: length 27.95 m = 950, damage 40..200, damageCoefficient 0.45, cd 11..7.
         # Skillshot. Empower (modifier_Doll_Q_ArchetypeBuff, Mina is a support: offDamage 20..100 +
-        # offDamageCoefficient 0.2 + modifier_Doll_Q_Slow 0.25..0.45 for 2 s) on her next hit.
+        # offDamageCoefficient 0.2 + modifier_Doll_Q_Slow 0.25..0.45 for 2 s) on her next basic (on-hit).
         "Q": {"role": "cc", "range": 27.95 * U, "cd": [11, 10, 9, 8, 7], "skillshot": True, "type": "magic",
               "dmg": [40, 80, 120, 160, 200], "ratio": 0.45},
         # ability_Doll_E_SoulAoE: range 17.65 m = 600, damage 50..190, damageCoefficient 0.6, timeToHit 0.2,
@@ -860,13 +883,13 @@ class Mina(GenericKit):
         if slot == "Q":
             self.empowered_until = f.t + 4.0
 
-    def deal(self, f, raw, kind):
-        super().deal(f, raw, kind)
+    def basic_bonus(self, f):
+        # the empower is on-hit (modifier_Doll_Q_ArchetypeBuff offDamage): her next basic
         t = f.t
         if self.empowered_until > t:
             self.empowered_until = -1.0
             r = max(1, self.ranks["Q"])
-            super().deal(f, [20, 40, 60, 80, 100][r - 1] + 0.2 * self.power_now(t), "magic")
+            self.deal(f, [20, 40, 60, 80, 100][r - 1] + 0.2 * self.power_now(t), "magic")
             f.slow([0.25, 0.30, 0.35, 0.40, 0.45][r - 1], 2.0)
 
     def help_ally(self, f, ally):

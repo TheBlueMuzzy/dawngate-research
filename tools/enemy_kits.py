@@ -391,6 +391,10 @@ class PartnerView:
     def ally_gap(self):
         return self._ally_gap()
 
+    def ally_to_jungler(self):
+        """The gank target's distance to him (the Fight's own gap)."""
+        return self._f.gap()
+
     def phys(self, raw, src=None):
         self._f.phys(raw, src=self._unit)
 
@@ -674,6 +678,7 @@ class KitEnemy(sim.Enemy):
         self.attack = self.basic_damage(t)
         f.basic(self)
         self.attack = 0.0
+        self.bad_dreams(f)
         self.basic_bonus(f)
         self.dealt += max(0.0, before - f.eng.hp)
         slow = 1 / 0.7 if self.stacks("subdue", t) else 1.0
@@ -691,11 +696,18 @@ class KitEnemy(sim.Enemy):
             f.magic(raw)
         else:
             f.phys(raw)
-        bd = getattr(f, "bad_dreams", None)      # e1b: Dibs Q - the first hit by his ally adds magic damage
-        if bd is not None and bd[2] is not self and bd[1] > f.t and raw > 0:
+        if raw > 0:
+            self.bad_dreams(f)
+        self.dealt += max(0.0, before - f.eng.hp)
+
+    def bad_dreams(self, f):
+        """e1b: Dibs Q's Bad Dreams on him - the first time another enemy
+        shaper damages him (an ability or a basic: "the first time another
+        allied Shaper damages an enemy", Dibs Q text) it adds magic damage."""
+        bd = getattr(f, "bad_dreams", None)
+        if bd is not None and bd[2] is not self and bd[1] > f.t:
             f.bad_dreams = None
             f.magic(bd[0])
-        self.dealt += max(0.0, before - f.eng.hp)
 
 
 class Vex(KitEnemy):
@@ -1216,7 +1228,8 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
         f.update()
         # the enemy acts (after its reaction time)
         if kp is not None:
-            tgt.ally_near = mode != "leave" and p_gap() <= 600.0
+            # Mina's hop (W, range 600) needs her partner within 600 of HER
+            tgt.ally_near = mode != "leave" and not getattr(kp, "gone", False) and p_ally_gap() <= 600.0
         if t - start >= reaction and tgt.hp > 0:
             tgt.act(f)
         # e1b: the named lane partner walks in (help / peel) and acts

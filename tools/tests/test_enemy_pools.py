@@ -271,3 +271,74 @@ def test_e1_kit_ganks_unchanged_without_preset_or_partner():
         r2 = ek.gank_result(search2.shaper_setup(sh), en, lv, hold=False, preset="e1")
         assert r2["net"] == want[0]
         assert "preset" not in r                     # no new keys on the old path
+
+
+# ------------------------------------------------------------ e1b review: small code bugs
+def test_minas_hop_needs_her_partner_near_her(monkeypatch):
+    # partner 200 from him but 800 from Mina: no hop (before: it read the
+    # partner's distance to HIM, so she could always hop)
+    beh = dict(ek.behaviour("human"), dash="early", dash_gap_units=1100, partner_start_units=200)
+    monkeypatch.setattr(ek, "behaviour", lambda p: None if p in (None, "e1") else dict(beh))
+    monkeypatch.setitem(ek.KNOBS, "gank_reveal_gap_units", 1000)
+    s = search2.shaper_setup("basko")
+    r = ek.run_kit_gank(s, 6, "Mina", "finisher", preset="human", partner="Raina", partner_mode="help",
+                        seen=False, seed=1)
+    assert not any("hop" in c[1] for c in r["enemy_casts"]), r["enemy_casts"]
+    beh["partner_start_units"] = 900          # now beside her (100 away): she hops
+    r = ek.run_kit_gank(s, 6, "Mina", "finisher", preset="human", partner="Raina", partner_mode="help",
+                        seen=False, seed=1)
+    assert any("hop" in c[1] for c in r["enemy_casts"]), r["enemy_casts"]
+
+
+def test_bad_dreams_triggers_on_an_allys_basic():
+    eng, tgt, f = _fight(level=6, enemy="Vex")
+    dibs = ek.make_enemy("Dibs", 6)
+    f.bad_dreams = (100.0, f.t + 5.0, dibs)
+    tgt.next_swing = f.t
+    hp = eng.hp
+    tgt.swing(f)
+    plain = ek.make_enemy("Vex", 6)
+    eng2, _, f2 = _fight(level=6, enemy="Vex")
+    hp2 = eng2.hp
+    plain.swing(f2)
+    assert f.bad_dreams is None
+    assert (hp - eng.hp) > (hp2 - eng2.hp) + 50          # the basic carried the bonus
+
+
+def test_viyanas_peel_needs_her_bolt_to_hit_him_near_the_target():
+    eng, tgt, f = _fight(level=6, enemy="Vex")
+    viy = ek.make_enemy("Viyana", 6)
+    viy.beh, viy.rng = ek.behaviour("human"), __import__("random").Random(0)
+    tgt.hp = 0.3 * tgt.base_max_hp
+    eng.gap = 1200.0                                     # the target is 1200 from him (> 986)
+    pv = ek.PartnerView(f, viy, lambda: 300.0, lambda: 1000.0)
+    assert viy.help_ally(pv, tgt) is None                # no heal bolt can reach her ally
+    eng.gap = 400.0
+    viy.rng = type("R", (), {"random": lambda self: 0.99})()   # the bolt misses
+    hp = tgt.hp
+    assert viy.help_ally(pv, tgt) == "Q"
+    for _ in range(20):
+        eng.t += 0.05
+        f.update()
+    assert tgt.hp == hp                                  # missed him: no heal
+
+
+def test_minas_empower_rides_her_next_basic():
+    eng, tgt, f = _fight(level=6, enemy="Mina")
+    tgt.empowered_until = f.t + 4.0
+    tgt.deal(f, 50.0, "magic")                           # an ability hit does not use it
+    assert tgt.empowered_until > f.t
+    n = len(f.slows)
+    tgt.swing(f)
+    assert tgt.empowered_until == -1.0 and len(f.slows) == n + 1
+
+
+def test_viyanas_drain_stops_when_she_dies():
+    eng, tgt, f = _fight(level=6, enemy="Viyana")
+    assert tgt.use("R", f)
+    tgt.hp = 0.0
+    hp = eng.hp
+    for _ in range(60):
+        eng.t += 0.05
+        f.update()
+    assert eng.hp == hp and tgt.hp == 0.0
