@@ -357,6 +357,10 @@ KNOBS = {
     # target plays this much "out of lane" (it can't step up into our
     # laners' all-in without its escape). Guess.
     "v3_dash_burn_share": 0.5,
+    # ... counted for at most this many seconds of the cooldown: the window
+    # in which our laners (or his next visit) can use it. A 100 s ultimate
+    # escape (Dibs R) is not worth 100 s of pressure. Guess.
+    "v3_dash_burn_max_s": 30.0,
     # Summoner spells: the kits don't use any (none in the enemy kits), so
     # none can be burnt. UNSURE in STEP_E2A.md.
     # OUR LANERS JOIN: the chance our own two laners of that lane join the

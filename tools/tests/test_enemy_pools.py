@@ -159,9 +159,13 @@ def test_the_escape_partner_uses_its_kit():
     assert r2["partner_casts"] == [] and r2["escape_lost_pct"] < 0.02
 
 
-def test_gank_value_charges_vision_once():
+def test_gank_value_charges_vision_once(monkeypatch):
     # e1b review A1: under a preset the ward is in net already (called-off
     # ganks); ev must not take p_seen off a second time.
+    # (e2a: pinned to the old flat ward_chance and gank value v2, the path
+    # this test was written for; the ward model's version is in test_vision)
+    monkeypatch.setitem(ek.KNOBS, "vision_model", "flat")
+    monkeypatch.setitem(ek.KNOBS, "gank_value_version", "v2")
     s = search2.shaper_setup("basko")
     v = ep.gank_value(s, 3, lane=("Vex", "Desecrator"), preset="human", seeds=1)
     assert v["ev"] == v["net"]

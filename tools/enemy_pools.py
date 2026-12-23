@@ -262,6 +262,221 @@ def _pair_stats(setup, level, preset, target, partner, seeds, start_health, ap):
     return best
 
 
+# ------------------------------------------------------------------ e2a: parts + v3
+# The vision model gives a different P(seen) per lane, camp and minute, but
+# the runs themselves don't depend on it: a seen gank is called off (one
+# fixed result) and an unseen one doesn't know the chance it was seen. So
+# each pair's runs are kept apart ("parts") and mixed with any P(seen)
+# afterwards (_mix), in the same order and with the same weights as
+# _pair_stats: with the flat ward_chance the mix gives _pair_stats' numbers
+# bit for bit (tests/test_vision.py).
+
+V3_KEYS = ("net3", "v3_dmg", "v3_kill", "v3_hp", "v3_death", "v3_burn", "v3_out", "v3_time")
+
+
+def v3_prices():
+    """What one second is worth, in the gank value's currency (share of a
+    target's Health), priced from the kill bonus (knobs v3_*):
+    lane = a laner's second in lane, jungle = his second of clearing."""
+    per_vim = KNOBS["gank_kill_bonus"] / (
+        KNOBS["v3_kill_vim"]
+        + KNOBS["v3_kill_out_s"] * (KNOBS["v3_lane_vim_per_s"] + KNOBS["v3_lane_xp_per_s"] * KNOBS["v3_xp_in_vim"]))
+    lane = (KNOBS["v3_lane_vim_per_s"] + KNOBS["v3_lane_xp_per_s"] * KNOBS["v3_xp_in_vim"]) * per_vim
+    jungle = (KNOBS["v3_jungle_vim_per_s"] + KNOBS["v3_jungle_xp_per_s"] * KNOBS["v3_xp_in_vim"]) * per_vim
+    return {"per_vim": per_vim, "lane_s": lane, "jungle_s": jungle}
+
+
+def v3_context(setup, level, ap):
+    """Everything v3 needs that depends on the jungler and the lane, not on
+    the run (picklable, for the workers)."""
+    import terrain
+    eng = sim.make_engine(setup, level=level)
+    st = eng.stats()
+    tgt_units = sim.partner_move()                   # the roster's average speed (units/s)
+    side = ap["lane"]
+    walk_back_m = terrain.walk_m("fountain-spirit", side) if KNOBS["use_terrain_paths"] else \
+        terrain.table()["straight"]["fountain-spirit"][side]
+    pr = v3_prices()
+    return {"walk_s": ap["walk_s"], "brush_wait_s": KNOBS["gank_brush_wait_s"],
+            "regen_share_per_s": st.regen5 / 5.0 / st.max_hp, "move_mps": st.move / sim.UNITS_PER_M,
+            "lane_s": pr["lane_s"], "jungle_s": pr["jungle_s"],
+            "recall_out_s": KNOBS["recall_channel_s"] + walk_back_m * sim.UNITS_PER_M / tgt_units,
+            "target_units_per_s": tgt_units}
+
+
+def v3_run(r, ctx):
+    """Gank value v3 of one run: v2's net (damage share + kill bonus -
+    Health lost - death cost) plus what the gank buys and costs:
+      dmg / kill   our laners join (chance v3_our_laners_join) and add
+                   v3_our_laners_damage of the target's Health; a kill
+                   when that reaches 100%
+      hp           Health lost, minus what comes back walking out (his
+                   regen over the walk back, walk_s)
+      burn         the target's dash cooldown left (at most
+                   v3_dash_burn_max_s) x lane value x v3_dash_burn_share
+                   (it can't step up without it)
+      out          target out of lane: below v3_target_recall_below it
+                   recalls (channel + walk back), else it lost the chase +
+                   the walk back from where it ran to
+      time         his time: walk in + back, brush wait, chase, escape
+                   (x his clearing value per second), if v3_count_time
+    A called-off gank: the laner backs off v3_seen_backoff_s, he loses
+    the walk in and back."""
+    k = KNOBS
+    t_on = 1.0 if k["v3_count_time"] else 0.0
+    if r.get("called_off"):
+        out = {"v3_dmg": 0.0, "v3_kill": 0.0, "v3_hp": 0.0, "v3_death": 0.0, "v3_burn": 0.0,
+               "v3_out": ctx["lane_s"] * k["v3_seen_backoff_s"],
+               "v3_time": -t_on * ctx["jungle_s"] * 2 * ctx["walk_s"]}
+        out["net3"] = sum(out[x] for x in V3_KEYS[1:])
+        return out
+    died = bool(r["died"])
+    pj, add = k["v3_our_laners_join"], k["v3_our_laners_damage"]
+    acc = {x: 0.0 for x in V3_KEYS}
+    for w, extra in ((1.0 - pj, 0.0), (pj, add)):
+        if w <= 0:
+            continue
+        pct = min(1.0, r["pct"] + extra)
+        killed = bool(r["killed"]) or r["pct"] + extra >= 1.0 - 1e-12
+        dmg = pct
+        kill = k["gank_kill_bonus"] if killed else 0.0
+        if died:
+            hp = -k["gank_hp_weight"] * r["lost_pct"]
+            death = -ek.death_cost()
+        else:
+            back = ctx["regen_share_per_s"] * ctx["walk_s"]
+            hp = -k["gank_hp_weight"] * max(0.0, r["lost_pct"] - back)
+            death = 0.0
+        if killed:
+            burn, out_ = 0.0, 0.0             # dead: its lane time is in the kill bonus
+        else:
+            cd = r.get("dash_cd_left")
+            burn = min(cd or 0.0, k["v3_dash_burn_max_s"]) * ctx["lane_s"] * k["v3_dash_burn_share"]
+            if 1.0 - pct < k["v3_target_recall_below"]:
+                out_s = ctx["recall_out_s"]
+            else:
+                out_s = r["chase_s"] + r["run_units"] / ctx["target_units_per_s"]
+            out_ = ctx["lane_s"] * out_s
+        time = -t_on * ctx["jungle_s"] * (2 * ctx["walk_s"] + ctx["brush_wait_s"] + r["chase_s"] + r["escape_s"])
+        for key, v in (("v3_dmg", dmg), ("v3_kill", kill), ("v3_hp", hp), ("v3_death", death),
+                       ("v3_burn", burn), ("v3_out", out_), ("v3_time", time)):
+            acc[key] += w * v
+    acc["net3"] = sum(acc[x] for x in V3_KEYS[1:])
+    return acc
+
+
+def pair_parts_job(setup, level, preset, target, partner, seeds, start_health, ap, ctx):
+    """Top-level for the process pool / disk cache."""
+    return _pair_parts(setup, level, preset, target, partner, seeds, start_health, ap, ctx)
+
+
+def _run_vals(r, ctx):
+    v = {"net": r["net"], "kill": 1.0 if r["killed"] else 0.0, "died": 1.0 if r["died"] else 0.0,
+         "hp_end": r["hp_end"], "pct": r["pct"], "escaped": 1.0 if r["enemy_escaped"] else 0.0,
+         "called_off": 1.0 if r.get("called_off") else 0.0}
+    if ctx is not None:
+        v.update(v3_run(r, ctx))
+    return v
+
+
+def _pair_parts(setup, level, preset, target, partner, seeds, start_health, ap, ctx):
+    """Every run of one (target, partner) pair, per R policy, unweighted:
+    {"policies": [pol...], "seen": {mode: vals}, "unseen": {pol: {mode: [vals per seed]}}}.
+    Same seeds as _pair_stats. ctx (v3_context) adds the v3 values."""
+    beh = ek.behaviour(preset)
+    policies = ("finisher", "opener") if level >= 6 else (None,)
+    out = {"policies": list(policies), "seen": {}, "unseen": {}}
+    modes = (None,) if beh is None else ("help", "peel", "leave")
+    for pol in policies:
+        out["unseen"][str(pol)] = {}
+        for m in modes:
+            if beh is not None and beh["partner"][m] <= 0:
+                continue
+            ns = seeds if beh is not None else 1
+            runs = []
+            for sd in range(ns):
+                if beh is None:
+                    r = ek.run_kit_gank(setup, level, target, pol, approach=ap, start_health=start_health,
+                                        preset=preset, partner=partner, seed=_stable_seed(target, partner, level, sd,
+                                                                                          None, None),
+                                        seen=None, partner_mode=None, extras=ctx is not None)
+                else:
+                    r = ek.run_kit_gank(setup, level, target, pol, approach=ap, start_health=start_health,
+                                        preset=preset, partner=partner,
+                                        seed=_stable_seed(target, partner, level, sd, False, m),
+                                        seen=False, partner_mode=m, extras=ctx is not None)
+                runs.append(_run_vals(r, ctx))
+            out["unseen"][str(pol)][str(m)] = runs
+        if beh is not None:
+            for m in modes:
+                if beh["partner"][m] <= 0 or m in out["seen"]:
+                    continue
+                r = ek.run_kit_gank(setup, level, target, pol, approach=ap, start_health=start_health,
+                                    preset=preset, partner=partner,
+                                    seed=_stable_seed(target, partner, level, 0, True, m),
+                                    seen=True, partner_mode=m, extras=ctx is not None)
+                out["seen"][m] = _run_vals(r, ctx)
+    return out
+
+
+def _mix(parts, preset, w, keys):
+    """One pair's stats for P(seen) = w: _pair_stats' sum, same order and
+    weights (seen branches first, then unseen, per partner mode), best R
+    policy by net (v2, as before)."""
+    beh = ek.behaviour(preset)
+    best = None
+    for pol in parts["policies"]:
+        acc = {k: 0.0 for k in keys}
+        if beh is None:
+            for r in parts["unseen"][str(pol)]["None"]:
+                for k in keys:
+                    acc[k] += 1.0 * r[k]
+        else:
+            for seen, pw in ((True, w), (False, 1 - w)):
+                for m in ("help", "peel", "leave"):
+                    pm = beh["partner"][m]
+                    if pw * pm > 0:
+                        wgt = pw * pm
+                        runs = [parts["seen"][m]] if seen else parts["unseen"][str(pol)][m]
+                        ns = len(runs)
+                        for r in runs:
+                            kk = wgt / ns
+                            for k in keys:
+                                acc[k] += kk * r[k]
+        acc["policy"] = pol
+        if best is None or acc["net"] > best["net"]:
+            best = acc
+    return best
+
+
+def parts_table(setup, level, preset, pairs, seeds=SEEDS, start_health=None, cache=None, v3=True):
+    """{(target, partner): parts} for every ordered pair (memo + disk cache, parallel)."""
+    ap = sim.gank_approach(setup, level)
+    ctx = v3_context(setup, level, ap) if v3 else None
+    skey = json.dumps(setup, sort_keys=True, default=str)
+    kn = json.dumps(KNOBS, sort_keys=True, default=str)
+    todo, out = [], {}
+    for tp in pairs:
+        key = ("parts", skey, kn, level, preset, tp, seeds, start_health, v3)
+        if key in _MEMO:
+            out[tp] = _MEMO[key]
+        else:
+            todo.append((key, tp))
+    if todo:
+        args = [(setup, level, preset, tp[0], tp[1], seeds, start_health, ap, ctx) for _, tp in todo]
+        if cache is not None:
+            res = cache.pmap(pair_parts_job, args, chunksize=4)
+        elif len(args) > 8:
+            import parallel
+            res = parallel.pmap(pair_parts_job, args, chunksize=4)
+        else:
+            res = [pair_parts_job(*a) for a in args]
+        for (key, tp), r in zip(todo, res):
+            _MEMO[key] = r
+            out[tp] = r
+    return out, ap, ctx
+
+
 _MEMO = {}
 
 
@@ -313,17 +528,17 @@ def lane_value(table, lane):
     return dict(r, target=a if r is ra else b, partner=b if r is ra else a)
 
 
-def comp_value(table, comp):
+def comp_value(table, comp, keys=KEYS):
     lanes = [lane_value(table, l) for l in comp["lanes"]]
-    out = {k: sum(l[k] for l in lanes) / len(lanes) for k in KEYS}
+    out = {k: sum(l[k] for l in lanes) / len(lanes) for k in keys}
     out["lanes"] = lanes
     return out
 
 
-def summarize(table, comps):
-    vals = [comp_value(table, c) for c in comps]
+def summarize(table, comps, keys=KEYS):
+    vals = [comp_value(table, c, keys) for c in comps]
     n = len(vals)
-    out = {k: sum(v[k] for v in vals) / n for k in KEYS}
+    out = {k: sum(v[k] for v in vals) / n for k in keys}
     mean = out["net"]
     out["sd"] = math.sqrt(sum((v["net"] - mean) ** 2 for v in vals) / max(1, n - 1))
     out["n"] = n
@@ -333,7 +548,7 @@ def summarize(table, comps):
 
 # ------------------------------------------------------------------ the e2 hook
 def gank_value(setup, level, comp=None, lane=None, preset=None, start_health=None, pool=None,
-               n=None, seed=1, seeds=SEEDS, cache=None):
+               n=None, seed=1, seeds=SEEDS, cache=None, minute=None, from_camp=None):
     """THE call for step (e2): the expected value of one gank.
 
     What it ganks (pick one):
@@ -357,7 +572,19 @@ def gank_value(setup, level, comp=None, lane=None, preset=None, start_health=Non
     ev: under a preset the ward is already in net (called-off ganks), so
     ev = net and p_seen = called_off (vision is charged once, e1b
     review). Under "e1" (no wards) ev = (1 - p_seen) x net + p_seen x
-    gank_seen_value with p_seen from the walk in, as sim.best_gank."""
+    gank_seen_value with p_seen from the walk in, as sim.best_gank.
+
+    Step e2a (knob vision_model "wards", the default): under a preset the
+    chance the lane sees him comes from tools/vision.py - the enemy
+    laners' wards at game time `minute` (None = knob vision_time_by_level
+    for `level`), his walk in from `from_camp` (None = the route's last
+    camp, as the walk in walk_s) into the lane nearest it; Nissa's pet on
+    top. "flat" = e1b's ward_chance. Adds "vision" (vision.p_seen's dict:
+    p, p_wards, p_flask, up, detour_s, via) and "minute".
+    Knob gank_value_version "v3" (default) adds net3 / ev3 and its parts
+    (v3_dmg, v3_kill, v3_hp, v3_death, v3_burn, v3_out, v3_time; see
+    v3_run). net / ev stay the v2 value. With "flat" + "v2" the dict is
+    exactly e1b's."""
     preset = KNOBS["enemy_preset"] if preset is None else preset
     pool = KNOBS["enemy_pool"] if pool is None else pool
     if lane is not None:
@@ -366,6 +593,10 @@ def gank_value(setup, level, comp=None, lane=None, preset=None, start_health=Non
         comps = [comp]
     else:
         comps = enumerate_comps(pool) if n == "all" else sample_comps(pool, n, seed)
+    v3 = KNOBS["gank_value_version"] == "v3"
+    if KNOBS["vision_model"] != "flat" or v3 or minute is not None or from_camp is not None:
+        return _gank_value_e2a(setup, level, comps, preset, pool, start_health, seeds, cache, minute,
+                               from_camp, v3)
     table = pairs_table(setup, level, preset, _ordered(comps), seeds, start_health, cache)
     out = summarize(table, comps)
     if len(comps) == 1:
@@ -379,6 +610,65 @@ def gank_value(setup, level, comp=None, lane=None, preset=None, start_health=Non
         out["p_seen"] = p
         out["ev"] = (1 - p) * out["net"] + p * KNOBS["gank_seen_value"]
     out["walk_s"] = ap["walk_s"]
+    out["preset"], out["pool"], out["level"] = preset, pool, level
+    return out
+
+
+def _gank_value_e2a(setup, level, comps, preset, pool, start_health, seeds, cache, minute, from_camp, v3):
+    """gank_value with the vision model and / or gank value v3 (see its doc)."""
+    import vision
+    if from_camp is not None:
+        # the walk in from that camp: the route's last camp decides the lane
+        # and the walk (sim.lane_and_tower), so make it the route
+        setup = dict(setup, route=[from_camp])
+    parts, ap, ctx = parts_table(setup, level, preset, _ordered(comps), seeds, start_health, cache, v3=v3)
+    beh = ek.behaviour(preset)
+    keys = KEYS + (V3_KEYS if v3 else ())
+    t = minute * 60.0 if minute is not None else vision.minute_for_level(level)
+    vis = None
+    if beh is None:
+        w0 = 0.0
+    elif KNOBS["vision_model"] == "flat":
+        w0 = beh["ward_chance"]
+    else:
+        move = ctx["move_mps"] if ctx is not None else \
+            sim.make_engine(setup, level=level).stats().move / sim.UNITS_PER_M
+        vis = vision.p_seen(ap["lane"], ap["last_camp"], t, preset, move)
+        w0 = vis["p"]
+    table = {}
+    detour_cost = 0.0
+    if v3 and vis is not None and KNOBS["v3_count_time"]:
+        detour_cost = ctx["jungle_s"] * vis["detour_s"]       # he walked the detour, seen or not
+    for tp, pp in parts.items():
+        w = w0
+        if beh is not None and "Nissa" in tp:          # her pet sits in a bush (passive), as e1b
+            w = 1 - (1 - w) * (1 - beh["pet_vision_chance"])
+        st = _mix(pp, preset, w, keys)
+        if detour_cost:
+            st["net3"] -= detour_cost
+            st["v3_time"] -= detour_cost
+        table[tp] = st
+    out = summarize(table, comps, keys)
+    if len(comps) == 1:
+        out["sd"] = 0.0
+    if beh is not None:
+        out["p_seen"] = out["called_off"]
+        out["ev"] = out["net"]
+        if v3:
+            out["ev3"] = out["net3"]
+    else:
+        p = ap["p_seen"]
+        out["p_seen"] = p
+        out["ev"] = (1 - p) * out["net"] + p * KNOBS["gank_seen_value"]
+        if v3:
+            out["ev3"] = (1 - p) * out["net3"] + p * v3_run({"called_off": True}, ctx)["net3"]
+    if v3:
+        n3 = [c["net3"] for c in out["by_comp"]]
+        m3 = out["net3"]
+        out["sd3"] = 0.0 if len(n3) == 1 else math.sqrt(sum((x - m3) ** 2 for x in n3) / max(1, len(n3) - 1))
+    out["walk_s"] = ap["walk_s"]
+    out["vision"] = vis
+    out["minute"] = t / 60.0
     out["preset"], out["pool"], out["level"] = preset, pool, level
     return out
 
@@ -405,7 +695,13 @@ def main(argv=None):
     ap.add_argument("--table", action="store_true")
     ap.add_argument("--n", default=None, help="comps per pool: a number, or all (table default: all)")
     ap.add_argument("--json", help="write the table rows here")
+    ap.add_argument("--vision", choices=("wards", "flat"), help="knob vision_model (default: the knob)")
+    ap.add_argument("--value", choices=("v3", "v2"), help="knob gank_value_version (default: the knob)")
     a = ap.parse_args(argv)
+    if a.vision:
+        KNOBS["vision_model"] = a.vision
+    if a.value:
+        KNOBS["gank_value_version"] = a.value
     if a.n is not None and a.n != "all":
         a.n = int(a.n)
     if a.coverage:
@@ -436,19 +732,28 @@ def table_v2(junglers=None, levels=LEVELS, pools=("bots", "human2014"), presets=
                 comps = enumerate_comps(pool) if n == "all" else sample_comps(pool, n, seed)
                 for pr in presets:
                     v = gank_value(setup, lv, preset=pr, pool=pool, n=n, seed=seed, seeds=seeds, cache=cache)
-                    rows.append({"jungler": sh, "level": lv, "pool": pool, "preset": pr,
-                                 **{k: v[k] for k in KEYS + ("sd", "n", "ev")},
-                                 "best_lane": max(v["by_comp"], key=lambda c: c["net"])["lanes"][0]["target"],
-                                 "targets": _target_summary(v, comps)})
+                    row = {"jungler": sh, "level": lv, "pool": pool, "preset": pr,
+                           **{k: v[k] for k in KEYS + ("sd", "n", "ev")},
+                           "best_lane": max(v["by_comp"], key=lambda c: c["net"])["lanes"][0]["target"],
+                           "targets": _target_summary(v, comps)}
+                    # e2a additions (absent with vision_model "flat" + gank_value_version "v2")
+                    for k in V3_KEYS + ("ev3", "sd3", "minute"):
+                        if k in v:
+                            row[k] = v[k]
+                    if v.get("vision") is not None:
+                        row["vision"] = {k: v["vision"][k] for k in ("p", "p_wards", "p_flask", "up", "detour_s")}
+                    if "net3" in v:
+                        row["targets3"] = _target_summary(v, comps, "net3")
+                    rows.append(row)
     return rows
 
 
-def _target_summary(v, comps):
-    """Mean net per target shaper he chose (who is worth ganking)."""
+def _target_summary(v, comps, key="net"):
+    """Mean net (or `key`) per target shaper he chose (who is worth ganking)."""
     acc = {}
     for c in v["by_comp"]:
         for l in c["lanes"]:
-            acc.setdefault(l["target"], []).append(l["net"])
+            acc.setdefault(l["target"], []).append(l[key])
     return {k: sum(x) / len(x) for k, x in acc.items()}
 
 
@@ -466,8 +771,11 @@ def print_table_v2(rows):
                     if r is None:
                         cells.append(f"{'-':>30s}")
                         continue
-                    cells.append(f"k{r['kill']*100:3.0f}% d{r['died']*100:3.0f}% hp{r['hp_end']*100:3.0f}% "
-                                  f"net{r['net']:+.2f}")
+                    c = (f"k{r['kill']*100:3.0f}% d{r['died']*100:3.0f}% hp{r['hp_end']*100:3.0f}% "
+                         f"net{r['net']:+.2f}")
+                    if "net3" in r:       # e2a: share seen + called off, and gank value v3
+                        c += f" off{r['called_off']*100:3.0f}% v3{r['net3']:+.2f}"
+                    cells.append(c)
                 print(f"  {pr:10s} " + "  ".join(f"{c:>30s}" for c in cells))
         print(f"\n== {pool}: who ganks best (net), per level and preset")
         for lv in LEVELS:
@@ -476,6 +784,9 @@ def print_table_v2(rows):
                             key=lambda x: -x["net"])
                 if rs:
                     print(f"  L{lv} {pr:10s} " + " > ".join(f"{x['jungler']} {x['net']:+.2f}" for x in rs))
+                rs3 = sorted([x for x in rs if "net3" in x], key=lambda x: -x["net3"])
+                if rs3:
+                    print(f"  L{lv} {pr:10s} v3: " + " > ".join(f"{x['jungler']} {x['net3']:+.2f}" for x in rs3))
         print(f"\n== {pool}: best and worst target he chose at L6 (mean net), per preset")
         for sh in ek.JUNGLERS:
             for pr in PRESETS + ("e1",):
@@ -484,7 +795,11 @@ def print_table_v2(rows):
                 if r is None or not r["targets"]:
                     continue
                 t = sorted(r["targets"].items(), key=lambda kv: -kv[1])
-                print(f"  {sh:10s} {pr:10s} best {t[0][0]} {t[0][1]:+.2f}  worst {t[-1][0]} {t[-1][1]:+.2f}")
+                line = f"  {sh:10s} {pr:10s} best {t[0][0]} {t[0][1]:+.2f}  worst {t[-1][0]} {t[-1][1]:+.2f}"
+                if r.get("targets3"):
+                    t3 = sorted(r["targets3"].items(), key=lambda kv: -kv[1])
+                    line += f"  | v3 best {t3[0][0]} {t3[0][1]:+.2f}  worst {t3[-1][0]} {t3[-1][1]:+.2f}"
+                print(line)
 
 
 def noise_report(pools=("bots", "human2014"), sizes=(10, 20, 40, 80), junglers=("basko", "freia", "petrus"),

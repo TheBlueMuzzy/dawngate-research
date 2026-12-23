@@ -1087,7 +1087,7 @@ def death_cost():
 
 
 def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=None, start_health=None,
-                 preset=None, partner=None, seed=0, seen=None, partner_mode=None):
+                 preset=None, partner=None, seed=0, seen=None, partner_mode=None, extras=False):
     """One lane gank against a named enemy with its kit. Same steps as
     sim.run_gank (approach model): walk in, chase to its tower, escape from
     its lane partner. New: the target fights back by the rule above, its CC
@@ -1107,7 +1107,11 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
                seen gank is called off (e1b review): outcome "called
                off", net = knob gank_seen_value, called_off True, walk_s
                = the walk in (presets only; the e1 rule has no wards).
-      partner_mode  force "help" / "peel" / "leave"; None = draw it."""
+      partner_mode  force "help" / "peel" / "leave"; None = draw it.
+
+    Step e2a: extras=True adds "dash_cd_left" (seconds of the target's
+    dash cooldown left when the gank ends; None if it never dashed) for
+    gank value v3 (enemy_pools). Off by default: the dict stays as before."""
     if hold is None:
         hold = KNOBS["gank_hold_bait"]
     beh = behaviour(preset)
@@ -1180,7 +1184,10 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
         # e1b review: a lane that sees him coming backs off, so he calls the
         # gank off (the old sim.best_gank rule: worth knob gank_seen_value).
         # What it cost him is the walk in (walk_s, for step e2).
-        return called_off_result(enemy_name, tgt, ap, hp0, st.max_hp, preset, partner, mode, seed)
+        r = called_off_result(enemy_name, tgt, ap, hp0, st.max_hp, preset, partner, mode, seed)
+        if extras:
+            r["dash_cd_left"] = None
+        return r
     f = Fight(eng, tgt, "gank")
     flee = ap["flee_units"]
     if beh is not None or kp is not None:
@@ -1324,6 +1331,11 @@ def run_kit_gank(setup, level, enemy_name, r_policy=None, approach=None, hold=No
                    partner_casts=[(round(c[0] - start, 2), c[1]) for c in kp.casts] if kp is not None else [],
                    called_off=False, walk_s=ap["walk_s"],
                    partner_gap_end=p_gap_end)
+    if extras:
+        # e2a: the target's dash cooldown left as the gank ends (v3's burnt dash)
+        slot = getattr(tgt, "DASH_SLOT", None)
+        used = tgt.dash_used_at is not None and slot is not None and slot in tgt.ready
+        out["dash_cd_left"] = max(0.0, tgt.ready[slot] - eng.t) if used else None
     return out
 
 

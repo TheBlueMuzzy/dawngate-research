@@ -1,6 +1,6 @@
 {
  "what": "tools/vision.py plans (enemy ward spots + his ways in); rebuilt when the key changes",
- "key": "6c6366aaa9afb10db97d315af9a8ae123f2ff336",
+ "key": "4f2a27809d7863ee2b2a07440fd9ff0efc849437",
  "plans": {
   "human|lane-top": {
    "lane": "lane-top",
@@ -16,322 +16,933 @@
    "wards": [
     {
      "px": [
-      234,
-      339
+      219,
+      282
      ],
      "xy": [
-      -91.95,
-      15.32
+      -102.9,
+      56.91
      ],
      "game_spot": null,
-     "nearest_game_spot": "MortalTopShroom",
-     "nearest_game_spot_m": 37.7,
-     "off_lane_m": 26.0,
-     "paths_seen": [
-      "buff-fungus-sw",
-      "fungus-w",
-      "fungus-wsw",
-      "ugger-w"
-     ],
-     "notice": {
-      "buff-fungus-sw": 0.61,
-      "buff-ugger-w": 0.0,
-      "fungus-w": 0.711,
-      "fungus-wsw": 0.597,
-      "ugger-w": 0.76,
-      "ugger-wnw": 0.0
-     },
-     "seen_m": {
-      "buff-fungus-sw": 21.2,
-      "buff-ugger-w": 0.0,
-      "fungus-w": 28.0,
-      "fungus-wsw": 20.4,
-      "ugger-w": 32.1,
-      "ugger-wnw": 0.0
-     },
+     "nearest_game_spot": "MortalTopWell",
+     "nearest_game_spot_m": 66.7,
+     "off_lane_m": 12.9,
      "buffs_seen": []
     },
     {
      "px": [
-      165,
-      288
+      273,
+      312
      ],
      "xy": [
-      -142.31,
-      52.53
+      -63.49,
+      35.02
      ],
      "game_spot": null,
-     "nearest_game_spot": "MortalTopWell",
-     "nearest_game_spot_m": 48.9,
-     "off_lane_m": 35.1,
-     "paths_seen": [
-      "buff-ugger-w",
-      "ugger-wnw"
-     ],
-     "notice": {
-      "buff-fungus-sw": 0.0,
-      "buff-ugger-w": 0.915,
-      "fungus-w": 0.0,
-      "fungus-wsw": 0.0,
-      "ugger-w": 0.0,
-      "ugger-wnw": 0.902
-     },
-     "seen_m": {
-      "buff-fungus-sw": 0.0,
-      "buff-ugger-w": 55.3,
-      "fungus-w": 0.0,
-      "fungus-wsw": 0.0,
-      "ugger-w": 0.0,
-      "ugger-wnw": 52.2
-     },
-     "buffs_seen": [
-      "buff-ugger-w"
-     ]
+     "nearest_game_spot": "SpiritTopMid",
+     "nearest_game_spot_m": 42.4,
+     "off_lane_m": 29.1,
+     "buffs_seen": []
     }
    ],
    "ways": {
     "buff-fungus-sw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 140.8,
       "seen_m": [
-       21.16,
-       0.0
+       0.0,
+       17.51
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 174.7,
+      "via": 0,
+      "metres": 191.98,
       "seen_m": [
        0.0,
-       0.0
+       31.38
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 140.8,
-      "seen_m": [
-       21.16,
-       0.0
-      ]
-     },
-     {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 174.7,
+      "via": 1,
+      "metres": 207.89,
       "seen_m": [
        0.0,
-       0.0
+       31.38
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 213.05,
+      "seen_m": [
+       0.0,
+       23.26
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 219.43,
+      "seen_m": [
+       0.0,
+       17.51
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 212.32,
+      "seen_m": [
+       0.0,
+       17.51
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 211.57,
+      "seen_m": [
+       0.0,
+       19.15
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 187.21,
+      "seen_m": [
+       0.0,
+       19.15
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 187.39,
+      "seen_m": [
+       12.41,
+       5.16
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 185.33,
+      "seen_m": [
+       13.44,
+       5.16
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 173.08,
+      "seen_m": [
+       13.44,
+       5.16
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 155.31,
+      "seen_m": [
+       13.44,
+       5.16
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 145.64,
+      "seen_m": [
+       0.0,
+       21.39
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 145.64,
+      "seen_m": [
+       0.0,
+       19.81
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 165.25,
+      "seen_m": [
+       0.0,
+       31.76
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 178.59,
+      "seen_m": [
+       0.0,
+       26.63
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 181.61,
+      "seen_m": [
+       0.0,
+       31.38
       ]
      }
     ],
     "buff-ugger-w": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 103.18,
       "seen_m": [
-       0.0,
-       55.34
+       27.0,
+       0.0
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 103.18,
+      "via": 0,
+      "metres": 175.9,
       "seen_m": [
-       0.0,
-       55.34
+       27.0,
+       0.0
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": null,
-      "seen_m": null
+      "via": 1,
+      "metres": 181.8,
+      "seen_m": [
+       27.61,
+       0.0
+      ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": null,
-      "seen_m": null
+      "via": 2,
+      "metres": 175.42,
+      "seen_m": [
+       29.29,
+       0.0
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 170.26,
+      "seen_m": [
+       29.29,
+       0.0
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 153.75,
+      "seen_m": [
+       29.6,
+       0.0
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 150.58,
+      "seen_m": [
+       29.6,
+       0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 120.18,
+      "seen_m": [
+       29.6,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 109.22,
+      "seen_m": [
+       30.2,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 103.18,
+      "seen_m": [
+       29.6,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 108.01,
+      "seen_m": [
+       31.61,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 118.97,
+      "seen_m": [
+       45.33,
+       0.0
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 136.31,
+      "seen_m": [
+       43.26,
+       7.65
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 151.94,
+      "seen_m": [
+       42.23,
+       6.62
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 173.58,
+      "seen_m": [
+       42.23,
+       8.68
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 184.8,
+      "seen_m": [
+       29.67,
+       7.35
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 184.72,
+      "seen_m": [
+       27.0,
+       0.0
+      ]
      }
     ],
     "fungus-w": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 70.27,
       "seen_m": [
-       27.96,
-       0.0
+       0.0,
+       10.22
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 110.09,
+      "via": 0,
+      "metres": 119.02,
       "seen_m": [
        0.0,
-       0.0
+       14.88
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 70.27,
-      "seen_m": [
-       27.96,
-       0.0
-      ]
-     },
-     {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 110.09,
+      "via": 1,
+      "metres": 134.93,
       "seen_m": [
        0.0,
-       0.0
+       14.88
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 140.09,
+      "seen_m": [
+       0.0,
+       14.88
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 148.89,
+      "seen_m": [
+       0.0,
+       10.22
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 141.78,
+      "seen_m": [
+       0.0,
+       10.22
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 142.24,
+      "seen_m": [
+       0.0,
+       10.22
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 117.89,
+      "seen_m": [
+       0.0,
+       10.22
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 118.06,
+      "seen_m": [
+       0.0,
+       10.22
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 116.0,
+      "seen_m": [
+       1.03,
+       10.22
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 103.75,
+      "seen_m": [
+       2.06,
+       17.67
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 87.69,
+      "seen_m": [
+       13.42,
+       27.08
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 76.31,
+      "seen_m": [
+       0.0,
+       16.64
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 72.68,
+      "seen_m": [
+       0.0,
+       11.43
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 92.29,
+      "seen_m": [
+       0.0,
+       23.38
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 107.14,
+      "seen_m": [
+       0.0,
+       37.35
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 111.65,
+      "seen_m": [
+       0.0,
+       24.42
       ]
      }
     ],
     "fungus-wsw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 127.67,
       "seen_m": [
-       20.43,
-       0.0
+       0.0,
+       18.24
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 161.57,
+      "via": 0,
+      "metres": 178.84,
       "seen_m": [
        0.0,
-       0.0
+       24.08
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 127.67,
-      "seen_m": [
-       20.43,
-       0.0
-      ]
-     },
-     {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 161.57,
+      "via": 1,
+      "metres": 194.75,
       "seen_m": [
        0.0,
+       24.08
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 199.91,
+      "seen_m": [
+       0.0,
+       24.29
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 206.29,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 199.18,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 197.83,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 173.47,
+      "seen_m": [
+       1.03,
+       23.15
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 171.23,
+      "seen_m": [
+       22.07,
        0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 164.33,
+      "seen_m": [
+       40.44,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 154.5,
+      "seen_m": [
+       27.78,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 141.57,
+      "seen_m": [
+       13.44,
+       5.16
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 131.9,
+      "seen_m": [
+       0.0,
+       21.82
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 132.5,
+      "seen_m": [
+       0.0,
+       20.84
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 152.11,
+      "seen_m": [
+       0.0,
+       32.8
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 165.46,
+      "seen_m": [
+       0.0,
+       24.26
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 168.48,
+      "seen_m": [
+       0.0,
+       24.08
       ]
      }
     ],
     "ugger-w": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 132.75,
       "seen_m": [
-       32.12,
+       23.26,
        0.0
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 135.31,
+      "via": 0,
+      "metres": 205.48,
+      "seen_m": [
+       23.26,
+       0.0
+      ]
+     },
+     {
+      "via": 1,
+      "metres": 211.38,
+      "seen_m": [
+       23.26,
+       0.0
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 204.99,
+      "seen_m": [
+       23.26,
+       0.0
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 207.53,
+      "seen_m": [
+       26.48,
+       0.0
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 197.85,
+      "seen_m": [
+       23.33,
+       0.0
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 194.69,
+      "seen_m": [
+       23.33,
+       0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 164.29,
+      "seen_m": [
+       23.33,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 153.33,
+      "seen_m": [
+       23.94,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 147.28,
+      "seen_m": [
+       23.33,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 140.02,
+      "seen_m": [
+       28.97,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 133.18,
+      "seen_m": [
+       22.53,
+       0.0
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 144.72,
+      "seen_m": [
+       19.51,
+       9.49
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 158.53,
       "seen_m": [
        0.0,
-       0.0
+       23.38
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 132.75,
+      "via": 13,
+      "metres": 181.99,
       "seen_m": [
-       32.12,
-       0.0
+       19.51,
+       16.36
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 135.31,
+      "via": 14,
+      "metres": 196.84,
       "seen_m": [
-       0.0,
-       0.0
+       22.9,
+       15.98
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 201.35,
+      "seen_m": [
+       22.9,
+       5.11
       ]
      }
     ],
     "ugger-wnw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 159.88,
       "seen_m": [
-       0.0,
-       52.22
+       24.81,
+       0.0
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 159.88,
+      "via": 0,
+      "metres": 232.61,
       "seen_m": [
-       0.0,
-       52.22
+       24.81,
+       0.0
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 172.58,
+      "via": 1,
+      "metres": 238.51,
+      "seen_m": [
+       24.81,
+       0.0
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 232.12,
+      "seen_m": [
+       24.81,
+       0.0
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 226.96,
       "seen_m": [
        0.0,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 172.58,
+      "via": 4,
+      "metres": 208.64,
       "seen_m": [
        0.0,
+       0.0
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 201.8,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 176.88,
+      "seen_m": [
+       25.72,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 165.93,
+      "seen_m": [
+       26.32,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 159.88,
+      "seen_m": [
+       25.72,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 164.72,
+      "seen_m": [
+       31.61,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 175.67,
+      "seen_m": [
+       45.33,
+       0.0
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 193.01,
+      "seen_m": [
+       32.64,
+       2.06
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 208.64,
+      "seen_m": [
+       27.0,
+       1.03
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 230.28,
+      "seen_m": [
+       27.0,
+       3.1
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 241.5,
+      "seen_m": [
+       27.0,
+       7.35
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 241.42,
+      "seen_m": [
+       24.81,
        0.0
       ]
      }
     ]
    },
-   "n_candidates": 1978,
+   "entries": [
+    [
+     313,
+     267
+    ],
+    [
+     310,
+     248
+    ],
+    [
+     299,
+     232
+    ],
+    [
+     283,
+     221
+    ],
+    [
+     264,
+     218
+    ],
+    [
+     248,
+     221
+    ],
+    [
+     240,
+     241
+    ],
+    [
+     223,
+     257
+    ],
+    [
+     215,
+     267
+    ],
+    [
+     219,
+     286
+    ],
+    [
+     230,
+     302
+    ],
+    [
+     246,
+     313
+    ],
+    [
+     264,
+     316
+    ],
+    [
+     283,
+     313
+    ],
+    [
+     299,
+     302
+    ],
+    [
+     310,
+     286
+    ]
+   ],
+   "n_candidates": 1476,
+   "score": 0.4655,
    "buffs": [
     "buff-fish-s",
     "buff-fungus-sw",
@@ -350,235 +961,657 @@
    "wards": [
     {
      "px": [
-      435,
-      504
-     ],
-     "xy": [
-      54.73,
-      -105.06
-     ],
-     "game_spot": null,
-     "nearest_game_spot": "MortalBotTower",
-     "nearest_game_spot_m": 49.5,
-     "off_lane_m": 13.2,
-     "paths_seen": [
-      "buff-fish-s",
-      "fish-s",
-      "fish-se"
-     ],
-     "notice": {
-      "buff-fish-s": 0.631,
-      "fish-s": 0.71,
-      "fish-se": 0.61,
-      "fungus-ssw": 0.0
-     },
-     "seen_m": {
-      "buff-fish-s": 22.4,
-      "fish-s": 27.9,
-      "fish-se": 21.2,
-      "fungus-ssw": 0.0
-     },
-     "buffs_seen": []
-    },
-    {
-     "px": [
-      384,
+      399,
       492
      ],
      "xy": [
-      17.51,
+      28.46,
       -96.3
      ],
      "game_spot": null,
      "nearest_game_spot": "MortalBotTower",
-     "nearest_game_spot_m": 12.9,
-     "off_lane_m": 21.4,
-     "paths_seen": [
-      "fish-s",
-      "fungus-ssw"
+     "nearest_game_spot_m": 21.9,
+     "off_lane_m": 12.8,
+     "buffs_seen": []
+    },
+    {
+     "px": [
+      462,
+      495
      ],
-     "notice": {
-      "buff-fish-s": 0.0,
-      "fish-s": 0.848,
-      "fish-se": 0.0,
-      "fungus-ssw": 0.896
-     },
-     "seen_m": {
-      "buff-fish-s": 0.0,
-      "fish-s": 42.3,
-      "fish-se": 0.0,
-      "fungus-ssw": 50.9
-     },
+     "xy": [
+      74.44,
+      -98.49
+     ],
+     "game_spot": null,
+     "nearest_game_spot": "MiddleBotOuter",
+     "nearest_game_spot_m": 63.8,
+     "off_lane_m": 24.5,
      "buffs_seen": []
     }
    ],
    "ways": {
     "buff-fish-s": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 127.6,
       "seen_m": [
-       22.42,
-       0.0
+       0.0,
+       27.11
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 173.51,
+      "via": 0,
+      "metres": 170.31,
       "seen_m": [
        0.0,
-       51.65
+       25.84
       ]
      },
      {
-      "avoid": [
-       1
-      ],
+      "via": 1,
+      "metres": 185.79,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 191.99,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 197.16,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 205.42,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 218.76,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 216.98,
+      "seen_m": [
+       0.0,
+       33.7
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 200.27,
+      "seen_m": [
+       0.0,
+       33.7
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 180.16,
+      "seen_m": [
+       1.03,
+       33.7
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 167.38,
+      "seen_m": [
+       9.29,
+       38.74
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 151.33,
+      "seen_m": [
+       18.7,
+       47.55
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 139.09,
+      "seen_m": [
+       3.1,
+       36.98
+      ]
+     },
+     {
+      "via": 12,
       "metres": 127.6,
       "seen_m": [
-       22.42,
-       0.0
+       0.0,
+       28.31
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 196.04,
+      "via": 13,
+      "metres": 128.81,
       "seen_m": [
        0.0,
-       0.0
+       25.84
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 136.49,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 158.81,
+      "seen_m": [
+       0.0,
+       25.84
       ]
      }
     ],
     "fish-s": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 126.86,
       "seen_m": [
-       27.87,
-       42.31
+       41.28,
+       2.06
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 137.12,
+      "via": 0,
+      "metres": 194.53,
       "seen_m": [
-       0.0,
-       52.33
+       40.25,
+       3.1
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 134.55,
+      "via": 1,
+      "metres": 200.18,
       "seen_m": [
-       32.42,
+       40.25,
+       3.1
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 199.1,
+      "seen_m": [
+       41.28,
+       2.06
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 204.28,
+      "seen_m": [
+       41.28,
+       2.06
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 206.38,
+      "seen_m": [
+       41.28,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 215.15,
+      "via": 5,
+      "metres": 202.68,
       "seen_m": [
-       0.0,
+       41.28,
        0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 195.07,
+      "seen_m": [
+       42.31,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 171.72,
+      "seen_m": [
+       50.04,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 149.8,
+      "seen_m": [
+       57.76,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 138.4,
+      "seen_m": [
+       48.15,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 126.86,
+      "seen_m": [
+       41.28,
+       0.0
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 134.13,
+      "seen_m": [
+       37.58,
+       11.78
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 143.96,
+      "seen_m": [
+       33.15,
+       24.19
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 157.73,
+      "seen_m": [
+       39.47,
+       14.4
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 162.42,
+      "seen_m": [
+       40.25,
+       3.1
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 184.31,
+      "seen_m": [
+       40.25,
+       3.1
       ]
      }
     ],
     "fish-se": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 77.87,
       "seen_m": [
-       21.16,
-       0.0
+       0.0,
+       25.84
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 146.3,
+      "via": 0,
+      "metres": 120.58,
       "seen_m": [
        0.0,
-       0.0
+       25.84
       ]
      },
      {
-      "avoid": [
-       1
-      ],
+      "via": 1,
+      "metres": 136.06,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 142.25,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 147.42,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 155.68,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 169.02,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 167.24,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 150.54,
+      "seen_m": [
+       0.0,
+       26.93
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 130.43,
+      "seen_m": [
+       1.03,
+       28.62
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 117.64,
+      "seen_m": [
+       9.29,
+       38.74
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 101.59,
+      "seen_m": [
+       18.58,
+       47.55
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 89.35,
+      "seen_m": [
+       3.1,
+       36.98
+      ]
+     },
+     {
+      "via": 12,
       "metres": 77.87,
       "seen_m": [
-       21.16,
-       0.0
+       0.0,
+       28.31
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 146.3,
+      "via": 13,
+      "metres": 79.07,
       "seen_m": [
        0.0,
-       0.0
+       25.84
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 86.76,
+      "seen_m": [
+       0.0,
+       25.84
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 109.08,
+      "seen_m": [
+       0.0,
+       25.84
       ]
      }
     ],
     "fungus-ssw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 132.4,
       "seen_m": [
-       0.0,
-       50.86
-      ]
-     },
-     {
-      "avoid": [
-       0
-      ],
-      "metres": 132.4,
-      "seen_m": [
-       0.0,
-       50.86
-      ]
-     },
-     {
-      "avoid": [
-       1
-      ],
-      "metres": 174.71,
-      "seen_m": [
-       0.0,
+       39.92,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 174.71,
+      "via": 0,
+      "metres": 203.92,
       "seen_m": [
-       0.0,
+       39.92,
+       0.0
+      ]
+     },
+     {
+      "via": 1,
+      "metres": 209.57,
+      "seen_m": [
+       39.92,
+       0.0
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 204.64,
+      "seen_m": [
+       39.92,
+       0.0
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 202.55,
+      "seen_m": [
+       39.92,
+       0.0
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 194.4,
+      "seen_m": [
+       44.3,
+       0.0
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 190.7,
+      "seen_m": [
+       44.3,
+       0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 183.09,
+      "seen_m": [
+       44.3,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 159.73,
+      "seen_m": [
+       44.3,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 137.81,
+      "seen_m": [
+       44.3,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 132.4,
+      "seen_m": [
+       39.08,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 136.03,
+      "seen_m": [
+       44.87,
+       0.0
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 153.19,
+      "seen_m": [
+       57.08,
+       7.6
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 165.44,
+      "seen_m": [
+       62.36,
+       15.63
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 176.79,
+      "seen_m": [
+       56.05,
+       6.57
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 171.81,
+      "seen_m": [
+       39.28,
+       0.0
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 193.7,
+      "seen_m": [
+       39.44,
        0.0
       ]
      }
     ]
    },
-   "n_candidates": 2018,
+   "entries": [
+    [
+     503,
+     452
+    ],
+    [
+     499,
+     433
+    ],
+    [
+     489,
+     417
+    ],
+    [
+     471,
+     406
+    ],
+    [
+     454,
+     402
+    ],
+    [
+     435,
+     406
+    ],
+    [
+     419,
+     417
+    ],
+    [
+     408,
+     433
+    ],
+    [
+     405,
+     453
+    ],
+    [
+     408,
+     471
+    ],
+    [
+     419,
+     487
+    ],
+    [
+     435,
+     497
+    ],
+    [
+     454,
+     501
+    ],
+    [
+     469,
+     497
+    ],
+    [
+     481,
+     478
+    ],
+    [
+     496,
+     464
+    ]
+   ],
+   "n_candidates": 1531,
+   "score": 0.7575,
    "buffs": [
     "buff-fish-s",
     "buff-fungus-sw",
@@ -599,115 +1632,168 @@
    "wards": [
     {
      "px": [
-      240,
-      291
+      231,
+      267
      ],
      "xy": [
-      -87.57,
-      50.34
+      -94.14,
+      67.85
      ],
      "game_spot": null,
-     "nearest_game_spot": "SpiritTopMid",
-     "nearest_game_spot_m": 67.6,
-     "off_lane_m": 2.0,
-     "paths_seen": [
-      "buff-fungus-sw",
-      "buff-ugger-w",
-      "fungus-w",
-      "fungus-wsw",
-      "ugger-w",
-      "ugger-wnw"
-     ],
-     "notice": {
-      "buff-fungus-sw": 0.597,
-      "buff-ugger-w": 0.597,
-      "fungus-w": 0.477,
-      "fungus-wsw": 0.51,
-      "ugger-w": 0.817,
-      "ugger-wnw": 0.442
-     },
-     "seen_m": {
-      "buff-fungus-sw": 10.2,
-      "buff-ugger-w": 10.2,
-      "fungus-w": 7.3,
-      "fungus-wsw": 8.0,
-      "ugger-w": 19.1,
-      "ugger-wnw": 6.6
-     },
+     "nearest_game_spot": "MiddleTopOuter",
+     "nearest_game_spot_m": 66.6,
+     "off_lane_m": 15.7,
      "buffs_seen": []
     },
     {
      "px": [
-      237,
-      249
+      255,
+      300
      ],
      "xy": [
-      -89.76,
-      80.98
+      -76.63,
+      43.77
      ],
      "game_spot": null,
-     "nearest_game_spot": "MiddleTopOuter",
-     "nearest_game_spot_m": 57.8,
-     "off_lane_m": 23.0,
-     "paths_seen": [
-      "buff-ugger-w",
-      "ugger-wnw"
-     ],
-     "notice": {
-      "buff-fungus-sw": 0.0,
-      "buff-ugger-w": 0.365,
-      "fungus-w": 0.0,
-      "fungus-wsw": 0.0,
-      "ugger-w": 0.0,
-      "ugger-wnw": 0.541
-     },
-     "seen_m": {
-      "buff-fungus-sw": 0.0,
-      "buff-ugger-w": 5.1,
-      "fungus-w": 0.0,
-      "fungus-wsw": 0.0,
-      "ugger-w": 0.0,
-      "ugger-wnw": 8.8
-     },
+     "nearest_game_spot": "SpiritTopMid",
+     "nearest_game_spot_m": 55.8,
+     "off_lane_m": 14.0,
      "buffs_seen": []
     }
    ],
    "ways": {
     "buff-fungus-sw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 140.8,
       "seen_m": [
-       10.22,
-       0.0
+       0.0,
+       18.24
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 150.48,
+      "via": 0,
+      "metres": 191.98,
       "seen_m": [
        0.0,
        0.0
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 140.8,
+      "via": 1,
+      "metres": 207.89,
       "seen_m": [
-       10.22,
+       0.0,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 150.48,
+      "via": 2,
+      "metres": 213.05,
+      "seen_m": [
+       0.0,
+       23.99
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 219.43,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 212.32,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 211.57,
+      "seen_m": [
+       0.0,
+       19.88
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 187.21,
+      "seen_m": [
+       0.0,
+       19.88
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 187.39,
+      "seen_m": [
+       2.92,
+       14.6
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 185.33,
+      "seen_m": [
+       3.95,
+       14.6
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 173.08,
+      "seen_m": [
+       3.95,
+       15.63
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 155.31,
+      "seen_m": [
+       3.95,
+       15.63
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 145.64,
+      "seen_m": [
+       0.0,
+       22.12
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 145.64,
+      "seen_m": [
+       0.0,
+       20.54
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 165.25,
+      "seen_m": [
+       0.0,
+       29.4
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 178.59,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 181.61,
       "seen_m": [
        0.0,
        0.0
@@ -716,121 +1802,412 @@
     ],
     "buff-ugger-w": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 103.18,
       "seen_m": [
-       10.22,
-       5.11
-      ]
-     },
-     {
-      "avoid": [
-       0
-      ],
-      "metres": 172.0,
-      "seen_m": [
-       0.0,
+       17.51,
        0.0
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 106.2,
+      "via": 0,
+      "metres": 175.9,
       "seen_m": [
-       5.29,
+       17.51,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 172.0,
+      "via": 1,
+      "metres": 181.8,
       "seen_m": [
-       0.0,
+       18.12,
+       0.0
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 175.42,
+      "seen_m": [
+       19.81,
+       0.0
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 170.26,
+      "seen_m": [
+       19.81,
+       0.0
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 153.75,
+      "seen_m": [
+       20.11,
+       0.0
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 150.58,
+      "seen_m": [
+       20.11,
+       0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 120.18,
+      "seen_m": [
+       20.11,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 109.22,
+      "seen_m": [
+       20.71,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 103.18,
+      "seen_m": [
+       20.11,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 108.01,
+      "seen_m": [
+       22.12,
+       1.03
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 118.97,
+      "seen_m": [
+       35.84,
+       14.45
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 136.31,
+      "seen_m": [
+       27.16,
+       13.84
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 151.94,
+      "seen_m": [
+       27.16,
+       12.81
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 173.58,
+      "seen_m": [
+       27.16,
+       11.78
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 184.8,
+      "seen_m": [
+       20.18,
+       0.0
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 184.72,
+      "seen_m": [
+       17.51,
        0.0
       ]
      }
     ],
     "fungus-w": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 70.27,
       "seen_m": [
-       7.3,
-       0.0
+       0.0,
+       12.71
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 77.52,
+      "via": 0,
+      "metres": 119.02,
       "seen_m": [
        0.0,
-       0.0
+       17.37
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 70.27,
-      "seen_m": [
-       7.3,
-       0.0
-      ]
-     },
-     {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 77.52,
+      "via": 1,
+      "metres": 134.93,
       "seen_m": [
        0.0,
-       0.0
+       17.37
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 140.09,
+      "seen_m": [
+       0.0,
+       17.37
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 148.89,
+      "seen_m": [
+       0.0,
+       12.71
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 141.78,
+      "seen_m": [
+       0.0,
+       12.71
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 142.24,
+      "seen_m": [
+       0.0,
+       12.71
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 117.89,
+      "seen_m": [
+       0.0,
+       12.71
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 118.06,
+      "seen_m": [
+       0.0,
+       12.71
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 116.0,
+      "seen_m": [
+       1.03,
+       12.71
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 103.75,
+      "seen_m": [
+       1.03,
+       21.19
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 87.69,
+      "seen_m": [
+       5.16,
+       33.7
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 76.31,
+      "seen_m": [
+       0.0,
+       19.13
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 72.68,
+      "seen_m": [
+       0.0,
+       13.92
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 92.29,
+      "seen_m": [
+       0.0,
+       22.78
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 107.14,
+      "seen_m": [
+       0.0,
+       25.4
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 111.65,
+      "seen_m": [
+       0.0,
+       22.78
       ]
      }
     ],
     "fungus-wsw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 127.67,
       "seen_m": [
-       8.03,
-       0.0
+       0.0,
+       18.24
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 137.34,
+      "via": 0,
+      "metres": 178.84,
       "seen_m": [
        0.0,
        0.0
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 127.67,
+      "via": 1,
+      "metres": 194.75,
       "seen_m": [
-       8.03,
+       0.0,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 137.34,
+      "via": 2,
+      "metres": 199.91,
+      "seen_m": [
+       0.0,
+       24.29
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 206.29,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 199.18,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 197.83,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 173.47,
+      "seen_m": [
+       0.0,
+       23.15
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 171.23,
+      "seen_m": [
+       9.49,
+       21.04
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 164.33,
+      "seen_m": [
+       27.0,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 154.5,
+      "seen_m": [
+       13.87,
+       22.62
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 141.57,
+      "seen_m": [
+       3.95,
+       15.63
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 131.9,
+      "seen_m": [
+       0.0,
+       21.82
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 132.5,
+      "seen_m": [
+       0.0,
+       20.84
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 152.11,
+      "seen_m": [
+       0.0,
+       29.7
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 165.46,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 168.48,
       "seen_m": [
        0.0,
        0.0
@@ -839,58 +2216,193 @@
     ],
     "ugger-w": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 132.75,
       "seen_m": [
-       19.13,
+       8.81,
+       11.91
+      ]
+     },
+     {
+      "via": 0,
+      "metres": 205.48,
+      "seen_m": [
+       8.81,
+       11.91
+      ]
+     },
+     {
+      "via": 1,
+      "metres": 211.38,
+      "seen_m": [
+       8.81,
+       11.91
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 204.99,
+      "seen_m": [
+       8.81,
+       11.91
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 207.53,
+      "seen_m": [
+       12.03,
+       13.06
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 197.85,
+      "seen_m": [
+       19.2,
        0.0
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 166.79,
+      "via": 5,
+      "metres": 194.69,
+      "seen_m": [
+       19.2,
+       0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 164.29,
+      "seen_m": [
+       19.2,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 153.33,
+      "seen_m": [
+       19.81,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 147.28,
+      "seen_m": [
+       19.2,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 140.02,
+      "seen_m": [
+       14.52,
+       11.43
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 133.18,
+      "seen_m": [
+       7.05,
+       13.24
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 144.72,
       "seen_m": [
        0.0,
-       0.0
+       20.66
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 132.75,
-      "seen_m": [
-       19.13,
-       0.0
-      ]
-     },
-     {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 166.79,
+      "via": 12,
+      "metres": 158.53,
       "seen_m": [
        0.0,
-       0.0
+       17.54
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 181.99,
+      "seen_m": [
+       0.0,
+       23.58
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 196.84,
+      "seen_m": [
+       0.0,
+       17.74
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 201.35,
+      "seen_m": [
+       0.0,
+       17.74
       ]
      }
     ],
     "ugger-wnw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 159.88,
       "seen_m": [
-       6.57,
-       8.76
+       17.51,
+       0.0
       ]
      },
      {
-      "avoid": [
-       0
-      ],
+      "via": 0,
+      "metres": 232.61,
+      "seen_m": [
+       17.51,
+       0.0
+      ]
+     },
+     {
+      "via": 1,
+      "metres": 238.51,
+      "seen_m": [
+       17.51,
+       0.0
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 232.12,
+      "seen_m": [
+       17.51,
+       0.0
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 226.96,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 208.64,
+      "seen_m": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "via": 5,
       "metres": 201.8,
       "seen_m": [
        0.0,
@@ -898,29 +2410,155 @@
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 162.9,
+      "via": 6,
+      "metres": 176.88,
       "seen_m": [
-       5.29,
+       18.42,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 201.8,
+      "via": 7,
+      "metres": 165.93,
       "seen_m": [
-       0.0,
+       19.03,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 159.88,
+      "seen_m": [
+       18.42,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 164.72,
+      "seen_m": [
+       22.12,
+       1.03
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 175.67,
+      "seen_m": [
+       35.84,
+       14.45
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 193.01,
+      "seen_m": [
+       22.12,
+       3.1
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 208.64,
+      "seen_m": [
+       17.51,
+       1.03
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 230.28,
+      "seen_m": [
+       17.51,
+       0.0
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 241.5,
+      "seen_m": [
+       17.51,
+       0.0
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 241.42,
+      "seen_m": [
+       17.51,
        0.0
       ]
      }
     ]
    },
+   "entries": [
+    [
+     313,
+     267
+    ],
+    [
+     310,
+     248
+    ],
+    [
+     299,
+     232
+    ],
+    [
+     283,
+     221
+    ],
+    [
+     264,
+     218
+    ],
+    [
+     248,
+     221
+    ],
+    [
+     240,
+     241
+    ],
+    [
+     223,
+     257
+    ],
+    [
+     215,
+     267
+    ],
+    [
+     219,
+     286
+    ],
+    [
+     230,
+     302
+    ],
+    [
+     246,
+     313
+    ],
+    [
+     264,
+     316
+    ],
+    [
+     283,
+     313
+    ],
+    [
+     299,
+     302
+    ],
+    [
+     310,
+     286
+    ]
+   ],
    "n_candidates": 885,
+   "score": 0.376,
    "buffs": [
     "buff-fish-s",
     "buff-fungus-sw",
@@ -939,113 +2577,265 @@
    "wards": [
     {
      "px": [
-      447,
-      486
+      420,
+      462
      ],
      "xy": [
-      63.49,
-      -91.92
+      43.79,
+      -74.42
      ],
      "game_spot": null,
      "nearest_game_spot": "MortalBotTower",
-     "nearest_game_spot_m": 55.0,
-     "off_lane_m": 11.8,
-     "paths_seen": [
-      "buff-fish-s",
-      "fish-s",
-      "fish-se"
-     ],
-     "notice": {
-      "buff-fish-s": 0.785,
-      "fish-s": 0.697,
-      "fish-se": 0.76,
-      "fungus-ssw": 0.0
-     },
-     "seen_m": {
-      "buff-fish-s": 17.3,
-      "fish-s": 13.4,
-      "fish-se": 16.1,
-      "fungus-ssw": 0.0
-     },
+     "nearest_game_spot_m": 37.2,
+     "off_lane_m": 14.5,
      "buffs_seen": []
     },
     {
      "px": [
-      420,
-      456
+      453,
+      486
      ],
      "xy": [
-      43.79,
-      -70.04
+      67.87,
+      -91.92
      ],
      "game_spot": null,
      "nearest_game_spot": "MortalBotTower",
-     "nearest_game_spot_m": 38.8,
-     "off_lane_m": 17.2,
-     "paths_seen": [
-      "fish-s",
-      "fungus-ssw"
-     ],
-     "notice": {
-      "buff-fish-s": 0.0,
-      "fish-s": 0.423,
-      "fish-se": 0.0,
-      "fungus-ssw": 0.836
-     },
-     "seen_m": {
-      "buff-fish-s": 0.0,
-      "fish-s": 6.2,
-      "fish-se": 0.0,
-      "fungus-ssw": 20.3
-     },
+     "nearest_game_spot_m": 59.3,
+     "off_lane_m": 15.2,
      "buffs_seen": []
     }
    ],
    "ways": {
     "buff-fish-s": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 127.6,
       "seen_m": [
-       17.32,
-       0.0
+       0.0,
+       19.51
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 173.51,
+      "via": 0,
+      "metres": 170.31,
       "seen_m": [
        0.0,
-       14.45
+       18.24
       ]
      },
      {
-      "avoid": [
-       1
-      ],
+      "via": 1,
+      "metres": 185.79,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 191.99,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 197.16,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 205.42,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 218.76,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 216.98,
+      "seen_m": [
+       0.0,
+       25.62
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 200.27,
+      "seen_m": [
+       3.1,
+       25.62
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 180.16,
+      "seen_m": [
+       1.03,
+       25.62
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 167.38,
+      "seen_m": [
+       7.22,
+       30.66
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 151.33,
+      "seen_m": [
+       13.42,
+       43.6
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 139.09,
+      "seen_m": [
+       2.06,
+       28.9
+      ]
+     },
+     {
+      "via": 12,
       "metres": 127.6,
       "seen_m": [
-       17.32,
-       0.0
+       0.0,
+       20.71
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 196.04,
+      "via": 13,
+      "metres": 128.81,
       "seen_m": [
        0.0,
-       0.0
+       18.24
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 136.49,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 158.81,
+      "seen_m": [
+       0.0,
+       18.24
       ]
      }
     ],
     "fish-s": [
      {
-      "avoid": [],
+      "via": null,
+      "metres": 126.86,
+      "seen_m": [
+       12.38,
+       9.29
+      ]
+     },
+     {
+      "via": 0,
+      "metres": 194.53,
+      "seen_m": [
+       11.35,
+       10.32
+      ]
+     },
+     {
+      "via": 1,
+      "metres": 200.18,
+      "seen_m": [
+       11.35,
+       10.32
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 199.1,
+      "seen_m": [
+       12.38,
+       9.29
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 204.28,
+      "seen_m": [
+       12.38,
+       9.29
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 206.38,
+      "seen_m": [
+       13.42,
+       5.16
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 202.68,
+      "seen_m": [
+       13.42,
+       5.16
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 195.07,
+      "seen_m": [
+       14.45,
+       4.13
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 171.72,
+      "seen_m": [
+       27.89,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 149.8,
+      "seen_m": [
+       31.96,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 138.4,
+      "seen_m": [
+       21.32,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
       "metres": 126.86,
       "seen_m": [
        13.42,
@@ -1053,121 +2843,391 @@
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 137.12,
+      "via": 11,
+      "metres": 134.13,
       "seen_m": [
-       0.0,
+       5.59,
        14.88
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 131.13,
+      "via": 12,
+      "metres": 143.96,
       "seen_m": [
-       15.48,
-       0.0
+       0.0,
+       26.25
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 229.44,
+      "via": 13,
+      "metres": 157.73,
       "seen_m": [
-       0.0,
-       0.0
+       6.02,
+       17.49
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 162.42,
+      "seen_m": [
+       11.35,
+       10.32
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 184.31,
+      "seen_m": [
+       11.35,
+       10.32
       ]
      }
     ],
     "fish-se": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 77.87,
       "seen_m": [
-       16.05,
-       0.0
+       0.0,
+       18.24
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 146.3,
+      "via": 0,
+      "metres": 120.58,
       "seen_m": [
        0.0,
-       0.0
+       18.24
       ]
      },
      {
-      "avoid": [
-       1
-      ],
+      "via": 1,
+      "metres": 136.06,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 142.25,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 147.42,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 155.68,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 169.02,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 167.24,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 150.54,
+      "seen_m": [
+       3.1,
+       19.33
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 130.43,
+      "seen_m": [
+       1.03,
+       21.02
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 117.64,
+      "seen_m": [
+       7.22,
+       30.66
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 101.59,
+      "seen_m": [
+       13.42,
+       43.6
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 89.35,
+      "seen_m": [
+       2.06,
+       28.9
+      ]
+     },
+     {
+      "via": 12,
       "metres": 77.87,
       "seen_m": [
-       16.05,
-       0.0
+       0.0,
+       20.71
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 146.3,
+      "via": 13,
+      "metres": 79.07,
       "seen_m": [
        0.0,
-       0.0
+       18.24
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 86.76,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 109.08,
+      "seen_m": [
+       0.0,
+       18.24
       ]
      }
     ],
     "fungus-ssw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 132.4,
       "seen_m": [
-       0.0,
-       20.34
-      ]
-     },
-     {
-      "avoid": [
-       0
-      ],
-      "metres": 132.4,
-      "seen_m": [
-       0.0,
-       20.34
-      ]
-     },
-     {
-      "avoid": [
-       1
-      ],
-      "metres": 149.59,
-      "seen_m": [
-       16.66,
+       22.4,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 189.0,
+      "via": 0,
+      "metres": 203.92,
       "seen_m": [
-       0.0,
+       22.4,
+       0.0
+      ]
+     },
+     {
+      "via": 1,
+      "metres": 209.57,
+      "seen_m": [
+       22.4,
+       0.0
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 204.64,
+      "seen_m": [
+       22.4,
+       0.0
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 202.55,
+      "seen_m": [
+       22.4,
+       0.0
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 194.4,
+      "seen_m": [
+       26.78,
+       0.0
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 190.7,
+      "seen_m": [
+       34.99,
+       0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 183.09,
+      "seen_m": [
+       41.73,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 159.73,
+      "seen_m": [
+       33.95,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 137.81,
+      "seen_m": [
+       26.78,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 132.4,
+      "seen_m": [
+       20.84,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 136.03,
+      "seen_m": [
+       26.63,
+       4.38
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 153.19,
+      "seen_m": [
+       38.83,
+       13.44
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 165.44,
+      "seen_m": [
+       40.17,
+       20.74
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 176.79,
+      "seen_m": [
+       37.8,
+       12.41
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 171.81,
+      "seen_m": [
+       21.04,
+       0.0
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 193.7,
+      "seen_m": [
+       21.19,
        0.0
       ]
      }
     ]
    },
+   "entries": [
+    [
+     503,
+     452
+    ],
+    [
+     499,
+     433
+    ],
+    [
+     489,
+     417
+    ],
+    [
+     471,
+     406
+    ],
+    [
+     454,
+     402
+    ],
+    [
+     435,
+     406
+    ],
+    [
+     419,
+     417
+    ],
+    [
+     408,
+     433
+    ],
+    [
+     405,
+     453
+    ],
+    [
+     408,
+     471
+    ],
+    [
+     419,
+     487
+    ],
+    [
+     435,
+     497
+    ],
+    [
+     454,
+     501
+    ],
+    [
+     469,
+     497
+    ],
+    [
+     481,
+     478
+    ],
+    [
+     496,
+     464
+    ]
+   ],
    "n_candidates": 832,
+   "score": 0.8183,
    "buffs": [
     "buff-fish-s",
     "buff-fungus-sw",
@@ -1188,315 +3248,933 @@
    "wards": [
     {
      "px": [
-      159,
-      288
+      219,
+      282
      ],
      "xy": [
-      -146.68,
-      52.53
+      -102.9,
+      56.91
      ],
      "game_spot": null,
      "nearest_game_spot": "MortalTopWell",
-     "nearest_game_spot_m": 49.0,
-     "off_lane_m": 38.5,
-     "paths_seen": [
-      "buff-ugger-w",
-      "ugger-wnw"
-     ],
-     "notice": {
-      "buff-fungus-sw": 0.0,
-      "buff-ugger-w": 0.678,
-      "fungus-w": 0.0,
-      "fungus-wsw": 0.0,
-      "ugger-w": 0.0,
-      "ugger-wnw": 0.717
-     },
-     "seen_m": {
-      "buff-fungus-sw": 0.0,
-      "buff-ugger-w": 51.0,
-      "fungus-w": 0.0,
-      "fungus-wsw": 0.0,
-      "ugger-w": 0.0,
-      "ugger-wnw": 56.8
-     },
-     "buffs_seen": [
-      "buff-ugger-w"
-     ]
+     "nearest_game_spot_m": 66.7,
+     "off_lane_m": 12.9,
+     "buffs_seen": []
     },
     {
      "px": [
-      258,
-      345
+      273,
+      312
      ],
      "xy": [
-      -74.44,
-      10.94
+      -63.49,
+      35.02
      ],
      "game_spot": null,
-     "nearest_game_spot": "MortalTopShroom",
-     "nearest_game_spot_m": 30.9,
-     "off_lane_m": 40.6,
-     "paths_seen": [
-      "buff-fungus-sw",
-      "fungus-w",
-      "fungus-wsw"
-     ],
-     "notice": {
-      "buff-fungus-sw": 0.679,
-      "buff-ugger-w": 0.0,
-      "fungus-w": 0.497,
-      "fungus-wsw": 0.54,
-      "ugger-w": 0.0,
-      "ugger-wnw": 0.0
-     },
-     "seen_m": {
-      "buff-fungus-sw": 51.1,
-      "buff-ugger-w": 0.0,
-      "fungus-w": 30.9,
-      "fungus-wsw": 34.9,
-      "ugger-w": 0.0,
-      "ugger-wnw": 0.0
-     },
+     "nearest_game_spot": "SpiritTopMid",
+     "nearest_game_spot_m": 42.4,
+     "off_lane_m": 29.1,
      "buffs_seen": []
     }
    ],
    "ways": {
     "buff-fungus-sw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 140.8,
       "seen_m": [
        0.0,
-       51.08
+       17.51
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 140.8,
+      "via": 0,
+      "metres": 191.98,
       "seen_m": [
        0.0,
-       51.08
+       31.38
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 164.98,
+      "via": 1,
+      "metres": 207.89,
       "seen_m": [
        0.0,
-       0.0
+       31.38
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 164.98,
+      "via": 2,
+      "metres": 213.05,
       "seen_m": [
        0.0,
-       0.0
+       23.26
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 219.43,
+      "seen_m": [
+       0.0,
+       17.51
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 212.32,
+      "seen_m": [
+       0.0,
+       17.51
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 211.57,
+      "seen_m": [
+       0.0,
+       19.15
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 187.21,
+      "seen_m": [
+       0.0,
+       19.15
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 187.39,
+      "seen_m": [
+       12.41,
+       5.16
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 185.33,
+      "seen_m": [
+       13.44,
+       5.16
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 173.08,
+      "seen_m": [
+       13.44,
+       5.16
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 155.31,
+      "seen_m": [
+       13.44,
+       5.16
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 145.64,
+      "seen_m": [
+       0.0,
+       21.39
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 145.64,
+      "seen_m": [
+       0.0,
+       19.81
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 165.25,
+      "seen_m": [
+       0.0,
+       31.76
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 178.59,
+      "seen_m": [
+       0.0,
+       26.63
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 181.61,
+      "seen_m": [
+       0.0,
+       31.38
       ]
      }
     ],
     "buff-ugger-w": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 103.18,
       "seen_m": [
-       50.96,
+       27.0,
        0.0
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": null,
-      "seen_m": null
-     },
-     {
-      "avoid": [
-       1
-      ],
-      "metres": 103.18,
+      "via": 0,
+      "metres": 175.9,
       "seen_m": [
-       50.96,
+       27.0,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": null,
-      "seen_m": null
+      "via": 1,
+      "metres": 181.8,
+      "seen_m": [
+       27.61,
+       0.0
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 175.42,
+      "seen_m": [
+       29.29,
+       0.0
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 170.26,
+      "seen_m": [
+       29.29,
+       0.0
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 153.75,
+      "seen_m": [
+       29.6,
+       0.0
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 150.58,
+      "seen_m": [
+       29.6,
+       0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 120.18,
+      "seen_m": [
+       29.6,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 109.22,
+      "seen_m": [
+       30.2,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 103.18,
+      "seen_m": [
+       29.6,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 108.01,
+      "seen_m": [
+       31.61,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 118.97,
+      "seen_m": [
+       45.33,
+       0.0
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 136.31,
+      "seen_m": [
+       43.26,
+       7.65
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 151.94,
+      "seen_m": [
+       42.23,
+       6.62
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 173.58,
+      "seen_m": [
+       42.23,
+       8.68
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 184.8,
+      "seen_m": [
+       29.67,
+       7.35
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 184.72,
+      "seen_m": [
+       27.0,
+       0.0
+      ]
      }
     ],
     "fungus-w": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 70.27,
       "seen_m": [
        0.0,
-       30.88
+       10.22
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 70.27,
+      "via": 0,
+      "metres": 119.02,
       "seen_m": [
        0.0,
-       30.88
+       14.88
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": null,
-      "seen_m": null
+      "via": 1,
+      "metres": 134.93,
+      "seen_m": [
+       0.0,
+       14.88
+      ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": null,
-      "seen_m": null
+      "via": 2,
+      "metres": 140.09,
+      "seen_m": [
+       0.0,
+       14.88
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 148.89,
+      "seen_m": [
+       0.0,
+       10.22
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 141.78,
+      "seen_m": [
+       0.0,
+       10.22
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 142.24,
+      "seen_m": [
+       0.0,
+       10.22
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 117.89,
+      "seen_m": [
+       0.0,
+       10.22
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 118.06,
+      "seen_m": [
+       0.0,
+       10.22
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 116.0,
+      "seen_m": [
+       1.03,
+       10.22
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 103.75,
+      "seen_m": [
+       2.06,
+       17.67
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 87.69,
+      "seen_m": [
+       13.42,
+       27.08
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 76.31,
+      "seen_m": [
+       0.0,
+       16.64
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 72.68,
+      "seen_m": [
+       0.0,
+       11.43
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 92.29,
+      "seen_m": [
+       0.0,
+       23.38
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 107.14,
+      "seen_m": [
+       0.0,
+       37.35
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 111.65,
+      "seen_m": [
+       0.0,
+       24.42
+      ]
      }
     ],
     "fungus-wsw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 127.67,
       "seen_m": [
        0.0,
-       34.9
+       18.24
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 127.67,
+      "via": 0,
+      "metres": 178.84,
       "seen_m": [
        0.0,
-       34.9
+       24.08
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 143.39,
+      "via": 1,
+      "metres": 194.75,
       "seen_m": [
        0.0,
+       24.08
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 199.91,
+      "seen_m": [
+       0.0,
+       24.29
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 206.29,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 199.18,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 197.83,
+      "seen_m": [
+       0.0,
+       18.24
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 173.47,
+      "seen_m": [
+       1.03,
+       23.15
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 171.23,
+      "seen_m": [
+       22.07,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 143.39,
+      "via": 8,
+      "metres": 164.33,
+      "seen_m": [
+       40.44,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 154.5,
+      "seen_m": [
+       27.78,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 141.57,
+      "seen_m": [
+       13.44,
+       5.16
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 131.9,
       "seen_m": [
        0.0,
-       0.0
+       21.82
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 132.5,
+      "seen_m": [
+       0.0,
+       20.84
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 152.11,
+      "seen_m": [
+       0.0,
+       32.8
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 165.46,
+      "seen_m": [
+       0.0,
+       24.26
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 168.48,
+      "seen_m": [
+       0.0,
+       24.08
       ]
      }
     ],
     "ugger-w": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 132.75,
       "seen_m": [
-       0.0,
+       23.26,
        0.0
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 132.75,
+      "via": 0,
+      "metres": 205.48,
       "seen_m": [
-       0.0,
+       23.26,
        0.0
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 132.75,
+      "via": 1,
+      "metres": 211.38,
       "seen_m": [
-       0.0,
+       23.26,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 132.75,
+      "via": 2,
+      "metres": 204.99,
+      "seen_m": [
+       23.26,
+       0.0
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 207.53,
+      "seen_m": [
+       26.48,
+       0.0
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 197.85,
+      "seen_m": [
+       23.33,
+       0.0
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 194.69,
+      "seen_m": [
+       23.33,
+       0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 164.29,
+      "seen_m": [
+       23.33,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 153.33,
+      "seen_m": [
+       23.94,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 147.28,
+      "seen_m": [
+       23.33,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 140.02,
+      "seen_m": [
+       28.97,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 133.18,
+      "seen_m": [
+       22.53,
+       0.0
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 144.72,
+      "seen_m": [
+       19.51,
+       9.49
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 158.53,
       "seen_m": [
        0.0,
-       0.0
+       23.38
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 181.99,
+      "seen_m": [
+       19.51,
+       16.36
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 196.84,
+      "seen_m": [
+       22.9,
+       15.98
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 201.35,
+      "seen_m": [
+       22.9,
+       5.11
       ]
      }
     ],
     "ugger-wnw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 159.88,
       "seen_m": [
-       56.78,
+       24.81,
        0.0
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 172.58,
+      "via": 0,
+      "metres": 232.61,
+      "seen_m": [
+       24.81,
+       0.0
+      ]
+     },
+     {
+      "via": 1,
+      "metres": 238.51,
+      "seen_m": [
+       24.81,
+       0.0
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 232.12,
+      "seen_m": [
+       24.81,
+       0.0
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 226.96,
       "seen_m": [
        0.0,
        0.0
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 159.88,
+      "via": 4,
+      "metres": 208.64,
       "seen_m": [
-       56.78,
+       0.0,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 172.58,
+      "via": 5,
+      "metres": 201.8,
       "seen_m": [
        0.0,
+       0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 176.88,
+      "seen_m": [
+       25.72,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 165.93,
+      "seen_m": [
+       26.32,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 159.88,
+      "seen_m": [
+       25.72,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 164.72,
+      "seen_m": [
+       31.61,
+       0.0
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 175.67,
+      "seen_m": [
+       45.33,
+       0.0
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 193.01,
+      "seen_m": [
+       32.64,
+       2.06
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 208.64,
+      "seen_m": [
+       27.0,
+       1.03
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 230.28,
+      "seen_m": [
+       27.0,
+       3.1
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 241.5,
+      "seen_m": [
+       27.0,
+       7.35
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 241.42,
+      "seen_m": [
+       24.81,
        0.0
       ]
      }
     ]
    },
-   "n_candidates": 2347,
+   "entries": [
+    [
+     313,
+     267
+    ],
+    [
+     310,
+     248
+    ],
+    [
+     299,
+     232
+    ],
+    [
+     283,
+     221
+    ],
+    [
+     264,
+     218
+    ],
+    [
+     248,
+     221
+    ],
+    [
+     240,
+     241
+    ],
+    [
+     223,
+     257
+    ],
+    [
+     215,
+     267
+    ],
+    [
+     219,
+     286
+    ],
+    [
+     230,
+     302
+    ],
+    [
+     246,
+     313
+    ],
+    [
+     264,
+     316
+    ],
+    [
+     283,
+     313
+    ],
+    [
+     299,
+     302
+    ],
+    [
+     310,
+     286
+    ]
+   ],
+   "n_candidates": 1686,
+   "score": 0.284,
    "buffs": [
     "buff-fish-s",
     "buff-fungus-sw",
@@ -1515,235 +4193,657 @@
    "wards": [
     {
      "px": [
-      384,
-      495
+      396,
+      489
      ],
      "xy": [
-      17.51,
-      -98.49
+      26.27,
+      -94.11
      ],
      "game_spot": null,
      "nearest_game_spot": "MortalBotTower",
-     "nearest_game_spot_m": 14.6,
-     "off_lane_m": 20.0,
-     "paths_seen": [
-      "fish-s",
-      "fungus-ssw"
-     ],
-     "notice": {
-      "buff-fish-s": 0.0,
-      "fish-s": 0.633,
-      "fish-se": 0.0,
-      "fungus-ssw": 0.659
-     },
-     "seen_m": {
-      "buff-fish-s": 0.0,
-      "fish-s": 45.1,
-      "fish-se": 0.0,
-      "fungus-ssw": 48.4
-     },
+     "nearest_game_spot_m": 19.0,
+     "off_lane_m": 15.9,
      "buffs_seen": []
     },
     {
      "px": [
-      441,
+      438,
       501
      ],
      "xy": [
-      59.11,
+      56.92,
       -102.87
      ],
      "game_spot": null,
      "nearest_game_spot": "MortalBotTower",
-     "nearest_game_spot_m": 52.9,
-     "off_lane_m": 15.2,
-     "paths_seen": [
-      "buff-fish-s",
-      "fish-s",
-      "fish-se"
-     ],
-     "notice": {
-      "buff-fish-s": 0.412,
-      "fish-s": 0.396,
-      "fish-se": 0.395,
-      "fungus-ssw": 0.0
-     },
-     "seen_m": {
-      "buff-fish-s": 23.9,
-      "fish-s": 22.7,
-      "fish-se": 22.6,
-      "fungus-ssw": 0.0
-     },
+     "nearest_game_spot_m": 50.8,
+     "off_lane_m": 13.5,
      "buffs_seen": []
     }
    ],
    "ways": {
     "buff-fish-s": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 127.6,
       "seen_m": [
        0.0,
-       23.88
+       23.15
       ]
      },
      {
-      "avoid": [
-       0
-      ],
+      "via": 0,
+      "metres": 170.31,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 1,
+      "metres": 185.79,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 191.99,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 197.16,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 205.42,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 218.76,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 216.98,
+      "seen_m": [
+       0.0,
+       27.69
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 200.27,
+      "seen_m": [
+       0.0,
+       27.69
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 180.16,
+      "seen_m": [
+       1.03,
+       27.69
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 167.38,
+      "seen_m": [
+       6.19,
+       33.76
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 151.33,
+      "seen_m": [
+       15.48,
+       45.66
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 139.09,
+      "seen_m": [
+       0.0,
+       30.96
+      ]
+     },
+     {
+      "via": 12,
       "metres": 127.6,
       "seen_m": [
        0.0,
-       23.88
+       24.36
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 172.23,
-      "seen_m": [
-       52.85,
-       0.0
-      ]
-     },
-     {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 196.04,
+      "via": 13,
+      "metres": 128.81,
       "seen_m": [
        0.0,
-       0.0
+       21.89
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 136.49,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 158.81,
+      "seen_m": [
+       0.0,
+       21.89
       ]
      }
     ],
     "fish-s": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 126.86,
       "seen_m": [
-       45.11,
-       22.71
+       39.22,
+       24.77
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 135.84,
+      "via": 0,
+      "metres": 194.53,
       "seen_m": [
-       0.0,
-       21.19
+       38.19,
+       25.8
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 135.84,
+      "via": 1,
+      "metres": 200.18,
       "seen_m": [
-       52.63,
+       38.19,
+       25.8
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 199.1,
+      "seen_m": [
+       39.22,
+       24.77
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 204.28,
+      "seen_m": [
+       39.22,
+       24.77
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 206.38,
+      "seen_m": [
+       40.25,
+       20.64
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 202.68,
+      "seen_m": [
+       40.25,
+       20.64
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 195.07,
+      "seen_m": [
+       41.28,
+       19.61
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 171.72,
+      "seen_m": [
+       50.04,
+       10.14
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 149.8,
+      "seen_m": [
+       57.03,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 215.15,
+      "via": 9,
+      "metres": 138.4,
       "seen_m": [
-       0.0,
-       0.0
+       48.15,
+       10.14
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 126.86,
+      "seen_m": [
+       40.25,
+       21.67
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 134.13,
+      "seen_m": [
+       33.45,
+       30.36
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 143.96,
+      "seen_m": [
+       24.77,
+       37.6
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 157.73,
+      "seen_m": [
+       33.45,
+       32.97
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 162.42,
+      "seen_m": [
+       38.19,
+       25.8
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 184.31,
+      "seen_m": [
+       38.19,
+       25.8
       ]
      }
     ],
     "fish-se": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 77.87,
       "seen_m": [
        0.0,
-       22.62
+       21.89
       ]
      },
      {
-      "avoid": [
-       0
-      ],
+      "via": 0,
+      "metres": 120.58,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 1,
+      "metres": 136.06,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 142.25,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 147.42,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 155.68,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 169.02,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 167.24,
+      "seen_m": [
+       0.0,
+       21.89
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 150.54,
+      "seen_m": [
+       0.0,
+       22.98
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 130.43,
+      "seen_m": [
+       1.03,
+       24.67
+      ]
+     },
+     {
+      "via": 9,
+      "metres": 117.64,
+      "seen_m": [
+       6.19,
+       33.76
+      ]
+     },
+     {
+      "via": 10,
+      "metres": 101.59,
+      "seen_m": [
+       15.48,
+       45.66
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 89.35,
+      "seen_m": [
+       0.0,
+       30.96
+      ]
+     },
+     {
+      "via": 12,
       "metres": 77.87,
       "seen_m": [
        0.0,
-       22.62
+       24.36
       ]
      },
      {
-      "avoid": [
-       1
-      ],
-      "metres": 146.3,
+      "via": 13,
+      "metres": 79.07,
       "seen_m": [
        0.0,
-       0.0
+       21.89
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 146.3,
+      "via": 14,
+      "metres": 86.76,
       "seen_m": [
        0.0,
-       0.0
+       21.89
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 109.08,
+      "seen_m": [
+       0.0,
+       21.89
       ]
      }
     ],
     "fungus-ssw": [
      {
-      "avoid": [],
+      "via": null,
       "metres": 132.4,
       "seen_m": [
-       48.37,
+       42.11,
        0.0
       ]
      },
      {
-      "avoid": [
-       0
-      ],
-      "metres": 174.71,
+      "via": 0,
+      "metres": 203.92,
       "seen_m": [
-       0.0,
+       42.11,
        0.0
       ]
      },
      {
-      "avoid": [
-       1
-      ],
+      "via": 1,
+      "metres": 209.57,
+      "seen_m": [
+       42.11,
+       0.0
+      ]
+     },
+     {
+      "via": 2,
+      "metres": 204.64,
+      "seen_m": [
+       42.11,
+       0.0
+      ]
+     },
+     {
+      "via": 3,
+      "metres": 202.55,
+      "seen_m": [
+       42.11,
+       0.0
+      ]
+     },
+     {
+      "via": 4,
+      "metres": 194.4,
+      "seen_m": [
+       46.49,
+       0.0
+      ]
+     },
+     {
+      "via": 5,
+      "metres": 190.7,
+      "seen_m": [
+       46.49,
+       0.0
+      ]
+     },
+     {
+      "via": 6,
+      "metres": 183.09,
+      "seen_m": [
+       46.49,
+       0.0
+      ]
+     },
+     {
+      "via": 7,
+      "metres": 159.73,
+      "seen_m": [
+       46.49,
+       0.0
+      ]
+     },
+     {
+      "via": 8,
+      "metres": 137.81,
+      "seen_m": [
+       46.49,
+       0.0
+      ]
+     },
+     {
+      "via": 9,
       "metres": 132.4,
       "seen_m": [
-       48.37,
+       41.27,
        0.0
       ]
      },
      {
-      "avoid": [
-       0,
-       1
-      ],
-      "metres": 174.71,
+      "via": 10,
+      "metres": 136.03,
       "seen_m": [
-       0.0,
+       47.06,
+       13.49
+      ]
+     },
+     {
+      "via": 11,
+      "metres": 153.19,
+      "seen_m": [
+       58.23,
+       25.47
+      ]
+     },
+     {
+      "via": 12,
+      "metres": 165.44,
+      "seen_m": [
+       61.63,
+       34.23
+      ]
+     },
+     {
+      "via": 13,
+      "metres": 176.79,
+      "seen_m": [
+       58.23,
+       24.44
+      ]
+     },
+     {
+      "via": 14,
+      "metres": 171.81,
+      "seen_m": [
+       41.47,
+       7.9
+      ]
+     },
+     {
+      "via": 15,
+      "metres": 193.7,
+      "seen_m": [
+       41.63,
        0.0
       ]
      }
     ]
    },
-   "n_candidates": 2392,
+   "entries": [
+    [
+     503,
+     452
+    ],
+    [
+     499,
+     433
+    ],
+    [
+     489,
+     417
+    ],
+    [
+     471,
+     406
+    ],
+    [
+     454,
+     402
+    ],
+    [
+     435,
+     406
+    ],
+    [
+     419,
+     417
+    ],
+    [
+     408,
+     433
+    ],
+    [
+     405,
+     453
+    ],
+    [
+     408,
+     471
+    ],
+    [
+     419,
+     487
+    ],
+    [
+     435,
+     497
+    ],
+    [
+     454,
+     501
+    ],
+    [
+     469,
+     497
+    ],
+    [
+     481,
+     478
+    ],
+    [
+     496,
+     464
+    ]
+   ],
+   "n_candidates": 1758,
+   "score": 0.5223,
    "buffs": [
     "buff-fish-s",
     "buff-fungus-sw",
