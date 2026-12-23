@@ -16,6 +16,7 @@ Branch `dev/sim2-c`.
   - **Fewer steals** (his far camps taken sooner, or seen less): −136 to +203.
   - "Back earlier" is **not** a cause by itself: the first back is at 5:34 on average, the fixed route's at 5:40.
 - **Ganks pay much more than before the review**: 22 of 36 cells gank before the back (8 did before). The reason: a gank's Health was counted twice (fix 5). Now the engine pays for the Health he loses (his next camps, an earlier back), and the gank's price doesn't charge it again.
+  - **But the engine pays only part of it**: in the top 3 cells ~200-340 Vim of gank Health is paid nowhere (he clears on at low Health for free). Not fixed yet; see "The top 3 cells".
 - **Ties**: in **12 of 36 cells** the runner-up policy is within 25 Vim. Most are the same plan in a different order; three are a different plan (section 4).
 - **The Parasite**: with a 5-point safety margin (he must keep 30% Health), Petrus (36%) and Freia (31.5%) still take it. Without the Parasite branch their gain drops by 9 to 273 Vim. Both readings are in section 5.
 - **The two open questions**: our laners' join rate hardly moves the best policy (same, or a tie, in 8 of 12 cells). **A 3:00 human first ward changes it in 9 of 12 cells** (beyond a tie): an early gank before the ward pays +37 to +316.
@@ -56,6 +57,31 @@ Branch `dev/sim2-c`.
   - **Salous**: his route start + skipping ahead and the end gank from ugger-wnw (+420), +203 of fewer steals (guessed rates).
   - **Basko passive, Viridian aggressive**: the ganks, net of the farm they cost: +551 and +733.
   - Viridian aggressive backs only at 7:39 (after three ganks): its gain is +1,033 at 7:30 but +700 at 8:30, the cell most tied to the end time.
+
+### The top 3 cells, and where a gank's Health cost lands
+| | Freia passive / human2014 | Freia aggressive / human2014 | Salous aggressive / human2014 |
+|---|---|---|---|
+| EV gain (normal branch) | **+1,078** (+1,078) | **+945** (+968) | **+932** (+785) |
+| lane trip | +208 | +227 | +28 |
+| the Parasite | 0 | 0 | 0 |
+| route + skip (farm) | −491 | −303 | −9 |
+| ganks | +1,326 (top L3 3:02, top L4 4:06) | +955 (top L4 3:25, 9% called off) | +581 (top L3 3:28) |
+| steals | +35 | +90 | +185 |
+| memo: what the pro-rating changed | −9 | −20 | −16 |
+| memo: gain at 7:30 / 8:30 | +928 / +1,024 | +856 / +951 | +749 / +872 |
+| **of the ganks: the Health-twice fix** (v3_hp no longer charged) | +476 | +578 | +340 |
+| … what the engine charges back for that Health | −260 (inside "farm") | −374 (inside "farm") | **0** |
+| … **Health cost that lands nowhere** | **~216** | **~204** | **~340** |
+- Rows 2-6 add up to the normal-branch gain. .scratch/dawngate-e2b-fix/top3.py.
+- "What the engine charges back": the same policy replayed with the ganks' Health loss **not** applied; the difference is what the lower Health cost him in the engine (slower or fewer camps, an earlier back).
+- **The check found a partial artefact.** The engine only charges for low Health when a camp would kill him. Otherwise he just clears on at low Health, free:
+  - Freia passive clears ugger-w at **6% Health** (5:41) after her two ganks.
+  - Salous aggressive loses 30% Health in his gank and his path doesn't change at all: same camps, same back at 5:35 (at 23%). The engine charges 0.
+- So about 200-340 Vim of each top cell is Health he loses in a gank and pays for nowhere: not in the score (fix 5), not in the engine.
+- **What drives the +1,078**: Freia's two early top ganks vs passive laners (+1,326 of gank value, −491 of farm). About 216 of it is that unpaid Health, so ~+860 is model-real.
+- **Not fixed yet** (it changes the headline; the main chat decides). My pick for the next step:
+  - charge each mid-clear gank's Health once, at the larger of the two prices: max(v3_hp, the engine's own charge for it). The engine charge needs one extra replay per gank path (no Health loss), so ~1.3× the run time.
+  - Other options: put v3_hp back and stop taking the Health off the engine (cheap, but then camps never kill him after a gank); or a price for every second spent below ~30% Health (a new guess).
 
 ## 1. The model (tools/first_clear_tree.py)
 ### A node
@@ -303,7 +329,7 @@ Branch `dev/sim2-c`.
 - **For Muzzy's answers this means**: the join rate matters little for the first clear. **When human laners place their first ward matters a lot**: a late first ward opens early ganks for five of the six.
 
 ## UNSURE
-- **The Health fix (5) is the biggest mover** (+269 mean, −101 to +1,289 per cell). It rests on the engine paying for lost Health well enough: slower next camps, an earlier back, a camp that would kill him becoming a back. It doesn't charge lane pressure or the risk of a later fight at low Health.
+- **The Health fix (5) is the biggest mover** (+269 mean, −101 to +1,289 per cell). It rests on the engine paying for lost Health well enough: slower next camps, an earlier back, a camp that would kill him becoming a back. It doesn't charge lane pressure or the risk of a later fight at low Health. **Checked on the top 3 cells: the engine charges back 0-374 of the 340-578 Vim of Health their ganks cost, so ~200-340 Vim per top cell is unpaid** (section "The top 3 cells").
 - **The team's Parasite Vim** (4/5 shares counted, knob team_parasite_vim): the single biggest lever for Petrus. No contest by the enemy is modelled at the pit, and no teammate time.
 - **The Parasite at 5:00 (level 1)**: Freia and Petrus are safe only arriving at 5:00. A minute later it is level 3 and Petrus dies (step d). Is a solo take at 5:00 what 2014 players did? Ask Muzzy (section 5 shows both answers).
 - **The 30% Parasite line** (margin 0.05): a judgement from one item swap's effect, not a measured fight spread.
