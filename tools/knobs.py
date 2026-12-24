@@ -103,6 +103,10 @@ KNOBS = {
     # (late_game.enemy_items). 1.0 = spends like the average legendary.
     "enemy_item_armor_mult": 1.0,
     "enemy_item_mr_mult": 1.0,
+    # Step (h) matchup builds: KNOBS["matchup"] (NOT set here on purpose: an
+    # unset knob keeps every cache key and every result as before) = the
+    # enemy team archetype the duel judge fights (search2.matchup_duel), made
+    # by tools/matchup_builds.py from data/matchup.json. Unset = the average enemy.
     # GAME FILES (Artificer ability wind-ups): how long each Petrus cast locks
     # him (Q 0.2, W 0.4 jump, R 0.15); E has none listed, so the default.
     "petrus_cast_time_s": {"Q": 0.2, "W": 0.4, "E": 0.25, "R": 0.15},

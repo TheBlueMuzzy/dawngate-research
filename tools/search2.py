@@ -357,7 +357,11 @@ def _raw_one(setup, ctx, checks, need):
     """Raw judge numbers for one setup at one moment, one way of playing."""
     out = {}
     if "duel" in need:
-        out["duel"] = float(np.mean([lg.duel(setup, c, KNOBS["dt"])["margin"] for c in checks]))
+        mu = KNOBS.get("matchup")
+        if mu:      # step (h): the duel vs the archetype's real enemy kits (None = the average enemy, as before)
+            out["duel"] = matchup_duel(setup, ctx, mu)
+        else:
+            out["duel"] = float(np.mean([lg.duel(setup, c, KNOBS["dt"])["margin"] for c in checks]))
     if "kill" in need:
         out["ttk"] = lg.run_duel(setup, checks[0], "opener" if ctx["level"] >= 6 else None)["ttk"]
     if "gank" in need:
@@ -371,6 +375,47 @@ def _raw_one(setup, ctx, checks, need):
     return out
 
 
+def _flat_line(pts, x):
+    """Straight line through pts [[x, y], ...], held flat before the first and
+    after the last (search2.interp runs on past the last point)."""
+    xs, ys = zip(*pts)
+    return float(np.interp(x, xs, ys))
+
+
+def reaction_mults(mu, kit, t):
+    """Step (h): (Armor multiplier, MR multiplier) on this enemy kit's item
+    resists at game time t: 1 + (its peak - 1) x the ramp at t (data/matchup.json
+    reaction: x1 until 9:00, its full peak by 25:00). mu["peaks"][kit] = its
+    (Armor, MR) peak, set by role and by our jungler's damage type."""
+    r = _flat_line(mu["ramp"], t)
+    pa, pm = mu["peaks"][kit]
+    return 1.0 + (pa - 1.0) * r, 1.0 + (pm - 1.0) * r
+
+
+def matchup_duel(setup, ctx, mu):
+    """Step (h): the duel judge against an enemy team archetype (knob
+    "matchup", made by tools/matchup_builds.py). The weighted mean of his
+    margin vs each of the archetype's kits (late_game.duel with enemy=kit).
+    Each kit has the vim of the moment (ctx enemy_vim) times the grid's
+    enemy strength (enemy_f), its item Armor / MR react by reaction_mults,
+    and every hit it lands is x its calibrated damage multiplier
+    (mu["calib"][kit], a line over game time: what makes a plain-stat
+    shaper end that duel even, the same calibration as the average enemy's
+    dmg_mult). Knobs are put back after."""
+    t, f = ctx["t"], ctx.get("enemy_f", 1.0)
+    old = (KNOBS["enemy_item_armor_mult"], KNOBS["enemy_item_mr_mult"])
+    tot = 0.0
+    try:
+        for kit, w in mu["kits"]:
+            KNOBS["enemy_item_armor_mult"], KNOBS["enemy_item_mr_mult"] = reaction_mults(mu, kit, t)
+            c = {"level": ctx["level"], "game_time_s": t, "creature_kills": ctx["kills"],
+                 "enemy_vim": ctx["enemy_vim"] * f, "kit_dmg_mult": _flat_line(mu["calib"][kit], t)}
+            tot += w * lg.duel(setup, c, KNOBS["dt"], enemy=kit)["margin"]
+    finally:
+        KNOBS["enemy_item_armor_mult"], KNOBS["enemy_item_mr_mult"] = old
+    return float(tot)
+
+
 def _ref(ref_setup, ctx, need):
     """The yardstick at one moment (cached per worker): calibrated duels
     (ref_setup ends the duel even vs an enemy of ctx['enemy_vim'] at enemy_f 1;
@@ -380,7 +425,8 @@ def _ref(ref_setup, ctx, need):
            ctx.get("enemy_f", 1.0), KNOBS.get("enemy_magic_share"), KNOBS["dt"], tuple(sorted(need)),
            KNOBS.get("haste_model"), KNOBS.get("haste_cut_cap"), KNOBS.get("attack_speed_sum"), KNOBS.get("rage_pierce_creatures"),
            KNOBS.get("petrus_weave"), tuple(KNOBS.get("weave_modes") or ()),
-           tuple(sorted((ref_setup.get("page") or {}).items())))
+           tuple(sorted((ref_setup.get("page") or {}).items())),
+           KNOBS.get("enemy_item_armor_mult"), KNOBS.get("enemy_item_mr_mult"), (KNOBS.get("matchup") or {}).get("id"))
     if key in _REF:
         return _REF[key]
     base = {"level": ctx["level"], "game_time_s": ctx["t"], "creature_kills": ctx["kills"],

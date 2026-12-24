@@ -236,6 +236,7 @@ class Fight:
         self.mr_shred = (0.0, -1.0)       # points, until
         self.run = 0.0            # how far the target has run (gank)
         self.cc_log = []          # (t, kind, seconds)
+        self.dmg_mult = 1.0       # step (h) duel calibration: every hit on him x this (1.0 = the kit as it is)
 
     @property
     def t(self):
@@ -268,6 +269,8 @@ class Fight:
     # damage to the jungler
     def magic(self, raw):
         if raw > 0:
+            if self.dmg_mult != 1.0:
+                raw *= self.dmg_mult
             self.eng.take_magic(raw, self.jungler_stats())
 
     def phys(self, raw, src=None):
@@ -278,6 +281,8 @@ class Fight:
         passes itself)."""
         if raw <= 0:
             return
+        if self.dmg_mult != 1.0:
+            raw *= self.dmg_mult
         src = self.tgt if src is None else src
         st = self.jungler_stats()
         dmg = raw * 100.0 / (100.0 + max(0.0, st.armor))
@@ -290,6 +295,14 @@ class Fight:
     def basic(self, enemy):
         """A basic attack: the engine's own enemy-hit path (Armor, Toughness,
         basic-damage cuts, Lockdown stacks)."""
+        if self.dmg_mult != 1.0:          # step (h): the basic's damage x dmg_mult (put back after)
+            a, p = enemy.attack, enemy.power
+            enemy.attack, enemy.power = a * self.dmg_mult, p * self.dmg_mult
+            try:
+                self.eng.take_hit(enemy, self.jungler_stats())
+            finally:
+                enemy.attack, enemy.power = a, p
+            return
         self.eng.take_hit(enemy, self.jungler_stats())
 
     # crowd control on the jungler
@@ -1513,6 +1526,8 @@ def run_kit_duel(setup, check, r_policy=None, enemy_name="Vex"):
     start = eng.t
     tgt.next_swing = start
     f = Fight(eng, tgt, "duel")
+    if check.get("kit_dmg_mult") is not None:      # step (h): the even-duel calibration (search2.matchup_duel)
+        f.dmg_mult = float(check["kit_dmg_mult"])
     dt = KNOBS["dt"]
     while tgt.hp > 0 and eng.hp > 0 and eng.t < start + KNOBS["duel_max_s"]:
         eng.step(dt, r_policy=r_policy)

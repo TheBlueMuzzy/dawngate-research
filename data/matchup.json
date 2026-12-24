@@ -1,0 +1,50 @@
+{
+ "_about": "Sim 2.0 step (h) matchup builds: the enemy team archetypes, how the enemy's resist items react, and the two goal weightings. Read by tools/matchup_builds.py (the runs) and tools/coach_lookup.py (classify a real team). Every value has a why. notes/sim2/STEP_H.md.",
+ "comps": {"pool": "both", "n": 40, "seed": 1,
+           "why": "the step (e1b) sampler's default 40 comps (20 bot teams + 20 human 2014 teams), the same teams the gank table uses"},
+ "dealer_rules": {
+  "physical": "in the threat table's 'physical' group (70%+ of what its kit dealt our junglers was physical); a shaper with no kit profile (the enemy junglers Voluc, Salous, Kahgen) counts when data/enemy_pools.json gives it 70%+ physical",
+  "magic": "its kit dealt our junglers 60%+ magic (measured, results/coach_threat.json profiles); with no profile, data/enemy_pools.json 40% physical or less. 60%, not the group's 70%: only 3 kits reach 70% magic and a team holds at most one of them",
+  "burst": "in the threat table's 'burst' group (the third of the kits that land the most of their damage in the first 3 s)",
+  "cc": "in the threat table's 'cc_heavy' group (1.5 s or more of hard crowd control per fight)",
+  "tank": "a tank or bruiser by its slot in data/enemy_pools.json (Desecrator, Raina, Renzo, Cerulean)"
+ },
+ "archetypes": [
+  {"name": "physical_heavy", "rule": {"dealer": "physical", "min": 4},
+   "plain": "4 or more of the 5 deal mostly physical damage",
+   "why": "the lead's rule as given. Only bot teams reach it (two carries + Freia + a physical tactician); a human 2014 team has at most 3"},
+  {"name": "magic_heavy", "rule": {"dealer": "magic", "min": 3},
+   "plain": "3 or more of the 5 deal mostly magic damage",
+   "why": "WIDENED from 4+: no team either pool can field has 4 magic dealers (a human team is 1 mage + 1 ranged support + maybe Desecrator; a bot team at most 2)"},
+  {"name": "burst_heavy", "rule": {"dealer": "burst", "min": 3},
+   "plain": "3 or more of the 5 are burst kits",
+   "why": "a team with most of its kits front-loading damage; 3 of 5 = a majority of the 5 (the enemy jungler has no kit profile when it is Voluc / Salous / Kahgen, so it never counts)"},
+  {"name": "cc_heavy", "rule": {"dealer": "cc", "min": 3},
+   "plain": "3 or more of the 5 are heavy crowd control kits",
+   "why": "a majority of the 5, as burst"},
+  {"name": "tanky", "rule": {"dealer": "tank", "min": 2},
+   "plain": "2 or more tanks / bruisers (and every enemy stacks its resists harder, see 'reaction')",
+   "why": "a human 2014 team always has exactly one tank, so 2+ is what makes a team tankier than usual; only bot teams (two tacticians) reach it"},
+  {"name": "balanced", "rule": null,
+   "plain": "none of the above",
+   "why": "the rest: mixed damage, no majority threat"}
+ ],
+ "primary_order": ["tanky", "magic_heavy", "cc_heavy", "burst_heavy", "physical_heavy", "balanced"],
+ "primary_why": "a team can fit several archetypes (most bot teams are physical-heavy AND tanky or cc-heavy). Its primary one (what coach_lookup.matchup looks up) is the first it fits in this order: the archetypes that change items the most come first (resist stacking changes pierce items; magic changes Faith / MR items; crowd control and burst change defence items); physical-heavy is the default damage type of the game already",
+ "duel_kits": {"top_n": 8,
+               "why": "the duel enemy of an archetype = the kits that appear in its comps, weighted by how often they appear (all 5 slots; the enemy junglers Voluc, Salous, Kahgen have no kit and are left out). The 8 most frequent are kept (each kit duel costs a full fight in every one of the search's ~1M sims); the share of appearances they cover is in results/matchup_builds.json"},
+ "reaction": {
+  "ramp": [[540, 0.0], [1500, 1.0]],
+  "ramp_why": "Muzzy: players buy Armor heavier when a physical shaper is 'popping off' (MR the same vs magic). Nobody reacts before the first items are in (9:00); by 25:00 the reaction is complete. Straight line between, flat after",
+  "role_peak": {"tank": 1.6, "jungle": 1.4, "carry": 1.3, "mage": 1.2, "rsupport": 1.2, "bruiser": 1.6},
+  "role_why": "the multiplier on the enemy's item Armor (vs our physical damage) or MR (vs our magic damage) reached at 25:00, by role, inside the role (Muzzy): a tank buys Health + resists (most), a bruiser the same; the jungler (Freia, a duelist) a fair amount; an ADC buys Armor that also has Power (some); a mage / ranged support stays on its damage / utility items (least)",
+  "tanky_peak": 2.0,
+  "tanky_why": "the lead's call: against the tanky archetype every enemy reaches x2 by 25:00 (the team that 'stacks Armor/MR')",
+  "type_share": [0.3, 0.7],
+  "type_why": "how much of our jungler's damage must be physical (magic) for the enemy to react with Armor (MR): 0 at a 30% share, full at 70%, straight line between. Basko 83% physical -> full Armor reaction; Desecrator 75% magic -> full MR reaction, none on Armor",
+  "budget": "calibrated: each kit's damage is scaled so that a shaper with plain stats ends the duel even WITH the reaction on (step g's average enemy is calibrated the same way), so the extra Armor is paid for: the reacting enemy is not stronger overall, it hits softer and takes longer to kill, which is what makes pierce worth more"
+ },
+ "weights": {"default": {"duel": 1.0, "gank": 1.0, "reach": 0.25},
+             "duel_heavy": {"duel": 1.5, "gank": 1.0, "reach": 0.25},
+             "why": "the basic goals' weights (default, not changed) and the lead's duel-heavy look (Muzzy: junglers duel more than most: counter-jungling, the other jungler, a laner rotating in)"}
+}

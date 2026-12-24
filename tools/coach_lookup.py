@@ -32,7 +32,7 @@ def load_all(paths=PATHS):
 def _t(tables):
     if tables is not None:
         return tables
-    if not _CACHE:
+    if "worth" not in _CACHE:          # (step h's tables share the cache: they're loaded one by one)
         _CACHE.update(load_all())
     return _CACHE
 
@@ -192,3 +192,82 @@ def swaps_at(shaper, slot=None, beats_tie_only=False, start="basic_build", table
         raise ValueError(f"start {start!r}: basic_build or search_pick")
     ws = _t(tables)["builds"]["goals"][f"{shaper}_basic"][f"winning_swaps_from_{start}"]
     return [w for w in ws if (slot is None or w["slot"] == slot) and (w["beats_tie"] or not beats_tie_only)]
+
+
+# ------------------------------------------------------------ step (h): matchup builds
+# Tables of step (h), loaded on first use (so the step-g lookups above work
+# without them):
+#   data/matchup.json           the archetype rules (tools/matchup_builds.py reads the same file)
+#   data/enemy_pools.json       each enemy shaper's slot and physical share
+#   results/matchup_builds.json tools/matchup_builds.py --report: the build per [shaper][archetype][weights]
+PATHS_H = {"matchup_rules": os.path.join(ROOT, "data", "matchup.json"),
+           "pools": os.path.join(ROOT, "data", "enemy_pools.json"),
+           "matchup": os.path.join(ROOT, "results", "matchup_builds.json")}
+
+
+def _h(tables, key):
+    if tables is not None and key in tables:
+        return tables[key]
+    if key in PATHS_H:
+        if key not in _CACHE:
+            _CACHE[key] = json.load(open(PATHS_H[key], encoding="utf-8"))
+        return _CACHE[key]
+    return _t(tables)[key]
+
+
+def is_dealer(shaper, kind, tables=None):
+    """Does this enemy shaper count as a `kind` dealer (physical / magic /
+    burst / cc / tank) under data/matchup.json dealer_rules? Its kit profile
+    (results/coach_threat.json, measured vs our junglers) when it has one;
+    else its slot / physical share in data/enemy_pools.json. None when the
+    shaper is in neither (unknown name)."""
+    prof = _h(tables, "threat")["profiles"].get(shaper)
+    pool = _h(tables, "pools")["shapers"].get(shaper)
+    if prof is None and pool is None:
+        return None
+    if kind == "tank":
+        return pool is not None and pool["slot"] in ("tank", "bruiser")
+    if kind == "physical":
+        return "physical" in prof["groups"] if prof else pool["phys"] >= 0.7
+    if kind == "magic":
+        return prof["magic_share"] >= 0.6 if prof else pool["phys"] <= 0.4
+    if kind in ("burst", "cc"):
+        return prof is not None and ("cc_heavy" if kind == "cc" else "burst") in prof["groups"]
+    raise ValueError(f"kind {kind!r}: physical, magic, burst, cc or tank")
+
+
+def classify_comp(shapers, tables=None):
+    """A real enemy team (5 shaper names) -> its archetype(s), by the plain
+    rules in data/matchup.json: {primary, fits [every archetype it fits, in
+    the primary order], counts {kind: how many of the 5}, unknown [names
+    with no data]}. 'balanced' = it fits none of the others."""
+    rules = _h(tables, "matchup_rules")
+    kinds = ("physical", "magic", "burst", "cc", "tank")
+    marks = {s: {k: is_dealer(s, k, tables) for k in kinds} for s in shapers}
+    unknown = [s for s, m in marks.items() if m["physical"] is None]
+    counts = {k: sum(1 for s in shapers if marks[s][k]) for k in kinds}
+    fits = [a["name"] for a in rules["archetypes"] if a["rule"] and counts[a["rule"]["dealer"]] >= a["rule"]["min"]]
+    fits = [a for a in rules["primary_order"] if a in fits] or ["balanced"]
+    return {"primary": fits[0], "fits": fits, "counts": counts, "unknown": unknown}
+
+
+def matchup(shaper, archetype_or_comp, weights="default", tables=None):
+    """What he should buy against THIS enemy team. archetype_or_comp: an
+    archetype name (physical_heavy, magic_heavy, burst_heavy, cc_heavy,
+    tanky, balanced) or a list of the 5 enemy shaper names (classified with
+    classify_comp; its primary archetype is looked up). weights: "default"
+    (duel 1 / gank 1 / reach 0.25) or "duel_heavy" (1.5 / 1 / 0.25).
+    Returns the cell {build, buy_times, basic_build, diff [{slot, basic,
+    matchup}], gain, tie, verdict ("TIE" = keep the basic build, "CHANGE"),
+    ...} plus 'archetype' and, for a comp, 'classified'."""
+    cls = None
+    if isinstance(archetype_or_comp, str):
+        arch = archetype_or_comp
+    else:
+        cls = classify_comp(list(archetype_or_comp), tables)
+        arch = cls["primary"]
+    cell = _h(tables, "matchup")["shapers"][shaper][arch][weights]
+    out = dict(cell, archetype=arch, weights=weights)
+    if cls is not None:
+        out["classified"] = cls
+    return out
