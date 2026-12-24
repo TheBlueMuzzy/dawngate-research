@@ -1,4 +1,13 @@
-# Results made on the OLD Haste formula (re-run before /deliver)
+# Results made on the OLD Haste formula - RE-RUN 2026-12-24 (see results/ENGINE_RERUN.md)
+
+**Status (2026-12-24): every goal below is re-run on the engine formula.** What changed, per live build: results/ENGINE_RERUN.md.
+- Over the old files (engine versions now): sim2_picks*.json/.md, vim_values.*, alt_sells.json, ground_truth_rerun.md (new section), basko_his_build / last_slot / third / alt, item_builds.json, freia_item_test / last_slot / defence, first_clear_tree.json (36 cells), haste_models.*, compare_haste_armor.*.
+- Kept aside in results/engine_rerun/ (the old files stay because the guide or later tools read them as INPUTS; why in ENGINE_RERUN.md): basko_cooldown.json, freia.json, petrus_identity / tabs / tabs_detail / burst / scaling_alt / no_glory.json.
+- Not re-run: petrus_round3 (crashes on today's searches; its question is superseded).
+- first_clear_tree_sens.json: re-run at the current knobs (join 0.6) - see ENGINE_RERUN.md.
+
+The text below is the original list (2026-12-23).
+
 
 g review of Sim 2.0 step (g), 2026-12-23. The game's engine code (Dawngate.exe, host 1.0.903.854) settled the Haste formula:
 - cooldown = cd x (1 - CDR) / (1 + coef x Haste / 100), never below 1% (no 40% cap);

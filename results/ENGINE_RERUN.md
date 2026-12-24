@@ -123,7 +123,7 @@ Judge: the Sim-1 full judge of basko_his_build (level 16, 25:00, yardstick = the
 - Ganks in the best opening: 8 cells -> 6.
 - Biggest single drop: Salous aggressive / 2014 humans 3,341 -> 3,115 (its gank after the clear no longer pays).
 - Sensitivity (first_clear_tree_sens.json): see "Runs still going" (re-run on the current knobs, join 0.6).
-- Not split into "Haste vs other changes" for every cell (that needs the whole table on the old formula, ~2 h). Petrus's key cell: see the old-Haste check below.
+- Haste or other changes? Petrus's human / 2014-humans cell (the one his picks read), replayed on the old formula today: **exactly the stored row** (3,596.4 Vim, same opening, same risky Parasite at 36.1% Health). So that cell's change is all the Haste formula. The other 35 cells weren't replayed (~2 h). Since that table (26f3b09) the sim code the tree runs on changed only in the Haste formula (tools/basko.py, knobs) plus reporting fields in tools/first_clear_tree.py (git diff 26f3b09..HEAD), so the same is expected.
 
 ## Haste study
 - The step-b question (flat_pct vs ratio) is settled by the engine code. haste_models.md re-run as asked, but on the engine defaults its rows aren't the old models any more: "flat_pct" there = flat percent with NO cap (cooldowns hit the 1% floor; Basko -2.6) and the "old (ratio, no cap)" row = the engine row. Read it as one model.
@@ -165,9 +165,11 @@ Judge: the Sim-1 full judge of basko_his_build (level 16, 25:00, yardstick = the
 - The disk cache is keyed by every knob + the code hash (tools/sim2_cache.py `Cache.key`, `code_hash`), so no old-formula result was reused.
 - Pick = tie-break inside the 0.04 group (identity, flags, top share): the `tie_group` / `pick_reason` fields of each goal in the picks json.
 
+## Tests
+- `python -m pytest tools/tests -q`: **448 passed** (5 min 33 s, 2026-12-24 05:00). The tests that pin old-Haste numbers run on the old set (tools/tests/conftest.py `old_haste`) and still pass.
+
 ## Runs still going
 - Tree sensitivity (join 0 / 0.3 / 0.6, first ward 1:00 / 1:30 / 3:00), started 04:50.
-- Old-formula replay of Petrus's human / 2014-humans tree cell (to split Haste from other changes there), started 04:50.
 
 ## Progress log
 - 02:01 tree cells Petrus + Freia, old worth table. 02:07-03:56 the 12 picks. 03:35-04:07 Basko and Freia tools. 02:23-04:50 the tree table (36 cells, 3 runs at once: CPU at 100%, memory near the commit limit). 04:25-04:55 old-formula checks in a separate worktree.
