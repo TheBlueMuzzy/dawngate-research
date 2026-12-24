@@ -222,6 +222,52 @@ The review (.scratch/dawngate-g-review/REPORT.md) found 7 things. Fixed in this 
 6. **caster_stats reason** (data/item_pools.json) now rests on the fights: results/pool_swaps.json, every dropped item in every slot of every final build, none beats it (best -0.0002). **The final build's last climb round is stored** (`winning_swaps_from_basic_build`), so `coach_lookup.swaps_at` gives swaps for items that are in `basic_build` / `next_buy` (tested on the real table).
 7. This section; the "In one look" headline; the Haste "Ask Muzzy" turned into the SETTLED note (UNSURE).
 
+## Fluidity on Petrus (g fluidity, 2026-12-24)
+Muzzy: "i feel like that item is rarely purchased. he already gets faster movement from spin ... maybe it's the stats? i'd probably end up selling it late for something more dmg dealing." Numbers: results/fluidity.md (tools/fluidity_check.py; commits b57dbd5, 9624aa0).
+- Fluidity = 35 Haste, 15 Power, 10% move speed, and Spirit Walk ("you move through units"). The sim ignores Spirit Walk (items.IGNORED), and no gank or duel in the sim has minions in it. So **walking through minions is worth 0 here**. If it matters in game, the sim undervalues Fluidity, it doesn't overvalue it.
+
+### Selling it late
+- **How**: at 22, 25 and 28 minutes he sells Fluidity. He gets 1,050 back (half its price; data/items.json sell_value). He buys the new item in its slot as soon as he has its price minus 1,050. Anything still to buy comes after.
+- Every item of his pool that can take the slot was tried: 37. Retribution can't take it (it shares a unique passive with the build).
+- Same 81 game states, same judge, same yardstick as the basic build.
+- **Result: no sell wins.** Not one of the 111 sells beats the tie, either from the swap to the end of the game or over the whole game. From 25:00 on, every sell loses by 0.07 or more after the swap.
+- Closest, per sell time (after the swap; tie 0.04):
+  - 22:00: Passion -0.016. It wins 22% of the states, mostly when his buys come early (timing 1.15: 67% of those, by +0.05). Then Subjugation and Equilibrium -0.028, Decay -0.032, Destruction -0.040.
+  - 25:00: Subjugation -0.072, Equilibrium -0.073, Passion -0.078.
+  - 28:00: Destruction -0.102. It wins only when his buys come late (timing 0.85: 64% of those, by +0.05).
+- **Why, in plain words**:
+  - A damage item makes his 1v1 better at 22:00 (Passion: duel +0.13), while Faith isn't bought yet.
+  - From 25:00, with Faith in, his duel is already well won, and the new item adds almost nothing. Passion at 25:10 (normal timing): duel +0.440 with it, +0.436 with Fluidity.
+  - What every sell loses is speed. His ganks get worse (-0.13) and he gets to fights later (-0.12).
+- **What this doesn't judge**: team fights, objectives, sieges, split pushing. That's the late game where "more damage" usually pays. The basic goals judge 1v1 duels, ganks and the walk to a fight. So inside these judges, keep Fluidity. In a 5v5 the answer could be different, and that's what Muzzy's test in game can show.
+- **Other shapers**: Fluidity is the only item in the six basic builds whose passive the sim doesn't model. No other shaper needs this check.
+
+### Where its worth comes from
+- Each part was switched off in turn through the run-time knob `fluidity_off`. It's a wrapper that takes the part back out of his numbers. Nothing shared was edited.
+- With nothing off, the build scores +0.1591 on the grid, exactly the stored number.
+- Fluidity vs an empty slot of the same price: **+0.108** over the game (+0.155 while he holds it, from 14:03).
+
+| part of Fluidity | worth (whole game) | share | where it shows |
+|---|---|---|---|
+| 15 Power | +0.051 | 47% | ganks and duels |
+| 10% move speed | +0.031 | 29% | ganks and getting to fights |
+| Haste on move speed (+17.5 speed) | +0.013 | 12% | ganks and getting to fights |
+| Haste on attack speed | +0.009 | 9% | duels |
+| Haste on cooldowns | +0.005 | 5% | duels only |
+- The parts add up (0.109 vs 0.108), so nothing is lost or counted twice in the split.
+- **In plain words**:
+  - **It is the stats, as Muzzy guessed, but not the Haste.** Half of Fluidity's worth is its 15 Power. Two-fifths is moving faster.
+  - **The Haste on his cooldowns is the smallest part (5%).** 35 Haste makes his cooldowns 15% shorter: at level 10, a 10 s cooldown comes back in 7.35 s instead of 8.7 s. But in a gank he uses his combo once, and the gank is over before anything comes back. Only a long 1v1 sees a second round.
+  - **Attack speed is small too (9%).** Only a quarter of his damage is basic attacks, and he doesn't attack while he spins.
+  - **Speed is the surprise.** Fluidity is what gets him to a fight sooner and lets him catch people. At level 10 he moves 11.5% faster with it (420 -> 469 speed).
+- **The spin and the move speed** (Muzzy: "he already gets faster movement from spin"):
+  - The spin gives +15% only while he spins: 2.5 s, then a cooldown. Most of a walk to a lane, and most of a chase, happen without it.
+  - When he spins with Fluidity, the two add into one +25% (the sim adds % speed bonuses together; UNSURE: not checked in the engine code, only the soft caps are from the game files). Then the game's soft cap on high speeds trims the top. With the spin, Fluidity takes him from 469 to 508 speed: +8.4%, not +11.5%.
+  - So nothing is counted twice. The overlap with the spin even costs Fluidity a little (tested: test_fluidity.py test_move_parts_add_with_the_spin).
+- **Minions**: walking through minions isn't modelled at all, neither Fluidity's Spirit Walk nor the spin's own pass-through (the latter is "still open" in kits.md). See the first bullet of this section.
+- In its own slot (14:03), the closest other item is Strife at -0.003 (results/basic_builds.md). That's a coin flip, not a clear win for Fluidity. Fluidity stays because nothing beats it by more than the tie.
+- Tests: tools/tests/test_fluidity.py, 15 tests. 16 of 16 code breaks caught (.scratch/dawngate-g-fluidity/mutate.py; the first pass caught 14, and 2 tests were added).
+
 ## For the Live Coach
 Muzzy: "any work we do now should be in support of building a foundation for that." So every table from this step is a keyed JSON lookup with a `schema` note at the top. The .md files are only views of it for people.
 - **The code that makes the tables is split from the code that reads them.** tools/coach_lookup.py only reads (no sim, no numpy): a coach can import it. It's tested in tools/tests/test_coach_lookup.py, on hand-made tables (each rule exactly) and on the real files (keys in step).
