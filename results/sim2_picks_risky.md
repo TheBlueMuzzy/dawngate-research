@@ -1,5 +1,7 @@
 # Sim 2.0 picks (step b): the pick per goal vs the live tab
 
+> **OLD HASTE (g review 2026-12-23): made on the step b-g Haste formula (flat_pct + 40% cap + attack speed as a product), not the engine's. Kept as it was; re-run on the engine formula before /deliver (results/OLD_HASTE.md). Reproduce byte for byte with env DG_HASTE=old.**
+
 **Step (f): the curves start from the first-clear tree** (reading 'solo_parasite', cell human / human2014): each goal's 'curves_from' in the json has the policy, its first back and Vim vs the fixed route's, and any tied policy that would move them. The fixed-route picks: results/sim2_picks.md.
 
 Made by `tools/sim2_picks.py` (method `tools/search2.py`, goals `data/goals.json`). Raw: `results/sim2_picks.json`.

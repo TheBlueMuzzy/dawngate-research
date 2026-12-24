@@ -1,5 +1,7 @@
 # The live Haste builds under both Haste models
 
+> **OLD HASTE (g review 2026-12-23): made on the step b-g Haste formula (flat_pct + 40% cap + attack speed as a product), not the engine's. Kept as it was; re-run on the engine formula before /deliver (results/OLD_HASTE.md). Reproduce byte for byte with env DG_HASTE=old.**
+
 Made by `tools/haste_models.py`. Same judge and field as when each build was picked; no new search.
 Cooldown cap: 40% off (engine hasteMultiplierCap). Haste past it still gives attack speed and move speed.
 

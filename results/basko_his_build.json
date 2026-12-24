@@ -1,4 +1,5 @@
 {
+ "_note_g_review": "OLD HASTE (g review 2026-12-23): made on the step b-g Haste formula (flat_pct + 40% cap + attack speed as a product), not the engine's. Kept as it was; re-run on the engine formula before /deliver (results/OLD_HASTE.md). Reproduce byte for byte with env DG_HASTE=old.",
  "note": "Basko, Muzzy's build (2026-12-21): \"i shouldn't buy power and command when\ni first back because I only need 1 power item and it builds into command into\njustice. instead, I should be hunger to build into ambition with command as\nthe primary buy in first back. so command > justice > ambition > subjugation >\nrebirth > something that creates a burst after I do an ability\" (= Conquest,\nAftermath). He named 5 legendaries; the 6th is searched (pool = basko_cooldown\nPOOL). First back Command + Hunger scored against Power + Command. Same\njudges as basko_cooldown.\n\n    python tools/basko_his_build.py   -> results/basko_his_build.json",
  "first_back": {
   "vim_at_first_back": 1449,

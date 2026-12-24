@@ -1,4 +1,5 @@
 {
+ "_note_g_review": "OLD HASTE (g review 2026-12-23): made on the step b-g Haste formula (flat_pct + 40% cap + attack speed as a product), not the engine's. Kept as it was; re-run on the engine formula before /deliver (results/OLD_HASTE.md). Reproduce byte for byte with env DG_HASTE=old.",
  "note": "Basko: Creation's slot (Muzzy 2026-12-21: \"i don't think creation is a good\nchoice. it's not important enough to stay ahead of the curve of damage in\nfights. I want to see another haste defense or haste health item in it's\nplace\"). Full cooldown build with Creation swapped for each Haste + defence /\nHaste + Health item, judged like the full build (level 16, 25:00: clear +\ngank + level-16 duel; yardstick = the game's suggested build, as in\nbasko_cooldown). PICK = the item that goes on the site.\n\n    python tools/basko_last_slot.py   -> results/basko_last_slot.json",
  "with_creation": {
   "items": [

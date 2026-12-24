@@ -57,7 +57,7 @@ Branch `dev/sim2-c`.
 - The rules in plain words (each in data/item_pools.json with its why):
   - **Hunter alone**: a passive that only helps allies is worth nothing to him.
   - **Melee range**: "more basic attack range" items are for ranged shapers.
-  - **Caster stats**: an item with no Power, Health, Armor or MR is a caster's. It's kept when Haste turns fully into attack speed (Freia).
+  - **Caster stats**: an item with no Power, Health, Armor or MR (only Haste / Mastery and a passive). It's dropped because the fights say so, not because Mastery does nothing for him (it's a damage stat for everyone: crit and overload). No swap of one of these into any slot of his basic build wins the grid by more than the tie (results/pool_swaps.json, see "Review fixes"). It's kept when Haste turns fully into attack speed (Freia).
   - **On-hit needs basics**: basics must be a third of his damage or more, and he must stick to a target (Muzzy on Vengeance).
   - **Ability items need abilities**: the same rule, for abilities.
   - **Magic-only boosts** need 40% magic damage.
@@ -107,7 +107,9 @@ Branch `dev/sim2-c`.
   - the passive's worth split by judge (duel / gank / kill / clear HP / reach).
 - Worth is per shaper and per goal, never one number. Decay, for example: 0.85 for Basko, 0.91 for Petrus, 0.81 for Salous, 0.12-0.79 for Freia (by goal), 0.77 for Desecrator, 1.03 for Viridian.
 - How to read it: efficiency under 0.9 = he pays too much for it (over-costed for him). Over 1.1 = a bargain (under-costed). Basko's bargains: Conquest 1.32, Destruction 1.25. Reach adds 0 passive worth for every item at the 3 anchor times.
-- Strife rates "under" (0.58) on its basic goal for every shaper, yet it wins Basko's Fluidity slot. Its passive is worth ~0 alone, but its stats fit a build that's already at the Haste cap. Worth alone can't see that; the swap can.
+- Strife rates "under" (0.58) on its basic goal for every shaper. **Corrected in the g review**: that 0.58 is a measuring artefact, not what the item does. The worth read each moment's item as bought at that same moment, so a passive that grows with kills after you buy it (Strife, Decay, Prosperity) had no stacks yet. The step (g) text said "its stats fit a build that's already at the Haste cap"; that was wrong (and the engine has no such cap).
+  - The table now also keeps the item bought at an earlier moment and read at a later one (`by_bought`, `to_end`). Strife at 25:00: 0.58 bought then, **0.85 (Basko) to 1.26 (Salous)** bought at 9:00. Only Strife, Decay and Prosperity grow this way.
+  - Why Strife won Basko's Fluidity slot in step (g): most likely its kill stacks from 11:44 on (Soul Master), which the whole-game fight sees and the bought-then worth didn't.
 
 ### (b) Item value vs the enemy's threat: results/coach_threat.md / .json
 - **Modelled**: a 1v1 duel at 15:00 (level 11) against each of the 16 enemy kits, with its real abilities, damage types and crowd control on him. Also the average enemy at the physical-heavy and magic-heavy mixes (data/damage_mix.json).
@@ -172,13 +174,18 @@ Muzzy: "any work we do now should be in support of building a foundation for tha
 ## UNSURE
 - **The climb is one step past the brief.** The brief said "swap per slot at buy time, report every winning swap". Taking the swaps that beat the tie on the whole grid, and re-trying after each, was my call. The search pick is kept and reported next to the basic build, with its own margin vs the suggested build.
 - **Fluidity is in all 6 search picks.** That looks like the order-free stage-1 estimate valuing Haste one item at a time. Stage 2 only judges what stage 1 lets through, so a cap problem can slip in. The swap fixes it in 4 of 6; Petrus and Salous keep Fluidity, inside the tie.
-- **Haste past the cap still gives attack and move speed** in the sim (the existing model). If that's wrong, Fluidity is worth even less.
+- ~~Haste past the cap still gives attack and move speed~~: settled in the g review (no cap in the engine; see "SETTLED" below).
 - **The damage shares** (they decide which pools drop on-hit or ability items) come from one duel at 15:00, centre mix. Petrus at 25% basics is clearly below the 35% line, and no one sits near it (the next lowest is Desecrator at 41%).
 - **The threat table is a 1v1 at 15:00.** It says nothing about team fights, or about a kit's damage at 9:00 or 25:00.
 - **The one break the tests missed is harmless**: the on-hit "unless" phrase "taken from basic attacks" changes no item today (no defence passive also matches an on-hit word). It's kept as a guard for future text, and its test (Order is not on-hit) passes either way.
 - **How the suggested builds are read**: 3 core + 2 offensive + the 1st defensive. Another reading of data/suggested_builds.json (2 defensive, say) would score differently.
 
-Ask Muzzy: Fluidity (35 Haste, no passive) is in every jungler's first pick, and swapping it out wins the whole grid for 4 of 6. Should Haste past the cooldown cap (67) still give attack and move speed, as the sim has it? If not, Fluidity drops further for everyone.
+SETTLED (g review, from the game's engine code, not a guess): the Haste question is answered by Dawngate.exe (host build 1.0.903.854, disassembled by the reviewer; .scratch/dawngate-g-review/REPORT.md "Haste answer").
+- **Cooldowns**: the cooldown multiplier (0x008D8770) and the CooldownReductionPercent getter (0x008DAF00) are `max(0.01, (1 - CDR) / (1 + coef x Haste / 100))`. So 50 Haste on a 0.6 shaper = 23.1% off, not 30%. Nothing found reads hasteMultiplierCap (AttributeTuning +4): **there is no 40% cap**, so there is no "past the cap".
+- **Attack speed**: the same function adds Haste, the level's attack speed and AttackSpeedIncrease into **one sum**: `1 / (1 + coef x H / 100 + level x attackSpeedPercentPerLevel + ASInc)` (0x008D884D-0x008D885A). Straight line, no Haste cap.
+- **Move speed** (0x00880FF0): + Haste / moveSpeedFromHasteRating (68) m/s on the base, then the soft caps on the total. Straight line, no Haste cap. The sim already did this.
+- The sim's default is now that formula (tools/knobs.py `ENGINE_HASTE`); the old one is `OLD_HASTE` (env `DG_HASTE=old`).
+- Not checked: the client exe (the reviewer read the host exe) and any read of the cap through a cached pointer. A test match would confirm 23% at 50 Haste on a 0.6 shaper.
 Ask Muzzy: the basic build = the search pick plus any swap that wins the whole grid by more than the tie, re-tried until none does. Is that the "basic build" you want, or should it stay the search pick, with the swaps only reported?
 Ask Muzzy: the basic goals judge duel 1, gank 1, reach 0.25, with no clear speed (your call: clear speed only matters in the first 2 clears). Is a gank worth as much as a duel for a basic build?
 Ask Muzzy: Petrus already had 3 goals (Armor, Scaling, Burst). None of them is a plain basic build, so petrus_basic is new, with his usual weaving. OK, or should "basic" reuse one of the 3?
