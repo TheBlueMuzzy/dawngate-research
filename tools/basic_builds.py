@@ -281,7 +281,8 @@ def verdict(m, tie=None):
 
 
 # ------------------------------------------------------------ 2. one basic goal
-NOT_SIM_CODE = ("basic_builds.py", "coach_tables.py", "item_types.py", "item_pools.py", "items_page.py")
+NOT_SIM_CODE = ("basic_builds.py", "coach_tables.py", "item_types.py", "item_pools.py", "items_page.py", "coach_lookup.py",
+                "item_types.json", "item_type_rules.json")   # tags feed the pools (hashed in item_pools.json), never a fight
 
 
 def sim_code_hash():
@@ -380,6 +381,14 @@ def where_text(g):
     return f"{g['win_share']:.0%} of the grid (mean {g['mean_margin']:+.3f})" + (f"; {', '.join(ws)}" if ws else "")
 
 
+BASIC_SCHEMA = [
+    "goals.<goal> = {shaper, basic_build [6 items in buy order], buy_times [s, on his tree curve], levels [his level at each buy],",
+    "  grid_mean / grid_worst (score over the 81-state grid; 0 = even with plain stats), swaps_taken [{slot, old, new, ...}],",
+    "  vs_suggested {margin, verdict, tie, by.<grid group>}, search_pick, search_pick_vs_suggested,",
+    "  winning_swaps_from_search_pick [{slot, t, level, old, new, margin (whole game), at_buy (at that buy), beats_tie}]}.",
+    "Read it with tools/coach_lookup.py (basic_build, next_buy, swaps_at)."]
+
+
 def write_report(allres=None):
     allres = allres if allres is not None else load_results()
     L = ["# Basic builds for the six junglers (Sim 2.0 step g)", "",
@@ -450,7 +459,7 @@ def write_report(allres=None):
         f.write(chr(10).join(L) + chr(10))
     with open(os.path.join(RESULTS, "basic_builds.json"), "w", encoding="utf-8", newline="") as f:
         json.dump({"note": "tools/basic_builds.py --report: one row per basic goal (full results in results/basic_builds/).",
-                   "tie": s2.TIE, "goals": summary}, f, indent=1, default=str)
+                   "schema": BASIC_SCHEMA, "tie": s2.TIE, "goals": summary}, f, indent=1, default=str)
     return summary
 
 

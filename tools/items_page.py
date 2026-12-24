@@ -83,7 +83,7 @@ for it in items:
 SHAPERS_VV = ('basko', 'petrus', 'salous', 'freia', 'desecrator', 'viridian')
 CW = json.load(open(f'{ROOT}/results/coach_worth.json', encoding='utf-8'))['shapers']
 for sh in SHAPERS_VV:
-    got = {x['item']: x for x in CW[sh]['items']}
+    got = CW[sh]['items']   # keyed by item name
     for r in rows:
         x = got.get(r['name'])
         g = x['goals'][f'{sh}_basic'] if x else None

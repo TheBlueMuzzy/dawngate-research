@@ -75,6 +75,9 @@ def build(items=None, rules=None):
         out[it["name"]] = {"tier": it["tier"], "tags": tags, "from": per}
     return {"_about": ["Made by tools/item_types.py from data/item_type_rules.json + the passive text in data/items.json.",
                        "Do not edit: change the rules and re-run. 'from' = passive name -> tag -> the phrase that gave it."],
+            "schema": ["words.<tag> = what the tag means, in plain words.",
+                       "items.<item> = {tier, tags [sorted tag names], from.<passive name>.<tag> = the phrase of the passive's text that gave the tag}.",
+                       "Read it with tools/coach_lookup.py (item_tags, items_with_tag)."],
             "words": {r["tag"]: r.get("words", "") for r in rules},
             "items": out}
 

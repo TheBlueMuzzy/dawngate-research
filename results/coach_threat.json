@@ -1,5 +1,12 @@
 {
  "note": "Sim 2.0 step (g): the coach-basis tables (meant to feed a live coach later).",
+ "schema": [
+  "profiles.<enemy kit> = {magic_share, burst_share (first 3 s), hard_cc_s, slow_s, groups [physical|magic|burst|sustained|cc_heavy]}: measured vs our 6.",
+  "shapers.<shaper>.vs_kits.<enemy kit> = {ladder [plain-stat ladder margins], items.<item> = vim of the item in a 15:00 duel vs that kit}.",
+  "shapers.<shaper>.groups.<item> = {all (mean vim vs the 16 kits), n_kits, groups.<group> = {vs_all (vim more than vs the average kit), n} or null}.",
+  "shapers.<shaper>.mix.<item> = {physical_heavy, centre, magic_heavy}: efficiency vs the average enemy at that damage mix.",
+  "Read it with tools/coach_lookup.py (enemy_groups, answers_to)."
+ ],
  "modelled": "duel at 15:00 (level 11) vs each kit; physical/magic from the average enemy at the damage-mix file's mixes",
  "not_modelled": [
   "team fights / several enemies at once",

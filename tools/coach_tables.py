@@ -78,7 +78,9 @@ def worth_rows(vv, goals_sh):
         for gk, g in goals_sh.items():
             c = s2.item_curve(vv, n, g["judge"])
             r["goals"][gk] = {"efficiency": c["efficiency"], "verdict": c["verdict"], "passive_worth": c["passive_worth"],
-                              "passive_ratio": round(c["passive_worth"] / d["passive_price"], 3) if d["passive_price"] > 100 else None}
+                              "passive_ratio": round(c["passive_worth"] / d["passive_price"], 3) if d["passive_price"] > 100 else None,
+                              # the same efficiency at each moment (the shaper's anchors: 9:00 / 15:00 / 25:00 on his curve)
+                              "by_anchor": [round((d["stat_price"] + p) / d["price"], 3) for p in c["passive_by_anchor"]]}
         rows.append(r)
     return rows
 
@@ -90,15 +92,32 @@ def worth_table(vvg=None, goals=None):
     out = {"note": "tools/coach_tables.py (a): per shaper, per goal, each legendary's efficiency = (its stats at the vim "
                    "rates + its passive's measured worth for him) / price. over > 1 + band, under < 1 - band "
                    f"(band {KNOBS['sim2_curve_band']}). passive_ratio = passive worth / passive price.",
-           "band": KNOBS["sim2_curve_band"], "shapers": {}}
+           "schema": WORTH_SCHEMA, "band": KNOBS["sim2_curve_band"], "shapers": {}}
     for sh, vv in vvg["shapers"].items():
         gs = goals_of(sh, goals)
         rows = worth_rows(vv, gs)
         for r in rows:
             r["in_basic_pool"] = r["item"] in pools.get(sh, [])
         out["shapers"][sh] = {"goals": {k: {"name": g["name"], "judge": g["judge"]} for k, g in gs.items()},
-                              "anchors": vv["anchors"], "items": rows}
+                              "anchors": [{"t": a["t"], "level": a["level"]} for a in vv["anchors"]],
+                              "items": {r["item"]: r for r in rows}}
     return out
+
+
+WORTH_SCHEMA = [
+    "shapers.<shaper>.anchors = [{t (s), level}]: the moments worth is measured at, on his own tree curve.",
+    "shapers.<shaper>.goals.<goal> = {name, judge weights}.",
+    "shapers.<shaper>.items.<item> = {price, stat_price, passive_price, stat_share, in_basic_pool, passive_by_judge.<judge> (vim, mean of the anchors),",
+    "  goals.<goal> = {efficiency (mean of the anchors), verdict under/on/over, passive_worth (vim), passive_ratio, by_anchor [efficiency per anchor]}}.",
+    "efficiency = (stats at the shop's vim rates + passive worth for him) / price; 1.0 = fair price for him.",
+    "Read it with tools/coach_lookup.py (worth, worth_at, best_value)."]
+
+THREAT_SCHEMA = [
+    "profiles.<enemy kit> = {magic_share, burst_share (first 3 s), hard_cc_s, slow_s, groups [physical|magic|burst|sustained|cc_heavy]}: measured vs our 6.",
+    "shapers.<shaper>.vs_kits.<enemy kit> = {ladder [plain-stat ladder margins], items.<item> = vim of the item in a 15:00 duel vs that kit}.",
+    "shapers.<shaper>.groups.<item> = {all (mean vim vs the 16 kits), n_kits, groups.<group> = {vs_all (vim more than vs the average kit), n} or null}.",
+    "shapers.<shaper>.mix.<item> = {physical_heavy, centre, magic_heavy}: efficiency vs the average enemy at that damage mix.",
+    "Read it with tools/coach_lookup.py (enemy_groups, answers_to)."]
 
 
 def write_worth(out):
@@ -119,7 +138,7 @@ def write_worth(out):
                  + " | Passive: duel / gank / kill / reach | pool |")
         L.append("|---|---|---|" + "---|" * len(gks) + "---|---|")
         basic = next((g for g in gks if g.endswith("_basic")), gks[0])
-        for r in sorted(d["items"], key=lambda r: -r["goals"][basic]["efficiency"]):
+        for r in sorted(d["items"].values(), key=lambda r: -r["goals"][basic]["efficiency"]):
             cells = [f"{r['goals'][g]['efficiency']:.2f} {r['goals'][g]['verdict']}" for g in gks]
             pj = r["passive_by_judge"]
             pv = " / ".join("-" if pj.get(k) is None else f"{pj[k]:.0f}" for k in ("duel", "gank", "kill", "reach"))
@@ -329,7 +348,7 @@ def threat_table(shapers=SHAPERS, log=print):
     t = time.time()
     prof = enemy_profiles(enemies, shapers)
     log(f"  enemy profiles: {len(enemies)} kits in {time.time() - t:.0f} s")
-    out = {"note": __doc__.strip().split("\n\n")[0], "modelled": "duel at 15:00 (level 11) vs each kit; physical/magic from the average enemy at the damage-mix file's mixes",
+    out = {"note": __doc__.strip().split("\n\n")[0], "schema": THREAT_SCHEMA, "modelled": "duel at 15:00 (level 11) vs each kit; physical/magic from the average enemy at the damage-mix file's mixes",
            "not_modelled": ["team fights / several enemies at once", "enemy items beyond plain stats", "skill-shot misses in a duel (every ability lands)",
                             "the enemy jungler's own build"],
            "profile_rules": PROFILE_RULES, "burst_window_s": BURST_WINDOW_S, "profiles": prof, "mixes": vvg["mixes"], "shapers": {}}
