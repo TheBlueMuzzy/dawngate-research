@@ -98,6 +98,11 @@ KNOBS = {
     # Armor/MR, the sim's reading); True = a what-if where half of a
     # creature's Armor/MR is pierced. Used by the gap flags (sim2_picks).
     "rage_pierce_creatures": False,
+    # What-if (Muzzy 2026-12-24: players stack Armor vs a physical threat that's
+    # popping off, MR vs magic): the duel/kill enemy's item Armor / MR x this
+    # (late_game.enemy_items). 1.0 = spends like the average legendary.
+    "enemy_item_armor_mult": 1.0,
+    "enemy_item_mr_mult": 1.0,
     # GAME FILES (Artificer ability wind-ups): how long each Petrus cast locks
     # him (Q 0.2, W 0.4 jump, R 0.15); E has none listed, so the default.
     "petrus_cast_time_s": {"Q": 0.2, "W": 0.4, "E": 0.25, "R": 0.15},

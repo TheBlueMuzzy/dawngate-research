@@ -275,3 +275,16 @@ Test: every order of slots 3-6 (24 orders, Destruction + Judgement first), same 
 - **Rage last:** the 6 worst orders (+0.86..+0.88). Rage's 40 Power counts from the moment it's bought; its pierce grows with the enemy's item defences.
 - **But the sim's enemy doesn't build defences against Petrus.** It spends its Vim like the average legendary item (tools/late_game.py `enemy_items`): only ~24 Armor at 6,000 Vim, ~41 at 10,000. An enemy who stacks Armor against him makes Rage's pierce worth much more. That is a matchup question -> ROADMAP Next #2 (matchup builds), where the enemy buys against the threat.
 - Verdict: keep Divinity 4th for the guide. Note on the tab: "vs a team stacking Armor, Rage rises".
+
+### Rage vs an enemy that stacks Armor (Muzzy's note, same morning)
+New what-if knob `enemy_item_armor_mult` (tools/knobs.py, used in tools/late_game.py `enemy_items`; default 1.0 = unchanged, the x1 run reproduces the table above exactly). Script tools/burst_armor_whatif.py (sys.path points at the repo's tools), results/engine_rerun/burst_armor_x{1,2,4}.json. Enemy item Armor at 10,000 Vim: x1 40, x2 81, x4 162.
+| Enemy Armor | Best order (slots 3-6) | Divinity 4th (Rage > Div > Pot > Conq) | Rage last (best of) |
+|---|---|---|---|
+| x1 | Div > Rage > Pot > Conq +0.998 | rank 2, +0.996 | rank 19-20 |
+| x2 | **Rage > Div > Pot > Conq** +0.910 | **rank 1** | rank 19 |
+| x4 | Rage > Pot > Div > Conq +0.903 | rank 2, +0.898 | rank 24 (last) |
+- The more Armor the enemy stacks, the EARLIER Rage wants to be: every top-5 order at x4 has Rage 3rd; Rage last falls to the very bottom.
+- Why (plain words): Rage's pierce IS worth more against more Armor (Muzzy's efficiency point is right). But once bought you keep it for every fight after, so the earlier it comes the more fights it pierces in. Holding it later only pays when another item is worth more right now (Divinity, while the enemy has little Armor).
+- So the human rule "buy Rage when they get tanky" is the right trigger; once they're tanky, buy it next, not last.
+- Divinity 4th (Rage stays 3rd) is top-2 at every Armor level: the safest order for the guide.
+- Limit: here the enemy's Armor grows with its Vim from minute 1. A real team that only stacks after he pops off (mid-game) is the matchup-builds step (ROADMAP Next #2).

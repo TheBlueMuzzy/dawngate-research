@@ -64,7 +64,10 @@ def enemy_items(vim):
         flat = it.profile([n], 0)["flat"]
         for k, v in flat.items():
             per[k] += v / it.full_cost(n) / len(isr.LEGENDARY)
-    return {k: per[k] * vim for k in ("Health", "Power", "Armor", "MagicResist")}
+    out = {k: per[k] * vim for k in ("Health", "Power", "Armor", "MagicResist")}
+    out["Armor"] *= KNOBS["enemy_item_armor_mult"]        # what-if, 1.0 = unchanged
+    out["MagicResist"] *= KNOBS["enemy_item_mr_mult"]
+    return out
 
 
 def make_enemy(level, vim):

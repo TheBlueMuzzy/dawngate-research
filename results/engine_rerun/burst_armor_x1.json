@@ -1,0 +1,266 @@
+[
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Rage",
+   "Potency",
+   "Conquest"
+  ],
+  "mean": 0.9975
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Divinity",
+   "Potency",
+   "Conquest"
+  ],
+  "mean": 0.9956
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Rage",
+   "Conquest",
+   "Potency"
+  ],
+  "mean": 0.9722
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Divinity",
+   "Conquest",
+   "Potency"
+  ],
+  "mean": 0.9702
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Potency",
+   "Divinity",
+   "Conquest"
+  ],
+  "mean": 0.9642
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Rage",
+   "Divinity",
+   "Conquest"
+  ],
+  "mean": 0.9566
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Potency",
+   "Rage",
+   "Conquest"
+  ],
+  "mean": 0.9457
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Conquest",
+   "Divinity",
+   "Potency"
+  ],
+  "mean": 0.943
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Conquest",
+   "Potency",
+   "Divinity"
+  ],
+  "mean": 0.9425
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Potency",
+   "Conquest",
+   "Divinity"
+  ],
+  "mean": 0.9415
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Rage",
+   "Divinity",
+   "Potency"
+  ],
+  "mean": 0.9381
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Rage",
+   "Potency",
+   "Divinity"
+  ],
+  "mean": 0.9375
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Rage",
+   "Conquest",
+   "Divinity"
+  ],
+  "mean": 0.9339
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Divinity",
+   "Rage",
+   "Conquest"
+  ],
+  "mean": 0.9329
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Conquest",
+   "Rage",
+   "Potency"
+  ],
+  "mean": 0.9301
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Divinity",
+   "Rage",
+   "Potency"
+  ],
+  "mean": 0.9211
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Potency",
+   "Rage",
+   "Divinity"
+  ],
+  "mean": 0.9184
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Conquest",
+   "Rage",
+   "Divinity"
+  ],
+  "mean": 0.9161
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Conquest",
+   "Potency",
+   "Rage"
+  ],
+  "mean": 0.8819
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Potency",
+   "Conquest",
+   "Rage"
+  ],
+  "mean": 0.8762
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Divinity",
+   "Potency",
+   "Rage"
+  ],
+  "mean": 0.8729
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Potency",
+   "Divinity",
+   "Rage"
+  ],
+  "mean": 0.8679
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Conquest",
+   "Divinity",
+   "Rage"
+  ],
+  "mean": 0.8656
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Divinity",
+   "Conquest",
+   "Rage"
+  ],
+  "mean": 0.8634
+ }
+]
