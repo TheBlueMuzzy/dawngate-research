@@ -39,6 +39,8 @@ Coach foundation: a sim that plays the early game like a real match.
 ## Ideas
 - 2026-12-23 — Live Coach features (Muzzy): expected Vim now vs actual → ping to farm more / money pigs / spirit well caps; expected farm now vs actual; Parasite evolution timers; buff camp spawn pings; spirit well unlock + cap pings; next item to buy, updating live; "whatever is possibly useful and helpful for the player based on all the data". Data we already have for it: expected Vim curves per jungler + opening (first-clear tree, step f), camp/Parasite timings (notes/sim2/map_vim.md), next buy + swaps (coach_lookup, step g). Missing: spirit well timings as a table, a 'behind by X → do Y' table, live match data.
 
+- 2026-12-24 — Coach build grade S+ to F (Muzzy): rate the build you hold now against the best build possible at this minute, for 1-6 items; the grade falls as the game clock moves on if you haven't bought (an S+ 3-item build goes down when you "should have more stats by that time"). Also a grade per aspect: KDA, Vim, creep score, etc. (needs more match data). "a fun way to get a ranking from your coach to drive your decisions". Talk more later. Data we have for it: per-shaper item worth + buy times per slot (step g/h), expected Vim curves per jungler (step f tree).
+
 ## 🙋 Open on Muzzy's side
 - One logged real clear each on Desecrator and Viridian (later Basko, Salous, Freia)
 - Freia Defiance bug (from step c)
