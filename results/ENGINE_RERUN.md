@@ -3,14 +3,20 @@
 Branch `dev/sim2-c`. Every result in results/OLD_HASTE.md, re-run on the game's own cooldown formula (the sim's default since the g review). The old files stay in git history; `DG_HASTE=old` brings the old formula back.
 - "OLD" below = the stored result. "ENGINE" = today's re-run. A tie = a gap under **0.04** (the project's tie line: tools/item_builds.py `TIE`, used by search2 too).
 - Where it matters, a third run on the old formula with today's code ("old-Haste today", in its own git worktree) splits "the Haste formula" from "other sim changes since the result was made".
-- Picks ran with PYTHONHASHSEED=0. Every build search looked at every item (no pool cuts).
+- Picks ran with PYTHONHASHSEED=0. The logs don't record it; the review's own seed-0 replay of Burst matched the stored numbers to 4 decimals.
+- No search cut its pool to save time: each tool searched every item **in its own pool** (Petrus's goals: the goals.json pools, Burst 19 items; basko_cooldown 21 items; freia_pipeline its POOL; freia_item_test core + 3 of 8, by design).
 
 ## Surprises first
-1. **Burst: same items, but buy Divinity 3rd.** On the engine formula the live Burst order tops only 16% of the game states (was 81%). The best build on the grid is the live six with Divinity moved from 6th to 3rd: +0.056 better (past the tie), tops 81%, and kills a level-11 enemy in 2.35 s instead of 3.35 s. The search's own pick swaps Conquest for Pain instead (it passed over the Divinity-3rd build for a "stacks Power" flag).
+1. **Burst: same items, but buy Divinity earlier (4th, or 3rd).** On the engine formula the live Burst order tops only 16% of the game states (was 81%). Buying Divinity before the two Haste items (Potency, Conquest) wins back the gap: Divinity 4th +0.054 over live, Divinity 3rd +0.056 (the two tie). Divinity 4th is the smaller change: the tab's core (first 3 items) stays. The search's own pick swaps Conquest for Pain instead (it passed over the Divinity-3rd build for a "stacks Power" flag).
 2. **Petrus's solo Parasite is gone everywhere.** The risky reading took a solo Parasite in all 6 of his tree cells; now in 0 of 6 (his cooldowns are longer, he can't do it safely). Freia still does (5 of 6 cells).
 3. **Most of the big moves in Basko's and Freia's older tools are NOT the Haste formula.** Those tools date from 12-20/21. Run today on the OLD formula they already give nearly the engine answers (e.g. Basko's 6th: Betrayal on both; Freia's search: first back Hunger + Consumption on both). So those results were stale for other reasons (the 12-21/22 game-file fixes). The Haste formula's own share is small there.
-4. **Two live first backs don't fit their own builds, and that isn't Haste either.** Armor: Hunger + Might beats the live Might by 0.052. Burst: Aggression; the live Power + Time isn't in the top 5 (Time builds into none of Destruction / Judgement / Rage). Same on the old formula. The first backs date from the 12-21 tab searches; the tab items changed since.
-5. **The searches that feed the guide's inputs now pick other builds** (Freia's search: core Ambition, Betrayal, Voracity; Basko's cooldown search: Betrayal, Justice, Rebirth core, max order W). They're kept in `results/engine_rerun/`, not over the old files, so the guide doesn't change by itself at publish: Muzzy's call.
+4. **Two live first backs fit Muzzy's rule but are no longer the best.** (Muzzy's rule, as the guide uses it: a first back buys only parts of the core **or** full build; tools/guide_data.py guard, tools/first_back_in_build.py `build_parts(core | full)`.) Both live ones fit: Might builds into Decay; Time builds into Potency and Conquest (Burst slots 4-5). Re-judged under that rule (the review's fb_guide_rule.json, same judge, gank weight 1):
+   - Armor: Hunger + Might +0.155 beats the live Might +0.103, by **0.052** (past the tie).
+   - Burst: Aggression (or Power + Aggression) +0.112 beats the live Power + Time **-0.052**, by **0.164**.
+   - Both winners are parts of the core, so they fit either reading of the rule.
+   - (My first write-up said "don't fit": my script counted only the first 3 items, so Power + Time wasn't even tried. Wrong rule, fixed here.)
+5. **The searches that feed the guide's inputs now pick other builds** (Freia's search: core Ambition, Betrayal, Voracity; Basko's cooldown search: Betrayal, Justice, Rebirth core, max order W; Salous's item search, see the Salous section). They're kept in `results/engine_rerun/`, not over the old files, so the guide doesn't change by itself at publish: Muzzy's call.
+   - Fixed in the review: item_builds.json (Salous's Sim's pick) had been written over; it's back to the old file, and a rebuilt guide now differs from the live one only in camp clear times (see Salous).
 
 ## Petrus: the 3 live tabs (tree picks = the live tabs' source)
 Judge: the goal's own (results/sim2_picks_tree.md), 81 game states, curves from his best first clear (the new tree cell: pigs first, ugger-wnw, blue buff, back at 4:52). First backs = the live guide's.
@@ -52,9 +58,25 @@ Judge: the goal's own (results/sim2_picks_tree.md), 81 game states, curves from 
 | 6 | Divinity | **Pain** | Conquest |
 - Scores (engine grid): live +0.942, tops 16% (was 81%). Engine pick +0.959, tops 56%. Best mean: the live items with Divinity 3rd, +0.998, tops 81%.
 - Gaps: pick vs live 0.017 (tie). Divinity 3rd vs live **0.056 (past the tie)**. The pick skipped Divinity 3rd only for a flag: "stacks Power: 56% of its stat vim" (a burst build stacking Power is the point of it).
+- Where Divinity goes, same six items (the review's re-score, results in .scratch/dawngate-engine-review/burst_rescore.json: no cache, the same 81-state grid, PYTHONHASHSEED=0; it reproduces the stored live +0.9415 and Divinity 3rd +0.9975 exactly):
+
+| Order (same six items) | Engine mean | Old-Haste mean |
+|---|---|---|
+| live: Destruction, Judgement, Rage, Potency, Conquest, Divinity | +0.9415 | +0.9793 |
+| Divinity 3rd: Destruction, Judgement, Divinity, Rage, Potency, Conquest | +0.9975 | +0.9741 |
+| **Divinity 4th: Destruction, Judgement, Rage, Divinity, Potency, Conquest** | **+0.9956** | +0.9708 |
+| Divinity 5th: Destruction, Judgement, Rage, Potency, Divinity, Conquest | +0.9642 | +0.9548 |
+- Divinity 4th ties Divinity 3rd (gap 0.002) and keeps the tab's core (first 3 items) as it is. Both beat live by about 0.055 (past the tie).
+- So the gain is buying Divinity **before the two Haste items** (Potency, Conquest), not beating Rage to slot 3. Haste is worth less on the engine formula, so Potency and Conquest early are worth less.
+- On the old formula the live order is ahead (+0.005 over Divinity 3rd, a tie). So the move is the Haste formula.
+- No sign of a scoring artefact (the review's checks): buy times follow item cost (Divinity 3rd lands at 946 s, Rage 3rd at 884 s); the six-item end state is the same; the gap is all in the kill judge (1.896 vs 1.778), gank / duel / reach about equal; with Aggression as first back instead of Power + Time the gap is the same (0.056).
+- Old-Haste checks, two of them: (1) the run's own `other_haste_model` re-judge (the engine finalists judged again on the old set) picks the live build exactly; (2) the review's separate old-formula re-score (table above) agrees.
 - Kill time at level 11 (ground-truth judge): live 3.35 s, Divinity 3rd 2.35 s; level 16 the same 2.83 s.
-- Old-Haste check: the run picks the live build exactly. So this is the formula.
-- **Verdict: slots 3-6 change. My read: keep the six items, buy Divinity 3rd (gap 0.056 over live, past the tie). For Muzzy.**
+  - These are **the same on the old formula** (Divinity 3rd was already faster at level 11 before), so this line is not evidence for the Haste formula.
+  - These kill times move in 0.5 s steps: the 1.0 s gap is two steps.
+  - Divinity 4th's level-11 kill = live's 3.35 s (Divinity isn't held yet at level 11).
+  - The guide's Burst note says level-11 kill "about 1.6 s": that number comes from another judge (BURST_CHECK). If the order changes, take the note's number from one judge only.
+- **Verdict: slots 3-6 change. My read: keep the six items, buy Divinity 4th (the smaller change: core unchanged; +0.054 over live, ties Divinity 3rd). Divinity 3rd is just as good. For Muzzy.**
 - Alt sells flipped, both inside the tie: Faith now sells Conquest (was Divinity; gap 0.028), Stability sells Divinity (was Conquest; gap 0.028).
 
 ### The other two readings (not on the guide)
@@ -116,14 +138,14 @@ Judge: the Sim-1 full judge of basko_his_build (level 16, 25:00, yardstick = the
 - **Verdict: same build (Muzzy's 5 + his 6th). The sim's 6th is Betrayal (gap 0.185 to Momentum, past the tie); first back Hunger + Command beats Command by 0.073. Neither change is the Haste formula.**
 
 ## First-clear tree table (results/first_clear_tree.json, 36 cells)
-- **19 of 36 best openings unchanged.** Mean value at 8:00 3,331 -> 3,296 Vim; the fixed route 2,976 -> 2,945 (cooldowns longer -> clears slower). Mean gain over the fixed route about the same (+354 -> +350).
+- **19 of 36 best openings unchanged**, counting the named choices (camps, ganks, backs). Comparing the full step lists gives **18**: Freia passive / bots keeps the same named steps, but its 'next' steps fall in other places. Mean value at 8:00 3,331 -> 3,296 Vim; the fixed route 2,976 -> 2,945 (cooldowns longer -> clears slower). Mean gain over the fixed route about the same (+354 -> +350).
 - Per jungler, cells unchanged: Basko 0/6 (but 5 of his 6 new best openings are ties: a runner-up within 25 Vim, the tree's tie line), Petrus 3/6, Salous 3/6, Freia 3/6, Desecrator 5/6, Viridian 5/6.
 - Petrus: pigs first, then ugger-wnw, blue buff, back (all 3 human / passive cells that changed). His risky solo Parasite: 6/6 cells -> 0/6.
 - Freia: risky solo Parasite 6/6 -> 5/6; on the 2014-human cell she keeps 31.5% Health; the tree takes it only above 30% (the 25% "safe" line + a 5-point margin, tools/first_clear_tree.py `solo_ok`), so a 1.5-point cushion (was 0.6).
 - Ganks in the best opening: 8 cells -> 6.
 - Biggest single drop: Salous aggressive / 2014 humans 3,341 -> 3,115 (its gank after the clear no longer pays).
 - Sensitivity (first_clear_tree_sens.json): see "Runs still going" (re-run on the current knobs, join 0.6).
-- Haste or other changes? Petrus's human / 2014-humans cell (the one his picks read), replayed on the old formula today: **exactly the stored row** (3,596.4 Vim, same opening, same risky Parasite at 36.1% Health). So that cell's change is all the Haste formula. The other 35 cells weren't replayed (~2 h). Since that table (26f3b09) the sim code the tree runs on changed only in the Haste formula (tools/basko.py, knobs) plus reporting fields in tools/first_clear_tree.py (git diff 26f3b09..HEAD), so the same is expected.
+- Haste or other changes? Petrus's human / 2014-humans cell (the one his picks read), replayed on the old formula today: **exactly the stored row** (3,596.4 Vim, same opening, same risky Parasite at 36.1% Health). So that cell's change is all the Haste formula. The other 35 cells weren't replayed (~2 h). Since that table (26f3b09) the sim code the tree runs on changed in the Haste formula (tools/basko.py, knobs), reporting fields in tools/first_clear_tree.py, and one real change there (git diff 26f3b09..HEAD -- tools/first_clear_tree.py, commit 5405eae, f review 3): the `gain` fed to the risky reading's tie-break is now the normal branch's gain (`normal_gain`), not the EV with the invade branch. That only touches the risky reading. So for the normal openings the same is expected; the risky column may also move for that reason.
 
 ## Haste study
 - The step-b question (flat_pct vs ratio) is settled by the engine code. haste_models.md re-run as asked, but on the engine defaults its rows aren't the old models any more: "flat_pct" there = flat percent with NO cap (cooldowns hit the 1% floor; Basko -2.6) and the "old (ratio, no cap)" row = the engine row. Read it as one model.
