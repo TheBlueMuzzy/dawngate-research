@@ -343,7 +343,7 @@ def run_sell(key="petrus_basic", minutes=SELL_MINUTES, item=ITEM, log=print):
         g = bb.scenario_wins([0.0] * len(grid), list(after), grid)
         rows.append({"minute": int(sell["t"] // 60), "new": sell["in"], "damage_item": is_damage_item(sell["in"], types),
                      "price": itm.full_cost(sell["in"]), "net_cost": itm.full_cost(sell["in"]) - sell_value(item),
-                     "t_swap_centre": round(float(np.dot([p["t_swap"] for p in per], w))),
+                     "t_swap_mean": round(float(np.dot([p["t_swap"] for p in per], w))),
                      "whole_margin": round(float(whole @ w), 4), "after_margin": round(float(after @ w), 4),
                      "after_by_judge": {k: round(float(np.dot([p[f"after_{k}"] for p in per], w)), 4) for k in need},
                      "after_worst": round(float(after.min()), 4), "after_best": round(float(after.max()), 4),
@@ -462,11 +462,11 @@ def write_report():
               "(the basic build's own measure, mostly the 7-23 minutes the sell doesn't touch).", ""]
         for m in d["minutes"]:
             rs = [r for r in d["rows"] if r["minute"] == m]
-            L += [f"### At {m}:00", "", "| new item | damage item | swap at (centre) | after | whole | after: duel / gank / reach | "
+            L += [f"### At {m}:00", "", "| new item | damage item | swap at (grid mean) | after | whole | after: duel / gank / reach | "
                   "wins after (> tie) on | worst / best state |", "|---|---|---|---|---|---|---|---|"]
             for r in rs:
                 j = r["after_by_judge"]
-                L.append(f"| {r['new']} | {'yes' if r['damage_item'] else 'no'} | {fmt(r['t_swap_centre'])} | {r['after_margin']:+.4f}"
+                L.append(f"| {r['new']} | {'yes' if r['damage_item'] else 'no'} | {fmt(r['t_swap_mean'])} | {r['after_margin']:+.4f}"
                          f"{' **beats tie**' if r['beats_tie_after'] else ''} | {r['whole_margin']:+.4f} | "
                          f"{j.get('duel', 0):+.3f} / {j.get('gank', 0):+.3f} / {j.get('reach', 0):+.3f} | {r['after_win_share']:.0%} | "
                          f"{r['after_worst']:+.3f} / {r['after_best']:+.3f} |")

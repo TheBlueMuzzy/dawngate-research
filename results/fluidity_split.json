@@ -1,0 +1,455 @@
+{
+ "note": "tools/fluidity_check.py --split: the basic build with parts of Fluidity switched off (knob fluidity_off, a wrapper on basko.compute_stats). worth_* = full Fluidity's score - this one's (how much that part is worth); worth_while_held = the same from Fluidity's buy to the end, per judge.",
+ "goal": "petrus_basic",
+ "build": [
+  "Judgement",
+  "Conquest",
+  "Fluidity",
+  "Ambition",
+  "Rage",
+  "Faith"
+ ],
+ "fluidity_slot": 3,
+ "tie": 0.04,
+ "rows": [
+  {
+   "label": "full",
+   "off": [],
+   "grid_mean": 0.1591,
+   "worth_whole": 0.0,
+   "worth_while_held": {
+    "score": 0.0,
+    "duel": 0.0,
+    "gank": 0.0,
+    "reach": 0.0
+   },
+   "by_buy": [
+    {
+     "t": 851,
+     "item": "Fluidity",
+     "score": 0.0,
+     "duel": 0.0,
+     "gank": 0.0,
+     "reach": 0.0
+    },
+    {
+     "t": 1039,
+     "item": "Ambition",
+     "score": 0.0,
+     "duel": 0.0,
+     "gank": 0.0,
+     "reach": 0.0
+    },
+    {
+     "t": 1205,
+     "item": "Rage",
+     "score": 0.0,
+     "duel": 0.0,
+     "gank": 0.0,
+     "reach": 0.0
+    },
+    {
+     "t": 1393,
+     "item": "Faith",
+     "score": 0.0,
+     "duel": 0.0,
+     "gank": 0.0,
+     "reach": 0.0
+    }
+   ]
+  },
+  {
+   "label": "no Haste on cooldowns",
+   "off": [
+    "cd"
+   ],
+   "grid_mean": 0.1541,
+   "worth_whole": 0.005,
+   "worth_while_held": {
+    "score": 0.0071,
+    "duel": 0.016,
+    "gank": 0.0,
+    "reach": 0.0
+   },
+   "by_buy": [
+    {
+     "t": 851,
+     "item": "Fluidity",
+     "score": 0.0042,
+     "duel": 0.0095,
+     "gank": 0.0,
+     "reach": 0.0
+    },
+    {
+     "t": 1039,
+     "item": "Ambition",
+     "score": 0.0042,
+     "duel": 0.0095,
+     "gank": 0.0,
+     "reach": 0.0
+    },
+    {
+     "t": 1205,
+     "item": "Rage",
+     "score": 0.0135,
+     "duel": 0.0304,
+     "gank": 0.0,
+     "reach": 0.0
+    },
+    {
+     "t": 1393,
+     "item": "Faith",
+     "score": 0.0077,
+     "duel": 0.0173,
+     "gank": 0.0,
+     "reach": 0.0
+    }
+   ]
+  },
+  {
+   "label": "no Haste on attack speed",
+   "off": [
+    "as"
+   ],
+   "grid_mean": 0.1497,
+   "worth_whole": 0.0094,
+   "worth_while_held": {
+    "score": 0.0137,
+    "duel": 0.0268,
+    "gank": 0.004,
+    "reach": 0.0
+   },
+   "by_buy": [
+    {
+     "t": 851,
+     "item": "Fluidity",
+     "score": 0.0278,
+     "duel": 0.0372,
+     "gank": 0.0254,
+     "reach": 0.0
+    },
+    {
+     "t": 1039,
+     "item": "Ambition",
+     "score": 0.0199,
+     "duel": 0.0394,
+     "gank": 0.0054,
+     "reach": 0.0
+    },
+    {
+     "t": 1205,
+     "item": "Rage",
+     "score": 0.0116,
+     "duel": 0.0217,
+     "gank": 0.0044,
+     "reach": 0.0
+    },
+    {
+     "t": 1393,
+     "item": "Faith",
+     "score": 0.0021,
+     "duel": 0.0115,
+     "gank": -0.0067,
+     "reach": 0.0
+    }
+   ]
+  },
+  {
+   "label": "no Haste on move speed",
+   "off": [
+    "move"
+   ],
+   "grid_mean": 0.1464,
+   "worth_whole": 0.0127,
+   "worth_while_held": {
+    "score": 0.0181,
+    "duel": 0.0,
+    "gank": 0.0318,
+    "reach": 0.036
+   },
+   "by_buy": [
+    {
+     "t": 851,
+     "item": "Fluidity",
+     "score": 0.0222,
+     "duel": 0.0,
+     "gank": 0.0406,
+     "reach": 0.0378
+    },
+    {
+     "t": 1039,
+     "item": "Ambition",
+     "score": 0.0178,
+     "duel": 0.0,
+     "gank": 0.0308,
+     "reach": 0.0367
+    },
+    {
+     "t": 1205,
+     "item": "Rage",
+     "score": 0.0185,
+     "duel": 0.0,
+     "gank": 0.0326,
+     "reach": 0.0359
+    },
+    {
+     "t": 1393,
+     "item": "Faith",
+     "score": 0.016,
+     "duel": 0.0,
+     "gank": 0.0273,
+     "reach": 0.0349
+    }
+   ]
+  },
+  {
+   "label": "no Haste at all",
+   "off": [
+    "cd",
+    "as",
+    "move"
+   ],
+   "grid_mean": 0.1305,
+   "worth_whole": 0.0286,
+   "worth_while_held": {
+    "score": 0.0412,
+    "duel": 0.048,
+    "gank": 0.0356,
+    "reach": 0.036
+   },
+   "by_buy": [
+    {
+     "t": 851,
+     "item": "Fluidity",
+     "score": 0.0514,
+     "duel": 0.0504,
+     "gank": 0.0559,
+     "reach": 0.0378
+    },
+    {
+     "t": 1039,
+     "item": "Ambition",
+     "score": 0.0493,
+     "duel": 0.0639,
+     "gank": 0.0379,
+     "reach": 0.0367
+    },
+    {
+     "t": 1205,
+     "item": "Rage",
+     "score": 0.0445,
+     "duel": 0.0537,
+     "gank": 0.0374,
+     "reach": 0.0359
+    },
+    {
+     "t": 1393,
+     "item": "Faith",
+     "score": 0.0311,
+     "duel": 0.0375,
+     "gank": 0.0237,
+     "reach": 0.0349
+    }
+   ]
+  },
+  {
+   "label": "no Power",
+   "off": [
+    "power"
+   ],
+   "grid_mean": 0.1084,
+   "worth_whole": 0.0507,
+   "worth_while_held": {
+    "score": 0.072,
+    "duel": 0.0536,
+    "gank": 0.1083,
+    "reach": 0.0
+   },
+   "by_buy": [
+    {
+     "t": 851,
+     "item": "Fluidity",
+     "score": 0.257,
+     "duel": 0.0641,
+     "gank": 0.5142,
+     "reach": 0.0
+    },
+    {
+     "t": 1039,
+     "item": "Ambition",
+     "score": 0.0418,
+     "duel": 0.0541,
+     "gank": 0.04,
+     "reach": 0.0
+    },
+    {
+     "t": 1205,
+     "item": "Rage",
+     "score": 0.0251,
+     "duel": 0.0422,
+     "gank": 0.0142,
+     "reach": 0.0
+    },
+    {
+     "t": 1393,
+     "item": "Faith",
+     "score": 0.0293,
+     "duel": 0.0505,
+     "gank": 0.0154,
+     "reach": 0.0
+    }
+   ]
+  },
+  {
+   "label": "no 10% move speed",
+   "off": [
+    "move_pct"
+   ],
+   "grid_mean": 0.1282,
+   "worth_whole": 0.0309,
+   "worth_while_held": {
+    "score": 0.0442,
+    "duel": 0.0,
+    "gank": 0.0801,
+    "reach": 0.0769
+   },
+   "by_buy": [
+    {
+     "t": 851,
+     "item": "Fluidity",
+     "score": 0.0476,
+     "duel": 0.0,
+     "gank": 0.0873,
+     "reach": 0.0788
+    },
+    {
+     "t": 1039,
+     "item": "Ambition",
+     "score": 0.043,
+     "duel": 0.0,
+     "gank": 0.077,
+     "reach": 0.0789
+    },
+    {
+     "t": 1205,
+     "item": "Rage",
+     "score": 0.0493,
+     "duel": 0.0,
+     "gank": 0.0917,
+     "reach": 0.0771
+    },
+    {
+     "t": 1393,
+     "item": "Faith",
+     "score": 0.04,
+     "duel": 0.0,
+     "gank": 0.0712,
+     "reach": 0.0751
+    }
+   ]
+  },
+  {
+   "label": "no move speed at all",
+   "off": [
+    "move",
+    "move_pct"
+   ],
+   "grid_mean": 0.1155,
+   "worth_whole": 0.0437,
+   "worth_while_held": {
+    "score": 0.0624,
+    "duel": 0.0,
+    "gank": 0.113,
+    "reach": 0.1098
+   },
+   "by_buy": [
+    {
+     "t": 851,
+     "item": "Fluidity",
+     "score": 0.0646,
+     "duel": 0.0,
+     "gank": 0.1169,
+     "reach": 0.1133
+    },
+    {
+     "t": 1039,
+     "item": "Ambition",
+     "score": 0.0653,
+     "duel": 0.0,
+     "gank": 0.1189,
+     "reach": 0.1125
+    },
+    {
+     "t": 1205,
+     "item": "Rage",
+     "score": 0.0667,
+     "duel": 0.0,
+     "gank": 0.1226,
+     "reach": 0.1098
+    },
+    {
+     "t": 1393,
+     "item": "Faith",
+     "score": 0.0586,
+     "duel": 0.0,
+     "gank": 0.1052,
+     "reach": 0.1069
+    }
+   ]
+  },
+  {
+   "label": "nothing (an empty slot)",
+   "off": [
+    "cd",
+    "as",
+    "move",
+    "power",
+    "move_pct"
+   ],
+   "grid_mean": 0.0509,
+   "worth_whole": 0.1082,
+   "worth_while_held": {
+    "score": 0.1547,
+    "duel": 0.105,
+    "gank": 0.2157,
+    "reach": 0.1098
+   },
+   "by_buy": [
+    {
+     "t": 851,
+     "item": "Fluidity",
+     "score": 0.3294,
+     "duel": 0.1164,
+     "gank": 0.5963,
+     "reach": 0.1133
+    },
+    {
+     "t": 1039,
+     "item": "Ambition",
+     "score": 0.1374,
+     "duel": 0.1235,
+     "gank": 0.1576,
+     "reach": 0.1125
+    },
+    {
+     "t": 1205,
+     "item": "Rage",
+     "score": 0.1229,
+     "duel": 0.096,
+     "gank": 0.1532,
+     "reach": 0.1098
+    },
+    {
+     "t": 1393,
+     "item": "Faith",
+     "score": 0.1058,
+     "duel": 0.098,
+     "gank": 0.1134,
+     "reach": 0.1069
+    }
+   ]
+  }
+ ],
+ "stored_grid_mean": 0.1591,
+ "runtime_s": 327
+}
