@@ -468,14 +468,20 @@ def test_stored_threat_table_is_measured_on_the_stronger_enemy():
 def test_last_round_is_from_the_final_build():
     first = {"wins": [{"slot": 2, "old": "F", "new": "S"}]}
     later = {"wins": [{"slot": 6, "old": "J", "new": "O"}]}
-    taken = {"swaps": first, "climb": {"final": {"order": ["A", "S"]},
+    taken = {"swaps": first, "pick": {"order": ["A", "F"]}, "climb": {"final": {"order": ["A", "S"]},
                                        "steps": [{"from": ["A", "F"], "report": None}, {"from": ["A", "S"], "report": later}]}}
     assert bb.last_round(taken) is later
-    none = {"swaps": first, "climb": {"final": {"order": ["A", "F"]}, "steps": [{"from": ["A", "F"], "report": None}]}}
+    none = {"swaps": first, "pick": {"order": ["A", "F"]}, "climb": {"final": {"order": ["A", "F"]},
+                                                                       "steps": [{"from": ["A", "F"], "report": None}]}}
     assert bb.last_round(none) is first                     # no swap taken: the first round IS from the final build
-    bad = {"swaps": first, "climb": {"final": {"order": ["A", "X"]}, "steps": [{"from": ["A", "F"], "report": None}]}}
+    bad = {"swaps": first, "pick": {"order": ["A", "F"]}, "climb": {"final": {"order": ["A", "X"]},
+                                                                      "steps": [{"from": ["A", "F"], "report": None}]}}
     with pytest.raises(ValueError):
         bb.last_round(bad)
+    seeded = {"swaps": first, "pick": {"order": ["A", "F"]}, "climb": {"final": {"order": ["P", "Q"]},
+                                                                         "steps": [{"from": ["P", "Q"], "report": None}]}}
+    with pytest.raises(ValueError):                          # a seed's climb must carry its own first round
+        bb.last_round(seeded)
 
 
 def _toy_seed_world(monkeypatch, combo_score):
@@ -508,6 +514,7 @@ def test_seed_check_takes_a_seed_that_beats_the_climb(monkeypatch):
     rec = bb.seed_check(goal, {}, res, "k", [list("PQRSTU")], log=lambda m: None)
     assert rec["tried"][0]["margin_vs_climbed"] == pytest.approx(0.5) and rec["tried"][0]["beats_tie"]
     assert rec["taken"]["final"] == list("PQRSTU") and res["climb"]["from_seed"] == list("PQRSTU")
+    assert res["climb"]["steps"][0]["report"]["swaps"][0]["old"] in "PQRSTU"   # the seed's own swaps, for last_round
     assert res["climb"]["final"]["mean"] == pytest.approx(0.5)
     assert res["climb"]["final_vs_suggested"]["margin"] == pytest.approx(0.5)
 

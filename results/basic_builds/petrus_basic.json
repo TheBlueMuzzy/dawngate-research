@@ -157,14 +157,14 @@
  ],
  "live_source": "data/suggested_builds.json (3 core + 2 offensive + 1st defensive)",
  "timings_s": {
-  "pairs": 514.2,
-  "stage1": 87.3,
-  "stage2": 133.3,
-  "grid": 756.1,
-  "playstyle": 214.2,
-  "other_haste_model": 339.5,
-  "total": 2076.7,
-  "with_swaps": 2285.3
+  "pairs": 3.2,
+  "stage1": 84.5,
+  "stage2": 0.3,
+  "grid": 1.7,
+  "playstyle": 0.7,
+  "other_haste_model": 0.7,
+  "total": 153.8,
+  "with_swaps": 169.4
  },
  "curves_from": {
   "policy": {
@@ -3053,7 +3053,7 @@
    ]
   ],
   "spike_field": 299,
-  "seconds": 214.2
+  "seconds": 0.7
  },
  "pick_reason": "fewer gap flags (0) than 2 of the 14 others; a clearer identity ('ability-combo assassin', 34% of its damage from one source) than 1 others (at most 30%); the highest top share (100%) of the 12 equally clear ones",
  "robust_pick_old_rule": [
@@ -13374,6 +13374,24 @@
    }
   }
  },
+ "seeds": {
+  "tried": [
+   {
+    "order": [
+     "Decay",
+     "Conquest",
+     "Fluidity",
+     "Faith",
+     "Order",
+     "Rampancy"
+    ],
+    "mean": 0.168,
+    "margin_vs_climbed": 0.0089,
+    "beats_tie": false
+   }
+  ],
+  "taken": null
+ },
  "anchors": [
   {
    "t": 540,
@@ -13448,8 +13466,8 @@
   ]
  },
  "cache": {
-  "hits": 8760,
-  "misses": 36338
+  "hits": 45827,
+  "misses": 243
  },
  "vs_suggested": {
   "pick": [

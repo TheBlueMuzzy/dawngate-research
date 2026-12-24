@@ -126,14 +126,14 @@
  ],
  "live_source": "data/suggested_builds.json (3 core + 2 offensive + 1st defensive)",
  "timings_s": {
-  "pairs": 467.7,
-  "stage1": 165.2,
-  "stage2": 152.2,
-  "grid": 585.8,
-  "playstyle": 115.9,
-  "other_haste_model": 193.6,
-  "total": 1742.6,
-  "with_swaps": 2200.9
+  "pairs": 2.2,
+  "stage1": 120.9,
+  "stage2": 2.1,
+  "grid": 1.9,
+  "playstyle": 0.8,
+  "other_haste_model": 0.7,
+  "total": 161.0,
+  "with_swaps": 175.3
  },
  "curves_from": {
   "policy": {
@@ -8379,7 +8379,7 @@
    ]
   ],
   "spike_field": 789,
-  "seconds": 115.9
+  "seconds": 0.8
  },
  "pick_reason": "fewer gap flags (0) than 2 of the 11 others; a clearer identity ('on-hit assassin', 56% of its damage from one source) than 5 others (at most 55%); the highest top share (98%) of the 5 equally clear ones",
  "robust_pick_old_rule": [
@@ -30905,6 +30905,24 @@
    }
   }
  },
+ "seeds": {
+  "tried": [
+   {
+    "order": [
+     "Conquest",
+     "Strife",
+     "Ambition",
+     "Judgement",
+     "Finesse",
+     "Justice"
+    ],
+    "mean": 0.1703,
+    "margin_vs_climbed": 0.0094,
+    "beats_tie": false
+   }
+  ],
+  "taken": null
+ },
  "anchors": [
   {
    "t": 540,
@@ -30980,8 +30998,8 @@
  ],
  "knobs": {},
  "cache": {
-  "hits": 22812,
-  "misses": 49657
+  "hits": 73279,
+  "misses": 162
  },
  "vs_suggested": {
   "pick": [

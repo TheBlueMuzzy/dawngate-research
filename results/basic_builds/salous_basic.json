@@ -138,14 +138,14 @@
  ],
  "live_source": "data/suggested_builds.json (3 core + 2 offensive + 1st defensive)",
  "timings_s": {
-  "pairs": 532.8,
-  "stage1": 138.3,
-  "stage2": 220.2,
-  "grid": 710.5,
-  "playstyle": 137.0,
-  "other_haste_model": 267.7,
-  "total": 2041.6,
-  "with_swaps": 2216.4
+  "pairs": 4.3,
+  "stage1": 130.9,
+  "stage2": 1.7,
+  "grid": 1.9,
+  "playstyle": 0.9,
+  "other_haste_model": 0.6,
+  "total": 202.7,
+  "with_swaps": 212.7
  },
  "curves_from": {
   "policy": {
@@ -11939,7 +11939,7 @@
    ]
   ],
   "spike_field": 1068,
-  "seconds": 137.0
+  "seconds": 0.9
  },
  "pick_reason": "a clearer identity ('auto-attack assassin', 55% of its damage from one source) than 2 others (at most 53%); the highest mean (+0.124) of the equally clear ones with the top share (99%)",
  "robust_pick_old_rule": [
@@ -24337,6 +24337,24 @@
    }
   }
  },
+ "seeds": {
+  "tried": [
+   {
+    "order": [
+     "Judgement",
+     "Conquest",
+     "Fluidity",
+     "Strife",
+     "Ambition",
+     "Justice"
+    ],
+    "mean": 0.0549,
+    "margin_vs_climbed": -0.0694,
+    "beats_tie": false
+   }
+  ],
+  "taken": null
+ },
  "anchors": [
   {
    "t": 540,
@@ -24412,8 +24430,8 @@
  ],
  "knobs": {},
  "cache": {
-  "hits": 20136,
-  "misses": 43531
+  "hits": 64396,
+  "misses": 243
  },
  "vs_suggested": {
   "pick": [

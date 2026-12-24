@@ -339,7 +339,9 @@ def seed_check(goal, setup, res, key, seeds, log=print, tie=None):
     if not best["beats_tie"]:
         return rec
     cl2 = climb(goal, setup, res["curves"], tuple(best["order"]), key, suggested=res.get("live"), log=log)
-    cl2.pop("first_round")
+    first = cl2.pop("first_round")
+    if cl2["steps"][0].get("report") is None:      # the seed's own first round (res["swaps"] is the search pick's)
+        cl2["steps"][0]["report"] = first
     if cl2["final"]["mean"] > res["climb"]["final"]["mean"]:
         rec["taken"] = {"seed": best["order"], "final": cl2["final"]["order"], "mean": cl2["final"]["mean"],
                         "replaced": {"order": res["climb"]["final"]["order"], "mean": res["climb"]["final"]["mean"]}}
@@ -447,10 +449,13 @@ def last_round(res):
     reads these, so its swaps are for items that are in the basic build."""
     cl = res["climb"]
     st = cl["steps"][-1]
-    rep = st["report"] if st.get("report") is not None else res["swaps"]
     if st["from"] != cl["final"]["order"]:
         raise ValueError(f"the climb's last round is from {st['from']}, not the final build {cl['final']['order']}")
-    return rep
+    if st.get("report") is not None:
+        return st["report"]
+    if list(res["pick"]["order"]) != list(st["from"]):
+        raise ValueError(f"no swap report from the final build {st['from']} (res['swaps'] is from the search pick)")
+    return res["swaps"]
 
 
 def write_report(allres=None):
