@@ -19,7 +19,11 @@ Judge: duel 1, gank 1, reach 0.25. Tie threshold 0.04. 'mean' = the robustness g
 - **Basic build: Conquest 8:38, Strife 12:03, Ambition 14:58, Judgement 17:53, Ruin 21:07, Justice 24:41** (grid mean +0.161, worst -0.061).
 - Suggested: Glory, Rebirth, Subjugation, Adamance, Betrayal, Faith (grid mean -0.200, worst -0.594). Basic build - suggested = +0.361 vs tie 0.04: **beats it**.
 - Search pick: Conquest, Fluidity, Ambition, Judgement, Ruin, Justice (grid mean +0.066, top share 98%; vs suggested +0.266, beats it). Identity: on-hit assassin.
-- Seed check (g review): Conquest, Strife, Ambition, Judgement, Finesse, Justice plays the grid at +0.170, +0.009 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), this run's search pick: Conquest, Fluidity, Ambition, Judgement, Ruin, Justice plays the grid at +0.066, -0.095 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), step g pass 1 pick: Conquest, Fluidity, Ambition, Judgement, Finesse, Justice plays the grid at +0.080, -0.081 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), step g final (pass 2): Conquest, Strife, Ambition, Judgement, Finesse, Justice plays the grid at +0.170, +0.009 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), the game's suggested build (data/suggested_builds.json): Glory, Rebirth, Subjugation, Adamance, Betrayal, Faith plays the grid at -0.200, -0.361 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), live guide (guide_data.py sim_builds['basko'], basko_his_build.json): Justice, Ambition, Subjugation, Rebirth, Conquest, Momentum plays the grid at -0.094, -0.255 vs the build climbed from the search pick (inside the tie or behind: not used)
 - Stage 1 -> 2: the stage-2 winner's stage-1 rank 3544 of 14,400,000; rank correlation -0.12 (all judged), -0.134 (top N).
 - Swap round 1 from Conquest, Fluidity, Ambition, Judgement, Ruin, Justice: 270 swaps, 41 win at the centre (7 beat the tie); best on the grid: slot 2 Fluidity -> Strife +0.0949 -> **taken**
 - Swap round 2 from Conquest, Strife, Ambition, Judgement, Ruin, Justice: 270 swaps, 58 win at the centre (0 beat the tie); best on the grid: slot 5 Ruin -> Destruction +0.0123 -> not taken (inside the tie)
@@ -85,7 +89,11 @@ Best swap per slot from the search pick (wins or not), and where it wins on the 
 - **Basic build: Judgement 7:16, Conquest 11:40, Fluidity 14:03, Ambition 17:08, Rage 19:52, Faith 22:57** (grid mean +0.159, worst -0.095).
 - Suggested: Adamance, Stability, Subjugation, Preservation, Judgement, Passion (grid mean -0.114, worst -0.389; holds items outside his pool). Basic build - suggested = +0.273 vs tie 0.04: **beats it**.
 - Search pick: Judgement, Conquest, Fluidity, Ambition, Rage, Faith (grid mean +0.159, top share 100%; vs suggested +0.273, beats it). Identity: ability-combo assassin.
-- Seed check (g review): Decay, Conquest, Fluidity, Faith, Order, Rampancy plays the grid at +0.168, +0.009 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), step g pass 2 pick = final: Decay, Conquest, Fluidity, Faith, Order, Rampancy plays the grid at +0.168, +0.009 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), the game's suggested build (data/suggested_builds.json): Adamance, Stability, Subjugation, Conquest, Judgement, Passion plays the grid at -0.097, -0.256 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), live guide tab 'armor' (guide_data.py _tabs): Decay, Conquest, Ambition, Subjugation, Adamance, Defiance plays the grid at +0.134, -0.025 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), live guide tab 'scaling' (guide_data.py _tabs): Strife, Subjugation, Judgement, Decay, Faith, Rampancy plays the grid at +0.065, -0.094 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), live guide tab 'burst' (guide_data.py _tabs): Destruction, Judgement, Rage, Potency, Conquest, Divinity plays the grid at +0.143, -0.017 vs the build climbed from the search pick (inside the tie or behind: not used)
 - Stage 1 -> 2: the stage-2 winner's stage-1 rank 292 of 14,400,000; rank correlation -0.077 (all judged), -0.213 (top N).
 - Swap round 1 from Judgement, Conquest, Fluidity, Ambition, Rage, Faith: 223 swaps, 0 win at the centre (0 beat the tie); best on the grid: slot 2 Conquest -> Decay +0.0215 -> not taken (inside the tie)
 
@@ -110,7 +118,8 @@ Best swap per slot from the search pick (wins or not), and where it wins on the 
 - **Basic build: Judgement 8:03, Strife 11:49, Conquest 14:47, Ambition 17:45, Rampancy 20:23, Justice 24:01** (grid mean +0.124, worst -0.124).
 - Suggested: Vengeance, Passion, Betrayal, Ambition, Adamance, Preservation (grid mean -0.069, worst -0.356; holds items outside his pool). Basic build - suggested = +0.194 vs tie 0.04: **beats it**.
 - Search pick: Judgement, Strife, Conquest, Ambition, Rampancy, Justice (grid mean +0.124, top share 99%; vs suggested +0.194, beats it). Identity: auto-attack assassin.
-- Seed check (g review): Judgement, Conquest, Fluidity, Strife, Ambition, Justice plays the grid at +0.055, -0.069 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), step g pass 1 / 2 pick = final: Judgement, Conquest, Fluidity, Strife, Ambition, Justice plays the grid at +0.055, -0.069 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), the game's suggested build (data/suggested_builds.json): Vengeance, Passion, Betrayal, Ambition, Adamance, Conquest plays the grid at -0.066, -0.191 vs the build climbed from the search pick (inside the tie or behind: not used)
 - Stage 1 -> 2: the stage-2 winner's stage-1 rank 567441 of 14,400,000; rank correlation -0.001 (all judged), -0.013 (top N).
 - Swap round 1 from Judgement, Strife, Conquest, Ambition, Rampancy, Justice: 260 swaps, 38 win at the centre (0 beat the tie); best on the grid: slot 6 Justice -> Faith +0.0064 -> not taken (inside the tie)
 
@@ -172,7 +181,11 @@ Best swap per slot from the search pick (wins or not), and where it wins on the 
 - **Basic build: Ambition 7:55, Strife 11:41, Equilibrium 14:40, Voracity 18:00, Judgement 21:00, Valor 24:20** (grid mean +0.066, worst -0.149).
 - Suggested: Adamance, Ambition, Ruin, Betrayal, Finesse, Rebirth (grid mean -0.149, worst -0.415). Basic build - suggested = +0.215 vs tie 0.04: **beats it**.
 - Search pick: Ambition, Fluidity, Equilibrium, Voracity, Judgement, Valor (grid mean +0.024, top share 100%; vs suggested +0.174, beats it). Identity: auto-attack glass cannon with sustain.
-- Seed check (g review): Decay, Ambition, Faith, Strife, Equilibrium, Judgement plays the grid at +0.042, -0.024 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), this run's search pick: Ambition, Fluidity, Equilibrium, Voracity, Judgement, Valor plays the grid at +0.024, -0.041 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), step g pass 1 / 2 pick: Fluidity, Ambition, Faith, Strife, Equilibrium, Judgement plays the grid at -0.011, -0.077 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), step g final (pass 2): Decay, Ambition, Faith, Strife, Equilibrium, Judgement plays the grid at +0.042, -0.024 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), the game's suggested build (data/suggested_builds.json): Adamance, Ambition, Ruin, Betrayal, Finesse, Rebirth plays the grid at -0.149, -0.215 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), live guide (guide_data.py sim_builds['freia'], freia_last_slot.json): Voracity, Ambition, Creation, Justice, Zeal, Rebirth plays the grid at -0.077, -0.143 vs the build climbed from the search pick (inside the tie or behind: not used)
 - Stage 1 -> 2: the stage-2 winner's stage-1 rank 761373 of 14,400,000; rank correlation 0.058 (all judged), 0.011 (top N).
 - Swap round 1 from Ambition, Fluidity, Equilibrium, Voracity, Judgement, Valor: 265 swaps, 14 win at the centre (0 beat the tie); best on the grid: slot 2 Fluidity -> Strife +0.0414 -> **taken**
 - Swap round 2 from Ambition, Strife, Equilibrium, Voracity, Judgement, Valor: 265 swaps, 15 win at the centre (0 beat the tie); best on the grid: slot 6 Valor -> Faith +0.0099 -> not taken (inside the tie)
@@ -211,7 +224,9 @@ Best swap per slot from the search pick (wins or not), and where it wins on the 
 - **Basic build: Destruction 8:50, Decay 12:28, Faith 15:26, Order 17:44, Oppression 20:43, Conquest 23:41** (grid mean +0.171, worst -0.010).
 - Suggested: Equilibrium, Oppression, Decay, Chaos, Adamance, Subjugation (grid mean -0.018, worst -0.240; holds items outside his pool). Basic build - suggested = +0.188 vs tie 0.04: **beats it**.
 - Search pick: Conquest, Strife, Fluidity, Faith, Equilibrium, Judgement (grid mean +0.082, top share 91%; vs suggested +0.099, beats it). Identity: auto-attack bruiser.
-- Seed check (g review): Destruction, Decay, Faith, Order, Oppression, Conquest plays the grid at +0.171, +0.089 vs the build climbed from the search pick -> **beats the tie: the climb ran from it**
+- Seed check (g review), step g pass 2 pick: Destruction, Fluidity, Faith, Order, Oppression, Conquest plays the grid at +0.098, +0.017 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), step g final (pass 2): Destruction, Decay, Faith, Order, Oppression, Conquest plays the grid at +0.171, +0.089 vs the build climbed from the search pick -> **beats the tie: the climb ran from it**
+- Seed check (g review), the game's suggested build (data/suggested_builds.json): Equilibrium, Oppression, Decay, Destruction, Adamance, Subjugation plays the grid at +0.012, -0.070 vs the build climbed from the search pick (inside the tie or behind: not used)
   - taken: the climb from it ends at Destruction, Decay, Faith, Order, Oppression, Conquest (+0.171); it replaces Conquest, Strife, Fluidity, Faith, Equilibrium, Judgement (+0.082)
 - Stage 1 -> 2: the stage-2 winner's stage-1 rank 2874 of 14,400,000; rank correlation 0.248 (all judged), 0.214 (top N).
 - Swap round 1 from Destruction, Decay, Faith, Order, Oppression, Conquest: 261 swaps, 3 win at the centre (0 beat the tie); best on the grid: slot 6 Conquest -> Equilibrium +0.0031 -> not taken (inside the tie)
@@ -252,7 +267,9 @@ Best swap per slot from the search pick (wins or not), and where it wins on the 
 - **Basic build: Conquest 8:24, Ambition 12:17, Creation 14:53, Subjugation 18:09, Betrayal 21:44, Equilibrium 24:40** (grid mean +0.157, worst -0.148).
 - Suggested: Conquest, Passion, Divinity, Rage, Adamance, Subjugation (grid mean -0.019, worst -0.479). Basic build - suggested = +0.175 vs tie 0.04: **beats it**.
 - Search pick: Conquest, Ambition, Creation, Subjugation, Betrayal, Equilibrium (grid mean +0.157, top share 91%; vs suggested +0.175, beats it). Identity: auto-attack glass cannon with sustain.
-- Seed check (g review): Conquest, Decay, Ambition, Equilibrium, Faith, Judgement plays the grid at +0.191, +0.034 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), step g pass 2 pick: Conquest, Fluidity, Ambition, Equilibrium, Faith, Judgement plays the grid at +0.127, -0.030 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), step g final (pass 2): Conquest, Decay, Ambition, Equilibrium, Faith, Judgement plays the grid at +0.191, +0.034 vs the build climbed from the search pick (inside the tie or behind: not used)
+- Seed check (g review), the game's suggested build (data/suggested_builds.json): Conquest, Passion, Divinity, Rage, Adamance, Subjugation plays the grid at -0.019, -0.175 vs the build climbed from the search pick (inside the tie or behind: not used)
 - Stage 1 -> 2: the stage-2 winner's stage-1 rank 12421 of 14,400,000; rank correlation 0.254 (all judged), 0.203 (top N).
 - Swap round 1 from Conquest, Ambition, Creation, Subjugation, Betrayal, Equilibrium: 265 swaps, 21 win at the centre (0 beat the tie); best on the grid: slot 5 Betrayal -> Voracity +0.0179 -> not taken (inside the tie)
 

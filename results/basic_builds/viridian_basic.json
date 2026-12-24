@@ -130,14 +130,14 @@
  ],
  "live_source": "data/suggested_builds.json (3 core + 2 offensive + 1st defensive)",
  "timings_s": {
-  "pairs": 2.2,
-  "stage1": 124.0,
-  "stage2": 1.8,
-  "grid": 2.0,
+  "pairs": 2.0,
+  "stage1": 120.9,
+  "stage2": 2.8,
+  "grid": 1.9,
   "playstyle": 0.9,
   "other_haste_model": 0.7,
-  "total": 160.8,
-  "with_swaps": 173.8
+  "total": 160.7,
+  "with_swaps": 170.4
  },
  "curves_from": {
   "policy": {
@@ -24182,18 +24182,48 @@
    {
     "order": [
      "Conquest",
+     "Fluidity",
+     "Ambition",
+     "Equilibrium",
+     "Faith",
+     "Judgement"
+    ],
+    "from": "step g pass 2 pick",
+    "mean": 0.1269,
+    "margin_vs_climbed": -0.0298,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Conquest",
      "Decay",
      "Ambition",
      "Equilibrium",
      "Faith",
      "Judgement"
     ],
+    "from": "step g final (pass 2)",
     "mean": 0.1908,
     "margin_vs_climbed": 0.0342,
     "beats_tie": false
+   },
+   {
+    "order": [
+     "Conquest",
+     "Passion",
+     "Divinity",
+     "Rage",
+     "Adamance",
+     "Subjugation"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)",
+    "mean": -0.0189,
+    "margin_vs_climbed": -0.1755,
+    "beats_tie": false
    }
   ],
-  "taken": null
+  "taken": null,
+  "climbed_build_is_also": "this run's search pick"
  },
  "anchors": [
   {
@@ -24270,8 +24300,8 @@
  ],
  "knobs": {},
  "cache": {
-  "hits": 64585,
-  "misses": 324
+  "hits": 65719,
+  "misses": 162
  },
  "vs_suggested": {
   "pick": [

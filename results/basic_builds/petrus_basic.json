@@ -157,14 +157,14 @@
  ],
  "live_source": "data/suggested_builds.json (3 core + 2 offensive + 1st defensive)",
  "timings_s": {
-  "pairs": 3.2,
-  "stage1": 84.5,
+  "pairs": 1.4,
+  "stage1": 83.3,
   "stage2": 0.3,
-  "grid": 1.7,
-  "playstyle": 0.7,
+  "grid": 1.8,
+  "playstyle": 0.6,
   "other_haste_model": 0.7,
-  "total": 153.8,
-  "with_swaps": 169.4
+  "total": 122.1,
+  "with_swaps": 178.7
  },
  "curves_from": {
   "policy": {
@@ -3053,7 +3053,7 @@
    ]
   ],
   "spike_field": 299,
-  "seconds": 0.7
+  "seconds": 0.6
  },
  "pick_reason": "fewer gap flags (0) than 2 of the 14 others; a clearer identity ('ability-combo assassin', 34% of its damage from one source) than 1 others (at most 30%); the highest top share (100%) of the 12 equally clear ones",
  "robust_pick_old_rule": [
@@ -13385,12 +13385,70 @@
      "Order",
      "Rampancy"
     ],
+    "from": "step g pass 2 pick = final",
     "mean": 0.168,
     "margin_vs_climbed": 0.0089,
     "beats_tie": false
+   },
+   {
+    "order": [
+     "Adamance",
+     "Stability",
+     "Subjugation",
+     "Conquest",
+     "Judgement",
+     "Passion"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)",
+    "mean": -0.0965,
+    "margin_vs_climbed": -0.2556,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Decay",
+     "Conquest",
+     "Ambition",
+     "Subjugation",
+     "Adamance",
+     "Defiance"
+    ],
+    "from": "live guide tab 'armor' (guide_data.py _tabs)",
+    "mean": 0.134,
+    "margin_vs_climbed": -0.0251,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Strife",
+     "Subjugation",
+     "Judgement",
+     "Decay",
+     "Faith",
+     "Rampancy"
+    ],
+    "from": "live guide tab 'scaling' (guide_data.py _tabs)",
+    "mean": 0.065,
+    "margin_vs_climbed": -0.0941,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Destruction",
+     "Judgement",
+     "Rage",
+     "Potency",
+     "Conquest",
+     "Divinity"
+    ],
+    "from": "live guide tab 'burst' (guide_data.py _tabs)",
+    "mean": 0.1426,
+    "margin_vs_climbed": -0.0165,
+    "beats_tie": false
    }
   ],
-  "taken": null
+  "taken": null,
+  "climbed_build_is_also": "this run's search pick"
  },
  "anchors": [
   {
@@ -13466,8 +13524,8 @@
   ]
  },
  "cache": {
-  "hits": 45827,
-  "misses": 243
+  "hits": 46556,
+  "misses": 1458
  },
  "vs_suggested": {
   "pick": [

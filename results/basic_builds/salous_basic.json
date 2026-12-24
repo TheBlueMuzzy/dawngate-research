@@ -138,14 +138,14 @@
  ],
  "live_source": "data/suggested_builds.json (3 core + 2 offensive + 1st defensive)",
  "timings_s": {
-  "pairs": 4.3,
-  "stage1": 130.9,
-  "stage2": 1.7,
+  "pairs": 1.9,
+  "stage1": 124.1,
+  "stage2": 1.8,
   "grid": 1.9,
   "playstyle": 0.9,
-  "other_haste_model": 0.6,
-  "total": 202.7,
-  "with_swaps": 212.7
+  "other_haste_model": 0.7,
+  "total": 164.2,
+  "with_swaps": 174.0
  },
  "curves_from": {
   "policy": {
@@ -24348,12 +24348,28 @@
      "Ambition",
      "Justice"
     ],
+    "from": "step g pass 1 / 2 pick = final",
     "mean": 0.0549,
     "margin_vs_climbed": -0.0694,
     "beats_tie": false
+   },
+   {
+    "order": [
+     "Vengeance",
+     "Passion",
+     "Betrayal",
+     "Ambition",
+     "Adamance",
+     "Conquest"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)",
+    "mean": -0.0662,
+    "margin_vs_climbed": -0.1905,
+    "beats_tie": false
    }
   ],
-  "taken": null
+  "taken": null,
+  "climbed_build_is_also": "this run's search pick"
  },
  "anchors": [
   {
@@ -24430,8 +24446,8 @@
  ],
  "knobs": {},
  "cache": {
-  "hits": 64396,
-  "misses": 243
+  "hits": 65044,
+  "misses": 81
  },
  "vs_suggested": {
   "pick": [

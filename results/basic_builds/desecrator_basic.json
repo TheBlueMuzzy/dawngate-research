@@ -138,14 +138,14 @@
  ],
  "live_source": "data/suggested_builds.json (3 core + 2 offensive + 1st defensive)",
  "timings_s": {
-  "pairs": 1.8,
-  "stage1": 109.4,
-  "stage2": 1.1,
-  "grid": 1.8,
-  "playstyle": 0.7,
-  "other_haste_model": 0.6,
-  "total": 141.2,
-  "with_swaps": 147.2
+  "pairs": 2.1,
+  "stage1": 129.8,
+  "stage2": 2.0,
+  "grid": 2.1,
+  "playstyle": 1.7,
+  "other_haste_model": 1.4,
+  "total": 169.3,
+  "with_swaps": 187.5
  },
  "curves_from": {
   "policy": {
@@ -8385,7 +8385,7 @@
    ]
   ],
   "spike_field": 777,
-  "seconds": 0.7
+  "seconds": 1.7
  },
  "pick_reason": "fewer gap flags (0) than 6 of the 23 others; a clearer identity ('auto-attack bruiser', 50% of its damage from one source) than 13 others (at most 50%); the highest top share (91%) of the 5 equally clear ones",
  "robust_pick_old_rule": [
@@ -28098,15 +28098,44 @@
    {
     "order": [
      "Destruction",
+     "Fluidity",
+     "Faith",
+     "Order",
+     "Oppression",
+     "Conquest"
+    ],
+    "from": "step g pass 2 pick",
+    "mean": 0.0983,
+    "margin_vs_climbed": 0.0165,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Destruction",
      "Decay",
      "Faith",
      "Order",
      "Oppression",
      "Conquest"
     ],
+    "from": "step g final (pass 2)",
     "mean": 0.1709,
     "margin_vs_climbed": 0.0892,
     "beats_tie": true
+   },
+   {
+    "order": [
+     "Equilibrium",
+     "Oppression",
+     "Decay",
+     "Destruction",
+     "Adamance",
+     "Subjugation"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)",
+    "mean": 0.0118,
+    "margin_vs_climbed": -0.0699,
+    "beats_tie": false
    }
   ],
   "taken": {
@@ -28118,6 +28147,7 @@
     "Oppression",
     "Conquest"
    ],
+   "seed_from": "step g final (pass 2)",
    "final": [
     "Destruction",
     "Decay",
@@ -28138,7 +28168,8 @@
     ],
     "mean": 0.0817
    }
-  }
+  },
+  "climbed_build_is_also": "this run's search pick"
  },
  "anchors": [
   {
@@ -28216,8 +28247,8 @@
  ],
  "knobs": {},
  "cache": {
-  "hits": 72118,
-  "misses": 0
+  "hits": 72604,
+  "misses": 486
  },
  "vs_suggested": {
   "pick": [

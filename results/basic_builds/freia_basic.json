@@ -145,14 +145,14 @@
  ],
  "live_source": "data/suggested_builds.json (3 core + 2 offensive + 1st defensive)",
  "timings_s": {
-  "pairs": 4.2,
-  "stage1": 231.8,
-  "stage2": 2.1,
+  "pairs": 2.0,
+  "stage1": 225.1,
+  "stage2": 2.2,
   "grid": 2.7,
   "playstyle": 0.9,
-  "other_haste_model": 1.3,
-  "total": 259.7,
-  "with_swaps": 274.0
+  "other_haste_model": 1.1,
+  "total": 250.0,
+  "with_swaps": 271.0
  },
  "curves_from": {
   "policy": {
@@ -31985,6 +31985,34 @@
   "tried": [
    {
     "order": [
+     "Ambition",
+     "Fluidity",
+     "Equilibrium",
+     "Voracity",
+     "Judgement",
+     "Valor"
+    ],
+    "from": "this run's search pick",
+    "mean": 0.0243,
+    "margin_vs_climbed": -0.0414,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Fluidity",
+     "Ambition",
+     "Faith",
+     "Strife",
+     "Equilibrium",
+     "Judgement"
+    ],
+    "from": "step g pass 1 / 2 pick",
+    "mean": -0.0112,
+    "margin_vs_climbed": -0.0769,
+    "beats_tie": false
+   },
+   {
+    "order": [
      "Decay",
      "Ambition",
      "Faith",
@@ -31992,12 +32020,42 @@
      "Equilibrium",
      "Judgement"
     ],
+    "from": "step g final (pass 2)",
     "mean": 0.0415,
     "margin_vs_climbed": -0.0242,
     "beats_tie": false
+   },
+   {
+    "order": [
+     "Adamance",
+     "Ambition",
+     "Ruin",
+     "Betrayal",
+     "Finesse",
+     "Rebirth"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)",
+    "mean": -0.1495,
+    "margin_vs_climbed": -0.2152,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Voracity",
+     "Ambition",
+     "Creation",
+     "Justice",
+     "Zeal",
+     "Rebirth"
+    ],
+    "from": "live guide (guide_data.py sim_builds['freia'], freia_last_slot.json)",
+    "mean": -0.077,
+    "margin_vs_climbed": -0.1427,
+    "beats_tie": false
    }
   ],
-  "taken": null
+  "taken": null,
+  "climbed_build_is_also": null
  },
  "anchors": [
   {
@@ -32074,8 +32132,8 @@
  ],
  "knobs": {},
  "cache": {
-  "hits": 75727,
-  "misses": 405
+  "hits": 77266,
+  "misses": 810
  },
  "vs_suggested": {
   "pick": [

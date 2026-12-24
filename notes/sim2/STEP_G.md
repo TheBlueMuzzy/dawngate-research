@@ -20,6 +20,7 @@ Branch `dev/sim2-c`.
 - **Every basic build beats the game's suggested build, everywhere on the grid**: in all 81 states, for all six (0 of 81 at or below the tie). By +0.18 to +0.36, 4 to 9 times the tie. Smallest single state: Viridian +0.067.
 - **Bold** = a swap the climb took. Both take **Fluidity** out for **Strife** (Basko +0.095 on the grid, wins 94% of it; Freia +0.041, wins 43%). Fluidity is still in 4 of 6 search picks (not Salous's or Viridian's) and stays in Petrus's build.
   - The step (g) "why" (Haste piling up past a 67 cooldown cap) is **withdrawn**: the engine has no cap, and Freia's and Desecrator's step-g swaps happened with 0 Haste past it. The likelier reason is Strife's kill stacks (it grows after you buy it; see 5a).
+- **Why the seed check is there**: stage 1 ranks builds by a quick worth estimate, not by fights, so it can rank a good build out before the fights ever see it. So every known build for the shaper is also played in the fights, and the best one wins if it's clearly better.
 - **The re-search is not the last word.** On the same judge, step (g)'s old builds are within the tie for Basko, Petrus and Viridian, and clearly better for Desecrator. The stage-1 worth ranking can rank the best build out (winners' stage-1 ranks: up to 761,373 for Freia). So the climb's result is now checked against known-good builds (the seed check, "Review fixes").
 - **Item worth, refreshed on the engine formula** (results/vim_values_g.json): Salous and Desecrator are now level 7 at 9:00 (was 8; slower clears). Biggest moves (basic goal): Viridian's Decay 1.03 -> 0.75, Desecrator's Conquest 1.25 -> 1.07, Basko's Resonance 1.13 -> 0.94.
 - **The worth ranking (stage 1) predicts the fights badly on these big pools.** Rank correlation stage 1 vs stage 2: Basko -0.12, Petrus -0.08, Salous 0.00, Freia +0.06, Desecrator +0.25, Viridian +0.25.
@@ -77,6 +78,18 @@ Branch `dev/sim2-c`.
 | Desecrator | nothing | Conquest, Strife, Fluidity, Faith, Equilibrium, Judgement | 2,874 | 16 (1) | Best: Conquest -> Equilibrium +0.003: stop. **Seed (step g's Destruction, Decay, Faith, Order, Oppression, Conquest) +0.089, wins 96% of the grid: taken**; its own best swap Conquest -> Equilibrium +0.003: stop |
 | Viridian | nothing | Conquest, Ambition, Creation, Subjugation, Betrayal, Equilibrium | 12,421 | 21 (0) | Best: Betrayal -> Voracity +0.018: stop. Seed +0.034 (36% of the grid): inside the tie |
 - "Seed" = step (g)'s final build for that shaper, played on the same grid (results/basic_builds/seeds.json). See "Review fixes" 1.
+- **Every known build as a seed** (pass 3c, 2026-12-24; the main chat's call): step (g)'s pass 1 / pass 2 picks and finals, this run's search pick, the game's suggested build (made legal where it broke the goal's rules), and the live guide builds for Basko, Petrus and Freia. Each plays the same 81-state grid; the margin is vs the climbed build (+ = the seed is better; the tie is 0.04):
+
+| Jungler | best seed (margin) | the other seeds | result |
+|---|---|---|---|
+| Basko | step g final +0.009 | step g pass 1 pick -0.081, this run's search pick -0.095, live guide (his build: Justice, Ambition, Subjugation, Rebirth, Conquest, Momentum) -0.255, suggested -0.361 | inside the tie: climbed build kept |
+| Petrus | step g final +0.009 | live tab burst -0.017, live tab armor -0.025 (Vengeance made Conquest), live tab scaling -0.094, suggested -0.256 (Preservation made Conquest) | inside the tie: kept |
+| Salous | step g final -0.069 | suggested -0.191 (Preservation made Conquest) | kept |
+| Freia | step g final -0.024 | this run's search pick -0.041, step g pick -0.077, live guide (Voracity, Ambition, Creation, Justice, Zeal, Rebirth) -0.143, suggested -0.215 | kept |
+| Desecrator | **step g final +0.089** | step g pick +0.017, suggested -0.070 (Chaos made Destruction) | **step g's build taken** (its own climb found no swap past the tie) |
+| Viridian | step g final +0.034 | step g pick -0.030, suggested -0.176 | inside the tie: kept |
+- So the seeds change only Desecrator. No live guide build or suggested build comes near the basic builds (-0.017 to -0.361). The closest is Petrus's live burst tab (-0.017, inside the tie).
+- Made legal: an item that breaks the goal's rules (outside the pool, or sharing a unique passive with an earlier item) is swapped for the legal item of best worth (tools/basic_builds.py make_legal). The suggested build's own score in section 4 is still the build as written.
 - Freia's slot-2 Strife swap won only 0.041 on the grid, just past the tie; Freia's step-g Fluidity -> Decay slot-1 swap isn't there any more (Decay's worth dropped on the engine formula).
 - Swaps from the FINAL build that beat the tie: none, for any of the six (results/basic_builds.json `winning_swaps_from_basic_build`).
 - Dropped items (pool rules) swapped into every slot of every final build: none beats it (best -0.0002, Basko's Ruin -> Resonance). results/pool_swaps.json.
@@ -252,7 +265,7 @@ SETTLED (g review, from the game's engine code, not a guess): the Haste question
 - **Move speed** (0x00880FF0): + Haste / moveSpeedFromHasteRating (68) m/s on the base, then the soft caps on the total. Straight line, no Haste cap. The sim already did this.
 - The sim's default is now that formula (tools/knobs.py `ENGINE_HASTE`); the old one is `OLD_HASTE` (env `DG_HASTE=old`).
 - Not checked: the client exe (the reviewer read the host exe) and any read of the cap through a cached pointer. A test match would confirm 23% at 50 Haste on a 0.6 shaper.
-Ask Muzzy: the g review added a seed check: step (g)'s builds play the same grid, and one that beats the climbed build by more than the tie replaces it (that's how Desecrator's basic build is step g's again). OK to keep known-good builds as seeds from now on?
+SETTLED (main chat's call, 2026-12-24; not yet seen by Muzzy): the seed check stays, seeded with every known build (step g's runs, the search pick, the suggested build made legal, the live guide builds).
 Ask Muzzy: the basic build = the search pick plus any swap that wins the whole grid by more than the tie, re-tried until none does. Is that the "basic build" you want, or should it stay the search pick, with the swaps only reported?
 Ask Muzzy: the basic goals judge duel 1, gank 1, reach 0.25, with no clear speed (your call: clear speed only matters in the first 2 clears). Is a gank worth as much as a duel for a basic build?
 Ask Muzzy: Petrus already had 3 goals (Armor, Scaling, Burst). None of them is a plain basic build, so petrus_basic is new, with his usual weaving. OK, or should "basic" reuse one of the 3?

@@ -126,14 +126,14 @@
  ],
  "live_source": "data/suggested_builds.json (3 core + 2 offensive + 1st defensive)",
  "timings_s": {
-  "pairs": 2.2,
-  "stage1": 120.9,
-  "stage2": 2.1,
-  "grid": 1.9,
+  "pairs": 1.8,
+  "stage1": 136.0,
+  "stage2": 2.4,
+  "grid": 2.0,
   "playstyle": 0.8,
   "other_haste_model": 0.7,
-  "total": 161.0,
-  "with_swaps": 175.3
+  "total": 185.1,
+  "with_swaps": 203.8
  },
  "curves_from": {
   "policy": {
@@ -30910,18 +30910,76 @@
    {
     "order": [
      "Conquest",
+     "Fluidity",
+     "Ambition",
+     "Judgement",
+     "Ruin",
+     "Justice"
+    ],
+    "from": "this run's search pick",
+    "mean": 0.066,
+    "margin_vs_climbed": -0.0949,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Conquest",
+     "Fluidity",
+     "Ambition",
+     "Judgement",
+     "Finesse",
+     "Justice"
+    ],
+    "from": "step g pass 1 pick",
+    "mean": 0.0799,
+    "margin_vs_climbed": -0.081,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Conquest",
      "Strife",
      "Ambition",
      "Judgement",
      "Finesse",
      "Justice"
     ],
+    "from": "step g final (pass 2)",
     "mean": 0.1703,
     "margin_vs_climbed": 0.0094,
     "beats_tie": false
+   },
+   {
+    "order": [
+     "Glory",
+     "Rebirth",
+     "Subjugation",
+     "Adamance",
+     "Betrayal",
+     "Faith"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)",
+    "mean": -0.2002,
+    "margin_vs_climbed": -0.3611,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Justice",
+     "Ambition",
+     "Subjugation",
+     "Rebirth",
+     "Conquest",
+     "Momentum"
+    ],
+    "from": "live guide (guide_data.py sim_builds['basko'], basko_his_build.json)",
+    "mean": -0.0942,
+    "margin_vs_climbed": -0.2551,
+    "beats_tie": false
    }
   ],
-  "taken": null
+  "taken": null,
+  "climbed_build_is_also": null
  },
  "anchors": [
   {
@@ -30998,8 +31056,8 @@
  ],
  "knobs": {},
  "cache": {
-  "hits": 73279,
-  "misses": 162
+  "hits": 74737,
+  "misses": 648
  },
  "vs_suggested": {
   "pick": [

@@ -3264,18 +3264,76 @@
      {
       "order": [
        "Conquest",
+       "Fluidity",
+       "Ambition",
+       "Judgement",
+       "Ruin",
+       "Justice"
+      ],
+      "from": "this run's search pick",
+      "mean": 0.066,
+      "margin_vs_climbed": -0.0949,
+      "beats_tie": false
+     },
+     {
+      "order": [
+       "Conquest",
+       "Fluidity",
+       "Ambition",
+       "Judgement",
+       "Finesse",
+       "Justice"
+      ],
+      "from": "step g pass 1 pick",
+      "mean": 0.0799,
+      "margin_vs_climbed": -0.081,
+      "beats_tie": false
+     },
+     {
+      "order": [
+       "Conquest",
        "Strife",
        "Ambition",
        "Judgement",
        "Finesse",
        "Justice"
       ],
+      "from": "step g final (pass 2)",
       "mean": 0.1703,
       "margin_vs_climbed": 0.0094,
       "beats_tie": false
+     },
+     {
+      "order": [
+       "Glory",
+       "Rebirth",
+       "Subjugation",
+       "Adamance",
+       "Betrayal",
+       "Faith"
+      ],
+      "from": "the game's suggested build (data/suggested_builds.json)",
+      "mean": -0.2002,
+      "margin_vs_climbed": -0.3611,
+      "beats_tie": false
+     },
+     {
+      "order": [
+       "Justice",
+       "Ambition",
+       "Subjugation",
+       "Rebirth",
+       "Conquest",
+       "Momentum"
+      ],
+      "from": "live guide (guide_data.py sim_builds['basko'], basko_his_build.json)",
+      "mean": -0.0942,
+      "margin_vs_climbed": -0.2551,
+      "beats_tie": false
      }
     ],
-    "taken": null
+    "taken": null,
+    "climbed_build_is_also": null
    }
   },
   "petrus_basic": {
@@ -3482,12 +3540,70 @@
        "Order",
        "Rampancy"
       ],
+      "from": "step g pass 2 pick = final",
       "mean": 0.168,
       "margin_vs_climbed": 0.0089,
       "beats_tie": false
+     },
+     {
+      "order": [
+       "Adamance",
+       "Stability",
+       "Subjugation",
+       "Conquest",
+       "Judgement",
+       "Passion"
+      ],
+      "from": "the game's suggested build (data/suggested_builds.json)",
+      "mean": -0.0965,
+      "margin_vs_climbed": -0.2556,
+      "beats_tie": false
+     },
+     {
+      "order": [
+       "Decay",
+       "Conquest",
+       "Ambition",
+       "Subjugation",
+       "Adamance",
+       "Defiance"
+      ],
+      "from": "live guide tab 'armor' (guide_data.py _tabs)",
+      "mean": 0.134,
+      "margin_vs_climbed": -0.0251,
+      "beats_tie": false
+     },
+     {
+      "order": [
+       "Strife",
+       "Subjugation",
+       "Judgement",
+       "Decay",
+       "Faith",
+       "Rampancy"
+      ],
+      "from": "live guide tab 'scaling' (guide_data.py _tabs)",
+      "mean": 0.065,
+      "margin_vs_climbed": -0.0941,
+      "beats_tie": false
+     },
+     {
+      "order": [
+       "Destruction",
+       "Judgement",
+       "Rage",
+       "Potency",
+       "Conquest",
+       "Divinity"
+      ],
+      "from": "live guide tab 'burst' (guide_data.py _tabs)",
+      "mean": 0.1426,
+      "margin_vs_climbed": -0.0165,
+      "beats_tie": false
      }
     ],
-    "taken": null
+    "taken": null,
+    "climbed_build_is_also": "this run's search pick"
    }
   },
   "salous_basic": {
@@ -5880,12 +5996,28 @@
        "Ambition",
        "Justice"
       ],
+      "from": "step g pass 1 / 2 pick = final",
       "mean": 0.0549,
       "margin_vs_climbed": -0.0694,
       "beats_tie": false
+     },
+     {
+      "order": [
+       "Vengeance",
+       "Passion",
+       "Betrayal",
+       "Ambition",
+       "Adamance",
+       "Conquest"
+      ],
+      "from": "the game's suggested build (data/suggested_builds.json)",
+      "mean": -0.0662,
+      "margin_vs_climbed": -0.1905,
+      "beats_tie": false
      }
     ],
-    "taken": null
+    "taken": null,
+    "climbed_build_is_also": "this run's search pick"
    }
   },
   "freia_basic": {
@@ -7334,6 +7466,34 @@
     "tried": [
      {
       "order": [
+       "Ambition",
+       "Fluidity",
+       "Equilibrium",
+       "Voracity",
+       "Judgement",
+       "Valor"
+      ],
+      "from": "this run's search pick",
+      "mean": 0.0243,
+      "margin_vs_climbed": -0.0414,
+      "beats_tie": false
+     },
+     {
+      "order": [
+       "Fluidity",
+       "Ambition",
+       "Faith",
+       "Strife",
+       "Equilibrium",
+       "Judgement"
+      ],
+      "from": "step g pass 1 / 2 pick",
+      "mean": -0.0112,
+      "margin_vs_climbed": -0.0769,
+      "beats_tie": false
+     },
+     {
+      "order": [
        "Decay",
        "Ambition",
        "Faith",
@@ -7341,12 +7501,42 @@
        "Equilibrium",
        "Judgement"
       ],
+      "from": "step g final (pass 2)",
       "mean": 0.0415,
       "margin_vs_climbed": -0.0242,
       "beats_tie": false
+     },
+     {
+      "order": [
+       "Adamance",
+       "Ambition",
+       "Ruin",
+       "Betrayal",
+       "Finesse",
+       "Rebirth"
+      ],
+      "from": "the game's suggested build (data/suggested_builds.json)",
+      "mean": -0.1495,
+      "margin_vs_climbed": -0.2152,
+      "beats_tie": false
+     },
+     {
+      "order": [
+       "Voracity",
+       "Ambition",
+       "Creation",
+       "Justice",
+       "Zeal",
+       "Rebirth"
+      ],
+      "from": "live guide (guide_data.py sim_builds['freia'], freia_last_slot.json)",
+      "mean": -0.077,
+      "margin_vs_climbed": -0.1427,
+      "beats_tie": false
      }
     ],
-    "taken": null
+    "taken": null,
+    "climbed_build_is_also": null
    }
   },
   "desecrator_basic": {
@@ -8326,15 +8516,44 @@
      {
       "order": [
        "Destruction",
+       "Fluidity",
+       "Faith",
+       "Order",
+       "Oppression",
+       "Conquest"
+      ],
+      "from": "step g pass 2 pick",
+      "mean": 0.0983,
+      "margin_vs_climbed": 0.0165,
+      "beats_tie": false
+     },
+     {
+      "order": [
+       "Destruction",
        "Decay",
        "Faith",
        "Order",
        "Oppression",
        "Conquest"
       ],
+      "from": "step g final (pass 2)",
       "mean": 0.1709,
       "margin_vs_climbed": 0.0892,
       "beats_tie": true
+     },
+     {
+      "order": [
+       "Equilibrium",
+       "Oppression",
+       "Decay",
+       "Destruction",
+       "Adamance",
+       "Subjugation"
+      ],
+      "from": "the game's suggested build (data/suggested_builds.json)",
+      "mean": 0.0118,
+      "margin_vs_climbed": -0.0699,
+      "beats_tie": false
      }
     ],
     "taken": {
@@ -8346,6 +8565,7 @@
       "Oppression",
       "Conquest"
      ],
+     "seed_from": "step g final (pass 2)",
      "final": [
       "Destruction",
       "Decay",
@@ -8366,7 +8586,8 @@
       ],
       "mean": 0.0817
      }
-    }
+    },
+    "climbed_build_is_also": "this run's search pick"
    }
   },
   "viridian_basic": {
@@ -10123,18 +10344,48 @@
      {
       "order": [
        "Conquest",
+       "Fluidity",
+       "Ambition",
+       "Equilibrium",
+       "Faith",
+       "Judgement"
+      ],
+      "from": "step g pass 2 pick",
+      "mean": 0.1269,
+      "margin_vs_climbed": -0.0298,
+      "beats_tie": false
+     },
+     {
+      "order": [
+       "Conquest",
        "Decay",
        "Ambition",
        "Equilibrium",
        "Faith",
        "Judgement"
       ],
+      "from": "step g final (pass 2)",
       "mean": 0.1908,
       "margin_vs_climbed": 0.0342,
       "beats_tie": false
+     },
+     {
+      "order": [
+       "Conquest",
+       "Passion",
+       "Divinity",
+       "Rage",
+       "Adamance",
+       "Subjugation"
+      ],
+      "from": "the game's suggested build (data/suggested_builds.json)",
+      "mean": -0.0189,
+      "margin_vs_climbed": -0.1755,
+      "beats_tie": false
      }
     ],
-    "taken": null
+    "taken": null,
+    "climbed_build_is_also": "this run's search pick"
    }
   }
  }
