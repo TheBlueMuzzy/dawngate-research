@@ -1,0 +1,3 @@
+basko   old ['Command'] -> ['Time', 'Abolition'] score +0.056 (loop +0.031, duel8 +0.081); best of any ['Time', 'Abolition'] +0.056
+petrus  old ['Might'] -> ['Hunger', 'Might'] score +0.155 (loop +0.018, duel8 +0.292); best of any ['Hunger', 'Might'] +0.155
+salous  old ['Life', 'Might'] -> ['Vigor', 'Might'] score +0.141 (loop +0.049, duel8 +0.234); best of any ['Vigor', 'Might'] +0.141

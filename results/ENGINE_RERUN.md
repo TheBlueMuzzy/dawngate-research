@@ -137,6 +137,56 @@ Judge: the Sim-1 full judge of basko_his_build (level 16, 25:00, yardstick = the
 - Max order (cooldown search): W first +0.841 vs the live Q first +0.832, a tie (0.010). Keep Q.
 - **Verdict: same build (Muzzy's 5 + his 6th). The sim's 6th is Betrayal (gap 0.185 to Momentum, past the tie); first back Hunger + Command beats Command by 0.073. Neither change is the Haste formula.**
 
+## Salous: the guide's "Sim's pick" (added in the review)
+Source: results/item_builds.json, read by tools/guide_data.py (`IB`, line 70) for Salous's core + full. First back: results/first_back_in_build.json (`FB`, line 131). Route: results/route_order.json (`RO`, line 14; Salous uses the "best" route). All three are kept as they were on the guide; engine runs in results/engine_rerun/.
+- My first re-run had written over item_builds.json without a Salous section. Fixed: the 22b9072 file is back; the engine run is results/engine_rerun/item_builds.json.
+- Check: guide.json rebuilt from today's files in a scratch worktree, compared with site/src/data/guide.json. All four Sim's picks (Basko, Petrus, Salous, Freia) are identical. Camp clear times differ (expected: new formula). The only other change: Desecrator + Viridian rows and the Chaos / Oppression items, from the 12-22 Sim2 (c) game-build file (data/suggested_builds.json, f7d2fff), which came after the last guide build (985bec4). Not the formula.
+
+| Slot | OLD (= guide) | ENGINE | old-Haste today |
+|---|---|---|---|
+| core 1 | Decay | Decay | Decay |
+| core 2 | Prosperity | **Rebirth** | Prosperity |
+| core 3 | Rebirth | **Prosperity** | Rebirth |
+| full 4-6 (the full judge doesn't care about order) | Glory, Strife, Creation | **Strife, Faith, Glory** | Strife, **Judgement**, Creation |
+
+- Core: same three items, the same core score (+0.816 either order on the engine). The order comes from the best 2-item start: Decay + Rebirth +0.719 vs Decay + Prosperity +0.698 (gap 0.021, a tie). Old-Haste today keeps Prosperity 2nd. So the formula flips a tie.
+- Full: one item changes, Creation -> Faith. Head to head, same judge (my script, .scratch/dawngate-engine-fix/scripts/salous_h2h.py):
+  - engine: engine build +1.110 vs guide build +1.076 (gap 0.034, a tie);
+  - old-Haste today: guide build +1.094 vs engine build +1.089 (guide ahead by 0.005, a tie). Its own search there picks Judgement for Glory (+1.096, also a tie).
+  - So the formula moves it, but inside the tie line on both formulas.
+- The item search's own first back: Hunger + Might -> Conviction + Might on both the engine and old-Haste today: not the formula. The guide doesn't show this one (it shows first_back_in_build's, below).
+- **Verdict: same build. Every Salous move is inside the 0.04 tie; keep the guide's.**
+- Note: /deliver puts Salous on the guide with his step (g) basic build anyway (results/basic_builds.md: Judgement, Strife, Conquest, Ambition, Rampancy, Justice), so this Sim's pick is the one being replaced.
+
+## Guide inputs the first re-run missed (added in the review)
+### Salous's first back (results/first_back_in_build.json, 12-21)
+Judge: item_builds.first_back, only parts of his guide core + full (Muzzy's rule). Same allowed items as the stored run.
+| | OLD (= guide) | ENGINE | old-Haste today |
+|---|---|---|---|
+| Best | Life + Might +0.202 | **Vigor + Might** +0.141 | Vigor + Might +0.130 |
+| Live Life + Might | +0.202 (best) | +0.071 | +0.059 |
+| Gap live -> best | 0 | **0.070** | 0.071 |
+- Past the tie, but the same on old-Haste today: **not the formula** (other sim changes since 12-21).
+- Both fit Muzzy's rule (Vigor and Might are parts of his build).
+- **Verdict: the sim now prefers Vigor + Might by 0.07. Moot if /deliver puts his basic build on (that one has no first back: all into legendaries).**
+- The same run re-did Basko and Petrus, but the guide doesn't take theirs from here (Basko: Muzzy's Command, basko_his_build; Petrus: his tabs). Petrus's row matches the review's Armor number (Hunger + Might +0.155).
+
+### Routes and ability orders (results/route_order.json, 12-19)
+Judge: tools/route_order.py (early score: clear + walk to lane + level 3/6 ganks, 3 pages, 3 time steps; tie 0.04).
+| Shaper | OLD | ENGINE | old-Haste today |
+|---|---|---|---|
+| Basko (QEWQQ from fish buff) | keep | keep | keep |
+| Petrus (EQWQQ from fish buff) | keep (QEWQQ +0.005) | keep (EQWEQ +0.0004) | keep (EQWEQ +0.003) |
+| Salous: guide route WQWEW from fungus buff | **best**, +0.295 | +0.172 | +0.214 |
+| Salous: best pair | the guide's | QWWEW from fish buff +0.222 | QWWEW from fish buff +0.241 |
+| Salous: gap guide -> best | 0 | **0.050** | 0.027 (tie) |
+- Basko and Petrus: unchanged on every run.
+- Salous: his fungus-buff start already slipped on old-Haste today (inside the tie), and the engine formula pushes it past the tie (0.050). Part other changes, part the formula.
+  - Same order from the fish buff (WQWEW): +0.207 on the engine, 0.035 ahead of the fungus start (a tie). So the route alone is a tie; the gain past the tie needs the order change too (Q first).
+- Clear times are longer on both new runs (Salous's guide route 219 s -> 283 s engine, 270 s old-Haste today): mostly not the formula, as in the Haste study.
+- **Verdict: Basko, Petrus same. Salous: the sim now prefers QWWEW from the fish buff by 0.05 (just past the tie). For Muzzy, and moot for his items if /deliver uses the basic build (its curves already start at the fish buff).**
+- Kept aside (results/engine_rerun/route_order.json): written over, the guide would read the new "best" route but keep the WQWEW order, a mix nobody tested.
+
 ## First-clear tree table (results/first_clear_tree.json, 36 cells)
 - **19 of 36 best openings unchanged**, counting the named choices (camps, ganks, backs). Comparing the full step lists gives **18**: Freia passive / bots keeps the same named steps, but its 'next' steps fall in other places. Mean value at 8:00 3,331 -> 3,296 Vim; the fixed route 2,976 -> 2,945 (cooldowns longer -> clears slower). Mean gain over the fixed route about the same (+354 -> +350).
 - Per jungler, cells unchanged: Basko 0/6 (but 5 of his 6 new best openings are ties: a runner-up within 25 Vim, the tree's tie line), Petrus 3/6, Salous 3/6, Freia 3/6, Desecrator 5/6, Viridian 5/6.
@@ -179,6 +229,7 @@ Judge: the Sim-1 full judge of basko_his_build (level 16, 25:00, yardstick = the
 ## What was kept aside, and why (results/engine_rerun/)
 - `basko_cooldown.json`, `freia.json`: inputs of the guide (Freia's first back + core) and of the later tools (the build Basko's tools edit, the max order). Their engine re-runs pick other builds (not because of Haste, see above). Over the old files they'd silently change the guide's Freia core (it would stop matching her live full build) and break basko_last_slot (it swaps out Creation, which the new search doesn't have).
 - `petrus_identity/tabs/tabs_detail/burst/scaling_alt/no_glory.json`: the 12-21 Sim-1 tab searches. The live tabs' items come from the Sim 2.0 picks now; the guide reads only the Armor and Burst first backs from these. Re-run, they search whole new tabs (old formula today too: petrus_burst gives the identical answer on both).
+- `item_builds.json` (Salous's Sim's pick), `first_back_in_build.json` (Salous's first back), `route_order.json` (every route on the guide): added in the review, see the two sections above. item_builds.json had been written over at first; it's back.
 - Could not re-run: **petrus_round3** (crashes: its Glory swap finds nothing because the new Scaling search already has Glory). Its question (Glory / Judgement / Adamance on the 12-21 tabs) is superseded.
 
 ## What I read for claims about code
@@ -194,4 +245,5 @@ Judge: the Sim-1 full judge of basko_his_build (level 16, 25:00, yardstick = the
 - Tree sensitivity (join 0 / 0.3 / 0.6, first ward 1:00 / 1:30 / 3:00), started 04:50.
 
 ## Progress log
+- Review fixes (05:26-06:00): item_builds.json put back; first_back_in_build + route_order on the engine formula; old-Haste today for item_builds, first_back_in_build, route_order (worktrees in .scratch/dawngate-engine-fix and .scratch/dawngate-engine-rerun/wt-old); guide.json rebuild check.
 - 02:01 tree cells Petrus + Freia, old worth table. 02:07-03:56 the 12 picks. 03:35-04:07 Basko and Freia tools. 02:23-04:50 the tree table (36 cells, 3 runs at once: CPU at 100%, memory near the commit limit). 04:25-04:55 old-formula checks in a separate worktree.
