@@ -66,6 +66,7 @@ def test_the_default_tree_never_takes_a_solo_parasite_but_notes_the_try(monkeypa
     assert ft.do_parasite(_parasite_node(monkeypatch, 0.9)) is True
 
 
+@pytest.mark.usefixtures("old_haste")   # recorded on the step b-g Haste (g review)
 def test_the_solo_parasite_policy_is_still_reachable():
     """e2b's Petrus line (back at 4:21, the Parasite at 5:00) is refused by
     the default and replays with the solo take allowed, keeping ~36%."""
@@ -122,6 +123,7 @@ def test_the_fixed_route_curves_are_make_curves(sh):
         assert c == search2.make_curves(setup, fb)
 
 
+@pytest.mark.usefixtures("old_haste")   # recorded on the step b-g Haste (g review)
 def test_a_tree_policy_moves_the_first_back_and_the_route():
     setup = search2.shaper_setup("petrus")
     fb = search2.default_first_back("petrus")
@@ -251,6 +253,7 @@ def _write(path, rows):
     return path
 
 
+@pytest.mark.usefixtures("old_haste")   # recorded on the step b-g Haste (g review)
 def test_goal_curves_in_tree_mode_reads_the_reading(tmp_path, monkeypatch):
     """The risky reading's curves are the solo-Parasite policy, replayed with
     the take allowed: Scaling's first back (Might + Life) keeps 30%+; Armor's

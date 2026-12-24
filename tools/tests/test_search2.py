@@ -244,7 +244,8 @@ def _stats(haste, cdr=0.0, coef=0.6):
 
 @pytest.fixture
 def haste_knobs():
-    old = {k: KNOBS.get(k) for k in ("haste_model", "haste_cut_cap", "haste_cap_attacks", "fastest_attack_s")}
+    old = {k: KNOBS.get(k) for k in ("haste_model", "haste_cut_cap", "haste_cap_attacks", "fastest_attack_s",
+                               "attack_speed_sum")}
     yield KNOBS
     KNOBS.update(old)
 
@@ -285,6 +286,63 @@ def test_attack_interval_ratio_shape_and_floor(haste_knobs):
     assert bk.haste_attack_interval(1.0, 0.6, 1000) == 0.4                         # the 0.4 s floor
     KNOBS["haste_cap_attacks"], KNOBS["haste_cut_cap"] = True, 0.4
     assert bk.haste_attack_interval(1.4, 0.6, 200) == pytest.approx(1.4 * 0.6)
+
+
+# ------------------------------------------------------------ g review: the engine's Haste (Dawngate.exe)
+def test_the_engine_haste_is_the_default():
+    import knobs
+    if os.environ.get("DG_HASTE") == "old":
+        pytest.skip("run with DG_HASTE=old")
+    assert {k: KNOBS[k] for k in knobs.ENGINE_HASTE} == knobs.ENGINE_HASTE
+    assert knobs.ENGINE_HASTE == {"haste_model": "ratio", "haste_cut_cap": None, "attack_speed_sum": True}
+    assert knobs.haste_name() == "engine"
+    # the CooldownReductionPercent getter (0x008DAF00): 50 Haste on a 0.6 shaper = 23.1% off, not 30%
+    assert 1 - bk.haste_cooldown(10.0, _stats(50)) / 10.0 == pytest.approx(0.2308, abs=1e-4)
+    # no 40% cap: 200 Haste = 1 / 2.2 of the cooldown
+    assert bk.haste_cooldown(10.0, _stats(200)) == pytest.approx(10.0 / 2.2)
+    # CDR multiplies: (1 - CDR) / (1 + coef x Haste / 100)
+    assert bk.haste_cooldown(10.0, _stats(50, cdr=0.1)) == pytest.approx(10.0 * 0.9 / 1.3)
+
+
+def test_the_engine_cooldown_floor_is_one_percent(haste_knobs):
+    KNOBS["haste_model"], KNOBS["haste_cut_cap"] = "ratio", None
+    assert bk.haste_cooldown(10.0, _stats(1e6)) == pytest.approx(0.1)            # max(0.01, ...)
+
+
+def test_engine_attack_speed_adds_level_and_haste(haste_knobs):
+    KNOBS["haste_cap_attacks"], KNOBS["fastest_attack_s"] = False, 0.4
+    KNOBS["attack_speed_sum"] = True
+    # 0x008D8770: 1 / (1 + coef x H / 100 + level growth): one sum
+    assert bk.haste_attack_interval(1.4, 0.6, 50, 0.2) == pytest.approx(1.4 / (1 + 0.3 + 0.2))
+    assert bk.haste_attack_interval(1.4, 0.6, 0, 0.2) == pytest.approx(1.4 / 1.2)   # no Haste: the level alone
+    KNOBS["attack_speed_sum"] = False                                           # the old product
+    assert bk.haste_attack_interval(1.4, 0.6, 50, 0.2) == pytest.approx(1.4 / 1.2 / 1.3)
+
+
+def test_stats_use_the_sum_and_move_speed_from_haste(haste_knobs):
+    """basko.stats on a real shaper: the attack interval is the engine's sum;
+    move speed gains Haste / 68 m/s (0.5 units a point) before the soft caps."""
+    import sim
+    KNOBS["attack_speed_sum"] = True
+    st = lambda h, lv: sim.make_engine(dict(s2.shaper_setup("basko"), page={"Haste": h}), level=lv).stats()  # noqa: E731
+    bs = bk.BS
+    lv = 11
+    g = bs["attack_speed_growth_pct_per_level"] / 100.0 * (lv - 1)
+    s0, s1 = st(0, lv), st(60, lv)
+    h0, h1 = s0.haste, s1.haste
+    assert s1.attack_interval == pytest.approx(max(0.4, bs["base_attack_time_seconds"] / (1 + g + bs["attack_speed_per_haste_point"] * h1 / 100)))
+    # AttributeTuning.moveSpeedFromHasteRating 68: Haste / 68 m/s = Haste x 34 / 68 sim units
+    assert s1.move == pytest.approx(bk.soft_cap_move(bs["movement_speed"] + h1 * 34 / 68))
+    assert s0.move == pytest.approx(bk.soft_cap_move(bs["movement_speed"] + h0 * 34 / 68))
+
+
+def test_other_haste_is_the_old_set_on_the_engine(haste_knobs):
+    import knobs
+    KNOBS.update(knobs.ENGINE_HASTE)
+    assert knobs.other_haste() == ("old", knobs.OLD_HASTE)
+    KNOBS.update(knobs.OLD_HASTE)
+    assert knobs.other_haste() == ("ratio", {"haste_model": "ratio"})               # exactly as before the review
+    assert knobs.haste_name() == "old"
 
 
 # ------------------------------------------------------------ playstyle layer + gap flags

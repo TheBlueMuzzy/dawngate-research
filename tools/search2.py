@@ -378,7 +378,7 @@ def _ref(ref_setup, ctx, need):
     # the worker pool lives across runs: every knob that moves the ref is in the key
     key = (ctx["key"], ctx["level"], round(ctx["t"]), round(ctx["kills"]), round(ctx["enemy_vim"]),
            ctx.get("enemy_f", 1.0), KNOBS.get("enemy_magic_share"), KNOBS["dt"], tuple(sorted(need)),
-           KNOBS.get("haste_model"), KNOBS.get("haste_cut_cap"), KNOBS.get("rage_pierce_creatures"),
+           KNOBS.get("haste_model"), KNOBS.get("haste_cut_cap"), KNOBS.get("attack_speed_sum"), KNOBS.get("rage_pierce_creatures"),
            KNOBS.get("petrus_weave"), tuple(KNOBS.get("weave_modes") or ()),
            tuple(sorted((ref_setup.get("page") or {}).items())))
     if key in _REF:

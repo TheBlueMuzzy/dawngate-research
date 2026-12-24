@@ -15,6 +15,8 @@ import json
 import os
 import sys
 
+import pytest
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
 sys.path.insert(0, TOOLS)
@@ -202,6 +204,7 @@ def _same(a, b):
     return abs(a - b) <= 1e-12 * max(1.0, abs(b))
 
 
+@pytest.mark.usefixtures("old_haste")   # recorded on the step b-g Haste (g review)
 def test_default_enemy_gives_the_numbers_from_before_e1():
     """enemy=None (and no enemy at all) = the pre-e1 code's exact numbers."""
     for (sh, lv), want in GOLDEN_GANK.items():

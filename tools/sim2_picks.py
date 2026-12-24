@@ -25,7 +25,7 @@ import items_search as isr  # noqa: E402
 import parallel  # noqa: E402
 import search2 as s2  # noqa: E402
 import sim2_cache  # noqa: E402
-from knobs import KNOBS  # noqa: E402
+from knobs import KNOBS, haste_text, other_haste  # noqa: E402
 
 RESULTS = os.path.join(gamedata.ROOT, "results")
 VV_PATH = os.path.join(RESULTS, "vim_values.json")
@@ -731,9 +731,9 @@ def playstyle_layer(goal, key, setup, curves, fin, by, table):
     # the what-if centre runs: today's knobs, the other Haste model, Armor/MR
     # vim rates x1.5 and /1.5, and (only if a finalist holds Rage and the
     # goal judges a creature fight) Rage piercing creature defences
-    other = "ratio" if KNOBS["haste_model"] == "flat_pct" else "flat_pct"
+    other, other_ov = other_haste()
     rates = dict(KNOBS["stat_vim"])
-    what = {"base": None, "haste_" + other: {"haste_model": other},
+    what = {"base": None, "haste_" + other: other_ov,
             "armor_mr_x1.5": {"stat_vim": dict(rates, Armor=rates["Armor"] * 1.5, MagicResist=rates["MagicResist"] * 1.5)},
             "armor_mr_/1.5": {"stat_vim": dict(rates, Armor=rates["Armor"] / 1.5, MagicResist=rates["MagicResist"] / 1.5)}}
     if goal["judge"].get("clear_hp") and any("Rage" in b for b in allb):
@@ -778,7 +778,7 @@ def playstyle_layer(goal, key, setup, curves, fin, by, table):
             alt = ld[name][b]
             whatif[name] = round(alt, 4)
             if lead >= lmin and alt < (1 - lost) * lead:
-                why = {"haste_" + other: f"the Haste formula (UNSURE): lead {lead:+.3f} now, {alt:+.3f} under '{other}'",
+                why = {"haste_" + other: f"the Haste formula ({'the old one' if other == 'old' else 'UNSURE'}): lead {lead:+.3f} now, {alt:+.3f} under '{other}'",
                        "armor_mr_x1.5": f"the Armor/MR vim rates (UNSURE): lead {lead:+.3f} now, {alt:+.3f} at x1.5",
                        "armor_mr_/1.5": f"the Armor/MR vim rates (UNSURE): lead {lead:+.3f} now, {alt:+.3f} at /1.5",
                        "rage_pierces_creatures": f"Rage vs creature defences (UNSURE): lead {lead:+.3f} now, "
@@ -809,13 +809,13 @@ def playstyle_layer(goal, key, setup, curves, fin, by, table):
 def other_model_stats(goal, setup, curves, fin, grid_scen, key):
     """The finalists re-judged on the whole grid under the other Haste model
     (no new search). Returns (model, weighted stats)."""
-    other = "ratio" if KNOBS["haste_model"] == "flat_pct" else "flat_pct"
-    old = KNOBS["haste_model"]
-    KNOBS["haste_model"] = other
+    other, ov = other_haste()
+    old = {k: KNOBS.get(k) for k in ov}
+    KNOBS.update(ov)
     try:
         rows = judge_grid(goal, setup, curves, fin, grid_scen, key)
     finally:
-        KNOBS["haste_model"] = old
+        KNOBS.update(old)
     table = {tuple(r["order"]): r["scores"] for r in rows if s2.legal(tuple(r["order"]), goal)}
     return other, s2.top_share_table(table, weights=s2.scen_weights(grid_scen))
 
@@ -884,8 +884,9 @@ def write_picks_md(allres, path=None):
          f"- **Vim curve:** an item's worth = its stats at the vim rates + its passive's measured worth for this "
          f"shaper and goal; / its price: over the curve above {1 + KNOBS['sim2_curve_band']:.2f}, under below "
          f"{1 - KNOBS['sim2_curve_band']:.2f}. A build's efficiency = the same for all six items together.",
-         f"- **Haste model:** '{KNOBS['haste_model']}' (cooldown cut capped at {KNOBS['haste_cut_cap']:.0%}). Each goal's "
-         "best finalists are also re-judged on the grid under the other model; the line says if the pick changes.",
+         (f"- **Haste model:** '{KNOBS['haste_model']}' (cooldown cut capped at {KNOBS['haste_cut_cap']:.0%}). Each goal's "
+          if KNOBS.get("haste_cut_cap") is not None else f"- **Haste model:** {haste_text()}, the engine's. Each goal's ")
+         + "best finalists are also re-judged on the grid under the other model; the line says if the pick changes.",
          "- **Plays as** = where its damage comes from in the even level-16 duel (one source >= "
          f"{KNOBS['sim2_identity_min_share']:.0%}, else the family: ability-combo / item-proc / all-round), "
          f"plus its body and tempo vs a shaper with the same vim in plain stats: tank = effective Health >= "

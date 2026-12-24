@@ -5,6 +5,7 @@ Each knob has a plain-English note: what it means, why this default, and
 how much the answer cares about it (see results/basko_hunter.md for the
 sensitivity runs). Change a value here and re-run `python tools/run_all.py`.
 """
+import os
 
 KNOBS = {
     # ---------------------------------------------------------------- economy
@@ -61,20 +62,37 @@ KNOBS = {
     # GAME FILES (AttributeTuning basicAttackCooldownMinimum): the fastest
     # basic attack, whatever the Haste.
     "fastest_attack_s": 0.4,
-    # Sim 2.0 (b): how Haste cuts COOLDOWNS (basko.haste_cooldown, the one
-    # helper every shaper uses). The formula is in the engine binary, not in
-    # any script. "flat_pct" (default, 2026-12-22): coef x Haste % off, plus
-    # loadout/item CDR in the same total (UNSURE), e.g. 50 Haste on a 0.6
-    # shaper = 30% (data/shapers_*.json cdr_pct_per_haste_point; wiki +
-    # Reddit summary found by Muzzy). "ratio": the old cd x 100 / (100 +
-    # coef x Haste) x (1 - CDR). Muzzy will measure it in a test match.
-    "haste_model": "flat_pct",
+    # Sim 2.0 (b), SETTLED in the g review (2026-12-23) from the game's own
+    # engine code (Dawngate.exe host 1.0.903.854; cooldown multiplier at
+    # 0x008D8770, the CooldownReductionPercent getter at 0x008DAF00): how
+    # Haste cuts COOLDOWNS (basko.haste_cooldown, the one helper every
+    # shaper uses).
+    # "ratio" (default since the g review): cd x (1 - CDR) / (1 + coef x
+    # Haste / 100), never below 1% of the cooldown. 50 Haste on a 0.6 shaper
+    # = 23.1% off, not 30%.
+    # "flat_pct" (the default from step b to step g, not the engine's): coef
+    # x Haste % off, plus CDR in the same total.
+    # The old set stays reachable for the old paths: env DG_HASTE=old
+    # (OLD_HASTE at the end of this file).
+    "haste_model": "ratio",
     # Engine hasteMultiplierCap: at most this share cut off a cooldown, in
-    # both models (a 0.6 shaper reaches it at ~67 Haste). None = no cap.
-    "haste_cut_cap": 0.4,
+    # both models. None (g review): no engine code that applies a cooldown
+    # reads it (every AttributeTuning read is +8 / +0xC / +0x10 / +0x18 or
+    # the move-speed thresholds), so the engine has no cap. The old 0.4 (a
+    # 0.6 shaper reached it at ~67 Haste) is in OLD_HASTE.
+    "haste_cut_cap": None,
     # Also cap the basic-attack interval cut (False: attack speed keeps the
     # ratio shape with only the 0.4 s floor above).
     "haste_cap_attacks": False,
+    # ENGINE (g review, 0x008D8770 + 0x008DE5F0): basic attacks add the
+    # level's attack speed and Haste into ONE sum:
+    # interval = base / (1 + coef x Haste / 100 + level growth).
+    # True = that. False = the step b-g product
+    # base / (1 + growth) / (1 + coef x Haste / 100), which gave a little
+    # more attack speed at high Haste and level.
+    # Move speed was already the engine's: + Haste / 68 m/s (= 0.5 x Haste
+    # in the sim's units), then the soft caps on the total (basko.stats).
+    "attack_speed_sum": True,
     # UNSURE (real-engine test bench): does Rage (Furious Assault) pierce a
     # jungle creature's defences? False = no (creatures have no bonus
     # Armor/MR, the sim's reading); True = a what-if where half of a
@@ -845,3 +863,41 @@ def enemy_damage_split():
     share = min(max(float(share), 0.0), 1.0)
     total = 1.0 + ratio
     return total * (1.0 - share), total * share
+
+
+# ---------------------------------------------------------------- Haste: the engine formula vs the old one
+# The engine's Haste (g review, 2026-12-23) is the default above. The Haste
+# the sim used from step (b) to step (g) is kept so every old path can still
+# be reproduced byte for byte: run any tool with env DG_HASTE=old.
+ENGINE_HASTE = {"haste_model": "ratio", "haste_cut_cap": None, "attack_speed_sum": True}
+OLD_HASTE = {"haste_model": "flat_pct", "haste_cut_cap": 0.4, "attack_speed_sum": False}
+if os.environ.get("DG_HASTE") == "old":
+    KNOBS.update(OLD_HASTE)
+
+
+def haste_name():
+    """'engine' / 'old' when the knobs are one of the two sets, else the model's name."""
+    cur = {k: KNOBS.get(k) for k in ENGINE_HASTE}
+    if cur == ENGINE_HASTE:
+        return "engine"
+    if cur == OLD_HASTE:
+        return "old"
+    return KNOBS.get("haste_model", "flat_pct")
+
+
+def other_haste():
+    """(name, knob overrides) of the Haste formula the what-if runs compare
+    with. On the engine formula: the old set (OLD_HASTE). Otherwise the
+    other model with everything else kept, exactly as before the g review
+    (so the old paths stay byte for byte)."""
+    if haste_name() == "engine":
+        return "old", dict(OLD_HASTE)
+    other = "ratio" if KNOBS["haste_model"] == "flat_pct" else "flat_pct"
+    return other, {"haste_model": other}
+
+
+def haste_text():
+    """The Haste formula in use, for the reports."""
+    cap = KNOBS.get("haste_cut_cap")
+    capt = "no cooldown cap" if cap is None else f"cooldown cut capped at {cap:.0%}"
+    return f"'{KNOBS['haste_model']}' ({capt}, attack speed {'one sum' if KNOBS.get('attack_speed_sum') else 'a product'})"

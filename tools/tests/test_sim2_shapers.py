@@ -107,15 +107,24 @@ def test_desecrator_q_knocks_up_every_creature():
     assert all(c.next_swing >= 0.75 - 1e-9 for c in camp)            # 0.75 s knock-up
 
 
-def test_desecrator_q_cooldown_with_haste():
-    # flat % model: 13 s x (1 - 0.5 x 40 / 100) = 10.4 s (Basko's 0.6 would give 9.88),
-    # paid 0.1 s into the cast (kits.md)
+def _desecrator_q_ready():
     eng = sim.make_engine(setup("desecrator", "QEWQQ", page={"Haste": 40}))
     eng.enemies = [creature()]
     only(eng, "Q")
     eng.attack_ready = 1e9
     eng.step(0.05)
-    assert eng.ready["Q"] == pytest.approx(0.1 + 13 * (1 - 0.5 * 40 / 100))
+    return eng.ready["Q"]
+
+
+def test_desecrator_q_cooldown_with_haste():
+    # the engine's formula (g review): 13 s / (1 + 0.5 x 40 / 100) = 10.83 s,
+    # paid 0.1 s into the cast (kits.md)
+    assert _desecrator_q_ready() == pytest.approx(0.1 + 13 / (1 + 0.5 * 40 / 100))
+
+
+def test_desecrator_q_cooldown_with_haste_old_model(old_haste):
+    # the step b-g flat % model: 13 s x (1 - 0.5 x 40 / 100) = 10.4 s
+    assert _desecrator_q_ready() == pytest.approx(0.1 + 13 * (1 - 0.5 * 40 / 100))
 
 
 def test_desecrator_q_one_by_one_hits_the_angry_creature():
@@ -242,14 +251,15 @@ def test_viridian_knife_amp_raises_his_basic():
 
 
 def test_viridian_knife_regen_uses_haste():
-    # a new knife every 6 s x (1 - cooldown cut); 50 Haste x 0.6 = 30% -> 4.2 s
+    # a new knife every 6 s after the cooldown cut; the engine's formula (g review):
+    # 6 / (1 + 0.6 x 50 / 100) = 4.62 s (the old flat % gave 6 x 0.7 = 4.2 s)
     eng = sim.make_engine(setup("viridian", "QEWEE", page={"Haste": 50}))
     eng.enemies = [creature(), creature()]
     only(eng, "Q")
     eng.attack_ready = 1e9
     run(eng, 1.0)                                     # both knives out (0.75 s lockout)
     assert eng.knives == 0
-    assert eng.knife_next == pytest.approx(0.0 + 6 * 0.7, abs=0.06)
+    assert eng.knife_next == pytest.approx(0.0 + 6 / 1.3, abs=0.06)
 
 
 def test_viridian_w_recast_after_basic_and_cooldown_from_recast():
