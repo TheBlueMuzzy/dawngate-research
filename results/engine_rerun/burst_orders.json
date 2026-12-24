@@ -1,0 +1,434 @@
+[
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Rage",
+   "Potency",
+   "Conquest"
+  ],
+  "mean": 0.9975,
+  "top_share": 0.926,
+  "comps": {
+   "kill": 1.8963,
+   "gank": 0.1461,
+   "duel": 0.1855,
+   "reach": -0.0827
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Divinity",
+   "Potency",
+   "Conquest"
+  ],
+  "mean": 0.9956,
+  "top_share": 0.926,
+  "comps": {
+   "kill": 1.8975,
+   "gank": 0.1364,
+   "duel": 0.1846,
+   "reach": -0.0828
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Rage",
+   "Conquest",
+   "Potency"
+  ],
+  "mean": 0.9722,
+  "top_share": 0.606,
+  "comps": {
+   "kill": 1.8367,
+   "gank": 0.1524,
+   "duel": 0.2024,
+   "reach": -0.0768
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Divinity",
+   "Conquest",
+   "Potency"
+  ],
+  "mean": 0.9702,
+  "top_share": 0.444,
+  "comps": {
+   "kill": 1.838,
+   "gank": 0.1427,
+   "duel": 0.2015,
+   "reach": -0.0769
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Potency",
+   "Divinity",
+   "Conquest"
+  ],
+  "mean": 0.9642,
+  "top_share": 0.481,
+  "comps": {
+   "kill": 1.8347,
+   "gank": 0.1385,
+   "duel": 0.1748,
+   "reach": -0.0769
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Rage",
+   "Divinity",
+   "Conquest"
+  ],
+  "mean": 0.9566,
+  "top_share": 0.444,
+  "comps": {
+   "kill": 1.8144,
+   "gank": 0.1488,
+   "duel": 0.1701,
+   "reach": -0.0724
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Potency",
+   "Rage",
+   "Conquest"
+  ],
+  "mean": 0.9457,
+  "top_share": 0.296,
+  "comps": {
+   "kill": 1.7905,
+   "gank": 0.1567,
+   "duel": 0.169,
+   "reach": -0.0784
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Conquest",
+   "Divinity",
+   "Potency"
+  ],
+  "mean": 0.943,
+  "top_share": 0.185,
+  "comps": {
+   "kill": 1.7755,
+   "gank": 0.1472,
+   "duel": 0.2128,
+   "reach": -0.0649
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Conquest",
+   "Potency",
+   "Divinity"
+  ],
+  "mean": 0.9425,
+  "top_share": 0.148,
+  "comps": {
+   "kill": 1.7726,
+   "gank": 0.1514,
+   "duel": 0.2068,
+   "reach": -0.06
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Rage",
+   "Potency",
+   "Conquest",
+   "Divinity"
+  ],
+  "mean": 0.9415,
+  "top_share": 0.111,
+  "comps": {
+   "kill": 1.778,
+   "gank": 0.1489,
+   "duel": 0.1885,
+   "reach": -0.0661
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Rage",
+   "Divinity",
+   "Potency"
+  ],
+  "mean": 0.9381,
+  "top_share": 0.222,
+  "comps": {
+   "kill": 1.7581,
+   "gank": 0.1572,
+   "duel": 0.2136,
+   "reach": -0.0559
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Rage",
+   "Potency",
+   "Divinity"
+  ],
+  "mean": 0.9375,
+  "top_share": 0.148,
+  "comps": {
+   "kill": 1.7551,
+   "gank": 0.1614,
+   "duel": 0.2075,
+   "reach": -0.0511
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Rage",
+   "Conquest",
+   "Divinity"
+  ],
+  "mean": 0.9339,
+  "top_share": 0.037,
+  "comps": {
+   "kill": 1.7577,
+   "gank": 0.1593,
+   "duel": 0.1838,
+   "reach": -0.0617
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Divinity",
+   "Rage",
+   "Conquest"
+  ],
+  "mean": 0.9329,
+  "top_share": 0.259,
+  "comps": {
+   "kill": 1.7641,
+   "gank": 0.1587,
+   "duel": 0.1615,
+   "reach": -0.0724
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Conquest",
+   "Rage",
+   "Potency"
+  ],
+  "mean": 0.9301,
+  "top_share": 0.074,
+  "comps": {
+   "kill": 1.7446,
+   "gank": 0.1642,
+   "duel": 0.2023,
+   "reach": -0.0682
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Divinity",
+   "Rage",
+   "Potency"
+  ],
+  "mean": 0.9211,
+  "top_share": 0.074,
+  "comps": {
+   "kill": 1.722,
+   "gank": 0.167,
+   "duel": 0.2023,
+   "reach": -0.0559
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Potency",
+   "Rage",
+   "Divinity"
+  ],
+  "mean": 0.9184,
+  "top_share": 0.111,
+  "comps": {
+   "kill": 1.7181,
+   "gank": 0.171,
+   "duel": 0.1799,
+   "reach": -0.0474
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Conquest",
+   "Rage",
+   "Divinity"
+  ],
+  "mean": 0.9161,
+  "top_share": 0.111,
+  "comps": {
+   "kill": 1.7171,
+   "gank": 0.1701,
+   "duel": 0.1737,
+   "reach": -0.0537
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Conquest",
+   "Potency",
+   "Rage"
+  ],
+  "mean": 0.8819,
+  "top_share": 0.0,
+  "comps": {
+   "kill": 1.6549,
+   "gank": 0.1657,
+   "duel": 0.1691,
+   "reach": -0.0647
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Divinity",
+   "Potency",
+   "Conquest",
+   "Rage"
+  ],
+  "mean": 0.8762,
+  "top_share": 0.074,
+  "comps": {
+   "kill": 1.6511,
+   "gank": 0.1627,
+   "duel": 0.1508,
+   "reach": -0.0707
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Divinity",
+   "Potency",
+   "Rage"
+  ],
+  "mean": 0.8729,
+  "top_share": 0.0,
+  "comps": {
+   "kill": 1.6324,
+   "gank": 0.1685,
+   "duel": 0.1691,
+   "reach": -0.0524
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Conquest",
+   "Potency",
+   "Divinity",
+   "Rage"
+  ],
+  "mean": 0.8679,
+  "top_share": 0.037,
+  "comps": {
+   "kill": 1.6266,
+   "gank": 0.1694,
+   "duel": 0.1452,
+   "reach": -0.0474
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Conquest",
+   "Divinity",
+   "Rage"
+  ],
+  "mean": 0.8656,
+  "top_share": 0.037,
+  "comps": {
+   "kill": 1.6255,
+   "gank": 0.1685,
+   "duel": 0.139,
+   "reach": -0.0537
+  }
+ },
+ {
+  "order": [
+   "Destruction",
+   "Judgement",
+   "Potency",
+   "Divinity",
+   "Conquest",
+   "Rage"
+  ],
+  "mean": 0.8634,
+  "top_share": 0.0,
+  "comps": {
+   "kill": 1.6247,
+   "gank": 0.1648,
+   "duel": 0.1432,
+   "reach": -0.0646
+  }
+ }
+]

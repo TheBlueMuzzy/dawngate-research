@@ -265,3 +265,13 @@ Judge: tools/route_order.py (early score: clear + walk to lane + level 3/6 ganks
 ## Progress log
 - Review fixes (05:26-06:00): item_builds.json put back; first_back_in_build + route_order on the engine formula; old-Haste today for item_builds, first_back_in_build, route_order (worktrees in .scratch/dawngate-engine-fix and .scratch/dawngate-engine-rerun/wt-old); guide.json rebuild check.
 - 02:01 tree cells Petrus + Freia, old worth table. 02:07-03:56 the 12 picks. 03:35-04:07 Basko and Freia tools. 02:23-04:50 the tree table (36 cells, 3 runs at once: CPU at 100%, memory near the commit limit). 04:25-04:55 old-formula checks in a separate worktree.
+
+## Muzzy's two Burst ideas (2026-12-24, checked the same morning)
+His words: "i'm always surprised conquest isn't an earlier buy because of how much the passive is triggered on low CD shapers already building haste. i also feel like rage is best built after the enemy team has build resistances".
+Test: every order of slots 3-6 (24 orders, Destruction + Judgement first), same judge and 81-state grid as the picks, engine formula, live first back. `tools/burst_orders.py` -> results/engine_rerun/burst_orders.json.
+- **Best: Divinity 3rd or 4th, then Potency, Conquest last** (+0.998 / +0.996). Live (Rage, Potency, Conquest, Divinity) +0.942.
+- **Conquest earlier:** better at duels (duel part .21 vs .19) and ganks, worse at the fast kill this tab is for. Best Conquest-3rd order +0.938, behind by 0.06. So his read is right for duels: a dueling tab would buy it earlier.
+- Conquest's passive is in the sim (tools/sim.py, Aftermath: a cast arms the next basic, 3 s cooldown), so more Haste = more casts = more procs is counted.
+- **Rage last:** the 6 worst orders (+0.86..+0.88). Rage's 40 Power counts from the moment it's bought; its pierce grows with the enemy's item defences.
+- **But the sim's enemy doesn't build defences against Petrus.** It spends its Vim like the average legendary item (tools/late_game.py `enemy_items`): only ~24 Armor at 6,000 Vim, ~41 at 10,000. An enemy who stacks Armor against him makes Rage's pierce worth much more. That is a matchup question -> ROADMAP Next #2 (matchup builds), where the enemy buys against the threat.
+- Verdict: keep Divinity 4th for the guide. Note on the tab: "vs a team stacking Armor, Rage rises".
