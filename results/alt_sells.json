@@ -30,21 +30,21 @@
   }
  },
  "petrus_burst": {
-  "base": 1.0067,
+  "base": 1.0917,
   "Faith": {
    "sell": "Conquest",
    "vs_base": {
-    "Potency": -0.5721,
-    "Conquest": -0.4394,
-    "Divinity": -0.4674
+    "Divinity": -0.6722,
+    "Potency": -0.5245,
+    "Conquest": -0.3638
    }
   },
   "Stability": {
-   "sell": "Divinity",
+   "sell": "Conquest",
    "vs_base": {
-    "Potency": -0.5627,
-    "Conquest": -0.4614,
-    "Divinity": -0.4333
+    "Divinity": -0.6482,
+    "Potency": -0.5435,
+    "Conquest": -0.3726
    }
   }
  }

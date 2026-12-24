@@ -4,113 +4,113 @@
   "Ambition",
   "Creation",
   "Justice",
-  "Zeal",
-  "Rebirth"
+  "Betrayal",
+  "Resonance"
  ],
- "full_score": 0.7759,
+ "full_score": 0.859,
  "items": {
   "Equilibrium": {
    "when": "heavy physical damage (basic-attack carries): Armor 80, and its hits cut the enemy's attack speed 30%",
-   "sell": "Zeal",
-   "cost": 0.0509,
+   "sell": "Resonance",
+   "cost": 0.0368,
    "swaps": [
     {
      "sell": "Justice",
-     "score": 0.7008,
-     "duel16": -0.038,
-     "cost": -0.07510000000000006
+     "score": 0.8634,
+     "duel16": 0.3626,
+     "cost": 0.0043999999999999595
     },
     {
-     "sell": "Zeal",
-     "score": 0.8268,
-     "duel16": 0.1945,
-     "cost": 0.050899999999999945
+     "sell": "Betrayal",
+     "score": 0.798,
+     "duel16": 0.1814,
+     "cost": -0.06099999999999994
     },
     {
-     "sell": "Rebirth",
-     "score": 0.7201,
-     "duel16": 0.0119,
-     "cost": -0.05580000000000007
+     "sell": "Resonance",
+     "score": 0.8958,
+     "duel16": 0.4066,
+     "cost": 0.036800000000000055
     }
    ]
   },
   "Stability": {
    "when": "heavy magic damage or lots of stuns: Health, Magic Resist, shorter disables",
-   "sell": "Zeal",
-   "cost": 0.0362,
+   "sell": "Resonance",
+   "cost": -0.0266,
    "swaps": [
     {
      "sell": "Justice",
-     "score": 0.6426,
-     "duel16": -0.2047,
-     "cost": -0.13330000000000009
+     "score": 0.7961,
+     "duel16": 0.1796,
+     "cost": -0.06289999999999996
     },
     {
-     "sell": "Zeal",
-     "score": 0.8121,
-     "duel16": 0.1166,
-     "cost": 0.03620000000000001
+     "sell": "Betrayal",
+     "score": 0.7734,
+     "duel16": 0.0845,
+     "cost": -0.08560000000000001
     },
     {
-     "sell": "Rebirth",
-     "score": 0.6908,
-     "duel16": -0.0961,
-     "cost": -0.08510000000000006
+     "sell": "Resonance",
+     "score": 0.8324,
+     "duel16": 0.2327,
+     "cost": -0.026599999999999957
     }
    ]
   },
   "Momentum": {
    "when": "lots of stuns and roots (high-CC teams): blocks one disable every 30 s, shorter disables",
-   "sell": "Zeal",
-   "cost": 0.0274,
+   "sell": "Resonance",
+   "cost": -0.0861,
    "swaps": [
     {
      "sell": "Justice",
-     "score": 0.622,
-     "duel16": -0.198,
-     "cost": -0.15390000000000004
+     "score": 0.738,
+     "duel16": 0.0961,
+     "cost": -0.121
     },
     {
-     "sell": "Zeal",
-     "score": 0.8033,
-     "duel16": 0.1474,
-     "cost": 0.02739999999999998
+     "sell": "Betrayal",
+     "score": 0.7551,
+     "duel16": 0.0865,
+     "cost": -0.10389999999999999
     },
     {
-     "sell": "Rebirth",
-     "score": 0.6649,
-     "duel16": -0.1004,
-     "cost": -0.11099999999999999
+     "sell": "Resonance",
+     "score": 0.7729,
+     "duel16": 0.1479,
+     "cost": -0.08609999999999995
     }
    ]
   },
-  "Betrayal": {
-   "when": "heavy magic damage and you want to keep your damage: Magic Resist + Power, and it steals the enemy's Magic Resist",
-   "sell": "Zeal",
-   "cost": 0.119,
+  "Rebirth": {
+   "when": "you keep getting burst down: heals 30% of max Health when you drop low (120 s)",
+   "sell": "Resonance",
+   "cost": 0.0359,
    "swaps": [
     {
      "sell": "Justice",
-     "score": 0.8066,
-     "duel16": 0.1561,
-     "cost": 0.03069999999999995
+     "score": 0.8613,
+     "duel16": 0.2812,
+     "cost": 0.0022999999999999687
     },
     {
-     "sell": "Zeal",
+     "sell": "Betrayal",
+     "score": 0.8332,
+     "duel16": 0.174,
+     "cost": -0.025799999999999934
+    },
+    {
+     "sell": "Resonance",
      "score": 0.8949,
      "duel16": 0.3275,
-     "cost": 0.119
-    },
-    {
-     "sell": "Rebirth",
-     "score": 0.7474,
-     "duel16": 0.0568,
-     "cost": -0.02850000000000008
+     "cost": 0.03590000000000004
     }
    ]
   }
  },
  "already": {
-  "Rebirth": "already in the full build"
+  "Betrayal": "already in the full build"
  }
 }

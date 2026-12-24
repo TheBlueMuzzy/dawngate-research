@@ -1,0 +1,62 @@
+{
+ "note": "Numbers shown in the guide's Petrus tab notes, re-taken on the engine Haste\nformula (the sim's default) for the tabs as the guide shows them now\n(2026-12-24 guide update: Burst buys Divinity 4th).\n\n- Health / Armor / Magic Resist / Power at 25:00: petrus_round3.Ctx.stats25\n  (level 16, t = 25:00, Might / Strife stacks at 250 kills), the same helper\n  that made petrus_burst.json's \"stats25\".\n- Burst kill times: petrus_burst.Burst (the ground-truth kill-time judge of\n  results/ground_truth_rerun.md and results/engine_rerun/gt_rescore.py):\n  level 11 with the first 3 items, level 16 with all 6.\n\n    python tools/guide_numbers.py   -> results/engine_rerun/guide_numbers.json",
+ "haste": "'ratio' (no cooldown cap, attack speed one sum)",
+ "tabs": {
+  "armor": {
+   "order": [
+    "Decay",
+    "Vengeance",
+    "Ambition",
+    "Subjugation",
+    "Adamance",
+    "Defiance"
+   ],
+   "stats25": {
+    "max_hp": 3318,
+    "armor": 246,
+    "mr": 83,
+    "power": 129,
+    "haste": 50
+   }
+  },
+  "scaling": {
+   "order": [
+    "Strife",
+    "Subjugation",
+    "Judgement",
+    "Decay",
+    "Faith",
+    "Rampancy"
+   ],
+   "stats25": {
+    "max_hp": 3759,
+    "armor": 131,
+    "mr": 133,
+    "power": 206,
+    "haste": 25
+   }
+  },
+  "burst": {
+   "order": [
+    "Destruction",
+    "Judgement",
+    "Rage",
+    "Divinity",
+    "Potency",
+    "Conquest"
+   ],
+   "stats25": {
+    "max_hp": 1948,
+    "armor": 76,
+    "mr": 48,
+    "power": 239,
+    "haste": 55
+   },
+   "kill": {
+    "ttk11": 3.35,
+    "ttk16": 2.83,
+    "margin16": -0.0867
+   }
+  }
+ }
+}

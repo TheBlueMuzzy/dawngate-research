@@ -1,0 +1,235 @@
+{
+ "note": "Routes for the guide's new shapers (2026-12-24): the sim's best opening =\nthe first-clear tree's human / 2014-humans cell (results/first_clear_tree.json,\nthe cell the build picks read), replayed by first_clear_tree.policy_curves to\nget the camps in the order he takes them, the first back's time and the Vim he\ncarries into it. Also replays the live four's cells, to show how their tree\nopening differs from their guide route (they keep theirs).\n\ntools/guide_data.py reads the result (it can't run the replay itself: the\nreplay uses a process pool, and guide_data is a plain script).\n\n    python tools/guide_routes.py   -> results/guide_routes.json",
+ "shapers": {
+  "desecrator": {
+   "cell": [
+    "desecrator",
+    "human",
+    "human2014"
+   ],
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "chosen": "best at 8:00",
+   "value_8min": 3298.698673190833,
+   "route": [
+    "buff-fish-s",
+    "fish-se",
+    "fish-s",
+    "fungus-ssw",
+    "buff-fungus-sw",
+    "fungus-w",
+    "fungus-wsw",
+    "buff-ugger-w",
+    "ugger-w",
+    "ugger-wnw",
+    "boar-nw"
+   ],
+   "ganks": 0,
+   "first_back_s": 334.0,
+   "vim_at_first_back": 1714.0
+  },
+  "viridian": {
+   "cell": [
+    "viridian",
+    "human",
+    "human2014"
+   ],
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "chosen": "best at 8:00",
+   "value_8min": 3019.223901566382,
+   "route": [
+    "buff-fish-s",
+    "fish-se",
+    "fish-s",
+    "fungus-ssw",
+    "buff-fungus-sw",
+    "fungus-w",
+    "fungus-wsw",
+    "ugger-w",
+    "buff-ugger-w",
+    "ugger-wnw",
+    "boar-nw"
+   ],
+   "ganks": 0,
+   "first_back_s": 354.0,
+   "vim_at_first_back": 1765.0
+  },
+  "basko": {
+   "cell": [
+    "basko",
+    "human",
+    "human2014"
+   ],
+   "actions": [
+    "next",
+    "camp:fish-s",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "camp:ugger-w",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs"
+   ],
+   "chosen": "a tie at 8:00 (4 Vim behind) broken by 7:30 / 8:30: 7:30 +9, 8:00 -4, 8:30 +19",
+   "value_8min": 3192.548539185406,
+   "route": [
+    "buff-fish-s",
+    "fish-s",
+    "fish-se",
+    "fungus-ssw",
+    "buff-fungus-sw",
+    "fungus-w",
+    "ugger-w",
+    "fungus-wsw",
+    "buff-ugger-w",
+    "boar-nw",
+    "ugger-wnw"
+   ],
+   "ganks": 1,
+   "first_back_s": 383.0,
+   "vim_at_first_back": 1838.0
+  },
+  "petrus": {
+   "cell": [
+    "petrus",
+    "human",
+    "human2014"
+   ],
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "chosen": "best at 8:00",
+   "value_8min": 3584.551841665223,
+   "route": [
+    "buff-fish-s",
+    "fish-se",
+    "fish-s",
+    "fungus-ssw",
+    "buff-fungus-sw",
+    "fungus-wsw",
+    "fungus-w",
+    "boar-nw",
+    "ugger-wnw",
+    "buff-ugger-w",
+    "ugger-w"
+   ],
+   "ganks": 0,
+   "first_back_s": 292.0,
+   "vim_at_first_back": 1605.0
+  },
+  "salous": {
+   "cell": [
+    "salous",
+    "human",
+    "human2014"
+   ],
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "chosen": "best at 8:00",
+   "value_8min": 3216.1888807813257,
+   "route": [
+    "buff-fish-s",
+    "fish-se",
+    "fish-s",
+    "fungus-ssw",
+    "buff-fungus-sw",
+    "fungus-w",
+    "fungus-wsw",
+    "ugger-w",
+    "buff-ugger-w",
+    "ugger-wnw",
+    "boar-nw"
+   ],
+   "ganks": 0,
+   "first_back_s": 328.0,
+   "vim_at_first_back": 1697.0
+  },
+  "freia": {
+   "cell": [
+    "freia",
+    "human",
+    "human2014"
+   ],
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs"
+   ],
+   "chosen": "best at 8:00",
+   "value_8min": 3515.5567579656827,
+   "route": [
+    "buff-fish-s",
+    "fish-se",
+    "fish-s",
+    "fungus-ssw",
+    "buff-fungus-sw",
+    "fungus-wsw",
+    "fungus-w",
+    "buff-ugger-w",
+    "ugger-w",
+    "boar-nw",
+    "ugger-wnw"
+   ],
+   "ganks": 1,
+   "first_back_s": 339.0,
+   "vim_at_first_back": 1726.0
+  }
+ }
+}

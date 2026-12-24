@@ -20,7 +20,7 @@ try {
   }
   // Playwright's own browser if it's installed, else the Chrome on this machine.
   const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }))
-  for (const shaper of ['basko', 'petrus', 'salous', 'freia']) {
+  for (const shaper of ['basko', 'petrus', 'salous', 'freia', 'desecrator', 'viridian']) {
     const page = await browser.newPage()
     page.on('console', m => { if (m.type() === 'error' && !m.text().includes('favicon')) fail(`${shaper}: console: ${m.text()}`) })
     page.on('pageerror', e => fail(`${shaper}: page error: ${e.message}`))
