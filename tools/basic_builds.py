@@ -282,6 +282,7 @@ def verdict(m, tie=None):
 
 # ------------------------------------------------------------ 2. one basic goal
 NOT_SIM_CODE = ("basic_builds.py", "coach_tables.py", "item_types.py", "item_pools.py", "items_page.py", "coach_lookup.py",
+                "fluidity_check.py",   # Fluidity checks: its sell runs only list jobs; its split runs add its own hash
                 "item_types.json", "item_type_rules.json")   # tags feed the pools (hashed in item_pools.json), never a fight
 
 
