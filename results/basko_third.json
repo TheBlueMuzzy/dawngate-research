@@ -7,14 +7,14 @@
     "Ambition",
     "Betrayal"
    ],
-   "clear_s": 98.5333,
-   "hp_left": 1442.0,
+   "clear_s": 121.7,
+   "hp_left": 1520.0,
    "gank_dealt_pct": 100.0,
-   "gank_lost_pct": 8.8,
-   "gank_trade": 141.2,
-   "duel": 0.2907,
-   "phase_score": 1.2335,
-   "score": 0.7621
+   "gank_lost_pct": 7.6333,
+   "gank_trade": 142.3667,
+   "duel": 0.2594,
+   "phase_score": 1.2572,
+   "score": 0.7583
   },
   "equilibrium": {
    "items": [
@@ -22,14 +22,14 @@
     "Ambition",
     "Equilibrium"
    ],
-   "clear_s": 115.9,
-   "hp_left": 1494.0,
+   "clear_s": 141.3,
+   "hp_left": 1520.0,
    "gank_dealt_pct": 100.0,
-   "gank_lost_pct": 9.8667,
-   "gank_trade": 140.1333,
-   "duel": 0.0342,
-   "phase_score": 1.2061,
-   "score": 0.6202
+   "gank_lost_pct": 10.4333,
+   "gank_trade": 139.5667,
+   "duel": -0.1522,
+   "phase_score": 1.2105,
+   "score": 0.5291
   },
   "subjugation": {
    "items": [
@@ -37,16 +37,16 @@
     "Ambition",
     "Subjugation"
    ],
-   "clear_s": 117.7,
-   "hp_left": 1494.0,
+   "clear_s": 142.9667,
+   "hp_left": 1520.0,
    "gank_dealt_pct": 100.0,
-   "gank_lost_pct": 8.7667,
-   "gank_trade": 141.2333,
-   "duel": 0.1302,
-   "phase_score": 1.2066,
-   "score": 0.6684
+   "gank_lost_pct": 8.4667,
+   "gank_trade": 141.5333,
+   "duel": 0.0182,
+   "phase_score": 1.215,
+   "score": 0.6166
   },
-  "gap": -0.0937
+  "gap": -0.1417
  },
  "full": {
   "betrayal": {
@@ -58,14 +58,14 @@
     "Rebirth",
     "Subjugation"
    ],
-   "clear_s": 86.8667,
+   "clear_s": 117.2667,
    "hp_left": 2382.0,
    "gank_dealt_pct": 100.0,
-   "gank_lost_pct": 2.5,
-   "gank_trade": 147.5,
-   "duel": 0.4277,
-   "phase_score": 1.5931,
-   "score": 1.0104
+   "gank_lost_pct": 0.5333,
+   "gank_trade": 149.4667,
+   "duel": 0.1207,
+   "phase_score": 1.6452,
+   "score": 0.8829
   },
   "equilibrium": {
    "items": [
@@ -76,14 +76,14 @@
     "Rebirth",
     "Subjugation"
    ],
-   "clear_s": 94.2,
+   "clear_s": 125.2333,
    "hp_left": 2382.0,
    "gank_dealt_pct": 100.0,
-   "gank_lost_pct": 2.6,
-   "gank_trade": 147.4,
-   "duel": 0.2999,
-   "phase_score": 1.5837,
-   "score": 0.9418
+   "gank_lost_pct": 0.8,
+   "gank_trade": 149.2,
+   "duel": -0.0788,
+   "phase_score": 1.6277,
+   "score": 0.7744
   },
   "subjugation": {
    "items": [
@@ -94,14 +94,14 @@
     "Rebirth",
     "Betrayal"
    ],
-   "clear_s": 86.8667,
+   "clear_s": 117.2667,
    "hp_left": 2382.0,
    "gank_dealt_pct": 100.0,
-   "gank_lost_pct": 2.5,
-   "gank_trade": 147.5,
-   "duel": 0.4277,
-   "phase_score": 1.5931,
-   "score": 1.0104
+   "gank_lost_pct": 0.5333,
+   "gank_trade": 149.4667,
+   "duel": 0.1207,
+   "phase_score": 1.6452,
+   "score": 0.8829
   },
   "gap": 0.0
  },

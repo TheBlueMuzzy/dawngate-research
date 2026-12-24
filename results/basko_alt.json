@@ -7,7 +7,7 @@
   "Conquest",
   "Momentum"
  ],
- "full_score": 0.9168,
+ "full_score": 0.6437,
  "kinds": {
   "MR": {
    "sell": "Conquest",
@@ -16,8 +16,8 @@
    "rows": [
     {
      "item": "Faith",
-     "score": 0.8674,
-     "duel16": 0.1429,
+     "score": 0.5194,
+     "duel16": -0.3554,
      "hp_left": 2706.0,
      "stats": {
       "Health": 325,
@@ -26,8 +26,8 @@
     },
     {
      "item": "Retribution",
-     "score": 0.8661,
-     "duel16": 0.1414,
+     "score": 0.4696,
+     "duel16": -0.5316,
      "hp_left": 2632.0,
      "stats": {
       "Health": 250,
@@ -37,8 +37,8 @@
     },
     {
      "item": "Oppression",
-     "score": 0.8833,
-     "duel16": 0.177,
+     "score": 0.6144,
+     "duel16": -0.3383,
      "hp_left": 2582.0,
      "stats": {
       "Health": 200,
@@ -51,12 +51,12 @@
   "AR": {
    "sell": "Momentum",
    "need": "If you need AR (Armor)",
-   "best": "Prosperity",
+   "best": "Vengeance",
    "rows": [
     {
      "item": "Glory",
-     "score": 0.9348,
-     "duel16": 0.2034,
+     "score": 0.7165,
+     "duel16": -0.2823,
      "hp_left": 2782.0,
      "stats": {
       "Health": 400,
@@ -65,8 +65,8 @@
     },
     {
      "item": "Vengeance",
-     "score": 0.9951,
-     "duel16": 0.3225,
+     "score": 0.8409,
+     "duel16": -0.0504,
      "hp_left": 2782.0,
      "stats": {
       "Health": 400,
@@ -76,8 +76,8 @@
     },
     {
      "item": "Prosperity",
-     "score": 1.0256,
-     "duel16": 0.3446,
+     "score": 0.8382,
+     "duel16": -0.0841,
      "hp_left": 3082.0,
      "stats": {
       "Health": 450,
@@ -87,8 +87,8 @@
     },
     {
      "item": "Devotion",
-     "score": 0.8611,
-     "duel16": 0.0974,
+     "score": 0.5587,
+     "duel16": -0.5602,
      "hp_left": 2682.0,
      "stats": {
       "Health": 300,

@@ -7,7 +7,10 @@ Branch `dev/sim2-c`. What this is: every result in results/OLD_HASTE.md re-run o
 - 02:14 both tree cells done (below). 02:07 fixed-route picks running; 02:23 tree picks running; Basko's tree table running.
 - 03:25 done: fixed-route Armor, Scaling, Freia on-hit; tree Armor, Scaling, Freia on-hit. Running: both Burst picks (the long ones), Basko's tree table (4 of 6 cells, ~13 min a cell).
 - First look (tree picks = the live tabs): Armor slot 4 Subjugation -> Justice, but the live build has the best mean on the new grid (+0.108 vs the pick's +0.091): the tie-break chose Justice. Scaling slot 6 Rampancy -> Justice, gap 0.0006 (coin flip, as before). Full tables when all are in.
-- Next: risky picks, the rest of the tree table, Basko, Freia, the Haste study.
+- 03:56 all 12 picks done (risky: Petrus's 3 = the tree's, all from cache; Freia's on-hit). Committed 5e58155.
+- 04:07 Basko tools done (last slot, third, his build, alt, cooldown search, item_builds); Freia tools done (item test, last slot, defence, her search).
+  - basko_cooldown.json and freia.json: the engine re-runs are in `results/engine_rerun/`; the old files stay in results/ because they are INPUTS of the live guide and of the later tools (Freia's first back + core, the build Basko's tools edit). Re-running their searches picks other builds (e.g. Freia core Ambition, Betrayal, Voracity; first back Hunger + Consumption): put over the old files, the guide's Freia core would stop matching her live full build. For Muzzy, below.
+- 04:15 tree table: Basko 6/6, Petrus 4/6, Freia 2/6, Salous 3/6 cells. Then Desecrator, Viridian, the Haste study, then a check on the old Haste (DG_HASTE=old, own worktree) to split "Haste" from "other sim changes since 12-21" for the old Sim-1 tools.
 - The machine: CPU at 100% with 3 runs (32 cores, 90 workers), memory near the commit limit: 3 at once stays the cap.
 - Throwaway logs: `.scratch/dawngate-engine-rerun/` (under Documents/dev).
 
