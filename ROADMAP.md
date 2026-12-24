@@ -36,6 +36,9 @@ Coach foundation: a sim that plays the early game like a real match.
 - First hurdle: getting live data out of the game (self-hosted match logs: dgsim.log + matchrec_*.txt; the main server's API needs a token)
 - Then: read the match state → look up the tables → suggest. Design it in /ideate → /define when we get there.
 
+## Ideas
+- 2026-12-23 — Live Coach features (Muzzy): expected Vim now vs actual → ping to farm more / money pigs / spirit well caps; expected farm now vs actual; Parasite evolution timers; buff camp spawn pings; spirit well unlock + cap pings; next item to buy, updating live; "whatever is possibly useful and helpful for the player based on all the data". Data we already have for it: expected Vim curves per jungler + opening (first-clear tree, step f), camp/Parasite timings (notes/sim2/map_vim.md), next buy + swaps (coach_lookup, step g). Missing: spirit well timings as a table, a 'behind by X → do Y' table, live match data.
+
 ## 🙋 Open on Muzzy's side
 - One logged real clear each on Desecrator and Viridian (later Basko, Salous, Freia)
 - Freia Defiance bug (from step c)
