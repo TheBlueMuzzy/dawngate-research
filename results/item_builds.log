@@ -1,75 +1,78 @@
 
 === basko (warden page, order QEWQQ, route from buff-fish-s)
-  first back (1794 vim, 167 options):
-    best      Resolve > Might              score +0.135 (loop +0.032, duel8 +0.237)  Farm 68.0, level 8.00, vim 3884, Health 1358 at 10:00
-    suggested Pride                        score +0.019 (loop +0.033, duel8 +0.006)  Farm 68.0, level 8.00, vim 3886, Health 1388 at 10:00
-    -> different (gap +0.115); suggested ranks 21/167  [58 s]
+  first back (1449 vim, 97 options):
+    best      Time > Might                 score +0.290 (loop +0.108, duel8 +0.471)  Farm 72.7, level 8.00, vim 3707, Health 1353 at 10:00
+    suggested Life                         score +0.014 (loop +0.028, duel8 +0.000)  Farm 62.0, level 7.67, vim 3451, Health 1115 at 10:00
+    -> different (gap +0.276); suggested ranks 89/97  [8 s]
    core: 59 singles, 1695 pairs scored
-    1st legendary best      Destruction                              score +0.565 (phase 0.939, duel11 +0.192) clear 163.6 s, Health 1319
-    1st legendary suggested Glory                                    score +0.329 (phase 0.651, duel11 +0.007) clear 192.1 s, Health 1664
-    -> different (gap +0.236)
-    core (2)      best      Decay > Strife                           score +0.738 (phase 1.247, duel11 +0.230) clear 148.6 s, Health 2111
-    core (2)      suggested Glory > Rebirth                          score +0.435 (phase 0.854, duel11 +0.017) clear 174.9 s, Health 2120
-    -> different (gap +0.303)
-    core (3)      best      Destruction > Decay > Prosperity         score +0.880 (phase 1.382, duel11 +0.379) clear 142.4 s, Health 2340
-    core (3)      suggested Glory > Rebirth > Subjugation            score +0.478 (phase 0.932, duel11 +0.025) clear 166.5 s, Health 2120
-    -> different (gap +0.402)
-  [365 s]
-   full: swap -> ['Glory', 'Rebirth', 'Judgement', 'Ruin', 'Strife', 'Defiance'] 1.0434
-   full: swap -> ['Glory', 'Rebirth', 'Judgement', 'Betrayal', 'Strife', 'Defiance'] 1.0604
-   full: swap -> ['Glory', 'Rebirth', 'Decay', 'Betrayal', 'Strife', 'Defiance'] 1.0740
-    full best      Destruction > Decay > Prosperity > Strife > Judgement > Resonance score +1.077 (phase 1.792, duel16 +0.362)
-    full suggested Glory > Rebirth > Subjugation > Adamance > Betrayal > Faith  score +0.807 (phase 1.601, duel16 +0.014)
-    -> different (gap +0.270); each item adds {'Destruction': 0.3108, 'Decay': 0.2906, 'Prosperity': 0.2894, 'Strife': 0.2923, 'Judgement': 0.2933, 'Resonance': 0.2418}  [317 s]
+    1st legendary best      Destruction                              score +0.601 (phase 0.931, duel11 +0.271) clear 133.1 s, Health 1309
+    1st legendary suggested Glory                                    score +0.332 (phase 0.658, duel11 +0.007) clear 154.4 s, Health 1718
+    -> different (gap +0.269)
+    core (2)      best      Decay > Judgement                        score +0.741 (phase 1.207, duel11 +0.276) clear 120.6 s, Health 1890
+    core (2)      suggested Glory > Rebirth                          score +0.460 (phase 0.853, duel11 +0.067) clear 139.2 s, Health 2120
+    -> different (gap +0.281)
+    core (3)      best      Decay > Vengeance > Prosperity           score +0.872 (phase 1.463, duel11 +0.281) clear 116.2 s, Health 2740
+    core (3)      suggested Glory > Rebirth > Subjugation            score +0.532 (phase 0.994, duel11 +0.072) clear 130.9 s, Health 2120
+    -> different (gap +0.340)
+  [78 s]
+   full: swap -> ['Decay', 'Vengeance', 'Prosperity', 'Creation', 'Rebirth', 'Strife'] 1.1291
+   full: swap -> ['Glory', 'Rebirth', 'Strife', 'Ruin', 'Prosperity', 'Creation'] 1.0926
+   full: swap -> ['Glory', 'Rebirth', 'Strife', 'Decay', 'Prosperity', 'Creation'] 1.1206
+   full: swap -> ['Vengeance', 'Rebirth', 'Strife', 'Decay', 'Prosperity', 'Creation'] 1.1291
+    full best      Decay > Vengeance > Prosperity > Creation > Rebirth > Strife score +1.129 (phase 1.872, duel16 +0.386)
+    full suggested Glory > Rebirth > Subjugation > Adamance > Betrayal > Faith  score +0.853 (phase 1.575, duel16 +0.131)
+    -> different (gap +0.277); each item adds {'Decay': 0.3353, 'Vengeance': 0.2404, 'Prosperity': 0.2477, 'Creation': 0.1665, 'Rebirth': 0.341, 'Strife': 0.2113}  [77 s]
 
 === petrus (ravager page, order EQWQQ, route from buff-fish-s)
-  first back (1674 vim, 155 options):
-    best      Will > Might                 score +0.155 (loop +0.018, duel8 +0.292)  Farm 78.0, level 9.00, vim 4127, Health 1429 at 10:00
-    suggested Form                         score +0.009 (loop +0.017, duel8 +0.000)  Farm 78.0, level 9.00, vim 4117, Health 1158 at 10:00
-    -> different (gap +0.147); suggested ranks 65/155  [11 s]
+  first back (1405 vim, 91 options):
+    best      Hunger > Might               score +0.154 (loop +0.015, duel8 +0.294)  Farm 80.0, level 9.00, vim 3921, Health 1429 at 10:00
+    suggested Form                         score +0.005 (loop +0.011, duel8 -0.000)  Farm 80.0, level 9.00, vim 3921, Health 1143 at 10:00
+    -> different (gap +0.149); suggested ranks 19/91  [7 s]
    core: 59 singles, 1695 pairs scored
-    1st legendary best      Decay                                    score +0.495 (phase 0.629, duel11 +0.362) clear 154.6 s, Health 1445
-    1st legendary suggested Adamance                                 score +0.245 (phase 0.490, duel11 -0.000) clear 154.0 s, Health 1265
-    -> different (gap +0.250)
-    core (2)      best      Decay > Conquest                         score +0.812 (phase 1.332, duel11 +0.293) clear 118.2 s, Health 1630
-    core (2)      suggested Adamance > Stability                     score +0.355 (phase 0.709, duel11 -0.000) clear 145.5 s, Health 1613
+    1st legendary best      Decay                                    score +0.548 (phase 0.670, duel11 +0.427) clear 120.3 s, Health 1532
+    1st legendary suggested Adamance                                 score +0.247 (phase 0.495, duel11 +0.000) clear 130.0 s, Health 1313
+    -> different (gap +0.301)
+    core (2)      best      Decay > Conquest                         score +0.838 (phase 1.354, duel11 +0.322) clear 99.3 s, Health 1555
+    core (2)      suggested Adamance > Stability                     score +0.380 (phase 0.760, duel11 +0.000) clear 121.9 s, Health 1613
     -> different (gap +0.458)
-    core (3)      best      Decay > Judgement > Prosperity           score +0.965 (phase 1.475, duel11 +0.454) clear 128.7 s, Health 2583
-    core (3)      suggested Adamance > Stability > Subjugation       score +0.397 (phase 0.793, duel11 +0.000) clear 136.4 s, Health 1613
-    -> different (gap +0.568)
-  [94 s]
-   full: swap -> ['Decay', 'Glory', 'Prosperity', 'Rebirth', 'Strife', 'Faith'] 1.1338
-   full: swap -> ['Strife', 'Stability', 'Subjugation', 'Defiance', 'Decay', 'Judgement'] 1.0529
-   full: swap -> ['Strife', 'Rebirth', 'Subjugation', 'Defiance', 'Decay', 'Judgement'] 1.1005
-   full: swap -> ['Strife', 'Rebirth', 'Faith', 'Defiance', 'Decay', 'Judgement'] 1.1136
-   full: swap -> ['Strife', 'Rebirth', 'Faith', 'Prosperity', 'Decay', 'Judgement'] 1.1235
-   full: swap -> ['Strife', 'Rebirth', 'Faith', 'Prosperity', 'Decay', 'Glory'] 1.1338
-    full best      Decay > Glory > Prosperity > Rebirth > Strife > Faith        score +1.134 (phase 2.014, duel16 +0.253)
-    full suggested Adamance > Stability > Subjugation > Preservation > Judgement > Passion score +0.792 (phase 1.588, duel16 -0.005)
-    -> different (gap +0.342); each item adds {'Decay': 0.4203, 'Glory': 0.4127, 'Prosperity': 0.2109, 'Rebirth': 0.4363, 'Strife': 0.3998, 'Faith': 0.1641}  [153 s]
+    core (3)      best      Decay > Potency > Prosperity             score +1.002 (phase 1.562, duel11 +0.442) clear 101.9 s, Health 2256
+    core (3)      suggested Adamance > Stability > Subjugation       score +0.414 (phase 0.828, duel11 +0.000) clear 108.5 s, Health 1536
+    -> different (gap +0.588)
+  [72 s]
+   full: swap -> ['Decay', 'Potency', 'Prosperity', 'Glory', 'Strife', 'Destruction'] 1.0975
+   full: swap -> ['Decay', 'Judgement', 'Prosperity', 'Glory', 'Strife', 'Destruction'] 1.1080
+   full: swap -> ['Decay', 'Judgement', 'Prosperity', 'Glory', 'Strife', 'Justice'] 1.1201
+   full: swap -> ['Strife', 'Stability', 'Subjugation', 'Destruction', 'Rebirth', 'Prosperity'] 1.0258
+   full: swap -> ['Strife', 'Stability', 'Decay', 'Destruction', 'Rebirth', 'Prosperity'] 1.0538
+   full: swap -> ['Strife', 'Judgement', 'Decay', 'Destruction', 'Rebirth', 'Prosperity'] 1.0901
+   full: swap -> ['Strife', 'Judgement', 'Decay', 'Destruction', 'Ambition', 'Prosperity'] 1.1194
+    full best      Decay > Judgement > Prosperity > Glory > Strife > Justice    score +1.120 (phase 1.858, duel16 +0.382)
+    full suggested Adamance > Stability > Subjugation > Preservation > Judgement > Passion score +0.746 (phase 1.492, duel16 +0.000)
+    -> different (gap +0.374); each item adds {'Decay': 0.2368, 'Judgement': 0.2111, 'Prosperity': 0.2566, 'Glory': 0.2202, 'Strife': 0.2251, 'Justice': 0.2467}  [96 s]
 
 === salous (warden page, order WQWEW, route from buff-fungus-sw)
-  first back (1890 vim, 209 options):
-    best      Conviction > Might           score +0.153 (loop +0.046, duel8 +0.260)  Farm 60.0, level 8.00, vim 3766, Health 1530 at 10:00
-    suggested Pride                        score +0.017 (loop +0.035, duel8 -0.000)  Farm 59.0, level 8.00, vim 3714, Health 1379 at 10:00
-    -> different (gap +0.136); suggested ranks 23/209  [21 s]
+  first back (1486 vim, 99 options):
+    best      Hunger > Might               score +0.230 (loop +0.062, duel8 +0.397)  Farm 63.0, level 8.00, vim 3488, Health 1358 at 10:00
+    suggested Life                         score +0.015 (loop +0.030, duel8 +0.000)  Farm 59.0, level 7.00, vim 3405, Health 1072 at 10:00
+    -> different (gap +0.215); suggested ranks 85/99  [8 s]
    core: 59 singles, 1695 pairs scored
-    1st legendary best      Decay                                    score +0.436 (phase 0.905, duel11 -0.033) clear 197.4 s, Health 1513
-    1st legendary suggested Vengeance                                score +0.329 (phase 0.659, duel11 -0.000) clear 205.3 s, Health 1603
-    -> different (gap +0.106)
-    core (2)      best      Strife > Vengeance                       score +0.719 (phase 1.263, duel11 +0.175) clear 183.8 s, Health 2244
-    core (2)      suggested Vengeance > Passion                      score +0.526 (phase 1.050, duel11 +0.002) clear 191.6 s, Health 1720
-    -> different (gap +0.193)
-    core (3)      best      Decay > Rebirth > Prosperity             score +0.816 (phase 1.423, duel11 +0.210) clear 177.8 s, Health 2740
-    core (3)      suggested Vengeance > Passion > Betrayal           score +0.621 (phase 1.240, duel11 +0.001) clear 163.7 s, Health 1720
-    -> different (gap +0.196)
-  [140 s]
-   full: swap -> ['Decay', 'Rebirth', 'Prosperity', 'Strife', 'Faith', 'Glory'] 1.1096
-   full: swap -> ['Vengeance', 'Glory', 'Betrayal', 'Strife', 'Rebirth', 'Prosperity'] 1.0904
-   full: swap -> ['Vengeance', 'Glory', 'Decay', 'Strife', 'Rebirth', 'Prosperity'] 1.1087
-   full: swap -> ['Faith', 'Glory', 'Decay', 'Strife', 'Rebirth', 'Prosperity'] 1.1096
-    full best      Decay > Rebirth > Prosperity > Strife > Faith > Glory        score +1.110 (phase 1.916, duel16 +0.303)
-    full suggested Vengeance > Passion > Betrayal > Ambition > Adamance > Preservation score +0.728 (phase 1.481, duel16 -0.025)
-    -> different (gap +0.382); each item adds {'Decay': 0.2609, 'Rebirth': 0.2603, 'Prosperity': 0.265, 'Strife': 0.2764, 'Faith': 0.2042, 'Glory': 0.2406}  [139 s]
+    1st legendary best      Decay                                    score +0.446 (phase 0.965, duel11 -0.073) clear 136.7 s, Health 1640
+    1st legendary suggested Vengeance                                score +0.433 (phase 0.866, duel11 -0.000) clear 144.9 s, Health 1720
+    -> tie (gap +0.013)
+    core (2)      best      Decay > Prosperity                       score +0.698 (phase 1.202, duel11 +0.194) clear 136.7 s, Health 2340
+    core (2)      suggested Vengeance > Passion                      score +0.531 (phase 1.064, duel11 -0.002) clear 134.3 s, Health 1720
+    -> different (gap +0.166)
+    core (3)      best      Decay > Prosperity > Rebirth             score +0.802 (phase 1.384, duel11 +0.220) clear 125.1 s, Health 2740
+    core (3)      suggested Vengeance > Passion > Betrayal           score +0.595 (phase 1.193, duel11 -0.003) clear 113.6 s, Health 1720
+    -> different (gap +0.207)
+  [96 s]
+   full: swap -> ['Decay', 'Prosperity', 'Rebirth', 'Glory', 'Strife', 'Vengeance'] 1.0603
+   full: swap -> ['Decay', 'Prosperity', 'Rebirth', 'Glory', 'Strife', 'Creation'] 1.0649
+   full: swap -> ['Vengeance', 'Strife', 'Betrayal', 'Decay', 'Prosperity', 'Rebirth'] 1.0352
+   full: swap -> ['Vengeance', 'Strife', 'Glory', 'Decay', 'Prosperity', 'Rebirth'] 1.0603
+   full: swap -> ['Creation', 'Strife', 'Glory', 'Decay', 'Prosperity', 'Rebirth'] 1.0649
+    full best      Decay > Prosperity > Rebirth > Glory > Strife > Creation     score +1.065 (phase 1.804, duel16 +0.326)
+    full suggested Vengeance > Passion > Betrayal > Ambition > Adamance > Preservation score +0.693 (phase 1.405, duel16 -0.019)
+    -> different (gap +0.372); each item adds {'Decay': 0.2736, 'Prosperity': 0.3128, 'Rebirth': 0.3326, 'Glory': 0.2261, 'Strife': 0.2294, 'Creation': 0.1815}  [103 s]
 
-runtime 1298 s
+runtime 544 s
