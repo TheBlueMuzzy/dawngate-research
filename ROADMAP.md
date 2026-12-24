@@ -21,7 +21,7 @@ Coach foundation: a sim that plays the early game like a real match.
 - (f) Muzzy's answers applied; build picks start from each jungler's best opening
 - (g) basic build for all 6 on the game's real cooldown formula (approved 2026-12-24); coach lookup tables (worth, threat, item types) + tools/coach_lookup.py; Petrus Fluidity checks
 
-## 🔨 Now — nothing in hand; next = Matchup builds (Next #2)
+## 🔨 Now — step (h) Matchup builds (Next #2), on dev/matchup-builds
 
 ## ⏭ Next — more foundation (order = my pick, Muzzy can reorder)
 1. ✅ (2026-12-24) `/deliver` — Salous, Desecrator, Viridian on the guide; refresh the other 3
