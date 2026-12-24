@@ -16,7 +16,7 @@ Branch `dev/sim2-c`. Every result in results/OLD_HASTE.md, re-run on the game's 
    - Both winners are parts of the core, so they fit either reading of the rule.
    - (My first write-up said "don't fit": my script counted only the first 3 items, so Power + Time wasn't even tried. Wrong rule, fixed here.)
 5. **The searches that feed the guide's inputs now pick other builds** (Freia's search: core Ambition, Betrayal, Voracity; Basko's cooldown search: Betrayal, Justice, Rebirth core, max order W; Salous's item search, see the Salous section). They're kept in `results/engine_rerun/`, not over the old files, so the guide doesn't change by itself at publish: Muzzy's call.
-   - Fixed in the review: item_builds.json (Salous's Sim's pick) had been written over; it's back to the old file, and a rebuilt guide now differs from the live one only in camp clear times (see Salous).
+   - Fixed in the review: item_builds.json (Salous's Sim's pick) had been written over; it's back to the old file. A rebuilt guide now has the same Sim's picks as the live one; only camp clear times move, plus the 12-22 Desecrator / Viridian game-build rows (see Salous).
 
 ## Petrus: the 3 live tabs (tree picks = the live tabs' source)
 Judge: the goal's own (results/sim2_picks_tree.md), 81 game states, curves from his best first clear (the new tree cell: pigs first, ugger-wnw, blue buff, back at 4:52). First backs = the live guide's.
@@ -239,7 +239,8 @@ Judge: tools/route_order.py (early score: clear + walk to lane + level 3/6 ganks
 - Pick = tie-break inside the 0.04 group (identity, flags, top share): the `tie_group` / `pick_reason` fields of each goal in the picks json.
 
 ## Tests
-- `python -m pytest tools/tests -q`: **448 passed** (5 min 33 s, 2026-12-24 05:00). The tests that pin old-Haste numbers run on the old set (tools/tests/conftest.py `old_haste`) and still pass.
+- `python -m pytest tools/tests -q`: **448 passed** (5 min 33 s, 2026-12-24 05:00).
+- After the review fixes: **448 passed** (6 min 57 s, 2026-12-24 06:10). The tests that pin old-Haste numbers run on the old set (tools/tests/conftest.py `old_haste`) and still pass.
 
 ## Runs still going
 - Tree sensitivity (join 0 / 0.3 / 0.6, first ward 1:00 / 1:30 / 3:00), started 04:50.
