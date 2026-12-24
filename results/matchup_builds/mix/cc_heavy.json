@@ -1,0 +1,10 @@
+{
+ "note": "step (h): the cc_heavy archetype's mean physical share (its comps, data/enemy_pools.json)",
+ "mixes": [
+  {
+   "physical_share": 0.8329,
+   "weight": 1.0,
+   "label": "cc_heavy"
+  }
+ ]
+}

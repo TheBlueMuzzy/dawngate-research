@@ -1,0 +1,77 @@
+  calibration petrus / physical_heavy: 168 kit x moment lines in 21 s; 0 off the range
+
+##### petrus vs physical_heavy (default): 15 comps, kits [['Freia', 0.220588], ['Nissa', 0.161765], ['Vex', 0.147059], ['Mikella', 0.132353], ['Cerulean', 0.102941], ['Renzo', 0.102941], ['Raina', 0.073529], ['Desecrator', 0.058824]], physical share 0.8673
+  vim values petrus: 579 variants x 3 steps = 1737 sims
+
+=== Matchup vs physical_heavy (default) (petrus); first back ['Life', 'Might']; vim curve [(0, 0), (292, 1605), (600, 3945), (1500, 17100)]
+  curves from the tree (default, petrus/human/human2014): ['pigs', 'camp:ugger-wnw', 'camp:buff-ugger-w', 'back']; first back 292 s (fixed 319), Vim then 1605 (fixed 1675), at 10:00 3945 (fixed 3628); chosen: best at 8:00
+  UNSURE: a tied policy (ahead at 7:30 by 58) moves the curve: first back 292 -> 290 s, Vim at 10:00 3945 -> 3824
+  pair values petrus: 937 pairs x 3 anchors x 3 steps = 8433 sims
+  stage 1: 6107825 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 98.1 s; best ['Conquest', 'Strife', 'Fluidity', 'Ambition', 'Corruption', 'Potency'] est +0.1953
+  stage 2: 188 builds judged in 292.7 s; best ['Conquest', 'Strife', 'Ambition', 'Fluidity', 'Equilibrium', 'Rage'] +0.0751 (stage-1 rank 303); rank correlation all -0.047, top-N -0.112
+  grid: 23 more finalists x 27 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 329 s
+  tie group: 12 builds within 0.04 of the best mean; pick ['Conquest', 'Strife', 'Ambition', 'Glory', 'Equilibrium', 'Rage']: fewer gap flags (0) than 3 of the 11 others; the highest mean (+0.070) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x0.5', 'duel x2', 'duel off', 'gank x0.5', 'gank x2', 'gank off', 'reach x2'] of 9 variants
+  study Glory: best with ['Conquest', 'Strife', 'Ambition', 'Glory', 'Equilibrium', 'Rage'] vs without ['Conquest', 'Strife', 'Ambition', 'Passion', 'Equilibrium', 'Rage']; with wins 22%
+  under 'old': pick ['Conquest', 'Strife', 'Ambition', 'Passion', 'Equilibrium', 'Rage'] (CHANGES)
+  PICK ['Conquest', 'Strife', 'Ambition', 'Glory', 'Equilibrium', 'Rage'] mean +0.0698 worst -0.0983 top share 100%
+  LIVE ['Adamance', 'Stability', 'Subjugation', 'Preservation', 'Judgement', 'Passion'] mean -0.1076 worst -0.3180 top share 0%
+  slot 4: Passion tops 100% of scenarios -> options ['Passion', 'Adamance']
+  slot 5: Rage tops 100% of scenarios -> options ['Rage', 'Fluidity']
+  slot 6: Rage tops 100% of scenarios -> options ['Rage', 'Fluidity']
+  timings {'pairs': 697.6, 'stage1': 98.1, 'stage2': 292.7, 'grid': 464.7, 'playstyle': 334.5, 'other_haste_model': 194.7, 'total': 2101.0}
+  swaps: 228 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 27 scenarios
+  climb round 1: slot 1 Conquest -> Destruction wins the grid by +0.0618 (> tie 0.04): taken
+  swaps: 228 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 27 scenarios
+  seed ['Conquest', 'Strife', 'Ambition', 'Glory', 'Equilibrium', 'Rage'] (this run's search pick): grid +0.0698 vs the climbed build +0.1316 (-0.0618)
+  seed ['Judgement', 'Conquest', 'Fluidity', 'Ambition', 'Rage', 'Faith'] (his basic build (step g)): grid -0.0240 vs the climbed build +0.1316 (-0.1555)
+  seed ['Decay', 'Conquest', 'Fluidity', 'Faith', 'Order', 'Rampancy'] (step g pass 2 pick = final): grid +0.0375 vs the climbed build +0.1316 (-0.0941)
+  seed ['Adamance', 'Stability', 'Subjugation', 'Conquest', 'Judgement', 'Passion'] (the game's suggested build (data/suggested_builds.json)): grid -0.1112 vs the climbed build +0.1316 (-0.2428)
+  seed ['Decay', 'Conquest', 'Ambition', 'Subjugation', 'Adamance', 'Defiance'] (live guide tab 'armor' (guide_data.py _tabs)): grid +0.0605 vs the climbed build +0.1316 (-0.0710)
+  seed ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] (live guide tab 'scaling' (guide_data.py _tabs)): grid -0.0008 vs the climbed build +0.1316 (-0.1324)
+  seed ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] (live guide tab 'burst' (guide_data.py _tabs)): grid +0.0628 vs the climbed build +0.1316 (-0.0688)
+  CELL petrus / physical_heavy / default: CHANGE gain +0.1555; answer ['Destruction', 'Strife', 'Ambition', 'Glory', 'Equilibrium', 'Rage']; diff [(1, 'Judgement', 'Destruction'), (2, 'Conquest', 'Strife'), (3, 'Fluidity', 'Ambition'), (4, 'Ambition', 'Glory'), (5, 'Rage', 'Equilibrium'), (6, 'Faith', 'Rage')]; 3110 s
+
+##### petrus vs physical_heavy (duel_heavy): 15 comps, kits [['Freia', 0.220588], ['Nissa', 0.161765], ['Vex', 0.147059], ['Mikella', 0.132353], ['Cerulean', 0.102941], ['Renzo', 0.102941], ['Raina', 0.073529], ['Desecrator', 0.058824]], physical share 0.8673
+
+=== Matchup vs physical_heavy (duel_heavy) (petrus); first back ['Life', 'Might']; vim curve [(0, 0), (292, 1605), (600, 3945), (1500, 17100)]
+  curves from the tree (default, petrus/human/human2014): ['pigs', 'camp:ugger-wnw', 'camp:buff-ugger-w', 'back']; first back 292 s (fixed 319), Vim then 1605 (fixed 1675), at 10:00 3945 (fixed 3628); chosen: best at 8:00
+  UNSURE: a tied policy (ahead at 7:30 by 58) moves the curve: first back 292 -> 290 s, Vim at 10:00 3945 -> 3824
+  pair values petrus: 937 pairs x 3 anchors x 3 steps = 8433 sims
+  stage 1: 6107825 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 149.7 s; best ['Glory', 'Strife', 'Fluidity', 'Ambition', 'Conquest', 'Equilibrium'] est +0.1456
+  stage 2: 190 builds judged in 153.1 s; best ['Glory', 'Strife', 'Conquest', 'Fluidity', 'Ambition', 'Equilibrium'] +0.1473 (stage-1 rank 5); rank correlation all 0.303, top-N 0.179
+  grid: 22 more finalists x 27 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 318 s
+  tie group: 10 builds within 0.04 of the best mean; pick ['Glory', 'Strife', 'Conquest', 'Order', 'Ambition', 'Equilibrium']: fewer gap flags (0) than 4 of the 9 others; a clearer identity ('on-hit bruiser', 37% of its damage from one source) than 1 others (at most 30%); the highest mean (+0.159) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x0.5', 'duel off', 'gank x2'] of 9 variants
+  study Glory: best with ['Glory', 'Strife', 'Conquest', 'Order', 'Ambition', 'Equilibrium'] vs without ['Equilibrium', 'Strife', 'Conquest', 'Fluidity', 'Passion', 'Rage']; with wins 100%
+  under 'old': pick ['Glory', 'Strife', 'Conquest', 'Order', 'Ambition', 'Equilibrium'] (same)
+  PICK ['Glory', 'Strife', 'Conquest', 'Order', 'Ambition', 'Equilibrium'] mean +0.1588 worst -0.0352 top share 100%
+  LIVE ['Adamance', 'Stability', 'Subjugation', 'Preservation', 'Judgement', 'Passion'] mean -0.0792 worst -0.3128 top share 0%
+  slot 4: Passion tops 100% of scenarios -> options ['Passion', 'Preservation']
+  slot 5: Equilibrium tops 100% of scenarios -> options ['Equilibrium', 'Ambition']
+  slot 6: Ambition tops 100% of scenarios -> options ['Ambition', 'Fluidity']
+  timings {'pairs': 3.5, 'stage1': 149.7, 'stage2': 153.1, 'grid': 477.7, 'playstyle': 327.5, 'other_haste_model': 168.5, 'total': 1307.6}
+  swaps: 228 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 27 scenarios
+  seed ['Judgement', 'Conquest', 'Fluidity', 'Ambition', 'Rage', 'Faith'] (his basic build (step g)): grid -0.0625 vs the climbed build +0.1588 (-0.2214)
+  seed ['Decay', 'Conquest', 'Fluidity', 'Faith', 'Order', 'Rampancy'] (step g pass 2 pick = final): grid +0.0167 vs the climbed build +0.1588 (-0.1422)
+  seed ['Adamance', 'Stability', 'Subjugation', 'Conquest', 'Judgement', 'Passion'] (the game's suggested build (data/suggested_builds.json)): grid -0.0917 vs the climbed build +0.1588 (-0.2505)
+  seed ['Decay', 'Conquest', 'Ambition', 'Subjugation', 'Adamance', 'Defiance'] (live guide tab 'armor' (guide_data.py _tabs)): grid +0.0601 vs the climbed build +0.1588 (-0.0987)
+  seed ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] (live guide tab 'scaling' (guide_data.py _tabs)): grid +0.0217 vs the climbed build +0.1588 (-0.1371)
+  seed ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] (live guide tab 'burst' (guide_data.py _tabs)): grid +0.0542 vs the climbed build +0.1588 (-0.1047)
+  CELL petrus / physical_heavy / duel_heavy: CHANGE gain +0.2214; answer ['Glory', 'Strife', 'Conquest', 'Order', 'Ambition', 'Equilibrium']; diff [(1, 'Judgement', 'Glory'), (2, 'Conquest', 'Strife'), (3, 'Fluidity', 'Conquest'), (4, 'Ambition', 'Order'), (5, 'Rage', 'Ambition'), (6, 'Faith', 'Equilibrium')]; 1488 s
+  calibration petrus / magic_heavy: 168 kit x moment lines in 23 s; 0 off the range
+
+##### petrus vs magic_heavy (default): 8 comps, kits [['Desecrator', 0.285714], ['Amarynth', 0.107143], ['Dibs', 0.107143], ['Faris', 0.107143], ['Mikella', 0.107143], ['Mina', 0.107143], ['Nissa', 0.107143], ['Fenmore', 0.071429]], physical share 0.4525
+  vim values petrus: 579 variants x 3 steps = 1737 sims
+
+=== Matchup vs magic_heavy (default) (petrus); first back ['Life', 'Might']; vim curve [(0, 0), (292, 1605), (600, 3945), (1500, 17100)]
+  curves from the tree (default, petrus/human/human2014): ['pigs', 'camp:ugger-wnw', 'camp:buff-ugger-w', 'back']; first back 292 s (fixed 319), Vim then 1605 (fixed 1675), at 10:00 3945 (fixed 3628); chosen: best at 8:00
+  UNSURE: a tied policy (ahead at 7:30 by 58) moves the curve: first back 292 -> 290 s, Vim at 10:00 3945 -> 3824
+  pair values petrus: 937 pairs x 3 anchors x 3 steps = 8433 sims

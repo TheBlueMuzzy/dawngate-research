@@ -445,6 +445,56 @@ def baseline(sh, log=sp.log):
     return out
 
 
+# ------------------------------------------------------------ 5. every answer vs every team (the cross table)
+def cross(sh, log=sp.log):
+    """Does the TEAM change the build, or only the kit duel? Every
+    archetype's answer build (both weightings) and his basic build, played
+    on every archetype's grid (its knob, its mix, its cache).
+    -> results/matchup_builds/cross/<sh>.json {builds {label: order},
+    means {archetype: {label: {weights: grid mean}}}}. Needs every cell of
+    the shaper done."""
+    path = os.path.join(OUT_DIR, "cross", f"{sh}.json")
+    rules = load_rules()
+    arch_all = archetypes(rules=rules)
+    builds = {"basic": tuple(basic_build(sh))}
+    for a in ARCHETYPES:
+        for w in WEIGHTS:
+            c = json.load(open(cell_path(sh, a, w), encoding="utf-8"))
+            builds[f"{a}/{w}"] = tuple(c["build"])
+            builds[f"{a}/{w}/best_found"] = tuple(c["best_found"])
+    orders = list(dict.fromkeys(builds.values()))
+    goal = copy.deepcopy(s2.load_goals()[f"{sh}_basic"])
+    gk = goal.get("knobs") or {}
+    keep = {n: KNOBS.get(n) for n in list(gk) + ["sim2_damage_mix_file"]}
+    anc = bb.load_values()["shapers"][sh]["anchors"]
+    out = {"shaper": sh, "builds": {k: list(v) for k, v in builds.items()}, "means": {}}
+    KNOBS.update(gk)
+    try:
+        setup = s2.shaper_setup(sh)
+        curves, _ = sp.goal_curves(sh, setup, s2.default_first_back(sh))
+        for a in ARCHETYPES:
+            mu, _ = mu_knob(sh, a, arch_all[a], curves, rules, log=log)
+            KNOBS["matchup"] = mu
+            KNOBS["sim2_damage_mix_file"] = mix_file(a, arch_all[a]["phys"])
+            cache = sim2_cache.Cache(f"h_{sh}_{a}")
+            cache.code = code_hash()
+            s2.pmap = cache.pmap
+            with bb.anchors_set(anc):
+                grid_scen = bb.the_grid()
+                rows = sp.judge_grid(goal, setup, curves, orders, grid_scen, f"h_{sh}_{a}")
+            m = {wn: grid_means(rows, grid_scen, wv) for wn, wv in WEIGHTS.items()}
+            out["means"][a] = {lab: {wn: round(m[wn][o], 4) for wn in WEIGHTS} for lab, o in builds.items()}
+            log(f"  cross {sh} on {a}: {len(orders)} builds, cache {cache.hits} hits / {cache.misses} new")
+    finally:
+        KNOBS.pop("matchup", None)
+        KNOBS.update(keep)
+        s2.pmap = parallel.pmap
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        json.dump(out, f, indent=1)
+    return out
+
+
 # ------------------------------------------------------------ main
 def main(argv):
     if "--archetypes" in argv:
@@ -472,7 +522,34 @@ def main(argv):
             baseline(sh)
         parallel.shutdown()
         return
+    if "--cross" in argv:
+        for sh in [a for a in argv if not a.startswith("--")]:
+            cross(sh)
+        parallel.shutdown()
+        return
     arch_all = archetypes()
+    if "--queue" in argv:
+        # a worker: takes the next (shaper, archetype) nobody has claimed, in
+        # shaper order (the shapers named, else all six), until none is left.
+        # A claim is a file (results/matchup_builds/claims/), made atomically;
+        # delete a dead worker's claim to hand its cell on (the cache keeps its fights).
+        shs = [a for a in argv if not a.startswith("--")] or list(SHAPERS)
+        cdir = os.path.join(OUT_DIR, "claims")
+        os.makedirs(cdir, exist_ok=True)
+        for sh in shs:
+            for arch in ARCHETYPES:
+                if all(os.path.exists(cell_path(sh, arch, w)) for w in WEIGHTS):
+                    continue
+                try:
+                    fd = os.open(os.path.join(cdir, f"{sh}_{arch}.claim"), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                except FileExistsError:
+                    continue
+                os.write(fd, f"pid {os.getpid()} {time.ctime()}".encode())
+                os.close(fd)
+                for wname in WEIGHTS:
+                    run_cell(sh, arch, wname, arch_all)
+        parallel.shutdown()
+        return
     for c in [a for a in argv if not a.startswith("--")]:
         sh, arch = c.split(":")
         for wname in WEIGHTS:
