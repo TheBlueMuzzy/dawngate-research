@@ -69,6 +69,7 @@ def test_sell_strife_counts_its_kills_from_the_swap():
     cum6 = sum(itm.full_cost(n) for n in BUILD) / 10.0
     tl = fc.timeline(BUILD, CURVES, 1.0, {"t": cum6 + 600.0, "out": "Fluidity", "in": "Strife"})
     sw = tl[-1]
+    assert sw["t"] == pytest.approx(cum6 + 600.0)     # he has the Vim: the swap is at the minute asked
     assert sw["extra"]["soul_master_kills0"] == pytest.approx(s2.interp(CURVES["kills"], sw["t"]))
 
 
@@ -179,3 +180,4 @@ def test_damage_items():
     assert fc.is_damage_item("Judgement")
     assert fc.is_damage_item("Adamance")          # 35 Power
     assert not fc.is_damage_item("Stability")     # Health, MR, Haste; anti-cc / mobility tags
+    assert fc.is_damage_item("Glory")             # no Power, but a damage-over-time passive
