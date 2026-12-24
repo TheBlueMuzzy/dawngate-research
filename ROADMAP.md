@@ -30,7 +30,7 @@ Coach foundation: a sim that plays the early game like a real match.
    - So: the enemy's items react to the threat (by role), pierce items (Rage etc.) are judged against that enemy at each buy time, and each goal's duel weight gets a look for junglers.
 3. Back-timing table — when a back pays (Vim carried, minute, Health) → the coach's "back now?"
 4. Milestone table — when Parasite / spirit wells pay, solo or with a laner → the coach's "go now?"
-5. Playstyle builds — only for playstyles Muzzy names (e.g. on-hit Salous)
+5. Playstyle builds — only for playstyles Muzzy names (e.g. on-hit Salous). Named 2026-12-24: Desecrator = DoT + lots of Haste + tanky, to CC a lot; Viridian = burst assassin, squishy, so survival + fast kills → step (h2) right after (h)
 
 ## 🚀 Later — the Live Coach (separate project step)
 - First hurdle: getting live data out of the game (self-hosted match logs: dgsim.log + matchrec_*.txt; the main server's API needs a token)
