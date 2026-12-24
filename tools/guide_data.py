@@ -95,8 +95,8 @@ _RJ = lambda f: json.load(open(os.path.join(ROOT, "results", f), encoding="utf-8
 _HOLD = lambda fb: [n for n in fb["inventory"] if n != "Resilience"]  # noqa: E731   what he HOLDS after the shop
 CC_BLIND = ("The sim's enemy never stuns or roots you, so stun cuts (Momentum, Stability's shorter stuns) are "
             "worth more against a team with lots of crowd control than the sim can show.")
-ARMOR_BLIND = ("The sim's enemy buys average items and never stacks Armor or Magic Resist against you, so armor-"
-               "and resist-cutting items are worth more against a tanky team than the sim can show.")
+ARMOR_BLIND = ("The sim's enemy buys average items and never stacks Armor or Magic Resist against you, so items "
+               "that cut Armor or Magic Resist are worth more against a tanky team than the sim can show.")
 
 # Basko = Muzzy's cooldown-bruiser build (tools/basko_his_build.py: "command > justice > ambition > subjugation >
 # rebirth > something that creates a burst after I do an ability"; 2026-12-21). Was Momentum 6th (his role call);
