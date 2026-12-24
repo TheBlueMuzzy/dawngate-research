@@ -360,3 +360,5 @@ def test_worth_rows_per_goal_never_one_number():
     r = ct.worth_rows(vv, goals)[0]
     assert r["goals"]["a"]["efficiency"] == pytest.approx(1.0) and r["goals"]["b"]["efficiency"] == pytest.approx(0.5)
     assert r["passive_by_judge"]["duel"] == 1500.0 and r["passive_by_judge"]["kill"] is None
+    ga = r["goals"]["a"]                                         # passive ratio = passive worth / passive price
+    assert ga["passive_ratio"] == pytest.approx(ga["passive_worth"] / 1500, abs=1e-3) and ga["passive_ratio"] is not None
