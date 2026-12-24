@@ -1,0 +1,166 @@
+{
+ "basko": {
+  "live": [
+   "Justice",
+   "Ambition",
+   "Subjugation",
+   "Rebirth",
+   "Conquest",
+   "Momentum"
+  ],
+  "engine": {
+   "live": 0.6437,
+   "rank": 11,
+   "n": 16,
+   "best": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Betrayal"
+   ],
+   "best_score": 0.8288,
+   "top5": [
+    [
+     "Betrayal",
+     0.8288
+    ],
+    [
+     "Finesse",
+     0.7972
+    ],
+    [
+     "Ruin",
+     0.7817
+    ],
+    [
+     "Creation",
+     0.7265
+    ],
+    [
+     "Zeal",
+     0.7248
+    ]
+   ]
+  },
+  "old": {
+   "live": 0.5567,
+   "rank": 6,
+   "n": 16,
+   "best": [
+    "Justice",
+    "Ambition",
+    "Subjugation",
+    "Rebirth",
+    "Conquest",
+    "Betrayal"
+   ],
+   "best_score": 0.775,
+   "top5": [
+    [
+     "Betrayal",
+     0.775
+    ],
+    [
+     "Finesse",
+     0.7661
+    ],
+    [
+     "Ruin",
+     0.7142
+    ],
+    [
+     "Zeal",
+     0.6961
+    ],
+    [
+     "Pursuit",
+     0.5976
+    ]
+   ]
+  }
+ },
+ "freia": {
+  "live": [
+   "Voracity",
+   "Ambition",
+   "Creation",
+   "Justice",
+   "Zeal",
+   "Rebirth"
+  ],
+  "engine": {
+   "live": 0.7759,
+   "rank": 32,
+   "n": 52,
+   "best": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Finesse",
+    "Prosperity"
+   ],
+   "best_score": 0.9359,
+   "top5": [
+    [
+     "Prosperity",
+     0.9359
+    ],
+    [
+     "Strife",
+     0.9184
+    ],
+    [
+     "Valor",
+     0.8892
+    ],
+    [
+     "Subjugation",
+     0.8882
+    ],
+    [
+     "Faith",
+     0.8758
+    ]
+   ]
+  },
+  "old": {
+   "live": 0.6637,
+   "rank": 37,
+   "n": 52,
+   "best": [
+    "Voracity",
+    "Ambition",
+    "Creation",
+    "Justice",
+    "Finesse",
+    "Prosperity"
+   ],
+   "best_score": 0.8515,
+   "top5": [
+    [
+     "Prosperity",
+     0.8515
+    ],
+    [
+     "Strife",
+     0.8347
+    ],
+    [
+     "Valor",
+     0.8125
+    ],
+    [
+     "Passion",
+     0.8024
+    ],
+    [
+     "Faith",
+     0.7915
+    ]
+   ]
+  }
+ }
+}

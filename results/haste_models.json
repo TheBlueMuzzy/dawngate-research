@@ -1,5 +1,5 @@
 {
- "note": "Sim 2.0 (b): the two live Haste-heavy builds under both Haste models.\n\nBasko's live cooldown build (results/basko_his_build.json \"pick\") and\nFreia's live full build (results/freia_last_slot.json \"pick\"), each scored\nwith the same judge and against the same field as when it was picked (no new\nsearch), under knobs haste_model \"flat_pct\" (the default since 2026-12-22)\nand \"ratio\" (the old model). Also: each build's Haste at level 16 and how\nmuch of it is past the cooldown cap (it still gives attack and move speed).\n\n    python tools/haste_models.py   -> results/haste_models.json + .md",
+ "note": "Sim 2.0 (b): the two live Haste-heavy builds under both Haste models.\n\nBasko's live cooldown build (results/basko_his_build.json \"pick\") and\nFreia's live full build (results/freia_last_slot.json \"pick\"), each scored\nwith the same judge and against the same field as when it was picked (no new\nsearch), under knobs haste_model \"flat_pct\" (the default since 2026-12-22)\nand \"ratio\" (the old model). Also: each build's Haste at level 16 and how\nmuch of it is past the cooldown cap (it still gives attack and move speed).\n\n    python tools/haste_models.py   -> results/haste_models.json + .md\ng review (2026-12-23): the engine's formula (ratio, no cap, attack speed in\none sum) is now the default; this step-(b) study is made on the old set:\nrun it with env DG_HASTE=old to reproduce results/haste_models.*.",
  "cases": {
   "basko": {
    "live": [
@@ -13,54 +13,54 @@
    "field_size": 16,
    "item_haste": 155,
    "flat_pct": {
-    "score": 0.5567,
-    "rank": 6,
+    "score": -2.5963,
+    "rank": 13,
     "best": [
      "Justice",
      "Ambition",
      "Subjugation",
      "Rebirth",
      "Conquest",
-     "Betrayal"
+     "Influence"
     ],
-    "best_score": 0.775,
-    "haste_lv16": 155.0,
-    "haste_cap": 66.7,
-    "haste_past_cap": 88.3
-   },
-   "ratio": {
-    "score": 0.5884,
-    "rank": 6,
-    "best": [
-     "Justice",
-     "Ambition",
-     "Subjugation",
-     "Rebirth",
-     "Conquest",
-     "Betrayal"
-    ],
-    "best_score": 0.8005,
-    "haste_lv16": 155.0,
-    "haste_cap": 111.1,
-    "haste_past_cap": 43.9
-   },
-   "old (ratio, no cap)": {
-    "score": 0.6581,
-    "rank": 10,
-    "best": [
-     "Justice",
-     "Ambition",
-     "Subjugation",
-     "Rebirth",
-     "Conquest",
-     "Betrayal"
-    ],
-    "best_score": 0.8422,
+    "best_score": -1.8246,
     "haste_lv16": 155.0,
     "haste_cap": NaN,
     "haste_past_cap": 0.0
    },
-   "rank_shift": 0
+   "ratio": {
+    "score": 0.6437,
+    "rank": 11,
+    "best": [
+     "Justice",
+     "Ambition",
+     "Subjugation",
+     "Rebirth",
+     "Conquest",
+     "Betrayal"
+    ],
+    "best_score": 0.8288,
+    "haste_lv16": 155.0,
+    "haste_cap": NaN,
+    "haste_past_cap": 0.0
+   },
+   "old (ratio, no cap)": {
+    "score": 0.6437,
+    "rank": 11,
+    "best": [
+     "Justice",
+     "Ambition",
+     "Subjugation",
+     "Rebirth",
+     "Conquest",
+     "Betrayal"
+    ],
+    "best_score": 0.8288,
+    "haste_lv16": 155.0,
+    "haste_cap": NaN,
+    "haste_past_cap": 0.0
+   },
+   "rank_shift": -2
   },
   "freia": {
    "live": [
@@ -74,8 +74,8 @@
    "field_size": 52,
    "item_haste": 150,
    "flat_pct": {
-    "score": 0.6637,
-    "rank": 37,
+    "score": 0.7915,
+    "rank": 32,
     "best": [
      "Voracity",
      "Ambition",
@@ -84,39 +84,39 @@
      "Finesse",
      "Prosperity"
     ],
-    "best_score": 0.8515,
+    "best_score": 0.9537,
     "haste_lv16": 150.0,
-    "haste_cap": 200.0,
+    "haste_cap": NaN,
     "haste_past_cap": 0.0
    },
    "ratio": {
-    "score": 0.6803,
-    "rank": 37,
+    "score": 0.7759,
+    "rank": 32,
     "best": [
      "Voracity",
      "Ambition",
      "Creation",
      "Justice",
      "Finesse",
-     "Strife"
+     "Prosperity"
     ],
-    "best_score": 0.8803,
+    "best_score": 0.9359,
     "haste_lv16": 150.0,
-    "haste_cap": 333.3,
+    "haste_cap": NaN,
     "haste_past_cap": 0.0
    },
    "old (ratio, no cap)": {
-    "score": 0.6802,
-    "rank": 37,
+    "score": 0.7759,
+    "rank": 32,
     "best": [
      "Voracity",
      "Ambition",
      "Creation",
      "Justice",
      "Finesse",
-     "Strife"
+     "Prosperity"
     ],
-    "best_score": 0.8803,
+    "best_score": 0.9359,
     "haste_lv16": 150.0,
     "haste_cap": NaN,
     "haste_past_cap": 0.0
