@@ -63,6 +63,12 @@ Branch `dev/matchup-builds`. Built by the h-builder helper while Muzzy was away;
 ## 3. Results
 (per shaper; filled in as the cells finish)
 
+Interim (18:30, 7 of 72 cells; gain = best found - basic build on that team's grid, tie 0.04):
+- Basko vs physical-heavy: default **CHANGE +0.052** (slot 5 Ruin -> Equilibrium); duel-heavy **CHANGE +0.100** (Equilibrium 3rd, then Ambition, Passion, Creation). Basko vs cc-heavy default CHANGE +0.046.
+- Petrus vs physical-heavy: default **CHANGE +0.156** (Destruction, Strife, Ambition, Glory, Equilibrium, Rage: 6 slots); duel-heavy +0.221. Vs cc-heavy: +0.126 / +0.198.
+- Warning on reading these: part of every gain may be the kit duel itself (real kits instead of step g's average enemy), not the team. The cross table (every archetype's build on every archetype's grid, `--cross`) splits the two; until it's run, compare a cell with the same shaper's **balanced** cell.
+- Run times: ~38 min for a first weighting (Basko), ~18 min for the second (shared fight cache); Petrus ~1 h a pair (weave modes).
+
 ## 4. Pierce items: earlier or later
 (filled in as the cells finish)
 
