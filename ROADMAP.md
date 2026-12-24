@@ -18,12 +18,9 @@ Coach foundation: a sim that plays the early game like a real match.
 - (e1, e1b) real enemy kits, 2 enemy pools (bots / 2014 humans), 3 behaviour presets, team-comp sampler
 - (e2a, e2b) ward/vision model + first-clear decision tree (beats the fixed route in all 36 cells)
 - (f) Muzzy's answers applied; build picks start from each jungler's best opening
+- (g) basic build for all 6 on the game's real cooldown formula (approved 2026-12-24); coach lookup tables (worth, threat, item types) + tools/coach_lookup.py; Petrus Fluidity checks
 
-## 🔨 Now — step (g): basic build for all 6 + the coach's first tables
-- Item pool per shaper (kit + role rules), worth refreshed on the new sim, two-stage search with a swap tried per slot at its buy time
-- Beats (or honestly doesn't beat) the game's suggested build
-- Coach tables, as JSON lookups: item worth / price per shaper and minute · item value vs enemy threat (physical/magic, burst/steady, cc) · item type tags
-- Items page worth column for all 6
+## 🔨 Now — /deliver (Next #1 below)
 
 ## ⏭ Next — more foundation (order = my pick, Muzzy can reorder)
 1. `/deliver` — Salous, Desecrator, Viridian on the guide; refresh the other 3
