@@ -92,6 +92,9 @@ def test_the_real_tables_answer_for_all_six():
         assert len(cl.best_value(sh, minute=15, tables=T)) == 5
         assert cl.answers_to(sh, ["Faris", "Renzo"], tables=T)["answers"]
     assert "on-hit" in cl.item_tags("Vengeance", tables=T)
+    # Faith: worth more vs magic kits than vs the average one, less vs physical (coach_threat.md)
+    assert cl.threat_value("basko", "Faith", "magic", tables=T) > 0 > cl.threat_value("basko", "Faith", "physical", tables=T)
+    assert cl.threat_value("basko", "Nope", "magic", tables=T) is None
     # the worth at an anchor is that anchor's stored efficiency
     w = cl.worth("basko", "Conquest", tables=T)
     assert cl.worth_at("basko", "Conquest", minute=15, tables=T) == pytest.approx(w["by_anchor"][1])

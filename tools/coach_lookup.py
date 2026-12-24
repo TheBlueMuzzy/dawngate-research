@@ -91,6 +91,15 @@ def enemy_groups(kit, tables=None):
     return None if p is None else list(p["groups"])
 
 
+def threat_value(shaper, item, group, tables=None):
+    """How much more vim the item is worth to him against one threat group
+    (physical / magic / burst / sustained / cc_heavy) than against the
+    average kit, or None when no kit in the group has a number for it."""
+    g = _t(tables)["threat"]["shapers"][shaper]["groups"].get(item)
+    v = None if g is None else g["groups"].get(group)
+    return None if v is None else v["vs_all"]
+
+
 def answers_to(shaper, enemies, owned=(), n=5, tables=None):
     """The items worth most to him against THESE enemy picks (the mean of
     his 15:00 duel vim vs each picked kit), not owned:

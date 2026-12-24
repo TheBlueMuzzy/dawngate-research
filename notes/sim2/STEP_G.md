@@ -153,14 +153,14 @@ Muzzy: "any work we do now should be in support of building a foundation for tha
 | table | keys | what the coach asks | game state it needs | lookup |
 |---|---|---|---|---|
 | results/coach_worth.json | shaper -> items -> item -> goals -> goal -> {efficiency, verdict, passive_worth, passive_ratio, by_anchor [9:00, 15:00, 25:00 on his curve]} | "is this item a good price for him, now?" | shaper; minute OR his level; goal (default basic); items owned | `worth`, `worth_at` (straight line between his moments), `best_value` (n best not owned, from his pool) |
-| results/coach_threat.json | profiles -> enemy kit -> {magic_share, burst_share, hard_cc_s, slow_s, groups}; shaper -> vs_kits -> kit -> items -> item -> vim; shaper -> groups -> item -> group -> vs_all; shaper -> mix -> item -> {physical_heavy, centre, magic_heavy} | "what answers THESE enemies?" | shaper; enemy picks; items owned | `enemy_groups`, `answers_to` (ranked by mean vim vs the picked kits; picks with no kit model listed apart) |
+| results/coach_threat.json | profiles -> enemy kit -> {magic_share, burst_share, hard_cc_s, slow_s, groups}; shaper -> vs_kits -> kit -> items -> item -> vim; shaper -> groups -> item -> group -> vs_all; shaper -> mix -> item -> {physical_heavy, centre, magic_heavy} | "what answers THESE enemies?" | shaper; enemy picks; items owned | `enemy_groups`, `threat_value` (item vs one threat group), `answers_to` (ranked by mean vim vs the picked kits; picks with no kit model listed apart) |
 | data/item_types.json | items -> item -> {tier, tags, from -> passive -> tag -> phrase}; words -> tag -> meaning | "what does this item do?" (on-hit, shield, anti-heal, ...) | item | `item_tags`, `items_with_tag` |
 | results/basic_builds.json | goals -> <shaper>_basic -> {basic_build, buy_times, levels, grid_mean, swaps_taken, vs_suggested, winning_swaps_from_search_pick [{slot, t, level, old, new, margin, at_buy, beats_tie}]} | "what's my next item, and what could replace it?" | shaper; items owned | `basic_build`, `next_buy`, `swaps_at` |
 | data/item_pools.json | pools -> shaper -> [items]; dropped -> shaper -> item -> [rule ids]; rules [{id, why}] | "can he use this at all?" | shaper | (read directly; it's also the `in_basic_pool` flag in coach_worth) |
 
 - Example (Basko): `best_value("basko", minute=10)` -> Conquest 1.51, Preservation 1.23, Destruction 1.19. At minute 24 -> Destruction 1.38, Divinity 1.37, Dominance 1.32. `answers_to("basko", ["Faris", "Mina", "Viyana"])` -> Faith (+3,917 vim over the average kit), Passion, Voracity.
 - **Still missing for a coach** (not built in this step):
-  - **Gold**: no lookup takes his gold. The buy times on his curve stand in for it; there are no component / partial buys.
+  - **Vim / gold in hand**: no lookup takes the Vim he has to spend. The buy times on his curve stand in for it; there are no component / partial buys.
   - **What the enemies have built**: the threat table assumes plain-stat enemies.
   - **Four of our six have no enemy kit model** (Basko, Petrus, Salous, Viridian aren't among the 16 kits). An enemy picking them is "unmodelled".
   - **Team fights, lane state, objectives, being behind or ahead**: the fights are 1v1 duels and ganks on an even curve. The grid's enemy strength (0.85 / 1 / 1.15) is the only "ahead / behind" there is.
