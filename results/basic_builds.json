@@ -1,0 +1,6746 @@
+{
+ "note": "tools/basic_builds.py --report: one row per basic goal (full results in results/basic_builds/).",
+ "tie": 0.04,
+ "goals": {
+  "basko_basic": {
+   "shaper": "basko",
+   "basic_build": [
+    "Conquest",
+    "Strife",
+    "Ambition",
+    "Judgement",
+    "Finesse",
+    "Justice"
+   ],
+   "buy_times": [
+    517,
+    723,
+    898,
+    1073,
+    1267,
+    1481
+   ],
+   "levels": [
+    7,
+    9,
+    10,
+    12,
+    14,
+    15
+   ],
+   "grid_mean": 0.1556,
+   "grid_worst": -0.0875,
+   "swaps_taken": [
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Strife",
+     "t": 704,
+     "margin": 0.0921,
+     "grid": {
+      "mean_margin": 0.0901,
+      "win_share": 0.987,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 1.0,
+        "mean_margin": 0.0877
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 1.0,
+        "mean_margin": 0.0884
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.963,
+        "mean_margin": 0.0939
+       },
+       "enemy=0.85": {
+        "win_share": 0.961,
+        "mean_margin": 0.0721
+       },
+       "enemy=1.0": {
+        "win_share": 1.0,
+        "mean_margin": 0.0858
+       },
+       "enemy=1.15": {
+        "win_share": 1.0,
+        "mean_margin": 0.1125
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.1204
+       },
+       "timing=1.0": {
+        "win_share": 1.0,
+        "mean_margin": 0.0843
+       },
+       "timing=1.15": {
+        "win_share": 0.961,
+        "mean_margin": 0.0657
+       }
+      }
+     }
+    }
+   ],
+   "vs_suggested": {
+    "final": [
+     "Conquest",
+     "Strife",
+     "Ambition",
+     "Judgement",
+     "Finesse",
+     "Justice"
+    ],
+    "suggested": {
+     "order": [
+      "Glory",
+      "Rebirth",
+      "Subjugation",
+      "Adamance",
+      "Betrayal",
+      "Faith"
+     ],
+     "mean": -0.1854,
+     "worst": -0.5873,
+     "centre_score": -0.1466,
+     "per_buy": [
+      {
+       "k": 1,
+       "t": 517,
+       "level": 7,
+       "weight": 264.4847491494984,
+       "score": -0.0405393143811131,
+       "duel": -0.0875,
+       "gank": 0.005,
+       "reach": -0.035
+      },
+      {
+       "k": 2,
+       "t": 781,
+       "level": 9,
+       "weight": 194.23831602574012,
+       "score": -0.31874159141788216,
+       "duel": -0.0545,
+       "gank": -0.6555,
+       "reach": -0.0288
+      },
+      {
+       "k": 3,
+       "t": 976,
+       "level": 11,
+       "weight": 194.23831602574035,
+       "score": -0.3226989769479893,
+       "duel": -0.1863,
+       "gank": -0.5316,
+       "reach": -0.0328
+      },
+      {
+       "k": 4,
+       "t": 1170,
+       "level": 13,
+       "weight": 213.66214762831396,
+       "score": -0.22137057206429034,
+       "duel": -0.1478,
+       "gank": -0.335,
+       "reach": -0.0612
+      },
+      {
+       "k": 5,
+       "t": 1383,
+       "level": 15,
+       "weight": 174.81448442316628,
+       "score": -0.03297506785637123,
+       "duel": 0.0372,
+       "gank": -0.093,
+       "reach": -0.0735
+      },
+      {
+       "k": 6,
+       "t": 1558,
+       "level": 16,
+       "weight": 241.7285051922779,
+       "score": 0.0010763781323775484,
+       "duel": 0.0921,
+       "gank": -0.0654,
+       "reach": -0.0971
+      }
+     ]
+    },
+    "margin": 0.341,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "by": {
+     "mix=magic-heavy (three or more magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.3671
+     },
+     "mix=mixed (two magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.3491
+     },
+     "mix=physical-heavy (one magic shaper)": {
+      "win_share": 1.0,
+      "mean_margin": 0.313
+     },
+     "enemy=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.3219
+     },
+     "enemy=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.3354
+     },
+     "enemy=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.3656
+     },
+     "timing=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.4118
+     },
+     "timing=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.335
+     },
+     "timing=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.276
+     }
+    }
+   },
+   "search_pick": [
+    "Conquest",
+    "Fluidity",
+    "Ambition",
+    "Judgement",
+    "Finesse",
+    "Justice"
+   ],
+   "search_pick_vs_suggested": {
+    "pick": [
+     "Conquest",
+     "Fluidity",
+     "Ambition",
+     "Judgement",
+     "Finesse",
+     "Justice"
+    ],
+    "suggested": [
+     "Glory",
+     "Rebirth",
+     "Subjugation",
+     "Adamance",
+     "Betrayal",
+     "Faith"
+    ],
+    "pick_mean": 0.0654,
+    "suggested_mean": -0.1854,
+    "margin": 0.2508,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "suggested_legal_in_pool": true,
+    "pick_top_share": 1.0,
+    "suggested_top_share": 0.0,
+    "pick_worst": -0.2411,
+    "suggested_worst": -0.5873
+   },
+   "winning_swaps_from_search_pick": [
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Strife",
+     "t": 704,
+     "t_swapped": 723,
+     "level": 9,
+     "margin": 0.0921,
+     "at_buy": 0.0835,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0901,
+      "win_share": 0.987,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 1.0,
+        "mean_margin": 0.0877
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 1.0,
+        "mean_margin": 0.0884
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.963,
+        "mean_margin": 0.0939
+       },
+       "enemy=0.85": {
+        "win_share": 0.961,
+        "mean_margin": 0.0721
+       },
+       "enemy=1.0": {
+        "win_share": 1.0,
+        "mean_margin": 0.0858
+       },
+       "enemy=1.15": {
+        "win_share": 1.0,
+        "mean_margin": 0.1125
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.1204
+       },
+       "timing=1.0": {
+        "win_share": 1.0,
+        "mean_margin": 0.0843
+       },
+       "timing=1.15": {
+        "win_share": 0.961,
+        "mean_margin": 0.0657
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Valor",
+     "t": 704,
+     "t_swapped": 762,
+     "level": 9,
+     "margin": 0.0719,
+     "at_buy": -0.0395,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Valor",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0642,
+      "win_share": 0.715,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.741,
+        "mean_margin": 0.0799
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.741,
+        "mean_margin": 0.0677
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.667,
+        "mean_margin": 0.049
+       },
+       "enemy=0.85": {
+        "win_share": 0.406,
+        "mean_margin": 0.0448
+       },
+       "enemy=1.0": {
+        "win_share": 0.739,
+        "mean_margin": 0.0619
+       },
+       "enemy=1.15": {
+        "win_share": 1.0,
+        "mean_margin": 0.0859
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.0961
+       },
+       "timing=1.0": {
+        "win_share": 0.739,
+        "mean_margin": 0.0595
+       },
+       "timing=1.15": {
+        "win_share": 0.406,
+        "mean_margin": 0.037
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Decay",
+     "t": 704,
+     "t_swapped": 742,
+     "level": 9,
+     "margin": 0.065,
+     "at_buy": -0.0066,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Decay",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0696,
+      "win_share": 0.778,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.778,
+        "mean_margin": 0.0684
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.778,
+        "mean_margin": 0.0697
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.778,
+        "mean_margin": 0.0702
+       },
+       "enemy=0.85": {
+        "win_share": 0.556,
+        "mean_margin": 0.058
+       },
+       "enemy=1.0": {
+        "win_share": 0.778,
+        "mean_margin": 0.0662
+       },
+       "enemy=1.15": {
+        "win_share": 1.0,
+        "mean_margin": 0.0845
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.1066
+       },
+       "timing=1.0": {
+        "win_share": 0.822,
+        "mean_margin": 0.0612
+       },
+       "timing=1.15": {
+        "win_share": 0.511,
+        "mean_margin": 0.041
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Destruction",
+     "t": 704,
+     "t_swapped": 762,
+     "level": 9,
+     "margin": 0.0623,
+     "at_buy": -0.0278,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Destruction",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0598,
+      "win_share": 0.704,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.704,
+        "mean_margin": 0.0586
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.704,
+        "mean_margin": 0.0583
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.704,
+        "mean_margin": 0.0623
+       },
+       "enemy=0.85": {
+        "win_share": 0.333,
+        "mean_margin": 0.0503
+       },
+       "enemy=1.0": {
+        "win_share": 0.778,
+        "mean_margin": 0.0565
+       },
+       "enemy=1.15": {
+        "win_share": 1.0,
+        "mean_margin": 0.0725
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.0908
+       },
+       "timing=1.0": {
+        "win_share": 0.667,
+        "mean_margin": 0.0535
+       },
+       "timing=1.15": {
+        "win_share": 0.444,
+        "mean_margin": 0.035
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Rampancy",
+     "t": 704,
+     "t_swapped": 723,
+     "level": 9,
+     "margin": 0.0548,
+     "at_buy": 0.0086,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Rampancy",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0495,
+      "win_share": 0.719,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.704,
+        "mean_margin": 0.0461
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.741,
+        "mean_margin": 0.0479
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.704,
+        "mean_margin": 0.0538
+       },
+       "enemy=0.85": {
+        "win_share": 0.444,
+        "mean_margin": 0.0374
+       },
+       "enemy=1.0": {
+        "win_share": 0.75,
+        "mean_margin": 0.0456
+       },
+       "enemy=1.15": {
+        "win_share": 0.961,
+        "mean_margin": 0.0655
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.0728
+       },
+       "timing=1.0": {
+        "win_share": 0.639,
+        "mean_margin": 0.0405
+       },
+       "timing=1.15": {
+        "win_share": 0.517,
+        "mean_margin": 0.0353
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Passion",
+     "t": 704,
+     "t_swapped": 762,
+     "level": 9,
+     "margin": 0.0454,
+     "at_buy": -0.1173,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Passion",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0553,
+      "win_share": 0.657,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.333,
+        "mean_margin": 0.0345
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.593,
+        "mean_margin": 0.0485
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.963,
+        "mean_margin": 0.0778
+       },
+       "enemy=0.85": {
+        "win_share": 0.683,
+        "mean_margin": 0.0559
+       },
+       "enemy=1.0": {
+        "win_share": 0.5,
+        "mean_margin": 0.0487
+       },
+       "enemy=1.15": {
+        "win_share": 0.789,
+        "mean_margin": 0.0612
+       },
+       "timing=0.85": {
+        "win_share": 0.828,
+        "mean_margin": 0.0662
+       },
+       "timing=1.0": {
+        "win_share": 0.483,
+        "mean_margin": 0.0454
+       },
+       "timing=1.15": {
+        "win_share": 0.661,
+        "mean_margin": 0.0541
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Preservation",
+     "t": 704,
+     "t_swapped": 742,
+     "level": 9,
+     "margin": 0.0428,
+     "at_buy": -0.0471,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Preservation",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.042,
+      "win_share": 0.496,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.222,
+        "mean_margin": 0.0254
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.519,
+        "mean_margin": 0.037
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.667,
+        "mean_margin": 0.0596
+       },
+       "enemy=0.85": {
+        "win_share": 0.333,
+        "mean_margin": 0.0343
+       },
+       "enemy=1.0": {
+        "win_share": 0.467,
+        "mean_margin": 0.0412
+       },
+       "enemy=1.15": {
+        "win_share": 0.689,
+        "mean_margin": 0.0504
+       },
+       "timing=0.85": {
+        "win_share": 0.917,
+        "mean_margin": 0.0687
+       },
+       "timing=1.0": {
+        "win_share": 0.367,
+        "mean_margin": 0.034
+       },
+       "timing=1.15": {
+        "win_share": 0.206,
+        "mean_margin": 0.0232
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Voracity",
+     "t": 704,
+     "t_swapped": 762,
+     "level": 9,
+     "margin": 0.0404,
+     "at_buy": -0.0888,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Voracity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0465,
+      "win_share": 0.669,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.63,
+        "mean_margin": 0.0465
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.63,
+        "mean_margin": 0.0449
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.741,
+        "mean_margin": 0.0484
+       },
+       "enemy=0.85": {
+        "win_share": 0.4,
+        "mean_margin": 0.0411
+       },
+       "enemy=1.0": {
+        "win_share": 0.606,
+        "mean_margin": 0.0412
+       },
+       "enemy=1.15": {
+        "win_share": 1.0,
+        "mean_margin": 0.0573
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.0607
+       },
+       "timing=1.0": {
+        "win_share": 0.494,
+        "mean_margin": 0.0382
+       },
+       "timing=1.15": {
+        "win_share": 0.511,
+        "mean_margin": 0.0407
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Vengeance",
+     "t": 704,
+     "t_swapped": 762,
+     "level": 9,
+     "margin": 0.0403,
+     "at_buy": -0.0201,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Vengeance",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0471,
+      "win_share": 0.565,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.444,
+        "mean_margin": 0.0365
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.519,
+        "mean_margin": 0.0428
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.704,
+        "mean_margin": 0.0597
+       },
+       "enemy=0.85": {
+        "win_share": 0.372,
+        "mean_margin": 0.0333
+       },
+       "enemy=1.0": {
+        "win_share": 0.489,
+        "mean_margin": 0.0422
+       },
+       "enemy=1.15": {
+        "win_share": 0.833,
+        "mean_margin": 0.0658
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.0786
+       },
+       "timing=1.0": {
+        "win_share": 0.422,
+        "mean_margin": 0.0364
+       },
+       "timing=1.15": {
+        "win_share": 0.272,
+        "mean_margin": 0.0263
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Supremacy",
+     "t": 704,
+     "t_swapped": 742,
+     "level": 9,
+     "margin": 0.0355,
+     "at_buy": -0.0304,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Supremacy",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Hostility",
+     "t": 704,
+     "t_swapped": 762,
+     "level": 9,
+     "margin": 0.032,
+     "at_buy": -0.095,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Hostility",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Equilibrium",
+     "t": 704,
+     "t_swapped": 742,
+     "level": 9,
+     "margin": 0.0248,
+     "at_buy": -0.1223,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Equilibrium",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Assimilation",
+     "t": 704,
+     "t_swapped": 762,
+     "level": 9,
+     "margin": 0.0228,
+     "at_buy": -0.1014,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Assimilation",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Conquest",
+     "new": "Destruction",
+     "t": 517,
+     "t_swapped": 567,
+     "level": 7,
+     "margin": 0.0212,
+     "at_buy": -0.0608,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0119,
+      "win_share": 0.063,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.037,
+        "mean_margin": 0.0124
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.037,
+        "mean_margin": 0.0108
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.111,
+        "mean_margin": 0.0128
+       },
+       "enemy=0.85": {
+        "win_share": 0.039,
+        "mean_margin": 0.0092
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0109
+       },
+       "enemy=1.15": {
+        "win_share": 0.15,
+        "mean_margin": 0.0156
+       },
+       "timing=0.85": {
+        "win_share": 0.078,
+        "mean_margin": 0.0288
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.0017
+       },
+       "timing=1.15": {
+        "win_share": 0.111,
+        "mean_margin": 0.0086
+       }
+      }
+     }
+    },
+    {
+     "slot": 1,
+     "old": "Conquest",
+     "new": "Supremacy",
+     "t": 517,
+     "t_swapped": 517,
+     "level": 7,
+     "margin": 0.018,
+     "at_buy": -0.0412,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Supremacy",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0099,
+      "win_share": 0.05,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.037,
+        "mean_margin": 0.0085
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.037,
+        "mean_margin": 0.0096
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.074,
+        "mean_margin": 0.0111
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0024
+       },
+       "enemy=1.0": {
+        "win_share": 0.039,
+        "mean_margin": 0.0081
+       },
+       "enemy=1.15": {
+        "win_share": 0.111,
+        "mean_margin": 0.019
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0085
+       },
+       "timing=1.0": {
+        "win_share": 0.039,
+        "mean_margin": 0.012
+       },
+       "timing=1.15": {
+        "win_share": 0.111,
+        "mean_margin": 0.0092
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Pain",
+     "t": 704,
+     "t_swapped": 723,
+     "level": 9,
+     "margin": 0.0177,
+     "at_buy": -0.0477,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Pain",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Rage",
+     "t": 1461,
+     "t_swapped": 1403,
+     "level": 15,
+     "margin": 0.0176,
+     "at_buy": 0.0464,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Rage"
+     ],
+     "grid": {
+      "mean_margin": 0.0057,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0065
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0057
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0052
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0007
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0075
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0089
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0098
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0058
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0015
+       }
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Finesse",
+     "new": "Destruction",
+     "t": 1247,
+     "t_swapped": 1247,
+     "level": 13,
+     "margin": 0.0169,
+     "at_buy": 0.0422,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Destruction",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.005,
+      "win_share": 0.013,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0043
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0046
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.037,
+        "mean_margin": 0.006
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0044
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0047
+       },
+       "enemy=1.15": {
+        "win_share": 0.039,
+        "mean_margin": 0.0061
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0018
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0044
+       },
+       "timing=1.15": {
+        "win_share": 0.039,
+        "mean_margin": 0.0125
+       }
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Finesse",
+     "new": "Rage",
+     "t": 1247,
+     "t_swapped": 1209,
+     "level": 13,
+     "margin": 0.0164,
+     "at_buy": 0.05,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Rage",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0063,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0051
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0056
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0081
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0009
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0078
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0102
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0042
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0047
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.01
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Betrayal",
+     "t": 704,
+     "t_swapped": 781,
+     "level": 9,
+     "margin": 0.0152,
+     "at_buy": -0.1719,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Betrayal",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Conquest",
+     "new": "Decay",
+     "t": 517,
+     "t_swapped": 517,
+     "level": 7,
+     "margin": 0.0148,
+     "at_buy": -0.2012,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Decay",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Subjugation",
+     "t": 704,
+     "t_swapped": 762,
+     "level": 9,
+     "margin": 0.0147,
+     "at_buy": -0.1778,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Subjugation",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 3,
+     "old": "Ambition",
+     "new": "Strife",
+     "t": 878,
+     "t_swapped": 859,
+     "level": 10,
+     "margin": 0.0131,
+     "at_buy": -0.0146,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Strife",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": -0.0062,
+      "win_share": 0.009,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.037,
+        "mean_margin": 0.0028
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0029
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0166
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0107
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.0103
+       },
+       "enemy=1.15": {
+        "win_share": 0.028,
+        "mean_margin": 0.0023
+       },
+       "timing=0.85": {
+        "win_share": 0.028,
+        "mean_margin": -0.0034
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.0016
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0137
+       }
+      }
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Pain",
+     "t": 1461,
+     "t_swapped": 1403,
+     "level": 15,
+     "margin": 0.0125,
+     "at_buy": 0.0301,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Pain"
+     ],
+     "grid": {
+      "mean_margin": -0.001,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0007
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0011
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0012
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.005
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0004
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0015
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0009
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0013
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0035
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Glory",
+     "t": 704,
+     "t_swapped": 742,
+     "level": 9,
+     "margin": 0.0119,
+     "at_buy": -0.0889,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Glory",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Hostility",
+     "t": 1461,
+     "t_swapped": 1442,
+     "level": 15,
+     "margin": 0.011,
+     "at_buy": 0.0356,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Hostility"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Rage",
+     "t": 704,
+     "t_swapped": 723,
+     "level": 9,
+     "margin": 0.0097,
+     "at_buy": -0.0753,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Rage",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 5,
+     "old": "Finesse",
+     "new": "Passion",
+     "t": 1247,
+     "t_swapped": 1247,
+     "level": 13,
+     "margin": 0.0076,
+     "at_buy": 0.0273,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Passion",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Supremacy",
+     "t": 1461,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0073,
+     "at_buy": 0.0174,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Supremacy"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Ruin",
+     "t": 704,
+     "t_swapped": 762,
+     "level": 9,
+     "margin": 0.0067,
+     "at_buy": -0.166,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Ruin",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Wisdom",
+     "t": 1461,
+     "t_swapped": 1442,
+     "level": 15,
+     "margin": 0.0058,
+     "at_buy": 0.0169,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Wisdom"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Faith",
+     "t": 704,
+     "t_swapped": 742,
+     "level": 9,
+     "margin": 0.0051,
+     "at_buy": -0.3333,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Faith",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 5,
+     "old": "Finesse",
+     "new": "Valor",
+     "t": 1247,
+     "t_swapped": 1247,
+     "level": 13,
+     "margin": 0.0051,
+     "at_buy": 0.0152,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Valor",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Passion",
+     "t": 1461,
+     "t_swapped": 1442,
+     "level": 15,
+     "margin": 0.0048,
+     "at_buy": 0.0135,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Passion"
+     ]
+    },
+    {
+     "slot": 5,
+     "old": "Finesse",
+     "new": "Decay",
+     "t": 1247,
+     "t_swapped": 1228,
+     "level": 13,
+     "margin": 0.0045,
+     "at_buy": 0.0532,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Decay",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Destruction",
+     "t": 1461,
+     "t_swapped": 1442,
+     "level": 15,
+     "margin": 0.0045,
+     "at_buy": 0.0125,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Destruction"
+     ]
+    },
+    {
+     "slot": 5,
+     "old": "Finesse",
+     "new": "Voracity",
+     "t": 1247,
+     "t_swapped": 1247,
+     "level": 13,
+     "margin": 0.0035,
+     "at_buy": 0.0652,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Voracity",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 4,
+     "old": "Judgement",
+     "new": "Valor",
+     "t": 1053,
+     "t_swapped": 1073,
+     "level": 12,
+     "margin": 0.0034,
+     "at_buy": 0.0514,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Valor",
+      "Finesse",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": -0.0066,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0107
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0023
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0239
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0077
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.0103
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0019
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.01
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.0064
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0035
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Adamance",
+     "t": 704,
+     "t_swapped": 762,
+     "level": 9,
+     "margin": 0.0021,
+     "at_buy": -0.2172,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Adamance",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Wisdom",
+     "t": 704,
+     "t_swapped": 762,
+     "level": 9,
+     "margin": 0.0021,
+     "at_buy": -0.1929,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Wisdom",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 5,
+     "old": "Finesse",
+     "new": "Rampancy",
+     "t": 1247,
+     "t_swapped": 1209,
+     "level": 13,
+     "margin": 0.0008,
+     "at_buy": 0.0057,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Rampancy",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Valor",
+     "t": 1461,
+     "t_swapped": 1442,
+     "level": 15,
+     "margin": 0.0002,
+     "at_buy": -0.0032,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Judgement",
+      "Finesse",
+      "Valor"
+     ]
+    }
+   ]
+  },
+  "petrus_basic": {
+   "shaper": "petrus",
+   "basic_build": [
+    "Decay",
+    "Conquest",
+    "Fluidity",
+    "Faith",
+    "Order",
+    "Rampancy"
+   ],
+   "buy_times": [
+    436,
+    700,
+    843,
+    1028,
+    1172,
+    1336
+   ],
+   "levels": [
+    7,
+    9,
+    10,
+    12,
+    13,
+    14
+   ],
+   "grid_mean": 0.1558,
+   "grid_worst": -0.0748,
+   "swaps_taken": [],
+   "vs_suggested": {
+    "final": [
+     "Decay",
+     "Conquest",
+     "Fluidity",
+     "Faith",
+     "Order",
+     "Rampancy"
+    ],
+    "suggested": {
+     "order": [
+      "Adamance",
+      "Stability",
+      "Subjugation",
+      "Preservation",
+      "Judgement",
+      "Passion"
+     ],
+     "mean": -0.1257,
+     "worst": -0.4162,
+     "centre_score": -0.1251,
+     "per_buy": [
+      {
+       "k": 1,
+       "t": 476,
+       "level": 7,
+       "weight": 224.171835576612,
+       "score": -0.055446973585418294,
+       "duel": 0.0584,
+       "gank": -0.1735,
+       "reach": -0.0387
+      },
+      {
+       "k": 2,
+       "t": 700,
+       "level": 9,
+       "weight": 205.19830999948613,
+       "score": -0.1615343868542657,
+       "duel": -0.1261,
+       "gank": -0.2271,
+       "reach": -0.0408
+      },
+      {
+       "k": 3,
+       "t": 905,
+       "level": 11,
+       "weight": 184.67847899953767,
+       "score": -0.4350291049647227,
+       "duel": -0.1672,
+       "gank": -0.8015,
+       "reach": -0.0404
+      },
+      {
+       "k": 4,
+       "t": 1090,
+       "level": 12,
+       "weight": 184.67847899953745,
+       "score": -0.3287028722275511,
+       "duel": -0.0631,
+       "gank": -0.66,
+       "reach": -0.0659
+      },
+      {
+       "k": 5,
+       "t": 1274,
+       "level": 14,
+       "weight": 205.19830999948636,
+       "score": -0.0012703267270618187,
+       "duel": 0.1458,
+       "gank": -0.1261,
+       "reach": -0.0903
+      },
+      {
+       "k": 6,
+       "t": 1479,
+       "level": 15,
+       "weight": 320.5198309999487,
+       "score": 0.06614468646162425,
+       "duel": 0.31,
+       "gank": -0.1321,
+       "reach": -0.1163
+      }
+     ]
+    },
+    "margin": 0.2815,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "by": {
+     "mix=magic-heavy (three or more magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.3071
+     },
+     "mix=mixed (two magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.2903
+     },
+     "mix=physical-heavy (one magic shaper)": {
+      "win_share": 1.0,
+      "mean_margin": 0.2531
+     },
+     "enemy=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.2696
+     },
+     "enemy=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.2822
+     },
+     "enemy=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.2925
+     },
+     "timing=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.3088
+     },
+     "timing=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.3258
+     },
+     "timing=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.2098
+     }
+    }
+   },
+   "search_pick": [
+    "Decay",
+    "Conquest",
+    "Fluidity",
+    "Faith",
+    "Order",
+    "Rampancy"
+   ],
+   "search_pick_vs_suggested": {
+    "pick": [
+     "Decay",
+     "Conquest",
+     "Fluidity",
+     "Faith",
+     "Order",
+     "Rampancy"
+    ],
+    "suggested": [
+     "Adamance",
+     "Stability",
+     "Subjugation",
+     "Preservation",
+     "Judgement",
+     "Passion"
+    ],
+    "pick_mean": 0.1558,
+    "suggested_mean": -0.1257,
+    "margin": 0.2815,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "suggested_legal_in_pool": false,
+    "pick_top_share": 1.0,
+    "suggested_top_share": 0.0,
+    "pick_worst": -0.0748,
+    "suggested_worst": -0.4162
+   },
+   "winning_swaps_from_search_pick": [
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Judgement",
+     "t": 843,
+     "t_swapped": 884,
+     "level": 10,
+     "margin": 0.0335,
+     "at_buy": -0.0387,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Decay",
+      "Conquest",
+      "Judgement",
+      "Faith",
+      "Order",
+      "Rampancy"
+     ],
+     "grid": {
+      "mean_margin": 0.035,
+      "win_share": 0.398,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.37,
+        "mean_margin": 0.0342
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.407,
+        "mean_margin": 0.0348
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.407,
+        "mean_margin": 0.0359
+       },
+       "enemy=0.85": {
+        "win_share": 0.083,
+        "mean_margin": 0.0227
+       },
+       "enemy=1.0": {
+        "win_share": 0.333,
+        "mean_margin": 0.0355
+       },
+       "enemy=1.15": {
+        "win_share": 0.778,
+        "mean_margin": 0.0469
+       },
+       "timing=0.85": {
+        "win_share": 0.75,
+        "mean_margin": 0.0469
+       },
+       "timing=1.0": {
+        "win_share": 0.111,
+        "mean_margin": 0.0293
+       },
+       "timing=1.15": {
+        "win_share": 0.333,
+        "mean_margin": 0.0289
+       }
+      }
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Rampancy",
+     "new": "Judgement",
+     "t": 1336,
+     "t_swapped": 1356,
+     "level": 14,
+     "margin": 0.0082,
+     "at_buy": 0.0272,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Decay",
+      "Conquest",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0135,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0134
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0134
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0137
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0147
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0136
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0122
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0087
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0109
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0209
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Conquest",
+     "new": "Judgement",
+     "t": 700,
+     "t_swapped": 700,
+     "level": 9,
+     "margin": 0.0042,
+     "at_buy": -0.075,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Decay",
+      "Judgement",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Rampancy"
+     ],
+     "grid": {
+      "mean_margin": 0.0183,
+      "win_share": 0.333,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.333,
+        "mean_margin": 0.0203
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.333,
+        "mean_margin": 0.0188
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.333,
+        "mean_margin": 0.0162
+       },
+       "enemy=0.85": {
+        "win_share": 0.333,
+        "mean_margin": 0.0182
+       },
+       "enemy=1.0": {
+        "win_share": 0.333,
+        "mean_margin": 0.0175
+       },
+       "enemy=1.15": {
+        "win_share": 0.333,
+        "mean_margin": 0.0191
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.0505
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.001
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0033
+       }
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Order",
+     "new": "Judgement",
+     "t": 1172,
+     "t_swapped": 1213,
+     "level": 13,
+     "margin": 0.0039,
+     "at_buy": 0.0098,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Decay",
+      "Conquest",
+      "Fluidity",
+      "Faith",
+      "Judgement",
+      "Rampancy"
+     ],
+     "grid": {
+      "mean_margin": -0.0044,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0142
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0015
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0246
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0042
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0001
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0092
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0078
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.0068
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0013
+       }
+      }
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Rampancy",
+     "new": "Destruction",
+     "t": 1336,
+     "t_swapped": 1377,
+     "level": 14,
+     "margin": 0.0035,
+     "at_buy": 0.0156,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Decay",
+      "Conquest",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Destruction"
+     ],
+     "grid": {
+      "mean_margin": 0.0041,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0037
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0038
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0047
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0071
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0042
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0009
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0004
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0035
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0091
+       }
+      }
+     }
+    },
+    {
+     "slot": 1,
+     "old": "Decay",
+     "new": "Judgement",
+     "t": 436,
+     "t_swapped": 436,
+     "level": 7,
+     "margin": 0.0021,
+     "at_buy": -0.0096,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Rampancy"
+     ],
+     "grid": {
+      "mean_margin": -0.0061,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0056
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0059
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0067
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0044
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.0073
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0067
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0109
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.003
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0044
+       }
+      }
+     }
+    },
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Preservation",
+     "t": 843,
+     "t_swapped": 884,
+     "level": 10,
+     "margin": 0.0004,
+     "at_buy": -0.061,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Decay",
+      "Conquest",
+      "Preservation",
+      "Faith",
+      "Order",
+      "Rampancy"
+     ],
+     "grid": {
+      "mean_margin": 0.0021,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0062
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0009
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0114
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0011
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0032
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.002
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.001
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0073
+       }
+      }
+     }
+    },
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Glory",
+     "t": 843,
+     "t_swapped": 884,
+     "level": 10,
+     "margin": 0.0001,
+     "at_buy": -0.0186,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Decay",
+      "Conquest",
+      "Glory",
+      "Faith",
+      "Order",
+      "Rampancy"
+     ]
+    }
+   ]
+  },
+  "salous_basic": {
+   "shaper": "salous",
+   "basic_build": [
+    "Judgement",
+    "Conquest",
+    "Fluidity",
+    "Strife",
+    "Ambition",
+    "Justice"
+   ],
+   "buy_times": [
+    474,
+    723,
+    862,
+    1022,
+    1201,
+    1420
+   ],
+   "levels": [
+    7,
+    9,
+    10,
+    12,
+    13,
+    15
+   ],
+   "grid_mean": 0.058,
+   "grid_worst": -0.2252,
+   "swaps_taken": [],
+   "vs_suggested": {
+    "final": [
+     "Judgement",
+     "Conquest",
+     "Fluidity",
+     "Strife",
+     "Ambition",
+     "Justice"
+    ],
+    "suggested": {
+     "order": [
+      "Vengeance",
+      "Passion",
+      "Betrayal",
+      "Ambition",
+      "Adamance",
+      "Preservation"
+     ],
+     "mean": -0.1041,
+     "worst": -0.3923,
+     "centre_score": -0.0948,
+     "per_buy": [
+      {
+       "k": 1,
+       "t": 518,
+       "level": 7,
+       "weight": 244.32179302013003,
+       "score": -0.018194963483461803,
+       "duel": -0.0222,
+       "gank": -0.0091,
+       "reach": -0.0387
+      },
+      {
+       "k": 2,
+       "t": 763,
+       "level": 10,
+       "weight": 219.20954179584282,
+       "score": -0.2741425017250865,
+       "duel": -0.1086,
+       "gank": -0.4906,
+       "reach": -0.0705
+      },
+      {
+       "k": 3,
+       "t": 982,
+       "level": 11,
+       "weight": 179.35326146932596,
+       "score": -0.051750103337672125,
+       "duel": -0.0425,
+       "gank": -0.0544,
+       "reach": -0.0779
+      },
+      {
+       "k": 4,
+       "t": 1161,
+       "level": 13,
+       "weight": 199.28140163258445,
+       "score": -0.04171752704005879,
+       "duel": -0.0264,
+       "gank": -0.049,
+       "reach": -0.0741
+      },
+      {
+       "k": 5,
+       "t": 1361,
+       "level": 14,
+       "weight": 179.35326146932607,
+       "score": -0.07960107286033577,
+       "duel": -0.0796,
+       "gank": -0.0743,
+       "reach": -0.1008
+      },
+      {
+       "k": 6,
+       "t": 1540,
+       "level": 16,
+       "weight": 260.143719673483,
+       "score": -0.09658953971648182,
+       "duel": -0.0749,
+       "gank": -0.1115,
+       "reach": -0.1238
+      }
+     ]
+    },
+    "margin": 0.1621,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "by": {
+     "mix=magic-heavy (three or more magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.1882
+     },
+     "mix=mixed (two magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.1707
+     },
+     "mix=physical-heavy (one magic shaper)": {
+      "win_share": 1.0,
+      "mean_margin": 0.1336
+     },
+     "enemy=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.1618
+     },
+     "enemy=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.1653
+     },
+     "enemy=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.1592
+     },
+     "timing=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.1629
+     },
+     "timing=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.1694
+     },
+     "timing=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.1541
+     }
+    }
+   },
+   "search_pick": [
+    "Judgement",
+    "Conquest",
+    "Fluidity",
+    "Strife",
+    "Ambition",
+    "Justice"
+   ],
+   "search_pick_vs_suggested": {
+    "pick": [
+     "Judgement",
+     "Conquest",
+     "Fluidity",
+     "Strife",
+     "Ambition",
+     "Justice"
+    ],
+    "suggested": [
+     "Vengeance",
+     "Passion",
+     "Betrayal",
+     "Ambition",
+     "Adamance",
+     "Preservation"
+    ],
+    "pick_mean": 0.058,
+    "suggested_mean": -0.1041,
+    "margin": 0.1621,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "suggested_legal_in_pool": false,
+    "pick_top_share": 1.0,
+    "suggested_top_share": 0.0,
+    "pick_worst": -0.2252,
+    "suggested_worst": -0.3923
+   },
+   "winning_swaps_from_search_pick": [
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Destruction",
+     "t": 862,
+     "t_swapped": 922,
+     "level": 10,
+     "margin": 0.0234,
+     "at_buy": 0.0975,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Destruction",
+      "Strife",
+      "Ambition",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0328,
+      "win_share": 0.248,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.222,
+        "mean_margin": 0.0327
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.222,
+        "mean_margin": 0.0324
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.296,
+        "mean_margin": 0.0334
+       },
+       "enemy=0.85": {
+        "win_share": 0.261,
+        "mean_margin": 0.0346
+       },
+       "enemy=1.0": {
+        "win_share": 0.111,
+        "mean_margin": 0.0311
+       },
+       "enemy=1.15": {
+        "win_share": 0.372,
+        "mean_margin": 0.0328
+       },
+       "timing=0.85": {
+        "win_share": 0.483,
+        "mean_margin": 0.0417
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0232
+       },
+       "timing=1.15": {
+        "win_share": 0.261,
+        "mean_margin": 0.0335
+       }
+      }
+     }
+    },
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Subjugation",
+     "t": 862,
+     "t_swapped": 922,
+     "level": 10,
+     "margin": 0.0119,
+     "at_buy": 0.037,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Subjugation",
+      "Strife",
+      "Ambition",
+      "Justice"
+     ],
+     "grid": {
+      "mean_margin": 0.0279,
+      "win_share": 0.289,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.222,
+        "mean_margin": 0.0267
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.259,
+        "mean_margin": 0.0273
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.37,
+        "mean_margin": 0.0295
+       },
+       "enemy=0.85": {
+        "win_share": 0.122,
+        "mean_margin": 0.018
+       },
+       "enemy=1.0": {
+        "win_share": 0.333,
+        "mean_margin": 0.0267
+       },
+       "enemy=1.15": {
+        "win_share": 0.411,
+        "mean_margin": 0.0391
+       },
+       "timing=0.85": {
+        "win_share": 0.789,
+        "mean_margin": 0.0486
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0177
+       },
+       "timing=1.15": {
+        "win_share": 0.078,
+        "mean_margin": 0.0175
+       }
+      }
+     }
+    },
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Valor",
+     "t": 862,
+     "t_swapped": 922,
+     "level": 10,
+     "margin": 0.0097,
+     "at_buy": 0.0419,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Valor",
+      "Strife",
+      "Ambition",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Rampancy",
+     "t": 862,
+     "t_swapped": 882,
+     "level": 10,
+     "margin": 0.0095,
+     "at_buy": 0.0733,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Rampancy",
+      "Strife",
+      "Ambition",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Equilibrium",
+     "t": 862,
+     "t_swapped": 902,
+     "level": 10,
+     "margin": 0.0066,
+     "at_buy": 0.0355,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Equilibrium",
+      "Strife",
+      "Ambition",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Faith",
+     "t": 862,
+     "t_swapped": 902,
+     "level": 10,
+     "margin": 0.0066,
+     "at_buy": 0.0607,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Faith",
+      "Strife",
+      "Ambition",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Faith",
+     "t": 1420,
+     "t_swapped": 1380,
+     "level": 15,
+     "margin": 0.0057,
+     "at_buy": 0.0146,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Strife",
+      "Ambition",
+      "Faith"
+     ],
+     "grid": {
+      "mean_margin": 0.0094,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0172
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0117
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0011
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0104
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0085
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0092
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0058
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.007
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0153
+       }
+      }
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Valor",
+     "t": 1420,
+     "t_swapped": 1400,
+     "level": 15,
+     "margin": 0.0046,
+     "at_buy": 0.0135,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Strife",
+      "Ambition",
+      "Valor"
+     ],
+     "grid": {
+      "mean_margin": 0.0066,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0117
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0081
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0014
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0008
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0061
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0131
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0102
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0081
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0016
+       }
+      }
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Subjugation",
+     "t": 1420,
+     "t_swapped": 1400,
+     "level": 15,
+     "margin": 0.0036,
+     "at_buy": 0.0101,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Strife",
+      "Ambition",
+      "Subjugation"
+     ]
+    },
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Order",
+     "t": 862,
+     "t_swapped": 862,
+     "level": 10,
+     "margin": 0.0027,
+     "at_buy": 0.0118,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Order",
+      "Strife",
+      "Ambition",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Hope",
+     "t": 1420,
+     "t_swapped": 1400,
+     "level": 15,
+     "margin": 0.0013,
+     "at_buy": 0.0026,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Strife",
+      "Ambition",
+      "Hope"
+     ]
+    }
+   ]
+  },
+  "freia_basic": {
+   "shaper": "freia",
+   "basic_build": [
+    "Decay",
+    "Ambition",
+    "Faith",
+    "Strife",
+    "Equilibrium",
+    "Judgement"
+   ],
+   "buy_times": [
+    476,
+    722,
+    901,
+    1061,
+    1241,
+    1420
+   ],
+   "levels": [
+    7,
+    9,
+    11,
+    12,
+    13,
+    15
+   ],
+   "grid_mean": 0.0397,
+   "grid_worst": -0.1602,
+   "swaps_taken": [
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Decay",
+     "t": 391,
+     "margin": 0.0502,
+     "grid": {
+      "mean_margin": 0.0462,
+      "win_share": 0.569,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.556,
+        "mean_margin": 0.0438
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.556,
+        "mean_margin": 0.0458
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.593,
+        "mean_margin": 0.0484
+       },
+       "enemy=0.85": {
+        "win_share": 0.483,
+        "mean_margin": 0.0433
+       },
+       "enemy=1.0": {
+        "win_share": 0.556,
+        "mean_margin": 0.0414
+       },
+       "enemy=1.15": {
+        "win_share": 0.667,
+        "mean_margin": 0.0538
+       },
+       "timing=0.85": {
+        "win_share": 0.928,
+        "mean_margin": 0.0731
+       },
+       "timing=1.0": {
+        "win_share": 0.594,
+        "mean_margin": 0.0529
+       },
+       "timing=1.15": {
+        "win_share": 0.183,
+        "mean_margin": 0.0126
+       }
+      }
+     }
+    }
+   ],
+   "vs_suggested": {
+    "final": [
+     "Decay",
+     "Ambition",
+     "Faith",
+     "Strife",
+     "Equilibrium",
+     "Judgement"
+    ],
+    "suggested": {
+     "order": [
+      "Adamance",
+      "Ambition",
+      "Ruin",
+      "Betrayal",
+      "Finesse",
+      "Rebirth"
+     ],
+     "mean": -0.1586,
+     "worst": -0.4422,
+     "centre_score": -0.1261,
+     "per_buy": [
+      {
+       "k": 1,
+       "t": 519,
+       "level": 7,
+       "weight": 222.9160584194675,
+       "score": -0.22377144074398084,
+       "duel": -0.19,
+       "gank": -0.3045,
+       "reach": -0.0359
+      },
+      {
+       "k": 2,
+       "t": 741,
+       "level": 9,
+       "weight": 199.61069495394622,
+       "score": -0.07796708633807738,
+       "duel": -0.1111,
+       "gank": -0.0562,
+       "reach": -0.0327
+      },
+      {
+       "k": 3,
+       "t": 941,
+       "level": 11,
+       "weight": 219.57176444934078,
+       "score": -0.14572228791018194,
+       "duel": -0.2659,
+       "gank": -0.0546,
+       "reach": -0.0298
+      },
+      {
+       "k": 4,
+       "t": 1161,
+       "level": 13,
+       "weight": 199.61069495394622,
+       "score": -0.032097868098555894,
+       "duel": -0.036,
+       "gank": -0.0254,
+       "reach": -0.043
+      },
+      {
+       "k": 5,
+       "t": 1360,
+       "level": 14,
+       "weight": 219.5717644493409,
+       "score": -0.1595143805557958,
+       "duel": -0.305,
+       "gank": -0.0428,
+       "reach": -0.0445
+      },
+      {
+       "k": 6,
+       "t": 1580,
+       "level": 16,
+       "weight": 220.15572201842156,
+       "score": -0.10341718916046368,
+       "duel": -0.1816,
+       "gank": -0.0399,
+       "reach": -0.0448
+      }
+     ]
+    },
+    "margin": 0.1983,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "by": {
+     "mix=magic-heavy (three or more magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.2202
+     },
+     "mix=mixed (two magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.2056
+     },
+     "mix=physical-heavy (one magic shaper)": {
+      "win_share": 1.0,
+      "mean_margin": 0.1743
+     },
+     "enemy=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.18
+     },
+     "enemy=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.1935
+     },
+     "enemy=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.2214
+     },
+     "timing=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.2223
+     },
+     "timing=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.1963
+     },
+     "timing=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.1764
+     }
+    }
+   },
+   "search_pick": [
+    "Fluidity",
+    "Ambition",
+    "Faith",
+    "Strife",
+    "Equilibrium",
+    "Judgement"
+   ],
+   "search_pick_vs_suggested": {
+    "pick": [
+     "Fluidity",
+     "Ambition",
+     "Faith",
+     "Strife",
+     "Equilibrium",
+     "Judgement"
+    ],
+    "suggested": [
+     "Adamance",
+     "Ambition",
+     "Ruin",
+     "Betrayal",
+     "Finesse",
+     "Rebirth"
+    ],
+    "pick_mean": -0.0065,
+    "suggested_mean": -0.1586,
+    "margin": 0.1521,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "suggested_legal_in_pool": true,
+    "pick_top_share": 1.0,
+    "suggested_top_share": 0.0,
+    "pick_worst": -0.2656,
+    "suggested_worst": -0.4422
+   },
+   "winning_swaps_from_search_pick": [
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Conquest",
+     "t": 391,
+     "t_swapped": 476,
+     "level": 6,
+     "margin": 0.0554,
+     "at_buy": 0.2257,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0427,
+      "win_share": 0.546,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.519,
+        "mean_margin": 0.0398
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.556,
+        "mean_margin": 0.0421
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.556,
+        "mean_margin": 0.0455
+       },
+       "enemy=0.85": {
+        "win_share": 0.639,
+        "mean_margin": 0.0469
+       },
+       "enemy=1.0": {
+        "win_share": 0.517,
+        "mean_margin": 0.0405
+       },
+       "enemy=1.15": {
+        "win_share": 0.483,
+        "mean_margin": 0.0406
+       },
+       "timing=0.85": {
+        "win_share": 0.817,
+        "mean_margin": 0.0545
+       },
+       "timing=1.0": {
+        "win_share": 0.528,
+        "mean_margin": 0.0511
+       },
+       "timing=1.15": {
+        "win_share": 0.294,
+        "mean_margin": 0.0224
+       }
+      }
+     }
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Decay",
+     "t": 391,
+     "t_swapped": 476,
+     "level": 6,
+     "margin": 0.0502,
+     "at_buy": 0.2512,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Decay",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0462,
+      "win_share": 0.569,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.556,
+        "mean_margin": 0.0438
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.556,
+        "mean_margin": 0.0458
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.593,
+        "mean_margin": 0.0484
+       },
+       "enemy=0.85": {
+        "win_share": 0.483,
+        "mean_margin": 0.0433
+       },
+       "enemy=1.0": {
+        "win_share": 0.556,
+        "mean_margin": 0.0414
+       },
+       "enemy=1.15": {
+        "win_share": 0.667,
+        "mean_margin": 0.0538
+       },
+       "timing=0.85": {
+        "win_share": 0.928,
+        "mean_margin": 0.0731
+       },
+       "timing=1.0": {
+        "win_share": 0.594,
+        "mean_margin": 0.0529
+       },
+       "timing=1.15": {
+        "win_share": 0.183,
+        "mean_margin": 0.0126
+       }
+      }
+     }
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Finesse",
+     "t": 391,
+     "t_swapped": 519,
+     "level": 6,
+     "margin": 0.0354,
+     "at_buy": 0.143,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Finesse",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Destruction",
+     "t": 391,
+     "t_swapped": 519,
+     "level": 6,
+     "margin": 0.0351,
+     "at_buy": 0.1615,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Valor",
+     "t": 391,
+     "t_swapped": 519,
+     "level": 6,
+     "margin": 0.0304,
+     "at_buy": 0.1143,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Valor",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Preservation",
+     "t": 391,
+     "t_swapped": 476,
+     "level": 6,
+     "margin": 0.0253,
+     "at_buy": 0.1907,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Preservation",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Glory",
+     "t": 391,
+     "t_swapped": 476,
+     "level": 6,
+     "margin": 0.0233,
+     "at_buy": 0.1803,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Glory",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Vengeance",
+     "t": 391,
+     "t_swapped": 519,
+     "level": 6,
+     "margin": 0.0174,
+     "at_buy": 0.1472,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Vengeance",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Supremacy",
+     "t": 391,
+     "t_swapped": 476,
+     "level": 6,
+     "margin": 0.0151,
+     "at_buy": 0.1683,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Supremacy",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Assimilation",
+     "t": 391,
+     "t_swapped": 519,
+     "level": 6,
+     "margin": 0.0148,
+     "at_buy": 0.1275,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Assimilation",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Rampancy",
+     "t": 391,
+     "t_swapped": 433,
+     "level": 6,
+     "margin": 0.0134,
+     "at_buy": 0.0568,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Rampancy",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Voracity",
+     "t": 391,
+     "t_swapped": 519,
+     "level": 6,
+     "margin": 0.0133,
+     "at_buy": 0.0413,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Voracity",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Hostility",
+     "t": 391,
+     "t_swapped": 519,
+     "level": 6,
+     "margin": 0.0089,
+     "at_buy": 0.1606,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Hostility",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Ruin",
+     "t": 391,
+     "t_swapped": 519,
+     "level": 6,
+     "margin": 0.0086,
+     "at_buy": 0.1264,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Ruin",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Justice",
+     "t": 391,
+     "t_swapped": 561,
+     "level": 6,
+     "margin": 0.0072,
+     "at_buy": 0.1067,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Justice",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Betrayal",
+     "t": 391,
+     "t_swapped": 561,
+     "level": 6,
+     "margin": 0.0035,
+     "at_buy": 0.0417,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Betrayal",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 1,
+     "old": "Fluidity",
+     "new": "Corruption",
+     "t": 391,
+     "t_swapped": 391,
+     "level": 6,
+     "margin": 0.0017,
+     "at_buy": 0.103,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Corruption",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Valor",
+     "t": 1380,
+     "t_swapped": 1400,
+     "level": 15,
+     "margin": 0.0001,
+     "at_buy": 0.0022,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Fluidity",
+      "Ambition",
+      "Faith",
+      "Strife",
+      "Equilibrium",
+      "Valor"
+     ],
+     "grid": {
+      "mean_margin": -0.0088,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0046
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0072
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0135
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0066
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.0076
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0121
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0116
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.0083
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0064
+       }
+      }
+     }
+    }
+   ]
+  },
+  "desecrator_basic": {
+   "shaper": "desecrator",
+   "basic_build": [
+    "Destruction",
+    "Decay",
+    "Faith",
+    "Order",
+    "Oppression",
+    "Conquest"
+   ],
+   "buy_times": [
+    531,
+    748,
+    926,
+    1065,
+    1243,
+    1421
+   ],
+   "levels": [
+    7,
+    9,
+    11,
+    12,
+    13,
+    15
+   ],
+   "grid_mean": 0.1519,
+   "grid_worst": -0.0403,
+   "swaps_taken": [
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Decay",
+     "t": 709,
+     "margin": 0.069,
+     "grid": {
+      "mean_margin": 0.0679,
+      "win_share": 0.844,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.778,
+        "mean_margin": 0.0657
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.815,
+        "mean_margin": 0.0667
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.926,
+        "mean_margin": 0.0707
+       },
+       "enemy=0.85": {
+        "win_share": 0.706,
+        "mean_margin": 0.0574
+       },
+       "enemy=1.0": {
+        "win_share": 0.856,
+        "mean_margin": 0.0625
+       },
+       "enemy=1.15": {
+        "win_share": 0.972,
+        "mean_margin": 0.0837
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.0928
+       },
+       "timing=1.0": {
+        "win_share": 1.0,
+        "mean_margin": 0.0701
+       },
+       "timing=1.15": {
+        "win_share": 0.533,
+        "mean_margin": 0.0406
+       }
+      }
+     }
+    }
+   ],
+   "vs_suggested": {
+    "final": [
+     "Destruction",
+     "Decay",
+     "Faith",
+     "Order",
+     "Oppression",
+     "Conquest"
+    ],
+    "suggested": {
+     "order": [
+      "Equilibrium",
+      "Oppression",
+      "Decay",
+      "Chaos",
+      "Adamance",
+      "Subjugation"
+     ],
+     "mean": -0.0342,
+     "worst": -0.2857,
+     "centre_score": -0.0199,
+     "per_buy": [
+      {
+       "k": 1,
+       "t": 485,
+       "level": 7,
+       "weight": 243.60444587287668,
+       "score": -0.14890130570958837,
+       "duel": -0.1102,
+       "gank": -0.2254,
+       "reach": 0.0023
+      },
+      {
+       "k": 2,
+       "t": 728,
+       "level": 9,
+       "weight": 178.070898598516,
+       "score": -0.036333316685052366,
+       "duel": 0.0593,
+       "gank": -0.133,
+       "reach": -0.0323
+      },
+      {
+       "k": 3,
+       "t": 906,
+       "level": 11,
+       "weight": 178.07089859851612,
+       "score": 0.08751637002238385,
+       "duel": 0.2484,
+       "gank": -0.0371,
+       "reach": -0.0577
+      },
+      {
+       "k": 4,
+       "t": 1085,
+       "level": 12,
+       "weight": 197.85655399835105,
+       "score": 0.04696933823768125,
+       "duel": 0.1561,
+       "gank": -0.0402,
+       "reach": -0.041
+      },
+      {
+       "k": 5,
+       "t": 1282,
+       "level": 14,
+       "weight": 197.85655399835127,
+       "score": -0.0384642928351745,
+       "duel": 0.008,
+       "gank": -0.0773,
+       "reach": -0.069
+      },
+      {
+       "k": 6,
+       "t": 1480,
+       "level": 15,
+       "weight": 319.78565539983515,
+       "score": -0.0022003262423704564,
+       "duel": 0.0855,
+       "gank": -0.0719,
+       "reach": -0.0742
+      }
+     ]
+    },
+    "margin": 0.1861,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "by": {
+     "mix=magic-heavy (three or more magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.2297
+     },
+     "mix=mixed (two magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.2013
+     },
+     "mix=physical-heavy (one magic shaper)": {
+      "win_share": 1.0,
+      "mean_margin": 0.1375
+     },
+     "enemy=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.1936
+     },
+     "enemy=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.1798
+     },
+     "enemy=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.1847
+     },
+     "timing=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.2215
+     },
+     "timing=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.178
+     },
+     "timing=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.1587
+     }
+    }
+   },
+   "search_pick": [
+    "Destruction",
+    "Fluidity",
+    "Faith",
+    "Order",
+    "Oppression",
+    "Conquest"
+   ],
+   "search_pick_vs_suggested": {
+    "pick": [
+     "Destruction",
+     "Fluidity",
+     "Faith",
+     "Order",
+     "Oppression",
+     "Conquest"
+    ],
+    "suggested": [
+     "Equilibrium",
+     "Oppression",
+     "Decay",
+     "Chaos",
+     "Adamance",
+     "Subjugation"
+    ],
+    "pick_mean": 0.084,
+    "suggested_mean": -0.0342,
+    "margin": 0.1182,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "suggested_legal_in_pool": false,
+    "pick_top_share": 0.9519,
+    "suggested_top_share": 0.0,
+    "pick_worst": -0.1565,
+    "suggested_worst": -0.2857
+   },
+   "winning_swaps_from_search_pick": [
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Decay",
+     "t": 709,
+     "t_swapped": 748,
+     "level": 9,
+     "margin": 0.069,
+     "at_buy": 0.1756,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Decay",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ],
+     "grid": {
+      "mean_margin": 0.0679,
+      "win_share": 0.844,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.778,
+        "mean_margin": 0.0657
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.815,
+        "mean_margin": 0.0667
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.926,
+        "mean_margin": 0.0707
+       },
+       "enemy=0.85": {
+        "win_share": 0.706,
+        "mean_margin": 0.0574
+       },
+       "enemy=1.0": {
+        "win_share": 0.856,
+        "mean_margin": 0.0625
+       },
+       "enemy=1.15": {
+        "win_share": 0.972,
+        "mean_margin": 0.0837
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.0928
+       },
+       "timing=1.0": {
+        "win_share": 1.0,
+        "mean_margin": 0.0701
+       },
+       "timing=1.15": {
+        "win_share": 0.533,
+        "mean_margin": 0.0406
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Strife",
+     "t": 709,
+     "t_swapped": 728,
+     "level": 9,
+     "margin": 0.0514,
+     "at_buy": 0.0871,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Strife",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ],
+     "grid": {
+      "mean_margin": 0.0505,
+      "win_share": 0.693,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.667,
+        "mean_margin": 0.048
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.667,
+        "mean_margin": 0.0489
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.741,
+        "mean_margin": 0.054
+       },
+       "enemy=0.85": {
+        "win_share": 0.411,
+        "mean_margin": 0.0369
+       },
+       "enemy=1.0": {
+        "win_share": 0.667,
+        "mean_margin": 0.0475
+       },
+       "enemy=1.15": {
+        "win_share": 1.0,
+        "mean_margin": 0.067
+       },
+       "timing=0.85": {
+        "win_share": 0.372,
+        "mean_margin": 0.0482
+       },
+       "timing=1.0": {
+        "win_share": 1.0,
+        "mean_margin": 0.0557
+       },
+       "timing=1.15": {
+        "win_share": 0.706,
+        "mean_margin": 0.0475
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Equilibrium",
+     "t": 709,
+     "t_swapped": 748,
+     "level": 9,
+     "margin": 0.0372,
+     "at_buy": 0.082,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Equilibrium",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Judgement",
+     "t": 709,
+     "t_swapped": 748,
+     "level": 9,
+     "margin": 0.0367,
+     "at_buy": 0.1061,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Judgement",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Glory",
+     "t": 709,
+     "t_swapped": 748,
+     "level": 9,
+     "margin": 0.0316,
+     "at_buy": 0.1418,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Glory",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Rampancy",
+     "t": 709,
+     "t_swapped": 728,
+     "level": 9,
+     "margin": 0.0261,
+     "at_buy": 0.1434,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Rampancy",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Subjugation",
+     "t": 709,
+     "t_swapped": 768,
+     "level": 9,
+     "margin": 0.0202,
+     "at_buy": 0.0495,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Subjugation",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Decay",
+     "t": 1381,
+     "t_swapped": 1381,
+     "level": 15,
+     "margin": 0.0119,
+     "at_buy": 0.036,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Decay"
+     ],
+     "grid": {
+      "mean_margin": 0.0165,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.017
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0162
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0165
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0122
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.017
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0203
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0139
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0175
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0181
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Ambition",
+     "t": 709,
+     "t_swapped": 748,
+     "level": 9,
+     "margin": 0.0102,
+     "at_buy": 0.0438,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Ambition",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Vengeance",
+     "t": 709,
+     "t_swapped": 768,
+     "level": 9,
+     "margin": 0.0095,
+     "at_buy": 0.0759,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Vengeance",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Creation",
+     "t": 709,
+     "t_swapped": 728,
+     "level": 9,
+     "margin": 0.0079,
+     "at_buy": 0.0986,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Creation",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Judgement",
+     "t": 1381,
+     "t_swapped": 1381,
+     "level": 15,
+     "margin": 0.0075,
+     "at_buy": 0.0228,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0078,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0085
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0077
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0074
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0026
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0076
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0132
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0114
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0057
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0063
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Zeal",
+     "t": 709,
+     "t_swapped": 748,
+     "level": 9,
+     "margin": 0.0072,
+     "at_buy": -0.0188,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Zeal",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Equilibrium",
+     "t": 1381,
+     "t_swapped": 1381,
+     "level": 15,
+     "margin": 0.0049,
+     "at_buy": 0.0149,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Equilibrium"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Vengeance",
+     "t": 1381,
+     "t_swapped": 1401,
+     "level": 15,
+     "margin": 0.0017,
+     "at_buy": 0.0064,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Vengeance"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Ambition",
+     "t": 1381,
+     "t_swapped": 1381,
+     "level": 15,
+     "margin": 0.0008,
+     "at_buy": 0.0023,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Ambition"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Subjugation",
+     "t": 1381,
+     "t_swapped": 1401,
+     "level": 15,
+     "margin": 0.0007,
+     "at_buy": 0.0033,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Subjugation"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Vibrance",
+     "t": 709,
+     "t_swapped": 748,
+     "level": 9,
+     "margin": 0.0004,
+     "at_buy": 0.0862,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Vibrance",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Glory",
+     "t": 1381,
+     "t_swapped": 1381,
+     "level": 15,
+     "margin": 0.0002,
+     "at_buy": 0.0005,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Glory"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Zeal",
+     "t": 1381,
+     "t_swapped": 1381,
+     "level": 15,
+     "margin": 0.0001,
+     "at_buy": 0.0002,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Destruction",
+      "Fluidity",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Zeal"
+     ]
+    }
+   ]
+  },
+  "viridian_basic": {
+   "shaper": "viridian",
+   "basic_build": [
+    "Conquest",
+    "Decay",
+    "Ambition",
+    "Equilibrium",
+    "Faith",
+    "Judgement"
+   ],
+   "buy_times": [
+    504,
+    737,
+    913,
+    1089,
+    1265,
+    1441
+   ],
+   "levels": [
+    7,
+    9,
+    11,
+    12,
+    14,
+    15
+   ],
+   "grid_mean": 0.1744,
+   "grid_worst": -0.1272,
+   "swaps_taken": [
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Decay",
+     "t": 698,
+     "margin": 0.0808,
+     "grid": {
+      "mean_margin": 0.0834,
+      "win_share": 0.776,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.815,
+        "mean_margin": 0.0922
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.815,
+        "mean_margin": 0.0861
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.704,
+        "mean_margin": 0.0742
+       },
+       "enemy=0.85": {
+        "win_share": 0.667,
+        "mean_margin": 0.0722
+       },
+       "enemy=1.0": {
+        "win_share": 0.739,
+        "mean_margin": 0.0807
+       },
+       "enemy=1.15": {
+        "win_share": 0.922,
+        "mean_margin": 0.0974
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.1413
+       },
+       "timing=1.0": {
+        "win_share": 1.0,
+        "mean_margin": 0.0748
+       },
+       "timing=1.15": {
+        "win_share": 0.328,
+        "mean_margin": 0.0342
+       }
+      }
+     }
+    }
+   ],
+   "vs_suggested": {
+    "final": [
+     "Conquest",
+     "Decay",
+     "Ambition",
+     "Equilibrium",
+     "Faith",
+     "Judgement"
+    ],
+    "suggested": {
+     "order": [
+      "Conquest",
+      "Passion",
+      "Divinity",
+      "Rage",
+      "Adamance",
+      "Subjugation"
+     ],
+     "mean": -0.0474,
+     "worst": -0.4928,
+     "centre_score": 0.0027,
+     "per_buy": [
+      {
+       "k": 1,
+       "t": 504,
+       "level": 7,
+       "weight": 253.10499432331494,
+       "score": 0.486632258825703,
+       "duel": 0.1175,
+       "gank": 0.968,
+       "reach": 0.0377
+      },
+      {
+       "k": 2,
+       "t": 757,
+       "level": 9,
+       "weight": 215.06700024982524,
+       "score": -0.07540170104752966,
+       "duel": -0.2588,
+       "gank": 0.0879,
+       "reach": 0.0052
+      },
+      {
+       "k": 3,
+       "t": 972,
+       "level": 11,
+       "weight": 156.41236381805493,
+       "score": -0.13083890732941655,
+       "duel": -0.2785,
+       "gank": -0.0091,
+       "reach": -0.0275
+      },
+      {
+       "k": 4,
+       "t": 1129,
+       "level": 12,
+       "weight": 195.51545477256832,
+       "score": -0.11945865475609481,
+       "duel": -0.2175,
+       "gank": -0.0387,
+       "reach": -0.0502
+      },
+      {
+       "k": 5,
+       "t": 1324,
+       "level": 14,
+       "weight": 195.51545477256855,
+       "score": -0.17024834925324284,
+       "duel": -0.2914,
+       "gank": -0.0723,
+       "reach": -0.0775
+      },
+      {
+       "k": 6,
+       "t": 1520,
+       "level": 16,
+       "weight": 280.4484545227431,
+       "score": -0.09405243466843956,
+       "duel": -0.1033,
+       "gank": -0.088,
+       "reach": -0.0814
+      }
+     ]
+    },
+    "margin": 0.2218,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "by": {
+     "mix=magic-heavy (three or more magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.2355
+     },
+     "mix=mixed (two magic shapers)": {
+      "win_share": 1.0,
+      "mean_margin": 0.226
+     },
+     "mix=physical-heavy (one magic shaper)": {
+      "win_share": 1.0,
+      "mean_margin": 0.2071
+     },
+     "enemy=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.1733
+     },
+     "enemy=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.2245
+     },
+     "enemy=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.2674
+     },
+     "timing=0.85": {
+      "win_share": 1.0,
+      "mean_margin": 0.3107
+     },
+     "timing=1.0": {
+      "win_share": 1.0,
+      "mean_margin": 0.1982
+     },
+     "timing=1.15": {
+      "win_share": 1.0,
+      "mean_margin": 0.1562
+     }
+    }
+   },
+   "search_pick": [
+    "Conquest",
+    "Fluidity",
+    "Ambition",
+    "Equilibrium",
+    "Faith",
+    "Judgement"
+   ],
+   "search_pick_vs_suggested": {
+    "pick": [
+     "Conquest",
+     "Fluidity",
+     "Ambition",
+     "Equilibrium",
+     "Faith",
+     "Judgement"
+    ],
+    "suggested": [
+     "Conquest",
+     "Passion",
+     "Divinity",
+     "Rage",
+     "Adamance",
+     "Subjugation"
+    ],
+    "pick_mean": 0.0909,
+    "suggested_mean": -0.0474,
+    "margin": 0.1383,
+    "tie": 0.04,
+    "verdict": "beats it",
+    "suggested_legal_in_pool": true,
+    "pick_top_share": 1.0,
+    "suggested_top_share": 0.0,
+    "pick_worst": -0.2872,
+    "suggested_worst": -0.4928
+   },
+   "winning_swaps_from_search_pick": [
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Decay",
+     "t": 698,
+     "t_swapped": 737,
+     "level": 8,
+     "margin": 0.0808,
+     "at_buy": 0.0953,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Decay",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0834,
+      "win_share": 0.776,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.815,
+        "mean_margin": 0.0922
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.815,
+        "mean_margin": 0.0861
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.704,
+        "mean_margin": 0.0742
+       },
+       "enemy=0.85": {
+        "win_share": 0.667,
+        "mean_margin": 0.0722
+       },
+       "enemy=1.0": {
+        "win_share": 0.739,
+        "mean_margin": 0.0807
+       },
+       "enemy=1.15": {
+        "win_share": 0.922,
+        "mean_margin": 0.0974
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.1413
+       },
+       "timing=1.0": {
+        "win_share": 1.0,
+        "mean_margin": 0.0748
+       },
+       "timing=1.15": {
+        "win_share": 0.328,
+        "mean_margin": 0.0342
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Strife",
+     "t": 698,
+     "t_swapped": 718,
+     "level": 8,
+     "margin": 0.0793,
+     "at_buy": 0.0327,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.079,
+      "win_share": 0.787,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.815,
+        "mean_margin": 0.0887
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.778,
+        "mean_margin": 0.0821
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.778,
+        "mean_margin": 0.0685
+       },
+       "enemy=0.85": {
+        "win_share": 0.667,
+        "mean_margin": 0.0638
+       },
+       "enemy=1.0": {
+        "win_share": 0.694,
+        "mean_margin": 0.0734
+       },
+       "enemy=1.15": {
+        "win_share": 1.0,
+        "mean_margin": 0.0998
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.1265
+       },
+       "timing=1.0": {
+        "win_share": 1.0,
+        "mean_margin": 0.0767
+       },
+       "timing=1.15": {
+        "win_share": 0.361,
+        "mean_margin": 0.0337
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Vengeance",
+     "t": 698,
+     "t_swapped": 757,
+     "level": 8,
+     "margin": 0.0622,
+     "at_buy": -0.0025,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Vengeance",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0504,
+      "win_share": 0.667,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.667,
+        "mean_margin": 0.0507
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.667,
+        "mean_margin": 0.0503
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.667,
+        "mean_margin": 0.0504
+       },
+       "enemy=0.85": {
+        "win_share": 0.667,
+        "mean_margin": 0.0385
+       },
+       "enemy=1.0": {
+        "win_share": 0.667,
+        "mean_margin": 0.0478
+       },
+       "enemy=1.15": {
+        "win_share": 0.667,
+        "mean_margin": 0.0649
+       },
+       "timing=0.85": {
+        "win_share": 1.0,
+        "mean_margin": 0.0805
+       },
+       "timing=1.0": {
+        "win_share": 1.0,
+        "mean_margin": 0.0577
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0131
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Valor",
+     "t": 698,
+     "t_swapped": 757,
+     "level": 8,
+     "margin": 0.0531,
+     "at_buy": -0.1497,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Valor",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0413,
+      "win_share": 0.511,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.815,
+        "mean_margin": 0.071
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.704,
+        "mean_margin": 0.0522
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.074,
+        "mean_margin": 0.0077
+       },
+       "enemy=0.85": {
+        "win_share": 0.433,
+        "mean_margin": 0.0276
+       },
+       "enemy=1.0": {
+        "win_share": 0.461,
+        "mean_margin": 0.037
+       },
+       "enemy=1.15": {
+        "win_share": 0.639,
+        "mean_margin": 0.0593
+       },
+       "timing=0.85": {
+        "win_share": 0.728,
+        "mean_margin": 0.0598
+       },
+       "timing=1.0": {
+        "win_share": 0.65,
+        "mean_margin": 0.0535
+       },
+       "timing=1.15": {
+        "win_share": 0.156,
+        "mean_margin": 0.0105
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Destruction",
+     "t": 698,
+     "t_swapped": 757,
+     "level": 8,
+     "margin": 0.0525,
+     "at_buy": 0.0121,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Destruction",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0421,
+      "win_share": 0.496,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.63,
+        "mean_margin": 0.0491
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.556,
+        "mean_margin": 0.0439
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.333,
+        "mean_margin": 0.035
+       },
+       "enemy=0.85": {
+        "win_share": 0.422,
+        "mean_margin": 0.0379
+       },
+       "enemy=1.0": {
+        "win_share": 0.55,
+        "mean_margin": 0.0369
+       },
+       "enemy=1.15": {
+        "win_share": 0.517,
+        "mean_margin": 0.0515
+       },
+       "timing=0.85": {
+        "win_share": 0.844,
+        "mean_margin": 0.064
+       },
+       "timing=1.0": {
+        "win_share": 0.644,
+        "mean_margin": 0.0463
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.016
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Betrayal",
+     "t": 698,
+     "t_swapped": 777,
+     "level": 8,
+     "margin": 0.0512,
+     "at_buy": -0.1025,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Betrayal",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0275,
+      "win_share": 0.433,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.667,
+        "mean_margin": 0.056
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.667,
+        "mean_margin": 0.037
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0038
+       },
+       "enemy=0.85": {
+        "win_share": 0.433,
+        "mean_margin": 0.0219
+       },
+       "enemy=1.0": {
+        "win_share": 0.433,
+        "mean_margin": 0.0233
+       },
+       "enemy=1.15": {
+        "win_share": 0.433,
+        "mean_margin": 0.0371
+       },
+       "timing=0.85": {
+        "win_share": 0.65,
+        "mean_margin": 0.0487
+       },
+       "timing=1.0": {
+        "win_share": 0.65,
+        "mean_margin": 0.0435
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0098
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Creation",
+     "t": 698,
+     "t_swapped": 718,
+     "level": 8,
+     "margin": 0.0508,
+     "at_buy": -0.0487,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Creation",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0312,
+      "win_share": 0.406,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.444,
+        "mean_margin": 0.0349
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.444,
+        "mean_margin": 0.0321
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.333,
+        "mean_margin": 0.0274
+       },
+       "enemy=0.85": {
+        "win_share": 0.333,
+        "mean_margin": 0.0294
+       },
+       "enemy=1.0": {
+        "win_share": 0.55,
+        "mean_margin": 0.0277
+       },
+       "enemy=1.15": {
+        "win_share": 0.333,
+        "mean_margin": 0.0364
+       },
+       "timing=0.85": {
+        "win_share": 0.922,
+        "mean_margin": 0.0598
+       },
+       "timing=1.0": {
+        "win_share": 0.294,
+        "mean_margin": 0.0372
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0034
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Voracity",
+     "t": 698,
+     "t_swapped": 757,
+     "level": 8,
+     "margin": 0.0467,
+     "at_buy": -0.0732,
+     "wins": true,
+     "beats_tie": true,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Voracity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0378,
+      "win_share": 0.404,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.556,
+        "mean_margin": 0.0427
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.37,
+        "mean_margin": 0.0388
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.333,
+        "mean_margin": 0.0332
+       },
+       "enemy=0.85": {
+        "win_share": 0.433,
+        "mean_margin": 0.0357
+       },
+       "enemy=1.0": {
+        "win_share": 0.306,
+        "mean_margin": 0.033
+       },
+       "enemy=1.15": {
+        "win_share": 0.472,
+        "mean_margin": 0.0447
+       },
+       "timing=0.85": {
+        "win_share": 0.533,
+        "mean_margin": 0.0463
+       },
+       "timing=1.0": {
+        "win_share": 0.65,
+        "mean_margin": 0.0452
+       },
+       "timing=1.15": {
+        "win_share": 0.028,
+        "mean_margin": 0.022
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Rampancy",
+     "t": 698,
+     "t_swapped": 718,
+     "level": 8,
+     "margin": 0.0386,
+     "at_buy": -0.0607,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Rampancy",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Finesse",
+     "t": 698,
+     "t_swapped": 757,
+     "level": 8,
+     "margin": 0.0378,
+     "at_buy": -0.1082,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Finesse",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Glory",
+     "t": 698,
+     "t_swapped": 737,
+     "level": 8,
+     "margin": 0.0359,
+     "at_buy": -0.1011,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Glory",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Hostility",
+     "t": 698,
+     "t_swapped": 757,
+     "level": 8,
+     "margin": 0.0317,
+     "at_buy": -0.0749,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Hostility",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Valor",
+     "t": 1402,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0275,
+     "at_buy": 0.0933,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Valor"
+     ],
+     "grid": {
+      "mean_margin": 0.0026,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0085
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.005
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0043
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0051
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0088
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.006
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0044
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0082
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.004
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Subjugation",
+     "t": 698,
+     "t_swapped": 757,
+     "level": 8,
+     "margin": 0.0257,
+     "at_buy": -0.1905,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Subjugation",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Passion",
+     "t": 698,
+     "t_swapped": 757,
+     "level": 8,
+     "margin": 0.0255,
+     "at_buy": -0.2038,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Passion",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Rebirth",
+     "t": 698,
+     "t_swapped": 777,
+     "level": 8,
+     "margin": 0.0249,
+     "at_buy": -0.1822,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Rebirth",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Assimilation",
+     "t": 698,
+     "t_swapped": 757,
+     "level": 8,
+     "margin": 0.024,
+     "at_buy": -0.0768,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Assimilation",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Supremacy",
+     "t": 698,
+     "t_swapped": 737,
+     "level": 8,
+     "margin": 0.0237,
+     "at_buy": -0.0418,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Supremacy",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Preservation",
+     "t": 698,
+     "t_swapped": 737,
+     "level": 8,
+     "margin": 0.0227,
+     "at_buy": -0.0587,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Preservation",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Voracity",
+     "t": 1402,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0224,
+     "at_buy": 0.076,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Voracity"
+     ],
+     "grid": {
+      "mean_margin": 0.0037,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0011
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.003
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0063
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0047
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0061
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0002
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0084
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.009
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0104
+       }
+      }
+     }
+    },
+    {
+     "slot": 3,
+     "old": "Ambition",
+     "new": "Decay",
+     "t": 874,
+     "t_swapped": 874,
+     "level": 10,
+     "margin": 0.0188,
+     "at_buy": -0.0208,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Decay",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.017,
+      "win_share": 0.07,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.222,
+        "mean_margin": 0.0316
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.037,
+        "mean_margin": 0.0218
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.001
+       },
+       "enemy=0.85": {
+        "win_share": 0.056,
+        "mean_margin": 0.0165
+       },
+       "enemy=1.0": {
+        "win_share": 0.028,
+        "mean_margin": 0.0127
+       },
+       "enemy=1.15": {
+        "win_share": 0.128,
+        "mean_margin": 0.0218
+       },
+       "timing=0.85": {
+        "win_share": 0.183,
+        "mean_margin": 0.0255
+       },
+       "timing=1.0": {
+        "win_share": 0.028,
+        "mean_margin": 0.0172
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0083
+       }
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Ruin",
+     "t": 698,
+     "t_swapped": 757,
+     "level": 8,
+     "margin": 0.0185,
+     "at_buy": -0.1849,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Ruin",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Justice",
+     "t": 698,
+     "t_swapped": 777,
+     "level": 8,
+     "margin": 0.0183,
+     "at_buy": -0.124,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Justice",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Rampancy",
+     "t": 1402,
+     "t_swapped": 1383,
+     "level": 15,
+     "margin": 0.0155,
+     "at_buy": 0.0488,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Rampancy"
+     ]
+    },
+    {
+     "slot": 4,
+     "old": "Equilibrium",
+     "new": "Order",
+     "t": 1050,
+     "t_swapped": 1011,
+     "level": 12,
+     "margin": 0.015,
+     "at_buy": 0.0153,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Order",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0042,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.007
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0051
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": 0.0013
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0074
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0031
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0022
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0004
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0143
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0012
+       }
+      }
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Betrayal",
+     "t": 1402,
+     "t_swapped": 1441,
+     "level": 15,
+     "margin": 0.0142,
+     "at_buy": 0.0496,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Betrayal"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Pain",
+     "t": 698,
+     "t_swapped": 718,
+     "level": 8,
+     "margin": 0.0138,
+     "at_buy": -0.019,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Pain",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 3,
+     "old": "Ambition",
+     "new": "Strife",
+     "t": 874,
+     "t_swapped": 855,
+     "level": 10,
+     "margin": 0.0134,
+     "at_buy": -0.0813,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Strife",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": 0.0069,
+      "win_share": 0.072,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.111,
+        "mean_margin": 0.0191
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.111,
+        "mean_margin": 0.0108
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0063
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": 0.0016
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0021
+       },
+       "enemy=1.15": {
+        "win_share": 0.217,
+        "mean_margin": 0.0171
+       },
+       "timing=0.85": {
+        "win_share": 0.217,
+        "mean_margin": 0.019
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": 0.0062
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0045
+       }
+      }
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Strife",
+     "t": 1402,
+     "t_swapped": 1383,
+     "level": 15,
+     "margin": 0.0127,
+     "at_buy": 0.0401,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Strife"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Subjugation",
+     "t": 1402,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0118,
+     "at_buy": 0.0397,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Subjugation"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Vengeance",
+     "t": 1402,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0114,
+     "at_buy": 0.0381,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Vengeance"
+     ]
+    },
+    {
+     "slot": 3,
+     "old": "Ambition",
+     "new": "Vengeance",
+     "t": 874,
+     "t_swapped": 894,
+     "level": 10,
+     "margin": 0.0112,
+     "at_buy": -0.0301,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Vengeance",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Stability",
+     "t": 698,
+     "t_swapped": 718,
+     "level": 8,
+     "margin": 0.0108,
+     "at_buy": -0.143,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Stability",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 3,
+     "old": "Ambition",
+     "new": "Valor",
+     "t": 874,
+     "t_swapped": 894,
+     "level": 10,
+     "margin": 0.0101,
+     "at_buy": -0.1142,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Valor",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Creation",
+     "t": 1402,
+     "t_swapped": 1383,
+     "level": 15,
+     "margin": 0.0101,
+     "at_buy": 0.0323,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Creation"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Passion",
+     "t": 1402,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0099,
+     "at_buy": 0.0331,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Passion"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Dominance",
+     "t": 698,
+     "t_swapped": 796,
+     "level": 8,
+     "margin": 0.0098,
+     "at_buy": -0.1287,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Dominance",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Rebirth",
+     "t": 1402,
+     "t_swapped": 1441,
+     "level": 15,
+     "margin": 0.0098,
+     "at_buy": 0.0336,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Rebirth"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Ruin",
+     "t": 1402,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0088,
+     "at_buy": 0.0293,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Ruin"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Divinity",
+     "t": 698,
+     "t_swapped": 777,
+     "level": 8,
+     "margin": 0.0083,
+     "at_buy": -0.0752,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Divinity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 2,
+     "old": "Fluidity",
+     "new": "Wisdom",
+     "t": 698,
+     "t_swapped": 757,
+     "level": 8,
+     "margin": 0.008,
+     "at_buy": -0.0959,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Wisdom",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 4,
+     "old": "Equilibrium",
+     "new": "Defiance",
+     "t": 1050,
+     "t_swapped": 1070,
+     "level": 12,
+     "margin": 0.0075,
+     "at_buy": 0.0824,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Defiance",
+      "Faith",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": -0.0249,
+      "win_share": 0.028,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.111,
+        "mean_margin": 0.0135
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0114
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0677
+       },
+       "enemy=0.85": {
+        "win_share": 0.028,
+        "mean_margin": -0.0191
+       },
+       "enemy=1.0": {
+        "win_share": 0.056,
+        "mean_margin": -0.0275
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.028
+       },
+       "timing=0.85": {
+        "win_share": 0.028,
+        "mean_margin": -0.0352
+       },
+       "timing=1.0": {
+        "win_share": 0.056,
+        "mean_margin": -0.0121
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0273
+       }
+      }
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Assimilation",
+     "t": 1402,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0071,
+     "at_buy": 0.0235,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Assimilation"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Hope",
+     "t": 1402,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0066,
+     "at_buy": 0.0219,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Hope"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Zeal",
+     "t": 1402,
+     "t_swapped": 1402,
+     "level": 15,
+     "margin": 0.0064,
+     "at_buy": 0.0208,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Zeal"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Glory",
+     "t": 1402,
+     "t_swapped": 1402,
+     "level": 15,
+     "margin": 0.0063,
+     "at_buy": 0.0204,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Glory"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Preservation",
+     "t": 1402,
+     "t_swapped": 1402,
+     "level": 15,
+     "margin": 0.0063,
+     "at_buy": 0.0205,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Preservation"
+     ]
+    },
+    {
+     "slot": 3,
+     "old": "Ambition",
+     "new": "Glory",
+     "t": 874,
+     "t_swapped": 874,
+     "level": 10,
+     "margin": 0.0056,
+     "at_buy": -0.0236,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Glory",
+      "Equilibrium",
+      "Faith",
+      "Judgement"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Decay",
+     "t": 1402,
+     "t_swapped": 1402,
+     "level": 15,
+     "margin": 0.0048,
+     "at_buy": 0.0156,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Decay"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Corruption",
+     "t": 1402,
+     "t_swapped": 1363,
+     "level": 15,
+     "margin": 0.0043,
+     "at_buy": 0.0141,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Corruption"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Hostility",
+     "t": 1402,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0033,
+     "at_buy": 0.0104,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Hostility"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Justice",
+     "t": 1402,
+     "t_swapped": 1441,
+     "level": 15,
+     "margin": 0.003,
+     "at_buy": 0.0091,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Justice"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Momentum",
+     "t": 1402,
+     "t_swapped": 1402,
+     "level": 15,
+     "margin": 0.003,
+     "at_buy": 0.0097,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Momentum"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Adamance",
+     "t": 1402,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0027,
+     "at_buy": 0.0085,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Adamance"
+     ]
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Finesse",
+     "t": 1402,
+     "t_swapped": 1422,
+     "level": 15,
+     "margin": 0.0018,
+     "at_buy": 0.0054,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Finesse"
+     ]
+    },
+    {
+     "slot": 5,
+     "old": "Faith",
+     "new": "Valor",
+     "t": 1226,
+     "t_swapped": 1246,
+     "level": 13,
+     "margin": 0.0016,
+     "at_buy": -0.013,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Valor",
+      "Judgement"
+     ],
+     "grid": {
+      "mean_margin": -0.0049,
+      "win_share": 0.0,
+      "by": {
+       "mix=magic-heavy (three or more magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0031
+       },
+       "mix=mixed (two magic shapers)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0048
+       },
+       "mix=physical-heavy (one magic shaper)": {
+        "win_share": 0.0,
+        "mean_margin": -0.0063
+       },
+       "enemy=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0107
+       },
+       "enemy=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.0062
+       },
+       "enemy=1.15": {
+        "win_share": 0.0,
+        "mean_margin": 0.0023
+       },
+       "timing=0.85": {
+        "win_share": 0.0,
+        "mean_margin": -0.0014
+       },
+       "timing=1.0": {
+        "win_share": 0.0,
+        "mean_margin": -0.005
+       },
+       "timing=1.15": {
+        "win_share": 0.0,
+        "mean_margin": -0.0082
+       }
+      }
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Judgement",
+     "new": "Pain",
+     "t": 1402,
+     "t_swapped": 1383,
+     "level": 15,
+     "margin": 0.0008,
+     "at_buy": 0.0031,
+     "wins": true,
+     "beats_tie": false,
+     "tie": 0.04,
+     "order": [
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Equilibrium",
+      "Faith",
+      "Pain"
+     ]
+    }
+   ]
+  }
+ }
+}

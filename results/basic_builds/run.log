@@ -1,0 +1,224 @@
+
+=== Basic build (basko); first back []; vim curve [(0, 0), (366, 1794), (600, 3200), (1500, 17100)]
+  curves from the tree (default, basko/human/human2014): ['camp:buff-ugger-w', 'pigs']; first back 366 s (fixed 363), Vim then 1794 (fixed 1786), at 10:00 3200 (fixed 3316); chosen: best at 8:00
+  pair values basko: 1264 pairs x 3 anchors x 3 steps = 11376 sims
+  stage 1: 15829142 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 190.0 s; best ['Conquest', 'Fluidity', 'Influence', 'Zeal', 'Potency', 'Justice'] est +0.4137
+  stage 2 winner was outside stage 1's top 150: widening by 449
+  stage 2: 640 builds judged in 48.1 s; best ['Conquest', 'Fluidity', 'Ambition', 'Zeal', 'Finesse', 'Justice'] +0.0504 (stage-1 rank 2078); rank correlation all -0.232, top-N -0.218
+  study Glory: only 1 judged builds hold it; judging 12 more from stage 1
+  grid: 24 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 121 s
+  tie group: 11 builds within 0.04 of the best mean; pick ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice']: fewer gap flags (1) than 5 of the 10 others; the highest mean (+0.065) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel off'] of 9 variants
+  study Glory: best with ['Conquest', 'Fluidity', 'Influence', 'Judgement', 'Ambition', 'Glory'] vs without ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice']; with wins 0%
+  under 'ratio': pick ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (same)
+  PICK ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice'] mean +0.0654 worst -0.2411 top share 100%
+  LIVE ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] mean -0.1854 worst -0.5873 top share 0%
+  slot 4: Decay tops 100% of scenarios -> options ['Decay', 'Strife']
+  slot 5: Finesse tops 100% of scenarios (confident)
+  slot 6: Justice tops 100% of scenarios (confident)
+  timings {'pairs': 259.0, 'stage1': 190.0, 'stage2': 48.1, 'grid': 376.9, 'playstyle': 124.1, 'other_haste_model': 201.7, 'total': 1278.4}
+  swaps: 270 single-slot swaps judged at the centre
+  swaps: 19 on the grid x 81 scenarios
+  basko_basic: pick ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice']; vs suggested +0.2508 (beats it); 42 winning swaps, 9 beat the tie
+
+=== Basic build (freia); first back ['Hunger', 'Clarity']; vim curve [(0, 0), (337, 1721), (600, 3574), (1500, 17100)]
+  curves from the tree (default, freia/human/human2014): ['camp:buff-ugger-w', 'pigs']; first back 337 s (fixed 326), Vim then 1721 (fixed 1693), at 10:00 3574 (fixed 3453); chosen: best at 8:00
+  pair values freia: 1261 pairs x 3 anchors x 3 steps = 11349 sims
+  stage 1: 15329393 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 294.2 s; best ['Fluidity', 'Ambition', 'Conquest', 'Faith', 'Assimilation', 'Corruption'] est +0.1659
+  stage 2: 190 builds judged in 54.3 s; best ['Fluidity', 'Ambition', 'Faith', 'Conquest', 'Equilibrium', 'Judgement'] -0.0303 (stage-1 rank 168); rank correlation all 0.148, top-N -0.091
+  study Glory: only 2 judged builds hold it; judging 12 more from stage 1
+  grid: 25 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 117 s
+  tie group: 11 builds within 0.04 of the best mean; pick ['Fluidity', 'Ambition', 'Faith', 'Strife', 'Equilibrium', 'Judgement']: a clearer identity ('auto-attack bruiser', 80% of its damage from one source) than 2 others (at most 78%); the highest mean (-0.006) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x0.5', 'duel off', 'gank x2', 'reach x0.5', 'reach x2'] of 9 variants
+  study Glory: best with ['Fluidity', 'Ambition', 'Faith', 'Conquest', 'Voracity', 'Glory'] vs without ['Fluidity', 'Ambition', 'Faith', 'Strife', 'Equilibrium', 'Judgement']; with wins 0%
+  under 'ratio': pick ['Fluidity', 'Ambition', 'Faith', 'Strife', 'Equilibrium', 'Judgement'] (same)
+  PICK ['Fluidity', 'Ambition', 'Faith', 'Strife', 'Equilibrium', 'Judgement'] mean -0.0065 worst -0.2656 top share 100%
+  LIVE ['Adamance', 'Ambition', 'Ruin', 'Betrayal', 'Finesse', 'Rebirth'] mean -0.1586 worst -0.4422 top share 0%
+  slot 4: Decay tops 100% of scenarios -> options ['Decay', 'Strife']
+  slot 5: Equilibrium tops 100% of scenarios -> options ['Equilibrium', 'Judgement']
+  slot 6: Judgement tops 100% of scenarios -> options ['Judgement', 'Conquest']
+  timings {'pairs': 252.4, 'stage1': 294.2, 'stage2': 54.3, 'grid': 463.3, 'playstyle': 118.8, 'other_haste_model': 189.5, 'total': 1394.5}
+  swaps: 265 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 81 scenarios
+  freia_basic: pick ['Fluidity', 'Ambition', 'Faith', 'Strife', 'Equilibrium', 'Judgement']; vs suggested +0.1521 (beats it); 18 winning swaps, 2 beat the tie
+
+=== Basic build (salous); first back []; vim curve [(0, 0), (324, 1688), (600, 3551), (1500, 17100)]
+  curves from the tree (default, salous/human/human2014): ['route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w', 'camp:fungus-w', 'camp:buff-ugger-w', 'pigs', 'back']; first back 324 s (fixed 398), Vim then 1688 (fixed 1878), at 10:00 3551 (fixed 3214); chosen: best at 8:00
+  pair values salous: 1264 pairs x 3 anchors x 3 steps = 11376 sims
+  stage 1: 15829142 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 145.8 s; best ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Impulse', 'Potency'] est +0.1839
+  stage 2 winner was outside stage 1's top 150: widening by 450
+  stage 2 winner was outside stage 1's top 600: widening by 299
+  stage 2: 939 builds judged in 209.7 s; best ['Judgement', 'Conquest', 'Fluidity', 'Ambition', 'Justice', 'Strife'] +0.0626 (stage-1 rank 72475); rank correlation all -0.032, top-N -0.033
+  grid: 25 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 115 s
+  tie group: 12 builds within 0.04 of the best mean; pick ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice']: a clearer identity ('auto-attack assassin', 70% of its damage from one source) than 4 others (at most 65%); the highest mean (+0.058) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel off'] of 9 variants
+  study Glory: best with ['Conquest', 'Fluidity', 'Judgement', 'Ambition', 'Influence', 'Glory'] vs without ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice']; with wins 0%
+  under 'ratio': pick ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice'] (same)
+  PICK ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice'] mean +0.0580 worst -0.2252 top share 100%
+  LIVE ['Vengeance', 'Passion', 'Betrayal', 'Ambition', 'Adamance', 'Preservation'] mean -0.1041 worst -0.3923 top share 0%
+  slot 4: Ambition tops 100% of scenarios -> options ['Ambition', 'Strife']
+  slot 5: Justice tops 100% of scenarios -> options ['Justice', 'Ambition']
+  slot 6: Justice tops 100% of scenarios -> options ['Justice', 'Strife']
+  timings {'pairs': 197.2, 'stage1': 145.8, 'stage2': 209.7, 'grid': 534.9, 'playstyle': 118.1, 'other_haste_model': 135.3, 'total': 1468.0}
+  swaps: 270 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 81 scenarios
+  salous_basic: pick ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice']; vs suggested +0.1621 (beats it); 11 winning swaps, 0 beat the tie
+
+=== Basic build (desecrator); first back []; vim curve [(0, 0), (334, 1714), (600, 3454), (1500, 17100)]
+  curves from the tree (default, desecrator/human/human2014): ['camp:fungus-w', 'pigs', 'back']; first back 334 s (fixed 361), Vim then 1714 (fixed 1783), at 10:00 3454 (fixed 3375); chosen: best at 8:00
+  pair values desecrator: 1313 pairs x 3 anchors x 3 steps = 11817 sims
+  stage 1: 17581623 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 236.4 s; best ['Conquest', 'Fluidity', 'Faith', 'Ambition', 'Influence', 'Order'] est +0.1554
+  stage 2: 190 builds judged in 97.8 s; best ['Destruction', 'Fluidity', 'Faith', 'Conquest', 'Order', 'Oppression'] +0.0636 (stage-1 rank 20); rank correlation all 0.239, top-N 0.109
+  study Glory: only 1 judged builds hold it; judging 12 more from stage 1
+  grid: 25 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 154 s
+  tie group: 10 builds within 0.04 of the best mean; pick ['Destruction', 'Fluidity', 'Faith', 'Order', 'Oppression', 'Conquest']: fewer gap flags (0) than 5 of the 9 others; a clearer identity ('auto-attack glass cannon', 48% of its damage from one source) than 2 others (at most 38%); the highest top share (95%) of the 3 equally clear ones
+  judge weights: pick changes under ['duel off'] of 9 variants
+  study Glory: best with ['Destruction', 'Fluidity', 'Faith', 'Conquest', 'Order', 'Glory'] vs without ['Destruction', 'Fluidity', 'Faith', 'Order', 'Oppression', 'Conquest']; with wins 0%
+  under 'ratio': pick ['Destruction', 'Fluidity', 'Faith', 'Order', 'Oppression', 'Conquest'] (same)
+  PICK ['Destruction', 'Fluidity', 'Faith', 'Order', 'Oppression', 'Conquest'] mean +0.0840 worst -0.1565 top share 95%
+  LIVE ['Equilibrium', 'Oppression', 'Decay', 'Chaos', 'Adamance', 'Subjugation'] mean -0.0342 worst -0.2857 top share 0%
+  slot 4: Decay tops 100% of scenarios -> options ['Decay', 'Glory']
+  slot 5: Order tops 100% of scenarios -> options ['Order', 'Oppression']
+  slot 6: Oppression tops 100% of scenarios -> options ['Oppression', 'Conquest']
+  timings {'pairs': 422.4, 'stage1': 236.4, 'stage2': 97.8, 'grid': 529.7, 'playstyle': 155.2, 'other_haste_model': 260.1, 'total': 1775.7}
+  swaps: 261 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 81 scenarios
+  climb round 1: slot 2 Fluidity -> Decay wins the grid by +0.0679 (> tie 0.04): taken
+  swaps: 261 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 81 scenarios
+  desecrator_basic: search pick ['Destruction', 'Fluidity', 'Faith', 'Order', 'Oppression', 'Conquest']; 20 winning swaps from it, 2 beat the tie; basic build ['Destruction', 'Decay', 'Faith', 'Order', 'Oppression', 'Conquest'] (grid mean +0.1519); vs suggested +0.1861 (beats it)
+
+=== Basic build (petrus); first back ['Life', 'Might']; vim curve [(0, 0), (291, 1603), (600, 3942), (1500, 17100)]
+  curves from the tree (default, petrus/human/human2014): ['pigs', 'camp:ugger-wnw', 'camp:buff-ugger-w', 'back']; first back 291 s (fixed 318), Vim then 1603 (fixed 1672), at 10:00 3942 (fixed 3625); chosen: a tie at 8:00 (6 Vim behind) broken by 7:30 / 8:30: 7:30 +42, 8:00 -6, 8:30 +152
+  UNSURE: a tied policy (a tie at 8:00 (6 Vim)) moves the curve: first back 291 -> 325 s, Vim at 10:00 3942 -> 3666
+  pair values petrus: 937 pairs x 3 anchors x 3 steps = 8433 sims
+  stage 1: 6107825 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 107.8 s; best ['Conquest', 'Fluidity', 'Ambition', 'Strife', 'Corruption', 'Influence'] est +0.2430
+  stage 2 winner was outside stage 1's top 150: widening by 449
+  stage 2: 639 builds judged in 223.3 s; best ['Decay', 'Conquest', 'Fluidity', 'Faith', 'Order', 'Impulse'] +0.1628 (stage-1 rank 2585); rank correlation all 0.076, top-N 0.017
+  grid: 25 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 240 s
+  tie group: 10 builds within 0.04 of the best mean; pick ['Decay', 'Conquest', 'Fluidity', 'Faith', 'Order', 'Rampancy']: fewer gap flags (0) than 1 of the 9 others; a clearer identity ('on-hit bruiser', 36% of its damage from one source) than 5 others (at most 30%); the highest mean (+0.156) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel off'] of 9 variants
+  study Glory: best with ['Decay', 'Conquest', 'Fluidity', 'Faith', 'Order', 'Glory'] vs without ['Decay', 'Conquest', 'Fluidity', 'Faith', 'Order', 'Rampancy']; with wins 0%
+  under 'ratio': pick ['Decay', 'Conquest', 'Fluidity', 'Faith', 'Order', 'Rampancy'] (same)
+  PICK ['Decay', 'Conquest', 'Fluidity', 'Faith', 'Order', 'Rampancy'] mean +0.1558 worst -0.0748 top share 100%
+  LIVE ['Adamance', 'Stability', 'Subjugation', 'Preservation', 'Judgement', 'Passion'] mean -0.1257 worst -0.4162 top share 0%
+  slot 4: Faith tops 100% of scenarios (confident)
+  slot 5: Order tops 100% of scenarios (confident)
+  slot 6: Rage tops 100% of scenarios -> options ['Rage', 'Glory']
+  timings {'pairs': 409.8, 'stage1': 107.8, 'stage2': 223.3, 'grid': 747.8, 'playstyle': 242.7, 'other_haste_model': 363.3, 'total': 2150.7}
+  swaps: 213 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 81 scenarios
+  petrus_basic: search pick ['Decay', 'Conquest', 'Fluidity', 'Faith', 'Order', 'Rampancy']; 8 winning swaps from it, 0 beat the tie; basic build ['Decay', 'Conquest', 'Fluidity', 'Faith', 'Order', 'Rampancy'] (grid mean +0.1558); vs suggested +0.2815 (beats it)
+
+=== Basic build (viridian); first back []; vim curve [(0, 0), (350, 1754), (600, 3290), (1500, 17100)]
+  curves from the tree (default, viridian/human/human2014): ['camp:fungus-w', 'camp:buff-ugger-w', 'pigs', 'back']; first back 350 s (fixed 381), Vim then 1754 (fixed 1833), at 10:00 3290 (fixed 3134); chosen: best at 8:00
+  pair values viridian: 1264 pairs x 3 anchors x 3 steps = 11376 sims
+  stage 1: 15829142 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 385.5 s; best ['Conquest', 'Fluidity', 'Equilibrium', 'Corruption', 'Subjugation', 'Creation'] est +0.2484
+  stage 2: 190 builds judged in 141.2 s; best ['Conquest', 'Fluidity', 'Ambition', 'Equilibrium', 'Faith', 'Rebirth'] +0.1311 (stage-1 rank 447); rank correlation all 0.350, top-N 0.075
+  study Glory: only 0 judged builds hold it; judging 12 more from stage 1
+  grid: 25 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 136 s
+  tie group: 20 builds within 0.04 of the best mean; pick ['Conquest', 'Fluidity', 'Ambition', 'Equilibrium', 'Faith', 'Judgement']: fewer gap flags (1) than 7 of the 19 others; a clearer identity ('auto-attack glass cannon', 40% of its damage from one source) than 4 others (at most 36%); the highest mean (+0.091) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x0.5', 'duel x2', 'duel off', 'gank x0.5', 'gank x2', 'gank off', 'reach x2', 'reach off'] of 9 variants
+  study Glory: best with ['Conquest', 'Fluidity', 'Equilibrium', 'Creation', 'Glory', 'Rebirth'] vs without ['Conquest', 'Fluidity', 'Ambition', 'Equilibrium', 'Faith', 'Judgement']; with wins 0%
+  under 'ratio': pick ['Conquest', 'Fluidity', 'Ambition', 'Equilibrium', 'Faith', 'Voracity'] (CHANGES)
+  PICK ['Conquest', 'Fluidity', 'Ambition', 'Equilibrium', 'Faith', 'Judgement'] mean +0.0909 worst -0.2872 top share 100%
+  LIVE ['Conquest', 'Passion', 'Divinity', 'Rage', 'Adamance', 'Subjugation'] mean -0.0474 worst -0.4928 top share 0%
+  slot 4: Equilibrium tops 100% of scenarios -> options ['Equilibrium', 'Faith']
+  slot 5: Faith tops 100% of scenarios -> options ['Faith', 'Equilibrium']
+  slot 6: Rebirth tops 100% of scenarios -> options ['Rebirth', 'Zeal']
+  timings {'pairs': 298.6, 'stage1': 385.5, 'stage2': 141.2, 'grid': 640.5, 'playstyle': 139.2, 'other_haste_model': 221.8, 'total': 1944.4}
+  swaps: 265 single-slot swaps judged at the centre
+  swaps: 18 on the grid x 81 scenarios
+  climb round 1: slot 2 Fluidity -> Decay wins the grid by +0.0834 (> tie 0.04): taken
+  swaps: 265 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 81 scenarios
+  viridian_basic: search pick ['Conquest', 'Fluidity', 'Ambition', 'Equilibrium', 'Faith', 'Judgement']; 57 winning swaps from it, 8 beat the tie; basic build ['Conquest', 'Decay', 'Ambition', 'Equilibrium', 'Faith', 'Judgement'] (grid mean +0.1744); vs suggested +0.2218 (beats it)
+
+=== Basic build (basko); first back []; vim curve [(0, 0), (366, 1794), (600, 3200), (1500, 17100)]
+  curves from the tree (default, basko/human/human2014): ['camp:buff-ugger-w', 'pigs']; first back 366 s (fixed 363), Vim then 1794 (fixed 1786), at 10:00 3200 (fixed 3316); chosen: best at 8:00
+  pair values basko: 1264 pairs x 3 anchors x 3 steps = 11376 sims
+  stage 1: 15829142 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 186.3 s; best ['Conquest', 'Fluidity', 'Influence', 'Zeal', 'Potency', 'Justice'] est +0.4137
+  stage 2 winner was outside stage 1's top 150: widening by 449
+  stage 2: 640 builds judged in 1.1 s; best ['Conquest', 'Fluidity', 'Ambition', 'Zeal', 'Finesse', 'Justice'] +0.0504 (stage-1 rank 2078); rank correlation all -0.232, top-N -0.218
+  study Glory: only 1 judged builds hold it; judging 12 more from stage 1
+  grid: 24 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 1 s
+  tie group: 11 builds within 0.04 of the best mean; pick ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice']: fewer gap flags (1) than 5 of the 10 others; the highest mean (+0.065) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel off'] of 9 variants
+  study Glory: best with ['Conquest', 'Fluidity', 'Influence', 'Judgement', 'Ambition', 'Glory'] vs without ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice']; with wins 0%
+  under 'ratio': pick ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (same)
+  PICK ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice'] mean +0.0654 worst -0.2411 top share 100%
+  LIVE ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] mean -0.1854 worst -0.5873 top share 0%
+  slot 4: Decay tops 100% of scenarios -> options ['Decay', 'Strife']
+  slot 5: Finesse tops 100% of scenarios (confident)
+  slot 6: Justice tops 100% of scenarios (confident)
+  timings {'pairs': 15.0, 'stage1': 186.3, 'stage2': 1.1, 'grid': 1.8, 'playstyle': 1.5, 'other_haste_model': 0.6, 'total': 313.4}
+  swaps: 270 single-slot swaps judged at the centre
+  swaps: 19 on the grid x 81 scenarios
+  climb round 1: slot 2 Fluidity -> Strife wins the grid by +0.0901 (> tie 0.04): taken
+  swaps: 270 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 81 scenarios
+  basko_basic: search pick ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice']; 42 winning swaps from it, 9 beat the tie; basic build ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (grid mean +0.1556); vs suggested +0.3410 (beats it)
+
+=== Basic build (freia); first back ['Hunger', 'Clarity']; vim curve [(0, 0), (337, 1721), (600, 3574), (1500, 17100)]
+  curves from the tree (default, freia/human/human2014): ['camp:buff-ugger-w', 'pigs']; first back 337 s (fixed 326), Vim then 1721 (fixed 1693), at 10:00 3574 (fixed 3453); chosen: best at 8:00
+  pair values freia: 1261 pairs x 3 anchors x 3 steps = 11349 sims
+  stage 1: 15329393 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 196.4 s; best ['Fluidity', 'Ambition', 'Conquest', 'Faith', 'Assimilation', 'Corruption'] est +0.1659
+  stage 2: 190 builds judged in 0.7 s; best ['Fluidity', 'Ambition', 'Faith', 'Conquest', 'Equilibrium', 'Judgement'] -0.0303 (stage-1 rank 168); rank correlation all 0.148, top-N -0.091
+  study Glory: only 2 judged builds hold it; judging 12 more from stage 1
+  grid: 25 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 1 s
+  tie group: 11 builds within 0.04 of the best mean; pick ['Fluidity', 'Ambition', 'Faith', 'Strife', 'Equilibrium', 'Judgement']: a clearer identity ('auto-attack bruiser', 80% of its damage from one source) than 2 others (at most 78%); the highest mean (-0.006) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x0.5', 'duel off', 'gank x2', 'reach x0.5', 'reach x2'] of 9 variants
+  study Glory: best with ['Fluidity', 'Ambition', 'Faith', 'Conquest', 'Voracity', 'Glory'] vs without ['Fluidity', 'Ambition', 'Faith', 'Strife', 'Equilibrium', 'Judgement']; with wins 0%
+  under 'ratio': pick ['Fluidity', 'Ambition', 'Faith', 'Strife', 'Equilibrium', 'Judgement'] (same)
+  PICK ['Fluidity', 'Ambition', 'Faith', 'Strife', 'Equilibrium', 'Judgement'] mean -0.0065 worst -0.2656 top share 100%
+  LIVE ['Adamance', 'Ambition', 'Ruin', 'Betrayal', 'Finesse', 'Rebirth'] mean -0.1586 worst -0.4422 top share 0%
+  slot 4: Decay tops 100% of scenarios -> options ['Decay', 'Strife']
+  slot 5: Equilibrium tops 100% of scenarios -> options ['Equilibrium', 'Judgement']
+  slot 6: Judgement tops 100% of scenarios -> options ['Judgement', 'Conquest']
+  timings {'pairs': 1.8, 'stage1': 196.4, 'stage2': 0.7, 'grid': 2.5, 'playstyle': 0.6, 'other_haste_model': 1.0, 'total': 216.7}
+  swaps: 265 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 81 scenarios
+  climb round 1: slot 1 Fluidity -> Decay wins the grid by +0.0462 (> tie 0.04): taken
+  swaps: 265 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 81 scenarios
+  freia_basic: search pick ['Fluidity', 'Ambition', 'Faith', 'Strife', 'Equilibrium', 'Judgement']; 18 winning swaps from it, 2 beat the tie; basic build ['Decay', 'Ambition', 'Faith', 'Strife', 'Equilibrium', 'Judgement'] (grid mean +0.0397); vs suggested +0.1983 (beats it)
+
+=== Basic build (salous); first back []; vim curve [(0, 0), (324, 1688), (600, 3551), (1500, 17100)]
+  curves from the tree (default, salous/human/human2014): ['route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w', 'camp:fungus-w', 'camp:buff-ugger-w', 'pigs', 'back']; first back 324 s (fixed 398), Vim then 1688 (fixed 1878), at 10:00 3551 (fixed 3214); chosen: best at 8:00
+  pair values salous: 1264 pairs x 3 anchors x 3 steps = 11376 sims
+  stage 1: 15829142 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 106.9 s; best ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Impulse', 'Potency'] est +0.1839
+  stage 2 winner was outside stage 1's top 150: widening by 450
+  stage 2 winner was outside stage 1's top 600: widening by 299
+  stage 2: 939 builds judged in 1.7 s; best ['Judgement', 'Conquest', 'Fluidity', 'Ambition', 'Justice', 'Strife'] +0.0626 (stage-1 rank 72475); rank correlation all -0.032, top-N -0.033
+  grid: 25 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 1 s
+  tie group: 12 builds within 0.04 of the best mean; pick ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice']: a clearer identity ('auto-attack assassin', 70% of its damage from one source) than 4 others (at most 65%); the highest mean (+0.058) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel off'] of 9 variants
+  study Glory: best with ['Conquest', 'Fluidity', 'Judgement', 'Ambition', 'Influence', 'Glory'] vs without ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice']; with wins 0%
+  under 'ratio': pick ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice'] (same)
+  PICK ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice'] mean +0.0580 worst -0.2252 top share 100%
+  LIVE ['Vengeance', 'Passion', 'Betrayal', 'Ambition', 'Adamance', 'Preservation'] mean -0.1041 worst -0.3923 top share 0%
+  slot 4: Ambition tops 100% of scenarios -> options ['Ambition', 'Strife']
+  slot 5: Justice tops 100% of scenarios -> options ['Justice', 'Ambition']
+  slot 6: Justice tops 100% of scenarios -> options ['Justice', 'Strife']
+  timings {'pairs': 1.8, 'stage1': 106.9, 'stage2': 1.7, 'grid': 1.8, 'playstyle': 0.8, 'other_haste_model': 0.6, 'total': 140.9}
+  swaps: 270 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 81 scenarios
+  salous_basic: search pick ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice']; 11 winning swaps from it, 0 beat the tie; basic build ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice'] (grid mean +0.0580); vs suggested +0.1621 (beats it)
