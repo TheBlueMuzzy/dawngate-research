@@ -476,3 +476,55 @@ def test_last_round_is_from_the_final_build():
     bad = {"swaps": first, "climb": {"final": {"order": ["A", "X"]}, "steps": [{"from": ["A", "F"], "report": None}]}}
     with pytest.raises(ValueError):
         bb.last_round(bad)
+
+
+def _toy_seed_world(monkeypatch, combo_score):
+    """A toy world where the set PQRSTU scores combo_score together (no single swap reaches it)."""
+    worth = {n: 0.0 for n in "ABCDEFPQRSTU"}
+    goal = {"name": "t", "shaper": "basko", "required": [], "forbidden": [], "first": [], "pool": list(worth), "judge": {"duel": 1.0}}
+    monkeypatch.setattr(s2, "legal", lambda o, g: len(set(o)) == 6)
+    monkeypatch.setattr(s2, "goal_pool", lambda g: list(worth))
+    monkeypatch.setattr(s2, "scenarios_grid", lambda: [{"label": "m", "enemy": 1.0, "timing": 1.0, "w": 1.0, "mix": 0.4}])
+
+    def score(o):
+        return combo_score if set(o) == set("PQRSTU") else 0.0
+
+    def judge_builds(goal, setup, curves, orders, goal_key=None):
+        return [{"order": list(o), "score": score(o),
+                 "per_buy": [{"k": i + 1, "t": 600 + 60 * i, "level": 8 + i, "score": score(o)} for i in range(6)]} for o in orders]
+
+    def judge_grid(goal, setup, curves, orders, grid_scen, key):
+        return [{"order": list(o), "scores": [score(o)] * len(grid_scen)} for o in orders]
+    monkeypatch.setattr(s2, "judge_builds", judge_builds)
+    monkeypatch.setattr(sp, "judge_grid", judge_grid)
+    cl = bb.climb(goal, {}, {}, tuple("ABCDEF"), "k", suggested=list("ABCDEU"), log=lambda m: None)
+    cl.pop("first_round")
+    return goal, {"climb": cl, "curves": {}, "live": list("ABCDEU")}
+
+
+def test_seed_check_takes_a_seed_that_beats_the_climb(monkeypatch):
+    """g review: a known-good build the search ranked out (no single swap reaches it) replaces the climbed build."""
+    goal, res = _toy_seed_world(monkeypatch, 0.5)
+    rec = bb.seed_check(goal, {}, res, "k", [list("PQRSTU")], log=lambda m: None)
+    assert rec["tried"][0]["margin_vs_climbed"] == pytest.approx(0.5) and rec["tried"][0]["beats_tie"]
+    assert rec["taken"]["final"] == list("PQRSTU") and res["climb"]["from_seed"] == list("PQRSTU")
+    assert res["climb"]["final"]["mean"] == pytest.approx(0.5)
+    assert res["climb"]["final_vs_suggested"]["margin"] == pytest.approx(0.5)
+
+
+def test_seed_check_keeps_the_climb_inside_the_tie(monkeypatch):
+    goal, res = _toy_seed_world(monkeypatch, 0.03)               # better, but inside the 0.04 tie
+    before = res["climb"]["final"]["order"]
+    rec = bb.seed_check(goal, {}, res, "k", [list("PQRSTU")], log=lambda m: None)
+    assert rec["taken"] is None and not rec["tried"][0]["beats_tie"]
+    assert res["climb"]["final"]["order"] == before and "from_seed" not in res["climb"]
+    assert bb.seed_check(goal, {}, res, "k", [], log=lambda m: None) == {"tried": [], "taken": None}
+
+
+def test_the_stored_seeds_are_legal_builds():
+    goals = s2.load_goals()
+    seeds = bb.load_seeds()
+    assert set(seeds) == {f"{sh}_basic" for sh in bb.SHAPERS}
+    for k, ss in seeds.items():
+        for s in ss:
+            assert len(s) == 6 and s2.legal(tuple(s), goals[k]), (k, s)

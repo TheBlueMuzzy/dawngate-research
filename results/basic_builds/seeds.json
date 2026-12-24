@@ -1,0 +1,83 @@
+{
+ "note": "g review (2026-12-23): known-good builds the basic-build climb is checked against (tools/basic_builds.py seeds). These are step (g)'s final builds (commit 6c14933, made on the OLD Haste formula). After the climb from the search's pick, each seed plays the same grid; if one beats the climbed build by more than the tie, the climb runs from it too and the better final is the basic build. Not in the fight cache's hash (results/, not data/).",
+ "goals": {
+  "basko_basic": [
+   {
+    "order": [
+     "Conquest",
+     "Strife",
+     "Ambition",
+     "Judgement",
+     "Finesse",
+     "Justice"
+    ],
+    "from": "step (g) basic build, old Haste (6c14933)"
+   }
+  ],
+  "petrus_basic": [
+   {
+    "order": [
+     "Decay",
+     "Conquest",
+     "Fluidity",
+     "Faith",
+     "Order",
+     "Rampancy"
+    ],
+    "from": "step (g) basic build, old Haste (6c14933)"
+   }
+  ],
+  "salous_basic": [
+   {
+    "order": [
+     "Judgement",
+     "Conquest",
+     "Fluidity",
+     "Strife",
+     "Ambition",
+     "Justice"
+    ],
+    "from": "step (g) basic build, old Haste (6c14933)"
+   }
+  ],
+  "freia_basic": [
+   {
+    "order": [
+     "Decay",
+     "Ambition",
+     "Faith",
+     "Strife",
+     "Equilibrium",
+     "Judgement"
+    ],
+    "from": "step (g) basic build, old Haste (6c14933)"
+   }
+  ],
+  "desecrator_basic": [
+   {
+    "order": [
+     "Destruction",
+     "Decay",
+     "Faith",
+     "Order",
+     "Oppression",
+     "Conquest"
+    ],
+    "from": "step (g) basic build, old Haste (6c14933)"
+   }
+  ],
+  "viridian_basic": [
+   {
+    "order": [
+     "Conquest",
+     "Decay",
+     "Ambition",
+     "Equilibrium",
+     "Faith",
+     "Judgement"
+    ],
+    "from": "step (g) basic build, old Haste (6c14933)"
+   }
+  ]
+ }
+}

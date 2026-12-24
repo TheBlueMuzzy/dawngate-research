@@ -300,6 +300,55 @@ def sim_code_hash():
     return h.hexdigest()
 
 
+SEEDS_PATH = os.path.join(OUT_DIR, "seeds.json")
+
+
+def load_seeds(path=SEEDS_PATH):
+    """{goal: [build order, ...]}: known-good builds to check the climb's result against (g review)."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {k: [s["order"] for s in v] for k, v in json.load(f)["goals"].items()}
+
+
+def seed_check(goal, setup, res, key, seeds, log=print, tie=None):
+    """g review: the re-run on the engine Haste formula landed below step (g)'s
+    build for one shaper (the search's stage 1 is a soft ranking: it can rank
+    the best build out). So after the climb, each known-good seed plays the
+    same grid as the climbed build. A seed that beats it by more than the
+    tie gets its own climb, and the better final replaces res["climb"]
+    (the search pick's swaps, res["swaps"], stay as they were). Returns the
+    record: every seed's grid mean and margin, and which was taken."""
+    tie = s2.TIE if tie is None else tie
+    seeds = [tuple(s) for s in seeds if s2.legal(tuple(s), goal)]
+    cur = tuple(res["climb"]["final"]["order"])
+    seeds = [s for s in seeds if s != cur]
+    rec = {"tried": [], "taken": None}
+    if not seeds:
+        return rec
+    grid_scen = the_grid()
+    g = {tuple(r["order"]): r["scores"] for r in sp.judge_grid(goal, setup, res["curves"], [cur] + seeds, grid_scen, key)}
+    w = s2.scen_weights(grid_scen)
+    base = float(np.dot(g[cur], w))
+    for s in seeds:
+        m = float(np.dot(g[s], w)) - base
+        rec["tried"].append({"order": list(s), "mean": round(base + m, 4), "margin_vs_climbed": round(m, 4),
+                             "beats_tie": m > tie})
+        log(f"  seed {list(s)}: grid {base + m:+.4f} vs the climbed build {base:+.4f} ({m:+.4f})")
+    best = max(rec["tried"], key=lambda x: x["margin_vs_climbed"])
+    if not best["beats_tie"]:
+        return rec
+    cl2 = climb(goal, setup, res["curves"], tuple(best["order"]), key, suggested=res.get("live"), log=log)
+    cl2.pop("first_round")
+    if cl2["final"]["mean"] > res["climb"]["final"]["mean"]:
+        rec["taken"] = {"seed": best["order"], "final": cl2["final"]["order"], "mean": cl2["final"]["mean"],
+                        "replaced": {"order": res["climb"]["final"]["order"], "mean": res["climb"]["final"]["mean"]}}
+        cl2["from_seed"] = best["order"]
+        res["climb"] = cl2
+        log(f"  seed taken: climb from {best['order']} -> {cl2['final']['order']} ({cl2['final']['mean']:+.4f})")
+    return rec
+
+
 def run_basic(key, goals=None, vv=None, log=sp.log):
     goals = goals or s2.load_goals()
     goal = goals[key]
@@ -320,6 +369,7 @@ def run_basic(key, goals=None, vv=None, log=sp.log):
             cl = climb(goal, setup, res["curves"], res["pick"]["order"], key, suggested=res.get("live"), log=log)
             res["swaps"] = cl.pop("first_round")       # every swap tried from the search's pick
             res["climb"] = cl                           # the swaps taken, the final build, final vs suggested
+            res["seeds"] = seed_check(goal, setup, res, key, load_seeds().get(key, []), log=log)
     finally:
         KNOBS.update(old)
         s2.pmap = parallel.pmap
@@ -386,7 +436,8 @@ BASIC_SCHEMA = [
     "  grid_mean / grid_worst (score over the 81-state grid; 0 = even with plain stats), swaps_taken [{slot, old, new, ...}],",
     "  vs_suggested {margin, verdict, tie, by.<grid group>}, search_pick, search_pick_vs_suggested,",
     "  winning_swaps_from_search_pick [{slot, t, level, old, new, margin (whole game), at_buy (at that buy), beats_tie}],",
-    "  winning_swaps_from_basic_build [the same, from the FINAL build: the climb's last round, g review 7]}.",
+    "  winning_swaps_from_basic_build [the same, from the FINAL build: the climb's last round, g review 7],",
+    "  seed_check {tried [{order, mean, margin_vs_climbed, beats_tie}], taken} (g review: step g's builds checked on the same grid)}.",
     "Read it with tools/coach_lookup.py (basic_build, next_buy, swaps_at)."]
 
 
@@ -417,13 +468,15 @@ def write_report(allres=None):
         cl = r["climb"]
         fin, fvs = cl["final"], cl.get("final_vs_suggested") or {}
         taken = "; ".join(f"{t['slot']}: {t['old']} -> {t['new']}" for t in fin["swaps_taken"]) or "none"
+        if cl.get("from_seed"):
+            taken = "climbed from step (g)'s build (seed): " + taken
         L.append(f"| {r['shaper'].capitalize()} | {build_text(fin['order'], fin['per_buy'])} | {fin['mean']:+.3f} | {taken} | "
                  f"{fvs.get('margin', float('nan')):+.3f} ({fvs.get('verdict', '-')}) | {', '.join(r['pick']['order'])} |")
         summary[key] = {"shaper": r["shaper"], "basic_build": fin["order"], "buy_times": [b["t"] for b in fin["per_buy"]],
                         "levels": [b["level"] for b in fin["per_buy"]], "grid_mean": fin["mean"], "grid_worst": fin["worst"],
                         "swaps_taken": fin["swaps_taken"], "vs_suggested": fvs, "search_pick": r["pick"]["order"],
                         "search_pick_vs_suggested": r["vs_suggested"], "winning_swaps_from_search_pick": r["swaps"]["wins"],
-                        "winning_swaps_from_basic_build": last_round(r)["wins"]}
+                        "winning_swaps_from_basic_build": last_round(r)["wins"], "seed_check": r.get("seeds")}
     L.append("")
     for key, r in allres.items():
         vs, cl = r["vs_suggested"], r["climb"]
@@ -443,6 +496,14 @@ def write_report(allres=None):
                 L.append(f"  - where the suggested build is ahead: {', '.join(lose)}")
         L.append(f"- Search pick: {', '.join(r['pick']['order'])} (grid mean {r['pick']['mean']:+.3f}, top share {r['pick']['top_share']:.0%}; "
                  f"vs suggested {vs['margin']:+.3f}, {vs['verdict']}). Identity: {r['pick'].get('identity')}.")
+        for sd in (r.get("seeds") or {}).get("tried", []):
+            L.append(f"- Seed check (g review): {', '.join(sd['order'])} plays the grid at {sd['mean']:+.3f}, "
+                     f"{sd['margin_vs_climbed']:+.3f} vs the build climbed from the search pick"
+                     + (" -> **beats the tie: the climb ran from it**" if sd["beats_tie"] else " (inside the tie or behind: not used)"))
+        if cl.get("from_seed"):
+            tk = r["seeds"]["taken"]
+            L.append(f"  - taken: the climb from it ends at {', '.join(tk['final'])} ({tk['mean']:+.3f}); it replaces "
+                     f"{', '.join(tk['replaced']['order'])} ({tk['replaced']['mean']:+.3f})")
         L.append(f"- Stage 1 -> 2: the stage-2 winner's stage-1 rank {r['check']['stage2_winner_stage1_rank']} of {r['stage1_count']:,}; "
                  f"rank correlation {r['check']['spearman_all_judged']} (all judged), {r['check']['spearman_top_n']} (top N).")
         for st in cl["steps"]:
