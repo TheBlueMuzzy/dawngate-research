@@ -385,8 +385,21 @@ BASIC_SCHEMA = [
     "goals.<goal> = {shaper, basic_build [6 items in buy order], buy_times [s, on his tree curve], levels [his level at each buy],",
     "  grid_mean / grid_worst (score over the 81-state grid; 0 = even with plain stats), swaps_taken [{slot, old, new, ...}],",
     "  vs_suggested {margin, verdict, tie, by.<grid group>}, search_pick, search_pick_vs_suggested,",
-    "  winning_swaps_from_search_pick [{slot, t, level, old, new, margin (whole game), at_buy (at that buy), beats_tie}]}.",
+    "  winning_swaps_from_search_pick [{slot, t, level, old, new, margin (whole game), at_buy (at that buy), beats_tie}],",
+    "  winning_swaps_from_basic_build [the same, from the FINAL build: the climb's last round, g review 7]}.",
     "Read it with tools/coach_lookup.py (basic_build, next_buy, swaps_at)."]
+
+
+def last_round(res):
+    """The climb's last swap round: the swaps tried from the FINAL build
+    (the first round's report when no swap was taken). g review 7: the coach
+    reads these, so its swaps are for items that are in the basic build."""
+    cl = res["climb"]
+    st = cl["steps"][-1]
+    rep = st["report"] if st.get("report") is not None else res["swaps"]
+    if st["from"] != cl["final"]["order"]:
+        raise ValueError(f"the climb's last round is from {st['from']}, not the final build {cl['final']['order']}")
+    return rep
 
 
 def write_report(allres=None):
@@ -409,7 +422,8 @@ def write_report(allres=None):
         summary[key] = {"shaper": r["shaper"], "basic_build": fin["order"], "buy_times": [b["t"] for b in fin["per_buy"]],
                         "levels": [b["level"] for b in fin["per_buy"]], "grid_mean": fin["mean"], "grid_worst": fin["worst"],
                         "swaps_taken": fin["swaps_taken"], "vs_suggested": fvs, "search_pick": r["pick"]["order"],
-                        "search_pick_vs_suggested": r["vs_suggested"], "winning_swaps_from_search_pick": r["swaps"]["wins"]}
+                        "search_pick_vs_suggested": r["vs_suggested"], "winning_swaps_from_search_pick": r["swaps"]["wins"],
+                        "winning_swaps_from_basic_build": last_round(r)["wins"]}
     L.append("")
     for key, r in allres.items():
         vs, cl = r["vs_suggested"], r["climb"]

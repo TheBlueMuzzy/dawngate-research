@@ -340,7 +340,8 @@ def test_group_values_relative_to_all_kits():
     prof = {"A": {"groups": ["magic"]}, "B": {"groups": ["physical", "burst"]}, "C": {"groups": ["magic"]}}
     g = ct.group_values(vs, prof, ["X"])["X"]
     assert g["all"] == 200.0 and g["n_kits"] == 2
-    assert g["groups"]["magic"] == {"vs_all": -100.0, "n": 1} and g["groups"]["physical"]["vs_all"] == 100.0
+    assert g["groups"]["magic"] == {"vs_all": -100.0, "n": 1, "n_extrapolated": 0, "extrapolated": False}
+    assert g["groups"]["physical"]["vs_all"] == 100.0
     assert g["groups"]["sustained"] is None
 
 
@@ -374,3 +375,104 @@ def test_worth_rows_keep_each_moment():
     g = ct.worth_rows(vv, {"a": {"judge": {"duel": 1.0}}})[0]["goals"]["a"]
     assert g["by_anchor"] == [pytest.approx(0.5), pytest.approx(1.5)]   # passive worth 0 at 9:00, 3000 at 25:00
     assert g["efficiency"] == pytest.approx(1.0)
+
+
+# ------------------------------------------------------------ g review 5: the breaks the tests missed
+def test_mix_reads_physical_is_the_least_magic_mix(monkeypatch):
+    """Missed break 1: physical-heavy and magic-heavy swapped would invert the coach's columns."""
+    mixes = [{"magic": 0.5, "w": 1}, {"magic": 0.2, "w": 1}, {"magic": 0.8, "w": 1}]
+    monkeypatch.setattr(s2, "load_damage_mix", lambda *a, **k: mixes)
+    monkeypatch.setattr(s2, "centre_mix", lambda *a, **k: 0.5)
+    r = bb.mix_reads()
+    assert r == {"physical_heavy": 0.2, "centre": 0.5, "magic_heavy": 0.8}
+    monkeypatch.undo()
+    real = bb.mix_reads()                                   # the real damage-mix file
+    assert real["physical_heavy"] < real["centre"] < real["magic_heavy"]
+
+
+def test_ladder_reader_reads_the_duel_judge_only():
+    """Missed break 2: the reader on another judge (gank) must not pass as the duel."""
+    lad = [0, 1000, 2000, 4000]
+    f = ct.ladder_reader(lad, [0.1, 0.2, 0.3, 0.5])
+    assert f(0.25) == pytest.approx(1500.0) and f(0.4) == pytest.approx(3000.0)
+    to_vim, _ = s2.converter(lad, {0: {k: ([0.1, 0.2, 0.3, 0.5] if k == "duel" else [0.0] * 4) for k in s2.JUDGES}})
+    assert to_vim(0, "gank", 0.25) is None                  # any other judge reads nothing
+
+
+def test_scenario_wins_uses_the_scenario_weights():
+    """Missed break 3: the 'wins where' shares must weigh each scenario by its w."""
+    scen = [{"label": "phys", "enemy": 1.0, "timing": 1.0, "w": 3.0}, {"label": "phys", "enemy": 1.0, "timing": 1.0, "w": 1.0}]
+    r = bb.scenario_wins([0.0, 0.0], [0.10, 0.0], scen, tie=0.04)
+    assert r["win_share"] == pytest.approx(0.75)            # equal weights would say 0.5
+    assert r["by"]["mix=phys"]["win_share"] == pytest.approx(0.75)
+    assert r["by"]["mix=phys"]["mean_margin"] == pytest.approx(0.075)
+    assert r["mean_margin"] == pytest.approx(0.075)
+
+
+# ------------------------------------------------------------ g review 2: items that grow after you buy them
+def test_worth_rows_see_items_that_grow_after_you_buy_them():
+    """Bought at 9:00 and read at 25:00 ("with" key "2/0") vs bought at 25:00 ("2/2"): a stacking
+    passive (Strife) is worth ~0 bought late and a lot bought early. efficiency reads only i = j."""
+    blank = {"gank": 0.0, "kill": None, "clear_hp": 0.0, "reach": 0.0}
+    w = lambda x: dict(blank, duel=x)  # noqa: E731
+    vv = {"anchors": [{"t": 540}, {"t": 900}, {"t": 1500}],
+          "items": {"S": {"price": 3000, "stat_price": 1500, "passive_price": 1500,
+                          "with": {"0/0": w(1500.0), "1/0": w(2500.0), "1/1": w(1500.0),
+                                   "2/0": w(4500.0), "2/1": w(3500.0), "2/2": w(1500.0)},
+                          "stats_only": {"0": w(1500.0), "1": w(1500.0), "2": w(1500.0)}}}}
+    g = ct.worth_rows(vv, {"a": {"judge": {"duel": 1.0}}})[0]["goals"]["a"]
+    assert g["efficiency"] == pytest.approx(0.5)            # every moment read as bought then: passive 0
+    assert g["by_bought"][0] == [pytest.approx(0.5), pytest.approx(0.833, abs=1e-3), pytest.approx(1.5)]
+    assert g["by_bought"][1][0] is None and g["by_bought"][2][:2] == [None, None]
+    assert g["to_end"] == [pytest.approx(1.5), pytest.approx(1.167, abs=1e-3), pytest.approx(0.5)]
+    assert g["grown_passive"] == pytest.approx(3000.0)
+
+
+def test_stored_coach_worth_has_the_grown_reads():
+    T = json.load(open(os.path.join(ct.RESULTS, "coach_worth.json"), encoding="utf-8"))
+    for sh, d in T["shapers"].items():
+        g = d["items"]["Strife"]["goals"][f"{sh}_basic"]
+        assert len(g["to_end"]) == len(d["anchors"]) and g["to_end"][-1] == pytest.approx(g["by_anchor"][-1])
+        assert g["to_end"][0] > g["by_anchor"][0]           # Strife grows: bought at 9:00 it pays more by 25:00
+
+
+# ------------------------------------------------------------ g review 3: threat cells outside the ladder are flagged
+def test_cell_flag_marks_what_isnt_measured():
+    lad = [0.2, 0.4, 0.6, 0.9]
+    assert ct.cell_flag(0.5, lad) is None
+    assert ct.cell_flag(0.95, lad) == "above_ladder" and ct.cell_flag(0.1, lad) == "below_ladder"
+    assert ct.cell_flag(1.0, lad) == "saturated"
+
+
+def test_group_values_carry_the_extrapolated_flags():
+    vs = {"A": {"items": {"X": 100.0}, "extrapolated": {"X": "above_ladder"}}, "B": {"items": {"X": 300.0}, "extrapolated": {}}}
+    prof = {"A": {"groups": ["magic"]}, "B": {"groups": ["physical"]}}
+    g = ct.group_values(vs, prof, ["X"])["X"]
+    assert g["extrapolated"] and g["extrapolated_kits"] == ["A"]
+    assert g["groups"]["magic"]["extrapolated"] and g["groups"]["magic"]["n_extrapolated"] == 1
+    assert not g["groups"]["physical"]["extrapolated"]
+
+
+def test_stored_threat_table_is_measured_on_the_stronger_enemy():
+    T = json.load(open(os.path.join(ct.RESULTS, "coach_threat.json"), encoding="utf-8"))
+    assert T["enemy_extra_vim"] == ct.THREAT_ENEMY_EXTRA_VIM and T["ladder_vim"] == ct.THREAT_LADDER
+    for d in T["shapers"].values():
+        for k in d["vs_kits"].values():
+            assert len(k["ladder"]) == len(ct.THREAT_LADDER)
+            assert set(k["extrapolated"]) <= set(k["items"])
+            for n, f in k["extrapolated"].items():
+                assert f == ct.cell_flag(k["margins"][n], k["ladder"])
+
+
+# ------------------------------------------------------------ g review 7: the coach's swaps come from the final build
+def test_last_round_is_from_the_final_build():
+    first = {"wins": [{"slot": 2, "old": "F", "new": "S"}]}
+    later = {"wins": [{"slot": 6, "old": "J", "new": "O"}]}
+    taken = {"swaps": first, "climb": {"final": {"order": ["A", "S"]},
+                                       "steps": [{"from": ["A", "F"], "report": None}, {"from": ["A", "S"], "report": later}]}}
+    assert bb.last_round(taken) is later
+    none = {"swaps": first, "climb": {"final": {"order": ["A", "F"]}, "steps": [{"from": ["A", "F"], "report": None}]}}
+    assert bb.last_round(none) is first                     # no swap taken: the first round IS from the final build
+    bad = {"swaps": first, "climb": {"final": {"order": ["A", "X"]}, "steps": [{"from": ["A", "F"], "report": None}]}}
+    with pytest.raises(ValueError):
+        bb.last_round(bad)

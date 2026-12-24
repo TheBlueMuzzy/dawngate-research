@@ -6,388 +6,389 @@ Made by `tools/coach_tables.py` from results/vim_values_g.json (worth on today's
 - One column per goal: each goal weighs the judges its own way (duel / gank / kill / clear Health / reach), so the same item can be a bargain in one goal and overpriced in another.
 - **Passive by judge** = vim of the passive alone (item minus its stats), mean of 9:00 / 15:00 / 25:00. No clear-speed judge (Muzzy: clear speed only matters for the first back).
 - `pool` = in his basic-build pool (data/item_pools.json).
+- **Worth at 25:00: bought then / bought at 9:00** (g review): the goal columns read each moment's item as bought at that moment, so an item that grows after you buy it (kill stacks: Strife, Decay, Prosperity) looks poor there. This column reads it at the last moment (25:00 on his curve) twice: bought at 25:00, and bought at the first moment (9:00). A bigger second number = it grows.
 
 ## Basko
 
-| Item | Price | Stats % | Basic build (basko_basic) | Passive: duel / gank / kill / reach | pool |
-|---|---|---|---|---|---|
-| Conquest | 2700 | 72% | 1.32 over | 1441 / 2196 / 4548 / 0 | yes |
-| Destruction | 3000 | 60% | 1.25 over | 1090 / 3316 / 4030 / 0 | yes |
-| Resonance | 3300 | 86% | 1.13 over | 505 / 1485 / 1349 / 0 | - |
-| Divinity | 3300 | 86% | 1.09 on | 304 / 1398 / 66 / 0 | yes |
-| Preservation | 2700 | 61% | 1.09 on | 1296 / 1607 / 1684 / 0 | yes |
-| Dominance | 3600 | 83% | 1.07 on | 315 / 1629 / 1496 / 0 | yes |
-| Judgement | 2700 | 85% | 1.03 on | 292 / 778 / 1700 / 0 | yes |
-| Ambition | 2700 | 86% | 1.02 on | 671 / 275 / 384 / 0 | yes |
-| Hostility | 3000 | 64% | 1.00 on | 966 / 1491 / 2281 / 0 | yes |
-| Supremacy | 2700 | 100% | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Pain | 2400 | 100% | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Justice | 3300 | 76% | 0.99 on | 811 / 951 / 1317 / 0 | yes |
-| Fluidity | 2100 | 100% | 0.96 on | -165 / 0 / -234 / 0 | yes |
-| Finesse | 3000 | 60% | 0.94 on | 1711 / 582 / 3579 / 0 | yes |
-| Potency | 3000 | 80% | 0.94 on | 355 / 588 / 414 / 0 | yes |
-| Wisdom | 3000 | 60% | 0.90 on | 582 / 1461 / 2547 / 0 | yes |
-| Chaos | 2700 | 78% | 0.88 under | 182 / 452 / 1158 / 0 | - |
-| Ruin | 3000 | 60% | 0.88 under | 1348 / 537 / 2097 / 0 | yes |
-| Betrayal | 3300 | 56% | 0.87 under | 1491 / 811 / 1977 / 0 | yes |
-| Decay | 2700 | 63% | 0.85 under | 1185 / 186 / 1479 / 0 | yes |
-| Corruption | 2100 | 86% | 0.85 under | -24 / 0 / 79 / 0 | yes |
-| Zeal | 2700 | 59% | 0.85 under | 1179 / 394 / 1472 / 0 | yes |
-| Vibrance | 2700 | 87% | 0.85 under | -182 / 16 / -1127 / 0 | yes |
-| Equilibrium | 2700 | 78% | 0.85 under | 416 / 0 / -1079 / 0 | yes |
-| Creation | 2400 | 85% | 0.83 under | -191 / 105 / -1079 / 0 | yes |
-| Passion | 3000 | 75% | 0.83 under | 447 / 100 / 0 / 0 | yes |
-| Rebirth | 3300 | 70% | 0.81 under | 874 / 0 / -1114 / 0 | yes |
-| Voracity | 3000 | 65% | 0.81 under | 979 / 81 / 1322 / 0 | yes |
-| Assimilation | 3000 | 78% | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Pursuit | 2700 | 78% | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Adamance | 3000 | 65% | 0.76 under | 572 / 148 / 272 / 0 | yes |
-| Valor | 3000 | 43% | 0.75 under | 2050 / 72 / 1081 / 0 | yes |
-| Vengeance | 3000 | 62% | 0.74 under | 530 / 327 / 1012 / 0 | yes |
-| Glory | 2700 | 52% | 0.74 under | 766 / 572 / 1342 / 0 | yes |
-| Rampancy | 2400 | 46% | 0.73 under | 1054 / 397 / 1586 / 0 | yes |
-| Order | 2100 | 64% | 0.72 under | 267 / 110 / -943 / 0 | yes |
-| Subjugation | 3000 | 64% | 0.71 under | 456 / 34 / -1127 / 0 | yes |
-| Rage | 2400 | 50% | 0.70 under | 1102 / 0 / 2632 / 0 | yes |
-| Influence | 2700 | 75% | 0.70 under | -286 / 0 / -1114 / 0 | yes |
-| Momentum | 2700 | 65% | 0.65 under | 0 / 0 / 0 / 0 | yes |
-| Fate | 3000 | 63% | 0.64 under | 59 / 0 / -235 / 0 | yes |
-| Defiance | 3000 | 60% | 0.63 under | 219 / 0 / 1482 / 0 | yes |
-| Empathy | 3000 | 65% | 0.61 under | -282 / 0 / -795 / 0 | - |
-| Oppression | 2700 | 56% | 0.61 under | 256 / 52 / 48 / 0 | - |
-| Impulse | 2400 | 62% | 0.60 under | -143 / 0 / -897 / 0 | yes |
-| Grace | 2400 | 60% | 0.60 under | -26 / 0 / -523 / 0 | yes |
-| Strife | 2400 | 58% | 0.58 under | 2 / 0 / 0 / 0 | yes |
-| Stability | 2400 | 62% | 0.56 under | -328 / 0 / -1096 / 0 | yes |
-| Pestilence | 3000 | 62% | 0.54 under | -493 / 0 / -1032 / 0 | - |
-| Hope | 3000 | 43% | 0.54 under | 714 / 0 / -943 / 0 | yes |
-| Faith | 2700 | 43% | 0.54 under | 318 / 366 / -943 / 0 | yes |
-| Inevitability | 3000 | 63% | 0.53 under | -668 / 0 / -767 / 0 | yes |
-| Furor | 3000 | 38% | 0.45 under | 360 / 99 / 430 / 0 | yes |
-| Retribution | 2400 | 50% | 0.43 under | -387 / 0 / -1081 / 0 | yes |
-| Insight | 3300 | 32% | 0.42 under | 637 / 87 / 700 / 0 | - |
-| Harmony | 2700 | 46% | 0.41 under | -308 / 0 / -1096 / 0 | - |
-| Duress | 2700 | 39% | 0.39 under | 19 / 0 / -498 / 0 | - |
-| Prosperity | 3300 | 41% | 0.38 under | -202 / 0 / -943 / 0 | yes |
-| Devotion | 2400 | 34% | 0.28 under | -338 / 0 / -943 / 0 | yes |
+| Item | Price | Stats % | Basic build (basko_basic) | Basic build: worth at 25:00, bought then / bought at 9:00 | Passive: duel / gank / kill / reach | pool |
+|---|---|---|---|---|---|---|
+| Conquest | 2700 | 72% | 1.22 over | 0.94 / 0.94 | 1216 / 1806 / 3318 / 0 | yes |
+| Destruction | 3000 | 60% | 1.21 over | 1.50 / 1.50 | 1380 / 2732 / 3171 / 0 | yes |
+| Divinity | 3300 | 86% | 1.12 over | 1.47 / 1.47 | 358 / 1542 / 243 / 0 | yes |
+| Preservation | 2700 | 61% | 1.08 on | 0.77 / 0.77 | 1009 / 1853 / 2041 / 0 | yes |
+| Judgement | 2700 | 85% | 1.08 on | 1.11 / 1.11 | 641 / 746 / 711 / 0 | yes |
+| Dominance | 3600 | 83% | 1.03 on | 1.33 / 1.33 | 329 / 1294 / 1318 / 0 | yes |
+| Supremacy | 2700 | 100% | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Pain | 2400 | 100% | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Fluidity | 2100 | 100% | 0.99 on | 0.96 / 0.96 | -59 / 0 / -925 / 0 | yes |
+| Justice | 3300 | 76% | 0.98 on | 1.07 / 1.07 | 793 / 850 / 1714 / 0 | yes |
+| Hostility | 3000 | 64% | 0.94 on | 0.85 / 0.85 | 1001 / 1024 / 1500 / 0 | yes |
+| Resonance | 3300 | 86% | 0.94 on | 0.89 / 0.89 | 418 / 132 / 389 / 0 | - |
+| Ambition | 2700 | 86% | 0.94 on | 0.88 / 0.88 | 449 / 15 / 402 / 0 | yes |
+| Finesse | 3000 | 60% | 0.90 under | 0.94 / 0.94 | 1620 / 382 / 2485 / 0 | yes |
+| Potency | 3000 | 80% | 0.89 under | 0.80 / 0.80 | 428 / 176 / 203 / 0 | yes |
+| Wisdom | 3000 | 60% | 0.88 under | 0.88 / 0.88 | 827 / 1051 / 1762 / 0 | yes |
+| Equilibrium | 2700 | 78% | 0.86 under | 0.92 / 0.92 | 525 / 0 / -388 / 0 | yes |
+| Vengeance | 3000 | 62% | 0.86 under | 0.70 / 0.70 | 686 / 963 / 1591 / 0 | yes |
+| Vibrance | 2700 | 87% | 0.85 under | 0.80 / 0.80 | -140 / 16 / -373 / 0 | yes |
+| Creation | 2400 | 85% | 0.84 under | 0.82 / 0.82 | -150 / 116 / -388 / 0 | yes |
+| Passion | 3000 | 75% | 0.84 under | 0.84 / 0.84 | 493 / 100 / 0 / 0 | yes |
+| Adamance | 3000 | 65% | 0.83 under | 0.75 / 0.75 | 510 / 726 / 887 / 0 | yes |
+| Glory | 2700 | 52% | 0.83 under | 0.57 / 0.57 | 850 / 1043 / 1440 / 0 | yes |
+| Ruin | 3000 | 60% | 0.83 under | 0.78 / 0.78 | 1183 / 367 / 1567 / 0 | yes |
+| Rebirth | 3300 | 70% | 0.82 under | 0.85 / 0.85 | 936 / 0 / -375 / 0 | yes |
+| Chaos | 2700 | 78% | 0.82 under | 0.73 / 0.73 | -51 / 310 / 825 / 0 | - |
+| Corruption | 2100 | 86% | 0.80 under | 0.74 / 0.74 | -259 / 0 / -795 / 0 | yes |
+| Betrayal | 3300 | 56% | 0.80 under | 0.70 / 0.70 | 1254 / 524 / 2378 / 0 | yes |
+| Decay | 2700 | 63% | 0.79 under | 0.69 / 0.89 | 788 / 174 / 1239 / 0 | yes |
+| Voracity | 3000 | 65% | 0.79 under | 0.80 / 0.80 | 834 / 77 / 890 / 0 | yes |
+| Assimilation | 3000 | 78% | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Pursuit | 2700 | 78% | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Rampancy | 2400 | 46% | 0.75 under | 0.64 / 0.64 | 1028 / 533 / 1351 / 0 | yes |
+| Valor | 3000 | 43% | 0.74 under | 0.70 / 0.70 | 2020 / 78 / 1770 / 0 | yes |
+| Defiance | 3000 | 60% | 0.73 under | 0.68 / 0.68 | 906 / 0 / 2424 / 0 | yes |
+| Order | 2100 | 64% | 0.72 under | 0.70 / 0.70 | 260 / 120 / -440 / 0 | yes |
+| Zeal | 2700 | 59% | 0.72 under | 0.91 / 0.91 | 852 / -78 / 2766 / 0 | yes |
+| Influence | 2700 | 75% | 0.72 under | 0.70 / 0.70 | -184 / 0 / -375 / 0 | yes |
+| Subjugation | 3000 | 64% | 0.69 under | 0.69 / 0.69 | 322 / 35 / -205 / 0 | yes |
+| Rage | 2400 | 50% | 0.69 under | 0.84 / 0.84 | 1000 / 0 / 1703 / 0 | yes |
+| Momentum | 2700 | 65% | 0.65 under | 0.65 / 0.65 | 0 / 0 / 0 / 0 | yes |
+| Fate | 3000 | 63% | 0.64 under | 0.65 / 0.65 | 61 / 0 / -206 / 0 | yes |
+| Empathy | 3000 | 65% | 0.62 under | 0.59 / 0.59 | -174 / 0 / -524 / 0 | - |
+| Oppression | 2700 | 56% | 0.62 under | 0.63 / 0.63 | 346 / 64 / 0 / 0 | - |
+| Impulse | 2400 | 62% | 0.61 under | 0.59 / 0.59 | -78 / 0 / -833 / 0 | yes |
+| Grace | 2400 | 60% | 0.61 under | 0.60 / 0.60 | 9 / 0 / -209 / 0 | yes |
+| Strife | 2400 | 58% | 0.58 under | 0.58 / 0.85 | 1 / 0 / 0 / 0 | yes |
+| Stability | 2400 | 62% | 0.57 under | 0.51 / 0.51 | -317 / 0 / -293 / 0 | yes |
+| Faith | 2700 | 43% | 0.55 under | 0.44 / 0.44 | 355 / 394 / -337 / 0 | yes |
+| Inevitability | 3000 | 63% | 0.54 under | 0.44 / 0.44 | -638 / 0 / -901 / 0 | yes |
+| Pestilence | 3000 | 62% | 0.51 under | 0.44 / 0.44 | -696 / 0 / -962 / 0 | - |
+| Hope | 3000 | 43% | 0.50 under | 0.55 / 0.55 | 472 / 0 / -337 / 0 | yes |
+| Retribution | 2400 | 50% | 0.46 under | 0.44 / 0.44 | -192 / 0 / -663 / 0 | yes |
+| Furor | 3000 | 38% | 0.44 under | 0.41 / 0.41 | 215 / 197 / 203 / 0 | yes |
+| Insight | 3300 | 32% | 0.42 under | 0.39 / 0.39 | 508 / 217 / 919 / 0 | - |
+| Harmony | 2700 | 46% | 0.41 under | 0.36 / 0.36 | -341 / 0 / -293 / 0 | - |
+| Duress | 2700 | 39% | 0.39 under | 0.39 / 0.39 | 23 / 0 / -391 / 0 | - |
+| Prosperity | 3300 | 41% | 0.38 under | 0.35 / 0.50 | -220 / 0 / -337 / 0 | yes |
+| Devotion | 2400 | 34% | 0.29 under | 0.25 / 0.25 | -261 / 0 / -440 / 0 | yes |
 
 ## Petrus
 
-| Item | Price | Stats % | Armor Bruiser (petrus_armor) | Scaling (petrus_scaling) | Burst (petrus_burst) | Basic build (petrus_basic) | Passive: duel / gank / kill / reach | pool |
-|---|---|---|---|---|---|---|---|---|
-| Conquest | 2700 | 72% | 1.19 over | 1.19 over | 1.38 over | 1.19 over | 844 / 1990 / 2318 / 0 | yes |
-| Judgement | 2700 | 85% | 1.11 over | 1.11 over | 1.21 over | 1.11 over | 1461 / 101 / 1514 / 0 | yes |
-| Destruction | 3000 | 60% | 1.06 on | 1.06 on | 1.53 over | 1.06 on | 2198 / 943 / 4569 / 0 | yes |
-| Supremacy | 2700 | 100% | 1.00 on | 1.00 on | 1.00 on | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Pain | 2400 | 100% | 1.00 on | 1.00 on | 1.00 on | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Fluidity | 2100 | 100% | 1.00 on | 1.00 on | 1.00 on | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Divinity | 3300 | 86% | 0.97 on | 0.97 on | 1.24 over | 0.97 on | 673 / 121 / 2232 / 0 | yes |
-| Ambition | 2700 | 86% | 0.97 on | 0.97 on | 0.89 under | 0.97 on | 622 / 26 / 8 / 0 | yes |
-| Chaos | 2700 | 78% | 0.95 on | 0.95 on | 1.16 over | 0.95 on | 282 / 748 / 1618 / 0 | - |
-| Equilibrium | 2700 | 78% | 0.94 on | 0.94 on | 0.82 under | 0.94 on | 1013 / 0 / 0 / 0 | yes |
-| Creation | 2400 | 85% | 0.94 on | 0.94 on | 0.89 under | 0.94 on | 245 / 246 / 0 / 0 | yes |
-| Potency | 3000 | 80% | 0.94 on | 0.94 on | 1.00 on | 0.94 on | 755 / 173 / 921 / 0 | yes |
-| Passion | 3000 | 75% | 0.94 on | 0.94 on | 0.82 under | 0.94 on | 798 / 465 / 0 / 0 | yes |
-| Vibrance | 2700 | 87% | 0.93 on | 0.93 on | 0.89 under | 0.93 on | 267 / 40 / 0 / 0 | yes |
-| Rebirth | 3300 | 70% | 0.92 on | 0.92 on | 0.76 under | 0.92 on | 1680 / 0 / 0 / 0 | yes |
-| Rampancy | 2400 | 46% | 0.92 on | 0.92 on | 1.14 over | 0.92 on | 950 / 1536 / 2244 / 0 | yes |
-| Resonance | 3300 | 86% | 0.91 on | 0.91 on | 0.93 on | 0.91 on | 246 / 122 / 343 / 0 | - |
-| Decay | 2700 | 63% | 0.91 on | 0.91 on | 0.98 on | 0.91 on | 1539 / 175 / 1414 / 0 | yes |
-| Dominance | 3600 | 83% | 0.90 on | 0.90 on | 1.11 over | 0.90 on | 377 / 183 / 1839 / 0 | yes |
-| Vengeance | 3000 | 62% | 0.90 on | 0.90 on | 1.06 on | 0.90 on | 733 / 1181 / 1909 / 0 | - |
-| Ruin | 3000 | 60% | 0.90 under | 0.90 under | 0.99 on | 0.90 under | 1134 / 884 / 1618 / 0 | - |
-| Hostility | 3000 | 64% | 0.89 under | 0.89 under | 1.19 over | 0.89 under | 1370 / 347 / 2779 / 0 | yes |
-| Order | 2100 | 64% | 0.88 under | 0.88 under | 0.73 under | 0.88 under | 735 / 359 / 0 / 0 | yes |
-| Preservation | 2700 | 61% | 0.87 under | 0.87 under | 1.18 over | 0.87 under | 789 / 800 / 2491 / 0 | yes |
-| Justice | 3300 | 76% | 0.87 under | 0.87 under | 1.01 on | 0.87 under | 664 / 180 / 1410 / 0 | yes |
-| Corruption | 2100 | 86% | 0.86 under | 0.86 under | 0.86 under | 0.86 under | 0 / 0 / 0 / 0 | yes |
-| Glory | 2700 | 52% | 0.85 under | 0.85 under | 1.26 over | 0.85 under | 926 / 1098 / 3200 / 0 | yes |
-| Faith | 2700 | 43% | 0.85 under | 0.85 under | 0.60 under | 0.85 under | 1394 / 1167 / 0 / 0 | yes |
-| Finesse | 3000 | 60% | 0.84 under | 0.84 under | 0.94 on | 0.84 under | 823 / 812 / 1460 / 0 | - |
-| Betrayal | 3300 | 56% | 0.81 under | 0.81 under | 0.84 under | 0.81 under | 793 / 1056 / 1099 / 0 | yes |
-| Valor | 3000 | 43% | 0.81 under | 0.81 under | 0.93 on | 0.81 under | 2042 / 490 / 2222 / 0 | yes |
-| Subjugation | 3000 | 64% | 0.79 under | 0.79 under | 0.69 under | 0.79 under | 947 / 73 / 0 / 0 | yes |
-| Rage | 2400 | 50% | 0.78 under | 0.78 under | 1.26 over | 0.78 under | 1531 / 0 / 3290 / 0 | yes |
-| Assimilation | 3000 | 78% | 0.78 under | 0.78 under | 0.78 under | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Wisdom | 3000 | 60% | 0.78 under | 0.78 under | 1.05 on | 0.78 under | 1071 / 154 / 2337 / 0 | yes |
-| Pursuit | 2700 | 78% | 0.78 under | 0.78 under | 0.78 under | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Zeal | 2700 | 59% | 0.77 under | 0.77 under | 1.01 on | 0.77 under | 729 / 369 / 1871 / 0 | - |
-| Adamance | 3000 | 65% | 0.77 under | 0.77 under | 0.88 under | 0.77 under | 272 / 520 / 1077 / 0 | yes |
-| Influence | 2700 | 75% | 0.75 under | 0.75 under | 0.75 under | 0.75 under | 0 / 0 / 0 / 0 | yes |
-| Defiance | 3000 | 60% | 0.72 under | 0.72 under | 1.00 on | 0.72 under | 845 / 0 / 2179 / 0 | yes |
-| Voracity | 3000 | 65% | 0.72 under | 0.72 under | 0.67 under | 0.72 under | 316 / 132 / 0 / 0 | - |
-| Empathy | 3000 | 65% | 0.65 under | 0.65 under | 0.65 under | 0.65 under | 0 / 0 / 0 / 0 | - |
-| Momentum | 2700 | 65% | 0.65 under | 0.65 under | 0.65 under | 0.65 under | 0 / 0 / 0 / 0 | yes |
-| Inevitability | 3000 | 63% | 0.63 under | 0.63 under | 0.63 under | 0.63 under | 0 / 0 / 0 / 0 | yes |
-| Fate | 3000 | 63% | 0.63 under | 0.63 under | 0.63 under | 0.63 under | 0 / 0 / 0 / 0 | - |
-| Impulse | 2400 | 62% | 0.62 under | 0.62 under | 0.62 under | 0.62 under | 0 / 0 / 0 / 0 | yes |
-| Stability | 2400 | 62% | 0.62 under | 0.62 under | 0.62 under | 0.62 under | 0 / 0 / 0 / 0 | yes |
-| Pestilence | 3000 | 62% | 0.62 under | 0.62 under | 0.62 under | 0.62 under | 0 / 0 / 0 / 0 | - |
-| Oppression | 2700 | 56% | 0.61 under | 0.61 under | 0.57 under | 0.61 under | 232 / 88 / 0 / 0 | - |
-| Grace | 2400 | 60% | 0.60 under | 0.60 under | 0.60 under | 0.60 under | 0 / 0 / 0 / 0 | yes |
-| Hope | 3000 | 43% | 0.60 under | 0.60 under | 0.48 under | 0.60 under | 1142 / 0 / 0 / 0 | yes |
-| Strife | 2400 | 58% | 0.58 under | 0.58 under | 0.58 under | 0.58 under | 2 / 0 / 0 / 0 | yes |
-| Retribution | 2400 | 50% | 0.50 under | 0.50 under | 0.50 under | 0.50 under | 0 / 0 / 0 / 0 | yes |
-| Harmony | 2700 | 46% | 0.46 under | 0.46 under | 0.46 under | 0.46 under | 0 / 0 / 0 / 0 | - |
-| Furor | 3000 | 38% | 0.44 under | 0.44 under | 0.45 under | 0.44 under | 109 / 286 / 250 / 0 | - |
-| Prosperity | 3300 | 41% | 0.42 under | 0.42 under | 0.41 under | 0.42 under | 66 / 0 / 0 / 0 | yes |
-| Insight | 3300 | 32% | 0.40 under | 0.40 under | 0.45 under | 0.40 under | 276 / 331 / 634 / 0 | - |
-| Duress | 2700 | 39% | 0.39 under | 0.39 under | 0.39 under | 0.39 under | 0 / 0 / 0 / 0 | - |
-| Devotion | 2400 | 34% | 0.34 under | 0.34 under | 0.34 under | 0.34 under | 0 / 0 / 0 / 0 | yes |
+| Item | Price | Stats % | Armor Bruiser (petrus_armor) | Scaling (petrus_scaling) | Burst (petrus_burst) | Basic build (petrus_basic) | Basic build: worth at 25:00, bought then / bought at 9:00 | Passive: duel / gank / kill / reach | pool |
+|---|---|---|---|---|---|---|---|---|---|
+| Conquest | 2700 | 72% | 1.16 over | 1.16 over | 1.35 over | 1.16 over | 1.17 / 1.17 | 606 / 2059 / 2198 / 0 | yes |
+| Judgement | 2700 | 85% | 1.04 on | 1.04 on | 1.25 over | 1.04 on | 1.02 / 1.02 | 1035 / 119 / 1857 / 0 | yes |
+| Destruction | 3000 | 60% | 1.02 on | 1.02 on | 1.57 over | 1.02 on | 0.79 / 0.79 | 1779 / 1077 / 4857 / 0 | yes |
+| Supremacy | 2700 | 100% | 1.00 on | 1.00 on | 1.00 on | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Pain | 2400 | 100% | 1.00 on | 1.00 on | 1.00 on | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Fluidity | 2100 | 100% | 1.00 on | 1.00 on | 1.00 on | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Divinity | 3300 | 86% | 0.97 on | 0.97 on | 1.17 over | 0.97 on | 0.93 / 0.93 | 698 / 121 / 1797 / 0 | yes |
+| Ambition | 2700 | 86% | 0.97 on | 0.97 on | 1.17 over | 0.97 on | 1.05 / 1.05 | 660 / 28 / 1462 / 0 | yes |
+| Rebirth | 3300 | 70% | 0.93 on | 0.93 on | 0.76 under | 0.93 on | 0.96 / 0.96 | 1702 / 0 / 0 / 0 | yes |
+| Creation | 2400 | 85% | 0.92 on | 0.92 on | 0.88 under | 0.92 on | 0.95 / 0.95 | 164 / 227 / 0 / 0 | yes |
+| Equilibrium | 2700 | 78% | 0.92 on | 0.92 on | 0.82 under | 0.92 on | 1.00 / 1.00 | 869 / 0 / 0 / 0 | yes |
+| Vibrance | 2700 | 87% | 0.92 on | 0.92 on | 0.89 under | 0.92 on | 0.91 / 0.91 | 219 / 38 / 0 / 0 | yes |
+| Dominance | 3600 | 83% | 0.90 under | 0.90 under | 1.05 on | 0.90 under | 0.89 / 0.89 | 340 / 173 / 1381 / 0 | yes |
+| Passion | 3000 | 75% | 0.89 under | 0.89 under | 0.80 under | 0.89 under | 0.89 / 0.89 | 812 / 142 / 0 / 0 | yes |
+| Potency | 3000 | 80% | 0.89 under | 0.89 under | 1.18 over | 0.89 under | 0.74 / 0.74 | 435 / 173 / 2055 / 0 | yes |
+| Chaos | 2700 | 78% | 0.89 under | 0.89 under | 1.24 over | 0.89 under | 0.90 / 0.90 | -205 / 858 / 2140 / 0 | - |
+| Rampancy | 2400 | 46% | 0.88 under | 0.88 under | 1.03 on | 0.88 under | 0.91 / 0.91 | 776 / 1505 / 1824 / 0 | yes |
+| Vengeance | 3000 | 62% | 0.87 under | 0.87 under | 1.02 on | 0.87 under | 0.80 / 0.80 | 437 / 1243 / 1682 / 0 | - |
+| Decay | 2700 | 63% | 0.87 under | 0.87 under | 1.23 over | 0.87 under | 0.78 / 0.90 | 1185 / 250 / 2841 / 0 | yes |
+| Hostility | 3000 | 64% | 0.86 under | 0.86 under | 1.26 over | 0.86 under | 0.76 / 0.76 | 1043 / 424 / 3247 / 0 | yes |
+| Corruption | 2100 | 86% | 0.86 under | 0.86 under | 0.86 under | 0.86 under | 0.86 / 0.86 | 0 / 0 / 0 / 0 | yes |
+| Resonance | 3300 | 86% | 0.86 under | 0.86 under | 0.89 under | 0.86 under | 0.80 / 0.80 | -141 / 91 / 170 / 0 | - |
+| Preservation | 2700 | 61% | 0.85 under | 0.85 under | 1.39 over | 0.85 under | 0.93 / 0.93 | 646 / 824 / 3652 / 0 | yes |
+| Glory | 2700 | 52% | 0.84 under | 0.84 under | 1.18 over | 0.84 under | 0.65 / 0.65 | 902 / 1079 / 2802 / 0 | yes |
+| Order | 2100 | 64% | 0.84 under | 0.84 under | 0.72 under | 0.84 under | 0.90 / 0.90 | 611 / 341 / 0 / 0 | yes |
+| Faith | 2700 | 43% | 0.83 under | 0.83 under | 0.59 under | 0.83 under | 0.86 / 0.86 | 1382 / 1083 / 0 / 0 | yes |
+| Finesse | 3000 | 60% | 0.82 under | 0.82 under | 0.91 on | 0.82 under | 0.89 / 0.89 | 429 / 1046 / 1216 / 0 | - |
+| Justice | 3300 | 76% | 0.81 under | 0.81 under | 0.85 under | 0.81 under | 0.79 / 0.79 | 236 / 175 / 446 / 0 | yes |
+| Ruin | 3000 | 60% | 0.80 under | 0.80 under | 0.92 on | 0.80 under | 0.83 / 0.83 | 301 / 1076 / 1329 / 0 | - |
+| Betrayal | 3300 | 56% | 0.80 under | 0.80 under | 0.79 under | 0.80 under | 0.80 / 0.80 | 663 / 1086 / 830 / 0 | yes |
+| Assimilation | 3000 | 78% | 0.78 under | 0.78 under | 0.78 under | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Subjugation | 3000 | 64% | 0.78 under | 0.78 under | 0.68 under | 0.78 under | 0.82 / 0.82 | 866 / 67 / 0 / 0 | yes |
+| Pursuit | 2700 | 78% | 0.78 under | 0.78 under | 0.78 under | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Adamance | 3000 | 65% | 0.76 under | 0.76 under | 0.84 under | 0.76 under | 0.91 / 0.91 | 188 / 533 / 810 / 0 | yes |
+| Wisdom | 3000 | 60% | 0.75 under | 0.75 under | 1.16 over | 0.75 under | 0.72 / 0.72 | 802 / 228 / 3060 / 0 | yes |
+| Defiance | 3000 | 60% | 0.75 under | 0.75 under | 1.10 on | 0.75 under | 0.77 / 0.77 | 1029 / 0 / 2716 / 0 | yes |
+| Influence | 2700 | 75% | 0.75 under | 0.75 under | 0.75 under | 0.75 under | 0.75 / 0.75 | 0 / 0 / 0 / 0 | yes |
+| Valor | 3000 | 43% | 0.75 under | 0.75 under | 0.83 under | 0.75 under | 0.60 / 0.60 | 1564 / 545 / 1724 / 0 | yes |
+| Rage | 2400 | 50% | 0.73 under | 0.73 under | 1.29 over | 0.73 under | 0.91 / 0.91 | 1260 / 0 / 3483 / 0 | yes |
+| Zeal | 2700 | 59% | 0.72 under | 0.72 under | 1.03 on | 0.72 under | 0.55 / 0.55 | 408 / 365 / 2085 / 0 | - |
+| Voracity | 3000 | 65% | 0.71 under | 0.71 under | 0.67 under | 0.71 under | 0.67 / 0.67 | 270 / 109 / 0 / 0 | - |
+| Empathy | 3000 | 65% | 0.65 under | 0.65 under | 0.65 under | 0.65 under | 0.65 / 0.65 | 0 / 0 / 0 / 0 | - |
+| Momentum | 2700 | 65% | 0.65 under | 0.65 under | 0.65 under | 0.65 under | 0.65 / 0.65 | 0 / 0 / 0 / 0 | yes |
+| Inevitability | 3000 | 63% | 0.63 under | 0.63 under | 0.63 under | 0.63 under | 0.63 / 0.63 | 0 / 0 / 0 / 0 | yes |
+| Fate | 3000 | 63% | 0.63 under | 0.63 under | 0.63 under | 0.63 under | 0.63 / 0.63 | 0 / 0 / 0 / 0 | - |
+| Impulse | 2400 | 62% | 0.62 under | 0.62 under | 0.62 under | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | yes |
+| Stability | 2400 | 62% | 0.62 under | 0.62 under | 0.62 under | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | yes |
+| Pestilence | 3000 | 62% | 0.62 under | 0.62 under | 0.62 under | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | - |
+| Grace | 2400 | 60% | 0.60 under | 0.60 under | 0.60 under | 0.60 under | 0.60 / 0.60 | 0 / 0 / 0 / 0 | yes |
+| Oppression | 2700 | 56% | 0.60 under | 0.60 under | 0.57 under | 0.60 under | 0.62 / 0.62 | 182 / 85 / 0 / 0 | - |
+| Hope | 3000 | 43% | 0.59 under | 0.59 under | 0.48 under | 0.59 under | 0.68 / 0.68 | 1038 / 0 / 0 / 0 | yes |
+| Strife | 2400 | 58% | 0.58 under | 0.58 under | 0.58 under | 0.58 under | 0.58 / 1.06 | 1 / 0 / 0 / 0 | yes |
+| Furor | 3000 | 38% | 0.51 under | 0.51 under | 0.43 under | 0.51 under | 0.58 / 0.58 | 597 / 282 / 0 / 0 | - |
+| Retribution | 2400 | 50% | 0.50 under | 0.50 under | 0.50 under | 0.50 under | 0.50 / 0.50 | 0 / 0 / 0 / 0 | yes |
+| Harmony | 2700 | 46% | 0.46 under | 0.46 under | 0.46 under | 0.46 under | 0.46 / 0.46 | 0 / 0 / 0 / 0 | - |
+| Insight | 3300 | 32% | 0.45 under | 0.45 under | 0.39 under | 0.45 under | 0.47 / 0.47 | 616 / 331 / 148 / 0 | - |
+| Prosperity | 3300 | 41% | 0.42 under | 0.42 under | 0.41 under | 0.42 under | 0.42 / 0.64 | 54 / 0 / 0 / 0 | yes |
+| Duress | 2700 | 39% | 0.39 under | 0.39 under | 0.39 under | 0.39 under | 0.39 / 0.39 | 0 / 0 / 0 / 0 | - |
+| Devotion | 2400 | 34% | 0.34 under | 0.34 under | 0.34 under | 0.34 under | 0.34 / 0.34 | 0 / 0 / 0 / 0 | yes |
 
 ## Salous
 
-| Item | Price | Stats % | Basic build (salous_basic) | Passive: duel / gank / kill / reach | pool |
-|---|---|---|---|---|---|
-| Conquest | 2700 | 72% | 1.19 over | 1250 / 1613 / 2031 / 0 | yes |
-| Preservation | 2700 | 61% | 1.03 on | 1064 / 1488 / 2192 / 0 | yes |
-| Resonance | 3300 | 86% | 1.02 on | 551 / 647 / 848 / 0 | - |
-| Destruction | 3000 | 60% | 1.02 on | 1738 / 1089 / 3709 / 0 | yes |
-| Supremacy | 2700 | 100% | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Pain | 2400 | 100% | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Fluidity | 2100 | 100% | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Ruin | 3000 | 60% | 0.99 on | 1532 / 1136 / 1707 / 0 | yes |
-| Judgement | 2700 | 85% | 0.98 on | 507 / 290 / 894 / 0 | yes |
-| Finesse | 3000 | 60% | 0.98 on | 1470 / 1115 / 1528 / 0 | yes |
-| Ambition | 2700 | 86% | 0.98 on | 675 / 67 / 144 / 0 | yes |
-| Equilibrium | 2700 | 78% | 0.96 on | 1103 / 0 / 0 / 0 | yes |
-| Creation | 2400 | 85% | 0.96 on | 173 / 409 / 0 / 0 | yes |
-| Justice | 3300 | 76% | 0.96 on | 724 / 755 / 1267 / 0 | yes |
-| Potency | 3000 | 80% | 0.94 on | 849 / 105 / 881 / 0 | yes |
-| Betrayal | 3300 | 56% | 0.94 on | 1350 / 1443 / 1613 / 0 | yes |
-| Voracity | 3000 | 65% | 0.93 on | 1339 / 559 / 1453 / 0 | yes |
-| Vibrance | 2700 | 87% | 0.93 on | 237 / 74 / 0 / 0 | yes |
-| Hostility | 3000 | 64% | 0.91 on | 1018 / 788 / 1690 / 0 | yes |
-| Dominance | 3600 | 83% | 0.91 on | 281 / 316 / 716 / 0 | yes |
-| Rebirth | 3300 | 70% | 0.91 on | 1550 / 0 / 0 / 0 | yes |
-| Divinity | 3300 | 86% | 0.90 under | 223 / 19 / 0 / 0 | yes |
-| Chaos | 2700 | 78% | 0.88 under | 333 / 293 / 1278 / 0 | - |
-| Vengeance | 3000 | 62% | 0.88 under | 981 / 783 / 2066 / 0 | yes |
-| Rampancy | 2400 | 46% | 0.87 under | 1229 / 983 / 1914 / 0 | yes |
-| Faith | 2700 | 43% | 0.86 under | 1256 / 1388 / 0 / 0 | yes |
-| Corruption | 2100 | 86% | 0.86 under | 0 / 0 / 0 / 0 | yes |
-| Order | 2100 | 64% | 0.85 under | 600 / 387 / 0 / 0 | yes |
-| Glory | 2700 | 52% | 0.84 under | 1137 / 804 / 1772 / 0 | yes |
-| Adamance | 3000 | 65% | 0.84 under | 512 / 756 / 699 / 0 | yes |
-| Decay | 2700 | 63% | 0.81 under | 960 / 158 / 1470 / 0 | yes |
-| Zeal | 2700 | 59% | 0.81 under | 869 / 446 / 1716 / 0 | yes |
-| Wisdom | 3000 | 60% | 0.81 under | 929 / 474 / 1350 / 0 | yes |
-| Subjugation | 3000 | 64% | 0.80 under | 917 / 138 / 0 / 0 | yes |
-| Passion | 3000 | 75% | 0.80 under | 197 / 128 / 0 / 0 | yes |
-| Assimilation | 3000 | 78% | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Pursuit | 2700 | 78% | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Influence | 2700 | 75% | 0.75 under | 0 / 0 / 0 / 0 | yes |
-| Valor | 3000 | 43% | 0.72 under | 1723 / 197 / 642 / 0 | yes |
-| Rage | 2400 | 50% | 0.68 under | 961 / 0 / 2107 / 0 | yes |
-| Empathy | 3000 | 65% | 0.65 under | 0 / 0 / 0 / 0 | - |
-| Momentum | 2700 | 65% | 0.65 under | 0 / 0 / 0 / 0 | yes |
-| Inevitability | 3000 | 63% | 0.63 under | 0 / 0 / 0 / 0 | yes |
-| Fate | 3000 | 63% | 0.63 under | 0 / 0 / 0 / 0 | yes |
-| Impulse | 2400 | 62% | 0.62 under | 0 / 0 / 0 / 0 | yes |
-| Stability | 2400 | 62% | 0.62 under | 0 / 0 / 0 / 0 | yes |
-| Pestilence | 3000 | 62% | 0.62 under | 0 / 0 / 0 / 0 | - |
-| Oppression | 2700 | 56% | 0.61 under | 222 / 133 / 0 / 0 | - |
-| Grace | 2400 | 60% | 0.60 under | 0 / 0 / 0 / 0 | yes |
-| Defiance | 3000 | 60% | 0.60 under | 0 / 0 / 276 / 0 | yes |
-| Hope | 3000 | 43% | 0.59 under | 1058 / 0 / 0 / 0 | yes |
-| Strife | 2400 | 58% | 0.58 under | 2 / 0 / 0 / 0 | yes |
-| Retribution | 2400 | 50% | 0.50 under | 0 / 0 / 0 / 0 | yes |
-| Furor | 3000 | 38% | 0.48 under | 486 / 173 / 715 / 0 | yes |
-| Harmony | 2700 | 46% | 0.46 under | 0 / 0 / 0 / 0 | - |
-| Insight | 3300 | 32% | 0.45 under | 773 / 193 / 1256 / 0 | - |
-| Prosperity | 3300 | 41% | 0.42 under | 72 / 0 / 0 / 0 | yes |
-| Duress | 2700 | 39% | 0.39 under | 0 / 0 / 0 / 0 | - |
-| Devotion | 2400 | 34% | 0.34 under | 0 / 0 / 0 / 0 | yes |
+| Item | Price | Stats % | Basic build (salous_basic) | Basic build: worth at 25:00, bought then / bought at 9:00 | Passive: duel / gank / kill / reach | pool |
+|---|---|---|---|---|---|---|
+| Conquest | 2700 | 72% | 1.14 over | 1.17 / 1.17 | 1007 / 1530 / 1828 / 0 | yes |
+| Judgement | 2700 | 85% | 1.06 on | 1.02 / 1.02 | 693 / 596 / 535 / 0 | yes |
+| Preservation | 2700 | 61% | 1.04 on | 1.07 / 1.07 | 878 / 1749 / 1895 / 0 | yes |
+| Resonance | 3300 | 86% | 1.02 on | 1.00 / 1.00 | 523 / 678 / 1026 / 0 | - |
+| Supremacy | 2700 | 100% | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Pain | 2400 | 100% | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Fluidity | 2100 | 100% | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Finesse | 3000 | 60% | 1.00 on | 1.00 / 1.00 | 1249 / 1437 / 1706 / 0 | yes |
+| Ambition | 2700 | 86% | 0.98 on | 0.96 / 0.96 | 693 / 54 / 456 / 0 | yes |
+| Destruction | 3000 | 60% | 0.98 on | 0.89 / 0.89 | 1361 / 1201 / 2296 / 0 | yes |
+| Ruin | 3000 | 60% | 0.98 on | 0.92 / 0.92 | 1182 / 1372 / 1983 / 0 | yes |
+| Justice | 3300 | 76% | 0.94 on | 0.97 / 0.97 | 703 / 682 / 1603 / 0 | yes |
+| Chaos | 2700 | 78% | 0.93 on | 0.93 / 0.93 | 461 / 458 / 1126 / 0 | - |
+| Hostility | 3000 | 64% | 0.93 on | 0.79 / 0.79 | 875 / 1059 / 1935 / 0 | yes |
+| Creation | 2400 | 85% | 0.93 on | 0.96 / 0.96 | 166 / 239 / 0 / 0 | yes |
+| Vengeance | 3000 | 62% | 0.92 on | 0.95 / 0.95 | 1153 / 922 / 1652 / 0 | yes |
+| Dominance | 3600 | 83% | 0.92 on | 0.95 / 0.95 | 470 / 253 / 1179 / 0 | yes |
+| Equilibrium | 2700 | 78% | 0.92 on | 0.97 / 0.97 | 878 / 0 / 0 / 0 | yes |
+| Vibrance | 2700 | 87% | 0.92 on | 0.91 / 0.91 | 207 / 77 / 0 / 0 | yes |
+| Rampancy | 2400 | 46% | 0.91 on | 1.05 / 1.05 | 1299 / 1145 / 1952 / 0 | yes |
+| Betrayal | 3300 | 56% | 0.91 on | 0.88 / 0.88 | 1176 / 1397 / 1187 / 0 | yes |
+| Divinity | 3300 | 86% | 0.90 on | 0.87 / 0.87 | 193 / 83 / 474 / 0 | yes |
+| Glory | 2700 | 52% | 0.89 under | 0.83 / 0.83 | 1257 / 1000 / 2004 / 0 | yes |
+| Potency | 3000 | 80% | 0.89 under | 0.93 / 0.93 | 434 / 144 / 810 / 0 | yes |
+| Rebirth | 3300 | 70% | 0.89 under | 0.91 / 0.91 | 1398 / 0 / 0 / 0 | yes |
+| Adamance | 3000 | 65% | 0.87 under | 1.00 / 1.00 | 644 / 822 / 544 / 0 | yes |
+| Corruption | 2100 | 86% | 0.86 under | 0.86 / 0.86 | 0 / 0 / 0 / 0 | yes |
+| Order | 2100 | 64% | 0.84 under | 0.95 / 0.95 | 531 / 406 / 0 / 0 | yes |
+| Wisdom | 3000 | 60% | 0.81 under | 0.76 / 0.76 | 628 / 824 / 1067 / 0 | yes |
+| Voracity | 3000 | 65% | 0.80 under | 0.78 / 0.78 | 958 / 82 / 857 / 0 | yes |
+| Passion | 3000 | 75% | 0.80 under | 0.79 / 0.79 | 230 / 109 / 0 / 0 | yes |
+| Zeal | 2700 | 59% | 0.80 under | 0.83 / 0.83 | 1095 / 160 / 1574 / 0 | yes |
+| Faith | 2700 | 43% | 0.80 under | 0.83 / 0.83 | 1234 / 1020 / 0 / 0 | yes |
+| Assimilation | 3000 | 78% | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Decay | 2700 | 63% | 0.78 under | 0.78 / 0.87 | 539 / 368 / 566 / 0 | yes |
+| Pursuit | 2700 | 78% | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Subjugation | 3000 | 64% | 0.76 under | 0.78 / 0.78 | 716 / 73 / 0 / 0 | yes |
+| Influence | 2700 | 75% | 0.75 under | 0.75 / 0.75 | 0 / 0 / 0 / 0 | yes |
+| Valor | 3000 | 43% | 0.74 under | 0.76 / 0.76 | 1898 / 199 / 620 / 0 | yes |
+| Defiance | 3000 | 60% | 0.68 under | 0.68 / 0.68 | 518 / 0 / 428 / 0 | yes |
+| Empathy | 3000 | 65% | 0.65 under | 0.65 / 0.65 | 0 / 0 / 0 / 0 | - |
+| Momentum | 2700 | 65% | 0.65 under | 0.65 / 0.65 | 0 / 0 / 0 / 0 | yes |
+| Inevitability | 3000 | 63% | 0.63 under | 0.63 / 0.63 | 0 / 0 / 0 / 0 | yes |
+| Fate | 3000 | 63% | 0.63 under | 0.63 / 0.63 | 0 / 0 / 0 / 0 | yes |
+| Impulse | 2400 | 62% | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | yes |
+| Stability | 2400 | 62% | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | yes |
+| Rage | 2400 | 50% | 0.62 under | 0.77 / 0.77 | 662 / 0 / 926 / 0 | yes |
+| Pestilence | 3000 | 62% | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | - |
+| Grace | 2400 | 60% | 0.60 under | 0.60 / 0.60 | 0 / 0 / 0 / 0 | yes |
+| Oppression | 2700 | 56% | 0.60 under | 0.62 / 0.62 | 158 / 101 / 0 / 0 | - |
+| Strife | 2400 | 58% | 0.58 under | 0.58 / 1.26 | 1 / 0 / 0 / 0 | yes |
+| Hope | 3000 | 43% | 0.56 under | 0.63 / 0.63 | 856 / 0 / 0 / 0 | yes |
+| Retribution | 2400 | 50% | 0.50 under | 0.50 / 0.50 | 0 / 0 / 0 / 0 | yes |
+| Furor | 3000 | 38% | 0.47 under | 0.51 / 0.51 | 423 / 156 / 906 / 0 | yes |
+| Harmony | 2700 | 46% | 0.46 under | 0.46 / 0.46 | 0 / 0 / 0 / 0 | - |
+| Prosperity | 3300 | 41% | 0.41 under | 0.41 / 0.59 | 47 / 0 / 0 / 0 | yes |
+| Insight | 3300 | 32% | 0.41 under | 0.44 / 0.44 | 556 / 136 / 872 / 0 | - |
+| Duress | 2700 | 39% | 0.39 under | 0.39 / 0.39 | 0 / 0 / 0 / 0 | - |
+| Devotion | 2400 | 34% | 0.34 under | 0.34 / 0.34 | 0 / 0 / 0 / 0 | yes |
 
 ## Freia
 
-| Item | Price | Stats % | On-hit sustain (example goal) (freia_onhit) | Basic build (freia_basic) | Passive: duel / gank / kill / reach | pool |
-|---|---|---|---|---|---|---|
-| Conquest | 2700 | 72% | 1.00 on | 1.03 on | 1111 / 751 / 1002 / 0 | yes |
-| Ambition | 2700 | 86% | 1.01 on | 1.01 on | 786 / 145 / 230 / 0 | yes |
-| Supremacy | 2700 | 100% | 1.00 on | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Pain | 2400 | 100% | 1.00 on | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Fluidity | 2100 | 100% | 1.00 on | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Judgement | 2700 | 85% | 0.99 on | 0.95 on | 568 / 46 / 2439 / 0 | yes |
-| Potency | 3000 | 80% | 0.90 on | 0.95 on | 462 / 565 / 399 / 0 | - |
-| Equilibrium | 2700 | 78% | 1.03 on | 0.93 on | 947 / 0 / 0 / 0 | yes |
-| Chaos | 2700 | 78% | 0.81 under | 0.92 on | 731 / 147 / 2519 / 0 | yes |
-| Creation | 2400 | 85% | 0.94 on | 0.92 on | 118 / 236 / 0 / 0 | yes |
-| Resonance | 3300 | 86% | 0.88 under | 0.92 on | 302 / 78 / 476 / 0 | yes |
-| Vibrance | 2700 | 87% | 0.91 on | 0.91 on | 146 / 46 / 0 / 0 | yes |
-| Divinity | 3300 | 86% | 0.86 under | 0.86 under | 4 / 9 / 0 / 0 | - |
-| Order | 2100 | 64% | 0.85 under | 0.86 under | 598 / 442 / 0 / 0 | yes |
-| Dominance | 3600 | 83% | 0.87 under | 0.86 under | 179 / 29 / 807 / 0 | yes |
-| Corruption | 2100 | 86% | 0.86 under | 0.86 under | 0 / 0 / 0 / 0 | yes |
-| Justice | 3300 | 76% | 0.83 under | 0.85 under | 463 / 233 / 1879 / 0 | yes |
-| Hostility | 3000 | 64% | 0.81 under | 0.84 under | 910 / 427 / 1178 / 0 | yes |
-| Preservation | 2700 | 61% | 0.79 under | 0.82 under | 813 / 474 / 1178 / 0 | yes |
-| Impulse | 2400 | 62% | 0.62 under | 0.81 under | 0 / 1026 / 0 / 0 | yes |
-| Rebirth | 3300 | 70% | 0.85 under | 0.81 under | 857 / 0 / 0 / 0 | yes |
-| Passion | 3000 | 75% | 0.79 under | 0.81 under | 245 / 172 / 0 / 0 | - |
-| Finesse | 3000 | 60% | 0.88 under | 0.80 under | 1219 / 155 / 1132 / 0 | yes |
-| Ruin | 3000 | 60% | 0.87 under | 0.80 under | 1106 / 212 / 774 / 0 | yes |
-| Valor | 3000 | 43% | 0.79 under | 0.79 under | 1951 / 472 / 1571 / 0 | yes |
-| Destruction | 3000 | 60% | 0.80 under | 0.79 under | 975 / 285 / 3987 / 0 | yes |
-| Faith | 2700 | 43% | 0.61 under | 0.79 under | 957 / 1226 / 0 / 0 | yes |
-| Decay | 2700 | 63% | 0.12 under | 0.79 under | 631 / 310 / 1178 / 0 | yes |
-| Assimilation | 3000 | 78% | 0.78 under | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Vengeance | 3000 | 62% | 0.50 under | 0.78 under | 486 / 630 / 968 / 0 | yes |
-| Pursuit | 2700 | 78% | 0.78 under | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Betrayal | 3300 | 56% | 0.79 under | 0.76 under | 1126 / 340 / 1241 / 0 | yes |
-| Voracity | 3000 | 65% | 0.76 under | 0.76 under | 626 / 96 / 0 / 0 | yes |
-| Subjugation | 3000 | 64% | 0.82 under | 0.76 under | 677 / 91 / 0 / 0 | yes |
-| Influence | 2700 | 75% | 0.75 under | 0.75 under | 0 / 0 / 0 / 0 | yes |
-| Rampancy | 2400 | 46% | 0.97 on | 0.74 under | 937 / 614 / 1998 / 0 | yes |
-| Glory | 2700 | 52% | 0.45 under | 0.73 under | 629 / 630 / 1030 / 0 | yes |
-| Wisdom | 3000 | 60% | 0.72 under | 0.71 under | 576 / 162 / 2439 / 0 | yes |
-| Adamance | 3000 | 65% | 0.69 under | 0.70 under | 172 / 157 / 0 / 0 | yes |
-| Rage | 2400 | 50% | 0.77 under | 0.67 under | 937 / 0 / 3156 / 0 | yes |
-| Empathy | 3000 | 65% | 0.65 under | 0.65 under | 0 / 0 / 0 / 0 | - |
-| Momentum | 2700 | 65% | 0.65 under | 0.65 under | 0 / 0 / 0 / 0 | yes |
-| Zeal | 2700 | 59% | 0.66 under | 0.64 under | 262 / 0 / 750 / 0 | yes |
-| Oppression | 2700 | 56% | 0.62 under | 0.63 under | 369 / 106 / 0 / 0 | - |
-| Inevitability | 3000 | 63% | 0.63 under | 0.63 under | 0 / 0 / 0 / 0 | yes |
-| Fate | 3000 | 63% | 0.48 under | 0.63 under | 0 / 0 / 0 / 0 | yes |
-| Stability | 2400 | 62% | 0.62 under | 0.62 under | 0 / 0 / 0 / 0 | yes |
-| Pestilence | 3000 | 62% | 0.62 under | 0.62 under | 0 / 0 / 0 / 0 | - |
-| Grace | 2400 | 60% | 0.60 under | 0.60 under | 0 / 0 / 0 / 0 | yes |
-| Hope | 3000 | 43% | 0.67 under | 0.60 under | 1151 / 0 / 0 / 0 | yes |
-| Strife | 2400 | 58% | 0.07 under | 0.58 under | 2 / 0 / 0 / 0 | yes |
-| Defiance | 3000 | 60% | 0.71 under | 0.58 under | -130 / 0 / -915 / 0 | yes |
-| Furor | 3000 | 38% | 0.47 under | 0.50 under | 433 / 358 / 660 / 0 | yes |
-| Retribution | 2400 | 50% | 0.50 under | 0.50 under | 0 / 0 / 0 / 0 | yes |
-| Insight | 3300 | 32% | 0.44 under | 0.48 under | 626 / 570 / 679 / 0 | - |
-| Harmony | 2700 | 46% | 0.46 under | 0.46 under | 0 / 0 / 0 / 0 | - |
-| Prosperity | 3300 | 41% | 0.52 under | 0.42 under | 58 / 0 / 0 / 0 | yes |
-| Duress | 2700 | 39% | 0.39 under | 0.39 under | 0 / 0 / 0 / 0 | yes |
-| Devotion | 2400 | 34% | 0.34 under | 0.34 under | 0 / 0 / 0 / 0 | yes |
+| Item | Price | Stats % | On-hit sustain (example goal) (freia_onhit) | Basic build (freia_basic) | Basic build: worth at 25:00, bought then / bought at 9:00 | Passive: duel / gank / kill / reach | pool |
+|---|---|---|---|---|---|---|---|
+| Ambition | 2700 | 86% | 1.04 on | 1.03 on | 0.98 / 0.98 | 887 / 148 / 285 / 0 | yes |
+| Supremacy | 2700 | 100% | 1.00 on | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Pain | 2400 | 100% | 1.00 on | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Fluidity | 2100 | 100% | 1.00 on | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Conquest | 2700 | 72% | 0.96 on | 1.00 on | 0.98 / 0.98 | 928 / 762 / 1010 / 0 | yes |
+| Potency | 3000 | 80% | 0.91 on | 0.99 on | 0.91 / 0.91 | 565 / 689 / 393 / 0 | - |
+| Judgement | 2700 | 85% | 1.05 on | 0.98 on | 1.17 / 1.17 | 726 / 47 / 2024 / 0 | yes |
+| Equilibrium | 2700 | 78% | 1.06 on | 0.95 on | 1.06 / 1.06 | 1044 / 0 / 0 / 0 | yes |
+| Creation | 2400 | 85% | 0.96 on | 0.92 on | 0.96 / 0.96 | 140 / 260 / 0 / 0 | yes |
+| Resonance | 3300 | 86% | 0.90 under | 0.92 on | 0.96 / 0.96 | 336 / 48 / 490 / 0 | yes |
+| Dominance | 3600 | 83% | 0.94 on | 0.91 on | 0.88 / 0.88 | 550 / 27 / 863 / 0 | yes |
+| Vibrance | 2700 | 87% | 0.91 on | 0.90 on | 0.91 / 0.91 | 134 / 49 / 0 / 0 | yes |
+| Justice | 3300 | 76% | 0.88 under | 0.88 under | 0.87 / 0.87 | 662 / 207 / 2001 / 0 | yes |
+| Order | 2100 | 64% | 0.88 under | 0.87 under | 0.97 / 0.97 | 639 / 414 / 0 / 0 | yes |
+| Divinity | 3300 | 86% | 0.87 under | 0.86 under | 0.87 / 0.87 | 5 / 9 / 0 / 0 | - |
+| Corruption | 2100 | 86% | 0.86 under | 0.86 under | 0.86 / 0.86 | 0 / 0 / 0 / 0 | yes |
+| Destruction | 3000 | 60% | 0.90 under | 0.85 under | 0.92 / 0.92 | 1326 / 370 / 3853 / 0 | yes |
+| Rebirth | 3300 | 70% | 0.89 under | 0.84 under | 0.88 / 0.88 | 1072 / 0 / 0 / 0 | yes |
+| Chaos | 2700 | 78% | 0.61 under | 0.84 under | 0.88 / 0.88 | 299 / 81 / 1498 / 0 | yes |
+| Finesse | 3000 | 60% | 0.89 under | 0.83 under | 0.81 / 0.81 | 1296 / 281 / 1023 / 0 | yes |
+| Passion | 3000 | 75% | 0.83 under | 0.83 under | 0.81 / 0.81 | 412 / 154 / 0 / 0 | - |
+| Faith | 2700 | 43% | 0.66 under | 0.82 under | 0.82 / 0.82 | 1084 / 1298 / 0 / 0 | yes |
+| Vengeance | 3000 | 62% | 0.66 under | 0.81 under | 0.83 / 0.83 | 824 / 514 / 937 / 0 | yes |
+| Ruin | 3000 | 60% | 0.90 under | 0.81 under | 0.85 / 0.85 | 1212 / 233 / 1120 / 0 | yes |
+| Impulse | 2400 | 62% | 0.62 under | 0.81 under | 0.92 / 0.92 | 0 / 1013 / 0 / 0 | yes |
+| Hostility | 3000 | 64% | 0.80 under | 0.79 under | 0.76 / 0.76 | 678 / 321 / 1245 / 0 | yes |
+| Assimilation | 3000 | 78% | 0.78 under | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Subjugation | 3000 | 64% | 0.88 under | 0.78 under | 0.81 / 0.81 | 839 / 111 / 0 / 0 | yes |
+| Pursuit | 2700 | 78% | 0.78 under | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Preservation | 2700 | 61% | 0.75 under | 0.77 under | 0.69 / 0.69 | 549 / 443 / 1245 / 0 | yes |
+| Valor | 3000 | 43% | 0.79 under | 0.77 under | 0.71 / 0.71 | 1843 / 435 / 1559 / 0 | yes |
+| Betrayal | 3300 | 56% | 0.80 under | 0.77 under | 0.69 / 0.69 | 1093 / 453 / 1373 / 0 | yes |
+| Rampancy | 2400 | 46% | 1.07 on | 0.76 under | 0.83 / 0.83 | 1025 / 614 / 1969 / 0 | yes |
+| Voracity | 3000 | 65% | 0.77 under | 0.76 under | 0.74 / 0.74 | 612 / 111 / 0 / 0 | yes |
+| Influence | 2700 | 75% | 0.75 under | 0.75 under | 0.75 / 0.75 | 0 / 0 / 0 / 0 | yes |
+| Glory | 2700 | 52% | 0.45 under | 0.73 under | 0.71 / 0.71 | 655 / 621 / 1032 / 0 | yes |
+| Decay | 2700 | 63% | 0.17 under | 0.72 under | 0.69 / 0.82 | 349 / 202 / 1245 / 0 | yes |
+| Adamance | 3000 | 65% | 0.69 under | 0.72 under | 0.71 / 0.71 | 259 / 189 / 0 / 0 | yes |
+| Wisdom | 3000 | 60% | 0.76 under | 0.71 under | 0.85 / 0.85 | 576 / 155 / 2024 / 0 | yes |
+| Rage | 2400 | 50% | 0.77 under | 0.67 under | 0.86 / 0.86 | 936 / 0 / 2769 / 0 | yes |
+| Empathy | 3000 | 65% | 0.65 under | 0.65 under | 0.65 / 0.65 | 0 / 0 / 0 / 0 | - |
+| Momentum | 2700 | 65% | 0.65 under | 0.65 under | 0.65 / 0.65 | 0 / 0 / 0 / 0 | yes |
+| Oppression | 2700 | 56% | 0.68 under | 0.63 under | 0.64 / 0.64 | 365 / 112 / 0 / 0 | - |
+| Inevitability | 3000 | 63% | 0.63 under | 0.63 under | 0.63 / 0.63 | 0 / 0 / 0 / 0 | yes |
+| Fate | 3000 | 63% | 0.40 under | 0.63 under | 0.63 / 0.63 | 0 / 0 / 0 / 0 | yes |
+| Stability | 2400 | 62% | 0.62 under | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | yes |
+| Pestilence | 3000 | 62% | 0.62 under | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | - |
+| Zeal | 2700 | 59% | 0.72 under | 0.62 under | 0.65 / 0.65 | 140 / 0 / -168 / 0 | yes |
+| Grace | 2400 | 60% | 0.60 under | 0.60 under | 0.60 / 0.60 | 0 / 0 / 0 / 0 | yes |
+| Hope | 3000 | 43% | 0.66 under | 0.59 under | 0.69 / 0.69 | 1038 / 0 / 0 / 0 | yes |
+| Strife | 2400 | 58% | 0.14 under | 0.58 under | 0.58 / 0.94 | 1 / 0 / 0 / 0 | yes |
+| Defiance | 3000 | 60% | 0.67 under | 0.53 under | 0.47 / 0.47 | -473 / 0 / -1381 / 0 | yes |
+| Retribution | 2400 | 50% | 0.50 under | 0.50 under | 0.50 / 0.50 | 0 / 0 / 0 / 0 | yes |
+| Furor | 3000 | 38% | 0.53 under | 0.47 under | 0.48 / 0.48 | 400 / 176 / 682 / 0 | yes |
+| Harmony | 2700 | 46% | 0.46 under | 0.46 under | 0.46 / 0.46 | 0 / 0 / 0 / 0 | - |
+| Insight | 3300 | 32% | 0.45 under | 0.44 under | 0.41 / 0.41 | 464 / 434 / 686 / 0 | - |
+| Prosperity | 3300 | 41% | 0.59 under | 0.42 under | 0.42 / 0.67 | 50 / 0 / 0 / 0 | yes |
+| Duress | 2700 | 39% | 0.39 under | 0.39 under | 0.39 / 0.39 | 0 / 0 / 0 / 0 | yes |
+| Devotion | 2400 | 34% | 0.34 under | 0.34 under | 0.34 / 0.34 | 0 / 0 / 0 / 0 | yes |
 
 ## Desecrator
 
-| Item | Price | Stats % | Basic build (desecrator_basic) | Passive: duel / gank / kill / reach | pool |
-|---|---|---|---|---|---|
-| Destruction | 3000 | 60% | 1.36 over | 1365 / 3743 / 4742 / 0 | yes |
-| Conquest | 2700 | 72% | 1.25 over | 915 / 2267 / 1951 / 0 | yes |
-| Justice | 3300 | 76% | 1.05 on | 372 / 1778 / 572 / 0 | yes |
-| Resonance | 3300 | 86% | 1.04 on | 417 / 859 / 1270 / 0 | - |
-| Supremacy | 2700 | 100% | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Pain | 2400 | 100% | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Fluidity | 2100 | 100% | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Chaos | 2700 | 78% | 0.99 on | 425 / 885 / 1003 / 0 | - |
-| Divinity | 3300 | 86% | 0.96 on | 146 / 553 / 372 / 0 | yes |
-| Judgement | 2700 | 85% | 0.94 on | 484 / 83 / 797 / 0 | yes |
-| Faith | 2700 | 43% | 0.94 on | 1235 / 1880 / 0 / 0 | yes |
-| Ambition | 2700 | 86% | 0.94 on | 414 / 58 / 510 / 0 | yes |
-| Equilibrium | 2700 | 78% | 0.93 on | 896 / 0 / 0 / 0 | yes |
-| Glory | 2700 | 52% | 0.92 on | 876 / 1541 / 2512 / 0 | yes |
-| Vengeance | 3000 | 62% | 0.91 on | 982 / 986 / 2821 / 0 | yes |
-| Vibrance | 2700 | 87% | 0.91 on | 178 / 25 / 0 / 0 | yes |
-| Creation | 2400 | 85% | 0.90 under | 185 / 75 / 0 / 0 | yes |
-| Dominance | 3600 | 83% | 0.89 under | 155 / 270 / 1568 / 0 | yes |
-| Finesse | 3000 | 60% | 0.88 under | 1067 / 819 / 2039 / 0 | yes |
-| Zeal | 2700 | 59% | 0.87 under | 976 / 682 / 1674 / 0 | yes |
-| Betrayal | 3300 | 56% | 0.86 under | 1178 / 1023 / 2867 / 0 | yes |
-| Corruption | 2100 | 86% | 0.86 under | 0 / 0 / 0 / 0 | yes |
-| Rebirth | 3300 | 70% | 0.85 under | 1104 / 0 / 0 / 0 | yes |
-| Order | 2100 | 64% | 0.84 under | 528 / 388 / 0 / 0 | yes |
-| Preservation | 2700 | 61% | 0.82 under | 752 / 542 / 1553 / 0 | yes |
-| Ruin | 3000 | 60% | 0.82 under | 1154 / 326 / 1826 / 0 | yes |
-| Hostility | 3000 | 64% | 0.82 under | 739 / 456 / 1405 / 0 | yes |
-| Potency | 3000 | 80% | 0.80 under | 0 / 0 / 0 / 0 | yes |
-| Valor | 3000 | 43% | 0.80 under | 2232 / 238 / 1718 / 0 | yes |
-| Oppression | 2700 | 56% | 0.79 under | 937 / 502 / 1739 / 0 | yes |
-| Rampancy | 2400 | 46% | 0.79 under | 1084 / 712 / 2772 / 0 | yes |
-| Passion | 3000 | 75% | 0.79 under | 250 / 16 / 0 / 0 | yes |
-| Assimilation | 3000 | 78% | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Pursuit | 2700 | 78% | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Adamance | 3000 | 65% | 0.77 under | 663 / 157 / 192 / 0 | yes |
-| Voracity | 3000 | 65% | 0.77 under | 436 / 370 / 459 / 0 | yes |
-| Decay | 2700 | 63% | 0.77 under | 494 / 342 / 1065 / 0 | yes |
-| Subjugation | 3000 | 64% | 0.76 under | 730 / 63 / 0 / 0 | yes |
-| Defiance | 3000 | 60% | 0.76 under | 1045 / 0 / 2484 / 0 | yes |
-| Influence | 2700 | 75% | 0.75 under | 0 / 0 / 0 / 0 | yes |
-| Wisdom | 3000 | 60% | 0.69 under | 446 / 134 / 946 / 0 | yes |
-| Rage | 2400 | 50% | 0.66 under | 854 / 0 / 1508 / 0 | yes |
-| Empathy | 3000 | 65% | 0.65 under | 0 / 0 / 0 / 0 | - |
-| Momentum | 2700 | 65% | 0.65 under | 0 / 0 / 0 / 0 | yes |
-| Inevitability | 3000 | 63% | 0.63 under | 0 / 0 / 0 / 0 | yes |
-| Fate | 3000 | 63% | 0.63 under | 0 / 0 / 0 / 0 | yes |
-| Impulse | 2400 | 62% | 0.62 under | 0 / 0 / 0 / 0 | yes |
-| Stability | 2400 | 62% | 0.62 under | 0 / 0 / 0 / 0 | yes |
-| Pestilence | 3000 | 62% | 0.62 under | 0 / 0 / 0 / 0 | - |
-| Hope | 3000 | 43% | 0.61 under | 1179 / 0 / 0 / 0 | yes |
-| Grace | 2400 | 60% | 0.60 under | 0 / 0 / 0 / 0 | yes |
-| Strife | 2400 | 58% | 0.58 under | 2 / 0 / 0 / 0 | yes |
-| Retribution | 2400 | 50% | 0.50 under | 0 / 0 / 0 / 0 | yes |
-| Furor | 3000 | 38% | 0.47 under | 449 / 149 / 344 / 0 | yes |
-| Harmony | 2700 | 46% | 0.46 under | 0 / 0 / 0 / 0 | - |
-| Insight | 3300 | 32% | 0.44 under | 466 / 464 / 464 / 0 | - |
-| Prosperity | 3300 | 41% | 0.42 under | 59 / 0 / 0 / 0 | yes |
-| Duress | 2700 | 39% | 0.39 under | 0 / 0 / 0 / 0 | - |
-| Devotion | 2400 | 34% | 0.34 under | 0 / 0 / 0 / 0 | yes |
+| Item | Price | Stats % | Basic build (desecrator_basic) | Basic build: worth at 25:00, bought then / bought at 9:00 | Passive: duel / gank / kill / reach | pool |
+|---|---|---|---|---|---|---|
+| Destruction | 3000 | 60% | 1.25 over | 1.54 / 1.54 | 1529 / 2865 / 5316 / 0 | yes |
+| Conquest | 2700 | 72% | 1.07 on | 1.22 / 1.22 | 795 / 1291 / 1777 / 0 | yes |
+| Creation | 2400 | 85% | 1.00 on | 1.24 / 1.24 | 201 / 637 / 0 / 0 | yes |
+| Supremacy | 2700 | 100% | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Pain | 2400 | 100% | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Fluidity | 2100 | 100% | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Finesse | 3000 | 60% | 0.98 on | 1.23 / 1.23 | 1256 / 1308 / 2998 / 0 | yes |
+| Chaos | 2700 | 78% | 0.98 on | 1.04 / 1.04 | 841 / 386 / 1545 / 0 | - |
+| Glory | 2700 | 52% | 0.97 on | 0.85 / 0.85 | 821 / 1947 / 2069 / 0 | yes |
+| Resonance | 3300 | 86% | 0.97 on | 0.99 / 0.99 | 348 / 422 / 1180 / 0 | - |
+| Dominance | 3600 | 83% | 0.97 on | 0.91 / 0.91 | 180 / 896 / 939 / 0 | yes |
+| Vengeance | 3000 | 62% | 0.96 on | 0.88 / 0.88 | 736 / 1607 / 1669 / 0 | yes |
+| Ruin | 3000 | 60% | 0.94 on | 1.18 / 1.18 | 1168 / 1142 / 2030 / 0 | yes |
+| Valor | 3000 | 43% | 0.94 on | 0.90 / 0.90 | 2246 / 1180 / 1347 / 0 | yes |
+| Ambition | 2700 | 86% | 0.92 on | 0.91 / 0.91 | 304 / 33 / 49 / 0 | yes |
+| Divinity | 3300 | 86% | 0.92 on | 0.90 / 0.90 | 51 / 337 / 50 / 0 | yes |
+| Oppression | 2700 | 56% | 0.91 on | 0.92 / 0.92 | 768 / 1392 / 1230 / 0 | yes |
+| Equilibrium | 2700 | 78% | 0.91 on | 0.87 / 0.87 | 793 / 0 / 0 / 0 | yes |
+| Vibrance | 2700 | 87% | 0.91 on | 0.89 / 0.89 | 159 / 29 / 0 / 0 | yes |
+| Preservation | 2700 | 61% | 0.90 on | 0.76 / 0.76 | 863 / 902 / 1648 / 0 | yes |
+| Faith | 2700 | 43% | 0.90 under | 1.23 / 1.23 | 1062 / 1814 / 0 / 0 | yes |
+| Justice | 3300 | 76% | 0.89 under | 1.03 / 1.03 | 165 / 808 / 1206 / 0 | yes |
+| Judgement | 2700 | 85% | 0.89 under | 0.88 / 0.88 | 146 / 60 / 437 / 0 | yes |
+| Zeal | 2700 | 59% | 0.88 under | 0.83 / 0.83 | 1091 / 659 / 2665 / 0 | yes |
+| Corruption | 2100 | 86% | 0.86 under | 0.86 / 0.86 | 0 / 0 / 0 / 0 | yes |
+| Order | 2100 | 64% | 0.85 under | 0.92 / 0.92 | 611 / 390 / 0 / 0 | yes |
+| Hostility | 3000 | 64% | 0.84 under | 0.82 / 0.82 | 1011 / 352 / 2739 / 0 | yes |
+| Rebirth | 3300 | 70% | 0.84 under | 0.82 / 0.82 | 1070 / 0 / 0 / 0 | yes |
+| Decay | 2700 | 63% | 0.83 under | 0.83 / 0.91 | 981 / 267 / 2538 / 0 | yes |
+| Betrayal | 3300 | 56% | 0.82 under | 0.78 / 0.78 | 1040 / 891 / 2747 / 0 | yes |
+| Voracity | 3000 | 65% | 0.82 under | 0.84 / 0.84 | 943 / 198 / 1084 / 0 | yes |
+| Adamance | 3000 | 65% | 0.81 under | 0.75 / 0.75 | 490 / 603 / 50 / 0 | yes |
+| Potency | 3000 | 80% | 0.80 under | 0.80 / 0.80 | 0 / 0 / 0 / 0 | yes |
+| Rampancy | 2400 | 46% | 0.79 under | 0.83 / 0.83 | 772 / 1010 / 2092 / 0 | yes |
+| Assimilation | 3000 | 78% | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Passion | 3000 | 75% | 0.78 under | 0.78 / 0.78 | 201 / 16 / 0 / 0 | yes |
+| Pursuit | 2700 | 78% | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Wisdom | 3000 | 60% | 0.76 under | 0.87 / 0.87 | 957 / 107 / 2453 / 0 | yes |
+| Subjugation | 3000 | 64% | 0.75 under | 0.77 / 0.77 | 663 / 97 / 0 / 0 | yes |
+| Influence | 2700 | 75% | 0.75 under | 0.75 / 0.75 | 0 / 0 / 0 / 0 | yes |
+| Defiance | 3000 | 60% | 0.74 under | 0.76 / 0.76 | 916 / 0 / 2407 / 0 | yes |
+| Rage | 2400 | 50% | 0.69 under | 0.88 / 0.88 | 1053 / 0 / 2670 / 0 | yes |
+| Empathy | 3000 | 65% | 0.65 under | 0.65 / 0.65 | 0 / 0 / 0 / 0 | - |
+| Momentum | 2700 | 65% | 0.65 under | 0.65 / 0.65 | 0 / 0 / 0 / 0 | yes |
+| Inevitability | 3000 | 63% | 0.63 under | 0.63 / 0.63 | 0 / 0 / 0 / 0 | yes |
+| Fate | 3000 | 63% | 0.63 under | 0.63 / 0.63 | 0 / 0 / 0 / 0 | yes |
+| Impulse | 2400 | 62% | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | yes |
+| Stability | 2400 | 62% | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | yes |
+| Pestilence | 3000 | 62% | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | - |
+| Hope | 3000 | 43% | 0.61 under | 0.73 / 0.73 | 1214 / 0 / 0 / 0 | yes |
+| Grace | 2400 | 60% | 0.60 under | 0.60 / 0.60 | 0 / 0 / 0 / 0 | yes |
+| Strife | 2400 | 58% | 0.58 under | 0.58 / 1.24 | 2 / 0 / 0 / 0 | yes |
+| Retribution | 2400 | 50% | 0.50 under | 0.50 / 0.50 | 0 / 0 / 0 / 0 | yes |
+| Insight | 3300 | 32% | 0.47 under | 0.39 / 0.39 | 424 / 671 / 1016 / 0 | - |
+| Furor | 3000 | 38% | 0.47 under | 0.51 / 0.51 | 426 / 126 / 443 / 0 | yes |
+| Harmony | 2700 | 46% | 0.46 under | 0.46 / 0.46 | 0 / 0 / 0 / 0 | - |
+| Prosperity | 3300 | 41% | 0.41 under | 0.41 / 0.67 | 46 / 0 / 0 / 0 | yes |
+| Duress | 2700 | 39% | 0.39 under | 0.39 / 0.39 | 0 / 0 / 0 / 0 | - |
+| Devotion | 2400 | 34% | 0.34 under | 0.34 / 0.34 | 0 / 0 / 0 / 0 | yes |
 
 ## Viridian
 
-| Item | Price | Stats % | Basic build (viridian_basic) | Passive: duel / gank / kill / reach | pool |
-|---|---|---|---|---|---|
-| Conquest | 2700 | 72% | 1.37 over | 1317 / 2606 / 2294 / 0 | yes |
-| Destruction | 3000 | 60% | 1.35 over | 1944 / 3109 / 3676 / 0 | yes |
-| Potency | 3000 | 80% | 1.08 on | 550 / 1337 / 1436 / 0 | yes |
-| Judgement | 2700 | 85% | 1.08 on | 1096 / 267 / 1416 / 0 | yes |
-| Ambition | 2700 | 86% | 1.07 on | 1123 / 161 / 1560 / 0 | yes |
-| Equilibrium | 2700 | 78% | 1.04 on | 1606 / 0 / 0 / 0 | yes |
-| Decay | 2700 | 63% | 1.03 on | 968 / 1448 / 42 / 0 | yes |
-| Hostility | 3000 | 64% | 1.00 on | 908 / 1548 / 1323 / 0 | yes |
-| Supremacy | 2700 | 100% | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Pain | 2400 | 100% | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Fluidity | 2100 | 100% | 1.00 on | 0 / 0 / 0 / 0 | yes |
-| Creation | 2400 | 85% | 0.99 on | 645 / 95 / 0 / 0 | yes |
-| Rebirth | 3300 | 70% | 0.97 on | 2018 / 0 / 0 / 0 | yes |
-| Wisdom | 3000 | 60% | 0.97 on | 812 / 1681 / 830 / 0 | yes |
-| Resonance | 3300 | 86% | 0.97 on | 480 / 293 / 993 / 0 | - |
-| Justice | 3300 | 76% | 0.93 on | 103 / 1185 / 670 / 0 | yes |
-| Vibrance | 2700 | 87% | 0.92 on | 279 / -11 / 0 / 0 | yes |
-| Finesse | 3000 | 60% | 0.92 on | 1814 / 314 / 2653 / 0 | yes |
-| Ruin | 3000 | 60% | 0.91 on | 1814 / 301 / 3532 / 0 | yes |
-| Order | 2100 | 64% | 0.91 on | 1030 / 242 / 0 / 0 | yes |
-| Divinity | 3300 | 86% | 0.91 on | 298 / 55 / 0 / 0 | yes |
-| Dominance | 3600 | 83% | 0.91 on | 545 / 64 / 994 / 0 | yes |
-| Vengeance | 3000 | 62% | 0.91 on | 1479 / 466 / 3517 / 0 | yes |
-| Passion | 3000 | 75% | 0.86 under | 750 / 20 / 0 / 0 | yes |
-| Corruption | 2100 | 86% | 0.86 under | 0 / 0 / 0 / 0 | yes |
-| Chaos | 2700 | 78% | 0.85 under | 310 / 130 / 1118 / 0 | - |
-| Glory | 2700 | 52% | 0.84 under | 1093 / 886 / 3221 / 0 | yes |
-| Subjugation | 3000 | 64% | 0.84 under | 1315 / 31 / 0 / 0 | yes |
-| Adamance | 3000 | 65% | 0.81 under | 896 / 208 / 657 / 0 | yes |
-| Voracity | 3000 | 65% | 0.81 under | 1060 / 37 / 42 / 0 | yes |
-| Faith | 2700 | 43% | 0.81 under | 1744 / 562 / 0 / 0 | yes |
-| Assimilation | 3000 | 78% | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Betrayal | 3300 | 56% | 0.78 under | 1187 / 428 / 3419 / 0 | yes |
-| Pursuit | 2700 | 78% | 0.78 under | 0 / 0 / 0 / 0 | yes |
-| Zeal | 2700 | 59% | 0.75 under | 949 / 0 / 1366 / 0 | yes |
-| Influence | 2700 | 75% | 0.75 under | 0 / 0 / 0 / 0 | yes |
-| Defiance | 3000 | 60% | 0.74 under | 916 / 0 / 821 / 0 | yes |
-| Rampancy | 2400 | 46% | 0.74 under | 931 / 570 / 2433 / 0 | yes |
-| Valor | 3000 | 43% | 0.74 under | 1956 / 84 / 1284 / 0 | yes |
-| Preservation | 2700 | 61% | 0.71 under | 490 / 142 / 1001 / 0 | yes |
-| Rage | 2400 | 50% | 0.68 under | 964 / 0 / 1789 / 0 | yes |
-| Empathy | 3000 | 65% | 0.65 under | 0 / 0 / 0 / 0 | - |
-| Momentum | 2700 | 65% | 0.65 under | 0 / 0 / 0 / 0 | yes |
-| Hope | 3000 | 43% | 0.64 under | 1404 / 0 / 0 / 0 | yes |
-| Inevitability | 3000 | 63% | 0.63 under | 0 / 0 / 0 / 0 | yes |
-| Fate | 3000 | 63% | 0.63 under | 0 / 0 / 0 / 0 | yes |
-| Impulse | 2400 | 62% | 0.62 under | 0 / 0 / 0 / 0 | yes |
-| Stability | 2400 | 62% | 0.62 under | 0 / 0 / 0 / 0 | yes |
-| Pestilence | 3000 | 62% | 0.62 under | 0 / 0 / 0 / 0 | - |
-| Oppression | 2700 | 56% | 0.60 under | 243 / 53 / 0 / 0 | - |
-| Grace | 2400 | 60% | 0.60 under | 0 / 0 / 0 / 0 | yes |
-| Strife | 2400 | 58% | 0.58 under | 2 / 0 / 0 / 0 | yes |
-| Retribution | 2400 | 50% | 0.50 under | 0 / 0 / 0 / 0 | yes |
-| Furor | 3000 | 38% | 0.49 under | 556 / 176 / 581 / 0 | yes |
-| Insight | 3300 | 32% | 0.48 under | 603 / 617 / 581 / 0 | - |
-| Harmony | 2700 | 46% | 0.46 under | 0 / 0 / 0 / 0 | - |
-| Prosperity | 3300 | 41% | 0.42 under | 76 / 0 / 0 / 0 | yes |
-| Duress | 2700 | 39% | 0.39 under | 0 / 0 / 0 / 0 | - |
-| Devotion | 2400 | 34% | 0.34 under | 0 / 0 / 0 / 0 | yes |
+| Item | Price | Stats % | Basic build (viridian_basic) | Basic build: worth at 25:00, bought then / bought at 9:00 | Passive: duel / gank / kill / reach | pool |
+|---|---|---|---|---|---|---|
+| Conquest | 2700 | 72% | 1.37 over | 1.06 / 1.06 | 1353 / 2563 / 2172 / 0 | yes |
+| Destruction | 3000 | 60% | 1.18 over | 0.86 / 0.86 | 1564 / 2358 / 4353 / 0 | yes |
+| Potency | 3000 | 80% | 1.05 on | 1.34 / 1.34 | 393 / 1289 / 1352 / 0 | yes |
+| Equilibrium | 2700 | 78% | 1.05 on | 1.08 / 1.08 | 1631 / 0 / 0 / 0 | yes |
+| Judgement | 2700 | 85% | 1.03 on | 0.95 / 0.95 | 760 / 355 / 1253 / 0 | yes |
+| Creation | 2400 | 85% | 1.02 on | 1.00 / 1.00 | 819 / 79 / 0 / 0 | yes |
+| Ambition | 2700 | 86% | 1.01 on | 1.05 / 1.05 | 882 / 46 / 168 / 0 | yes |
+| Supremacy | 2700 | 100% | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Pain | 2400 | 100% | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Fluidity | 2100 | 100% | 1.00 on | 1.00 / 1.00 | 0 / 0 / 0 / 0 | yes |
+| Glory | 2700 | 52% | 1.00 on | 0.87 / 0.87 | 1557 / 1345 / 2965 / 0 | yes |
+| Vengeance | 3000 | 62% | 0.99 on | 0.78 / 0.78 | 1647 / 857 / 2299 / 0 | yes |
+| Rebirth | 3300 | 70% | 0.96 on | 0.97 / 0.97 | 1983 / 0 / 0 / 0 | yes |
+| Justice | 3300 | 76% | 0.96 on | 1.27 / 1.27 | 287 / 1210 / 1642 / 0 | yes |
+| Dominance | 3600 | 83% | 0.96 on | 1.12 / 1.12 | 379 / 623 / 1458 / 0 | yes |
+| Vibrance | 2700 | 87% | 0.93 on | 0.91 / 0.91 | 317 / 18 / 0 / 0 | yes |
+| Divinity | 3300 | 86% | 0.91 on | 0.91 / 0.91 | 281 / 46 / 265 / 0 | yes |
+| Resonance | 3300 | 86% | 0.90 on | 0.89 / 0.89 | 172 / 112 / 567 / 0 | - |
+| Order | 2100 | 64% | 0.90 on | 0.86 / 0.86 | 1000 / 219 / 0 / 0 | yes |
+| Finesse | 3000 | 60% | 0.90 on | 0.76 / 0.76 | 1210 / 822 / 1708 / 0 | yes |
+| Betrayal | 3300 | 56% | 0.89 under | 0.76 / 0.76 | 1544 / 930 / 1944 / 0 | yes |
+| Adamance | 3000 | 65% | 0.89 under | 0.80 / 0.80 | 963 / 646 / 0 / 0 | yes |
+| Preservation | 2700 | 61% | 0.89 under | 0.73 / 0.73 | 745 / 922 / 508 / 0 | yes |
+| Chaos | 2700 | 78% | 0.88 under | 0.84 / 0.84 | 456 / 155 / 1233 / 0 | - |
+| Passion | 3000 | 75% | 0.87 under | 0.89 / 0.89 | 797 / 17 / 0 / 0 | yes |
+| Ruin | 3000 | 60% | 0.87 under | 0.83 / 0.83 | 1542 / 277 / 2601 / 0 | yes |
+| Corruption | 2100 | 86% | 0.86 under | 0.86 / 0.86 | 0 / 0 / 0 / 0 | yes |
+| Voracity | 3000 | 65% | 0.84 under | 0.79 / 0.79 | 1263 / 28 / 194 / 0 | yes |
+| Subjugation | 3000 | 64% | 0.83 under | 0.83 / 0.83 | 1214 / 43 / 0 / 0 | yes |
+| Hostility | 3000 | 64% | 0.81 under | 0.62 / 0.62 | 990 / 134 / 1119 / 0 | yes |
+| Faith | 2700 | 43% | 0.80 under | 0.66 / 0.66 | 1783 / 514 / 0 / 0 | yes |
+| Assimilation | 3000 | 78% | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Pursuit | 2700 | 78% | 0.78 under | 0.78 / 0.78 | 0 / 0 / 0 / 0 | yes |
+| Defiance | 3000 | 60% | 0.77 under | 0.78 / 0.78 | 1144 / 0 / 2440 / 0 | yes |
+| Valor | 3000 | 43% | 0.77 under | 0.70 / 0.70 | 2163 / 93 / 638 / 0 | yes |
+| Rampancy | 2400 | 46% | 0.76 under | 0.84 / 0.84 | 963 / 685 / 1532 / 0 | yes |
+| Decay | 2700 | 63% | 0.75 under | 0.58 / 0.66 | 754 / -1 / 795 / 0 | yes |
+| Influence | 2700 | 75% | 0.75 under | 0.75 / 0.75 | 0 / 0 / 0 / 0 | yes |
+| Wisdom | 3000 | 60% | 0.73 under | 0.58 / 0.58 | 600 / 314 / 627 / 0 | yes |
+| Zeal | 2700 | 59% | 0.72 under | 0.74 / 0.74 | 805 / 0 / 486 / 0 | yes |
+| Empathy | 3000 | 65% | 0.65 under | 0.65 / 0.65 | 0 / 0 / 0 / 0 | - |
+| Momentum | 2700 | 65% | 0.65 under | 0.65 / 0.65 | 0 / 0 / 0 / 0 | yes |
+| Inevitability | 3000 | 63% | 0.63 under | 0.63 / 0.63 | 0 / 0 / 0 / 0 | yes |
+| Fate | 3000 | 63% | 0.63 under | 0.63 / 0.63 | 0 / 0 / 0 / 0 | yes |
+| Hope | 3000 | 43% | 0.63 under | 0.66 / 0.66 | 1318 / 0 / 0 / 0 | yes |
+| Impulse | 2400 | 62% | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | yes |
+| Stability | 2400 | 62% | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | yes |
+| Pestilence | 3000 | 62% | 0.62 under | 0.62 / 0.62 | 0 / 0 / 0 / 0 | - |
+| Grace | 2400 | 60% | 0.60 under | 0.60 / 0.60 | 0 / 0 / 0 / 0 | yes |
+| Oppression | 2700 | 56% | 0.60 under | 0.60 / 0.60 | 211 / 48 / 0 / 0 | - |
+| Rage | 2400 | 50% | 0.59 under | 0.61 / 0.61 | 484 / 0 / 1356 / 0 | yes |
+| Strife | 2400 | 58% | 0.58 under | 0.58 / 0.92 | 2 / 0 / 0 / 0 | yes |
+| Retribution | 2400 | 50% | 0.50 under | 0.50 / 0.50 | 0 / 0 / 0 / 0 | yes |
+| Insight | 3300 | 32% | 0.48 under | 0.37 / 0.37 | 282 / 897 / 391 / 0 | - |
+| Harmony | 2700 | 46% | 0.46 under | 0.46 / 0.46 | 0 / 0 / 0 / 0 | - |
+| Furor | 3000 | 38% | 0.46 under | 0.46 / 0.46 | 365 / 160 / 220 / 0 | yes |
+| Prosperity | 3300 | 41% | 0.42 under | 0.42 / 0.63 | 101 / 0 / 0 / 0 | yes |
+| Duress | 2700 | 39% | 0.39 under | 0.39 / 0.39 | 0 / 0 / 0 / 0 | - |
+| Devotion | 2400 | 34% | 0.34 under | 0.34 / 0.34 | 0 / 0 / 0 / 0 | yes |
 

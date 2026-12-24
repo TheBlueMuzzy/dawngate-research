@@ -23,7 +23,8 @@ def toy():
         "types": {"items": {"A": {"tags": ["on-hit", "aoe"]}, "B": {"tags": ["shield"]}}},
         "builds": {"goals": {"x_basic": {"basic_build": ["A", "B"], "buy_times": [500, 800], "levels": [7, 9],
                                          "winning_swaps_from_search_pick": [{"slot": 1, "new": "C", "beats_tie": True},
-                                                                            {"slot": 2, "new": "A", "beats_tie": False}]}}},
+                                                                            {"slot": 2, "new": "A", "beats_tie": False}],
+                                         "winning_swaps_from_basic_build": [{"slot": 2, "old": "B", "new": "D", "beats_tie": False}]}}},
     }
 
 
@@ -72,9 +73,15 @@ def test_tags_build_and_swaps():
     assert cl.basic_build("x", tables=T) == [("A", 500, 7), ("B", 800, 9)]
     assert cl.next_buy("x", owned=("A",), tables=T) == ("B", 800, 9)
     assert cl.next_buy("x", owned=("A", "B"), tables=T) is None
-    assert [w["new"] for w in cl.swaps_at("x", tables=T)] == ["C", "A"]
-    assert [w["new"] for w in cl.swaps_at("x", beats_tie_only=True, tables=T)] == ["C"]
-    assert [w["new"] for w in cl.swaps_at("x", slot=2, tables=T)] == ["A"]
+    # default (g review 7): swaps from the FINAL build, so `old` is the build's own item
+    assert [w["new"] for w in cl.swaps_at("x", tables=T)] == ["D"]
+    assert cl.swaps_at("x", beats_tie_only=True, tables=T) == []
+    sp = dict(start="search_pick", tables=T)
+    assert [w["new"] for w in cl.swaps_at("x", **sp)] == ["C", "A"]
+    assert [w["new"] for w in cl.swaps_at("x", beats_tie_only=True, **sp)] == ["C"]
+    assert [w["new"] for w in cl.swaps_at("x", slot=2, **sp)] == ["A"]
+    with pytest.raises(ValueError):
+        cl.swaps_at("x", start="nope", tables=T)
 
 
 SHAPERS = ("basko", "petrus", "salous", "freia", "desecrator", "viridian")
@@ -91,6 +98,8 @@ def test_the_real_tables_answer_for_all_six():
         assert cl.worth_at(sh, b[0][0], minute=12, tables=T) is not None
         assert len(cl.best_value(sh, minute=15, tables=T)) == 5
         assert cl.answers_to(sh, ["Faris", "Renzo"], tables=T)["answers"]
+        for w in cl.swaps_at(sh, tables=T):          # g review 7: each swap replaces the build's own item
+            assert b[w["slot"] - 1][0] == w["old"], (sh, w)
     assert "on-hit" in cl.item_tags("Vengeance", tables=T)
     # Faith: worth more vs magic kits than vs the average one, less vs physical (coach_threat.md)
     assert cl.threat_value("basko", "Faith", "magic", tables=T) > 0 > cl.threat_value("basko", "Faith", "physical", tables=T)
@@ -99,3 +108,43 @@ def test_the_real_tables_answer_for_all_six():
     w = cl.worth("basko", "Conquest", tables=T)
     assert cl.worth_at("basko", "Conquest", minute=15, tables=T) == pytest.approx(w["by_anchor"][1])
     assert sum(w["by_anchor"]) / 3 == pytest.approx(w["efficiency"], abs=2e-3)
+
+
+def test_threat_value_reads_that_group_on_a_hand_made_table():
+    """bb5bc43 gap: a lookup that ignores `group` (another group's value, same sign) or
+    returns a number for a group with no kits must fail here."""
+    T = toy()
+    T["threat"]["shapers"]["x"]["groups"]["A"]["groups"] = {
+        "magic": {"vs_all": 250.0, "n": 1, "extrapolated": True}, "burst": {"vs_all": 40.0, "n": 1},
+        "physical": {"vs_all": -90.0, "n": 1}, "sustained": None}
+    assert cl.threat_value("x", "A", "magic", tables=T) == 250.0
+    assert cl.threat_value("x", "A", "burst", tables=T) == 40.0          # not magic's 250
+    assert cl.threat_value("x", "A", "physical", tables=T) == -90.0
+    assert cl.threat_value("x", "A", "sustained", tables=T) is None      # the item exists, the group has no kit
+    assert cl.threat_value("x", "A", "cc_heavy", tables=T) is None
+    assert cl.threat_value("x", "Nope", "magic", tables=T) is None
+    assert cl.threat_value("x", "A", "magic", tables=T, with_flag=True) == (250.0, True)
+    assert cl.threat_value("x", "A", "burst", tables=T, with_flag=True) == (40.0, False)
+
+
+def test_answers_to_counts_the_extrapolated_cells():
+    T = toy()
+    T["threat"]["shapers"]["x"]["vs_kits"]["K1"]["extrapolated"] = {"B": "above_ladder"}
+    a = {r["item"]: r for r in cl.answers_to("x", ["K1", "K2"], tables=T)["answers"]}
+    assert a["B"]["extrapolated"] == 1 and a["A"]["extrapolated"] == 0
+
+
+def test_worth_to_end_and_best_value_read_end():
+    """g review 2: bought now, worth at the last moment (to_end), on the same straight line as worth_at."""
+    T = toy()
+    its = T["worth"]["shapers"]["x"]["items"]
+    its["A"]["goals"]["x_basic"]["to_end"] = [0.6, 0.6, 0.6]
+    its["B"]["goals"]["x_basic"]["to_end"] = [2.0, 1.6, 1.3]                    # grows: worth most bought early
+    assert cl.worth_to_end("x", "B", minute=9, tables=T) == pytest.approx(2.0)
+    assert cl.worth_to_end("x", "B", minute=12, tables=T) == pytest.approx(1.8)
+    assert cl.worth_to_end("x", "B", level=16, tables=T) == pytest.approx(1.3)
+    assert cl.worth_to_end("x", "C", minute=9, tables=T) is None                 # no to_end stored
+    assert [k for k, _ in cl.best_value("x", minute=9, read="end", tables=T)] == ["B", "A"]
+    assert [k for k, _ in cl.best_value("x", minute=9, tables=T)] == ["A", "B"]   # read now: A 1.0 > B 0.5
+    with pytest.raises(ValueError):
+        cl.best_value("x", minute=9, read="later", tables=T)

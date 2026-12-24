@@ -117,7 +117,7 @@
    "unless": {
     "haste_to_attack_speed_at_least": 1.0
    },
-   "why": "every one of the six scales his damage with Power and must live through a gank: an item with no Power and no Health / Armor / MR (only Haste / Mastery) is a caster's; kept when Haste turns fully into attack speed (Freia)"
+   "why": "an item with no Power and no Health / Armor / MR (only Haste / Mastery and a passive). Dropped because the fights say so, not because Mastery is no damage stat (it is, for everyone: crit and overload): no swap of one of these into any slot of his basic build wins the grid by more than the tie (checked swap by swap: results/pool_swaps.json). Kept when Haste turns fully into attack speed (Freia)"
   },
   {
    "id": "on_hit_needs_basics",

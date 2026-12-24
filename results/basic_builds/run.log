@@ -1,3 +1,4 @@
+##### SUPERSEDED (g review, 2026-12-23): PASS 1, lines below up to PASS 2 = basko / freia / salous on the code BEFORE the climb existed. Not what results/basic_builds/*.json hold.
 
 === Basic build (basko); first back []; vim curve [(0, 0), (366, 1794), (600, 3200), (1500, 17100)]
   curves from the tree (default, basko/human/human2014): ['camp:buff-ugger-w', 'pigs']; first back 366 s (fixed 363), Vim then 1794 (fixed 1786), at 10:00 3200 (fixed 3316); chosen: best at 8:00
@@ -69,6 +70,7 @@
   swaps: 270 single-slot swaps judged at the centre
   swaps: 12 on the grid x 81 scenarios
   salous_basic: pick ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice']; vs suggested +0.1621 (beats it); 11 winning swaps, 0 beat the tie
+##### SUPERSEDED (g review, 2026-12-23): PASS 2 = all 6 on the climb code, on the OLD Haste formula (flat_pct + 40% cap). The step (g) build JSONs came from this pass; the g review re-run (PASS 3, below) replaces them.
 
 === Basic build (desecrator); first back []; vim curve [(0, 0), (334, 1714), (600, 3454), (1500, 17100)]
   curves from the tree (default, desecrator/human/human2014): ['camp:fungus-w', 'pigs', 'back']; first back 334 s (fixed 361), Vim then 1714 (fixed 1783), at 10:00 3454 (fixed 3375); chosen: best at 8:00
@@ -222,3 +224,4 @@
   swaps: 270 single-slot swaps judged at the centre
   swaps: 12 on the grid x 81 scenarios
   salous_basic: search pick ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice']; 11 winning swaps from it, 0 beat the tie; basic build ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice'] (grid mean +0.0580); vs suggested +0.1621 (beats it)
+##### PASS 3 (g review re-run, 2026-12-23): all 6 on the ENGINE Haste formula (ratio, no cap, attack speed in one sum), PYTHONHASHSEED=0. These are what results/basic_builds/*.json hold now.

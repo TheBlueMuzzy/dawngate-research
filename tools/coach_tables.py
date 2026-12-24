@@ -41,6 +41,15 @@ SHAPERS = ("basko", "petrus", "salous", "freia", "desecrator", "viridian")
 THREAT_ANCHOR = 1                 # 15:00, level 11: the middle of the game
 HARD_CC = ("stun", "root", "silence", "fear", "knock", "taunt", "suppress", "impale", "charm", "sleep")
 BURST_WINDOW_S = 3.0
+# g review 3: at an even enemy our jungler won every kit duel (jungler_wins 1.0
+# for all 16 kits), so the margin ran into its ceiling (1.0 = full Health and
+# the kit dead) and 105 item cells were read past the top of the ladder by a
+# straight line. The kit duels now face a stronger enemy (2 items' worth more
+# vim, i.e. 2 x 2850) on a longer ladder, so the cells are measured; any cell
+# still outside the ladder (or at the ceiling) is flagged, never hidden.
+THREAT_ENEMY_EXTRA_VIM = 5700.0
+THREAT_LADDER = [0, 750, 1500, 2250, 3000, 4500, 6000, 9000, 12000]
+CEILING = 1.0 - 1e-9              # the kit duel's best margin: he's at full Health, the kit is dead
 # Groups of enemy kits (thresholds on the measured profile; one line why each):
 PROFILE_RULES = {
     "physical": "70% or more of what it dealt him was physical",
@@ -81,8 +90,36 @@ def worth_rows(vv, goals_sh):
                               "passive_ratio": round(c["passive_worth"] / d["passive_price"], 3) if d["passive_price"] > 100 else None,
                               # the same efficiency at each moment (the shaper's anchors: 9:00 / 15:00 / 25:00 on his curve)
                               "by_anchor": [round((d["stat_price"] + p) / d["price"], 3) for p in c["passive_by_anchor"]]}
+            r["goals"][gk].update(grown_worth(d, g["judge"], A))
         rows.append(r)
     return rows
+
+
+def grown_worth(d, weights, A):
+    """g review 2: items that GROW after you buy them (kill stacks: Strife,
+    Decay, Prosperity) are worth more when bought early. The worth runs
+    already measure an item bought at anchor i and read at a later anchor j
+    (vim_values "with" key "j/i"); `efficiency` above only reads i = j.
+      by_bought[i][j] = efficiency bought at anchor i, read at anchor j (None for j < i)
+      to_end[i]       = by_bought[i][last]: bought at anchor i, worth at the last one (25:00)
+      grown_passive   = the passive's vim bought at the first anchor, read at the last."""
+    ws = {k: w for k, w in weights.items() if w}
+    mat, pas = [], []
+    for i in range(A):
+        row, prow = [], []
+        for j in range(A):
+            cell = d["with"].get(f"{j}/{i}") if j >= i else None
+            if cell is None:
+                row.append(None)
+                prow.append(None)
+                continue
+            p = s2._weighted(cell, ws) - s2._weighted(d["stats_only"][str(j)], ws)
+            prow.append(p)
+            row.append(round((d["stat_price"] + p) / d["price"], 3))
+        mat.append(row)
+        pas.append(prow)
+    return {"by_bought": mat, "to_end": [mat[i][A - 1] for i in range(A)],
+            "grown_passive": None if pas[0][A - 1] is None else round(pas[0][A - 1], 1)}
 
 
 def worth_table(vvg=None, goals=None):
@@ -108,14 +145,20 @@ WORTH_SCHEMA = [
     "shapers.<shaper>.anchors = [{t (s), level}]: the moments worth is measured at, on his own tree curve.",
     "shapers.<shaper>.goals.<goal> = {name, judge weights}.",
     "shapers.<shaper>.items.<item> = {price, stat_price, passive_price, stat_share, in_basic_pool, passive_by_judge.<judge> (vim, mean of the anchors),",
-    "  goals.<goal> = {efficiency (mean of the anchors), verdict under/on/over, passive_worth (vim), passive_ratio, by_anchor [efficiency per anchor]}}.",
+    "  goals.<goal> = {efficiency (mean of the anchors), verdict under/on/over, passive_worth (vim), passive_ratio, by_anchor [efficiency per anchor],",
+    "    by_bought [i][j] (efficiency bought at anchor i, read at anchor j; null for j < i), to_end [i] (bought at anchor i, read at the last),",
+    "    grown_passive (passive vim bought at the first anchor, read at the last)}}.",
+    "efficiency / by_anchor read each moment's item as bought THEN (no kill stacks yet); to_end sees the items that grow after you buy them.",
     "efficiency = (stats at the shop's vim rates + passive worth for him) / price; 1.0 = fair price for him.",
-    "Read it with tools/coach_lookup.py (worth, worth_at, best_value)."]
+    "Read it with tools/coach_lookup.py (worth, worth_at, worth_to_end, best_value(read='now' | 'end'))."]
 
 THREAT_SCHEMA = [
     "profiles.<enemy kit> = {magic_share, burst_share (first 3 s), hard_cc_s, slow_s, groups [physical|magic|burst|sustained|cc_heavy]}: measured vs our 6.",
-    "shapers.<shaper>.vs_kits.<enemy kit> = {ladder [plain-stat ladder margins], items.<item> = vim of the item in a 15:00 duel vs that kit}.",
-    "shapers.<shaper>.groups.<item> = {all (mean vim vs the 16 kits), n_kits, groups.<group> = {vs_all (vim more than vs the average kit), n} or null}.",
+    "shapers.<shaper>.vs_kits.<enemy kit> = {ladder [plain-stat ladder margins, on ladder_vim], items.<item> = vim of the item in a 15:00 duel vs that kit,",
+    "  margins.<item> = its duel margin, extrapolated.<item> = above_ladder | below_ladder | saturated (only the cells NOT measured inside the ladder)}.",
+    "shapers.<shaper>.groups.<item> = {all (mean vim vs the 16 kits), n_kits, extrapolated (any kit cell flagged), extrapolated_kits,",
+    "  groups.<group> = {vs_all (vim more than vs the average kit), n, n_extrapolated, extrapolated} or null}.",
+    "enemy = the even enemy + enemy_extra_vim (so the duels don't all end at the ceiling); ladder_vim = the plain-stat ladder.",
     "shapers.<shaper>.mix.<item> = {physical_heavy, centre, magic_heavy}: efficiency vs the average enemy at that damage mix.",
     "Read it with tools/coach_lookup.py (enemy_groups, answers_to)."]
 
@@ -129,17 +172,23 @@ def write_worth(out):
          f"  Over the curve (a bargain for him) above {1 + out['band']:.2f}, under (overpriced for him) below {1 - out['band']:.2f}.",
          "- One column per goal: each goal weighs the judges its own way (duel / gank / kill / clear Health / reach), so the same item can be a bargain in one goal and overpriced in another.",
          "- **Passive by judge** = vim of the passive alone (item minus its stats), mean of 9:00 / 15:00 / 25:00. No clear-speed judge (Muzzy: clear speed only matters for the first back).",
-         "- `pool` = in his basic-build pool (data/item_pools.json).", ""]
+         "- `pool` = in his basic-build pool (data/item_pools.json).",
+         "- **Worth at 25:00: bought then / bought at 9:00** (g review): the goal columns read each moment's item as bought at that moment, "
+         "so an item that grows after you buy it (kill stacks: Strife, Decay, Prosperity) looks poor there. This column reads it at the last "
+         "moment (25:00 on his curve) twice: bought at 25:00, and bought at the first moment (9:00). A bigger second number = it grows.", ""]
     for sh, d in out["shapers"].items():
         gks = list(d["goals"])
         L.append(f"## {sh.capitalize()}")
         L.append("")
-        L.append("| Item | Price | Stats % | " + " | ".join(f"{d['goals'][g]['name']} ({g})" for g in gks)
-                 + " | Passive: duel / gank / kill / reach | pool |")
-        L.append("|---|---|---|" + "---|" * len(gks) + "---|---|")
         basic = next((g for g in gks if g.endswith("_basic")), gks[0])
+        L.append("| Item | Price | Stats % | " + " | ".join(f"{d['goals'][g]['name']} ({g})" for g in gks)
+                 + f" | {d['goals'][basic]['name']}: worth at 25:00, bought then / bought at 9:00"
+                 + " | Passive: duel / gank / kill / reach | pool |")
+        L.append("|---|---|---|" + "---|" * len(gks) + "---|---|---|")
         for r in sorted(d["items"].values(), key=lambda r: -r["goals"][basic]["efficiency"]):
             cells = [f"{r['goals'][g]['efficiency']:.2f} {r['goals'][g]['verdict']}" for g in gks]
+            te = r["goals"][basic].get("to_end") or [None]
+            cells.append("-" if te[0] is None else f"{r['goals'][basic]['by_anchor'][-1]:.2f} / {te[0]:.2f}")
             pj = r["passive_by_judge"]
             pv = " / ".join("-" if pj.get(k) is None else f"{pj[k]:.0f}" for k in ("duel", "gank", "kill", "reach"))
             L.append(f"| {r['item']} | {r['price']} | {r['stat_share']:.0%} | " + " | ".join(cells)
@@ -194,8 +243,7 @@ def _profile_job(sh, enemy, dt):
     KNOBS["dt"] = dt
     setup = s2.shaper_setup(sh)
     ref = s2.anchor_setup(setup, THREAT_ANCHOR, 2850.0)
-    ctx = s2._anchor_ctx(sh, THREAT_ANCHOR)
-    check = {"level": ctx["level"], "game_time_s": ctx["t"], "creature_kills": ctx["kills"], "enemy_vim": ctx["enemy_vim"]}
+    check = threat_check(sh)
     rec = _recording_fight()
     old = ek.Fight
     seen = []
@@ -260,6 +308,27 @@ def enemy_profiles(enemies=None, shapers=SHAPERS):
 
 
 # ------------------------------------------------------------ (b) items vs each kit
+def threat_check(sh):
+    """The kit duel's moment (15:00, level 11) with the enemy THREAT_ENEMY_EXTRA_VIM stronger (g review 3)."""
+    ctx = s2._anchor_ctx(sh, THREAT_ANCHOR)
+    return {"level": ctx["level"], "game_time_s": ctx["t"], "creature_kills": ctx["kills"],
+            "enemy_vim": ctx["enemy_vim"] + THREAT_ENEMY_EXTRA_VIM}
+
+
+def cell_flag(y, lad):
+    """Where an item's margin falls on its kit's ladder (g review 3):
+    None = inside (measured); "above_ladder" / "below_ladder" = read by the
+    straight-line extension (extrapolated); "saturated" = at the duel's
+    ceiling (the vim is a lower bound)."""
+    if y >= CEILING:
+        return "saturated"
+    if y > max(lad):
+        return "above_ladder"
+    if y < min(lad):
+        return "below_ladder"
+    return None
+
+
 def _kit_job(setup, check, enemy, dt):
     import late_game as lg
     KNOBS["dt"] = dt
@@ -273,9 +342,8 @@ def items_vs_kits(sh, items, enemies, steps=None, log=print):
     steps = steps or s2.STEPS
     setup = s2.shaper_setup(sh)
     j = THREAT_ANCHOR
-    ctx = s2._anchor_ctx(sh, j)
-    check = {"level": ctx["level"], "game_time_s": ctx["t"], "creature_kills": ctx["kills"], "enemy_vim": ctx["enemy_vim"]}
-    ladder = KNOBS["sim2_bundle_ladder"]
+    check = threat_check(sh)
+    ladder = THREAT_LADDER
     variants = [("ladder", x) for x in ladder] + [("item", n) for n in items]
     args = []
     for e in enemies:
@@ -293,15 +361,21 @@ def items_vs_kits(sh, items, enemies, steps=None, log=print):
         its = vals[q + len(ladder):q + len(variants)]
         q += len(variants)
         to_vim = ladder_reader(ladder, lad)
+        flags = {nm: cell_flag(y, lad) for nm, y in zip(items, its)}
         out[e] = {"ladder": [round(x, 4) for x in lad],
-                  "items": {nm: to_vim(y) for nm, y in zip(items, its)}}
+                  "items": {nm: to_vim(y) for nm, y in zip(items, its)},
+                  "margins": {nm: round(y, 4) for nm, y in zip(items, its)},
+                  "extrapolated": {nm: f for nm, f in flags.items() if f is not None}}
     return out
 
 
 def ladder_reader(ladder, ys):
     """margin -> vim on one ladder (search2.converter's reading, one judge);
-    None when the ladder doesn't move (the fight is decided whatever he has)."""
-    to_vim, _ = s2.converter(ladder, {0: {k: list(ys) for k in s2.JUDGES}})
+    None when the ladder doesn't move (the fight is decided whatever he has).
+    Only the duel judge gets the kit duel's ladder (the others get a flat
+    one, so they read None): a reader on the wrong judge can't pass as the
+    duel (g review 5)."""
+    to_vim, _ = s2.converter(ladder, {0: {k: (list(ys) if k == "duel" else [0.0] * len(ys)) for k in s2.JUDGES}})
 
     def f(y):
         v = to_vim(0, "duel", y)
@@ -317,10 +391,15 @@ def group_values(vs_kits, profiles, items):
     for n in items:
         allv = [vs_kits[e]["items"][n] for e in vs_kits if vs_kits[e]["items"].get(n) is not None]
         mean_all = float(np.mean(allv)) if allv else None
-        row = {"all": None if mean_all is None else round(mean_all, 1), "n_kits": len(allv), "groups": {}}
+        flagged = [e for e in vs_kits if (vs_kits[e].get("extrapolated") or {}).get(n)]
+        row = {"all": None if mean_all is None else round(mean_all, 1), "n_kits": len(allv), "groups": {},
+               "extrapolated_kits": flagged, "extrapolated": bool(flagged)}
         for g in PROFILE_RULES:
-            vs = [vs_kits[e]["items"][n] for e in vs_kits if g in profiles[e]["groups"] and vs_kits[e]["items"].get(n) is not None]
-            row["groups"][g] = None if not vs or mean_all is None else {"vs_all": round(float(np.mean(vs)) - mean_all, 1), "n": len(vs)}
+            ks = [e for e in vs_kits if g in profiles[e]["groups"] and vs_kits[e]["items"].get(n) is not None]
+            vs = [vs_kits[e]["items"][n] for e in ks]
+            fl = [e for e in ks if e in flagged]
+            row["groups"][g] = None if not vs or mean_all is None else {"vs_all": round(float(np.mean(vs)) - mean_all, 1), "n": len(vs),
+                                                                        "n_extrapolated": len(fl), "extrapolated": bool(fl)}
         out[n] = row
     return out
 
@@ -351,7 +430,8 @@ def threat_table(shapers=SHAPERS, log=print):
     out = {"note": __doc__.strip().split("\n\n")[0], "schema": THREAT_SCHEMA, "modelled": "duel at 15:00 (level 11) vs each kit; physical/magic from the average enemy at the damage-mix file's mixes",
            "not_modelled": ["team fights / several enemies at once", "enemy items beyond plain stats", "skill-shot misses in a duel (every ability lands)",
                             "the enemy jungler's own build"],
-           "profile_rules": PROFILE_RULES, "burst_window_s": BURST_WINDOW_S, "profiles": prof, "mixes": vvg["mixes"], "shapers": {}}
+           "profile_rules": PROFILE_RULES, "burst_window_s": BURST_WINDOW_S, "enemy_extra_vim": THREAT_ENEMY_EXTRA_VIM,
+           "ladder_vim": THREAT_LADDER, "profiles": prof, "mixes": vvg["mixes"], "shapers": {}}
     for sh in shapers:
         t = time.time()
         items = pools[sh]
@@ -363,13 +443,28 @@ def threat_table(shapers=SHAPERS, log=print):
     return out
 
 
+def count_flags(out):
+    """'n of N item-vs-kit cells (above / below / saturated)' over all shapers."""
+    from collections import Counter
+    c, n = Counter(), 0
+    for d in out["shapers"].values():
+        for k in d["vs_kits"].values():
+            n += sum(v is not None for v in k["items"].values())
+            c.update((k.get("extrapolated") or {}).values())
+    tot = sum(c.values())
+    return (f"{tot} of {n} item-vs-kit cells (" + ", ".join(f"{k} {v}" for k, v in sorted(c.items())) + ")") if tot else f"none of {n}"
+
+
 def write_threat(out):
     with open(os.path.join(RESULTS, "coach_threat.json"), "w", encoding="utf-8", newline="") as f:
         json.dump(out, f, indent=1)
     L = ["# Coach table (b): item value vs the enemy's threat (Sim 2.0 step g)", "",
          "Made by `tools/coach_tables.py`. Honest scope: **modelled** = a 1v1 duel at 15:00 (level 11) against each enemy kit "
          "(its real abilities, damage types and crowd control on him), and the average enemy at the physical-heavy / magic-heavy mix.",
-         "**Not modelled**: " + "; ".join(out["not_modelled"]) + ".", "",
+         "**Not modelled**: " + "; ".join(out["not_modelled"]) + ".",
+         f"The kit duels face an enemy {out['enemy_extra_vim']:.0f} vim stronger than even (g review: at even, our jungler won every "
+         f"duel and the margins hit their ceiling); items are read in vim on a plain-stat ladder of {out['ladder_vim']}.",
+         f"Cells NOT measured inside the ladder: {count_flags(out)}.", "",
          "## The enemy kits, measured against our six junglers (mean)", "",
          "| Enemy | magic share | first 3 s share | hard CC s | slow s | groups |", "|---|---|---|---|---|---|"]
     for e, p in sorted(out["profiles"].items()):
@@ -381,7 +476,9 @@ def write_threat(out):
         L.append(f"## {sh.capitalize()}")
         L.append("")
         L.append("Vim vs all 16 kits (mean), then how much more (+) or less (-) the item is worth against each threat group "
-                 "than against the average kit; then efficiency vs a physical-heavy / magic-heavy team (the average enemy).")
+                 "than against the average kit; then efficiency vs a physical-heavy / magic-heavy team (the average enemy). "
+                 "**(e)** = at least one kit cell in it is NOT measured inside the ladder (read past its ends, or at the duel's ceiling): "
+                 "its size is a guess (coach_threat.json `extrapolated`).")
         L.append("")
         L.append("| Item | vs kits (vim) | physical | magic | burst | sustained | cc heavy | eff. phys-heavy / magic-heavy |")
         L.append("|---|---|---|---|---|---|---|---|")
@@ -390,9 +487,9 @@ def write_threat(out):
             cells = []
             for g in ("physical", "magic", "burst", "sustained", "cc_heavy"):
                 x = r["groups"].get(g)
-                cells.append("-" if not x else f"{x['vs_all']:+.0f}")
+                cells.append("-" if not x else f"{x['vs_all']:+.0f}" + (" (e)" if x.get("extrapolated") else ""))
             m = d["mix"][n]
-            allv = "-" if r["all"] is None else f"{r['all']:.0f}"
+            allv = "-" if r["all"] is None else f"{r['all']:.0f}" + (" (e)" if r.get("extrapolated") else "")
             L.append(f"| {n} | {allv} | " + " | ".join(cells)
                      + f" | {m['physical_heavy']:.2f} / {m['magic_heavy']:.2f} |")
         L.append("")
