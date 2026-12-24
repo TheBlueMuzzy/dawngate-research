@@ -30,6 +30,9 @@ def toy():
 def test_worth_reads_his_basic_goal_by_default():
     T = toy()
     assert cl.worth("x", "A", tables=T)["efficiency"] == pytest.approx(0.8)
+    T["worth"]["shapers"]["x"]["items"]["A"]["goals"]["x_burst"] = {"efficiency": 1.4, "by_anchor": [1.4, 1.4, 1.4]}
+    assert cl.worth("x", "A", goal="x_burst", tables=T)["efficiency"] == 1.4      # another goal, another number
+    assert cl.worth_at("x", "A", minute=12, goal="x_burst", tables=T) == pytest.approx(1.4)
     assert cl.worth("x", "Nope", tables=T) is None
 
 

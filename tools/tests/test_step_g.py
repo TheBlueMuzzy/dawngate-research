@@ -362,3 +362,15 @@ def test_worth_rows_per_goal_never_one_number():
     assert r["passive_by_judge"]["duel"] == 1500.0 and r["passive_by_judge"]["kill"] is None
     ga = r["goals"]["a"]                                         # passive ratio = passive worth / passive price
     assert ga["passive_ratio"] == pytest.approx(ga["passive_worth"] / 1500, abs=1e-3) and ga["passive_ratio"] is not None
+
+
+def test_worth_rows_keep_each_moment():
+    """by_anchor = the efficiency at each moment, so a coach can tell 'pays now' from 'pays later'."""
+    blank = {"gank": 0.0, "kill": None, "clear_hp": 0.0, "reach": 0.0}
+    vv = {"anchors": [{"t": 540}, {"t": 1500}],
+          "items": {"X": {"price": 3000, "stat_price": 1500, "passive_price": 1500,
+                          "with": {"0/0": dict(blank, duel=1500.0), "1/1": dict(blank, duel=4500.0)},
+                          "stats_only": {"0": dict(blank, duel=1500.0), "1": dict(blank, duel=1500.0)}}}}
+    g = ct.worth_rows(vv, {"a": {"judge": {"duel": 1.0}}})[0]["goals"]["a"]
+    assert g["by_anchor"] == [pytest.approx(0.5), pytest.approx(1.5)]   # passive worth 0 at 9:00, 3000 at 25:00
+    assert g["efficiency"] == pytest.approx(1.0)
