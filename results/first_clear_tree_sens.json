@@ -1,0 +1,2409 @@
+[
+ {
+  "jungler": "basko",
+  "pool": "bots",
+  "join=0": {
+   "value": 3090.5949207784165,
+   "fixed": 2851.245891238707,
+   "gain": 239.3490295397096,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs",
+    "camp:ugger-wnw",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:51, L4, 95% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:17, L4, 94% Health: take his Money Pigs",
+    "after boar-nw at 4:43, L5, 91% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 5:23, L5, 100% Health: go back (recall + shop)",
+    "first back 5:23 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3090.5949207784165,
+   "same": true
+  },
+  "join=0.3": {
+   "value": 3090.5949207784165,
+   "fixed": 2891.5326168702386,
+   "gain": 199.0623039081779,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs",
+    "camp:ugger-wnw",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:51, L4, 95% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:17, L4, 94% Health: take his Money Pigs",
+    "after boar-nw at 4:43, L5, 91% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 5:23, L5, 100% Health: go back (recall + shop)",
+    "first back 5:23 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3090.5949207784165,
+   "same": true
+  },
+  "join=0.6": {
+   "value": 3090.5949207784165,
+   "fixed": 2931.8193425017707,
+   "gain": 158.77557827664577,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs",
+    "camp:ugger-wnw",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:51, L4, 95% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:17, L4, 94% Health: take his Money Pigs",
+    "after boar-nw at 4:43, L5, 91% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 5:23, L5, 100% Health: go back (recall + shop)",
+    "first back 5:23 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3090.5949207784165,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3090.5949207784165,
+   "fixed": 2931.8193425017707,
+   "gain": 158.77557827664577,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs",
+    "camp:ugger-wnw",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:51, L4, 95% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:17, L4, 94% Health: take his Money Pigs",
+    "after boar-nw at 4:43, L5, 91% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 5:23, L5, 100% Health: go back (recall + shop)",
+    "first back 5:23 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3090.5949207784165,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3090.5949207784165,
+   "fixed": 2931.8193425017707,
+   "gain": 158.77557827664577,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs",
+    "camp:ugger-wnw",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:51, L4, 95% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:17, L4, 94% Health: take his Money Pigs",
+    "after boar-nw at 4:43, L5, 91% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 5:23, L5, 100% Health: go back (recall + shop)",
+    "first back 5:23 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3090.5949207784165,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3090.5949207784165,
+   "fixed": 2921.072673311827,
+   "gain": 169.5222474665893,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs",
+    "camp:ugger-wnw",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:51, L4, 95% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:17, L4, 94% Health: take his Money Pigs",
+    "after boar-nw at 4:43, L5, 91% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 5:23, L5, 100% Health: go back (recall + shop)",
+    "first back 5:23 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3090.5949207784165,
+   "same": true
+  }
+ },
+ {
+  "jungler": "basko",
+  "pool": "human2014",
+  "join=0": {
+   "value": 3090.5949207784165,
+   "fixed": 2886.9614478021417,
+   "gain": 203.6334729762748,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs",
+    "camp:ugger-wnw",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:51, L4, 95% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:17, L4, 94% Health: take his Money Pigs",
+    "after boar-nw at 4:43, L5, 91% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 5:23, L5, 100% Health: go back (recall + shop)",
+    "first back 5:23 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 2896.2681398429086,
+   "same": false
+  },
+  "join=0.3": {
+   "value": 3090.5949207784165,
+   "fixed": 2935.983897387376,
+   "gain": 154.61102339104036,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs",
+    "camp:ugger-wnw",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:51, L4, 95% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:17, L4, 94% Health: take his Money Pigs",
+    "after boar-nw at 4:43, L5, 91% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 5:23, L5, 100% Health: go back (recall + shop)",
+    "first back 5:23 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3046.637807384613,
+   "same": false
+  },
+  "join=0.6": {
+   "value": 3197.007474926317,
+   "fixed": 2985.006346972611,
+   "gain": 212.00112795370615,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "camp:ugger-w",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:21, L3, 82% Health: skip ahead to fungus-w (the nearest camp up)",
+    "after fungus-w at 3:40, L4, 97% Health: skip ahead to ugger-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 4:21, L4, 98% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:47, L5, 94% Health: take his Money Pigs",
+    "then the default: the rest of his route, his pigs, the gank at the lane, back; first back 6:06 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [
+    {
+     "t": 351.1532615384902,
+     "lane": "lane-top",
+     "from": "ugger-wnw",
+     "level": 5,
+     "vim": 548.847122592847,
+     "called_off": 0.0875,
+     "up": 0.95,
+     "default": true,
+     "known": 0.0
+    }
+   ],
+   "kept": 3197.007474926317,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3197.007474926317,
+   "fixed": 2985.006346972611,
+   "gain": 212.00112795370615,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "camp:ugger-w",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:21, L3, 82% Health: skip ahead to fungus-w (the nearest camp up)",
+    "after fungus-w at 3:40, L4, 97% Health: skip ahead to ugger-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 4:21, L4, 98% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:47, L5, 94% Health: take his Money Pigs",
+    "then the default: the rest of his route, his pigs, the gank at the lane, back; first back 6:06 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [
+    {
+     "t": 351.1532615384902,
+     "lane": "lane-top",
+     "from": "ugger-wnw",
+     "level": 5,
+     "vim": 548.847122592847,
+     "called_off": 0.0875,
+     "up": 0.95,
+     "default": true,
+     "known": 0.0
+    }
+   ],
+   "kept": 3197.007474926317,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3197.007474926317,
+   "fixed": 2985.006346972611,
+   "gain": 212.00112795370615,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "camp:ugger-w",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:21, L3, 82% Health: skip ahead to fungus-w (the nearest camp up)",
+    "after fungus-w at 3:40, L4, 97% Health: skip ahead to ugger-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 4:21, L4, 98% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:47, L5, 94% Health: take his Money Pigs",
+    "then the default: the rest of his route, his pigs, the gank at the lane, back; first back 6:06 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [
+    {
+     "t": 351.1532615384902,
+     "lane": "lane-top",
+     "from": "ugger-wnw",
+     "level": 5,
+     "vim": 548.847122592847,
+     "called_off": 0.0875,
+     "up": 0.95,
+     "default": true,
+     "known": 0.0
+    }
+   ],
+   "kept": 3197.007474926317,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3197.007474926317,
+   "fixed": 2968.8933037057986,
+   "gain": 228.11417122051853,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "camp:ugger-w",
+    "next",
+    "camp:buff-ugger-w",
+    "pigs"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:21, L3, 82% Health: skip ahead to fungus-w (the nearest camp up)",
+    "after fungus-w at 3:40, L4, 97% Health: skip ahead to ugger-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 4:21, L4, 98% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "after buff-ugger-w at 4:47, L5, 94% Health: take his Money Pigs",
+    "then the default: the rest of his route, his pigs, the gank at the lane, back; first back 6:06 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [
+    {
+     "t": 351.1532615384902,
+     "lane": "lane-top",
+     "from": "ugger-wnw",
+     "level": 5,
+     "vim": 548.847122592847,
+     "called_off": 0.0875,
+     "up": 1.0,
+     "default": true,
+     "known": 0.0
+    }
+   ],
+   "kept": 3197.007474926317,
+   "same": true
+  }
+ },
+ {
+  "jungler": "petrus",
+  "pool": "bots",
+  "join=0": {
+   "value": 3584.551841665223,
+   "fixed": 3260.7135659419528,
+   "gain": 323.83827572327027,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  },
+  "join=0.3": {
+   "value": 3584.551841665223,
+   "fixed": 3260.7135659419528,
+   "gain": 323.83827572327027,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  },
+  "join=0.6": {
+   "value": 3584.551841665223,
+   "fixed": 3260.7135659419528,
+   "gain": 323.83827572327027,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3584.551841665223,
+   "fixed": 3260.7135659419528,
+   "gain": 323.83827572327027,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3584.551841665223,
+   "fixed": 3260.7135659419528,
+   "gain": 323.83827572327027,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3584.551841665223,
+   "fixed": 3258.39521693404,
+   "gain": 326.156624731183,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  }
+ },
+ {
+  "jungler": "petrus",
+  "pool": "human2014",
+  "join=0": {
+   "value": 3584.551841665223,
+   "fixed": 3262.9690541530126,
+   "gain": 321.5827875122104,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  },
+  "join=0.3": {
+   "value": 3584.551841665223,
+   "fixed": 3262.9690541530126,
+   "gain": 321.5827875122104,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  },
+  "join=0.6": {
+   "value": 3584.551841665223,
+   "fixed": 3262.9690541530126,
+   "gain": 321.5827875122104,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3584.551841665223,
+   "fixed": 3262.9690541530126,
+   "gain": 321.5827875122104,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3584.551841665223,
+   "fixed": 3262.9690541530126,
+   "gain": 321.5827875122104,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3584.551841665223,
+   "fixed": 3260.4139733774764,
+   "gain": 324.13786828774664,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "pigs",
+    "camp:ugger-wnw",
+    "camp:buff-ugger-w",
+    "next",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:16, L4, 89% Health: take his Money Pigs",
+    "after boar-nw at 3:49, L4, 52% Health: skip ahead to ugger-wnw (the nearest camp up)",
+    "after ugger-wnw at 4:06, L5, 48% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:34, L5, 45% Health: go back (recall + shop)",
+    "first back 4:34 (1280 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3584.551841665223,
+   "same": true
+  }
+ },
+ {
+  "jungler": "salous",
+  "pool": "bots",
+  "join=0": {
+   "value": 3216.1888807813257,
+   "fixed": 2466.077489766825,
+   "gain": 750.1113910145009,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  },
+  "join=0.3": {
+   "value": 3216.1888807813257,
+   "fixed": 2491.573143890048,
+   "gain": 724.6157368912777,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  },
+  "join=0.6": {
+   "value": 3216.1888807813257,
+   "fixed": 2517.068798013271,
+   "gain": 699.1200827680545,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3216.1888807813257,
+   "fixed": 2517.068798013271,
+   "gain": 699.1200827680545,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3216.1888807813257,
+   "fixed": 2517.068798013271,
+   "gain": 699.1200827680545,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3216.1888807813257,
+   "fixed": 2517.068798013271,
+   "gain": 699.1200827680545,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  }
+ },
+ {
+  "jungler": "salous",
+  "pool": "human2014",
+  "join=0": {
+   "value": 3216.1888807813257,
+   "fixed": 2465.602641489866,
+   "gain": 750.5862392914596,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  },
+  "join=0.3": {
+   "value": 3216.1888807813257,
+   "fixed": 2495.7853210489297,
+   "gain": 720.4035597323959,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  },
+  "join=0.6": {
+   "value": 3216.1888807813257,
+   "fixed": 2525.968000607993,
+   "gain": 690.2208801733327,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3216.1888807813257,
+   "fixed": 2525.968000607993,
+   "gain": 690.2208801733327,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3216.1888807813257,
+   "fixed": 2525.968000607993,
+   "gain": 690.2208801733327,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3216.1888807813257,
+   "fixed": 2525.968000607993,
+   "gain": 690.2208801733327,
+   "actions": [
+    "route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "0:00: start at buff-fish-s (route buff-fish-s > fish-se > fish-s > fungus-ssw > buff-fungus-sw > fungus-wsw > fungus-w > ugger-w > ugger-wnw > buff-ugger-w)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:17, L3, 65% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:10, L4, 67% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 4:44, L5, 67% Health: take his Money Pigs",
+    "after boar-nw at 5:10, L5, 44% Health: go back (recall + shop)",
+    "first back 5:10 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3216.1888807813257,
+   "same": true
+  }
+ },
+ {
+  "jungler": "freia",
+  "pool": "bots",
+  "join=0": {
+   "value": 3484.399259443359,
+   "fixed": 3252.1524071489093,
+   "gain": 232.24685229444958,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:28, L5, 62% Health: take his Money Pigs",
+    "after boar-nw at 4:47, L5, 50% Health: go back (recall + shop)",
+    "first back 4:47 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3484.399259443359,
+   "same": true
+  },
+  "join=0.3": {
+   "value": 3484.399259443359,
+   "fixed": 3252.1524071489093,
+   "gain": 232.24685229444958,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:28, L5, 62% Health: take his Money Pigs",
+    "after boar-nw at 4:47, L5, 50% Health: go back (recall + shop)",
+    "first back 4:47 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3484.399259443359,
+   "same": true
+  },
+  "join=0.6": {
+   "value": 3484.399259443359,
+   "fixed": 3252.1524071489093,
+   "gain": 232.24685229444958,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:28, L5, 62% Health: take his Money Pigs",
+    "after boar-nw at 4:47, L5, 50% Health: go back (recall + shop)",
+    "first back 4:47 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3484.399259443359,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3484.399259443359,
+   "fixed": 3252.1524071489093,
+   "gain": 232.24685229444958,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:28, L5, 62% Health: take his Money Pigs",
+    "after boar-nw at 4:47, L5, 50% Health: go back (recall + shop)",
+    "first back 4:47 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3484.399259443359,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3484.399259443359,
+   "fixed": 3252.1524071489093,
+   "gain": 232.24685229444958,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:28, L5, 62% Health: take his Money Pigs",
+    "after boar-nw at 4:47, L5, 50% Health: go back (recall + shop)",
+    "first back 4:47 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3484.399259443359,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3484.399259443359,
+   "fixed": 3249.424314333685,
+   "gain": 234.97494510967408,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:28, L5, 62% Health: take his Money Pigs",
+    "after boar-nw at 4:47, L5, 50% Health: go back (recall + shop)",
+    "first back 4:47 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3484.399259443359,
+   "same": true
+  }
+ },
+ {
+  "jungler": "freia",
+  "pool": "human2014",
+  "join=0": {
+   "value": 3484.399259443359,
+   "fixed": 3252.1524071489093,
+   "gain": 232.24685229444958,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:28, L5, 62% Health: take his Money Pigs",
+    "after boar-nw at 4:47, L5, 50% Health: go back (recall + shop)",
+    "first back 4:47 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3289.1056163124204,
+   "same": false
+  },
+  "join=0.3": {
+   "value": 3484.399259443359,
+   "fixed": 3252.1524071489093,
+   "gain": 232.24685229444958,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:28, L5, 62% Health: take his Money Pigs",
+    "after boar-nw at 4:47, L5, 50% Health: go back (recall + shop)",
+    "first back 4:47 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3402.3311871390515,
+   "same": false
+  },
+  "join=0.6": {
+   "value": 3515.5567579656827,
+   "fixed": 3252.1524071489093,
+   "gain": 263.40435081677333,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:08, L5, 68% Health: take his Money Pigs",
+    "then the default: the rest of his route, his pigs, the gank at the lane, back; first back 5:21 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [
+    {
+     "t": 306.15547554738316,
+     "lane": "lane-top",
+     "from": "ugger-wnw",
+     "level": 5,
+     "vim": 548.3038383220951,
+     "called_off": 0.0875,
+     "up": 0.95,
+     "default": true,
+     "known": 0.0
+    }
+   ],
+   "kept": 3515.5567579656827,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3515.5567579656827,
+   "fixed": 3252.1524071489093,
+   "gain": 263.40435081677333,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:08, L5, 68% Health: take his Money Pigs",
+    "then the default: the rest of his route, his pigs, the gank at the lane, back; first back 5:21 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [
+    {
+     "t": 306.15547554738316,
+     "lane": "lane-top",
+     "from": "ugger-wnw",
+     "level": 5,
+     "vim": 548.3038383220951,
+     "called_off": 0.0875,
+     "up": 0.95,
+     "default": true,
+     "known": 0.0
+    }
+   ],
+   "kept": 3515.5567579656827,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3515.5567579656827,
+   "fixed": 3252.1524071489093,
+   "gain": 263.40435081677333,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:08, L5, 68% Health: take his Money Pigs",
+    "then the default: the rest of his route, his pigs, the gank at the lane, back; first back 5:21 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [
+    {
+     "t": 306.15547554738316,
+     "lane": "lane-top",
+     "from": "ugger-wnw",
+     "level": 5,
+     "vim": 548.3038383220951,
+     "called_off": 0.0875,
+     "up": 0.95,
+     "default": true,
+     "known": 0.0
+    }
+   ],
+   "kept": 3515.5567579656827,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3515.5567579656827,
+   "fixed": 3249.424314333685,
+   "gain": 266.13244363199783,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw, fungus-wsw, fungus-w",
+    "after fungus-w at 3:28, L4, 80% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w",
+    "after ugger-w at 4:08, L5, 68% Health: take his Money Pigs",
+    "then the default: the rest of his route, his pigs, the gank at the lane, back; first back 5:21 (1360 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [
+    {
+     "t": 306.15547554738316,
+     "lane": "lane-top",
+     "from": "ugger-wnw",
+     "level": 5,
+     "vim": 548.3038383220951,
+     "called_off": 0.0875,
+     "up": 1.0,
+     "default": true,
+     "known": 0.0
+    }
+   ],
+   "kept": 3515.5567579656827,
+   "same": true
+  }
+ },
+ {
+  "jungler": "desecrator",
+  "pool": "bots",
+  "join=0": {
+   "value": 3298.698673190833,
+   "fixed": 2840.1169508943613,
+   "gain": 458.5817222964715,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:14, L3, 83% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 3:48, L4, 90% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:54, L5, 98% Health: take his Money Pigs",
+    "after boar-nw at 5:16, L5, 87% Health: go back (recall + shop)",
+    "first back 5:16 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3298.698673190833,
+   "same": true
+  },
+  "join=0.3": {
+   "value": 3298.698673190833,
+   "fixed": 2892.4339928903146,
+   "gain": 406.2646803005182,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:14, L3, 83% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 3:48, L4, 90% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:54, L5, 98% Health: take his Money Pigs",
+    "after boar-nw at 5:16, L5, 87% Health: go back (recall + shop)",
+    "first back 5:16 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3298.698673190833,
+   "same": true
+  },
+  "join=0.6": {
+   "value": 3298.698673190833,
+   "fixed": 2944.7510348862684,
+   "gain": 353.9476383045644,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:14, L3, 83% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 3:48, L4, 90% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:54, L5, 98% Health: take his Money Pigs",
+    "after boar-nw at 5:16, L5, 87% Health: go back (recall + shop)",
+    "first back 5:16 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3298.698673190833,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3298.698673190833,
+   "fixed": 2944.7510348862684,
+   "gain": 353.9476383045644,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:14, L3, 83% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 3:48, L4, 90% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:54, L5, 98% Health: take his Money Pigs",
+    "after boar-nw at 5:16, L5, 87% Health: go back (recall + shop)",
+    "first back 5:16 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3298.698673190833,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3298.698673190833,
+   "fixed": 2944.7510348862684,
+   "gain": 353.9476383045644,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:14, L3, 83% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 3:48, L4, 90% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:54, L5, 98% Health: take his Money Pigs",
+    "after boar-nw at 5:16, L5, 87% Health: go back (recall + shop)",
+    "first back 5:16 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3298.698673190833,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3298.698673190833,
+   "fixed": 2935.0545016437477,
+   "gain": 363.6441715470851,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:14, L3, 83% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 3:48, L4, 90% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:54, L5, 98% Health: take his Money Pigs",
+    "after boar-nw at 5:16, L5, 87% Health: go back (recall + shop)",
+    "first back 5:16 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3298.698673190833,
+   "same": true
+  }
+ },
+ {
+  "jungler": "desecrator",
+  "pool": "human2014",
+  "join=0": {
+   "value": 3298.698673190833,
+   "fixed": 2839.8340555396426,
+   "gain": 458.8646176511902,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:14, L3, 83% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 3:48, L4, 90% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:54, L5, 98% Health: take his Money Pigs",
+    "after boar-nw at 5:16, L5, 87% Health: go back (recall + shop)",
+    "first back 5:16 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3298.698673190833,
+   "same": true
+  },
+  "join=0.3": {
+   "value": 3298.698673190833,
+   "fixed": 2893.7977037860383,
+   "gain": 404.9009694047945,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:14, L3, 83% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 3:48, L4, 90% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:54, L5, 98% Health: take his Money Pigs",
+    "after boar-nw at 5:16, L5, 87% Health: go back (recall + shop)",
+    "first back 5:16 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3298.698673190833,
+   "same": true
+  },
+  "join=0.6": {
+   "value": 3298.698673190833,
+   "fixed": 2966.8530027252386,
+   "gain": 331.84567046559414,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:14, L3, 83% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 3:48, L4, 90% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:54, L5, 98% Health: take his Money Pigs",
+    "after boar-nw at 5:16, L5, 87% Health: go back (recall + shop)",
+    "first back 5:16 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3298.698673190833,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3298.698673190833,
+   "fixed": 2966.8530027252386,
+   "gain": 331.84567046559414,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:14, L3, 83% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 3:48, L4, 90% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:54, L5, 98% Health: take his Money Pigs",
+    "after boar-nw at 5:16, L5, 87% Health: go back (recall + shop)",
+    "first back 5:16 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3298.698673190833,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3298.698673190833,
+   "fixed": 2966.8530027252386,
+   "gain": 331.84567046559414,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:14, L3, 83% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw",
+    "after fungus-wsw at 3:48, L4, 90% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-w, ugger-wnw",
+    "after ugger-wnw at 4:54, L5, 98% Health: take his Money Pigs",
+    "after boar-nw at 5:16, L5, 87% Health: go back (recall + shop)",
+    "first back 5:16 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3298.698673190833,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3401.0201448666785,
+   "fixed": 2954.881921049387,
+   "gain": 446.1382238172914,
+   "actions": [
+    "next",
+    "gank",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s",
+    "after buff-fish-s at 1:53, L2, 75% Health: gank bottom (lane ward up 0%, called off 9%)",
+    "keep clearing: fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:42, L3, 71% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:38, L4, 73% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:14, L5, 66% Health: take his Money Pigs",
+    "after boar-nw at 5:44, L5, 40% Health: go back (recall + shop)",
+    "first back 5:44 (1120 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [
+    {
+     "t": 124.6685714285701,
+     "lane": "lane-bottom",
+     "from": "buff-fish-s",
+     "level": 2,
+     "vim": 635.9784060975761,
+     "called_off": 0.0875,
+     "up": 0.0,
+     "default": false,
+     "known": 0.0
+    }
+   ],
+   "kept": 3298.698673190833,
+   "same": false
+  }
+ },
+ {
+  "jungler": "viridian",
+  "pool": "bots",
+  "join=0": {
+   "value": 3019.223901566382,
+   "fixed": 2600.9096274406315,
+   "gain": 418.31427412575067,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  },
+  "join=0.3": {
+   "value": 3019.223901566382,
+   "fixed": 2615.127150571431,
+   "gain": 404.09675099495144,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  },
+  "join=0.6": {
+   "value": 3019.223901566382,
+   "fixed": 2629.34467370223,
+   "gain": 389.8792278641522,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3019.223901566382,
+   "fixed": 2629.34467370223,
+   "gain": 389.8792278641522,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3019.223901566382,
+   "fixed": 2629.34467370223,
+   "gain": 389.8792278641522,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3019.223901566382,
+   "fixed": 2627.562891252299,
+   "gain": 391.66101031408334,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  }
+ },
+ {
+  "jungler": "viridian",
+  "pool": "human2014",
+  "join=0": {
+   "value": 3019.223901566382,
+   "fixed": 2629.898764978058,
+   "gain": 389.3251365883243,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  },
+  "join=0.3": {
+   "value": 3019.223901566382,
+   "fixed": 2647.585797917984,
+   "gain": 371.6381036483981,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  },
+  "join=0.6": {
+   "value": 3019.223901566382,
+   "fixed": 2665.272830857911,
+   "gain": 353.95107070847143,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  },
+  "first_ward_s=60": {
+   "value": 3019.223901566382,
+   "fixed": 2665.272830857911,
+   "gain": 353.95107070847143,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  },
+  "first_ward_s=90": {
+   "value": 3019.223901566382,
+   "fixed": 2665.272830857911,
+   "gain": 353.95107070847143,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  },
+  "first_ward_s=180": {
+   "value": 3019.223901566382,
+   "fixed": 2659.935849418186,
+   "gain": 359.28805214819613,
+   "actions": [
+    "next",
+    "next",
+    "next",
+    "next",
+    "next",
+    "camp:fungus-w",
+    "next",
+    "next",
+    "camp:buff-ugger-w",
+    "next",
+    "pigs",
+    "back"
+   ],
+   "decisions": [
+    "keep clearing: buff-fish-s, fish-se, fish-s, fungus-ssw, buff-fungus-sw",
+    "after buff-fungus-sw at 3:31, L3, 100% Health: skip ahead to fungus-w (the nearest camp up)",
+    "keep clearing: fungus-wsw, ugger-w",
+    "after ugger-w at 4:29, L4, 100% Health: skip ahead to buff-ugger-w (the nearest camp up)",
+    "keep clearing: ugger-wnw",
+    "after ugger-wnw at 5:06, L5, 100% Health: take his Money Pigs",
+    "after boar-nw at 5:36, L5, 100% Health: go back (recall + shop)",
+    "first back 5:36 (1500 Vim spent); then the second loop to 8:00"
+   ],
+   "ganks": [],
+   "kept": 3019.223901566382,
+   "same": true
+  }
+ }
+]

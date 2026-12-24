@@ -8,6 +8,9 @@ and "ratio" (the old model). Also: each build's Haste at level 16 and how
 much of it is past the cooldown cap (it still gives attack and move speed).
 
     python tools/haste_models.py   -> results/haste_models.json + .md
+g review (2026-12-23): the engine's formula (ratio, no cap, attack speed in
+one sum) is now the default; this step-(b) study is made on the old set:
+run it with env DG_HASTE=old to reproduce results/haste_models.*.
 """
 import json
 import os
@@ -94,7 +97,7 @@ def main():
     json.dump(out, open(os.path.join(ib.RESULTS, "haste_models.json"), "w", encoding="utf-8", newline=""), indent=1)
     L = ["# The live Haste builds under both Haste models", "",
          "Made by `tools/haste_models.py`. Same judge and field as when each build was picked; no new search.",
-         f"Cooldown cap: {KNOBS['haste_cut_cap']:.0%} off (engine hasteMultiplierCap). Haste past it still gives "
+         f"Cooldown cap: {(KNOBS['haste_cut_cap'] or 0):.0%} off (engine hasteMultiplierCap). Haste past it still gives "
          "attack speed and move speed.", "",
          "| Build | Model | Score | Rank in its field | Field's best | Haste (lv16) | Cap at | Past the cap |",
          "|---|---|---|---|---|---|---|---|"]

@@ -63,10 +63,18 @@ def load_goals(path=GOALS_PATH):
         return json.load(f)["goals"]
 
 
+ITEM_POOLS_PATH = os.path.join(gamedata.ROOT, "data", "item_pools.json")
+
+
 def goal_pool(goal):
     """The legendaries a goal may use: its pool (or all), minus forbidden,
-    plus required and fixed-first items."""
-    pool = list(goal.get("pool") or LEGENDARY)
+    plus required and fixed-first items. Step (g): pool "item_pools" = the
+    shaper's kit + role pool in data/item_pools.json (tools/item_pools.py)."""
+    pool = goal.get("pool")
+    if pool == "item_pools":
+        with open(ITEM_POOLS_PATH, encoding="utf-8") as f:
+            pool = json.load(f)["pools"][goal["shaper"]]
+    pool = list(pool or LEGENDARY)
     for n in goal.get("required", []) + goal.get("first", []):
         if n not in pool:
             pool.append(n)
@@ -126,7 +134,30 @@ def shaper_setup(sh):
         b.update(shaper="freia", page=dict(his[fr["page"]][1]), passive=(fr["page"],),
                  order=fr["order"], route=fr["route"])
         return b
+    if sh in NEW_SHAPERS:
+        # Sim 2.0 (c): no guide build yet. Muzzy's own page closest to the
+        # role (tl.HIS), the route every other shaper uses (Basko's current,
+        # route_order.json), the kit spec's opener + max order (kits.md).
+        page, order, max_order = NEW_SHAPERS[sh]
+        ro = json.load(open(os.path.join(ib.RESULTS, "route_order.json"), encoding="utf-8"))
+        b = dict(tl.bases()["basko"])
+        b.update(shaper=sh, page=dict(tl.HIS[page][1]), passive=(page,), order=order, max_order=max_order,
+                 route=list(ro["basko"]["current"]["route"]))
+        return b
     raise ValueError(sh)
+
+
+# Sim 2.0 (c) shapers without a guide build: (page, levels 1-5, max order).
+#   Desecrator: tank -> his Warden page (Health + Lifedrain, like Basko and
+#     Salous). Q at 1, E at 2, W at 3, max Q then E (kits.md section 3).
+#   Viridian: physical assassin -> his Ravager page (Power ramp in long
+#     fights, like Petrus). Q at 1, E at 2, W at 3, max E then Q: the
+#     fastest first clear of 5 orders tried (kits.md suggested Q W E;
+#     comparison in notes/sim2/STEP_C.md).
+NEW_SHAPERS = {
+    "desecrator": ("warden", "QEWQQ", "QEW"),
+    "viridian": ("ravager", "QEWEE", "EQW"),
+}
 
 
 def default_first_back(sh):
@@ -347,7 +378,7 @@ def _ref(ref_setup, ctx, need):
     # the worker pool lives across runs: every knob that moves the ref is in the key
     key = (ctx["key"], ctx["level"], round(ctx["t"]), round(ctx["kills"]), round(ctx["enemy_vim"]),
            ctx.get("enemy_f", 1.0), KNOBS.get("enemy_magic_share"), KNOBS["dt"], tuple(sorted(need)),
-           KNOBS.get("haste_model"), KNOBS.get("haste_cut_cap"), KNOBS.get("rage_pierce_creatures"),
+           KNOBS.get("haste_model"), KNOBS.get("haste_cut_cap"), KNOBS.get("attack_speed_sum"), KNOBS.get("rage_pierce_creatures"),
            KNOBS.get("petrus_weave"), tuple(KNOBS.get("weave_modes") or ()),
            tuple(sorted((ref_setup.get("page") or {}).items())))
     if key in _REF:
@@ -475,10 +506,13 @@ def _anchor_ctx(sh, j):
             "enemy_vim": a["other_vim"] + 2850.0}
 
 
-def vim_values(sh, setup=None, steps=STEPS, log=print):
+def vim_values(sh, setup=None, steps=STEPS, log=print, mix=None):
     """Per shaper: every legendary's value in vim at each anchor, per judge,
     with its passive and with its stats alone, and each stat's value per
-    1000 vim. Returns a dict (saved to results/vim_values.json)."""
+    1000 vim. Returns a dict (saved to results/vim_values.json).
+    mix (step g): the enemy's magic share for every job (None = the centre
+    mix, as before): the coach table's physical-heavy / magic-heavy reads."""
+    mix = centre_mix() if mix is None else mix
     setup = dict(setup or shaper_setup(sh))
     anchors = KNOBS["sim2_anchors"]
     ladder = KNOBS["sim2_bundle_ladder"]
@@ -507,7 +541,7 @@ def vim_values(sh, setup=None, steps=STEPS, log=print):
     for (kind, j, i, n, x), s in zip(variants, jobs):
         ref = ctx_setup(j, 2850.0)
         for dt in steps:
-            args.append((s, ref, _anchor_ctx(sh, j), JUDGES, dt, centre_mix()))
+            args.append((s, ref, _anchor_ctx(sh, j), JUDGES, dt, mix))
     log(f"  vim values {sh}: {len(variants)} variants x {len(steps)} steps = {len(args)} sims")
     res = pmap(eval_job, args)
     n = len(steps)

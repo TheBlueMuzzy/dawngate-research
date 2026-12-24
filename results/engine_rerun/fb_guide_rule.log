@@ -1,0 +1,2 @@
+armor guide-rule best ['Hunger', 'Might'] 0.1551 | top5 [(['Hunger', 'Might'], 0.1551), (['Life', 'Might'], 0.1349), (['Hunger', 'Form'], 0.1232), (['Resilience', 'Might'], 0.1028), (['Power', 'Might'], 0.1028)] | live ['Might'] 0.1028
+burst guide-rule best ['Power', 'Aggression'] 0.1122 | top5 [(['Power', 'Aggression'], 0.1122), (['Aggression'], 0.1122), (['Power', 'Force'], 0.0864), (['Force'], 0.0864), (['Time', 'Abolition'], 0.0345)] | live ['Power', 'Time'] -0.0522

@@ -1,0 +1,308 @@
+{
+ "note": "g review: known builds the basic-build climb is checked against (tools/basic_builds.py seed_check). After the climb from the search pick, every seed plays the same 81-state grid; the best seed, if it beats the climbed build by more than the tie, gets its own climb and the better final is the basic build. Why: stage 1 is a soft ranking and can rank a good build out. A build that broke the goal's rules was made legal (make_legal: the breaking item out, the best-worth legal item in; 'made_legal'). Written by `python tools/basic_builds.py --seeds`.",
+ "goals": {
+  "basko_basic": [
+   {
+    "order": [
+     "Conquest",
+     "Fluidity",
+     "Ambition",
+     "Judgement",
+     "Finesse",
+     "Justice"
+    ],
+    "from": "step g pass 1 pick"
+   },
+   {
+    "order": [
+     "Conquest",
+     "Strife",
+     "Ambition",
+     "Judgement",
+     "Finesse",
+     "Justice"
+    ],
+    "from": "step g final (pass 2)"
+   },
+   {
+    "order": [
+     "Glory",
+     "Rebirth",
+     "Subjugation",
+     "Adamance",
+     "Betrayal",
+     "Faith"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)"
+   },
+   {
+    "order": [
+     "Justice",
+     "Ambition",
+     "Subjugation",
+     "Rebirth",
+     "Conquest",
+     "Momentum"
+    ],
+    "from": "live guide (guide_data.py sim_builds['basko'], basko_his_build.json)"
+   }
+  ],
+  "petrus_basic": [
+   {
+    "order": [
+     "Decay",
+     "Conquest",
+     "Fluidity",
+     "Faith",
+     "Order",
+     "Rampancy"
+    ],
+    "from": "step g pass 2 pick = final"
+   },
+   {
+    "order": [
+     "Adamance",
+     "Stability",
+     "Subjugation",
+     "Conquest",
+     "Judgement",
+     "Passion"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)",
+    "made_legal": [
+     {
+      "slot": 4,
+      "old": "Preservation",
+      "new": "Conquest"
+     }
+    ],
+    "as_written": [
+     "Adamance",
+     "Stability",
+     "Subjugation",
+     "Preservation",
+     "Judgement",
+     "Passion"
+    ]
+   },
+   {
+    "order": [
+     "Decay",
+     "Conquest",
+     "Ambition",
+     "Subjugation",
+     "Adamance",
+     "Defiance"
+    ],
+    "from": "live guide tab 'armor' (guide_data.py _tabs)",
+    "made_legal": [
+     {
+      "slot": 2,
+      "old": "Vengeance",
+      "new": "Conquest"
+     }
+    ],
+    "as_written": [
+     "Decay",
+     "Vengeance",
+     "Ambition",
+     "Subjugation",
+     "Adamance",
+     "Defiance"
+    ]
+   },
+   {
+    "order": [
+     "Strife",
+     "Subjugation",
+     "Judgement",
+     "Decay",
+     "Faith",
+     "Rampancy"
+    ],
+    "from": "live guide tab 'scaling' (guide_data.py _tabs)"
+   },
+   {
+    "order": [
+     "Destruction",
+     "Judgement",
+     "Rage",
+     "Potency",
+     "Conquest",
+     "Divinity"
+    ],
+    "from": "live guide tab 'burst' (guide_data.py _tabs)"
+   }
+  ],
+  "salous_basic": [
+   {
+    "order": [
+     "Judgement",
+     "Conquest",
+     "Fluidity",
+     "Strife",
+     "Ambition",
+     "Justice"
+    ],
+    "from": "step g pass 1 / 2 pick = final"
+   },
+   {
+    "order": [
+     "Vengeance",
+     "Passion",
+     "Betrayal",
+     "Ambition",
+     "Adamance",
+     "Conquest"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)",
+    "made_legal": [
+     {
+      "slot": 6,
+      "old": "Preservation",
+      "new": "Conquest"
+     }
+    ],
+    "as_written": [
+     "Vengeance",
+     "Passion",
+     "Betrayal",
+     "Ambition",
+     "Adamance",
+     "Preservation"
+    ]
+   }
+  ],
+  "freia_basic": [
+   {
+    "order": [
+     "Fluidity",
+     "Ambition",
+     "Faith",
+     "Strife",
+     "Equilibrium",
+     "Judgement"
+    ],
+    "from": "step g pass 1 / 2 pick"
+   },
+   {
+    "order": [
+     "Decay",
+     "Ambition",
+     "Faith",
+     "Strife",
+     "Equilibrium",
+     "Judgement"
+    ],
+    "from": "step g final (pass 2)"
+   },
+   {
+    "order": [
+     "Adamance",
+     "Ambition",
+     "Ruin",
+     "Betrayal",
+     "Finesse",
+     "Rebirth"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)"
+   },
+   {
+    "order": [
+     "Voracity",
+     "Ambition",
+     "Creation",
+     "Justice",
+     "Zeal",
+     "Rebirth"
+    ],
+    "from": "live guide (guide_data.py sim_builds['freia'], freia_last_slot.json)"
+   }
+  ],
+  "desecrator_basic": [
+   {
+    "order": [
+     "Destruction",
+     "Fluidity",
+     "Faith",
+     "Order",
+     "Oppression",
+     "Conquest"
+    ],
+    "from": "step g pass 2 pick"
+   },
+   {
+    "order": [
+     "Destruction",
+     "Decay",
+     "Faith",
+     "Order",
+     "Oppression",
+     "Conquest"
+    ],
+    "from": "step g final (pass 2)"
+   },
+   {
+    "order": [
+     "Equilibrium",
+     "Oppression",
+     "Decay",
+     "Destruction",
+     "Adamance",
+     "Subjugation"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)",
+    "made_legal": [
+     {
+      "slot": 4,
+      "old": "Chaos",
+      "new": "Destruction"
+     }
+    ],
+    "as_written": [
+     "Equilibrium",
+     "Oppression",
+     "Decay",
+     "Chaos",
+     "Adamance",
+     "Subjugation"
+    ]
+   }
+  ],
+  "viridian_basic": [
+   {
+    "order": [
+     "Conquest",
+     "Fluidity",
+     "Ambition",
+     "Equilibrium",
+     "Faith",
+     "Judgement"
+    ],
+    "from": "step g pass 2 pick"
+   },
+   {
+    "order": [
+     "Conquest",
+     "Decay",
+     "Ambition",
+     "Equilibrium",
+     "Faith",
+     "Judgement"
+    ],
+    "from": "step g final (pass 2)"
+   },
+   {
+    "order": [
+     "Conquest",
+     "Passion",
+     "Divinity",
+     "Rage",
+     "Adamance",
+     "Subjugation"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,164 @@
+
+=== Armor Bruiser (petrus); first back ['Might']; vim curve [(0, 0), (291, 1603), (600, 3942), (1500, 17100)]
+  curves from the tree (default, petrus/human/human2014): ['pigs', 'camp:ugger-wnw', 'camp:buff-ugger-w', 'back']; first back 291 s (fixed 318), Vim then 1603 (fixed 1672), at 10:00 3942 (fixed 3625); chosen: a tie at 8:00 (6 Vim behind) broken by 7:30 / 8:30: 7:30 +42, 8:00 -6, 8:30 +152
+  UNSURE: a tied policy (a tie at 8:00 (6 Vim)) moves the curve: first back 291 -> 325 s, Vim at 10:00 3942 -> 3666
+  stage 1: 514800 legal ordered builds ranked in 2.0 s; best ['Decay', 'Ambition', 'Passion', 'Justice', 'Adamance', 'Defiance'] est -0.0920
+  stage 2 by set: 715 item sets, each in its best stage-1 order
+  stage 2 by set: the best 30 sets, 329 more orders
+  stage 2 winner was outside stage 1's top 1044: widening by 334
+  stage 2 winner was outside stage 1's top 1378: widening by 193
+  stage 2: 1611 builds judged in 465.1 s; best ['Decay', 'Vengeance', 'Ambition', 'Subjugation', 'Adamance', 'Defiance'] +0.1048 (stage-1 rank 2113); rank correlation all 0.696, top-N 0.696
+  grid: 17 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 183 s
+  tie group: 15 builds within 0.04 of the best mean; pick ['Decay', 'Vengeance', 'Ambition', 'Subjugation', 'Adamance', 'Defiance']: fewer gap flags (0) than 2 of the 14 others; a clearer identity ('ability-combo bruiser', 33% of its damage from one source) than 1 others (at most 25%); the highest top share (100%) of the 12 equally clear ones
+  judge weights: pick changes under ['gank off'] of 9 variants
+  study Glory: best with ['Decay', 'Vengeance', 'Ambition', 'Glory', 'Adamance', 'Defiance'] vs without ['Decay', 'Vengeance', 'Ambition', 'Subjugation', 'Adamance', 'Defiance']; with wins 9%
+  under 'ratio': pick ['Decay', 'Vengeance', 'Ambition', 'Subjugation', 'Adamance', 'Defiance'] (same)
+  PICK ['Decay', 'Vengeance', 'Ambition', 'Subjugation', 'Adamance', 'Defiance'] mean +0.0987 worst -0.1043 top share 100%
+  LIVE ['Decay', 'Vengeance', 'Ambition', 'Subjugation', 'Adamance', 'Defiance'] mean +0.0987 worst -0.1043 top share 100%
+  slot 4: Subjugation tops 100% of scenarios -> options ['Subjugation', 'Adamance']
+  slot 5: Adamance tops 100% of scenarios -> options ['Adamance', 'Subjugation']
+  slot 6: Defiance tops 100% of scenarios -> options ['Defiance', 'Subjugation']
+  timings {'pairs': 0.0, 'stage1': 2.0, 'stage2': 465.1, 'grid': 342.1, 'playstyle': 191.5, 'other_haste_model': 414.5, 'total': 1443.5}
+  cache: 9084 jobs reused, 36629 judged
+
+=== Scaling (petrus); first back ['Might', 'Life']; vim curve [(0, 0), (291, 1603), (600, 3942), (1500, 17100)]
+  curves from the tree (default, petrus/human/human2014): ['pigs', 'camp:ugger-wnw', 'camp:buff-ugger-w', 'back']; first back 291 s (fixed 318), Vim then 1603 (fixed 1672), at 10:00 3942 (fixed 3625); chosen: a tie at 8:00 (6 Vim behind) broken by 7:30 / 8:30: 7:30 +42, 8:00 -6, 8:30 +152
+  UNSURE: a tied policy (a tie at 8:00 (6 Vim)) moves the curve: first back 291 -> 325 s, Vim at 10:00 3942 -> 3666
+  stage 1: 5712 legal ordered builds ranked in 0.0 s; best ['Strife', 'Subjugation', 'Judgement', 'Justice', 'Decay', 'Inevitability'] est -0.1540
+  stage 2 by set: 238 item sets, each in its best stage-1 order
+  stage 2 by set: the best 30 sets, 326 more orders
+  stage 2: 601 builds judged in 394.1 s; best ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] +0.0566 (stage-1 rank 459); rank correlation all 0.417, top-N 0.399
+  grid: 12 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 261 s
+  tie group: 12 builds within 0.04 of the best mean; pick ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy']: the highest mean (+0.054) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x0.5', 'duel off', 'gank x2', 'reach x2'] of 9 variants
+  under 'ratio': pick ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Justice'] (CHANGES)
+  PICK ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] mean +0.0541 worst -0.1290 top share 100%
+  LIVE ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] mean +0.0541 worst -0.1290 top share 100%
+  slot 4: Rampancy tops 100% of scenarios -> options ['Rampancy', 'Justice']
+  slot 5: Rampancy tops 100% of scenarios -> options ['Rampancy', 'Justice']
+  slot 6: Stability tops 100% of scenarios -> options ['Stability', 'Rebirth']
+  timings {'pairs': 0.0, 'stage1': 0.0, 'stage2': 394.1, 'grid': 520.0, 'playstyle': 265.5, 'other_haste_model': 527.7, 'total': 1720.1}
+  cache: 4845 jobs reused, 19803 judged
+
+=== On-hit sustain (example goal) (freia); first back ['Hunger', 'Clarity']; vim curve [(0, 0), (337, 1721), (600, 3574), (1500, 17100)]
+  curves from the tree (default, freia/human/human2014): ['camp:buff-ugger-w', 'pigs']; first back 337 s (fixed 326), Vim then 1721 (fixed 1693), at 10:00 3574 (fixed 3453); chosen: best at 8:00
+  stage 1: 514080 legal ordered builds ranked in 3.2 s; best ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Furor'] est -0.0284
+  stage 2: 191 builds judged in 206.7 s; best ['Ambition', 'Creation', 'Voracity', 'Finesse', 'Betrayal', 'Ruin'] +0.0132 (stage-1 rank 7); rank correlation all 0.753, top-N 0.656
+  grid: 13 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 132 s
+  tie group: 12 builds within 0.04 of the best mean; pick ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin']: the highest mean (-0.005) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x2', 'duel off', 'clear_hp x0.5', 'clear_hp off', 'reach off'] of 9 variants
+  under 'ratio': pick ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin'] (same)
+  PICK ['Ambition', 'Creation', 'Voracity', 'Betrayal', 'Finesse', 'Ruin'] mean -0.0053 worst -0.2357 top share 100%
+  LIVE ['Voracity', 'Ambition', 'Creation', 'Justice', 'Zeal', 'Rebirth'] mean -0.0774 worst -0.2790 top share 1%
+  slot 4: Betrayal tops 100% of scenarios -> options ['Betrayal', 'Finesse']
+  slot 5: Ruin tops 100% of scenarios -> options ['Ruin', 'Betrayal']
+  slot 6: Ruin tops 100% of scenarios -> options ['Ruin', 'Resonance']
+  timings {'pairs': 0.0, 'stage1': 3.2, 'stage2': 206.7, 'grid': 358.5, 'playstyle': 133.6, 'other_haste_model': 269.7, 'total': 984.6}
+  cache: 948 jobs reused, 17041 judged
+
+=== Burst (petrus); first back ['Power', 'Time']; vim curve [(0, 0), (291, 1603), (600, 3935), (1500, 17100)]
+  curves from the tree (default, petrus/human/human2014): ['pigs', 'camp:ugger-wnw', 'camp:buff-ugger-w', 'back']; first back 291 s (fixed 318), Vim then 1603 (fixed 1672), at 10:00 3935 (fixed 3617); chosen: a tie at 8:00 (6 Vim behind) broken by 7:30 / 8:30: 7:30 +42, 8:00 -6, 8:30 +152
+  UNSURE: a tied policy (a tie at 8:00 (6 Vim)) moves the curve: first back 291 -> 325 s, Vim at 10:00 3935 -> 3666
+  stage 1: 1563120 legal ordered builds ranked in 21.1 s; best ['Destruction', 'Conquest', 'Rage', 'Judgement', 'Pain', 'Potency'] est +0.8259
+  stage 2 by set: 2171 item sets, each in its best stage-1 order
+  stage 2 by set: the best 30 sets, 329 more orders
+  stage 2: 2541 builds judged in 1982.5 s; best ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Wisdom'] +1.0647 (stage-1 rank 998); rank correlation all 0.885, top-N 0.888
+  grid: 21 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_ratio', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 178 s
+  tie group: 11 builds within 0.04 of the best mean; pick ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity']: the highest top share (81%) of the 11 equally clear ones
+  judge weights: pick changes under ['kill x0.5', 'kill off', 'gank off'] of 12 variants
+  study Conquest: best with ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] vs without ['Destruction', 'Judgement', 'Rage', 'Potency', 'Divinity', 'Justice']; with wins 74%
+  under 'ratio': pick ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] (same)
+  PICK ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] mean +0.9793 worst +0.3416 top share 81%
+  LIVE ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] mean +0.9793 worst +0.3416 top share 81%
+  slot 4: Potency tops 100% of scenarios -> options ['Potency', 'Conquest']
+  slot 5: Potency tops 81% of scenarios -> options ['Potency', 'Conquest']
+  slot 6: Wisdom tops 93% of scenarios -> options ['Wisdom', 'Divinity']
+  timings {'pairs': 0.0, 'stage1': 21.1, 'stage2': 1982.5, 'grid': 867.7, 'playstyle': 180.6, 'other_haste_model': 331.1, 'total': 3445.0}
+  cache: 3705 jobs reused, 61056 judged
+
+=== Armor Bruiser (petrus); first back ['Might']; vim curve [(0, 0), (292, 1605), (600, 3945), (1500, 17100)]
+  curves from the tree (default, petrus/human/human2014): ['pigs', 'camp:ugger-wnw', 'camp:buff-ugger-w', 'back']; first back 292 s (fixed 319), Vim then 1605 (fixed 1675), at 10:00 3945 (fixed 3628); chosen: best at 8:00
+  UNSURE: a tied policy (ahead at 7:30 by 55) moves the curve: first back 292 -> 295 s, Vim at 10:00 3945 -> 3825
+  stage 1: 514800 legal ordered builds ranked in 2.3 s; best ['Decay', 'Ambition', 'Passion', 'Justice', 'Adamance', 'Defiance'] est -0.0987
+  stage 2 by set: 715 item sets, each in its best stage-1 order
+  stage 2 by set: the best 30 sets, 328 more orders
+  stage 2: 1084 builds judged in 620.7 s; best ['Decay', 'Vengeance', 'Ambition', 'Adamance', 'Subjugation', 'Defiance'] +0.1067 (stage-1 rank 3453); rank correlation all 0.779, top-N 0.780
+  grid: 17 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 144 s
+  tie group: 13 builds within 0.04 of the best mean; pick ['Decay', 'Vengeance', 'Ambition', 'Justice', 'Adamance', 'Defiance']: fewer gap flags (0) than 1 of the 12 others; a clearer identity ('ability-combo bruiser', 35% of its damage from one source) than 4 others (at most 30%); the highest top share (96%) of the 8 equally clear ones
+  judge weights: pick changes under ['duel x2', 'gank x0.5', 'gank off', 'reach x2'] of 9 variants
+  study Glory: best with ['Decay', 'Vengeance', 'Ambition', 'Glory', 'Adamance', 'Defiance'] vs without ['Decay', 'Vengeance', 'Ambition', 'Justice', 'Adamance', 'Defiance']; with wins 8%
+  under 'old': pick ['Decay', 'Vengeance', 'Ambition', 'Justice', 'Adamance', 'Defiance'] (same)
+  PICK ['Decay', 'Vengeance', 'Ambition', 'Justice', 'Adamance', 'Defiance'] mean +0.0907 worst -0.1055 top share 96%
+  LIVE ['Decay', 'Vengeance', 'Ambition', 'Subjugation', 'Adamance', 'Defiance'] mean +0.1084 worst -0.0820 top share 100%
+  slot 4: Justice tops 100% of scenarios -> options ['Justice', 'Glory']
+  slot 5: Adamance tops 100% of scenarios -> options ['Adamance', 'Subjugation']
+  slot 6: Defiance tops 100% of scenarios (confident)
+  timings {'pairs': 0.0, 'stage1': 2.3, 'stage2': 620.7, 'grid': 470.5, 'playstyle': 147.2, 'other_haste_model': 264.1, 'total': 1543.0}
+  cache: 3792 jobs reused, 32471 judged
+
+=== Scaling (petrus); first back ['Might', 'Life']; vim curve [(0, 0), (292, 1605), (600, 3945), (1500, 17100)]
+  curves from the tree (default, petrus/human/human2014): ['pigs', 'camp:ugger-wnw', 'camp:buff-ugger-w', 'back']; first back 292 s (fixed 319), Vim then 1605 (fixed 1675), at 10:00 3945 (fixed 3628); chosen: best at 8:00
+  UNSURE: a tied policy (ahead at 7:30 by 55) moves the curve: first back 292 -> 295 s, Vim at 10:00 3945 -> 3825
+  stage 1: 5712 legal ordered builds ranked in 0.0 s; best ['Strife', 'Subjugation', 'Judgement', 'Justice', 'Decay', 'Rampancy'] est -0.1493
+  stage 2 by set: 238 item sets, each in its best stage-1 order
+  stage 2 by set: the best 30 sets, 329 more orders
+  stage 2: 605 builds judged in 278.3 s; best ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] +0.0763 (stage-1 rank 256); rank correlation all 0.629, top-N 0.610
+  grid: 13 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 134 s
+  tie group: 13 builds within 0.04 of the best mean; pick ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Justice']: the highest mean (+0.066) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x2', 'duel off', 'gank x0.5', 'gank off'] of 9 variants
+  under 'old': pick ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] (CHANGES)
+  PICK ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Justice'] mean +0.0656 worst -0.1257 top share 100%
+  LIVE ['Strife', 'Subjugation', 'Judgement', 'Decay', 'Faith', 'Rampancy'] mean +0.0650 worst -0.1231 top share 100%
+  slot 4: Rampancy tops 100% of scenarios -> options ['Rampancy', 'Justice']
+  slot 5: Justice tops 100% of scenarios -> options ['Justice', 'Decay']
+  slot 6: Rebirth tops 100% of scenarios -> options ['Rebirth', 'Justice']
+  timings {'pairs': 0.0, 'stage1': 0.0, 'stage2': 278.3, 'grid': 361.3, 'playstyle': 137.4, 'other_haste_model': 263.8, 'total': 1048.1}
+  cache: 4794 jobs reused, 20467 judged
+
+=== On-hit sustain (example goal) (freia); first back ['Hunger', 'Clarity']; vim curve [(0, 0), (339, 1726), (600, 3590), (1500, 17100)]
+  curves from the tree (default, freia/human/human2014): ['camp:buff-ugger-w', 'pigs']; first back 339 s (fixed 327), Vim then 1726 (fixed 1695), at 10:00 3590 (fixed 3453); chosen: best at 8:00
+  pair values freia: 65 pairs x 3 anchors x 3 steps = 585 sims
+  stage 1: 514080 legal ordered builds ranked in 6.1 s; best ['Creation', 'Ambition', 'Voracity', 'Resonance', 'Finesse', 'Ruin'] est +0.0207
+  stage 2 winner was outside stage 1's top 150: widening by 449
+  stage 2 winner was outside stage 1's top 600: widening by 300
+  stage 2: 940 builds judged in 223.2 s; best ['Ambition', 'Creation', 'Ruin', 'Voracity', 'Betrayal', 'Finesse'] -0.0035 (stage-1 rank 348); rank correlation all 0.442, top-N 0.413
+  grid: 20 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 116 s
+  tie group: 19 builds within 0.04 of the best mean; pick ['Ambition', 'Creation', 'Ruin', 'Voracity', 'Betrayal', 'Finesse']: the highest mean (-0.018) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x2', 'duel off'] of 9 variants
+  under 'old': pick ['Ambition', 'Creation', 'Ruin', 'Voracity', 'Finesse', 'Betrayal'] (CHANGES)
+  PICK ['Ambition', 'Creation', 'Ruin', 'Voracity', 'Betrayal', 'Finesse'] mean -0.0182 worst -0.2080 top share 100%
+  LIVE ['Voracity', 'Ambition', 'Creation', 'Justice', 'Zeal', 'Rebirth'] mean -0.0559 worst -0.2564 top share 41%
+  slot 4: Voracity tops 100% of scenarios -> options ['Voracity', 'Finesse']
+  slot 5: Betrayal tops 100% of scenarios -> options ['Betrayal', 'Finesse']
+  slot 6: Finesse tops 100% of scenarios -> options ['Finesse', 'Betrayal']
+  timings {'pairs': 0.6, 'stage1': 6.1, 'stage2': 223.2, 'grid': 371.0, 'playstyle': 117.3, 'other_haste_model': 219.1, 'total': 949.1}
+  cache: 9519 jobs reused, 26630 judged
+
+=== Burst (petrus); first back ['Power', 'Time']; vim curve [(0, 0), (292, 1605), (600, 3940), (1500, 17100)]
+  curves from the tree (default, petrus/human/human2014): ['pigs', 'camp:ugger-wnw', 'camp:buff-ugger-w', 'back']; first back 292 s (fixed 319), Vim then 1605 (fixed 1675), at 10:00 3940 (fixed 3617); chosen: best at 8:00
+  UNSURE: a tied policy (ahead at 7:30 by 55) moves the curve: first back 292 -> 295 s, Vim at 10:00 3940 -> 3823
+  pair values petrus: 166 pairs x 3 anchors x 3 steps = 1494 sims
+  stage 1: 1563120 legal ordered builds ranked in 7.5 s; best ['Destruction', 'Judgement', 'Conquest', 'Rage', 'Corruption', 'Potency'] est +0.4171
+  stage 2 by set: 2171 item sets, each in its best stage-1 order
+  stage 2 by set: the best 30 sets, 330 more orders
+  stage 2: 2540 builds judged in 867.1 s; best ['Destruction', 'Judgement', 'Divinity', 'Rage', 'Potency', 'Justice'] +1.0836 (stage-1 rank 7860); rank correlation all 0.563, top-N 0.563
+  grid: 21 more finalists x 81 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 151 s
+  tie group: 5 builds within 0.04 of the best mean; pick ['Destruction', 'Judgement', 'Divinity', 'Rage', 'Potency', 'Pain']: fewer gap flags (0) than 1 of the 4 others; the highest top share (56%) of the 4 equally clear ones
+  judge weights: pick changes under ['kill x0.5', 'kill x2', 'kill off', 'gank x0.5', 'gank x2', 'gank off', 'duel x0.5', 'duel off', 'reach x0.5', 'reach off'] of 12 variants
+  study Conquest: best with ['Destruction', 'Judgement', 'Divinity', 'Rage', 'Potency', 'Conquest'] vs without ['Destruction', 'Judgement', 'Divinity', 'Rage', 'Potency', 'Pain']; with wins 44%
+  under 'old': pick ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] (CHANGES)
+  PICK ['Destruction', 'Judgement', 'Divinity', 'Rage', 'Potency', 'Pain'] mean +0.9589 worst +0.3935 top share 56%
+  LIVE ['Destruction', 'Judgement', 'Rage', 'Potency', 'Conquest', 'Divinity'] mean +0.9415 worst +0.3641 top share 16%
+  slot 4: Rage tops 100% of scenarios (confident)
+  slot 5: Potency tops 100% of scenarios (confident)
+  slot 6: Conquest tops 89% of scenarios (confident)
+  timings {'pairs': 0.5, 'stage1': 7.5, 'stage2': 867.1, 'grid': 564.2, 'playstyle': 157.3, 'other_haste_model': 272.3, 'total': 1877.7}
+  cache: 5925 jobs reused, 60420 judged

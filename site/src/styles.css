@@ -111,6 +111,11 @@ figcaption{display:flex;gap:8px;align-items:center;padding:10px 14px;color:var(-
 .iwrap{position:relative;flex:none}
 .iwrap em{position:absolute;right:-4px;bottom:-4px;background:#111;border:1px solid var(--line);border-radius:6px;padding:0 4px;font-size:12px;font-style:normal;font-weight:700}
 .note{color:var(--dim);font-size:14px;margin:10px 0 0}
+/* blind-spot notes under the Sim's pick: what the sim can't see (one sentence each) */
+.blind{margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:var(--dim);font-size:14px}
+.blind b{color:var(--ink);font-size:14px}
+.blind ul{margin:6px 0 0;padding-left:18px}
+.blind li+li{margin-top:4px}
 
 footer{color:var(--dim);font-size:14px}
 footer ul{margin:6px 0 0;padding-left:18px}

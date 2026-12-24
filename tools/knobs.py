@@ -5,6 +5,7 @@ Each knob has a plain-English note: what it means, why this default, and
 how much the answer cares about it (see results/basko_hunter.md for the
 sensitivity runs). Change a value here and re-run `python tools/run_all.py`.
 """
+import os
 
 KNOBS = {
     # ---------------------------------------------------------------- economy
@@ -61,25 +62,47 @@ KNOBS = {
     # GAME FILES (AttributeTuning basicAttackCooldownMinimum): the fastest
     # basic attack, whatever the Haste.
     "fastest_attack_s": 0.4,
-    # Sim 2.0 (b): how Haste cuts COOLDOWNS (basko.haste_cooldown, the one
-    # helper every shaper uses). The formula is in the engine binary, not in
-    # any script. "flat_pct" (default, 2026-12-22): coef x Haste % off, plus
-    # loadout/item CDR in the same total (UNSURE), e.g. 50 Haste on a 0.6
-    # shaper = 30% (data/shapers_*.json cdr_pct_per_haste_point; wiki +
-    # Reddit summary found by Muzzy). "ratio": the old cd x 100 / (100 +
-    # coef x Haste) x (1 - CDR). Muzzy will measure it in a test match.
-    "haste_model": "flat_pct",
+    # Sim 2.0 (b), SETTLED in the g review (2026-12-23) from the game's own
+    # engine code (Dawngate.exe host 1.0.903.854; cooldown multiplier at
+    # 0x008D8770, the CooldownReductionPercent getter at 0x008DAF00): how
+    # Haste cuts COOLDOWNS (basko.haste_cooldown, the one helper every
+    # shaper uses).
+    # "ratio" (default since the g review): cd x (1 - CDR) / (1 + coef x
+    # Haste / 100), never below 1% of the cooldown. 50 Haste on a 0.6 shaper
+    # = 23.1% off, not 30%.
+    # "flat_pct" (the default from step b to step g, not the engine's): coef
+    # x Haste % off, plus CDR in the same total.
+    # The old set stays reachable for the old paths: env DG_HASTE=old
+    # (OLD_HASTE at the end of this file).
+    "haste_model": "ratio",
     # Engine hasteMultiplierCap: at most this share cut off a cooldown, in
-    # both models (a 0.6 shaper reaches it at ~67 Haste). None = no cap.
-    "haste_cut_cap": 0.4,
+    # both models. None (g review): no engine code that applies a cooldown
+    # reads it (every AttributeTuning read is +8 / +0xC / +0x10 / +0x18 or
+    # the move-speed thresholds), so the engine has no cap. The old 0.4 (a
+    # 0.6 shaper reached it at ~67 Haste) is in OLD_HASTE.
+    "haste_cut_cap": None,
     # Also cap the basic-attack interval cut (False: attack speed keeps the
     # ratio shape with only the 0.4 s floor above).
     "haste_cap_attacks": False,
+    # ENGINE (g review, 0x008D8770 + 0x008DE5F0): basic attacks add the
+    # level's attack speed and Haste into ONE sum:
+    # interval = base / (1 + coef x Haste / 100 + level growth).
+    # True = that. False = the step b-g product
+    # base / (1 + growth) / (1 + coef x Haste / 100), which gave a little
+    # more attack speed at high Haste and level.
+    # Move speed was already the engine's: + Haste / 68 m/s (= 0.5 x Haste
+    # in the sim's units), then the soft caps on the total (basko.stats).
+    "attack_speed_sum": True,
     # UNSURE (real-engine test bench): does Rage (Furious Assault) pierce a
     # jungle creature's defences? False = no (creatures have no bonus
     # Armor/MR, the sim's reading); True = a what-if where half of a
     # creature's Armor/MR is pierced. Used by the gap flags (sim2_picks).
     "rage_pierce_creatures": False,
+    # What-if (Muzzy 2026-12-24: players stack Armor vs a physical threat that's
+    # popping off, MR vs magic): the duel/kill enemy's item Armor / MR x this
+    # (late_game.enemy_items). 1.0 = spends like the average legendary.
+    "enemy_item_armor_mult": 1.0,
+    "enemy_item_mr_mult": 1.0,
     # GAME FILES (Artificer ability wind-ups): how long each Petrus cast locks
     # him (Q 0.2, W 0.4 jump, R 0.15); E has none listed, so the default.
     "petrus_cast_time_s": {"Q": 0.2, "W": 0.4, "E": 0.25, "R": 0.15},
@@ -211,6 +234,12 @@ KNOBS = {
     # Health): the laner is gone for the respawn, gives kill vim, and loses
     # the wave. Guess. Damage is capped at 100% of the target's Health.
     "gank_kill_bonus": 0.5,
+    # A death in a gank (kit enemies, enemy_kits.death_cost): the gank first
+    # loses all it could earn (100% damage + the kill bonus), then this much
+    # more - he is out for the respawn and the enemy gets kill vim (the
+    # mirror of gank_kill_bonus). So a death always scores below any gank he
+    # survives. Must be above 0.
+    "gank_death_penalty": 0.5,
     # ESCAPE: after the chase he walks off the lane to the nearest jungle
     # edge (the jungle lines both sides of a lane, so this is sideways, not
     # back down the whole chase), then into the brush (as deep as
@@ -240,6 +269,172 @@ KNOBS = {
     # here is only the "more ganks later" part - no double counting.
     "gank_cycle_farm_s": 45.0,
     "gank_tempo": True,
+
+    # ------------------------------------------- Sim 2.0 (e1): enemy kits
+    # (tools/enemy_kits.py, notes/sim2/STEP_E1.md) Only used when a gank or
+    # duel names an enemy; the old "Average shaper" ignores all of these.
+    # Each enemy's ability order: (levels 1-5, max order), R at 6/11/16.
+    # No bot skill orders in the game files: the rule is "main damage
+    # ability at 1, the CC at 2, the third at 3, max the damage ability".
+    "enemy_kit_orders": {
+        "Vex": ("QEWQQ", "QEW"),         # Q damage, E slow, W on-hit
+        "Amarynth": ("QEWQQ", "QEW"),    # Q bite, E Tidal Prison (slow), W Waverider (dash)
+        "Desecrator": ("QEWQQ", "QEW"),  # as our Desecrator (kits.md opener)
+        "Zeri": ("QEWQQ", "QEW"),        # Q slow + shred, E silence, W Power
+        "Freia": ("QWEQQ", "QWE"),       # Q bleed, W dash, E slow/stun
+    },
+    # The enemy laner's level minus the gank level (0 = same level). Laners
+    # are often a level up early; 0 keeps it comparable with the old target.
+    "enemy_level_offset": 0,
+    # ESCAPE: it dashes away when our jungler gets this close (units) ...
+    # (guess: "he's on top of me" = melee reach plus a step)
+    "enemy_dash_gap_units": 250,
+    # ... or when its Health falls to this share (guess).
+    "enemy_dash_below_hp": 0.4,
+    # FIGHT BACK: it stops to basic-attack only once caught, i.e. our
+    # jungler is within this many units (a fleeing laner doesn't stop to
+    # shoot from 500 away). Guess: a little past melee reach (130).
+    "enemy_fight_back_gap_units": 200,
+    # A self-shield (Zeri's R on herself) goes up at this Health share.
+    "enemy_shield_below_hp": 0.5,
+    # Time an enemy cast or swing stops it running (s). Scripts' wind-ups
+    # are 0.15-0.4 s; one number for all (simpler, UNSURE).
+    "enemy_cast_time_s": 0.25,
+    "enemy_attack_windup_s": 0.25,
+    # Skillshots (Vex Q/E, Desecrator Q/E, Zeri Q, Amarynth E/R) land.
+    # False = only targeted abilities, auras and basics land (a what-if).
+    "enemy_skillshots_land": True,
+    # Step e1b: who the enemy team can be (data/enemy_pools.json):
+    # "bots" (his 2026 bot matches), "human2014" (2014 human games) or
+    # "both" (half each). Used by enemy_pools.gank_value when no pool is given.
+    "enemy_pool": "both",
+    # Step e1b: how the enemy behaves (data/enemy_behaviour.json):
+    # "human" | "passive" | "aggressive" | "e1" (step e1's rule).
+    "enemy_preset": "human",
+    # ------------------------------------------- Sim 2.0 (e2a): vision + gank value v3
+    # (tools/vision.py, data/vision.json, notes/sim2/STEP_E2A.md)
+    # How the lane sees him coming under a preset:
+    #   "wards" = the enemy laners' wards on cooldown in smart spots, his
+    #             walk in, the minute of the gank (tools/vision.py);
+    #   "flat"  = step e1b's flat ward_chance per preset (kept to re-make
+    #             e1b's numbers byte-for-byte).
+    # Preset "e1" has no wards either way.
+    "vision_model": "wards",
+    # Game time of a gank at each level when no time is given (s): the mean
+    # time the 6 junglers' own clear + second loop first reach that level
+    # (sim.run_clear / second_loop.run logs, 2026-12-22: L2 107-118,
+    # L3 140-168, L4 184-232, L5 235-303, L6 349-432, L7 418-515,
+    # L8 520-602). Only the FALLBACK since the e2a review (A3): gank_value
+    # uses each jungler's own time (vision.level_times: Basko reaches L4 at
+    # 215 s, after the aggressive laners' first ward at 210 s; the mean
+    # 205 s is before it). This table is for calls with no jungler.
+    # Step e2b passes the real time.
+    "vision_time_by_level": {1: 90, 2: 113, 3: 155, 4: 205, 5: 265, 6: 392, 7: 467, 8: 565},
+    # ... and above the last level, this much more per level (s): the loop's
+    # pace at levels 7-9 (~100 s a level).
+    "vision_time_per_level_after_s": 100.0,
+    # THE FLASK OF FORESIGHT (data/vision.json flask, presets' flask_chance)
+    # is not an early warning: its eye only senses an enemy within 36 m
+    # (modifier_Item_Consumable_ForesightPotion [47]), about the laner's own
+    # sight (35.3 m). What it adds is seeing him through the gank brush and
+    # fog, so a gank the wards missed is still spotted at the brush and
+    # called off. Its chance is flask_chance x this: the share of his last
+    # 36 m that is brush or fog, where the laner couldn't see him without
+    # it. No grass map, so 1.0 (all of it: the gank brush). UNSURE.
+    "flask_brush_share": 1.0,
+    # Which gank value enemy_pools.gank_value reports next to the old one:
+    #   "v3" = adds net3 / ev3 (what a gank buys, below) to every result;
+    #   "v2" = step e1b's value only (net / ev), the dicts byte-identical.
+    # net / ev are ALWAYS the old (v2) value; v3 only adds keys.
+    "gank_value_version": "v3",
+    # GANK VALUE v3. One currency: "share of a target's Health", as net.
+    # Prices come from the kill bonus (gank_kill_bonus 0.5 = what a kill buys
+    # beyond its damage): a kill = the kill's Vim + the target's lane time
+    # lost while it is dead and walks back. So 1 Vim (or Vim's worth) is
+    # worth gank_kill_bonus / (v3_kill_vim + v3_kill_out_s x lane Vim/s).
+    # The kill's Vim: RewardsTuning playerKillStreakGold[0] = 300 (ad_dump).
+    "v3_kill_vim": 300.0,
+    # Seconds a killed laner is out of lane: respawn ~21 s at L4 / 3.5 min
+    # (map data respawn: 15 + 0.5 x level + 1.25 x minute) + the walk from
+    # its fountain to the lane middle ~34 s (382 m, terrain.walk_m, at the
+    # roster's average 382.5 units/s).
+    "v3_kill_out_s": 55.0,
+    # A laner's income per second in lane. Vim: a wave (every 30 s) is
+    # 3 melee x 4 + 3 ranged x 3 Vim, x3 on a last hit (map data "rw" g,
+    # RewardsTuning playerMinionFatalHitGoldBonusRatio 3) = 63 Vim per lane
+    # per wave; the role bonuses (Gladiator +200% on last hits, Tactician
+    # proximity +200%, patch 26 notes) raise it -> ~3 Vim/s per laner
+    # (between 2.1 and 6.3). XP: 3 x 58 + 3 x 28 = 258 XP a wave (map data
+    # "rw" x), two laners near share 0.65 each (minionXPRewardNearbyShare)
+    # -> 5.6 XP/s.
+    "v3_lane_vim_per_s": 3.0,
+    "v3_lane_xp_per_s": 5.6,
+    # What 1 XP is worth in Vim. Guess (UNSURE): half a Vim - XP buys
+    # levels, Vim buys items; both matter early.
+    "v3_xp_in_vim": 0.5,
+    # His own income per second while he clears (what a gank's time costs
+    # him): Vim ~1.9/s (first back at 6:01 with 1783 Vim, STEP_C, minus the
+    # 500 start and ~600 passive -> ~683 over 360 s); XP ~5.3/s (level 5,
+    # 1580 XP, at ~300 s: LevelUpTuning + the clear logs).
+    "v3_jungle_vim_per_s": 1.9,
+    "v3_jungle_xp_per_s": 5.3,
+    # Count his time (walk in + back, brush wait, chase, escape, any detour)
+    # as farm he didn't get. False = the old view (time is free).
+    "v3_count_time": True,
+    # A target that ends the gank below this share of its Health recalls
+    # (8 s channel + the walk back): it can't hold a lane against two.
+    # Guess. Above it, it only loses the time it spends beyond the wave's
+    # XP radius (below). A recall is how it pays back the Health already
+    # counted as damage, so it is credited only beyond that damage
+    # (max(damage, recall), e2a review A5), and burns no dash.
+    "v3_target_recall_below": 0.35,
+    # The wave's XP radius (m): a laner within it of a dying minion still
+    # gets its XP (RewardsTuning radiusForMinionKillRewards 32.9). A chased
+    # target is "out of lane" only beyond it: the part of its run past
+    # 32.9 m, out and back (e2a review A5).
+    "v3_lane_xp_radius_m": 32.9,
+    # A gank the lane saw coming (called off): the laner still backs off
+    # for this long (s) of lost farm. Guess: one or two last hits.
+    "v3_seen_backoff_s": 5.0,
+    # A burnt dash: for each second of its cooldown left after the gank the
+    # target plays this much "out of lane" (it can't step up into our
+    # laners' all-in without its escape). Guess.
+    "v3_dash_burn_share": 0.5,
+    # ... counted for at most this many seconds of the cooldown: the window
+    # in which our laners (or his next visit) can use it. A 100 s ultimate
+    # escape (Dibs R) is not worth 100 s of pressure. Guess.
+    "v3_dash_burn_max_s": 30.0,
+    # Summoner spells: the kits don't use any (none in the enemy kits), so
+    # none can be burnt. UNSURE in STEP_E2A.md.
+    # OUR LANERS JOIN: the chance our own two laners of that lane join the
+    # gank (they are there, but often too far or busy with the wave), and
+    # the most of the target's Health their hits add when they do. They only
+    # join a gank where he reached the target and hit it, and add at most
+    # what he landed: min(v3_our_laners_damage, his share). A gank that lands
+    # nothing gets nothing (e2a review A1). GUESSES, and the lever the v3
+    # rankings rest on (STEP_E2A.md UNSURE, first line). Superseded: join is
+    # 0.6 since step (f) (Muzzy answered, below); the damage share is still
+    # a guess.
+    # Muzzy (2026-12-23), how often our laners joined his ganks: "Often
+    # (~60%)" -> join 0.6 (was 0.3, a guess). The damage share stays a guess.
+    "v3_our_laners_join": 0.6,
+    "v3_our_laners_damage": 0.3,
+    # Enemy Freia's Rage at the start of a gank: where it settles out of
+    # combat (as our Freia's engine, freia.RAGE_SPLIT).
+    "freia_enemy_rage_start": 50,
+    # HOLD TO BAIT (Muzzy: "sometimes you hold it trying to bait out a
+    # mobility ability"): our jungler keeps his catch ability until the
+    # enemy has used its dash, then lands it. Off by default.
+    "gank_hold_bait": False,
+    # The catch ability held, per jungler (the one that stops or ties the
+    # target): Basko W chains (a dash breaks them), Desecrator Q knock-up,
+    # Freia E slow + stun, Petrus W leap stun, Salous E root, Viridian R
+    # impale (level 6+ only: at 3-4 he has nothing to hold).
+    "gank_hold_slots": {"basko": "W", "desecrator": "Q", "freia": "E",
+                        "petrus": "W", "salous": "E", "viridian": "R"},
+    # He gives up holding after this long if the enemy never dashes (s).
+    # Guess: a gank is ~3-8 s long.
+    "gank_hold_max_s": 3.0,
 
     # Rogue passive: Basko comes out of the fog, so the first basic attack
     # on the target is a Sneak Attack.
@@ -437,10 +632,63 @@ KNOBS = {
     # R in the jungle? Assumed no (like Basko/Petrus/Salous: an 80 s
     # cooldown is kept for the gank). Set to a list of camp types (see
     # vanquish_camp_types) to use it on those camps when ready.
-    "freia_r_camp_types": None,
+    # Sim 2.0 (d): on the Parasite (camp type "parasite") yes - no jungle camp
+    # has that type, so the clears are unchanged.
+    "freia_r_camp_types": ["parasite"],
     # Impulse's Zealous Charge dash (Freia's gank chase only). The item text
     # gives no range. Assumed 600, like her W leap.
     "zealous_charge_range": 450.0,   # game files: 13.24 x 34
+
+    # ------------------------------------------------------------ Desecrator
+    # (tools/desecrator.py, sim.DesecratorEngine) Picked with setup["shaper"]
+    # = "desecrator". Spec: notes/sim2/kits.md section 3.
+    # Wind-ups (s). GAME FILES: Q timeToHit 0.1, W 0.1, E timeToReleaseAgent
+    # 0.1, R 0.35 (+0.2 before the corpse flies).
+    "desecrator_cast_time_s": {"Q": 0.1, "W": 0.1, "E": 0.1, "R": 0.35},
+    # Forgotten Tombs (Q) in a camp: how many creatures take the big first-
+    # grave number (all within 11 m = 374 u of him). Camps stand in melee,
+    # so assumed every creature (None = all). The rest take the small number.
+    "desecrator_q_big_hits": None,
+    # Desecrated Ground (E): damage lands this long after the cast.
+    # GAME FILES: timeToHit 1.
+    "desecrator_e_delay_s": 1.0,
+    # Deathfog (R) in the jungle? Assumed no (like the others: a 100-120 s
+    # cooldown is kept for the gank). A list of camp types (see
+    # vanquish_camp_types) uses it on those camps when ready.
+    # Sim 2.0 (d): on the Parasite yes (kits.md: "strong Parasite tool from
+    # level 6"); no jungle camp has the type "parasite", so clears are unchanged.
+    "desecrator_r_camp_types": ["parasite"],
+    # R: a cloud lands this long after the cast (0.35 wind-up + 0.2 + 30 m
+    # fall at 60 m/s = 0.5 s). kits.md: about 1.05 s.
+    "desecrator_r_land_s": 1.05,
+
+    # ------------------------------------------------------------ Viridian
+    # (tools/viridian.py, sim.ViridianEngine) Picked with setup["shaper"] =
+    # "viridian" (internal name DeepOne). Spec: notes/sim2/kits.md section 4.
+    # Knives held at the start of the game. Assumed full (2): the ammo
+    # modifier's max; the spawn value isn't in the extracted Lua (UNSURE).
+    "viridian_knives_start": 2,
+    # Surge (W) dash time in a camp (s): the cast locks him this long.
+    # GAME FILES: timeToRelease 0.4 (the most a dash takes); in a camp the
+    # dash is short, so this is on the slow side (UNSURE).
+    "viridian_w_cast_s": 0.4,
+    # Heartstrike (E): cast it once Rage is at least this much (or when it
+    # would kill its target). A play choice, MEASURED (2026-12-22, first
+    # clear, his QEWEE Ravager setup): 100 Rage 171.2 s of fights, 80 172.3,
+    # 60 165.1, 50 162.0, 40 159.5, 30 158.5, 20 160.4, 0 167.9. Waiting for
+    # a full bar wastes E's 12 s cooldown; 20-40 is a flat best band -> 40
+    # (the top of the band: more of the Rage bonus per cast).
+    "viridian_e_min_rage": 40.0,
+    # E's Rage bonus: a straight line from 0 Rage (no bonus) to 100 (full).
+    # Script missing (UNSURE).
+    "viridian_e_rage_linear": True,
+    # Does E's Rage spend heal like the drain (0.72 + 0.12/level + 1% Power a
+    # point)? Wiki: "When Viridian's Rage is drained or consumed, Viridian
+    # heals". Script missing (UNSURE). True = heals.
+    "viridian_e_spend_heals": True,
+    # Wind-ups (s) for Q/E/R. GAME FILES: Q timeToHit 0.1, R 0.1. E's
+    # script is missing: assumed the shared cast_time_s 0.25 (UNSURE).
+    "viridian_cast_time_s": {"Q": 0.1, "E": 0.25, "R": 0.1},
 
     # ------------------------------------------- Sim 2.0 (b): search + robustness
     # (tools/search2.py, tools/sim2_picks.py; goals in data/goals.json)
@@ -539,6 +787,53 @@ KNOBS = {
 }
 
 
+# ---------------------------------------------------------------- Parasite
+# Sim 2.0 (d), tools/parasite.py. Numbers: data/parasite.json.
+KNOBS.update({
+    # Fire stacks: a new stack resets the 3 s of the whole pile (True) or each
+    # stack keeps its own 3 s (False). GAME FILES (modifier_Parasite_Fire,
+    # OnStackModifier: IncrementStackCount + ResetDuration) -> True.
+    "parasite_fire_refresh": True,
+    # Mortal Strike (50% less healing) while the fire is on the jungler.
+    # GAME FILES: the fire debuff requests modifier_StatusEffect_MortalStrike.
+    "parasite_mortal_strike": True,
+    # Hunter's +10% damage / kill heal / bonus vim on the Parasite. The role
+    # checks IsCreep(target); whether the Parasite counts: UNSURE, assumed yes.
+    "parasite_hunter": True,
+    # "Safe" solo take: won with at least this share of max Health left
+    # (room for an enemy jungler showing up). My call.
+    "parasite_safe_hp_share": 0.25,
+    # item slots in the bag (a full build = six items, items_search.py / report.py)
+    "item_slots": 6,
+    # Where he walks after the take (the lane middle is 109-119 m away).
+    "parasite_walk_out_to": "lane-top",
+    # The Parasite ignores stuns / roots / knockups / fear (GAME FILES:
+    # modifier_Parasite_Passive.txt:351-405 makes it immune). True = the files
+    # (default since step d2, 2026-12-22: a stage-1 bug fix). False = what-if
+    # only: stuns push its next swing in the stage-1 solo fights (step d's
+    # first table). The stage 2/3 team fights are immune whatever this says.
+    "parasite_cc_immune": True,
+    # Sim 2.0 (d2), stage 2/3 team fights (tools/parasite.py team_fight).
+    # Players in one zone attack (Breath 5 m, an orb 4 m): the target + the
+    # ones next to him. Our six are all melee, so they crowd the Parasite's
+    # front (its basic reaches 8 m in a 280-degree cone; a melee basic is
+    # 3.8 m): a 5 m circle on one of them covers about one neighbour. My call.
+    "parasite_zone_crowd": 2,
+    # Breath ticks a player in the zone takes (of 8, 0.5 s apart): 8 = he
+    # stands and keeps hitting; a player who steps out at once takes ~2.
+    "parasite_breath_ticks": 8,
+    # Orbs show a danger circle 2 s before they land: True = everyone steps
+    # out (no orb damage), False = nobody does.
+    "parasite_orb_dodge": False,
+    # Seconds from the 4th basic to the special (the files: "the next think";
+    # the brain's think rate is not in them). My guess.
+    "parasite_special_after_basic_s": 0.5,
+    # Who stands nearest (and so takes every basic and the fire): "tankiest"
+    # (most Health x Armor) or a shaper name.
+    "parasite_front": "tankiest",
+})
+
+
 def knob(name):
     return KNOBS[name]
 
@@ -573,3 +868,41 @@ def enemy_damage_split():
     share = min(max(float(share), 0.0), 1.0)
     total = 1.0 + ratio
     return total * (1.0 - share), total * share
+
+
+# ---------------------------------------------------------------- Haste: the engine formula vs the old one
+# The engine's Haste (g review, 2026-12-23) is the default above. The Haste
+# the sim used from step (b) to step (g) is kept so every old path can still
+# be reproduced byte for byte: run any tool with env DG_HASTE=old.
+ENGINE_HASTE = {"haste_model": "ratio", "haste_cut_cap": None, "attack_speed_sum": True}
+OLD_HASTE = {"haste_model": "flat_pct", "haste_cut_cap": 0.4, "attack_speed_sum": False}
+if os.environ.get("DG_HASTE") == "old":
+    KNOBS.update(OLD_HASTE)
+
+
+def haste_name():
+    """'engine' / 'old' when the knobs are one of the two sets, else the model's name."""
+    cur = {k: KNOBS.get(k) for k in ENGINE_HASTE}
+    if cur == ENGINE_HASTE:
+        return "engine"
+    if cur == OLD_HASTE:
+        return "old"
+    return KNOBS.get("haste_model", "flat_pct")
+
+
+def other_haste():
+    """(name, knob overrides) of the Haste formula the what-if runs compare
+    with. On the engine formula: the old set (OLD_HASTE). Otherwise the
+    other model with everything else kept, exactly as before the g review
+    (so the old paths stay byte for byte)."""
+    if haste_name() == "engine":
+        return "old", dict(OLD_HASTE)
+    other = "ratio" if KNOBS["haste_model"] == "flat_pct" else "flat_pct"
+    return other, {"haste_model": other}
+
+
+def haste_text():
+    """The Haste formula in use, for the reports."""
+    cap = KNOBS.get("haste_cut_cap")
+    capt = "no cooldown cap" if cap is None else f"cooldown cut capped at {cap:.0%}"
+    return f"'{KNOBS['haste_model']}' ({capt}, attack speed {'one sum' if KNOBS.get('attack_speed_sum') else 'a product'})"

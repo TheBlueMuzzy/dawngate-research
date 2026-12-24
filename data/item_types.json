@@ -1,0 +1,1109 @@
+{
+ "_about": [
+  "Made by tools/item_types.py from data/item_type_rules.json + the passive text in data/items.json.",
+  "Do not edit: change the rules and re-run. 'from' = passive name -> tag -> the phrase that gave it."
+ ],
+ "schema": [
+  "words.<tag> = what the tag means, in plain words.",
+  "items.<item> = {tier, tags [sorted tag names], from.<passive name>.<tag> = the phrase of the passive's text that gave the tag}.",
+  "Read it with tools/coach_lookup.py (item_tags, items_with_tag)."
+ ],
+ "words": {
+  "on-hit": "pays out on his basic attacks",
+  "ability-hit": "pays out when his abilities hit",
+  "after-cast": "a buff after he casts an ability",
+  "burst": "a big extra hit on a cooldown, or more damage on crits / overloads",
+  "dot": "damage over time (a burn or an aura)",
+  "aoe": "hits or affects several enemies around",
+  "sustain": "heals him (healing, regen, Lifedrain)",
+  "anti-heal": "cuts the enemy's healing and shields",
+  "shield": "gives him a shield",
+  "cc": "slows, roots or cuts the enemy's attack speed",
+  "anti-cc": "shorter or blocked crowd control on him",
+  "shred": "cuts the enemy's Armor / Magic Resist",
+  "mr-shred": "cuts only the enemy's Magic Resist",
+  "amp": "the target takes more damage",
+  "weaken": "cuts the enemy's damage",
+  "damage-reduction": "he takes less damage",
+  "anti-magic": "a defence against magic damage only",
+  "mobility": "makes him move faster or dash",
+  "scaling": "grows over the game",
+  "health-scaling": "scales with his maximum Health",
+  "low-health": "turns on when his Health is low",
+  "cooldown": "his abilities come back sooner",
+  "anti-tank": "deals % of the target's Health",
+  "basic-range": "longer basic-attack range",
+  "shaper-fights": "works only against enemy shapers (never in camps)",
+  "stat-aura": "a stat bonus for him and nearby allies",
+  "stat-boost": "more of his own stats",
+  "team": "helps his allies",
+  "for-allies-only": "only his allies get it"
+ },
+ "items": {
+  "Life": {
+   "tier": "basic",
+   "tags": [
+    "sustain"
+   ],
+   "from": {
+    "Consume I": {
+     "sustain": "you will be healed"
+    }
+   }
+  },
+  "Resilience": {
+   "tier": "basic",
+   "tags": [
+    "damage-reduction"
+   ],
+   "from": {
+    "Toughness I": {
+     "damage-reduction": "damage taken from"
+    }
+   }
+  },
+  "Will": {
+   "tier": "basic",
+   "tags": [],
+   "from": {}
+  },
+  "Power": {
+   "tier": "basic",
+   "tags": [],
+   "from": {}
+  },
+  "Time": {
+   "tier": "basic",
+   "tags": [],
+   "from": {}
+  },
+  "Hunger": {
+   "tier": "basic",
+   "tags": [],
+   "from": {}
+  },
+  "Vigor": {
+   "tier": "advanced",
+   "tags": [
+    "sustain"
+   ],
+   "from": {
+    "Consume II": {
+     "sustain": "you will be healed"
+    }
+   }
+  },
+  "Purity": {
+   "tier": "advanced",
+   "tags": [
+    "for-allies-only",
+    "team"
+   ],
+   "from": {
+    "Transfusion": {
+     "team": "allied shaper",
+     "for-allies-only": "allied shaper"
+    }
+   }
+  },
+  "Pride": {
+   "tier": "advanced",
+   "tags": [
+    "dot",
+    "on-hit"
+   ],
+   "from": {
+    "Blaze": {
+     "on-hit": "your basic attacks",
+     "dot": "damage over 3 seconds"
+    }
+   }
+  },
+  "Growth": {
+   "tier": "advanced",
+   "tags": [],
+   "from": {}
+  },
+  "Form": {
+   "tier": "advanced",
+   "tags": [
+    "ability-hit"
+   ],
+   "from": {
+    "Vanguard": {
+     "ability-hit": "your abilities will"
+    }
+   }
+  },
+  "Integrity": {
+   "tier": "advanced",
+   "tags": [
+    "damage-reduction"
+   ],
+   "from": {
+    "Toughness II": {
+     "damage-reduction": "damage taken from"
+    }
+   }
+  },
+  "Discipline": {
+   "tier": "advanced",
+   "tags": [],
+   "from": {}
+  },
+  "Conviction": {
+   "tier": "advanced",
+   "tags": [
+    "shaper-fights",
+    "sustain"
+   ],
+   "from": {
+    "Fervor": {
+     "sustain": "regenerate",
+     "shaper-fights": "from an enemy shaper"
+    }
+   }
+  },
+  "Resolve": {
+   "tier": "advanced",
+   "tags": [
+    "low-health",
+    "stat-aura"
+   ],
+   "from": {
+    "Shield Wall": {
+     "low-health": "drop below",
+     "stat-aura": "gain 35 armor and 35 magic resistance"
+    }
+   }
+  },
+  "Freedom": {
+   "tier": "advanced",
+   "tags": [
+    "anti-cc"
+   ],
+   "from": {
+    "Tenacity": {
+     "anti-cc": "disabling effects"
+    }
+   }
+  },
+  "Might": {
+   "tier": "advanced",
+   "tags": [
+    "scaling"
+   ],
+   "from": {
+    "Soul Collector": {
+     "scaling": "permanent"
+    }
+   }
+  },
+  "Command": {
+   "tier": "advanced",
+   "tags": [
+    "after-cast"
+   ],
+   "from": {
+    "Surge": {
+     "after-cast": "using an ability"
+    }
+   }
+  },
+  "Aggression": {
+   "tier": "advanced",
+   "tags": [],
+   "from": {}
+  },
+  "Control": {
+   "tier": "advanced",
+   "tags": [
+    "cc"
+   ],
+   "from": {
+    "Frost I": {
+     "cc": "slow the target"
+    }
+   }
+  },
+  "Force": {
+   "tier": "advanced",
+   "tags": [],
+   "from": {}
+  },
+  "Motion": {
+   "tier": "advanced",
+   "tags": [],
+   "from": {}
+  },
+  "Balance": {
+   "tier": "advanced",
+   "tags": [
+    "mr-shred",
+    "shred"
+   ],
+   "from": {
+    "Will Thief": {
+     "shred": "steal the target's magic resistance",
+     "mr-shred": "steal the target's magic resistance"
+    }
+   }
+  },
+  "Abolition": {
+   "tier": "advanced",
+   "tags": [
+    "on-hit"
+   ],
+   "from": {
+    "Precision": {
+     "on-hit": "your basic attacks"
+    }
+   }
+  },
+  "Inspiration": {
+   "tier": "advanced",
+   "tags": [],
+   "from": {}
+  },
+  "Clarity": {
+   "tier": "advanced",
+   "tags": [],
+   "from": {}
+  },
+  "Energy": {
+   "tier": "advanced",
+   "tags": [],
+   "from": {}
+  },
+  "Desire": {
+   "tier": "advanced",
+   "tags": [],
+   "from": {}
+  },
+  "Consumption": {
+   "tier": "advanced",
+   "tags": [],
+   "from": {}
+  },
+  "Prosperity": {
+   "tier": "legendary",
+   "tags": [
+    "scaling",
+    "sustain"
+   ],
+   "from": {
+    "Consume III": {
+     "sustain": "you will be healed"
+    },
+    "Endless Bounty": {
+     "scaling": "every 60 seconds"
+    }
+   }
+  },
+  "Defiance": {
+   "tier": "legendary",
+   "tags": [
+    "cooldown",
+    "low-health",
+    "sustain"
+   ],
+   "from": {
+    "Consume III": {
+     "sustain": "you will be healed"
+    },
+    "Cornered Beast": {
+     "low-health": "drop below",
+     "cooldown": "cooldowns reset"
+    }
+   }
+  },
+  "Rampancy": {
+   "tier": "legendary",
+   "tags": [
+    "health-scaling",
+    "sustain"
+   ],
+   "from": {
+    "Consume III": {
+     "sustain": "you will be healed"
+    },
+    "Juggernaut": {
+     "health-scaling": "power equal to 1.5% of your maximum health"
+    }
+   }
+  },
+  "Harmony": {
+   "tier": "legendary",
+   "tags": [
+    "cooldown",
+    "team"
+   ],
+   "from": {
+    "Symbiosis": {
+     "cooldown": "cooldown reduction",
+     "team": "allied shapers"
+    }
+   }
+  },
+  "Devotion": {
+   "tier": "legendary",
+   "tags": [
+    "stat-aura",
+    "team"
+   ],
+   "from": {
+    "Devotion Aura": {
+     "stat-aura": "gain 15 armor and 15 magic resistance",
+     "team": "allied shapers"
+    }
+   }
+  },
+  "Pestilence": {
+   "tier": "legendary",
+   "tags": [
+    "cc",
+    "dot",
+    "for-allies-only",
+    "team"
+   ],
+   "from": {
+    "Plague Host": {
+     "dot": "damage over 2 seconds",
+     "cc": "reduces the victim's movement speed",
+     "team": "allied shaper",
+     "for-allies-only": "allied shaper"
+    }
+   }
+  },
+  "Glory": {
+   "tier": "legendary",
+   "tags": [
+    "aoe",
+    "dot",
+    "health-scaling"
+   ],
+   "from": {
+    "Blazing Aura": {
+     "dot": "magical damage per second",
+     "aoe": "nearby enemies",
+     "health-scaling": "(+1.5% of maximum health)"
+    }
+   }
+  },
+  "Vengeance": {
+   "tier": "legendary",
+   "tags": [
+    "aoe",
+    "dot",
+    "on-hit"
+   ],
+   "from": {
+    "Hellfire": {
+     "on-hit": "your basic attacks",
+     "dot": "damage over 3 seconds",
+     "aoe": "each enemy within"
+    }
+   }
+  },
+  "Rebirth": {
+   "tier": "legendary",
+   "tags": [
+    "low-health",
+    "sustain"
+   ],
+   "from": {
+    "Ashborn": {
+     "sustain": "recovering",
+     "low-health": "drop below"
+    }
+   }
+  },
+  "Creation": {
+   "tier": "legendary",
+   "tags": [
+    "sustain"
+   ],
+   "from": {
+    "Vital Blessing": {
+     "sustain": "lifedrain"
+    }
+   }
+  },
+  "Vibrance": {
+   "tier": "legendary",
+   "tags": [
+    "low-health",
+    "sustain"
+   ],
+   "from": {
+    "Wellspring": {
+     "sustain": "health regen is increased",
+     "low-health": "health you are missing"
+    }
+   }
+  },
+  "Preservation": {
+   "tier": "legendary",
+   "tags": [
+    "ability-hit",
+    "damage-reduction",
+    "shaper-fights",
+    "stat-boost"
+   ],
+   "from": {
+    "Ablative Armor": {
+     "damage-reduction": "reduced in damage",
+     "shaper-fights": "enemy shaper basic attacks",
+     "stat-boost": "increasing your power by"
+    },
+    "Vanguard": {
+     "ability-hit": "your abilities will"
+    }
+   }
+  },
+  "Order": {
+   "tier": "legendary",
+   "tags": [
+    "damage-reduction"
+   ],
+   "from": {
+    "Toughness III": {
+     "damage-reduction": "damage taken from"
+    }
+   }
+  },
+  "Equilibrium": {
+   "tier": "legendary",
+   "tags": [
+    "cc",
+    "weaken"
+   ],
+   "from": {
+    "Subdue": {
+     "cc": "attack speed by 30%",
+     "weaken": "reduce the target's power"
+    }
+   }
+  },
+  "Subjugation": {
+   "tier": "legendary",
+   "tags": [
+    "weaken"
+   ],
+   "from": {
+    "Power Lock": {
+     "weaken": "reduces the target's power"
+    }
+   }
+  },
+  "Faith": {
+   "tier": "legendary",
+   "tags": [
+    "anti-magic",
+    "shaper-fights",
+    "shield",
+    "sustain"
+   ],
+   "from": {
+    "Fervor": {
+     "sustain": "regenerate",
+     "shaper-fights": "from an enemy shaper"
+    },
+    "Arcane Aegis": {
+     "shield": "gain a shield",
+     "anti-magic": "absorbs up to 25 magical damage"
+    }
+   }
+  },
+  "Retribution": {
+   "tier": "legendary",
+   "tags": [
+    "anti-magic",
+    "on-hit",
+    "shaper-fights",
+    "sustain"
+   ],
+   "from": {
+    "Fervor": {
+     "sustain": "regenerate",
+     "shaper-fights": "from an enemy shaper"
+    },
+    "Mage Slayer": {
+     "on-hit": "your next basic attack",
+     "anti-magic": "raw magical damage that would be dealt to you"
+    }
+   }
+  },
+  "Betrayal": {
+   "tier": "legendary",
+   "tags": [
+    "mr-shred",
+    "on-hit",
+    "shred"
+   ],
+   "from": {
+    "Contempt": {
+     "on-hit": "your basic attacks"
+    },
+    "Will Thief": {
+     "shred": "steal the target's magic resistance",
+     "mr-shred": "steal the target's magic resistance"
+    }
+   }
+  },
+  "Oppression": {
+   "tier": "legendary",
+   "tags": [
+    "aoe",
+    "mr-shred",
+    "shred"
+   ],
+   "from": {
+    "Despair Aura": {
+     "aoe": "nearby enemies",
+     "shred": "magic resist reduced",
+     "mr-shred": "magic resist reduced"
+    },
+    "Will Thief": {
+     "shred": "steal the target's magic resistance",
+     "mr-shred": "steal the target's magic resistance"
+    }
+   }
+  },
+  "Strife": {
+   "tier": "legendary",
+   "tags": [
+    "scaling"
+   ],
+   "from": {
+    "Soul Master": {
+     "scaling": "permanent"
+    }
+   }
+  },
+  "Adamance": {
+   "tier": "legendary",
+   "tags": [
+    "ability-hit",
+    "aoe",
+    "cc",
+    "shaper-fights"
+   ],
+   "from": {
+    "Lockdown": {
+     "aoe": "nearby enemies",
+     "cc": "movespeed by 30%",
+     "shaper-fights": "from enemy shapers"
+    },
+    "Vanguard": {
+     "ability-hit": "your abilities will"
+    }
+   }
+  },
+  "Valor": {
+   "tier": "legendary",
+   "tags": [
+    "low-health",
+    "mr-shred",
+    "shield",
+    "shred"
+   ],
+   "from": {
+    "Last Stand": {
+     "shield": "gain a shield",
+     "low-health": "drop below"
+    },
+    "Will Thief": {
+     "shred": "steal the target's magic resistance",
+     "mr-shred": "steal the target's magic resistance"
+    }
+   }
+  },
+  "Supremacy": {
+   "tier": "legendary",
+   "tags": [],
+   "from": {}
+  },
+  "Wisdom": {
+   "tier": "legendary",
+   "tags": [
+    "stat-boost"
+   ],
+   "from": {
+    "Enlightenment": {
+     "stat-boost": "bonus power equal to 20% of your total power"
+    }
+   }
+  },
+  "Justice": {
+   "tier": "legendary",
+   "tags": [
+    "after-cast",
+    "mobility"
+   ],
+   "from": {
+    "Power Overwhelming": {
+     "after-cast": "using an ability",
+     "mobility": "power and movespeed"
+    }
+   }
+  },
+  "Judgement": {
+   "tier": "legendary",
+   "tags": [
+    "shred"
+   ],
+   "from": {
+    "Sundering Strikes": {
+     "shred": "armor or magic resist by"
+    }
+   }
+  },
+  "Rage": {
+   "tier": "legendary",
+   "tags": [
+    "shred"
+   ],
+   "from": {
+    "Furious Assault": {
+     "shred": "penetrate"
+    }
+   }
+  },
+  "Destruction": {
+   "tier": "legendary",
+   "tags": [
+    "shred"
+   ],
+   "from": {
+    "Guard Break": {
+     "shred": "defense penetration"
+    }
+   }
+  },
+  "Inevitability": {
+   "tier": "legendary",
+   "tags": [
+    "cc"
+   ],
+   "from": {
+    "Frost II": {
+     "cc": "slow the target"
+    }
+   }
+  },
+  "Pursuit": {
+   "tier": "legendary",
+   "tags": [
+    "cc",
+    "mobility"
+   ],
+   "from": {
+    "Relentless": {
+     "cc": "reduce their movement speed",
+     "mobility": "increase your movement speed"
+    }
+   }
+  },
+  "Hostility": {
+   "tier": "legendary",
+   "tags": [
+    "stat-aura",
+    "team"
+   ],
+   "from": {
+    "Violence Aura": {
+     "stat-aura": "are granted 15 power",
+     "team": "allied shapers"
+    }
+   }
+  },
+  "Pain": {
+   "tier": "legendary",
+   "tags": [
+    "anti-heal"
+   ],
+   "from": {
+    "Mortal Strike": {
+     "anti-heal": "reducing the effect of heals"
+    }
+   }
+  },
+  "Dominance": {
+   "tier": "legendary",
+   "tags": [
+    "burst"
+   ],
+   "from": {
+    "Obliterate": {
+     "burst": "critical strike damage"
+    }
+   }
+  },
+  "Divinity": {
+   "tier": "legendary",
+   "tags": [
+    "ability-hit",
+    "burst"
+   ],
+   "from": {
+    "Prodigy": {
+     "ability-hit": "your abilities will",
+     "burst": "overload for an additional"
+    }
+   }
+  },
+  "Fluidity": {
+   "tier": "legendary",
+   "tags": [
+    "mobility"
+   ],
+   "from": {
+    "Spirit Walk": {
+     "mobility": "move through units"
+    }
+   }
+  },
+  "Influence": {
+   "tier": "legendary",
+   "tags": [
+    "anti-cc",
+    "for-allies-only",
+    "team"
+   ],
+   "from": {
+    "Commanding Presence": {
+     "team": "allied shapers",
+     "for-allies-only": "allied shapers"
+    },
+    "Unstoppable": {
+     "anti-cc": "slows are reduced"
+    }
+   }
+  },
+  "Impulse": {
+   "tier": "legendary",
+   "tags": [
+    "mobility",
+    "shaper-fights"
+   ],
+   "from": {
+    "Zealous Charge": {
+     "mobility": "dash to",
+     "shaper-fights": "to the target enemy shaper"
+    }
+   }
+  },
+  "Stability": {
+   "tier": "legendary",
+   "tags": [
+    "anti-cc",
+    "mobility"
+   ],
+   "from": {
+    "Swift Recovery": {
+     "anti-cc": "disabling effect",
+     "mobility": "40% bonus movement speed"
+    },
+    "Tenacity": {
+     "anti-cc": "disabling effects"
+    }
+   }
+  },
+  "Momentum": {
+   "tier": "legendary",
+   "tags": [
+    "anti-cc",
+    "shield"
+   ],
+   "from": {
+    "Unshakable": {
+     "shield": "gain a shield",
+     "anti-cc": "disabling effect"
+    },
+    "Tenacity": {
+     "anti-cc": "disabling effects"
+    }
+   }
+  },
+  "Conquest": {
+   "tier": "legendary",
+   "tags": [
+    "after-cast",
+    "burst",
+    "on-hit"
+   ],
+   "from": {
+    "Aftermath": {
+     "on-hit": "your next basic attack",
+     "after-cast": "using an ability",
+     "burst": "next basic attack within"
+    },
+    "Precision": {
+     "on-hit": "your basic attacks"
+    }
+   }
+  },
+  "Ruin": {
+   "tier": "legendary",
+   "tags": [
+    "anti-tank",
+    "on-hit"
+   ],
+   "from": {
+    "Giant Killer": {
+     "on-hit": "your basic attacks",
+     "anti-tank": "target's maximum health"
+    }
+   }
+  },
+  "Finesse": {
+   "tier": "legendary",
+   "tags": [
+    "amp",
+    "on-hit"
+   ],
+   "from": {
+    "Exploit Weakness": {
+     "on-hit": "your basic attacks",
+     "amp": "damage you deal to the target to be increased"
+    }
+   }
+  },
+  "Decay": {
+   "tier": "legendary",
+   "tags": [
+    "ability-hit",
+    "anti-tank",
+    "dot",
+    "scaling"
+   ],
+   "from": {
+    "Spirit Burn": {
+     "ability-hit": "damage with abilities",
+     "dot": "over 3 seconds as magical",
+     "anti-tank": "targets maximum health"
+    },
+    "Soul Collector": {
+     "scaling": "permanent"
+    }
+   }
+  },
+  "Corruption": {
+   "tier": "legendary",
+   "tags": [
+    "anti-heal"
+   ],
+   "from": {
+    "Mortal Strike": {
+     "anti-heal": "reducing the effect of heals"
+    }
+   }
+  },
+  "Furor": {
+   "tier": "legendary",
+   "tags": [
+    "on-hit",
+    "team"
+   ],
+   "from": {
+    "Windstrike Aura": {
+     "on-hit": "when attacking",
+     "team": "allied shapers"
+    }
+   }
+  },
+  "Grace": {
+   "tier": "legendary",
+   "tags": [
+    "mobility",
+    "shaper-fights",
+    "team"
+   ],
+   "from": {
+    "Zephyr Aura": {
+     "mobility": "40% increased movement speed",
+     "shaper-fights": "on an enemy shaper",
+     "team": "allied shapers"
+    }
+   }
+  },
+  "Zeal": {
+   "tier": "legendary",
+   "tags": [
+    "cooldown",
+    "on-hit"
+   ],
+   "from": {
+    "Fast Forward": {
+     "on-hit": "with basic attacks",
+     "cooldown": "reduces the cooldown"
+    }
+   }
+  },
+  "Fate": {
+   "tier": "legendary",
+   "tags": [
+    "aoe",
+    "on-hit"
+   ],
+   "from": {
+    "Collateral Damage": {
+     "on-hit": "with basic attacks",
+     "aoe": "up to 3 enemies"
+    }
+   }
+  },
+  "Insight": {
+   "tier": "legendary",
+   "tags": [
+    "basic-range",
+    "on-hit"
+   ],
+   "from": {
+    "Eagle Eye": {
+     "basic-range": "basic attack range"
+    },
+    "Puncture": {
+     "on-hit": "your basic attacks"
+    }
+   }
+  },
+  "Duress": {
+   "tier": "legendary",
+   "tags": [
+    "cc",
+    "on-hit",
+    "shaper-fights"
+   ],
+   "from": {
+    "Netherbind": {
+     "on-hit": "basic attacks and melee abilities against",
+     "cc": "rooted",
+     "shaper-fights": "against enemy shapers"
+    }
+   }
+  },
+  "Potency": {
+   "tier": "legendary",
+   "tags": [
+    "ability-hit",
+    "anti-tank",
+    "burst"
+   ],
+   "from": {
+    "Stormcall": {
+     "ability-hit": "single-target ability",
+     "burst": "struck by lightning",
+     "anti-tank": "target's maximum health"
+    }
+   }
+  },
+  "Chaos": {
+   "tier": "legendary",
+   "tags": [
+    "amp",
+    "aoe",
+    "burst"
+   ],
+   "from": {
+    "Chain Lightning": {
+     "burst": "chain lightning",
+     "aoe": "nearby enemies",
+     "amp": "take 10% increased"
+    }
+   }
+  },
+  "Resonance": {
+   "tier": "legendary",
+   "tags": [
+    "aoe",
+    "on-hit"
+   ],
+   "from": {
+    "Static Discharge": {
+     "on-hit": "your basic attacks",
+     "aoe": "arcing to"
+    }
+   }
+  },
+  "Empathy": {
+   "tier": "legendary",
+   "tags": [
+    "for-allies-only",
+    "team"
+   ],
+   "from": {
+    "Life Link": {
+     "team": "allied shapers",
+     "for-allies-only": "allied shapers"
+    }
+   }
+  },
+  "Hope": {
+   "tier": "legendary",
+   "tags": [
+    "damage-reduction",
+    "low-health"
+   ],
+   "from": {
+    "Avatar": {
+     "damage-reduction": "damage reduction",
+     "low-health": "drop below"
+    }
+   }
+  },
+  "Passion": {
+   "tier": "legendary",
+   "tags": [
+    "ability-hit",
+    "sustain"
+   ],
+   "from": {
+    "Blood Fever": {
+     "ability-hit": "your abilities have",
+     "sustain": "lifedrain"
+    }
+   }
+  },
+  "Ambition": {
+   "tier": "legendary",
+   "tags": [
+    "low-health",
+    "sustain"
+   ],
+   "from": {
+    "Desperate Thirst": {
+     "sustain": "lifedrain",
+     "low-health": "missing health"
+    }
+   }
+  },
+  "Voracity": {
+   "tier": "legendary",
+   "tags": [
+    "on-hit",
+    "sustain"
+   ],
+   "from": {
+    "Rising Hunger": {
+     "on-hit": "with basic attacks",
+     "sustain": "lifedrain"
+    }
+   }
+  },
+  "Assimilation": {
+   "tier": "legendary",
+   "tags": [
+    "shaper-fights",
+    "sustain"
+   ],
+   "from": {
+    "Undying Storm": {
+     "sustain": "instantly healed",
+     "shaper-fights": "on an enemy shaper"
+    }
+   }
+  }
+ }
+}

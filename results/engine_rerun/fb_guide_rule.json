@@ -1,0 +1,446 @@
+{
+ "haste": "'ratio' (no cooldown cap, attack speed one sum)",
+ "armor": {
+  "allowed": [
+   "Desire",
+   "Discipline",
+   "Form",
+   "Hunger",
+   "Life",
+   "Might",
+   "Power",
+   "Pride",
+   "Resilience",
+   "Vigor"
+  ],
+  "best": {
+   "buys": [
+    "Hunger",
+    "Might"
+   ],
+   "inventory": [
+    "Resilience",
+    "Hunger",
+    "Might"
+   ],
+   "cost": 1360,
+   "farm_by_10": 78.0,
+   "level_by_10": 9.0,
+   "xp_by_10": 4767,
+   "vim_by_10": 4124,
+   "health_10": 1429,
+   "loop_part": 0.0178,
+   "duel8": 0.2923,
+   "score": 0.1551
+  },
+  "top5": [
+   {
+    "buys": [
+     "Hunger",
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Hunger",
+     "Might"
+    ],
+    "cost": 1360,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4124,
+    "health_10": 1429,
+    "loop_part": 0.0178,
+    "duel8": 0.2923,
+    "score": 0.1551
+   },
+   {
+    "buys": [
+     "Life",
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Life",
+     "Might"
+    ],
+    "cost": 1280,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4127,
+    "health_10": 1529,
+    "loop_part": 0.0181,
+    "duel8": 0.2518,
+    "score": 0.1349
+   },
+   {
+    "buys": [
+     "Hunger",
+     "Form"
+    ],
+    "inventory": [
+     "Hunger",
+     "Form"
+    ],
+    "cost": 1580,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4117,
+    "health_10": 1159,
+    "loop_part": 0.0172,
+    "duel8": 0.2291,
+    "score": 0.1232
+   },
+   {
+    "buys": [
+     "Resilience",
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Might"
+    ],
+    "cost": 1280,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4127,
+    "health_10": 1429,
+    "loop_part": 0.0181,
+    "duel8": 0.1875,
+    "score": 0.1028
+   },
+   {
+    "buys": [
+     "Power",
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Might"
+    ],
+    "cost": 900,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4127,
+    "health_10": 1429,
+    "loop_part": 0.0181,
+    "duel8": 0.1875,
+    "score": 0.1028
+   }
+  ],
+  "options": 42,
+  "live_fb_row": {
+   "buys": [
+    "Might"
+   ],
+   "inventory": [
+    "Resilience",
+    "Might"
+   ],
+   "cost": 900,
+   "farm_by_10": 78.0,
+   "level_by_10": 9.0,
+   "xp_by_10": 4767,
+   "vim_by_10": 4127,
+   "health_10": 1429,
+   "loop_part": 0.0181,
+   "duel8": 0.1875,
+   "score": 0.1028
+  },
+  "own_top5": [
+   {
+    "buys": [
+     "Might"
+    ],
+    "inventory": [
+     "Resilience",
+     "Might"
+    ],
+    "cost": 900,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4127,
+    "health_10": 1429,
+    "loop_part": 0.0181,
+    "duel8": 0.1875,
+    "score": 0.1028
+   },
+   {
+    "buys": [
+     "Form"
+    ],
+    "inventory": [
+     "Form"
+    ],
+    "cost": 1120,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4117,
+    "health_10": 1158,
+    "loop_part": 0.017,
+    "duel8": 0.0,
+    "score": 0.0085
+   },
+   {
+    "buys": [],
+    "inventory": [
+     "Resilience"
+    ],
+    "cost": 0,
+    "farm_by_10": 74.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4622,
+    "vim_by_10": 4035,
+    "health_10": 1159,
+    "loop_part": 0.0,
+    "duel8": -0.3363,
+    "score": -0.1682
+   }
+  ]
+ },
+ "burst": {
+  "allowed": [
+   "Abolition",
+   "Aggression",
+   "Energy",
+   "Force",
+   "Power",
+   "Time"
+  ],
+  "best": {
+   "buys": [
+    "Power",
+    "Aggression"
+   ],
+   "inventory": [
+    "Resilience",
+    "Aggression"
+   ],
+   "cost": 1500,
+   "farm_by_10": 78.0,
+   "level_by_10": 9.0,
+   "xp_by_10": 4767,
+   "vim_by_10": 4117,
+   "health_10": 1159,
+   "loop_part": 0.0172,
+   "duel8": 0.2072,
+   "score": 0.1122
+  },
+  "top5": [
+   {
+    "buys": [
+     "Power",
+     "Aggression"
+    ],
+    "inventory": [
+     "Resilience",
+     "Aggression"
+    ],
+    "cost": 1500,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4117,
+    "health_10": 1159,
+    "loop_part": 0.0172,
+    "duel8": 0.2072,
+    "score": 0.1122
+   },
+   {
+    "buys": [
+     "Aggression"
+    ],
+    "inventory": [
+     "Resilience",
+     "Aggression"
+    ],
+    "cost": 1500,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4117,
+    "health_10": 1159,
+    "loop_part": 0.0172,
+    "duel8": 0.2072,
+    "score": 0.1122
+   },
+   {
+    "buys": [
+     "Power",
+     "Force"
+    ],
+    "inventory": [
+     "Resilience",
+     "Force"
+    ],
+    "cost": 1500,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4117,
+    "health_10": 1159,
+    "loop_part": 0.0172,
+    "duel8": 0.1555,
+    "score": 0.0864
+   },
+   {
+    "buys": [
+     "Force"
+    ],
+    "inventory": [
+     "Resilience",
+     "Force"
+    ],
+    "cost": 1500,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4117,
+    "health_10": 1159,
+    "loop_part": 0.0172,
+    "duel8": 0.1555,
+    "score": 0.0864
+   },
+   {
+    "buys": [
+     "Time",
+     "Abolition"
+    ],
+    "inventory": [
+     "Resilience",
+     "Abolition"
+    ],
+    "cost": 1500,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4117,
+    "health_10": 1159,
+    "loop_part": 0.0172,
+    "duel8": 0.0518,
+    "score": 0.0345
+   }
+  ],
+  "options": 15,
+  "live_fb_row": {
+   "buys": [
+    "Power",
+    "Time"
+   ],
+   "inventory": [
+    "Resilience",
+    "Power",
+    "Time"
+   ],
+   "cost": 800,
+   "farm_by_10": 78.0,
+   "level_by_10": 9.0,
+   "xp_by_10": 4767,
+   "vim_by_10": 4117,
+   "health_10": 1159,
+   "loop_part": 0.0172,
+   "duel8": -0.1216,
+   "score": -0.0522
+  },
+  "own_top5": [
+   {
+    "buys": [
+     "Form"
+    ],
+    "inventory": [
+     "Form"
+    ],
+    "cost": 1120,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4117,
+    "health_10": 1158,
+    "loop_part": 0.017,
+    "duel8": 0.0,
+    "score": 0.0085
+   },
+   {
+    "buys": [
+     "Power",
+     "Time"
+    ],
+    "inventory": [
+     "Resilience",
+     "Power",
+     "Time"
+    ],
+    "cost": 800,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4117,
+    "health_10": 1159,
+    "loop_part": 0.0172,
+    "duel8": -0.1216,
+    "score": -0.0522
+   },
+   {
+    "buys": [
+     "Power"
+    ],
+    "inventory": [
+     "Resilience",
+     "Power"
+    ],
+    "cost": 380,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4770,
+    "vim_by_10": 4127,
+    "health_10": 1159,
+    "loop_part": 0.0183,
+    "duel8": -0.1971,
+    "score": -0.0894
+   },
+   {
+    "buys": [
+     "Power",
+     "Power"
+    ],
+    "inventory": [
+     "Resilience",
+     "Power"
+    ],
+    "cost": 760,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4770,
+    "vim_by_10": 4127,
+    "health_10": 1159,
+    "loop_part": 0.0183,
+    "duel8": -0.1971,
+    "score": -0.0894
+   },
+   {
+    "buys": [
+     "Time"
+    ],
+    "inventory": [
+     "Resilience",
+     "Time"
+    ],
+    "cost": 420,
+    "farm_by_10": 78.0,
+    "level_by_10": 9.0,
+    "xp_by_10": 4767,
+    "vim_by_10": 4123,
+    "health_10": 1159,
+    "loop_part": 0.0178,
+    "duel8": -0.2194,
+    "score": -0.1008
+   }
+  ]
+ }
+}

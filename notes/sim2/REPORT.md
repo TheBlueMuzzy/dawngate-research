@@ -60,7 +60,7 @@ Branch `dev/ground-truth`. The live site is untouched. Detail is in the five not
 - **Parasite:**
   - Attackable from 5:00. Gains a level every 30 s up to 14:30.
   - Health 4000 → 8275. Pays 150 → 245 vim to every teammate.
-  - It hits anyone within 27 m, and evolves at 15:00 and 25:00.
+  - It fights only its attackers on the fan server (2014 data: anyone within 27 m; STEP_D.md), and evolves at 15:00 and 25:00.
 
 ## 2. What the sim gets wrong today, by impact
 1. **Spirit Well income is missing.** Every first back is about 140 vim too low, and pigs are switched off (+177 vim). Every buy time is late.

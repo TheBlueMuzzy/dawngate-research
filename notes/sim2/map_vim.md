@@ -84,11 +84,11 @@ Mortal side (the sim's 10 camps): buff-fish-s (Power), fish-se, fish-s, fungus-s
 | Extra | - | - | 1 Large Strider per wave, 4:00 | DIS EmpoweredMinions |
 
 - Respawns 5:00 after death; kill gives 8 s vision, 23.5 m radius (DIS Parasite_Death).
-- Unlike camps it **aggroes on anyone within 27 m** (NPC aggroRange 27, tether 27.1) - gank paths through centre count.
+- In the 2014 data it aggroes on anyone within 27 m (NPC aggroRange 27, tether 27.1). **But on the fan server Muzzy plays on that is OFF** (`objective_aggro_on_sight` = 0: it fights only its attackers; STEP_D.md, 2026-12-22) - so gank paths through centre do NOT pull it.
 - Stage-1 value grows fast: 5:00 = 4000 HP, 150 vim each; 8:00 = 5350 HP, 180 each; 10:00 = 6250 HP, 200 each; 14:30 = 8275 HP, 245 each.
 - A stage-1 kill = 750-1225 team vim + 300-585 XP to whoever is near.
-- UNSURE: level after a respawn (wiki says half; the fan server levels NPCs by match time). Also UNSURE whether the fire stacks refresh on each hit; if they do, a solo fight ramps hard (25 hits = ~4250 damage before mitigation).
-- Mortal Strike (50% heal cut) on its target: patch notes only, not found in the scripts.
+- Level after a respawn: SETTLED by match time, not half (STEP_D.md "Stages 2 and 3", 2026-12-22: NPC data levelIncreaseOnlyOnSpawn false + the fan server's once-a-second NPC_UpdateLevelForMatchTime). Fire stacks: SETTLED in STEP_D.md (2026-12-22) - the script refreshes the whole pile on each hit, so a solo fight ramps hard.
+- Mortal Strike (50% heal cut) on its target: IS in the scripts, inside the fire debuff, and cuts regen + lifesteal too (STEP_D.md, 2026-12-22; this line used to say "not found").
 
 ---
 

@@ -1,0 +1,44 @@
+=== 1. ability order + route (3 built pages)
+  orders tried 126; top [('QEWWQ', 0.403), ('QEWQQ', 0.398), ('QEWQW', 0.394), ('EQWQW', 0.39), ('WQEQQ', 0.389)]
+   QEWQQ from buff-fish-s     0.401 clear 229s hp 809 pages [0.419, 0.4043, 0.381, 0.4005]
+   QEWQW from buff-fish-s     0.393 clear 231s hp 798 pages [0.4165, 0.387, 0.374, 0.3946]
+   QEWWQ from buff-fish-s     0.392 clear 233s hp 803 pages [0.4089, 0.3943, 0.3828, 0.3826]
+   EQWQW from buff-fish-s     0.388 clear 234s hp 796 pages [0.4094, 0.3913, 0.3859, 0.3661]
+   WQEQQ from buff-fish-s     0.386 clear 231s hp 779 pages [0.41, 0.3942, 0.3913, 0.3498]
+   WQEQQ from buff-fungus-sw  0.306 clear 277s hp 822 pages [0.3008, 0.3065, 0.2857, 0.3315]
+   QEWQW from buff-fungus-sw  0.303 clear 280s hp 829 pages [0.3069, 0.2999, 0.2922, 0.3136]
+   QEWQQ from buff-fungus-sw  0.303 clear 280s hp 822 pages [0.2979, 0.3033, 0.2808, 0.3295]
+  best QEWQQ ties QEWQQ; using QEWQQ (see CHOSEN_ORDER)
+  -> QEWQQ from buff-fish-s
+
+=== 2. page (game's suggested items in the duels)
+   duelist    e+mid 0.306  early 0.401  mid8 +0.212  late +0.117  clear 210s  Health left 711
+   warden     e+mid 0.290  early 0.419  mid8 +0.161  late +0.136  clear 239s  Health left 851
+   ravager    e+mid 0.268  early 0.404  mid8 +0.131  late +0.136  clear 232s  Health left 852
+   adventurer e+mid 0.234  early 0.381  mid8 +0.086  late +0.103  clear 235s  Health left 823
+  -> duelist  (tie with warden, ravager)
+
+=== 3. items (pool only; suggested = the traditional build, as yardstick)
+    first back best      Hunger > Consumption         score +0.210 (loop +0.153, duel8 +0.267) Farm 70.0, level 8.00, Health 1100 at 10:00
+    first back suggested Form                         score +0.007 (loop +0.015, duel8 +0.000) Farm 70.0, level 8.00, Health 643 at 10:00
+    1st legendary best      Ambition                                 score +0.449 (phase 0.675, duel11 +0.223) clear 175.2 s, Health 1340
+    1st legendary suggested Adamance                                 score +0.308 (phase 0.616, duel11 -0.000) clear 179.9 s, Health 1149
+    -> different (gap +0.141)
+    core (2)      best      Ambition > Betrayal                      score +0.632 (phase 1.003, duel11 +0.261) clear 138.0 s, Health 1340
+    core (2)      suggested Adamance > Ambition                      score +0.469 (phase 0.931, duel11 +0.007) clear 154.2 s, Health 1340
+    -> different (gap +0.163)
+    core (3)      best      Ambition > Betrayal > Voracity           score +0.766 (phase 1.096, duel11 +0.437) clear 127.3 s, Health 1340
+    core (3)      suggested Adamance > Ambition > Ruin               score +0.529 (phase 1.054, duel11 +0.004) clear 127.0 s, Health 1340
+    -> different (gap +0.237)
+    full best      Ambition > Betrayal > Voracity > Finesse > Creation > Resonance score +0.835 (phase 1.462, duel16 +0.208)
+    full suggested Adamance > Ambition > Ruin > Betrayal > Finesse > Rebirth    score +0.776 (phase 1.457, duel16 +0.096)
+    -> different (gap +0.059); each item adds {'Ambition': 0.3238, 'Betrayal': 0.2319, 'Voracity': 0.2637, 'Finesse': 0.1476, 'Creation': 0.2106, 'Resonance': 0.1242}
+
+=== 4. page again, with the sim's sustain build in the duels
+   duelist    e+mid 0.306  early 0.401  mid8 +0.211  late +0.189  clear 210s  Health left 711
+   warden     e+mid 0.287  early 0.419  mid8 +0.154  late +0.133  clear 239s  Health left 851
+   ravager    e+mid 0.277  early 0.404  mid8 +0.149  late +0.141  clear 232s  Health left 852
+   adventurer e+mid 0.248  early 0.381  mid8 +0.115  late +0.075  clear 235s  Health left 823
+  -> best duelist (step 2 said duelist); pick duelist
+
+runtime 73 s

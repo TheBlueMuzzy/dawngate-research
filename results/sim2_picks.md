@@ -10,7 +10,7 @@ Nothing here is live: the site and `tools/guide_data.py` are unchanged. The same
 - **Tie group** = every finalist whose mean is within 0.04 of the best mean: equally good. **The pick** comes from it: fewest gap flags, then the clearer identity (more of its damage from one source; only a gap over 5% counts), then top share, then mean.
 - A slot is **confident** when one item is in that slot of a top build (within 0.04 of the best) in at least 70% of the games and no other item is (among builds with the pick's first 3 items). Shares can add up past 100%: two builds can tie in the same game.
 - **Vim curve:** an item's worth = its stats at the vim rates + its passive's measured worth for this shaper and goal; / its price: over the curve above 1.10, under below 0.90. A build's efficiency = the same for all six items together.
-- **Haste model:** 'flat_pct' (cooldown cut capped at 40%). Each goal's best finalists are also re-judged on the grid under the other model; the line says if the pick changes.
+- **Haste model:** 'ratio' (no cooldown cap, attack speed one sum), the engine's. Each goal's best finalists are also re-judged on the grid under the other model; the line says if the pick changes.
 - **Plays as** = where its damage comes from in the even level-16 duel (one source >= 35%, else the family: ability-combo / item-proc / all-round), plus its body and tempo vs a shaper with the same vim in plain stats: tank = effective Health >= 1.2x, glass <= 0.9x; fast (assassin / skirmisher / juggernaut) = kills >= 1.25x faster; 'with sustain' = heals >= 25% of its Health in that duel. The % after it = share of damage from its single biggest source (clarity).
 - **Power spikes** = the buys where its score jumps most against the field (the median of every build stage 2 judged, at that minute); 'best vs the field' = the minute it is furthest ahead.
 - **Gap flags:** stacked_stat (one stat >= 50% of its stat vim and >= 2.5x the next); haste_past_cap (>= 15 Haste past the cooldown cap); lead_from_<x> (its lead over the field loses more than 50% when an UNSURE part is read the other way: the Haste model, Armor/MR vim rates x1.5 or /1.5, Rage piercing creatures); no_cc_enemy (lead mostly from the duel and >= 60% of its damage is attacks/spin, which CC would stop; the duel enemy has no CC); no_parasite (deals < 90% of the field's damage per second on a long single-target fight; the Parasite is not in the sim). Lead = centre score minus the field median (finalists + 30 stage-2 builds); leads under 0.02 count as none.
@@ -18,332 +18,338 @@ Nothing here is live: the site and `tools/guide_data.py` are unchanged. The same
 ## Armor Bruiser (Petrus)
 
 - Judge: {'duel': 1.0, 'gank': 1.0, 'reach': 0.25}. First back for the vim curve: Might.
-- **These 15 builds are equally good** (mean within 0.04 of the best):
-  - Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance: mean +0.096, worst -0.107, top share 100%; ability-combo bruiser (33%); 0 flags
-  - Decay > Vengeance > Ambition > Adamance > Subjugation > Defiance: mean +0.083, worst -0.146, top share 96%; ability-combo bruiser (33%); 0 flags
-  - Decay > Ambition > Justice > Faith > Adamance > Defiance: mean +0.085, worst -0.100, top share 88%; Reprimand (Q) bruiser (36%); 0 flags
-  - Decay > Vengeance > Ambition > Equilibrium > Adamance > Defiance: mean +0.077, worst -0.156, top share 87%; ability-combo bruiser (35%); 0 flags
-  - Decay > Vengeance > Ambition > Glory > Adamance > Defiance: mean +0.070, worst -0.141, top share 85%; ability-combo bruiser (34%); 0 flags
-  - Decay > Vengeance > Ambition > Passion > Adamance > Defiance: mean +0.073, worst -0.146, top share 83%; Reprimand (Q) bruiser (36%); 0 flags
-  - Decay > Vengeance > Ambition > Adamance > Defiance > Subjugation: mean +0.072, worst -0.156, top share 79%; ability-combo bruiser (33%); 0 flags
-  - Decay > Vengeance > Ambition > Adamance > Hope > Defiance: mean +0.069, worst -0.143, top share 77%; ability-combo bruiser (35%); 0 flags
-  - Decay > Vengeance > Ambition > Adamance > Equilibrium > Defiance: mean +0.070, worst -0.178, top share 73%; ability-combo bruiser (35%); 0 flags
-  - Decay > Vengeance > Ambition > Faith > Adamance > Defiance: mean +0.072, worst -0.117, top share 72%; ability-combo bruiser (34%); 0 flags
-  - Decay > Vengeance > Ambition > Justice > Adamance > Defiance: mean +0.071, worst -0.137, top share 91%; ability-combo bruiser (25%); 0 flags
-  - Decay > Glory > Ambition > Subjugation > Adamance > Defiance: mean +0.071, worst -0.130, top share 71%; ability-combo bruiser (34%); 1 flags
-  - Decay > Glory > Ambition > Adamance > Subjugation > Defiance: mean +0.073, worst -0.127, top share 71%; ability-combo bruiser (34%); 1 flags
-  - Decay > Ambition > Glory > Adamance > Subjugation > Defiance: mean +0.070, worst -0.131, top share 69%; ability-combo bruiser (34%); 1 flags
-  - Decay > Ambition > Glory > Subjugation > Adamance > Defiance: mean +0.068, worst -0.134, top share 62%; ability-combo bruiser (34%); 1 flags
-- **Pick:** Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance, because fewer gap flags (0) than 4 of the 14 others; a clearer identity ('ability-combo bruiser', 33% of its damage from one source) than 1 others (at most 25%); the highest top share (100%) of the 10 equally clear ones
-  - mean +0.096, worst -0.107, top share 100%; build efficiency 0.84 (vim curve)
-  - plays as: **ability-combo bruiser** (33% of its damage from one source)
-  - power spikes: 12:19 (#2) +0.18, 22:00 (#5) +0.08; best vs the field at 12:19 (+0.22)
+- **These 13 builds are equally good** (mean within 0.04 of the best):
+  - Decay > Vengeance > Ambition > Justice > Adamance > Defiance: mean +0.086, worst -0.111, top share 96%; ability-combo bruiser (35%); 0 flags
+  - Decay > Vengeance > Ambition > Glory > Adamance > Defiance: mean +0.088, worst -0.125, top share 93%; ability-combo bruiser (34%); 0 flags
+  - Decay > Vengeance > Ambition > Equilibrium > Adamance > Defiance: mean +0.089, worst -0.133, top share 87%; ability-combo bruiser (34%); 0 flags
+  - Decay > Vengeance > Ambition > Adamance > Glory > Defiance: mean +0.083, worst -0.141, top share 83%; ability-combo bruiser (34%); 0 flags
+  - Decay > Vengeance > Ambition > Adamance > Passion > Defiance: mean +0.085, worst -0.145, top share 82%; Reprimand (Q) bruiser (36%); 0 flags
+  - Decay > Vengeance > Ambition > Adamance > Equilibrium > Defiance: mean +0.084, worst -0.154, top share 80%; ability-combo bruiser (34%); 0 flags
+  - Decay > Vengeance > Ambition > Adamance > Justice > Defiance: mean +0.075, worst -0.143, top share 67%; ability-combo bruiser (35%); 0 flags
+  - Decay > Vengeance > Ambition > Adamance > Strife > Defiance: mean +0.070, worst -0.144, top share 55%; Reprimand (Q) bruiser (38%); 0 flags
+  - Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance: mean +0.104, worst -0.087, top share 100%; ability-combo bruiser (30%); 0 flags
+  - Decay > Vengeance > Ambition > Adamance > Subjugation > Defiance: mean +0.095, worst -0.128, top share 94%; ability-combo bruiser (30%); 0 flags
+  - Decay > Ambition > Justice > Faith > Adamance > Defiance: mean +0.096, worst -0.092, top share 91%; ability-combo bruiser (29%); 0 flags
+  - Decay > Glory > Ambition > Adamance > Subjugation > Defiance: mean +0.082, worst -0.107, top share 66%; all-round bruiser (23%); 0 flags
+  - Decay > Strife > Glory > Subjugation > Adamance > Defiance: mean +0.067, worst -0.156, top share 38%; all-round tank (24%); 0 flags
+- **Pick:** Decay > Vengeance > Ambition > Justice > Adamance > Defiance, because a clearer identity ('ability-combo bruiser', 35% of its damage from one source) than 5 others (at most 30%); the highest top share (96%) of the 8 equally clear ones
+  - mean +0.086, worst -0.111, top share 96%; build efficiency 0.83 (vim curve)
+  - plays as: **ability-combo bruiser** (35% of its damage from one source)
+  - power spikes: 7:46 (#1) +0.01, 12:18 (#2) +0.28; best vs the field at 12:18 (+0.28)
   - gap flags: none
-  - under the other Haste model ('ratio'): pick the same
-  - judge weights: the pick stays under 8 of 9 what-ifs (each judge x0.5, x2, off); it changes under: gank off -> Decay > Faith > Equilibrium > Justice > Adamance > Defiance
-- **Glory: with vs without** (whole grid; 5 finalists with it, 13 without)
-  - best with Glory: Decay > Vengeance > Ambition > Glory > Adamance > Defiance: mean +0.070, worst -0.141, top share 85%; ability-combo bruiser; flags none
-  - best without: Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance: mean +0.096, worst -0.107, top share 100%; ability-combo bruiser; flags none
-  - mean gap -0.025 (a tie); the best with Glory beats the best without in 8% of games (clearly, by more than 0.04: 0%; clearly loses: 2%); where it sits when it wins: slot 2 100%
-- **Vim curve check:** under the curve in the pick: Subjugation, Adamance, Defiance; over the curve, not in the pick: none
-- **Live tab:** Decay > Justice > Ambition > Adamance > Defiance > Subjugation
-  - mean +0.052, worst -0.155, top share 26%
-  - vs pick: different items; mean gap +0.044 (not a tie)
-- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Subjugation** 100%, **Adamance** 100%, **Defiance** 100%; best other: Justice 97%, Equilibrium 93%
+  - the old rule (highest top share) would pick Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance
+  - under the other Haste model ('old'): pick the same
+  - judge weights: the pick stays under 5 of 9 what-ifs (each judge x0.5, x2, off); it changes under: duel x2 -> Decay > Vengeance > Ambition > Glory > Adamance > Defiance; gank x0.5 -> Decay > Vengeance > Ambition > Glory > Adamance > Defiance; gank off -> Decay > Faith > Equilibrium > Justice > Adamance > Defiance (our pick leaves the tie group); reach off -> Decay > Vengeance > Ambition > Glory > Adamance > Defiance
+- **Glory: with vs without** (whole grid; 5 finalists with it, 12 without)
+  - best with Glory: Decay > Vengeance > Ambition > Glory > Adamance > Defiance: mean +0.088, worst -0.125, top share 93%; ability-combo bruiser; flags none
+  - best without: Decay > Vengeance > Ambition > Justice > Adamance > Defiance: mean +0.086, worst -0.111, top share 96%; ability-combo bruiser; flags none
+  - mean gap +0.002 (a tie); the best with Glory beats the best without in 7% of games (clearly, by more than 0.04: 0%; clearly loses: 2%); where it sits when it wins: slot 2 78%, slot 3 22%
+- **Vim curve check:** under the curve in the pick: Decay, Vengeance, Justice, Adamance, Defiance; over the curve, not in the pick: none
+- **Live tab:** Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance
+  - mean +0.104, worst -0.087, top share 100%
+  - vs pick: different items; mean gap -0.018 (a tie)
+- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Justice** 100%, **Adamance** 100%, **Defiance** 100%; best other: Glory 100%, Subjugation 100%
 - Slots 4-6 (exact position):
-  - 4th: not confident (equal: Subjugation, Adamance, Justice, Equilibrium, Passion, Glory, Faith): Subjugation tops 100%; Adamance tops 98% (10 builds with this core)
-    - Subjugation wins most: no clear pattern (spread over the games)
+  - 4th: not confident (equal: Justice, Glory, Subjugation, Adamance, Equilibrium): Justice tops 100%; Glory tops 100% (10 builds with this core)
+    - Justice wins most: no clear pattern (spread over the games)
+    - Glory wins most: no clear pattern (spread over the games)
+  - 5th: not confident (equal: Adamance, Subjugation, Glory, Equilibrium, Passion, Justice, Strife): Adamance tops 100%; Subjugation tops 99% (10 builds with this core)
     - Adamance wins most: no clear pattern (spread over the games)
-  - 5th: not confident (equal: Adamance, Subjugation, Hope, Defiance, Equilibrium): Adamance tops 100%; Subjugation tops 98% (10 builds with this core)
-    - Adamance wins most: no clear pattern (spread over the games)
     - Subjugation wins most: no clear pattern (spread over the games)
-  - 6th: Defiance or Subjugation: the order between them is a tie (each tops 100%)
-- Pick after each buy (on-time game): #1 7:46 lv7 +0.11, #2 12:19 lv9 +0.30, #3 15:19 lv11 +0.05, #4 18:39 lv12 +0.02, #5 22:00 lv14 +0.09, #6 25:20 lv16 +0.08
-- Live after each buy: #1 7:46 lv7 +0.11, #2 12:39 lv10 +0.07, #3 15:39 lv11 +0.05, #4 18:59 lv12 +0.01, #5 22:20 lv14 +0.06, #6 25:40 lv16 +0.06
-- Stage 1 vs stage 2: 514800 builds ranked; 1086 judged by the full sim; rank correlation +0.80 over all judged, +0.80 inside the top 1045; stage-2 winner was stage-1 rank 2342 (inside the cut).
-- Run time: {'pairs': 0.0, 'stage1': 1.3, 'stage2': 1.7, 'grid': 1.1, 'playstyle': 74.5, 'other_haste_model': 146.0, 'total': 225.3}
+  - 6th: **Defiance**, confident (tops 100% of games; 10 builds with this core in the grid)
+- Pick after each buy (on-time game): #1 7:46 lv7 +0.08, #2 12:18 lv9 +0.36, #3 15:19 lv11 +0.09, #4 18:59 lv12 +0.04, #5 22:20 lv14 +0.05, #6 25:40 lv16 +0.02
+- Live after each buy: #1 7:46 lv7 +0.08, #2 12:18 lv9 +0.36, #3 15:19 lv11 +0.09, #4 18:39 lv12 +0.01, #5 22:00 lv14 +0.09, #6 25:20 lv16 +0.05
+- Stage 1 vs stage 2: 514800 builds ranked; 1085 judged by the full sim; rank correlation +0.78 over all judged, +0.78 inside the top 1044; stage-2 winner was stage-1 rank 3877 (inside the cut).
+- Run time: {'pairs': 57.1, 'stage1': 3.1, 'stage2': 338.1, 'grid': 270.2, 'playstyle': 77.8, 'other_haste_model': 151.1, 'total': 898.6}
 
 | Finalist | Mean | Worst | Top share | Efficiency | Plays as | Spikes | Gap flags |
 |---|---|---|---|---|---|---|---|
-| Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance | +0.096 | -0.107 | 100% | 0.84 | ability-combo bruiser (33%) | 12:19 (#2) +0.18, 22:00 (#5) +0.08; best vs the field at 12:19 (+0.22) | - |
-| Decay > Ambition > Justice > Faith > Adamance > Defiance | +0.085 | -0.100 | 88% | 0.85 | Reprimand (Q) bruiser (36%) | 7:46 (#1) +0.06, 22:00 (#5) +0.09; best vs the field at 22:00 (+0.22) | - |
-| Decay > Vengeance > Ambition > Adamance > Subjugation > Defiance | +0.083 | -0.146 | 96% | 0.84 | ability-combo bruiser (33%) | 12:19 (#2) +0.18, 22:00 (#5) +0.08; best vs the field at 12:19 (+0.22) | - |
-| Decay > Vengeance > Ambition > Equilibrium > Adamance > Defiance | +0.077 | -0.156 | 87% | 0.87 | ability-combo bruiser (35%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
-| Decay > Vengeance > Ambition > Passion > Adamance > Defiance | +0.073 | -0.146 | 83% | 0.87 | Reprimand (Q) bruiser (36%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
-| Decay > Glory > Ambition > Adamance > Subjugation > Defiance | +0.073 | -0.127 | 71% | 0.83 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 21:40 (#5) +0.06; best vs the field at 21:40 (+0.18) | lead_from_armor_mr_x1.5 |
-| Decay > Vengeance > Ambition > Adamance > Defiance > Subjugation | +0.072 | -0.156 | 79% | 0.84 | ability-combo bruiser (33%) | 12:19 (#2) +0.18, 25:20 (#6) +0.09; best vs the field at 12:19 (+0.22) | - |
-| Decay > Vengeance > Ambition > Faith > Adamance > Defiance | +0.072 | -0.117 | 72% | 0.85 | ability-combo bruiser (34%) | 12:19 (#2) +0.18, 21:40 (#5) +0.12; best vs the field at 12:19 (+0.22) | - |
-| Decay > Vengeance > Ambition > Justice > Adamance > Defiance | +0.071 | -0.137 | 91% | 0.85 | ability-combo bruiser (25%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
-| Decay > Glory > Ambition > Subjugation > Adamance > Defiance | +0.071 | -0.130 | 71% | 0.83 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 21:40 (#5) +0.04; best vs the field at 18:19 (+0.19) | lead_from_armor_mr_x1.5 |
-| Decay > Vengeance > Ambition > Adamance > Equilibrium > Defiance | +0.070 | -0.178 | 73% | 0.87 | ability-combo bruiser (35%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
-| Decay > Vengeance > Ambition > Glory > Adamance > Defiance | +0.070 | -0.141 | 85% | 0.85 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
-| Decay > Ambition > Glory > Adamance > Subjugation > Defiance | +0.070 | -0.131 | 69% | 0.83 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 21:40 (#5) +0.06; best vs the field at 21:40 (+0.18) | lead_from_armor_mr_x1.5 |
-| Decay > Vengeance > Ambition > Adamance > Hope > Defiance | +0.069 | -0.143 | 77% | 0.81 | ability-combo bruiser (35%) | 7:46 (#1) +0.06, 12:19 (#2) +0.18; best vs the field at 12:19 (+0.22) | - |
-| Decay > Ambition > Glory > Subjugation > Adamance > Defiance | +0.068 | -0.134 | 62% | 0.83 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 21:40 (#5) +0.04; best vs the field at 18:19 (+0.19) | lead_from_armor_mr_x1.5 |
-| Decay > Justice > Ambition > Adamance > Defiance > Subjugation (live) | +0.052 | -0.155 | 26% | 0.84 | ability-combo bruiser (34%) | 7:46 (#1) +0.06, 22:20 (#5) +0.05; best vs the field at 22:20 (+0.16) | - |
-| Decay > Faith > Equilibrium > Justice > Adamance > Defiance | +0.047 | -0.186 | 47% | 0.84 | Reprimand (Q) bruiser (36%) | 7:46 (#1) +0.06, 18:39 (#4) +0.03; best vs the field at 18:39 (+0.23) | - |
-| Decay > Ambition > Equilibrium > Passion > Adamance > Defiance | +0.041 | -0.265 | 37% | 0.87 | Reprimand (Q) bruiser (36%) | 7:46 (#1) +0.06, 18:19 (#4) +0.03; best vs the field at 18:19 (+0.23) | - |
+| Decay > Vengeance > Ambition > Subjugation > Adamance > Defiance (live) | +0.104 | -0.087 | 100% | 0.83 | ability-combo bruiser (30%) | 12:18 (#2) +0.28, 22:00 (#5) +0.09; best vs the field at 12:18 (+0.28) | - |
+| Decay > Ambition > Justice > Faith > Adamance > Defiance | +0.096 | -0.092 | 91% | 0.83 | ability-combo bruiser (29%) | 11:58 (#2) +0.09, 22:00 (#5) +0.09; best vs the field at 22:00 (+0.21) | - |
+| Decay > Vengeance > Ambition > Adamance > Subjugation > Defiance | +0.095 | -0.128 | 94% | 0.83 | ability-combo bruiser (30%) | 12:18 (#2) +0.28, 22:00 (#5) +0.07; best vs the field at 12:18 (+0.28) | - |
+| Decay > Vengeance > Ambition > Equilibrium > Adamance > Defiance | +0.089 | -0.133 | 87% | 0.85 | ability-combo bruiser (34%) | 12:18 (#2) +0.28, 21:40 (#5) +0.03; best vs the field at 12:18 (+0.28) | - |
+| Decay > Vengeance > Ambition > Glory > Adamance > Defiance | +0.088 | -0.125 | 93% | 0.84 | ability-combo bruiser (34%) | 12:18 (#2) +0.28, 18:19 (#4) +0.03; best vs the field at 12:18 (+0.28) | - |
+| Decay > Vengeance > Ambition > Justice > Adamance > Defiance | +0.086 | -0.111 | 96% | 0.83 | ability-combo bruiser (35%) | 7:46 (#1) +0.01, 12:18 (#2) +0.28; best vs the field at 12:18 (+0.28) | - |
+| Decay > Vengeance > Ambition > Adamance > Passion > Defiance | +0.085 | -0.145 | 82% | 0.85 | Reprimand (Q) bruiser (36%) | 12:18 (#2) +0.28, 22:00 (#5) +0.05; best vs the field at 12:18 (+0.28) | - |
+| Decay > Vengeance > Ambition > Adamance > Equilibrium > Defiance | +0.084 | -0.154 | 80% | 0.85 | ability-combo bruiser (34%) | 12:18 (#2) +0.28, 21:40 (#5) +0.03; best vs the field at 12:18 (+0.28) | - |
+| Decay > Vengeance > Ambition > Adamance > Glory > Defiance | +0.083 | -0.141 | 83% | 0.84 | ability-combo bruiser (34%) | 12:18 (#2) +0.28, 21:40 (#5) +0.03; best vs the field at 12:18 (+0.28) | - |
+| Decay > Glory > Ambition > Adamance > Subjugation > Defiance | +0.082 | -0.107 | 66% | 0.83 | all-round bruiser (23%) | 11:58 (#2) +0.10, 21:40 (#5) +0.07; best vs the field at 21:40 (+0.18) | - |
+| Decay > Vengeance > Ambition > Adamance > Justice > Defiance | +0.075 | -0.143 | 67% | 0.83 | ability-combo bruiser (35%) | 12:18 (#2) +0.28, 22:20 (#5) +0.03; best vs the field at 12:18 (+0.28) | - |
+| Decay > Vengeance > Ambition > Adamance > Strife > Defiance | +0.070 | -0.144 | 55% | 0.80 | Reprimand (Q) bruiser (38%) | 7:46 (#1) +0.01, 12:18 (#2) +0.28; best vs the field at 12:18 (+0.28) | - |
+| Decay > Strife > Glory > Subjugation > Adamance > Defiance | +0.067 | -0.156 | 38% | 0.77 | all-round tank (24%) | 14:39 (#3) +0.24, 21:20 (#5) +0.03; best vs the field at 14:39 (+0.21) | - |
+| Decay > Faith > Equilibrium > Justice > Adamance > Defiance | +0.063 | -0.156 | 52% | 0.82 | ability-combo bruiser (33%) | 11:58 (#2) +0.11, 22:00 (#5) +0.05; best vs the field at 22:00 (+0.22) | - |
+| Glory > Strife > Decay > Subjugation > Adamance > Defiance | +0.062 | -0.178 | 54% | 0.77 | all-round tank (24%) | 11:38 (#2) +0.08, 14:39 (#3) +0.21; best vs the field at 14:39 (+0.21) | - |
+| Decay > Equilibrium > Faith > Justice > Adamance > Defiance | +0.054 | -0.186 | 33% | 0.82 | ability-combo bruiser (33%) | 11:58 (#2) +0.03, 22:00 (#5) +0.05; best vs the field at 22:00 (+0.22) | - |
+| Decay > Vengeance > Strife > Subjugation > Adamance > Defiance | +0.051 | -0.173 | 35% | 0.77 | ability-combo tank (33%) | 12:18 (#2) +0.28, 21:40 (#5) +0.03; best vs the field at 12:18 (+0.28) | - |
 
 Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / price):
 
 | Item | Price | Stats at vim rates | Passive worth (measured) | Efficiency | Curve |
 |---|---|---|---|---|---|
-| Ambition | 2700 | 2325 | +288 | 0.97 | on |
-| Equilibrium | 2700 | 2100 | +450 | 0.94 | on |
-| Passion | 3000 | 2250 | +561 | 0.94 | on |
-| Rampancy | 2400 | 1100 | +1105 | 0.92 | on |
-| Decay | 2700 | 1700 | +762 | 0.91 | on |
-| Vengeance | 3000 | 1850 | +850 | 0.90 | on |
-| Order | 2100 | 1350 | +486 | 0.88 | under |
-| Preservation | 2700 | 1650 | +706 | 0.87 | under |
-| Justice | 3300 | 2500 | +375 | 0.87 | under |
-| Glory | 2700 | 1400 | +899 | 0.85 | under |
-| Faith | 2700 | 1150 | +1138 | 0.85 | under |
-| Subjugation | 3000 | 1925 | +453 | 0.79 | under |
-| Adamance | 3000 | 1950 | +352 | 0.77 | under |
-| Defiance | 3000 | 1800 | +376 | 0.72 | under |
+| Ambition | 2700 | 2325 | +306 | 0.97 | on |
+| Equilibrium | 2700 | 2100 | +386 | 0.92 | on |
+| Passion | 3000 | 2250 | +424 | 0.89 | under |
+| Rampancy | 2400 | 1100 | +1014 | 0.88 | under |
+| Vengeance | 3000 | 1850 | +746 | 0.87 | under |
+| Decay | 2700 | 1700 | +638 | 0.87 | under |
+| Preservation | 2700 | 1650 | +653 | 0.85 | under |
+| Glory | 2700 | 1400 | +881 | 0.84 | under |
+| Order | 2100 | 1350 | +423 | 0.84 | under |
+| Faith | 2700 | 1150 | +1096 | 0.83 | under |
+| Justice | 3300 | 2500 | +183 | 0.81 | under |
+| Subjugation | 3000 | 1925 | +414 | 0.78 | under |
+| Adamance | 3000 | 1950 | +320 | 0.76 | under |
+| Defiance | 3000 | 1800 | +457 | 0.75 | under |
 | Inevitability | 3000 | 1900 | +0 | 0.63 | under |
-| Hope | 3000 | 1300 | +507 | 0.60 | under |
-| Strife | 2400 | 1400 | +1 | 0.58 | under |
-| Prosperity | 3300 | 1350 | +30 | 0.42 | under |
+| Hope | 3000 | 1300 | +462 | 0.59 | under |
+| Strife | 2400 | 1400 | +0 | 0.58 | under |
+| Prosperity | 3300 | 1350 | +24 | 0.42 | under |
 
 ## Scaling (Petrus)
 
 - Judge: {'duel': 1.0, 'gank': 1.0, 'reach': 0.25}. First back for the vim curve: Might, Life.
-- **These 12 builds are equally good** (mean within 0.04 of the best):
-  - Strife > Subjugation > Judgement > Decay > Faith > Justice: mean +0.054, worst -0.135, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Faith > Rampancy: mean +0.053, worst -0.128, top share 100%; ability-combo tank (29%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Rampancy > Faith: mean +0.051, worst -0.129, top share 100%; ability-combo tank (29%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Faith > Rebirth: mean +0.051, worst -0.130, top share 100%; ability-combo bruiser (28%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Faith > Vengeance: mean +0.051, worst -0.132, top share 100%; ability-combo tank (29%); 0 flags
-  - Strife > Subjugation > Judgement > Rampancy > Decay > Faith: mean +0.050, worst -0.122, top share 100%; ability-combo tank (29%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Justice > Faith: mean +0.048, worst -0.135, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Judgement > Rampancy > Justice > Faith: mean +0.046, worst -0.127, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Judgement > Justice > Faith > Decay: mean +0.046, worst -0.145, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Judgement > Decay > Vengeance > Faith: mean +0.045, worst -0.135, top share 100%; ability-combo tank (29%); 0 flags
-  - Strife > Subjugation > Judgement > Justice > Faith > Rampancy: mean +0.044, worst -0.145, top share 100%; ability-combo bruiser (30%); 0 flags
-  - Strife > Subjugation > Decay > Judgement > Faith > Rampancy: mean +0.040, worst -0.159, top share 91%; ability-combo tank (29%); 0 flags
-- **Pick:** Strife > Subjugation > Judgement > Decay > Faith > Justice, because the highest mean (+0.054) of the equally clear ones with the top share (100%)
-  - mean +0.054, worst -0.135, top share 100%; build efficiency 0.86 (vim curve)
-  - plays as: **ability-combo bruiser** (30% of its damage from one source)
-  - power spikes: 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 21:00 (+0.09)
+- **These 14 builds are equally good** (mean within 0.04 of the best):
+  - Strife > Subjugation > Judgement > Decay > Faith > Justice: mean +0.066, worst -0.125, top share 100%; ability-combo bruiser (31%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Faith > Rampancy: mean +0.065, worst -0.122, top share 100%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Faith > Vengeance: mean +0.064, worst -0.121, top share 100%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Rampancy > Faith: mean +0.063, worst -0.123, top share 100%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Faith > Rebirth: mean +0.061, worst -0.122, top share 100%; ability-combo bruiser (28%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Justice > Faith: mean +0.060, worst -0.129, top share 100%; ability-combo bruiser (31%); 0 flags
+  - Strife > Subjugation > Judgement > Rampancy > Decay > Faith: mean +0.060, worst -0.124, top share 100%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Vengeance > Faith: mean +0.059, worst -0.119, top share 100%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Judgement > Rampancy > Justice > Faith: mean +0.055, worst -0.120, top share 100%; ability-combo bruiser (30%); 0 flags
+  - Strife > Subjugation > Judgement > Decay > Rampancy > Vengeance: mean +0.053, worst -0.129, top share 99%; ability-combo skirmisher (31%); 0 flags
+  - Strife > Subjugation > Decay > Judgement > Faith > Justice: mean +0.051, worst -0.165, top share 70%; ability-combo bruiser (31%); 0 flags
+  - Strife > Subjugation > Decay > Judgement > Faith > Vengeance: mean +0.049, worst -0.159, top share 69%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Decay > Judgement > Faith > Rampancy: mean +0.050, worst -0.162, top share 67%; ability-combo tank (29%); 0 flags
+  - Strife > Subjugation > Decay > Judgement > Rampancy > Faith: mean +0.048, worst -0.163, top share 67%; ability-combo tank (29%); 0 flags
+- **Pick:** Strife > Subjugation > Judgement > Decay > Faith > Justice, because the highest mean (+0.066) of the equally clear ones with the top share (100%)
+  - mean +0.066, worst -0.125, top share 100%; build efficiency 0.82 (vim curve)
+  - plays as: **ability-combo bruiser** (31% of its damage from one source)
+  - power spikes: 14:59 (#3) +0.04, 20:59 (#5) +0.05; best vs the field at 20:59 (+0.11)
   - gap flags: none
-  - under the other Haste model ('ratio'): pick the same
-  - judge weights: the pick stays under 3 of 9 what-ifs (each judge x0.5, x2, off); it changes under: duel x2 -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy; duel off -> Strife > Subjugation > Judgement > Justice > Faith > Rampancy; gank x0.5 -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy; gank off -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy; reach x0.5 -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy; reach off -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy
-- **Vim curve check:** under the curve in the pick: Strife, Subjugation, Faith, Justice; over the curve, not in the pick: none
-- **Live tab:** Strife > Subjugation > Justice > Decay > Rampancy > Faith
-  - mean +0.010, worst -0.191, top share 53%
-  - vs pick: different items; mean gap +0.044 (not a tie)
-- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Decay** 100%, **Faith** 100%, **Justice** 100%; best other: Rampancy 100%, Rebirth 100%
+  - under the other Haste model ('old'): pick the same
+  - judge weights: the pick stays under 5 of 9 what-ifs (each judge x0.5, x2, off); it changes under: duel x2 -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy; duel off -> Strife > Subjugation > Judgement > Decay > Justice > Faith; gank x0.5 -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy; gank off -> Strife > Subjugation > Judgement > Decay > Faith > Rampancy
+- **Vim curve check:** under the curve in the pick: Strife, Subjugation, Decay, Faith, Justice; over the curve, not in the pick: none
+- **Live tab:** Strife > Subjugation > Judgement > Decay > Faith > Rampancy
+  - mean +0.065, worst -0.122, top share 100%
+  - vs pick: different items; mean gap +0.001 (a tie)
+- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Decay** 100%, **Faith** 100%, **Justice** 100%; best other: Rebirth 100%, Vengeance 100%
 - Slots 4-6 (exact position):
-  - 4th: not confident (equal: Justice, Rampancy, Decay): Justice tops 100%; Rampancy tops 100% (11 builds with this core)
-    - Justice wins most: no clear pattern (spread over the games)
+  - 4th: not confident (equal: Rampancy, Decay): Rampancy tops 100%; Decay tops 100% (10 builds with this core)
     - Rampancy wins most: no clear pattern (spread over the games)
-  - 5th: not confident (equal: Rampancy, Justice, Faith, Vengeance, Decay): Rampancy tops 100%; Justice tops 100% (11 builds with this core)
-    - Rampancy wins most: no clear pattern (spread over the games)
+    - Decay wins most: no clear pattern (spread over the games)
+  - 5th: not confident (equal: Justice, Decay, Vengeance, Faith, Rampancy): Justice tops 100%; Decay tops 100% (10 builds with this core)
     - Justice wins most: no clear pattern (spread over the games)
-  - 6th: not confident (equal: Rampancy, Justice, Rebirth, Faith, Vengeance, Decay): Rampancy tops 100%; Justice tops 100% (11 builds with this core)
-    - Rampancy wins most: no clear pattern (spread over the games)
+    - Decay wins most: no clear pattern (spread over the games)
+  - 6th: not confident (equal: Rebirth, Justice, Faith, Vengeance, Rampancy): Rebirth tops 100%; Justice tops 100% (10 builds with this core)
+    - Rebirth wins most: no clear pattern (spread over the games)
     - Justice wins most: no clear pattern (spread over the games)
-- Pick after each buy (on-time game): #1 7:03 lv7 -0.04, #2 11:59 lv9 -0.06, #3 14:59 lv10 +0.06, #4 17:59 lv12 +0.09, #5 21:00 lv13 +0.13, #6 24:40 lv15 +0.14
-- Live after each buy: #1 7:03 lv7 -0.04, #2 11:59 lv9 -0.06, #3 15:39 lv11 +0.01, #4 18:39 lv12 +0.03, #5 21:20 lv14 +0.08, #6 24:20 lv15 +0.13
-- Stage 1 vs stage 2: 5712 builds ranked; 602 judged by the full sim; rank correlation +0.43 over all judged, +0.40 inside the top 562; stage-2 winner was stage-1 rank 64 (inside the cut).
-- Run time: {'pairs': 0.0, 'stage1': 0.0, 'stage2': 137.9, 'grid': 189.2, 'playstyle': 65.5, 'other_haste_model': 144.4, 'total': 537.2}
+- Pick after each buy (on-time game): #1 7:03 lv7 -0.04, #2 11:58 lv9 -0.03, #3 14:59 lv10 +0.09, #4 17:59 lv12 +0.11, #5 20:59 lv13 +0.17, #6 24:40 lv15 +0.14
+- Live after each buy: #1 7:03 lv7 -0.04, #2 11:58 lv9 -0.03, #3 14:59 lv10 +0.09, #4 17:59 lv12 +0.11, #5 20:59 lv13 +0.17, #6 23:40 lv15 +0.16
+- Stage 1 vs stage 2: 5712 builds ranked; 599 judged by the full sim; rank correlation +0.63 over all judged, +0.61 inside the top 561; stage-2 winner was stage-1 rank 254 (inside the cut).
+- Run time: {'pairs': 8.3, 'stage1': 0.0, 'stage2': 172.2, 'grid': 389.7, 'playstyle': 144.2, 'other_haste_model': 288.0, 'total': 1002.7}
 
 | Finalist | Mean | Worst | Top share | Efficiency | Plays as | Spikes | Gap flags |
 |---|---|---|---|---|---|---|---|
-| Strife > Subjugation > Judgement > Decay > Faith > Justice | +0.054 | -0.135 | 100% | 0.86 | ability-combo bruiser (30%) | 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 21:00 (+0.09) | - |
-| Strife > Subjugation > Judgement > Decay > Faith > Rampancy | +0.053 | -0.128 | 100% | 0.86 | ability-combo tank (29%) | 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 21:00 (+0.09) | - |
-| Strife > Subjugation > Judgement > Decay > Rampancy > Faith | +0.051 | -0.129 | 100% | 0.86 | ability-combo tank (29%) | 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 20:40 (+0.09) | - |
-| Strife > Subjugation > Judgement > Decay > Faith > Rebirth | +0.051 | -0.130 | 100% | 0.87 | ability-combo bruiser (28%) | 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 21:00 (+0.09) | - |
-| Strife > Subjugation > Judgement > Decay > Faith > Vengeance | +0.051 | -0.132 | 100% | 0.86 | ability-combo tank (29%) | 14:59 (#3) +0.04, 17:59 (#4) +0.04; best vs the field at 21:00 (+0.09) | - |
-| Strife > Subjugation > Judgement > Rampancy > Decay > Faith | +0.050 | -0.122 | 100% | 0.86 | ability-combo tank (29%) | 14:59 (#3) +0.04, 20:40 (#5) +0.04; best vs the field at 20:40 (+0.09) | - |
-| Strife > Subjugation > Judgement > Decay > Justice > Faith | +0.048 | -0.135 | 100% | 0.86 | ability-combo bruiser (30%) | 17:59 (#4) +0.04, 24:40 (#6) +0.04; best vs the field at 17:59 (+0.07) | - |
-| Strife > Subjugation > Judgement > Rampancy > Justice > Faith | +0.046 | -0.127 | 100% | 0.86 | ability-combo bruiser (30%) | 14:59 (#3) +0.04, 24:20 (#6) +0.02; best vs the field at 21:20 (+0.06) | - |
-| Strife > Subjugation > Judgement > Justice > Faith > Decay | +0.046 | -0.145 | 100% | 0.86 | ability-combo bruiser (30%) | 14:59 (#3) +0.04, 21:40 (#5) +0.07; best vs the field at 21:40 (+0.07) | - |
-| Strife > Subjugation > Judgement > Decay > Vengeance > Faith | +0.045 | -0.135 | 100% | 0.86 | ability-combo tank (29%) | 17:59 (#4) +0.04, 24:20 (#6) +0.04; best vs the field at 17:59 (+0.07) | - |
-| Strife > Subjugation > Judgement > Justice > Faith > Rampancy | +0.044 | -0.145 | 100% | 0.86 | ability-combo bruiser (30%) | 14:59 (#3) +0.04, 21:40 (#5) +0.07; best vs the field at 21:40 (+0.07) | - |
-| Strife > Subjugation > Decay > Judgement > Faith > Rampancy | +0.040 | -0.159 | 91% | 0.86 | ability-combo tank (29%) | 17:59 (#4) +0.07, 21:00 (#5) +0.03; best vs the field at 21:00 (+0.09) | - |
-| Strife > Subjugation > Justice > Decay > Rampancy > Faith (live) | +0.010 | -0.191 | 53% | 0.82 | ability-combo bruiser (32%) | 15:39 (#3) +0.08, 24:20 (#6) +0.05; best vs the field at 24:20 (+0.05) | - |
+| Strife > Subjugation > Judgement > Decay > Faith > Justice | +0.066 | -0.125 | 100% | 0.82 | ability-combo bruiser (31%) | 14:59 (#3) +0.04, 20:59 (#5) +0.05; best vs the field at 20:59 (+0.11) | - |
+| Strife > Subjugation > Judgement > Decay > Faith > Rampancy (live) | +0.065 | -0.122 | 100% | 0.83 | ability-combo tank (29%) | 14:59 (#3) +0.04, 20:59 (#5) +0.05; best vs the field at 20:59 (+0.11) | - |
+| Strife > Subjugation > Judgement > Decay > Faith > Vengeance | +0.064 | -0.121 | 100% | 0.83 | ability-combo tank (29%) | 14:59 (#3) +0.04, 20:59 (#5) +0.05; best vs the field at 20:59 (+0.11) | - |
+| Strife > Subjugation > Judgement > Decay > Rampancy > Faith | +0.063 | -0.123 | 100% | 0.83 | ability-combo tank (29%) | 14:59 (#3) +0.04, 20:39 (#5) +0.03; best vs the field at 20:39 (+0.10) | - |
+| Strife > Subjugation > Judgement > Decay > Faith > Rebirth | +0.061 | -0.122 | 100% | 0.84 | ability-combo bruiser (28%) | 14:59 (#3) +0.04, 20:59 (#5) +0.05; best vs the field at 20:59 (+0.11) | - |
+| Strife > Subjugation > Judgement > Decay > Justice > Faith | +0.060 | -0.129 | 100% | 0.82 | ability-combo bruiser (31%) | 14:59 (#3) +0.04, 21:40 (#5) +0.02; best vs the field at 17:59 (+0.06) | - |
+| Strife > Subjugation > Judgement > Rampancy > Decay > Faith | +0.060 | -0.124 | 100% | 0.83 | ability-combo tank (29%) | 14:59 (#3) +0.04, 20:39 (#5) +0.05; best vs the field at 20:39 (+0.10) | - |
+| Strife > Subjugation > Judgement > Decay > Vengeance > Faith | +0.059 | -0.119 | 100% | 0.83 | ability-combo tank (29%) | 14:59 (#3) +0.04, 24:20 (#6) +0.02; best vs the field at 21:20 (+0.06) | - |
+| Strife > Subjugation > Judgement > Rampancy > Justice > Faith | +0.055 | -0.120 | 100% | 0.82 | ability-combo bruiser (30%) | 14:59 (#3) +0.04, 21:20 (#5) +0.04; best vs the field at 21:20 (+0.07) | - |
+| Strife > Subjugation > Judgement > Decay > Rampancy > Vengeance | +0.053 | -0.129 | 99% | 0.84 | ability-combo skirmisher (31%) | 14:59 (#3) +0.04, 20:39 (#5) +0.03; best vs the field at 20:39 (+0.10) | - |
+| Strife > Subjugation > Decay > Judgement > Faith > Justice | +0.051 | -0.165 | 70% | 0.82 | ability-combo bruiser (31%) | 17:59 (#4) +0.06, 20:59 (#5) +0.05; best vs the field at 20:59 (+0.11) | - |
+| Strife > Subjugation > Decay > Judgement > Faith > Rampancy | +0.050 | -0.162 | 67% | 0.83 | ability-combo tank (29%) | 17:59 (#4) +0.06, 20:59 (#5) +0.05; best vs the field at 20:59 (+0.11) | - |
+| Strife > Subjugation > Decay > Judgement > Faith > Vengeance | +0.049 | -0.159 | 69% | 0.83 | ability-combo tank (29%) | 17:59 (#4) +0.06, 20:59 (#5) +0.05; best vs the field at 20:59 (+0.11) | - |
+| Strife > Subjugation > Decay > Judgement > Rampancy > Faith | +0.048 | -0.163 | 67% | 0.83 | ability-combo tank (29%) | 17:59 (#4) +0.06, 20:39 (#5) +0.03; best vs the field at 20:39 (+0.10) | - |
 
 Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / price):
 
 | Item | Price | Stats at vim rates | Passive worth (measured) | Efficiency | Curve |
 |---|---|---|---|---|---|
-| Judgement | 2700 | 2300 | +694 | 1.11 | over |
-| Rebirth | 3300 | 2300 | +747 | 0.92 | on |
-| Rampancy | 2400 | 1100 | +1105 | 0.92 | on |
-| Decay | 2700 | 1700 | +762 | 0.91 | on |
-| Vengeance | 3000 | 1850 | +850 | 0.90 | on |
-| Justice | 3300 | 2500 | +375 | 0.87 | under |
-| Faith | 2700 | 1150 | +1138 | 0.85 | under |
-| Subjugation | 3000 | 1925 | +453 | 0.79 | under |
-| Defiance | 3000 | 1800 | +376 | 0.72 | under |
+| Judgement | 2700 | 2300 | +513 | 1.04 | on |
+| Rebirth | 3300 | 2300 | +756 | 0.93 | on |
+| Rampancy | 2400 | 1100 | +1014 | 0.88 | under |
+| Decay | 2700 | 1700 | +638 | 0.87 | under |
+| Vengeance | 3000 | 1850 | +746 | 0.87 | under |
+| Faith | 2700 | 1150 | +1096 | 0.83 | under |
+| Justice | 3300 | 2500 | +183 | 0.81 | under |
+| Subjugation | 3000 | 1925 | +414 | 0.78 | under |
+| Defiance | 3000 | 1800 | +457 | 0.75 | under |
 | Inevitability | 3000 | 1900 | +0 | 0.63 | under |
 | Stability | 2400 | 1500 | +0 | 0.62 | under |
-| Strife | 2400 | 1400 | +1 | 0.58 | under |
-| Prosperity | 3300 | 1350 | +30 | 0.42 | under |
+| Strife | 2400 | 1400 | +0 | 0.58 | under |
+| Prosperity | 3300 | 1350 | +24 | 0.42 | under |
 
 ## Burst (Petrus)
 
 - Judge: {'kill': 1.0, 'gank': 0.5, 'duel': 0.25, 'reach': 0.25}. First back for the vim curve: Power, Time.
-- **These 10 builds are equally good** (mean within 0.04 of the best):
-  - Destruction > Judgement > Rage > Potency > Conquest > Divinity: mean +0.987, worst +0.367, top share 78%; auto-attack assassin (35%); 1 flags
-  - Destruction > Judgement > Rage > Conquest > Potency > Divinity: mean +0.975, worst +0.370, top share 69%; auto-attack assassin (35%); 1 flags
-  - Destruction > Judgement > Rage > Potency > Conquest > Wisdom: mean +0.970, worst +0.348, top share 69%; on-hit assassin (40%); 1 flags
-  - Destruction > Judgement > Potency > Rage > Conquest > Wisdom: mean +0.964, worst +0.355, top share 63%; on-hit assassin (40%); 1 flags
-  - Destruction > Judgement > Rage > Conquest > Potency > Wisdom: mean +0.958, worst +0.351, top share 63%; on-hit assassin (40%); 1 flags
-  - Destruction > Judgement > Rage > Potency > Conquest > Dominance: mean +0.973, worst +0.356, top share 62%; auto-attack assassin (39%); 1 flags
-  - Destruction > Judgement > Conquest > Rage > Potency > Wisdom: mean +0.952, worst +0.351, top share 59%; on-hit assassin (40%); 1 flags
-  - Destruction > Conquest > Judgement > Rage > Potency > Wisdom: mean +0.950, worst +0.350, top share 59%; on-hit assassin (40%); 1 flags
-  - Destruction > Rage > Judgement > Potency > Conquest > Wisdom: mean +0.958, worst +0.345, top share 56%; on-hit assassin (40%); 1 flags
-  - Destruction > Judgement > Rage > Conquest > Potency > Dominance: mean +0.961, worst +0.359, top share 52%; auto-attack assassin (39%); 1 flags
-- **Pick:** Destruction > Judgement > Rage > Potency > Conquest > Divinity, because the highest top share (78%) of the 10 equally clear ones
-  - mean +0.987, worst +0.367, top share 78%; build efficiency 1.27 (vim curve)
-  - plays as: **auto-attack assassin** (35% of its damage from one source)
-  - power spikes: 18:20 (#4) +0.44, 25:00 (#6) +1.12; best vs the field at 25:00 (+1.97)
-  - gap flags: stacks Power: 56% of its stat vim, 2.94x the next stat
-  - under the other Haste model ('ratio'): pick the same
-  - judge weights: the pick stays under 11 of 12 what-ifs (each judge x0.5, x2, off); it changes under: kill off -> Destruction > Conquest > Judgement > Rage > Potency > Wisdom
-- **Conquest: with vs without** (whole grid; 15 finalists with it, 6 without)
-  - best with Conquest: Destruction > Judgement > Rage > Potency > Conquest > Divinity: mean +0.987, worst +0.367, top share 78%; auto-attack assassin; flags ['stacked_stat']
-  - best without: Destruction > Judgement > Rage > Divinity > Potency > Justice: mean +0.925, worst +0.357, top share 15%; ability-combo assassin; flags none
-  - mean gap +0.062 (not a tie); the best with Conquest beats the best without in 74% of games (clearly, by more than 0.04: 63%; clearly loses: 11%); where it sits when it wins: slot 3 30%, slot 4 45%, slot 5 15%, slot 6 10%
-- **Vim curve check:** under the curve in the pick: none (tested its least efficient item instead: Potency); over the curve, not in the pick: Hostility, Preservation, Dominance
-- **Live tab:** Potency > Destruction > Judgement > Conquest > Divinity > Rage
-  - mean +0.816, worst +0.202, top share 0%
-  - vs pick: same items, other order; mean gap +0.171 (not a tie)
-- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Potency** 100%, **Conquest** 89%, **Divinity** 100%; best other: Wisdom 93%, Dominance 63%
+- **These 5 builds are equally good** (mean within 0.04 of the best):
+  - Destruction > Judgement > Divinity > Rage > Potency > Justice: mean +0.981, worst +0.420, top share 51%; ability-combo assassin (32%); 0 flags
+  - Destruction > Judgement > Rage > Divinity > Potency > Justice: mean +0.979, worst +0.395, top share 48%; ability-combo assassin (32%); 0 flags
+  - Destruction > Divinity > Judgement > Rage > Potency > Justice: mean +0.963, worst +0.391, top share 33%; ability-combo assassin (32%); 0 flags
+  - Destruction > Judgement > Rage > Potency > Divinity > Justice: mean +0.960, worst +0.384, top share 28%; ability-combo assassin (32%); 0 flags
+  - Destruction > Judgement > Divinity > Rage > Potency > Conquest: mean +0.986, worst +0.436, top share 74%; auto-attack assassin (35%); 1 flags
+- **Pick:** Destruction > Judgement > Divinity > Rage > Potency > Justice, because fewer gap flags (0) than 1 of the 4 others; the highest top share (51%) of the 4 equally clear ones
+  - mean +0.981, worst +0.420, top share 51%; build efficiency 1.21 (vim curve)
+  - plays as: **ability-combo assassin** (32% of its damage from one source)
+  - power spikes: 22:00 (#5) +0.46, 25:40 (#6) +1.06; best vs the field at 25:40 (+2.06)
+  - gap flags: none
+  - the old rule (highest top share) would pick Destruction > Judgement > Divinity > Rage > Potency > Conquest
+  - under the other Haste model ('old'): pick **changes** to Destruction > Judgement > Rage > Potency > Conquest > Divinity (mean +0.980, top share 78%)
+  - judge weights: the pick stays under 11 of 12 what-ifs (each judge x0.5, x2, off); it changes under: kill off -> Destruction > Judgement > Divinity > Potency > Rage > Justice (our pick leaves the tie group)
+- **Conquest: with vs without** (whole grid; 7 finalists with it, 14 without)
+  - best with Conquest: Destruction > Judgement > Divinity > Rage > Potency > Conquest: mean +0.986, worst +0.436, top share 74%; auto-attack assassin; flags ['stacked_stat']
+  - best without: Destruction > Judgement > Divinity > Rage > Potency > Justice: mean +0.981, worst +0.420, top share 51%; ability-combo assassin; flags none
+  - mean gap +0.005 (a tie); the best with Conquest beats the best without in 63% of games (clearly, by more than 0.04: 22%; clearly loses: 11%); where it sits when it wins: slot 2 12%, slot 3 6%, slot 4 24%, slot 6 59%
+- **Vim curve check:** under the curve in the pick: Justice; over the curve, not in the pick: Preservation, Conquest, Hostility, Wisdom
+  - Justice (0.85) kept over Preservation (1.39): swapping changes the centre score by -0.210; synergy: Justice works with the rest of the build (+-1539 vim of pair value vs -6546 for Preservation)
+  - Justice (0.85) kept over Conquest (1.35): swapping changes the centre score by +0.035; the swap scores about the same or better in the full sim: the pick's item is not needed (a tie or a judge gap)
+- **Live tab:** Destruction > Judgement > Rage > Potency > Conquest > Divinity
+  - mean +0.942, worst +0.371, top share 31%
+  - vs pick: different items; mean gap +0.038 (a tie)
+- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Rage** 100%, **Potency** 100%, **Justice** 51%; best other: Conquest 89%, Pain 63%
 - Slots 4-6 (exact position):
-  - 4th: Potency or Conquest: the order between them is a tie (each tops 100%)
-  - 5th: Potency or Conquest: the order between them is a tie (each tops 81%)
-  - 6th: not confident (equal: Wisdom, Divinity): Wisdom tops 93%; Divinity tops 81% (12 builds with this core)
-    - Wisdom wins most: no clear pattern (spread over the games)
-    - Divinity wins most: our buys early (26/27)
-- Pick after each buy (on-time game): #1 8:31 lv8 +0.20, #2 12:19 lv9 +0.38, #3 14:59 lv10 +0.33, #4 18:20 lv12 +0.80, #5 21:20 lv14 +1.26, #6 25:00 lv16 +2.38
-- Live after each buy: #1 8:31 lv8 +0.06, #2 12:39 lv10 +0.24, #3 15:39 lv11 +0.25, #4 18:40 lv12 +0.63, #5 22:20 lv14 +1.22, #6 25:00 lv16 +2.38
-- Stage 1 vs stage 2: 1563120 builds ranked; 2542 judged by the full sim; rank correlation +0.89 over all judged, +0.89 inside the top 2501; stage-2 winner was stage-1 rank 954 (inside the cut).
-- Run time: {'pairs': 0.0, 'stage1': 5.2, 'stage2': 4.4, 'grid': 1.3, 'playstyle': 0.8, 'other_haste_model': 53.3, 'total': 66.8}
+  - 4th: **Rage**, confident (tops 100% of games; 10 builds with this core in the grid)
+  - 5th: **Potency**, confident (tops 100% of games; 10 builds with this core in the grid)
+  - 6th: **Conquest**, confident (tops 89% of games; 10 builds with this core in the grid)
+- Pick after each buy (on-time game): #1 8:31 lv8 +0.20, #2 12:19 lv9 +0.46, #3 15:59 lv11 +0.47, #4 18:40 lv12 +0.92, #5 22:00 lv14 +1.41, #6 25:40 lv16 +2.48
+- Live after each buy: #1 8:31 lv8 +0.20, #2 12:19 lv9 +0.46, #3 14:59 lv10 +0.45, #4 18:20 lv12 +0.66, #5 21:20 lv14 +1.00, #6 25:00 lv16 +2.48
+- Stage 1 vs stage 2: 1563120 builds ranked; 2542 judged by the full sim; rank correlation +0.52 over all judged, +0.52 inside the top 2501; stage-2 winner was stage-1 rank 8473 (inside the cut).
+- Run time: {'pairs': 61.4, 'stage1': 10.9, 'stage2': 1178.0, 'grid': 464.7, 'playstyle': 157.7, 'other_haste_model': 239.3, 'total': 2115.7}
 
 | Finalist | Mean | Worst | Top share | Efficiency | Plays as | Spikes | Gap flags |
 |---|---|---|---|---|---|---|---|
-| Destruction > Judgement > Rage > Potency > Conquest > Divinity | +0.987 | +0.367 | 78% | 1.27 | auto-attack assassin (35%) | 18:20 (#4) +0.44, 25:00 (#6) +1.12; best vs the field at 25:00 (+1.97) | stacked_stat |
-| Destruction > Judgement > Rage > Conquest > Potency > Divinity | +0.975 | +0.370 | 69% | 1.27 | auto-attack assassin (35%) | 21:20 (#5) +0.57, 25:00 (#6) +1.12; best vs the field at 25:00 (+1.97) | stacked_stat |
-| Destruction > Judgement > Rage > Potency > Conquest > Dominance | +0.973 | +0.356 | 62% | 1.24 | auto-attack assassin (39%) | 18:20 (#4) +0.44, 25:20 (#6) +1.09; best vs the field at 25:20 (+1.94) | stacked_stat |
-| Destruction > Judgement > Rage > Potency > Conquest > Wisdom | +0.970 | +0.348 | 69% | 1.24 | on-hit assassin (40%) | 18:20 (#4) +0.44, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
-| Destruction > Judgement > Potency > Rage > Conquest > Wisdom | +0.964 | +0.355 | 63% | 1.24 | on-hit assassin (40%) | 18:20 (#4) +0.53, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
-| Destruction > Judgement > Rage > Conquest > Potency > Dominance | +0.961 | +0.359 | 52% | 1.24 | auto-attack assassin (39%) | 21:20 (#5) +0.57, 25:20 (#6) +1.09; best vs the field at 25:20 (+1.94) | stacked_stat |
-| Destruction > Rage > Judgement > Potency > Conquest > Wisdom | +0.958 | +0.345 | 56% | 1.24 | on-hit assassin (40%) | 18:20 (#4) +0.44, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
-| Destruction > Judgement > Rage > Conquest > Potency > Wisdom | +0.958 | +0.351 | 63% | 1.24 | on-hit assassin (40%) | 21:20 (#5) +0.57, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
-| Destruction > Judgement > Conquest > Rage > Potency > Wisdom | +0.952 | +0.351 | 59% | 1.24 | on-hit assassin (40%) | 21:20 (#5) +0.57, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
-| Destruction > Conquest > Judgement > Rage > Potency > Wisdom | +0.950 | +0.350 | 59% | 1.24 | on-hit assassin (40%) | 21:20 (#5) +0.57, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
-| Destruction > Rage > Judgement > Conquest > Potency > Wisdom | +0.946 | +0.348 | 52% | 1.24 | on-hit assassin (40%) | 21:20 (#5) +0.57, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
-| Destruction > Judgement > Rage > Conquest > Divinity > Potency | +0.930 | +0.346 | 30% | 1.27 | auto-attack assassin (35%) | 21:40 (#5) +0.60, 25:00 (#6) +1.09; best vs the field at 25:00 (+1.97) | stacked_stat |
-| Destruction > Judgement > Rage > Potency > Wisdom > Conquest | +0.928 | +0.318 | 21% | 1.24 | on-hit assassin (40%) | 18:20 (#4) +0.44, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
-| Destruction > Judgement > Rage > Divinity > Potency > Justice | +0.925 | +0.357 | 15% | 1.20 | ability-combo assassin (32%) | 18:40 (#4) +0.56, 25:40 (#6) +1.10; best vs the field at 25:40 (+1.94) | - |
-| Destruction > Rage > Judgement > Divinity > Potency > Justice | +0.913 | +0.354 | 11% | 1.20 | ability-combo assassin (32%) | 18:40 (#4) +0.56, 25:40 (#6) +1.10; best vs the field at 25:40 (+1.94) | - |
-| Divinity > Destruction > Judgement > Rage > Potency > Justice | +0.905 | +0.329 | 6% | 1.20 | ability-combo assassin (32%) | 18:40 (#4) +0.53, 25:40 (#6) +1.10; best vs the field at 25:40 (+1.94) | - |
-| Destruction > Judgement > Rage > Wisdom > Potency > Conquest | +0.903 | +0.315 | 11% | 1.24 | on-hit assassin (40%) | 21:40 (#5) +0.61, 24:40 (#6) +1.13; best vs the field at 24:40 (+1.97) | stacked_stat |
-| Destruction > Judgement > Rage > Potency > Divinity > Wisdom | +0.884 | +0.335 | 33% | 1.21 | ability-combo assassin (27%) | 18:20 (#4) +0.44, 25:20 (#6) +0.41; best vs the field at 25:20 (+1.25) | stacked_stat |
-| Divinity > Destruction > Rage > Judgement > Potency > Justice | +0.882 | +0.311 | 0% | 1.20 | ability-combo assassin (32%) | 18:40 (#4) +0.70, 25:40 (#6) +1.10; best vs the field at 25:40 (+1.94) | - |
-| Destruction > Judgement > Rage > Potency > Divinity > Hostility | +0.858 | +0.336 | 30% | 1.24 | ability-combo assassin (28%) | 18:20 (#4) +0.44, 25:20 (#6) +0.42; best vs the field at 25:20 (+1.26) | - |
-| Potency > Destruction > Judgement > Conquest > Divinity > Rage (live) | +0.816 | +0.202 | 0% | 1.27 | auto-attack assassin (35%) | 22:20 (#5) +0.56, 25:00 (#6) +1.17; best vs the field at 25:00 (+1.97) | stacked_stat |
+| Destruction > Judgement > Divinity > Rage > Potency > Conquest | +0.986 | +0.436 | 74% | 1.30 | auto-attack assassin (35%) | 22:00 (#5) +0.46, 25:00 (#6) +1.06; best vs the field at 25:00 (+2.08) | stacked_stat |
+| Destruction > Judgement > Divinity > Rage > Potency > Justice | +0.981 | +0.420 | 51% | 1.21 | ability-combo assassin (32%) | 22:00 (#5) +0.46, 25:40 (#6) +1.06; best vs the field at 25:40 (+2.06) | - |
+| Destruction > Judgement > Rage > Divinity > Potency > Justice | +0.979 | +0.395 | 48% | 1.21 | ability-combo assassin (32%) | 18:40 (#4) +0.47, 25:40 (#6) +1.06; best vs the field at 25:40 (+2.06) | - |
+| Destruction > Divinity > Judgement > Rage > Potency > Justice | +0.963 | +0.391 | 33% | 1.21 | ability-combo assassin (32%) | 22:00 (#5) +0.46, 25:40 (#6) +1.06; best vs the field at 25:40 (+2.06) | - |
+| Destruction > Judgement > Rage > Potency > Divinity > Justice | +0.960 | +0.384 | 28% | 1.21 | ability-combo assassin (32%) | 22:00 (#5) +0.72, 25:40 (#6) +1.06; best vs the field at 25:40 (+2.06) | - |
+| Destruction > Judgement > Divinity > Rage > Potency > Pain | +0.946 | +0.398 | 48% | 1.25 | ability-combo assassin (30%) | 18:40 (#4) +0.46, 22:00 (#5) +0.46; best vs the field at 24:40 (+1.41) | - |
+| Destruction > Judgement > Rage > Conquest > Divinity > Potency | +0.944 | +0.386 | 33% | 1.30 | auto-attack assassin (35%) | 21:40 (#5) +0.43, 25:00 (#6) +1.29; best vs the field at 25:00 (+2.08) | stacked_stat |
+| Destruction > Judgement > Rage > Conquest > Potency > Divinity | +0.943 | +0.375 | 26% | 1.30 | auto-attack assassin (35%) | 17:59 (#4) +0.33, 25:00 (#6) +1.47; best vs the field at 25:00 (+2.08) | stacked_stat |
+| Destruction > Judgement > Rage > Potency > Conquest > Divinity (live) | +0.942 | +0.371 | 31% | 1.30 | auto-attack assassin (35%) | 21:20 (#5) +0.33, 25:00 (#6) +1.47; best vs the field at 25:00 (+2.08) | stacked_stat |
+| Destruction > Judgement > Divinity > Potency > Rage > Justice | +0.941 | +0.428 | 22% | 1.21 | ability-combo assassin (32%) | 22:00 (#5) +0.96, 25:40 (#6) +1.06; best vs the field at 25:40 (+2.06) | - |
+| Destruction > Judgement > Conquest > Rage > Divinity > Potency | +0.939 | +0.387 | 33% | 1.30 | auto-attack assassin (35%) | 21:40 (#5) +0.43, 25:00 (#6) +1.29; best vs the field at 25:00 (+2.08) | stacked_stat |
+| Destruction > Conquest > Judgement > Rage > Divinity > Potency | +0.937 | +0.385 | 33% | 1.30 | auto-attack assassin (35%) | 21:40 (#5) +0.43, 25:00 (#6) +1.29; best vs the field at 25:00 (+2.08) | stacked_stat |
+| Destruction > Conquest > Judgement > Rage > Potency > Divinity | +0.936 | +0.374 | 26% | 1.30 | auto-attack assassin (35%) | 17:59 (#4) +0.40, 25:00 (#6) +1.47; best vs the field at 25:00 (+2.08) | stacked_stat |
+| Destruction > Judgement > Divinity > Rage > Potency > Supremacy | +0.929 | +0.397 | 34% | 1.25 | ability-combo assassin (27%) | 18:40 (#4) +0.46, 22:00 (#5) +0.46; best vs the field at 25:00 (+1.35) | stacked_stat |
+| Destruction > Judgement > Divinity > Rage > Potency > Assimilation | +0.925 | +0.397 | 30% | 1.20 | ability-combo assassin (28%) | 18:40 (#4) +0.46, 22:00 (#5) +0.46; best vs the field at 25:20 (+1.36) | stacked_stat |
+| Destruction > Judgement > Divinity > Rage > Justice > Potency | +0.916 | +0.397 | 15% | 1.21 | ability-combo assassin (32%) | 18:40 (#4) +0.46, 25:40 (#6) +1.34; best vs the field at 25:40 (+2.06) | - |
+| Destruction > Judgement > Divinity > Rage > Potency > Ruin | +0.906 | +0.404 | 19% | 1.23 | ability-combo assassin (30%) | 22:00 (#5) +0.46, 25:20 (#6) +0.49; best vs the field at 25:20 (+1.49) | stacked_stat |
+| Destruction > Judgement > Rage > Potency > Divinity > Wisdom | +0.905 | +0.361 | 11% | 1.27 | ability-combo assassin (27%) | 22:00 (#5) +0.72, 25:20 (#6) +0.34; best vs the field at 25:20 (+1.34) | stacked_stat |
+| Destruction > Judgement > Rage > Potency > Divinity > Hostility | +0.880 | +0.362 | 7% | 1.29 | ability-combo assassin (28%) | 22:00 (#5) +0.72, 25:20 (#6) +0.36; best vs the field at 25:20 (+1.36) | - |
+| Destruction > Judgement > Divinity > Rage > Potency > Pursuit | +0.865 | +0.408 | 26% | 1.21 | ability-combo assassin (28%) | 22:00 (#5) +0.46, 25:00 (#6) +0.49; best vs the field at 25:00 (+1.50) | stacked_stat |
+| Destruction > Judgement > Divinity > Rage > Potency > Finesse | +0.860 | +0.406 | 19% | 1.23 | ability-combo assassin (28%) | 22:00 (#5) +0.46, 25:20 (#6) +0.49; best vs the field at 25:20 (+1.49) | stacked_stat |
 
 Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / price):
 
 | Item | Price | Stats at vim rates | Passive worth (measured) | Efficiency | Curve |
 |---|---|---|---|---|---|
-| Destruction | 3000 | 1800 | +2795 | 1.53 | over |
-| Conquest | 2700 | 1950 | +1762 | 1.38 | over |
-| Rage | 2400 | 1200 | +1836 | 1.26 | over |
-| Divinity | 3300 | 2850 | +1230 | 1.24 | over |
-| Judgement | 2700 | 2300 | +965 | 1.21 | over |
-| Hostility | 3000 | 1920 | +1647 | 1.19 | over |
-| Preservation | 2700 | 1650 | +1544 | 1.18 | over |
-| Dominance | 3600 | 3000 | +1012 | 1.11 | over |
-| Wisdom | 3000 | 1800 | +1341 | 1.05 | on |
-| Justice | 3300 | 2500 | +833 | 1.01 | on |
+| Destruction | 3000 | 1800 | +2920 | 1.57 | over |
+| Preservation | 2700 | 1650 | +2113 | 1.39 | over |
+| Conquest | 2700 | 1950 | +1690 | 1.35 | over |
+| Rage | 2400 | 1200 | +1899 | 1.29 | over |
+| Hostility | 3000 | 1920 | +1860 | 1.26 | over |
+| Judgement | 2700 | 2300 | +1088 | 1.25 | over |
+| Potency | 3000 | 2400 | +1125 | 1.18 | over |
+| Divinity | 3300 | 2850 | +1016 | 1.17 | over |
+| Wisdom | 3000 | 1800 | +1688 | 1.16 | over |
+| Dominance | 3600 | 3000 | +776 | 1.05 | on |
 | Supremacy | 2700 | 2700 | +0 | 1.00 | on |
 | Pain | 2400 | 2400 | +0 | 1.00 | on |
-| Potency | 3000 | 2400 | +598 | 1.00 | on |
-| Ruin | 3000 | 1800 | +1172 | 0.99 | on |
-| Finesse | 3000 | 1800 | +1036 | 0.94 | on |
-| Adamance | 3000 | 1950 | +703 | 0.88 | under |
+| Ruin | 3000 | 1800 | +971 | 0.92 | on |
+| Finesse | 3000 | 1800 | +923 | 0.91 | on |
 | Corruption | 2100 | 1800 | +0 | 0.86 | under |
+| Justice | 3300 | 2500 | +296 | 0.85 | under |
+| Adamance | 3000 | 1950 | +562 | 0.84 | under |
 | Assimilation | 3000 | 2350 | +0 | 0.78 | under |
 | Pursuit | 2700 | 2100 | +0 | 0.78 | under |
 
 ## On-hit sustain (example goal) (Freia)
 
 - Judge: {'duel': 1.0, 'clear_hp': 1.0, 'reach': 0.25}. First back for the vim curve: Hunger, Clarity.
-- **These 12 builds are equally good** (mean within 0.04 of the best):
-  - Ambition > Creation > Voracity > Betrayal > Finesse > Ruin: mean -0.010, worst -0.260, top share 100%; on-hit glass cannon with sustain (84%); 1 flags
-  - Ambition > Creation > Voracity > Finesse > Betrayal > Ruin: mean -0.011, worst -0.256, top share 100%; on-hit glass cannon with sustain (84%); 1 flags
-  - Ambition > Creation > Voracity > Betrayal > Finesse > Resonance: mean -0.013, worst -0.268, top share 100%; auto-attack glass cannon with sustain (83%); 1 flags
-  - Ambition > Creation > Voracity > Finesse > Betrayal > Resonance: mean -0.014, worst -0.265, top share 100%; auto-attack glass cannon with sustain (83%); 1 flags
-  - Ambition > Creation > Voracity > Finesse > Ruin > Betrayal: mean -0.017, worst -0.250, top share 100%; on-hit glass cannon with sustain (84%); 1 flags
-  - Ambition > Creation > Voracity > Betrayal > Ruin > Finesse: mean -0.017, worst -0.268, top share 99%; on-hit glass cannon with sustain (84%); 1 flags
-  - Ambition > Creation > Voracity > Finesse > Betrayal > Zeal: mean -0.022, worst -0.255, top share 95%; auto-attack glass cannon with sustain (82%); 1 flags
-  - Ambition > Creation > Voracity > Finesse > Betrayal > Furor: mean -0.024, worst -0.265, top share 91%; auto-attack glass cannon with sustain (85%); 1 flags
-  - Ambition > Creation > Voracity > Betrayal > Finesse > Furor: mean -0.023, worst -0.268, top share 90%; auto-attack glass cannon with sustain (85%); 1 flags
-  - Ambition > Creation > Voracity > Betrayal > Finesse > Zeal: mean -0.022, worst -0.259, top share 89%; auto-attack glass cannon with sustain (82%); 1 flags
-  - Ambition > Creation > Voracity > Betrayal > Resonance > Finesse: mean -0.025, worst -0.274, top share 88%; auto-attack glass cannon with sustain (83%); 1 flags
-  - Ambition > Creation > Voracity > Betrayal > Finesse > Fate: mean -0.025, worst -0.268, top share 85%; auto-attack glass cannon with sustain (84%); 1 flags
-- **Pick:** Ambition > Creation > Voracity > Betrayal > Finesse > Ruin, because the highest mean (-0.010) of the equally clear ones with the top share (100%)
-  - mean -0.010, worst -0.260, top share 100%; build efficiency 0.87 (vim curve)
+- **These 16 builds are equally good** (mean within 0.04 of the best):
+  - Ambition > Voracity > Creation > Betrayal > Finesse > Ruin: mean +0.002, worst -0.185, top share 100%; on-hit glass cannon with sustain (84%); 1 flags
+  - Ambition > Voracity > Creation > Finesse > Betrayal > Ruin: mean +0.001, worst -0.175, top share 100%; on-hit glass cannon with sustain (84%); 1 flags
+  - Ambition > Voracity > Creation > Finesse > Ruin > Betrayal: mean -0.007, worst -0.180, top share 100%; on-hit glass cannon with sustain (84%); 1 flags
+  - Ambition > Voracity > Creation > Ruin > Betrayal > Finesse: mean -0.010, worst -0.201, top share 100%; on-hit glass cannon with sustain (84%); 1 flags
+  - Ambition > Voracity > Creation > Ruin > Finesse > Betrayal: mean -0.011, worst -0.183, top share 100%; on-hit glass cannon with sustain (84%); 1 flags
+  - Ambition > Voracity > Creation > Betrayal > Ruin > Finesse: mean -0.005, worst -0.216, top share 99%; on-hit glass cannon with sustain (84%); 1 flags
+  - Ambition > Voracity > Creation > Ruin > Betrayal > Resonance: mean -0.019, worst -0.218, top share 85%; on-hit glass cannon with sustain (83%); 1 flags
+  - Ambition > Creation > Voracity > Finesse > Ruin > Fate: mean -0.026, worst -0.211, top share 79%; auto-attack glass cannon with sustain (85%); 1 flags
+  - Creation > Ambition > Voracity > Finesse > Betrayal > Ruin: mean -0.026, worst -0.221, top share 78%; on-hit glass cannon with sustain (84%); 1 flags
+  - Ambition > Voracity > Creation > Resonance > Betrayal > Finesse: mean -0.027, worst -0.231, top share 69%; auto-attack glass cannon with sustain (83%); 1 flags
+  - Ambition > Voracity > Creation > Ruin > Betrayal > Furor: mean -0.029, worst -0.218, top share 69%; on-hit glass cannon with sustain (85%); 1 flags
+  - Creation > Ambition > Voracity > Finesse > Ruin > Betrayal: mean -0.034, worst -0.223, top share 55%; on-hit glass cannon with sustain (84%); 1 flags
+  - Ambition > Voracity > Creation > Ruin > Resonance > Finesse: mean -0.035, worst -0.232, top share 54%; on-hit glass cannon with sustain (83%); 1 flags
+  - Ambition > Creation > Voracity > Finesse > Ruin > Duress: mean -0.036, worst -0.221, top share 49%; auto-attack glass cannon with sustain (84%); 1 flags
+  - Creation > Ambition > Voracity > Ruin > Finesse > Betrayal: mean -0.038, worst -0.225, top share 47%; on-hit glass cannon with sustain (84%); 1 flags
+  - Ambition > Creation > Finesse > Betrayal > Resonance > Voracity: mean -0.038, worst -0.242, top share 47%; auto-attack glass cannon with sustain (83%); 1 flags
+- **Pick:** Ambition > Voracity > Creation > Betrayal > Finesse > Ruin, because the highest mean (+0.001) of the equally clear ones with the top share (100%)
+  - mean +0.002, worst -0.185, top share 100%; build efficiency 0.88 (vim curve)
   - plays as: **on-hit glass cannon with sustain** (84% of its damage from one source)
-  - power spikes: 22:02 (#5) +0.03, 25:20 (#6) +0.06; best vs the field at 25:20 (+0.20)
-  - gap flags: lead mostly from the duel (+0.073 of +0.072) and 84% of its damage is attacks/spin that CC would stop; the duel enemy has no CC
-  - under the other Haste model ('ratio'): pick the same
-  - judge weights: the pick stays under 4 of 9 what-ifs (each judge x0.5, x2, off); it changes under: duel x2 -> Ambition > Creation > Voracity > Finesse > Betrayal > Ruin; duel off -> Ambition > Creation > Voracity > Betrayal > Resonance > Finesse; clear_hp x0.5 -> Ambition > Creation > Voracity > Finesse > Betrayal > Ruin; clear_hp off -> Ambition > Creation > Voracity > Finesse > Betrayal > Ruin; reach off -> Ambition > Creation > Voracity > Finesse > Betrayal > Ruin
+  - power spikes: 8:03 (#1) +0.17, 15:06 (#3) +0.11; best vs the field at 25:20 (+0.29)
+  - gap flags: lead mostly from the duel (+0.108 of +0.105) and 84% of its damage is attacks/spin that CC would stop; the duel enemy has no CC
+  - under the other Haste model ('old'): pick the same
+  - judge weights: the pick stays under 7 of 9 what-ifs (each judge x0.5, x2, off); it changes under: duel off -> Creation > Ambition > Voracity > Ruin > Finesse > Betrayal; clear_hp off -> Ambition > Voracity > Creation > Finesse > Betrayal > Ruin
 - **Vim curve check:** under the curve in the pick: Voracity, Betrayal, Finesse, Ruin; over the curve, not in the pick: none
 - **Live tab:** Voracity > Ambition > Creation > Justice > Zeal > Rebirth (breaks this goal's rules)
-  - mean -0.078, worst -0.280, top share 7%
-  - vs pick: different items; mean gap +0.068 (not a tie)
-- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Betrayal** 100%, **Finesse** 100%, **Ruin** 100%; best other: Resonance 100%, Zeal 95%
+  - mean -0.056, worst -0.259, top share 14%
+  - vs pick: different items; mean gap +0.058 (not a tie)
+- Items 4-6, any order (share of games where the item is in slots 4-6 of a top build): **Betrayal** 100%, **Finesse** 100%, **Ruin** 100%; best other: Resonance 90%, Furor 69%
 - Slots 4-6 (exact position):
-  - 4th: Betrayal or Finesse: the order between them is a tie (each tops 100%)
-  - 5th: not confident (equal: Ruin, Finesse, Betrayal, Resonance): Ruin tops 100%; Finesse tops 100% (12 builds with this core)
-    - Ruin wins most: no clear pattern (spread over the games)
+  - 4th: Ruin or Betrayal or Finesse: the order between them is a tie (each tops 100%)
+  - 5th: Ruin or Betrayal or Finesse: the order between them is a tie (each tops 100%)
+  - 6th: not confident (equal: Finesse, Ruin, Betrayal, Resonance): Finesse tops 100%; Ruin tops 100% (10 builds with this core)
     - Finesse wins most: no clear pattern (spread over the games)
-  - 6th: not confident (equal: Ruin, Betrayal, Resonance, Finesse, Zeal, Furor, Fate): Ruin tops 100%; Betrayal tops 100% (12 builds with this core)
     - Ruin wins most: no clear pattern (spread over the games)
-    - Betrayal wins most: no clear pattern (spread over the games)
-- Pick after each buy (on-time game): #1 8:03 lv7 +0.04, #2 11:49 lv9 -0.04, #3 15:06 lv11 +0.05, #4 18:44 lv12 -0.01, #5 22:02 lv14 +0.00, #6 25:20 lv16 +0.01
-- Live after each buy: #1 8:49 lv8 -0.05, #2 12:28 lv9 -0.03, #3 15:06 lv11 +0.05, #4 18:44 lv12 -0.02, #5 21:42 lv14 -0.14, #6 25:20 lv16 -0.16
-- Stage 1 vs stage 2: 514080 builds ranked; 190 judged by the full sim; rank correlation +0.76 over all judged, +0.67 inside the top 150; stage-2 winner was stage-1 rank 7 (inside the cut).
-- Run time: {'pairs': 12.0, 'stage1': 1.3, 'stage2': 45.6, 'grid': 121.0, 'playstyle': 49.6, 'other_haste_model': 91.0, 'total': 321.0}
+- Pick after each buy (on-time game): #1 8:03 lv7 +0.03, #2 12:28 lv9 -0.03, #3 15:06 lv11 +0.05, #4 18:44 lv12 +0.01, #5 22:02 lv14 +0.02, #6 25:20 lv16 +0.04
+- Live after each buy: #1 8:50 lv8 -0.05, #2 12:28 lv9 -0.03, #3 15:06 lv11 +0.05, #4 18:44 lv12 -0.01, #5 21:42 lv14 -0.11, #6 25:20 lv16 -0.06
+- Stage 1 vs stage 2: 514080 builds ranked; 940 judged by the full sim; rank correlation +0.45 over all judged, +0.42 inside the top 900; stage-2 winner was stage-1 rank 1845 (OUTSIDE the cut); cut widened 2x.
+- Run time: {'pairs': 29.3, 'stage1': 4.2, 'stage2': 249.4, 'grid': 405.0, 'playstyle': 113.3, 'other_haste_model': 162.5, 'total': 966.0}
 
 | Finalist | Mean | Worst | Top share | Efficiency | Plays as | Spikes | Gap flags |
 |---|---|---|---|---|---|---|---|
-| Ambition > Creation > Voracity > Betrayal > Finesse > Ruin | -0.010 | -0.260 | 100% | 0.87 | on-hit glass cannon with sustain (84%) | 22:02 (#5) +0.03, 25:20 (#6) +0.06; best vs the field at 25:20 (+0.20) | no_cc_enemy |
-| Ambition > Creation > Voracity > Finesse > Betrayal > Ruin | -0.011 | -0.256 | 100% | 0.87 | on-hit glass cannon with sustain (84%) | 18:24 (#4) +0.11, 25:20 (#6) +0.06; best vs the field at 25:20 (+0.20) | no_cc_enemy |
-| Ambition > Creation > Voracity > Betrayal > Finesse > Resonance | -0.013 | -0.268 | 100% | 0.87 | auto-attack glass cannon with sustain (83%) | 22:02 (#5) +0.03, 25:40 (#6) +0.01; best vs the field at 25:40 (+0.20) | no_cc_enemy |
-| Ambition > Creation > Voracity > Finesse > Betrayal > Resonance | -0.014 | -0.265 | 100% | 0.87 | auto-attack glass cannon with sustain (83%) | 18:24 (#4) +0.11, 22:02 (#5) +0.01; best vs the field at 25:40 (+0.20) | no_cc_enemy |
-| Ambition > Creation > Voracity > Betrayal > Ruin > Finesse | -0.017 | -0.268 | 99% | 0.87 | on-hit glass cannon with sustain (84%) | 25:20 (#6) +0.10; best vs the field at 25:20 (+0.20) | no_cc_enemy |
-| Ambition > Creation > Voracity > Finesse > Ruin > Betrayal | -0.017 | -0.250 | 100% | 0.87 | on-hit glass cannon with sustain (84%) | 18:24 (#4) +0.11, 25:20 (#6) +0.09; best vs the field at 25:20 (+0.20) | no_cc_enemy |
-| Ambition > Creation > Voracity > Betrayal > Finesse > Zeal | -0.022 | -0.259 | 89% | 0.84 | auto-attack glass cannon with sustain (82%) | 22:02 (#5) +0.03; best vs the field at 18:44 (+0.12) | no_cc_enemy |
-| Ambition > Creation > Voracity > Finesse > Betrayal > Zeal | -0.022 | -0.255 | 95% | 0.84 | auto-attack glass cannon with sustain (82%) | 18:24 (#4) +0.11, 22:02 (#5) +0.01; best vs the field at 18:24 (+0.13) | no_cc_enemy |
-| Ambition > Creation > Voracity > Betrayal > Finesse > Furor | -0.023 | -0.268 | 90% | 0.80 | auto-attack glass cannon with sustain (85%) | 22:02 (#5) +0.03, 25:20 (#6) +0.00; best vs the field at 25:20 (+0.15) | no_cc_enemy |
-| Ambition > Creation > Voracity > Finesse > Betrayal > Furor | -0.024 | -0.265 | 91% | 0.80 | auto-attack glass cannon with sustain (85%) | 18:24 (#4) +0.11, 22:02 (#5) +0.01; best vs the field at 25:20 (+0.15) | no_cc_enemy |
-| Ambition > Creation > Voracity > Betrayal > Resonance > Finesse | -0.025 | -0.274 | 88% | 0.87 | auto-attack glass cannon with sustain (83%) | 25:40 (#6) +0.07; best vs the field at 25:40 (+0.20) | no_cc_enemy |
-| Ambition > Creation > Voracity > Betrayal > Finesse > Fate | -0.025 | -0.268 | 85% | 0.80 | auto-attack glass cannon with sustain (84%) | 22:02 (#5) +0.03; best vs the field at 25:20 (+0.13) | no_cc_enemy |
-| Voracity > Ambition > Creation > Justice > Zeal > Rebirth (live) | -0.078 | -0.280 | 7% | 0.84 | auto-attack glass cannon with sustain (82%) | 12:28 (#2) +0.03, 25:20 (#6) +0.03; best vs the field at 18:44 (+0.11) | - |
+| Ambition > Voracity > Creation > Betrayal > Finesse > Ruin | +0.002 | -0.185 | 100% | 0.88 | on-hit glass cannon with sustain (84%) | 8:03 (#1) +0.17, 15:06 (#3) +0.11; best vs the field at 25:20 (+0.29) | no_cc_enemy |
+| Ambition > Voracity > Creation > Finesse > Betrayal > Ruin | +0.001 | -0.175 | 100% | 0.88 | on-hit glass cannon with sustain (84%) | 8:03 (#1) +0.17, 15:06 (#3) +0.11; best vs the field at 25:20 (+0.29) | no_cc_enemy |
+| Ambition > Voracity > Creation > Betrayal > Ruin > Finesse | -0.005 | -0.216 | 99% | 0.88 | on-hit glass cannon with sustain (84%) | 8:03 (#1) +0.17, 15:06 (#3) +0.11; best vs the field at 25:20 (+0.29) | no_cc_enemy |
+| Ambition > Voracity > Creation > Finesse > Ruin > Betrayal | -0.007 | -0.180 | 100% | 0.88 | on-hit glass cannon with sustain (84%) | 8:03 (#1) +0.17, 15:06 (#3) +0.11; best vs the field at 25:20 (+0.29) | no_cc_enemy |
+| Ambition > Voracity > Creation > Ruin > Betrayal > Finesse | -0.010 | -0.201 | 100% | 0.88 | on-hit glass cannon with sustain (84%) | 8:03 (#1) +0.17, 15:06 (#3) +0.11; best vs the field at 25:20 (+0.29) | no_cc_enemy |
+| Ambition > Voracity > Creation > Ruin > Finesse > Betrayal | -0.011 | -0.183 | 100% | 0.88 | on-hit glass cannon with sustain (84%) | 8:03 (#1) +0.17, 15:06 (#3) +0.11; best vs the field at 25:20 (+0.29) | no_cc_enemy |
+| Ambition > Voracity > Creation > Ruin > Betrayal > Resonance | -0.019 | -0.218 | 85% | 0.89 | on-hit glass cannon with sustain (83%) | 8:03 (#1) +0.17, 15:06 (#3) +0.11; best vs the field at 8:03 (+0.17) | no_cc_enemy |
+| Ambition > Creation > Voracity > Finesse > Ruin > Fate | -0.026 | -0.211 | 79% | 0.81 | auto-attack glass cannon with sustain (85%) | 8:03 (#1) +0.17, 15:06 (#3) +0.09; best vs the field at 21:42 (+0.19) | no_cc_enemy |
+| Creation > Ambition > Voracity > Finesse > Betrayal > Ruin | -0.026 | -0.221 | 78% | 0.88 | on-hit glass cannon with sustain (84%) | 15:06 (#3) +0.09, 25:20 (#6) +0.04; best vs the field at 25:20 (+0.29) | no_cc_enemy |
+| Ambition > Voracity > Creation > Resonance > Betrayal > Finesse | -0.027 | -0.231 | 69% | 0.88 | auto-attack glass cannon with sustain (83%) | 8:03 (#1) +0.17, 15:06 (#3) +0.11; best vs the field at 25:40 (+0.26) | no_cc_enemy |
+| Ambition > Voracity > Creation > Ruin > Betrayal > Furor | -0.029 | -0.218 | 69% | 0.82 | on-hit glass cannon with sustain (85%) | 8:03 (#1) +0.17, 15:06 (#3) +0.11; best vs the field at 8:03 (+0.17) | no_cc_enemy |
+| Creation > Ambition > Voracity > Finesse > Ruin > Betrayal | -0.034 | -0.223 | 55% | 0.88 | on-hit glass cannon with sustain (84%) | 15:06 (#3) +0.09, 25:20 (#6) +0.04; best vs the field at 25:20 (+0.29) | no_cc_enemy |
+| Ambition > Voracity > Creation > Ruin > Resonance > Finesse | -0.035 | -0.232 | 54% | 0.90 | on-hit glass cannon with sustain (83%) | 8:03 (#1) +0.17, 25:20 (#6) +0.14; best vs the field at 25:20 (+0.23) | no_cc_enemy |
+| Ambition > Creation > Voracity > Finesse > Ruin > Duress | -0.036 | -0.221 | 49% | 0.82 | auto-attack glass cannon with sustain (84%) | 8:03 (#1) +0.17, 15:06 (#3) +0.09; best vs the field at 21:42 (+0.19) | no_cc_enemy |
+| Creation > Ambition > Voracity > Ruin > Finesse > Betrayal | -0.038 | -0.225 | 47% | 0.88 | on-hit glass cannon with sustain (84%) | 15:06 (#3) +0.09, 21:42 (#5) +0.06; best vs the field at 25:20 (+0.29) | no_cc_enemy |
+| Ambition > Creation > Finesse > Betrayal > Resonance > Voracity | -0.038 | -0.242 | 47% | 0.88 | auto-attack glass cannon with sustain (83%) | 8:03 (#1) +0.17, 25:40 (#6) +0.13; best vs the field at 25:40 (+0.26) | no_cc_enemy |
+| Ambition > Voracity > Betrayal > Finesse > Ruin > Furor | -0.051 | -0.263 | 16% | 0.81 | on-hit glass cannon with sustain (84%) | 8:03 (#1) +0.17, 16:06 (#3) +0.08; best vs the field at 25:59 (+0.18) | no_cc_enemy |
+| Ambition > Betrayal > Voracity > Finesse > Ruin > Furor | -0.053 | -0.273 | 16% | 0.81 | on-hit glass cannon with sustain (84%) | 8:03 (#1) +0.17, 16:06 (#3) +0.08; best vs the field at 25:59 (+0.18) | no_cc_enemy |
+| Ambition > Voracity > Betrayal > Resonance > Finesse > Ruin | -0.056 | -0.288 | 14% | 0.88 | on-hit glass cannon with sustain (82%) | 8:03 (#1) +0.17, 16:06 (#3) +0.08; best vs the field at 8:03 (+0.17) | no_cc_enemy |
+| Voracity > Ambition > Creation > Justice > Zeal > Rebirth (live) | -0.056 | -0.259 | 14% | 0.87 | auto-attack glass cannon with sustain (82%) | 8:50 (#1) +0.10, 15:06 (#3) +0.11; best vs the field at 25:20 (+0.18) | no_cc_enemy, no_parasite |
 
 Vim curve, this goal's pool (worth = stats at vim rates + measured passive; / price):
 
 | Item | Price | Stats at vim rates | Passive worth (measured) | Efficiency | Curve |
 |---|---|---|---|---|---|
-| Ambition | 2700 | 2325 | +394 | 1.01 | on |
-| Creation | 2400 | 2040 | +215 | 0.94 | on |
-| Finesse | 3000 | 1800 | +846 | 0.88 | under |
-| Resonance | 3300 | 2850 | +58 | 0.88 | under |
-| Ruin | 3000 | 1800 | +806 | 0.87 | under |
-| Betrayal | 3300 | 1850 | +766 | 0.79 | under |
-| Voracity | 3000 | 1950 | +335 | 0.76 | under |
-| Zeal | 2700 | 1600 | +170 | 0.66 | under |
-| Fate | 3000 | 1900 | -461 | 0.48 | under |
-| Furor | 3000 | 1150 | +271 | 0.47 | under |
-| Insight | 3300 | 1050 | +416 | 0.44 | under |
+| Ambition | 2700 | 2325 | +479 | 1.04 | on |
+| Creation | 2400 | 2040 | +259 | 0.96 | on |
+| Resonance | 3300 | 2850 | +110 | 0.90 | under |
+| Ruin | 3000 | 1800 | +885 | 0.90 | under |
+| Finesse | 3000 | 1800 | +859 | 0.89 | under |
+| Betrayal | 3300 | 1850 | +785 | 0.80 | under |
+| Voracity | 3000 | 1950 | +348 | 0.77 | under |
+| Zeal | 2700 | 1600 | +354 | 0.72 | under |
+| Furor | 3000 | 1150 | +428 | 0.53 | under |
+| Insight | 3300 | 1050 | +440 | 0.45 | under |
+| Fate | 3000 | 1900 | -710 | 0.40 | under |
 | Duress | 2700 | 1050 | +0 | 0.39 | under |
 

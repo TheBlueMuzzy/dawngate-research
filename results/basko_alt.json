@@ -5,95 +5,176 @@
   "Subjugation",
   "Rebirth",
   "Conquest",
-  "Momentum"
+  "Betrayal"
  ],
- "full_score": 0.9168,
+ "full_score": 0.8288,
  "kinds": {
   "MR": {
    "sell": "Conquest",
    "need": "If you need MR (Magic Resist)",
-   "best": "Oppression",
+   "best": "Faith",
    "rows": [
     {
      "item": "Faith",
-     "score": 0.8674,
-     "duel16": 0.1429,
+     "sell": "Conquest",
+     "score": 0.8065,
+     "duel16": -0.0458,
      "hp_left": 2706.0,
      "stats": {
       "Health": 325,
       "Magic Resistance": 50
-     }
+     },
+     "swaps": [
+      {
+       "sell": "Conquest",
+       "score": 0.8065
+      }
+     ]
     },
     {
      "item": "Retribution",
-     "score": 0.8661,
-     "duel16": 0.1414,
+     "sell": "Conquest",
+     "score": 0.7309,
+     "duel16": -0.1818,
      "hp_left": 2632.0,
      "stats": {
       "Health": 250,
       "Magic Resistance": 40,
       "Power": 10
-     }
+     },
+     "swaps": [
+      {
+       "sell": "Conquest",
+       "score": 0.7309
+      }
+     ]
     },
     {
      "item": "Oppression",
-     "score": 0.8833,
-     "duel16": 0.177,
+     "sell": "Conquest",
+     "score": 0.7791,
+     "duel16": -0.0827,
      "hp_left": 2582.0,
      "stats": {
       "Health": 200,
       "Magic Resistance": 35,
       "Power": 25
-     }
+     },
+     "swaps": [
+      {
+       "sell": "Conquest",
+       "score": 0.7791
+      }
+     ]
     }
    ]
   },
   "AR": {
-   "sell": "Momentum",
+   "sell": "Conquest",
    "need": "If you need AR (Armor)",
    "best": "Prosperity",
    "rows": [
     {
      "item": "Glory",
-     "score": 0.9348,
-     "duel16": 0.2034,
+     "sell": "Conquest",
+     "score": 0.8288,
+     "duel16": -0.0237,
      "hp_left": 2782.0,
      "stats": {
       "Health": 400,
       "Armor": 40
-     }
+     },
+     "swaps": [
+      {
+       "sell": "Rebirth",
+       "score": 0.7666
+      },
+      {
+       "sell": "Conquest",
+       "score": 0.8288
+      },
+      {
+       "sell": "Betrayal",
+       "score": 0.7165
+      }
+     ]
     },
     {
      "item": "Vengeance",
-     "score": 0.9951,
-     "duel16": 0.3225,
+     "sell": "Conquest",
+     "score": 0.8793,
+     "duel16": 0.0611,
      "hp_left": 2782.0,
      "stats": {
       "Health": 400,
       "Armor": 30,
       "Power": 20
-     }
+     },
+     "swaps": [
+      {
+       "sell": "Rebirth",
+       "score": 0.8396
+      },
+      {
+       "sell": "Conquest",
+       "score": 0.8793
+      },
+      {
+       "sell": "Betrayal",
+       "score": 0.8409
+      }
+     ]
     },
     {
      "item": "Prosperity",
-     "score": 1.0256,
-     "duel16": 0.3446,
+     "sell": "Conquest",
+     "score": 0.909,
+     "duel16": 0.0909,
      "hp_left": 3082.0,
      "stats": {
       "Health": 450,
       "Armor": 20,
       "Magic Resistance": 15
-     }
+     },
+     "swaps": [
+      {
+       "sell": "Rebirth",
+       "score": 0.8719
+      },
+      {
+       "sell": "Conquest",
+       "score": 0.909
+      },
+      {
+       "sell": "Betrayal",
+       "score": 0.8382
+      }
+     ]
     },
     {
      "item": "Devotion",
-     "score": 0.8611,
-     "duel16": 0.0974,
+     "sell": "Conquest",
+     "score": 0.6675,
+     "duel16": -0.3146,
      "hp_left": 2682.0,
      "stats": {
       "Health": 300,
       "Armor": 15
-     }
+     },
+     "swaps": [
+      {
+       "sell": "Rebirth",
+       "score": 0.6411
+      },
+      {
+       "sell": "Conquest",
+       "score": 0.6675
+      },
+      {
+       "sell": "Betrayal",
+       "score": 0.5587
+      }
+     ]
     }
    ]
   }

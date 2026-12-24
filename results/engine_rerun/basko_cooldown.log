@@ -1,0 +1,37 @@
+=== Basko cooldown bruiser: warden page, order QEWQQ, pool 21 items
+
+=== 1. first back (only parts of pool items)
+    best      Will > Command               score +0.042 (loop +0.031, duel8 +0.052) Farm 68.0, Health 1088 at 10:00
+    suggested Pride                        score +0.019 (loop +0.033, duel8 +0.006) Farm 68.0, Health 1388 at 10:00
+    top5 [(['Will', 'Command'], 0.0415), (['Time', 'Abolition'], 0.0342), (['Abolition'], 0.0342), (['Hunger', 'Command'], 0.0258), (['Life', 'Command'], 0.0219)]
+
+=== 2. core
+    first_ best  Betrayal                                                       score +0.390 (phase 0.622, duel +0.158)
+    first_ sugg  Glory                                                          score +0.329 (phase 0.651, duel +0.007)
+    pair best    Betrayal > Justice                                             score +0.628 (phase 1.155, duel +0.100)
+    pair sugg    Glory > Rebirth                                                score +0.435 (phase 0.854, duel +0.017)
+    triple best  Betrayal > Justice > Rebirth                                   score +0.741 (phase 1.333, duel +0.149)
+    triple sugg  Glory > Rebirth > Subjugation                                  score +0.478 (phase 0.932, duel +0.025)
+    pair top5 [(['Betrayal', 'Justice'], 0.6278), (['Justice', 'Ambition'], 0.6057), (['Finesse', 'Justice'], 0.5943), (['Finesse', 'Conquest'], 0.5733), (['Justice', 'Ruin'], 0.5713)]
+
+=== 3. full
+    cooldown     Betrayal > Justice > Rebirth > Finesse > Ambition > Subjugation score +0.906 (phase 1.597, duel +0.216)
+    game         Glory > Rebirth > Subjugation > Adamance > Betrayal > Faith    score +0.807 (phase 1.601, duel +0.014)
+    sim today    Decay > Vengeance > Prosperity > Creation > Rebirth > Strife   score +0.992 (phase 1.885, duel +0.099)
+    each item adds {'Betrayal': 0.3497, 'Justice': 0.3339, 'Rebirth': 0.2983, 'Finesse': 0.3612, 'Ambition': 0.2981, 'Subjugation': 0.2558}
+
+=== 4. rhythm at level 16 (level-16 duel)
+    cooldown   {'haste': 155, 'cooldowns_16': {'Q': 1.55, 'W': 6.74, 'E': 5.18}, 'duel_s': 5.2, 'q_casts': 4, 'q_empowered': 2, 'empowered_q_per_10s': 3.86, 'abilities_per_10s': 15.46}
+    game       {'haste': 80, 'cooldowns_16': {'Q': 2.03, 'W': 8.78, 'E': 6.76}, 'duel_s': 9.4, 'q_casts': 5, 'q_empowered': 3, 'empowered_q_per_10s': 3.19, 'abilities_per_10s': 11.7}
+    sim today  {'haste': 65, 'cooldowns_16': {'Q': 2.16, 'W': 9.35, 'E': 7.19}, 'duel_s': 7.4, 'q_casts': 4, 'q_empowered': 3, 'empowered_q_per_10s': 4.07, 'abilities_per_10s': 10.85}
+
+=== 5. which ability to max after level 5 (cooldown build)
+    WQE +0.841  core +0.766  full +0.916
+    WEQ +0.837  core +0.766  full +0.908
+    QWE +0.832  core +0.747  full +0.916
+    QEW +0.824  core +0.741  full +0.906
+    EQW +0.819  core +0.731  full +0.906
+    EWQ +0.817  core +0.731  full +0.902
+    rhythm with WQE: {'haste': 155, 'cooldowns_16': {'Q': 1.55, 'W': 5.18, 'E': 5.18}, 'duel_s': 5.2, 'q_casts': 4, 'q_empowered': 2, 'empowered_q_per_10s': 3.86, 'abilities_per_10s': 15.46}
+
+runtime 233 s

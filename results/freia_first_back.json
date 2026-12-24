@@ -1,0 +1,148 @@
+{
+ "note": "Freia's first back under the guide's rule (Muzzy 2026-12-21: \"don't make me\nbuy things that don't build into the core or final build\"), for her full build\nafter the 2026-12-24 guide update (slots 5-6 Betrayal / Resonance, Muzzy's yes).\n\nHer old first back Hunger + Clarity came from freia.json; Clarity only built\ninto Zeal, which left the build, so it no longer passes the guide's guard\n(tools/guide_data.py). Same search as tools/first_back_in_build.py\n(item_builds.first_back, same judges) with allowed = every item her core +\nfull items are built from. Setup = tools/freia_defence.py's (her guide page,\nroute, order, max order).\n\n    python tools/freia_first_back.py   -> results/freia_first_back.json",
+ "full": [
+  "Voracity",
+  "Ambition",
+  "Creation",
+  "Justice",
+  "Betrayal",
+  "Resonance"
+ ],
+ "allowed": [
+  "Balance",
+  "Command",
+  "Consumption",
+  "Desire",
+  "Energy",
+  "Growth",
+  "Hunger",
+  "Life",
+  "Power",
+  "Time",
+  "Will"
+ ],
+ "old": [
+  "Hunger",
+  "Clarity"
+ ],
+ "vim_at_first_back": 1695,
+ "best": {
+  "buys": [
+   "Hunger",
+   "Consumption"
+  ],
+  "inventory": [
+   "Resilience",
+   "Consumption"
+  ],
+  "cost": 1500,
+  "farm_by_10": 70.0,
+  "level_by_10": 8.0,
+  "xp_by_10": 4479,
+  "vim_by_10": 3953,
+  "health_10": 1100,
+  "loop_part": 0.149,
+  "duel8": 0.266,
+  "score": 0.2075
+ },
+ "top5_any": [
+  {
+   "buys": [
+    "Hunger",
+    "Consumption"
+   ],
+   "inventory": [
+    "Resilience",
+    "Consumption"
+   ],
+   "cost": 1500,
+   "farm_by_10": 70.0,
+   "level_by_10": 8.0,
+   "xp_by_10": 4479,
+   "vim_by_10": 3953,
+   "health_10": 1100,
+   "loop_part": 0.149,
+   "duel8": 0.266,
+   "score": 0.2075
+  },
+  {
+   "buys": [
+    "Consumption"
+   ],
+   "inventory": [
+    "Resilience",
+    "Consumption"
+   ],
+   "cost": 1500,
+   "farm_by_10": 70.0,
+   "level_by_10": 8.0,
+   "xp_by_10": 4479,
+   "vim_by_10": 3953,
+   "health_10": 1100,
+   "loop_part": 0.149,
+   "duel8": 0.266,
+   "score": 0.2075
+  },
+  {
+   "buys": [
+    "Will",
+    "Desire"
+   ],
+   "inventory": [
+    "Resilience",
+    "Will",
+    "Desire"
+   ],
+   "cost": 1540,
+   "farm_by_10": 70.0,
+   "level_by_10": 8.0,
+   "xp_by_10": 4480,
+   "vim_by_10": 3953,
+   "health_10": 1100,
+   "loop_part": 0.1491,
+   "duel8": 0.2075,
+   "score": 0.1783
+  },
+  {
+   "buys": [
+    "Hunger",
+    "Command"
+   ],
+   "inventory": [
+    "Resilience",
+    "Hunger",
+    "Command"
+   ],
+   "cost": 1660,
+   "farm_by_10": 70.0,
+   "level_by_10": 8.0,
+   "xp_by_10": 4479,
+   "vim_by_10": 3953,
+   "health_10": 1080,
+   "loop_part": 0.1431,
+   "duel8": 0.1935,
+   "score": 0.1683
+  },
+  {
+   "buys": [
+    "Life",
+    "Command"
+   ],
+   "inventory": [
+    "Resilience",
+    "Life",
+    "Command"
+   ],
+   "cost": 1580,
+   "farm_by_10": 70.0,
+   "level_by_10": 8.0,
+   "xp_by_10": 4479,
+   "vim_by_10": 3953,
+   "health_10": 1095,
+   "loop_part": 0.1199,
+   "duel8": 0.1953,
+   "score": 0.1576
+  }
+ ],
+ "old_row_if_top5": null
+}

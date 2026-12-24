@@ -1,0 +1,38 @@
+yardstick (last card's pick) ['Decay', 'Glory', 'Prosperity', 'Strife', 'Justice', 'Faith']: best order ['Strife', 'Glory', 'Justice', 'Prosperity', 'Decay', 'Faith'] +1.563
+== Armor Bruiser (required ['Adamance', 'Defiance'])
+  add Subjugation   -0.100
+  add Decay         +0.483
+  add Justice       +1.381
+  add Ambition      +1.614
+  swap -> ['Adamance', 'Defiance', 'Passion', 'Decay', 'Justice', 'Ambition'] +1.616 (was +1.614)
+  PICK ['Passion', 'Decay', 'Ambition', 'Adamance', 'Defiance', 'Justice'] score +1.646  core +1.675 (duel11 +0.633)  full +1.616 (duel16 +0.154)
+    also ['Decay', 'Justice', 'Ambition', 'Adamance', 'Defiance', 'Passion'] +1.643
+    also ['Adamance', 'Decay', 'Ambition', 'Defiance', 'Passion', 'Justice'] +1.607
+    also ['Adamance', 'Decay', 'Justice', 'Defiance', 'Passion', 'Ambition'] +1.580
+  vs mostly-physical enemy duel16 +0.120 / mostly-magic +0.149
+  first back ['Hunger', 'Might'] (+0.155); allowed ['Desire', 'Hunger', 'Might', 'Power']
+== Scaling (required ['Prosperity', 'Strife'])
+  add Rebirth       -0.007
+  add Judgement     +0.562
+  add Glory         +1.448
+  add Faith         +1.655
+  swap -> ['Prosperity', 'Strife', 'Rebirth', 'Justice', 'Glory', 'Faith'] +1.661 (was +1.655)
+  PICK ['Strife', 'Justice', 'Glory', 'Prosperity', 'Rebirth', 'Faith'] score +1.597  core +1.560 (duel11 +0.551)  full +1.635 (duel16 +0.172)
+    also ['Strife', 'Rebirth', 'Justice', 'Prosperity', 'Glory', 'Faith'] +1.473
+    also ['Strife', 'Justice', 'Faith', 'Prosperity', 'Rebirth', 'Glory'] +1.321
+    also ['Strife', 'Glory', 'Faith', 'Prosperity', 'Rebirth', 'Justice'] +1.306
+  vs mostly-physical enemy duel16 -0.220 / mostly-magic +0.266
+  first back ['Life', 'Might'] (+0.135); allowed ['Command', 'Life', 'Might', 'Power', 'Pride']
+== Burst (required ['Potency'])
+  add Strife        -0.730
+  add Judgement     +0.690
+  add Destruction   +1.200
+  add Justice       +1.425
+  add Conquest      +1.553
+  swap -> ['Potency', 'Strife', 'Judgement', 'Preservation', 'Justice', 'Conquest'] +1.571 (was +1.553)
+  PICK ['Strife', 'Justice', 'Conquest', 'Potency', 'Judgement', 'Preservation'] score +1.589  core +1.602 (duel11 +0.469)  full +1.575 (duel16 -0.132)
+    also ['Strife', 'Judgement', 'Conquest', 'Potency', 'Preservation', 'Justice'] +1.583
+    also ['Strife', 'Judgement', 'Justice', 'Potency', 'Preservation', 'Conquest'] +1.579
+    also ['Strife', 'Preservation', 'Conquest', 'Potency', 'Judgement', 'Justice'] +1.575
+  vs mostly-physical enemy duel16 -0.436 / mostly-magic -0.069
+  first back ['Time', 'Might'] (+0.119); allowed ['Abolition', 'Command', 'Might', 'Power', 'Time']

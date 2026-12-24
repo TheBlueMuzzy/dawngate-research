@@ -10,10 +10,12 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import search2 as s2  # noqa: E402
 from knobs import KNOBS  # noqa: E402
 
+# = tools/guide_data.py _tabs (2026-12-24 guide update, Muzzy's yes: Armor first back Hunger + Might,
+# Burst first back Aggression and Divinity 4th; results/ENGINE_RERUN.md)
 TABS = {
-    "petrus_armor": (["Decay", "Vengeance", "Ambition", "Subjugation", "Adamance", "Defiance"], ["Might"]),
+    "petrus_armor": (["Decay", "Vengeance", "Ambition", "Subjugation", "Adamance", "Defiance"], ["Hunger", "Might"]),
     "petrus_scaling": (["Strife", "Subjugation", "Judgement", "Decay", "Faith", "Rampancy"], ["Might", "Life"]),
-    "petrus_burst": (["Destruction", "Judgement", "Rage", "Potency", "Conquest", "Divinity"], ["Power", "Time"]),
+    "petrus_burst": (["Destruction", "Judgement", "Rage", "Divinity", "Potency", "Conquest"], ["Power", "Aggression"]),
 }
 
 

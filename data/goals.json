@@ -118,6 +118,73 @@
         "Pool = tools/freia_pipeline.py POOL (every item gives two of: Haste, on-hit, Lifedrain/healing).",
         "Judge = duel sustain + Health left after a clear."
       ]
+    },
+    "basko_basic": {
+      "name": "Basic build", "shaper": "basko", "live": {"shaper": "basko", "suggested": true},
+      "required": [], "forbidden": [], "first": [], "pool": "item_pools",
+      "judge": {"duel": 1.0, "gank": 1.0, "reach": 0.25},
+      "judge_why": {
+        "duel": "the straight fight a jungler takes after his first back: win it and live (the long basic-attack fight where on-hit items earn)",
+        "gank": "his job as the Hunter: getting there unseen, catching, trading and escaping alive (move speed counts in the walk, chase and escape)",
+        "reach": "arriving at fights that are not ganks; a quarter because the gank already counts move speed"
+      },
+      "notes": ["Step (g) 2026-12-23, Muzzy: 'let's focus on getting the basic build for all 6'. Pool = data/item_pools.json (kit + Hunter role rules). No clear judge: Muzzy, 'clear speed only matters in the first 2 clears' (the first back is not part of this search). Compared with the game's suggested build (data/suggested_builds.json) under this judge."]
+    },
+    "petrus_basic": {
+      "name": "Basic build", "shaper": "petrus", "live": {"shaper": "petrus", "suggested": true},
+      "required": [], "forbidden": [], "first": [], "pool": "item_pools",
+      "judge": {"duel": 1.0, "gank": 1.0, "reach": 0.25},
+      "knobs": {"weave_modes": ["off", "aftermath", "always"]},
+      "judge_why": {
+        "duel": "the straight fight a jungler takes after his first back: win it and live",
+        "gank": "his job as the Hunter: getting there unseen, catching, trading and escaping alive (move speed counts in the walk, chase and escape)",
+        "reach": "arriving at fights that are not ganks; a quarter because the gank already counts move speed"
+      },
+      "notes": ["Step (g): none of the three Petrus goals is a plain basic build (each has Muzzy's required items: Armor = Adamance + Defiance, Scaling = Strife -> Subjugation first, Burst = Potency + Judgement), so Petrus gets his own. Weaving on, as for his other goals."]
+    },
+    "salous_basic": {
+      "name": "Basic build", "shaper": "salous", "live": {"shaper": "salous", "suggested": true},
+      "required": [], "forbidden": [], "first": [], "pool": "item_pools",
+      "judge": {"duel": 1.0, "gank": 1.0, "reach": 0.25},
+      "judge_why": {
+        "duel": "the straight fight a jungler takes after his first back: win it and live (the long basic-attack fight where on-hit items earn)",
+        "gank": "his job as the Hunter: getting there unseen, catching, trading and escaping alive (move speed counts in the walk, chase and escape)",
+        "reach": "arriving at fights that are not ganks; a quarter because the gank already counts move speed"
+      },
+      "notes": ["Step (g): as basko_basic."]
+    },
+    "freia_basic": {
+      "name": "Basic build", "shaper": "freia", "live": {"shaper": "freia", "suggested": true},
+      "required": [], "forbidden": [], "first": [], "pool": "item_pools",
+      "judge": {"duel": 1.0, "gank": 1.0, "reach": 0.25},
+      "judge_why": {
+        "duel": "the straight fight a jungler takes after his first back: win it and live (the long basic-attack fight where on-hit items earn)",
+        "gank": "his job as the Hunter: getting there unseen, catching, trading and escaping alive (move speed counts in the walk, chase and escape)",
+        "reach": "arriving at fights that are not ganks; a quarter because the gank already counts move speed"
+      },
+      "notes": ["Step (g): as basko_basic. The on-hit goal (freia_onhit) stays as it was: it is a playstyle goal."]
+    },
+    "desecrator_basic": {
+      "name": "Basic build", "shaper": "desecrator", "live": {"shaper": "desecrator", "suggested": true},
+      "required": [], "forbidden": [], "first": [], "pool": "item_pools",
+      "judge": {"duel": 1.0, "gank": 1.0, "reach": 0.25},
+      "judge_why": {
+        "duel": "the straight fight a jungler takes after his first back: win it and live",
+        "gank": "his job as the Hunter: getting there unseen, catching, trading and escaping alive (move speed counts in the walk, chase and escape)",
+        "reach": "arriving at fights that are not ganks; a quarter because the gank already counts move speed"
+      },
+      "notes": ["Step (g): as basko_basic."]
+    },
+    "viridian_basic": {
+      "name": "Basic build", "shaper": "viridian", "live": {"shaper": "viridian", "suggested": true},
+      "required": [], "forbidden": [], "first": [], "pool": "item_pools",
+      "judge": {"duel": 1.0, "gank": 1.0, "reach": 0.25},
+      "judge_why": {
+        "duel": "the straight fight a jungler takes after his first back: win it and live (the long basic-attack fight where on-hit items earn)",
+        "gank": "his job as the Hunter: getting there unseen, catching, trading and escaping alive (move speed counts in the walk, chase and escape)",
+        "reach": "arriving at fights that are not ganks; a quarter because the gank already counts move speed"
+      },
+      "notes": ["Step (g): as basko_basic."]
     }
   }
 }

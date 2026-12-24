@@ -1,0 +1,781 @@
+{
+ "note": "Petrus without Glory (Muzzy, 2026-12-21, after two watched practice matches):\n\"i still don't like Glory here ... it feels like it doesnt' fit the build somehow\"\nand, asked why: 1.b \"I'm not near enemies long enough for it to matter\".\nHis match-1 build (felt strong): Strife > Glory > Justice > Decay > Rampancy > Faith\n(Faith vs magic teams, Stability vs stun teams). Glory's slot (2nd) gets every\nsensible tank / mobility / damage-now item instead; each build is scored with the\nround-3 judges (gank + duel after the first back; score = mean of core = first 3\nitems and full = all 6), i.e. his early-to-mid window. Enemy damage stays the sim's\ndefault mix. Plus the best slot for each replacement (not only Glory's).\n\n    python tools/petrus_no_glory.py -> results/petrus_no_glory.json + .log",
+ "base": [
+  "Strife",
+  "Glory",
+  "Justice",
+  "Decay",
+  "Rampancy",
+  "Faith"
+ ],
+ "swaps": [
+  {
+   "order": [
+    "Strife",
+    "Glory",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.5588,
+   "full": 1.5722,
+   "duel16": 0.0303,
+   "score": 1.5655,
+   "swap": "Glory (his match-1 build)"
+  },
+  {
+   "order": [
+    "Strife",
+    "Glory",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Stability"
+   ],
+   "core": 1.5588,
+   "full": 1.4787,
+   "duel16": -0.0925,
+   "score": 1.5187,
+   "swap": "Glory, Stability last"
+  },
+  {
+   "order": [
+    "Strife",
+    "Judgement",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.5827,
+   "full": 1.6358,
+   "duel16": 0.1674,
+   "score": 1.6092,
+   "swap": "Judgement"
+  },
+  {
+   "order": [
+    "Strife",
+    "Destruction",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.5349,
+   "full": 1.639,
+   "duel16": 0.1101,
+   "score": 1.5869,
+   "swap": "Destruction"
+  },
+  {
+   "order": [
+    "Strife",
+    "Conquest",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.6011,
+   "full": 1.5623,
+   "duel16": -0.1183,
+   "score": 1.5817,
+   "swap": "Conquest"
+  },
+  {
+   "order": [
+    "Strife",
+    "Potency",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.5719,
+   "full": 1.589,
+   "duel16": 0.0018,
+   "score": 1.5804,
+   "swap": "Potency"
+  },
+  {
+   "order": [
+    "Strife",
+    "Adamance",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.5221,
+   "full": 1.5289,
+   "duel16": -0.0607,
+   "score": 1.5255,
+   "swap": "Adamance"
+  },
+  {
+   "order": [
+    "Strife",
+    "Vengeance",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.5348,
+   "full": 1.4851,
+   "duel16": -0.09,
+   "score": 1.5099,
+   "swap": "Vengeance"
+  },
+  {
+   "order": [
+    "Strife",
+    "Rage",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.456,
+   "full": 1.5624,
+   "duel16": 0.0449,
+   "score": 1.5092,
+   "swap": "Rage"
+  },
+  {
+   "order": [
+    "Strife",
+    "Valor",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.5147,
+   "full": 1.4774,
+   "duel16": -0.0726,
+   "score": 1.496,
+   "swap": "Valor"
+  },
+  {
+   "order": [
+    "Strife",
+    "Rebirth",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.2817,
+   "full": 1.6338,
+   "duel16": 0.1187,
+   "score": 1.4577,
+   "swap": "Rebirth"
+  },
+  {
+   "order": [
+    "Strife",
+    "Influence",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.2723,
+   "full": 1.5669,
+   "duel16": -0.0882,
+   "score": 1.4196,
+   "swap": "Influence"
+  },
+  {
+   "order": [
+    "Strife",
+    "Zeal",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.3099,
+   "full": 1.5215,
+   "duel16": -0.1112,
+   "score": 1.4157,
+   "swap": "Zeal"
+  },
+  {
+   "order": [
+    "Strife",
+    "Subjugation",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.0621,
+   "full": 1.6416,
+   "duel16": 0.1495,
+   "score": 1.3518,
+   "swap": "Subjugation"
+  },
+  {
+   "order": [
+    "Strife",
+    "Equilibrium",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.0527,
+   "full": 1.6382,
+   "duel16": 0.1194,
+   "score": 1.3455,
+   "swap": "Equilibrium"
+  },
+  {
+   "order": [
+    "Strife",
+    "Grace",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 1.2107,
+   "full": 1.4728,
+   "duel16": -0.1858,
+   "score": 1.3418,
+   "swap": "Grace"
+  },
+  {
+   "order": [
+    "Strife",
+    "Ambition",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 0.9964,
+   "full": 1.6019,
+   "duel16": 0.0485,
+   "score": 1.2992,
+   "swap": "Ambition"
+  },
+  {
+   "order": [
+    "Strife",
+    "Empathy",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 0.8843,
+   "full": 1.5773,
+   "duel16": 0.0748,
+   "score": 1.2308,
+   "swap": "Empathy"
+  },
+  {
+   "order": [
+    "Strife",
+    "Hope",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 0.8394,
+   "full": 1.5968,
+   "duel16": 0.1275,
+   "score": 1.2181,
+   "swap": "Hope"
+  },
+  {
+   "order": [
+    "Strife",
+    "Stability",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 0.8655,
+   "full": 1.5367,
+   "duel16": -0.0156,
+   "score": 1.2011,
+   "swap": "Stability"
+  },
+  {
+   "order": [
+    "Strife",
+    "Oppression",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 0.9291,
+   "full": 1.4337,
+   "duel16": -0.1657,
+   "score": 1.1814,
+   "swap": "Oppression"
+  },
+  {
+   "order": [
+    "Strife",
+    "Momentum",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 0.8758,
+   "full": 1.4848,
+   "duel16": -0.1268,
+   "score": 1.1803,
+   "swap": "Momentum"
+  },
+  {
+   "order": [
+    "Strife",
+    "Devotion",
+    "Justice",
+    "Decay",
+    "Rampancy",
+    "Faith"
+   ],
+   "core": 0.7566,
+   "full": 1.4214,
+   "duel16": -0.2027,
+   "score": 1.089,
+   "swap": "Devotion"
+  }
+ ],
+ "detail": {
+  "Glory (his match-1 build)": {
+   "stats25": {
+    "max_hp": 4109,
+    "armor": 116,
+    "mr": 98,
+    "power": 201,
+    "haste": 20
+   },
+   "duel": {
+    "ttk": 5.95,
+    "dps": 421,
+    "glory_dps": 48,
+    "glory_share": 0.113
+   }
+  },
+  "Judgement": {
+   "stats25": {
+    "max_hp": 3959,
+    "armor": 76,
+    "mr": 98,
+    "power": 239,
+    "haste": 20
+   },
+   "duel": {
+    "ttk": 5.01,
+    "dps": 505,
+    "glory_dps": 0,
+    "glory_share": 0.0
+   }
+  },
+  "Destruction": {
+   "stats25": {
+    "max_hp": 3709,
+    "armor": 76,
+    "mr": 98,
+    "power": 255,
+    "haste": 20
+   },
+   "duel": {
+    "ttk": 5.01,
+    "dps": 512,
+    "glory_dps": 0,
+    "glory_share": 0.0
+   }
+  },
+  "Conquest": {
+   "stats25": {
+    "max_hp": 3709,
+    "armor": 76,
+    "mr": 98,
+    "power": 225,
+    "haste": 45
+   },
+   "duel": {
+    "ttk": 5.88,
+    "dps": 431,
+    "glory_dps": 0,
+    "glory_share": 0.0
+   }
+  },
+  "Potency": {
+   "stats25": {
+    "max_hp": 3709,
+    "armor": 76,
+    "mr": 98,
+    "power": 205,
+    "haste": 50
+   },
+   "duel": {
+    "ttk": 5.58,
+    "dps": 455,
+    "glory_dps": 0,
+    "glory_share": 0.0
+   }
+  }
+ },
+ "slots": {
+  "Judgement": [
+   {
+    "order": [
+     "Judgement",
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 1.5732,
+    "full": 1.6118,
+    "duel16": 0.1209,
+    "score": 1.5925
+   },
+   {
+    "order": [
+     "Strife",
+     "Judgement",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 1.5827,
+    "full": 1.6358,
+    "duel16": 0.1674,
+    "score": 1.6092
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Judgement",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 1.5827,
+    "full": 1.6358,
+    "duel16": 0.1674,
+    "score": 1.6092
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Judgement",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 0.9432,
+    "full": 1.6358,
+    "duel16": 0.1674,
+    "score": 1.2895
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Judgement",
+     "Faith"
+    ],
+    "core": 0.9432,
+    "full": 1.6358,
+    "duel16": 0.1674,
+    "score": 1.2895
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith",
+     "Judgement"
+    ],
+    "core": 0.9432,
+    "full": 1.6358,
+    "duel16": 0.1674,
+    "score": 1.2895
+   }
+  ],
+  "Destruction": [
+   {
+    "order": [
+     "Destruction",
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 1.5213,
+    "full": 1.6032,
+    "duel16": 0.0395,
+    "score": 1.5623
+   },
+   {
+    "order": [
+     "Strife",
+     "Destruction",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 1.5349,
+    "full": 1.639,
+    "duel16": 0.1101,
+    "score": 1.5869
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Destruction",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 1.5349,
+    "full": 1.639,
+    "duel16": 0.1101,
+    "score": 1.5869
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Destruction",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 0.9432,
+    "full": 1.639,
+    "duel16": 0.1101,
+    "score": 1.2911
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Destruction",
+     "Faith"
+    ],
+    "core": 0.9432,
+    "full": 1.639,
+    "duel16": 0.1101,
+    "score": 1.2911
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith",
+     "Destruction"
+    ],
+    "core": 0.9432,
+    "full": 1.639,
+    "duel16": 0.1101,
+    "score": 1.2911
+   }
+  ],
+  "Conquest": [
+   {
+    "order": [
+     "Conquest",
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 1.5891,
+    "full": 1.5475,
+    "duel16": -0.146,
+    "score": 1.5683
+   },
+   {
+    "order": [
+     "Strife",
+     "Conquest",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 1.6011,
+    "full": 1.5623,
+    "duel16": -0.1183,
+    "score": 1.5817
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Conquest",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 1.6011,
+    "full": 1.5623,
+    "duel16": -0.1183,
+    "score": 1.5817
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Conquest",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 0.9432,
+    "full": 1.5623,
+    "duel16": -0.1183,
+    "score": 1.2528
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Conquest",
+     "Faith"
+    ],
+    "core": 0.9432,
+    "full": 1.5623,
+    "duel16": -0.1183,
+    "score": 1.2528
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith",
+     "Conquest"
+    ],
+    "core": 0.9432,
+    "full": 1.5623,
+    "duel16": -0.1183,
+    "score": 1.2528
+   }
+  ],
+  "Potency": [
+   {
+    "order": [
+     "Potency",
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 0.8829,
+    "full": 1.5783,
+    "duel16": -0.0178,
+    "score": 1.2306
+   },
+   {
+    "order": [
+     "Strife",
+     "Potency",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 1.5719,
+    "full": 1.589,
+    "duel16": 0.0018,
+    "score": 1.5804
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Potency",
+     "Decay",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 1.5719,
+    "full": 1.589,
+    "duel16": 0.0018,
+    "score": 1.5804
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Potency",
+     "Rampancy",
+     "Faith"
+    ],
+    "core": 0.9432,
+    "full": 1.589,
+    "duel16": 0.0018,
+    "score": 1.2661
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Potency",
+     "Faith"
+    ],
+    "core": 0.9432,
+    "full": 1.589,
+    "duel16": 0.0018,
+    "score": 1.2661
+   },
+   {
+    "order": [
+     "Strife",
+     "Justice",
+     "Decay",
+     "Rampancy",
+     "Faith",
+     "Potency"
+    ],
+    "core": 0.9432,
+    "full": 1.589,
+    "duel16": 0.0018,
+    "score": 1.2661
+   }
+  ]
+ }
+}

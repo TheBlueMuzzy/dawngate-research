@@ -1,0 +1,1344 @@
+{
+ "note": "g review (2026-12-23): the fights' check of the item pools. Every item a pool rule dropped (but the 4 ally-only / ranged ones) swapped into every slot of the basic build (results/basic_builds.json, engine Haste), judged at the centre; the best 4 per shaper then play the 81-state grid. A swap that beat the basic build by more than the tie would mean a rule hides a better build. Script: .scratch/dawngate-g-fix/pool_swaps.py (the reviewer's, re-run).",
+ "tie": 0.04,
+ "shapers": {
+  "basko": {
+   "dropped_tested": [
+    "Oppression",
+    "Duress",
+    "Chaos",
+    "Resonance"
+   ],
+   "n_swaps": 24,
+   "best_centre": [
+    {
+     "slot": 5,
+     "old": "Ruin",
+     "new": "Oppression",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Oppression",
+      "Justice"
+     ],
+     "centre_margin": 0.0155,
+     "grid": {
+      "mean_margin": -0.0068,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Ruin",
+     "new": "Resonance",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Resonance",
+      "Justice"
+     ],
+     "centre_margin": 0.0092,
+     "grid": {
+      "mean_margin": -0.0002,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Ruin",
+     "new": "Chaos",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Chaos",
+      "Justice"
+     ],
+     "centre_margin": 0.0004,
+     "grid": {
+      "mean_margin": -0.0116,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Resonance",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Ruin",
+      "Resonance"
+     ],
+     "centre_margin": -0.0002,
+     "grid": {
+      "mean_margin": -0.0073,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Oppression",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Ruin",
+      "Oppression"
+     ],
+     "centre_margin": -0.0026
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Chaos",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Ruin",
+      "Chaos"
+     ],
+     "centre_margin": -0.0058
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Duress",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Ruin",
+      "Duress"
+     ],
+     "centre_margin": -0.0233
+    },
+    {
+     "slot": 4,
+     "old": "Judgement",
+     "new": "Resonance",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Resonance",
+      "Ruin",
+      "Justice"
+     ],
+     "centre_margin": -0.0255
+    }
+   ],
+   "on_grid": [
+    {
+     "slot": 5,
+     "old": "Ruin",
+     "new": "Oppression",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Oppression",
+      "Justice"
+     ],
+     "centre_margin": 0.0155,
+     "grid": {
+      "mean_margin": -0.0068,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Ruin",
+     "new": "Resonance",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Resonance",
+      "Justice"
+     ],
+     "centre_margin": 0.0092,
+     "grid": {
+      "mean_margin": -0.0002,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Ruin",
+     "new": "Chaos",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Chaos",
+      "Justice"
+     ],
+     "centre_margin": 0.0004,
+     "grid": {
+      "mean_margin": -0.0116,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Resonance",
+     "order": [
+      "Conquest",
+      "Strife",
+      "Ambition",
+      "Judgement",
+      "Ruin",
+      "Resonance"
+     ],
+     "centre_margin": -0.0002,
+     "grid": {
+      "mean_margin": -0.0073,
+      "win_share": 0.0
+     }
+    }
+   ],
+   "s": 80,
+   "basic_build": [
+    "Conquest",
+    "Strife",
+    "Ambition",
+    "Judgement",
+    "Ruin",
+    "Justice"
+   ]
+  },
+  "petrus": {
+   "dropped_tested": [
+    "Vengeance",
+    "Oppression",
+    "Ruin",
+    "Finesse",
+    "Furor",
+    "Zeal",
+    "Fate",
+    "Duress",
+    "Chaos",
+    "Resonance",
+    "Voracity"
+   ],
+   "n_swaps": 66,
+   "best_centre": [
+    {
+     "slot": 6,
+     "old": "Faith",
+     "new": "Oppression",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Rage",
+      "Oppression"
+     ],
+     "centre_margin": -0.0192,
+     "grid": {
+      "mean_margin": -0.019,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Faith",
+     "new": "Zeal",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Rage",
+      "Zeal"
+     ],
+     "centre_margin": -0.0318,
+     "grid": {
+      "mean_margin": -0.0399,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Faith",
+     "new": "Vengeance",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Rage",
+      "Vengeance"
+     ],
+     "centre_margin": -0.0422,
+     "grid": {
+      "mean_margin": -0.0294,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Chaos",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Chaos",
+      "Ambition",
+      "Rage",
+      "Faith"
+     ],
+     "centre_margin": -0.044,
+     "grid": {
+      "mean_margin": -0.0289,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Faith",
+     "new": "Voracity",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Rage",
+      "Voracity"
+     ],
+     "centre_margin": -0.0473
+    },
+    {
+     "slot": 6,
+     "old": "Faith",
+     "new": "Chaos",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Rage",
+      "Chaos"
+     ],
+     "centre_margin": -0.0483
+    },
+    {
+     "slot": 4,
+     "old": "Ambition",
+     "new": "Oppression",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Oppression",
+      "Rage",
+      "Faith"
+     ],
+     "centre_margin": -0.0492
+    },
+    {
+     "slot": 5,
+     "old": "Rage",
+     "new": "Vengeance",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Vengeance",
+      "Faith"
+     ],
+     "centre_margin": -0.0492
+    }
+   ],
+   "on_grid": [
+    {
+     "slot": 6,
+     "old": "Faith",
+     "new": "Oppression",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Rage",
+      "Oppression"
+     ],
+     "centre_margin": -0.0192,
+     "grid": {
+      "mean_margin": -0.019,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Faith",
+     "new": "Zeal",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Rage",
+      "Zeal"
+     ],
+     "centre_margin": -0.0318,
+     "grid": {
+      "mean_margin": -0.0399,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Faith",
+     "new": "Vengeance",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Fluidity",
+      "Ambition",
+      "Rage",
+      "Vengeance"
+     ],
+     "centre_margin": -0.0422,
+     "grid": {
+      "mean_margin": -0.0294,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 3,
+     "old": "Fluidity",
+     "new": "Chaos",
+     "order": [
+      "Judgement",
+      "Conquest",
+      "Chaos",
+      "Ambition",
+      "Rage",
+      "Faith"
+     ],
+     "centre_margin": -0.044,
+     "grid": {
+      "mean_margin": -0.0289,
+      "win_share": 0.0
+     }
+    }
+   ],
+   "s": 118,
+   "basic_build": [
+    "Judgement",
+    "Conquest",
+    "Fluidity",
+    "Ambition",
+    "Rage",
+    "Faith"
+   ]
+  },
+  "salous": {
+   "dropped_tested": [
+    "Oppression",
+    "Duress",
+    "Chaos",
+    "Resonance"
+   ],
+   "n_swaps": 24,
+   "best_centre": [
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Oppression",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Conquest",
+      "Ambition",
+      "Rampancy",
+      "Oppression"
+     ],
+     "centre_margin": -0.0043,
+     "grid": {
+      "mean_margin": -0.0063,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Resonance",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Conquest",
+      "Ambition",
+      "Rampancy",
+      "Resonance"
+     ],
+     "centre_margin": -0.0072,
+     "grid": {
+      "mean_margin": -0.0074,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Rampancy",
+     "new": "Resonance",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Conquest",
+      "Ambition",
+      "Resonance",
+      "Justice"
+     ],
+     "centre_margin": -0.0076,
+     "grid": {
+      "mean_margin": -0.0107,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 4,
+     "old": "Ambition",
+     "new": "Resonance",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Conquest",
+      "Resonance",
+      "Rampancy",
+      "Justice"
+     ],
+     "centre_margin": -0.0097,
+     "grid": {
+      "mean_margin": -0.0237,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Chaos",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Conquest",
+      "Ambition",
+      "Rampancy",
+      "Chaos"
+     ],
+     "centre_margin": -0.0098
+    },
+    {
+     "slot": 5,
+     "old": "Rampancy",
+     "new": "Chaos",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Conquest",
+      "Ambition",
+      "Chaos",
+      "Justice"
+     ],
+     "centre_margin": -0.0112
+    },
+    {
+     "slot": 5,
+     "old": "Rampancy",
+     "new": "Oppression",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Conquest",
+      "Ambition",
+      "Oppression",
+      "Justice"
+     ],
+     "centre_margin": -0.0129
+    },
+    {
+     "slot": 3,
+     "old": "Conquest",
+     "new": "Resonance",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Resonance",
+      "Ambition",
+      "Rampancy",
+      "Justice"
+     ],
+     "centre_margin": -0.0205
+    }
+   ],
+   "on_grid": [
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Oppression",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Conquest",
+      "Ambition",
+      "Rampancy",
+      "Oppression"
+     ],
+     "centre_margin": -0.0043,
+     "grid": {
+      "mean_margin": -0.0063,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Justice",
+     "new": "Resonance",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Conquest",
+      "Ambition",
+      "Rampancy",
+      "Resonance"
+     ],
+     "centre_margin": -0.0072,
+     "grid": {
+      "mean_margin": -0.0074,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Rampancy",
+     "new": "Resonance",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Conquest",
+      "Ambition",
+      "Resonance",
+      "Justice"
+     ],
+     "centre_margin": -0.0076,
+     "grid": {
+      "mean_margin": -0.0107,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 4,
+     "old": "Ambition",
+     "new": "Resonance",
+     "order": [
+      "Judgement",
+      "Strife",
+      "Conquest",
+      "Resonance",
+      "Rampancy",
+      "Justice"
+     ],
+     "centre_margin": -0.0097,
+     "grid": {
+      "mean_margin": -0.0237,
+      "win_share": 0.0
+     }
+    }
+   ],
+   "s": 59,
+   "basic_build": [
+    "Judgement",
+    "Strife",
+    "Conquest",
+    "Ambition",
+    "Rampancy",
+    "Justice"
+   ]
+  },
+  "freia": {
+   "dropped_tested": [
+    "Oppression",
+    "Divinity",
+    "Potency",
+    "Passion"
+   ],
+   "n_swaps": 19,
+   "best_centre": [
+    {
+     "slot": 5,
+     "old": "Judgement",
+     "new": "Passion",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Voracity",
+      "Passion",
+      "Valor"
+     ],
+     "centre_margin": 0.0043,
+     "grid": {
+      "mean_margin": -0.0084,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 4,
+     "old": "Voracity",
+     "new": "Passion",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Passion",
+      "Judgement",
+      "Valor"
+     ],
+     "centre_margin": 0.0013,
+     "grid": {
+      "mean_margin": -0.0084,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Valor",
+     "new": "Oppression",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Voracity",
+      "Judgement",
+      "Oppression"
+     ],
+     "centre_margin": -0.0029,
+     "grid": {
+      "mean_margin": -0.0017,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Valor",
+     "new": "Passion",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Voracity",
+      "Judgement",
+      "Passion"
+     ],
+     "centre_margin": -0.0034,
+     "grid": {
+      "mean_margin": -0.0033,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Valor",
+     "new": "Potency",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Voracity",
+      "Judgement",
+      "Potency"
+     ],
+     "centre_margin": -0.0085
+    },
+    {
+     "slot": 5,
+     "old": "Judgement",
+     "new": "Potency",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Voracity",
+      "Potency",
+      "Valor"
+     ],
+     "centre_margin": -0.0099
+    },
+    {
+     "slot": 4,
+     "old": "Voracity",
+     "new": "Potency",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Potency",
+      "Judgement",
+      "Valor"
+     ],
+     "centre_margin": -0.0161
+    },
+    {
+     "slot": 6,
+     "old": "Valor",
+     "new": "Divinity",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Voracity",
+      "Judgement",
+      "Divinity"
+     ],
+     "centre_margin": -0.0162
+    }
+   ],
+   "on_grid": [
+    {
+     "slot": 5,
+     "old": "Judgement",
+     "new": "Passion",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Voracity",
+      "Passion",
+      "Valor"
+     ],
+     "centre_margin": 0.0043,
+     "grid": {
+      "mean_margin": -0.0084,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 4,
+     "old": "Voracity",
+     "new": "Passion",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Passion",
+      "Judgement",
+      "Valor"
+     ],
+     "centre_margin": 0.0013,
+     "grid": {
+      "mean_margin": -0.0084,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Valor",
+     "new": "Oppression",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Voracity",
+      "Judgement",
+      "Oppression"
+     ],
+     "centre_margin": -0.0029,
+     "grid": {
+      "mean_margin": -0.0017,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Valor",
+     "new": "Passion",
+     "order": [
+      "Ambition",
+      "Strife",
+      "Equilibrium",
+      "Voracity",
+      "Judgement",
+      "Passion"
+     ],
+     "centre_margin": -0.0034,
+     "grid": {
+      "mean_margin": -0.0033,
+      "win_share": 0.0
+     }
+    }
+   ],
+   "s": 46,
+   "basic_build": [
+    "Ambition",
+    "Strife",
+    "Equilibrium",
+    "Voracity",
+    "Judgement",
+    "Valor"
+   ]
+  },
+  "desecrator": {
+   "dropped_tested": [
+    "Duress",
+    "Chaos",
+    "Resonance"
+   ],
+   "n_swaps": 18,
+   "best_centre": [
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Chaos",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Chaos"
+     ],
+     "centre_margin": 0.0008,
+     "grid": {
+      "mean_margin": -0.0012,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Resonance",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Resonance"
+     ],
+     "centre_margin": -0.009,
+     "grid": {
+      "mean_margin": -0.0066,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Duress",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Duress"
+     ],
+     "centre_margin": -0.024,
+     "grid": {
+      "mean_margin": -0.0244,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Oppression",
+     "new": "Chaos",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Faith",
+      "Order",
+      "Chaos",
+      "Conquest"
+     ],
+     "centre_margin": -0.034,
+     "grid": {
+      "mean_margin": -0.024,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Oppression",
+     "new": "Resonance",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Faith",
+      "Order",
+      "Resonance",
+      "Conquest"
+     ],
+     "centre_margin": -0.0478
+    },
+    {
+     "slot": 3,
+     "old": "Faith",
+     "new": "Chaos",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Chaos",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ],
+     "centre_margin": -0.0551
+    },
+    {
+     "slot": 4,
+     "old": "Order",
+     "new": "Chaos",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Faith",
+      "Chaos",
+      "Oppression",
+      "Conquest"
+     ],
+     "centre_margin": -0.0595
+    },
+    {
+     "slot": 3,
+     "old": "Faith",
+     "new": "Resonance",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Resonance",
+      "Order",
+      "Oppression",
+      "Conquest"
+     ],
+     "centre_margin": -0.0677
+    }
+   ],
+   "on_grid": [
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Chaos",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Chaos"
+     ],
+     "centre_margin": 0.0008,
+     "grid": {
+      "mean_margin": -0.0012,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Resonance",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Resonance"
+     ],
+     "centre_margin": -0.009,
+     "grid": {
+      "mean_margin": -0.0066,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Conquest",
+     "new": "Duress",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Faith",
+      "Order",
+      "Oppression",
+      "Duress"
+     ],
+     "centre_margin": -0.024,
+     "grid": {
+      "mean_margin": -0.0244,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Oppression",
+     "new": "Chaos",
+     "order": [
+      "Destruction",
+      "Decay",
+      "Faith",
+      "Order",
+      "Chaos",
+      "Conquest"
+     ],
+     "centre_margin": -0.034,
+     "grid": {
+      "mean_margin": -0.024,
+      "win_share": 0.0
+     }
+    }
+   ],
+   "s": 71,
+   "basic_build": [
+    "Destruction",
+    "Decay",
+    "Faith",
+    "Order",
+    "Oppression",
+    "Conquest"
+   ]
+  },
+  "viridian": {
+   "dropped_tested": [
+    "Oppression",
+    "Duress",
+    "Chaos",
+    "Resonance"
+   ],
+   "n_swaps": 19,
+   "best_centre": [
+    {
+     "slot": 5,
+     "old": "Betrayal",
+     "new": "Oppression",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Subjugation",
+      "Oppression",
+      "Equilibrium"
+     ],
+     "centre_margin": -0.0073,
+     "grid": {
+      "mean_margin": -0.0105,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Equilibrium",
+     "new": "Resonance",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Subjugation",
+      "Betrayal",
+      "Resonance"
+     ],
+     "centre_margin": -0.0192,
+     "grid": {
+      "mean_margin": -0.0232,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Equilibrium",
+     "new": "Chaos",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Subjugation",
+      "Betrayal",
+      "Chaos"
+     ],
+     "centre_margin": -0.022,
+     "grid": {
+      "mean_margin": -0.0276,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Betrayal",
+     "new": "Resonance",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Subjugation",
+      "Resonance",
+      "Equilibrium"
+     ],
+     "centre_margin": -0.0225,
+     "grid": {
+      "mean_margin": -0.0273,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Betrayal",
+     "new": "Chaos",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Subjugation",
+      "Chaos",
+      "Equilibrium"
+     ],
+     "centre_margin": -0.0251
+    },
+    {
+     "slot": 6,
+     "old": "Equilibrium",
+     "new": "Duress",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Subjugation",
+      "Betrayal",
+      "Duress"
+     ],
+     "centre_margin": -0.0476
+    },
+    {
+     "slot": 4,
+     "old": "Subjugation",
+     "new": "Chaos",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Chaos",
+      "Betrayal",
+      "Equilibrium"
+     ],
+     "centre_margin": -0.0552
+    },
+    {
+     "slot": 4,
+     "old": "Subjugation",
+     "new": "Resonance",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Resonance",
+      "Betrayal",
+      "Equilibrium"
+     ],
+     "centre_margin": -0.0587
+    }
+   ],
+   "on_grid": [
+    {
+     "slot": 5,
+     "old": "Betrayal",
+     "new": "Oppression",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Subjugation",
+      "Oppression",
+      "Equilibrium"
+     ],
+     "centre_margin": -0.0073,
+     "grid": {
+      "mean_margin": -0.0105,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Equilibrium",
+     "new": "Resonance",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Subjugation",
+      "Betrayal",
+      "Resonance"
+     ],
+     "centre_margin": -0.0192,
+     "grid": {
+      "mean_margin": -0.0232,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 6,
+     "old": "Equilibrium",
+     "new": "Chaos",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Subjugation",
+      "Betrayal",
+      "Chaos"
+     ],
+     "centre_margin": -0.022,
+     "grid": {
+      "mean_margin": -0.0276,
+      "win_share": 0.0
+     }
+    },
+    {
+     "slot": 5,
+     "old": "Betrayal",
+     "new": "Resonance",
+     "order": [
+      "Conquest",
+      "Ambition",
+      "Creation",
+      "Subjugation",
+      "Resonance",
+      "Equilibrium"
+     ],
+     "centre_margin": -0.0225,
+     "grid": {
+      "mean_margin": -0.0273,
+      "win_share": 0.0
+     }
+    }
+   ],
+   "s": 101,
+   "basic_build": [
+    "Conquest",
+    "Ambition",
+    "Creation",
+    "Subjugation",
+    "Betrayal",
+    "Equilibrium"
+   ]
+  }
+ }
+}

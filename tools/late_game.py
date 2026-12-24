@@ -64,7 +64,10 @@ def enemy_items(vim):
         flat = it.profile([n], 0)["flat"]
         for k, v in flat.items():
             per[k] += v / it.full_cost(n) / len(isr.LEGENDARY)
-    return {k: per[k] * vim for k in ("Health", "Power", "Armor", "MagicResist")}
+    out = {k: per[k] * vim for k in ("Health", "Power", "Armor", "MagicResist")}
+    out["Armor"] *= KNOBS["enemy_item_armor_mult"]        # what-if, 1.0 = unchanged
+    out["MagicResist"] *= KNOBS["enemy_item_mr_mult"]
+    return out
 
 
 def make_enemy(level, vim):
@@ -85,9 +88,15 @@ def builds(R):
             "full": list(R["full"]["build"])}
 
 
-def run_duel(setup, check, r_policy=None):
+def run_duel(setup, check, r_policy=None, enemy=None):
     """One duel. Returns Basko's Health left as a share of his max when the
-    enemy dies (below 0 = how far short he was), and how long it took."""
+    enemy dies (below 0 = how far short he was), and how long it took.
+    enemy (Sim 2.0 e1): a name from enemy_kits.KITS = a duel against that
+    shaper's real kit (enemy_kits.run_kit_duel); None = the old average
+    enemy below, unchanged."""
+    if enemy is not None:
+        import enemy_kits
+        return enemy_kits.run_kit_duel(setup, check, r_policy, enemy)
     lv = check["level"]
     eng = sim.make_engine(dict(setup, kills0=check["creature_kills"]), level=lv, t=check["game_time_s"])
     eng.flasks_pending = []
@@ -136,11 +145,12 @@ def run_duel(setup, check, r_policy=None):
             "hp_end": eng.hp / mx, "healed": getattr(eng, "ld_healed", 0.0), "taken": getattr(eng, "dmg_taken", 0.0)}
 
 
-def duel(setup, check, dt):
-    """Best R timing (finisher / opener at level 6+) at one time step."""
+def duel(setup, check, dt, enemy=None):
+    """Best R timing (finisher / opener at level 6+) at one time step.
+    enemy: see run_duel (None = the old average enemy)."""
     KNOBS["dt"] = dt
     pols = ("finisher", "opener") if check["level"] >= 6 else (None,)
-    return max((run_duel(setup, check, p) for p in pols), key=lambda r: r["margin"])
+    return max((run_duel(setup, check, p, enemy=enemy) for p in pols), key=lambda r: r["margin"])
 
 
 def duel_all(setups, check):

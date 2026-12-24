@@ -86,8 +86,11 @@ def set_items(eng, names):
     eng.underdog_stat = itm.underdog_stat(list(names), eng.page)
 
 
-def run(setup, target_item, end_s=None, buys=None):
-    """`buys` (item search, tools/item_builds.py): if given, the first recall
+def run(setup, target_item, end_s=None, buys=None, targets=None, keep_engine=False):
+    """`targets` (Sim 2.0 d, tools/parasite.py): a build list; each recall
+    shops them in order, stopping at the first one not finished (overrides
+    `target_item`). keep_engine: the result carries the engine ("engine").
+    `buys` (item search, tools/item_builds.py): if given, the first recall
     buys exactly these items in order (components he owns are used) instead
     of shopping towards `target_item`. `target_item` None = later recalls
     buy nothing (the vim is kept)."""
@@ -117,7 +120,8 @@ def run(setup, target_item, end_s=None, buys=None):
         if c["camp"]["id"] == "boar" and p not in up_at:   # not already taken after the clear
             up_at[p] = c["spawn_s"]
     owned = list(setup.get("items", []))
-    log = [{"what": "first clear", "end": first["end_time"] - first["to_lane_s"], "level": first["level"]}]
+    log = [{"what": "first clear", "end": first["end_time"] - first["to_lane_s"], "level": first["level"],
+            "vim": round(first["vim"], 1)}]
     eng.wait(KNOBS["loop2_gank_s"])
     recalls = 0
 
@@ -132,6 +136,11 @@ def run(setup, target_item, end_s=None, buys=None):
         if buys is not None and recalls == 0:
             for b in buys:
                 owned, left = shop(owned, b, left)
+        elif targets:
+            for tg in targets:
+                owned, left = shop(owned, tg, left)
+                if tg not in owned:
+                    break
         elif target_item:
             owned, left = shop(owned, target_item, left)
         spent += vim_now - left
@@ -176,13 +185,16 @@ def run(setup, target_item, end_s=None, buys=None):
         go(eng)
         camps_done += 1
         up_at[p] = eng.t + sim._mmss(c["camp"]["respawn"])
-        log.append({"what": p, "start": round(t0), "end": round(eng.t), "hp": round(eng.hp), "level": eng.level})
+        log.append({"what": p, "start": round(t0), "end": round(eng.t), "hp": round(eng.hp), "level": eng.level,
+                    "vim": round(eng.vim, 1)})
         pos = p
     vim_total = KNOBS["starting_vim"] + eng.vim + passive_vim(eng.t)
     return {"t": eng.t, "level": eng.level, "xp": eng.xp, "kills": eng.kills,
             "vim_from_kills": eng.vim, "vim_loop2_kills": eng.vim - earned0, "vim_total": vim_total,
             "items": owned, "hp": eng.hp, "max_hp": eng.stats().max_hp, "camps_loop2": camps_done,
-            "recalls_loop2": recalls, "first_clear_recalls": first["recalls"], "log": log}
+            "recalls_loop2": recalls, "first_clear_recalls": first["recalls"], "log": log,
+            "pos": pos, "vim_unspent": vim_total - spent,
+            **({"engine": eng} if keep_engine else {})}
 
 
 if __name__ == "__main__":

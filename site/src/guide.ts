@@ -1,8 +1,8 @@
 // Hand-set guide content (moved from the old guide/index.html).
 // Map routes, camps, level orders and items come from data/guide.json (tools/guide_data.py).
 
-export type ShaperId = 'basko' | 'petrus' | 'salous' | 'freia'
-export const SHAPERS: ShaperId[] = ['basko', 'petrus', 'salous', 'freia']
+export type ShaperId = 'basko' | 'petrus' | 'salous' | 'freia' | 'desecrator' | 'viridian'
+export const SHAPERS: ShaperId[] = ['basko', 'petrus', 'salous', 'freia', 'desecrator', 'viridian']
 export const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
 // Camp families and their colours (buff colour in game: fish = green Power, fungus = blue Haste, ugger = orange Armor).
@@ -17,7 +17,7 @@ export function nice(id: string) {
 }
 
 // Spells: learned at levels 1, 10, 20. Text from the OpenDawngate wiki.
-// Muzzy's picks (only Vanquish is in the sim). Same for all three shapers.
+// Muzzy's picks (only Vanquish is in the sim). Same for every shaper.
 export const SPELLS: { lvl: number; names: string[] }[] = [
   { lvl: 1, names: ['Vanquish'] },
   { lvl: 10, names: ['Blink'] },
@@ -88,6 +88,10 @@ export const PAGES: Record<string, Page> = {
 export const SPARK: Record<string, string> = { P: 'Power', H: 'Health', A: 'Armor' }
 
 // The page each shaper uses: best early + mid score in the sim (Warden and Ravager tie for Basko and Salous).
+// Desecrator + Viridian: the page the sim ran them on, picked by kit (a tank -> Warden, a ramping physical
+// damage dealer -> Ravager); no page was scored for them (UNTESTED_PAGE: the site says so).
 // tools/guide_data.py has the same picks for the camp times.
-export const PICK: Record<ShaperId, string> = { basko: 'warden', petrus: 'ravager', salous: 'warden', freia: 'duelist' }
-export const FIRSTBACK: Record<ShaperId, string[]> = { basko: ['Life'], petrus: ['Form'], salous: ['Pride'], freia: ['Form'] }
+export const PICK: Record<ShaperId, string> = { basko: 'warden', petrus: 'ravager', salous: 'warden', freia: 'duelist', desecrator: 'warden', viridian: 'ravager' }
+export const UNTESTED_PAGE: ShaperId[] = ['desecrator', 'viridian']
+// Game's pick first back (the sim checked these on the game's build). None checked for Desecrator / Viridian: no row.
+export const FIRSTBACK: Partial<Record<ShaperId, string[]>> = { basko: ['Life'], petrus: ['Form'], salous: ['Pride'], freia: ['Form'] }

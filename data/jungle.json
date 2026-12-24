@@ -414,7 +414,7 @@
     "attackable_from": "5:00",
     "evolves_at": ["15:00", "25:00"],
     "respawn_after_kill": "5:00",
-    "respawn_rule_community_wiki": "Respawns at the stage it should be at for the current time; comes back with half the level it had when killed; resets to level 1 on each evolution (gamepedia, 2017 snapshot; not confirmed in game files).",
+    "respawn_rule_community_wiki": "Respawns at the stage it should be at for the current time; comes back with half the level it had when killed; resets to level 1 on each evolution (gamepedia, 2017 snapshot). DISPROVED for the level: the files say it comes back at the match clock's level, not half (data/parasite.json respawn; fan server match.cpp:273-286, levelIncreaseOnlyOnSpawn false).",
     "kill_effects": [
       "Global vision of the kill and kill callout for both teams (Patch 26); vision lasts 8 s (OpenDawngate).",
       "Stage 1: team vim. Stage 2: team vim + team buff. Stage 3: team vim + team buff + Striders with the killers' lane waves for 4:00 (Patch 36)."

@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import data from './data/guide.json'
-import { cap, COL, fam, FIRSTBACK, PAGES, PICK, SHAPERS, SPARK, SPELLS, type ShaperId } from './guide'
+import { cap, COL, fam, FIRSTBACK, PAGES, PICK, SHAPERS, SPARK, SPELLS, UNTESTED_PAGE, type ShaperId } from './guide'
 import { abilityImg, campImg, itemImg, loadoutImg, mapArt, portraitImg, spellImg } from './art'
 
 type Pt = [number, number]
@@ -11,8 +11,11 @@ type ShaperData = {
   legs: { from: string; to: string; m: number; pts: Pt[] }[]
   stops: { id: string; x: number; y: number }[]
   camps: CampRun[]
+  // 'gank' = the route ends walking to a lane; 'back' = it ends on the last camp, then he recalls to shop
+  end?: 'gank' | 'back'
 }
-type SimBuild = { first_back: string[]; core: string[]; full: string[]; defence?: { item: string; sell: string; when: string; need: string }[] }
+// note = the text under the items; blind = one-sentence notes on what the sim can't see (guide_data.py)
+type SimBuild = { first_back: string[]; core: string[]; full: string[]; note?: string; blind?: string[]; defence?: { item: string; sell: string; when: string; need: string }[] }
 type Item = { cost: number; stats: Record<string, number>; from: string[]; passives: string[]; effects?: { name: string; kind: string; text: string }[] }
 const D = data as unknown as {
   image_size: [number, number]
@@ -97,7 +100,8 @@ function MapView({ sh }: { sh: ShaperId }) {
   const [hover, setHover] = useState<number | null>(null)
   useEffect(() => setHover(null), [sh])
   const m = mapArt()
-  const last = S.stops.length - 1
+  const back = S.end === 'back'
+  const last = back ? -1 : S.stops.length - 1   // index of the lane stop (none when the route ends with a back)
   const { x0, y0, w, h } = FRAME
   const PH = 24, PW = 50   // pill size in map pixels
   const pct = (x: number, y: number) => ({ left: `${((x - x0) / w) * 100}%`, top: `${((y - y0) / h) * 100}%` })
@@ -116,7 +120,7 @@ function MapView({ sh }: { sh: ShaperId }) {
   })
 
   const stop = hover !== null ? { ...S.stops[hover], x: at[hover][0], y: at[hover][1] } : null
-  const run = hover !== null && hover > 0 && hover < last ? S.camps[hover - 1] : null
+  const run = hover !== null && hover > 0 && hover !== last ? S.camps[hover - 1] : null
   return (
     <figure className="mapfig" onPointerLeave={() => setHover(null)}>
       <svg className="map" viewBox={`${x0} ${y0} ${w} ${h}`} role="img" aria-label={`Map with ${cap(sh)}'s first jungle clear`}>
@@ -127,7 +131,7 @@ function MapView({ sh }: { sh: ShaperId }) {
           {at.map(([x, y], i) => <clipPath key={i} id={'ic' + i}><circle cx={x + PW / 2 - PH / 2} cy={y} r={PH / 2 - 2} /></clipPath>)}
         </defs>
         {S.legs.map((l, i) => {
-          const p = l.pts.map(q => q.join(',')).join(' '), end = i === S.legs.length - 1
+          const p = l.pts.map(q => q.join(',')).join(' '), end = !back && i === S.legs.length - 1
           return <g key={i}>
             <polyline points={p} fill="none" stroke="#000" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" opacity={0.55} />
             <polyline points={p} fill="none" stroke={end ? '#e5484d' : '#fff'} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={end ? '7 6' : undefined} />
@@ -167,7 +171,8 @@ function MapView({ sh }: { sh: ShaperId }) {
           </> : <b>{hover === 0 ? 'Start at the fountain' : `Gank ${S.lane === 'lane-top' ? 'top' : 'bottom'} lane`}</b>}
         </div>
       )}
-      <figcaption><Icon src={spellImg('Vanquish')} label="Vanquish" size={20} /> Gold glow = use Vanquish there. Hover a stop for the camp and its time to kill.</figcaption>
+      <figcaption><Icon src={spellImg('Vanquish')} label="Vanquish" size={20} /> Gold glow = use Vanquish there. Hover a stop for the camp and its time to kill.
+        {back && ' After the last camp (the Money Pigs) recall to the fountain and shop: no gank on the first clear.'}</figcaption>
     </figure>
   )
 }
@@ -263,6 +268,7 @@ function Loadout({ sh }: { sh: ShaperId }) {
             <p className="ptxt"><em className="kind">Unique Passive</em> - <em className="eff">{P.passive}</em>: {tint(D.passive_text[P.passive])}</p>
           )}
           <div className="tot">{P.tot.map(t => <span key={t}>{tint(t)}</span>)}</div>
+          {UNTESTED_PAGE.includes(sh) && <p className="note">Not tested in the sim: the closest fit for this kit of the pages Muzzy built (the page the sim ran every fight on).</p>}
         </div>
       </div>
     </div>
@@ -340,7 +346,8 @@ function Items({ sh }: { sh: ShaperId }) {
   const one = (l: string[]) => l.map(n => [n] as [string])
   const rows: [string, [string, number?][]][] = pick === 'sim' && s
     ? [['Start', start], ['First back', one(s.first_back)], ['Core', one(s.core)], ['Full build', one(s.full.filter(n => !s.core.includes(n)))]]   // only what's added after the core (Muzzy 2026-12-21)
-    : [['Start', start], ['First back', one(FIRSTBACK[sh])], ['Core', one(b.core)], ['Then offence', one(b.offensive)], ['Or defence', one(b.defensive)]]
+    : [['Start', start], ...(FIRSTBACK[sh] ? [['First back', one(FIRSTBACK[sh]!)] as [string, [string, number?][]]] : []),
+      ['Core', one(b.core)], ['Then offence', one(b.offensive)], ['Or defence', one(b.defensive)]]
   return (
     <div>
       <div className="ihead">
@@ -386,14 +393,16 @@ function Items({ sh }: { sh: ShaperId }) {
           </div>
         )}
       </div>
+      {/* the build's text and its notes come from tools/guide_data.py (each with its source) */}
       <p className="note">{pick === 'sim' && s
-        ? tab ? tab.note
-        : sh === 'freia'
-          ? "On-hit / Haste / sustain build: every item gives two of Haste, an on-hit effect or Lifedrain. Core = the first 3 items in buy order; full build = the core + the best 3 from Muzzy's list (Impulse, Zeal, Justice, Ruin, Finesse, Betrayal, Fate, Resonance)."
-          : sh === 'basko'
-          ? "Cooldown bruiser build: Haste items with Health, Armor or MR. Q is only empowered after W or E, so faster W and E = more empowered Qs (and Haste is his attack speed too). Justice gives +20% Haste after every ability; Conquest makes the next basic attack after an ability hit hard. Momentum last: by full build you engage and clean up, so it is about surviving the fight (shorter stuns, one blocked stun every 30 s), not clear speed. Order (Muzzy's): Subjugation for Haste + defences, then Rebirth so the defences have Health behind them. Command at the first back (Hunger doesn't fit yet: buy it next back toward Ambition)."
-          : "The sim's best items after the first clear on this page and route (not yet tried in a game). Core = the first 3 items in buy order; full build = the best 6."
+        ? s.note ?? "The sim's best items after the first clear on this page and route (not yet tried in a game). Core = the first 3 items in buy order; full build = the best 6."
         : "The game's own suggested build for this shaper."}</p>
+      {pick === 'sim' && s?.blind?.length ? (
+        <div className="blind">
+          <b>What the sim can't see</b>
+          <ul>{s.blind.map(t => <li key={t}>{tint(t)}</li>)}</ul>
+        </div>
+      ) : null}
     </div>
   )
 }

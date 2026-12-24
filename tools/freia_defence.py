@@ -30,7 +30,7 @@ DEFENCE = {
     "Stability": "heavy magic damage or lots of stuns: Health, Magic Resist, shorter disables",
     "Momentum": "lots of stuns and roots (high-CC teams): blocks one disable every 30 s, shorter disables",
     "Rebirth": "you keep getting burst down: heals 30% of max Health when you drop low (120 s)",
-    # out of the full build since Muzzy swapped it for Zeal (2026-12-21); he listed it as a defence item
+    # back in the full build since 2026-12-24 (5th slot), so it gets no swap row then
     "Betrayal": "heavy magic damage and you want to keep your damage: Magic Resist + Power, and it steals the enemy's Magic Resist",
 }
 ALREADY = {}
@@ -38,7 +38,10 @@ ALREADY = {}
 
 def main():
     R = json.load(open(os.path.join(ib.RESULTS, "freia.json"), encoding="utf-8"))["pick"]
-    full = json.load(open(os.path.join(ib.RESULTS, "freia_last_slot.json"), encoding="utf-8"))["pick"]
+    # The guide's full build (2026-12-24 update, Muzzy's yes: slots 5-6 Betrayal / Resonance) = the item
+    # test's best on the engine Haste formula (results/freia_item_test.json rows[0]; results/ENGINE_RERUN.md).
+    # Was freia_last_slot.json "pick" (Zeal / Rebirth).
+    full = json.load(open(os.path.join(ib.RESULTS, "freia_item_test.json"), encoding="utf-8"))["rows"][0]["items"]
     core, rest = full[:3], full[3:]
     setup = dict(ib.tl.bases()["basko"], shaper="freia", order=R["order"], route=R["route"],
                  page={"Power": 10.3}, passive=("duelist",), max_order="QWE")   # = guide_data MAX_ORDER
