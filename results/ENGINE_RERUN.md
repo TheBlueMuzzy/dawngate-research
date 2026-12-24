@@ -194,7 +194,18 @@ Judge: tools/route_order.py (early score: clear + walk to lane + level 3/6 ganks
 - Freia: risky solo Parasite 6/6 -> 5/6; on the 2014-human cell she keeps 31.5% Health; the tree takes it only above 30% (the 25% "safe" line + a 5-point margin, tools/first_clear_tree.py `solo_ok`), so a 1.5-point cushion (was 0.6).
 - Ganks in the best opening: 8 cells -> 6.
 - Biggest single drop: Salous aggressive / 2014 humans 3,341 -> 3,115 (its gank after the clear no longer pays).
-- Sensitivity (first_clear_tree_sens.json): see "Runs still going" (re-run on the current knobs, join 0.6).
+- **Sensitivity** (results/first_clear_tree_sens.json, re-run at today's knobs: laners join 0.6, human first ward 1:30; the old file was made at join 0.3). Human preset, 6 junglers x 2 pools = 12 rows. Best opening the same as the default's:
+
+| Changed | OLD (at join 0.3) | ENGINE (at join 0.6) |
+|---|---|---|
+| join 0 | 11 of 12 | 7 of 12 |
+| join 0.3 | default | 7 of 12 |
+| join 0.6 | 10 of 12 | default |
+| first ward 1:00 | 11 of 12 | 9 of 12 |
+| first ward 3:00 | 11 of 12 | 9 of 12 |
+  - 2 of the 5 "changed" rows aren't real sensitivity: Freia / bots and Desecrator / bots find the SAME better opening at every other value (Freia +89 Vim, Desecrator +4). That's the table's beam search missing an opening, not the knob. (A second polish pass of the table, seeded from today's table, is running for this; see below.)
+  - Real moves: with fewer laners joining (0 or 0.3), Basko and Freia on 2014 humans drop their one gank (Basko 3,197 -> 3,091, Freia 3,516 -> 3,484); Desecrator on 2014 humans takes an early gank if the enemy's first ward comes at 3:00 (+106).
+  - So the join rate (Muzzy's answer "often, ~60%") matters more now than at 0.3: it decides Basko's and Freia's gank on the 2014-humans cell.
 - Haste or other changes? Petrus's human / 2014-humans cell (the one his picks read), replayed on the old formula today: **exactly the stored row** (3,596.4 Vim, same opening, same risky Parasite at 36.1% Health). So that cell's change is all the Haste formula. The other 35 cells weren't replayed (~2 h). Since that table (26f3b09) the sim code the tree runs on changed in the Haste formula (tools/basko.py, knobs), reporting fields in tools/first_clear_tree.py, and one real change there (git diff 26f3b09..HEAD -- tools/first_clear_tree.py, commit 5405eae, f review 3): the `gain` fed to the risky reading's tie-break is now the normal branch's gain (`normal_gain`), not the EV with the invade branch. That only touches the risky reading. So for the normal openings the same is expected; the risky column may also move for that reason.
 
 ## Haste study
@@ -243,7 +254,8 @@ Judge: tools/route_order.py (early score: clear + walk to lane + level 3/6 ganks
 - After the review fixes: **448 passed** (6 min 57 s, 2026-12-24 06:10). The tests that pin old-Haste numbers run on the old set (tools/tests/conftest.py `old_haste`) and still pass.
 
 ## Runs still going
-- Tree sensitivity (join 0 / 0.3 / 0.6, first ward 1:00 / 1:30 / 3:00), started 04:50.
+- Sensitivity: done (the first try died at 05:44, 'insufficient system resources' with another session's run on the machine; re-run in 3 pieces, 05:45-06:08).
+- Second polish pass of the tree table (seeded from today's table, each jungler's best openings tried in every cell), started 06:09: Petrus and Freia's 2014-humans cells first. If one of those changes, its picks get re-run.
 
 ## Progress log
 - Review fixes (05:26-06:00): item_builds.json put back; first_back_in_build + route_order on the engine formula; old-Haste today for item_builds, first_back_in_build, route_order (worktrees in .scratch/dawngate-engine-fix and .scratch/dawngate-engine-rerun/wt-old); guide.json rebuild check.
