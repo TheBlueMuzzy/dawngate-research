@@ -27,7 +27,8 @@ Branch `dev/sim2-c`.
   - **Faith is the answer to magic damage for all six**: +2,685 to +4,642 Vim more against magic kits than against the average kit. It's also the best against burst for all six.
   - **Equilibrium / Order answer physical damage** (+1,157 to +1,532), except for Viridian (Preservation +2,100).
 - **Old results unchanged**: the old picks path (`--fixed-route`, freia_onhit) is byte-identical to the code before step (g), apart from its run-time lines. So are the old goals' pools and legal builds, and the default worth for all 6 (proof at the end).
-- Tests: **403 pass** (371 + 32 new). Code breaks: **18 of 19 caught**. The one missed changes no item today (see Tests).
+- Tests: **410 pass** (371 + 39 new). Code breaks: **30 of 31 caught**. The one missed changes no item today (see Tests).
+- **For the Live Coach**: every table is keyed JSON with a schema note, read by a small tested lookup module (tools/coach_lookup.py). What each needs as game state, and what's still missing: "For the Live Coach" below.
 
 ## 1. What changed in the code
 | piece | what | where |
@@ -145,6 +146,29 @@ Branch `dev/sim2-c`.
 - Each basic goal's first run: 20-35 min (stage 1 ranks 14.4 M builds in 3-6 min; Salous widened stage 2 to 939 builds). A re-run from the cache: 3-6 min, plus the climb (~5 min per round of 200-270 swaps). Threat table: ~10 min.
 - At most 3 heavy runs at once. A 4th pool (~49 GB each) killed the Salous run once (BrokenProcessPool), and it was re-run.
 
+## For the Live Coach
+Muzzy: "any work we do now should be in support of building a foundation for that." So every table from this step is a keyed JSON lookup with a `schema` note at the top. The .md files are only views of it for people.
+- **The code that makes the tables is split from the code that reads them.** tools/coach_lookup.py only reads (no sim, no numpy): a coach can import it. It's tested in tools/tests/test_coach_lookup.py, on hand-made tables (each rule exactly) and on the real files (keys in step).
+
+| table | keys | what the coach asks | game state it needs | lookup |
+|---|---|---|---|---|
+| results/coach_worth.json | shaper -> items -> item -> goals -> goal -> {efficiency, verdict, passive_worth, passive_ratio, by_anchor [9:00, 15:00, 25:00 on his curve]} | "is this item a good price for him, now?" | shaper; minute OR his level; goal (default basic); items owned | `worth`, `worth_at` (straight line between his moments), `best_value` (n best not owned, from his pool) |
+| results/coach_threat.json | profiles -> enemy kit -> {magic_share, burst_share, hard_cc_s, slow_s, groups}; shaper -> vs_kits -> kit -> items -> item -> vim; shaper -> groups -> item -> group -> vs_all; shaper -> mix -> item -> {physical_heavy, centre, magic_heavy} | "what answers THESE enemies?" | shaper; enemy picks; items owned | `enemy_groups`, `answers_to` (ranked by mean vim vs the picked kits; picks with no kit model listed apart) |
+| data/item_types.json | items -> item -> {tier, tags, from -> passive -> tag -> phrase}; words -> tag -> meaning | "what does this item do?" (on-hit, shield, anti-heal, ...) | item | `item_tags`, `items_with_tag` |
+| results/basic_builds.json | goals -> <shaper>_basic -> {basic_build, buy_times, levels, grid_mean, swaps_taken, vs_suggested, winning_swaps_from_search_pick [{slot, t, level, old, new, margin, at_buy, beats_tie}]} | "what's my next item, and what could replace it?" | shaper; items owned | `basic_build`, `next_buy`, `swaps_at` |
+| data/item_pools.json | pools -> shaper -> [items]; dropped -> shaper -> item -> [rule ids]; rules [{id, why}] | "can he use this at all?" | shaper | (read directly; it's also the `in_basic_pool` flag in coach_worth) |
+
+- Example (Basko): `best_value("basko", minute=10)` -> Conquest 1.51, Preservation 1.23, Destruction 1.19. At minute 24 -> Destruction 1.38, Divinity 1.37, Dominance 1.32. `answers_to("basko", ["Faris", "Mina", "Viyana"])` -> Faith (+3,917 vim over the average kit), Passion, Voracity.
+- **Still missing for a coach** (not built in this step):
+  - **Gold**: no lookup takes his gold. The buy times on his curve stand in for it; there are no component / partial buys.
+  - **What the enemies have built**: the threat table assumes plain-stat enemies.
+  - **Four of our six have no enemy kit model** (Basko, Petrus, Salous, Viridian aren't among the 16 kits). An enemy picking them is "unmodelled".
+  - **Team fights, lane state, objectives, being behind or ahead**: the fights are 1v1 duels and ganks on an even curve. The grid's enemy strength (0.85 / 1 / 1.15) is the only "ahead / behind" there is.
+  - **Swaps from a build he actually has**: the swap table is from the search pick, not from any items he owns. A live "swap this slot now" needs the swap judged live, or a bigger table.
+  - **Worth between moments** is a straight line between 9:00, 15:00 and 25:00, not measured.
+  - **Threat at other times**: the threat table is 15:00 only.
+- The tables' keys and the lookups' answers are tested: 7 lookup tests + 1 for worth per moment; 12 of 12 code breaks on them caught.
+
 ## UNSURE
 - **The climb is one step past the brief.** The brief said "swap per slot at buy time, report every winning swap". Taking the swaps that beat the tie on the whole grid, and re-trying after each, was my call. The search pick is kept and reported next to the basic build, with its own margin vs the suggested build.
 - **Fluidity is in all 6 search picks.** That looks like the order-free stage-1 estimate valuing Haste one item at a time. Stage 2 only judges what stage 1 lets through, so a cap problem can slip in. The swap fixes it in 4 of 6; Petrus and Salous keep Fluidity, inside the tie.
@@ -171,7 +195,14 @@ Ask Muzzy: Petrus already had 3 goals (Armor, Scaling, Burst). None of them is a
   - the tree anchors and their restore; the worth mix switch;
   - swap orders; the swap report; take_swap and the climb (on a toy scorer); scenario groups;
   - kit profiles and threat groups; coach worth and the passive ratio.
-- All tests: `python -m pytest tools/tests -q`: **403 passed** (4 min 45 s).
+- tools/tests/test_coach_lookup.py: 6 tests, plus test_worth_rows_keep_each_moment in test_step_g.py (33 there).
+- All tests: `python -m pytest tools/tests -q`: **410 passed** (4 min 42 s).
+- Lookup breaks (`mutate.py lookup`): **12 of 12 caught**:
+  - worth ignores the goal; no line between moments; no hold before the first / after the last;
+  - best value suggests owned items, or ignores the pool;
+  - answers not relative to the average kit, ignore the picks, or hide unmodelled picks;
+  - next buy ignores what he owns; the swap filter ignores the tie; worth per moment is just the mean.
+  - Two of them (another goal, worth per moment) were green until their tests were added.
 - Code breaks (`.scratch/dawngate-g/mutate.py`: break the committed code, run the tests, undo with `git stash push -m "<why>" -- <file>`): **18 of 19 caught**.
   - Caught:
     - unless ignored; Conquest counted as basics-only;
@@ -190,3 +221,5 @@ Ask Muzzy: Petrus already had 3 goals (Armor, Scaling, Burst). None of them is a
 - One basic build: `PYTHONHASHSEED=0 python tools/basic_builds.py basko_basic` (20-35 min the first time; **at most 3 at once**). Then `python tools/basic_builds.py --report` (-> results/basic_builds.md/.json).
 - Coach tables: `python tools/coach_tables.py` (both tables), or `--worth` (worth only, fast).
 - Items page data: `python tools/items_page.py` (writes .scratch/dawngate-items-page/; doesn't publish).
+- Coach lookups: `import coach_lookup as cl` (from tools/), e.g. `cl.best_value("freia", minute=14, owned=("Decay",))`, `cl.answers_to("salous", ["Renzo", "Faris"])`, `cl.next_buy("viridian", owned=("Conquest",))`.
+- Cache note: the type-tag files (data/item_types.json, item_type_rules.json) and coach_lookup.py are now outside the fight cache's hash (they never change a fight). Changing that list changed the hash once, so the next basic-goal run starts its cache fresh.
