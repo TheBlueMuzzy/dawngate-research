@@ -525,7 +525,7 @@ def test_seed_check_keeps_the_climb_inside_the_tie(monkeypatch):
     rec = bb.seed_check(goal, {}, res, "k", [list("PQRSTU")], log=lambda m: None)
     assert rec["taken"] is None and not rec["tried"][0]["beats_tie"]
     assert res["climb"]["final"]["order"] == before and "from_seed" not in res["climb"]
-    assert bb.seed_check(goal, {}, res, "k", [], log=lambda m: None) == {"tried": [], "taken": None}
+    assert bb.seed_check(goal, {}, res, "k", [], log=lambda m: None) == {"tried": [], "taken": None, "climbed_build_is_also": None}
 
 
 def test_the_stored_seeds_are_legal_builds():
@@ -533,5 +533,30 @@ def test_the_stored_seeds_are_legal_builds():
     seeds = bb.load_seeds()
     assert set(seeds) == {f"{sh}_basic" for sh in bb.SHAPERS}
     for k, ss in seeds.items():
+        froms = [s["from"] for s in ss]
+        assert any("suggested" in f for f in froms) and any("step g" in f for f in froms), k
         for s in ss:
-            assert len(s) == 6 and s2.legal(tuple(s), goals[k]), (k, s)
+            assert len(s["order"]) == 6 and s2.legal(tuple(s["order"]), goals[k]), (k, s)
+    for sh, n in (("basko", 1), ("petrus", 3), ("freia", 1)):      # the live guide builds
+        assert sum("live guide" in s["from"] for s in seeds[f"{sh}_basic"]) == n, sh
+
+
+def test_make_legal_swaps_only_what_breaks_the_rules(monkeypatch):
+    goal = {"name": "t", "shaper": "basko", "required": [], "forbidden": ["F"], "first": [], "pool": list("ABCDEFGHX")}
+    monkeypatch.setattr(s2, "goal_pool", lambda g: list(g["pool"]))
+    monkeypatch.setattr(s2.isr, "same_passive_clash", lambda o: "A" in o and "B" in o)   # A and B share a passive
+    worth = {"G": 0.9, "H": 0.8, "X": 0.1, "C": 1.0}
+    o, ch = bb.make_legal(["A", "B", "C", "Z", "F", "D"], goal, worth)
+    # B clashes with A (kept, it came first), Z is out of the pool, F is forbidden; filled best-worth first
+    assert o == ["A", "G", "C", "H", "X", "D"]
+    assert ch == [(2, "B", "G"), (4, "Z", "H"), (5, "F", "X")]
+    assert bb.make_legal(["A", "C", "D", "E", "G", "H"], goal, worth) == (["A", "C", "D", "E", "G", "H"], [])
+
+
+def test_seed_check_adds_the_search_pick_and_names_each_seed(monkeypatch):
+    goal, res = _toy_seed_world(monkeypatch, 0.5)
+    res["pick"] = {"order": list("PQRSTU")}
+    rec = bb.seed_check(goal, {}, res, "k", [{"order": list("ABCDEU"), "from": "suggested"}], log=lambda m: None)
+    froms = {sd["from"] for sd in rec["tried"]}
+    assert froms == {"this run's search pick", "suggested"}
+    assert rec["taken"]["seed_from"] == "this run's search pick"

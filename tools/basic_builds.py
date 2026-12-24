@@ -304,11 +304,103 @@ SEEDS_PATH = os.path.join(OUT_DIR, "seeds.json")
 
 
 def load_seeds(path=SEEDS_PATH):
-    """{goal: [build order, ...]}: known-good builds to check the climb's result against (g review)."""
+    """{goal: [build order, ...]}: known builds to check the climb's result against (g review)."""
     if not os.path.exists(path):
         return {}
     with open(path, encoding="utf-8") as f:
-        return {k: [s["order"] for s in v] for k, v in json.load(f)["goals"].items()}
+        return {k: [{"order": s["order"], "from": s["from"]} for s in v] for k, v in json.load(f)["goals"].items()}
+
+
+def make_legal(order, goal, worth):
+    """A known build made legal for the goal (g review seeds): left to right,
+    an item is kept unless it's outside the goal's pool, forbidden, a repeat,
+    or shares a passive with one already kept. Each hole is then filled, left
+    to right, with the item of best worth (worth: {item: number}) that's in
+    the pool and clashes with nothing kept. Returns (order, [(slot, old, new)])."""
+    pool = s2.goal_pool(goal)
+    bad = set(goal.get("forbidden", []))
+    kept = []
+    for n in order:
+        ok = n in pool and n not in bad and n not in kept and not s2.isr.same_passive_clash([k for k in kept if k] + [n])
+        kept.append(n if ok else None)
+    changes = []
+    for i, n in enumerate(kept):
+        if n is not None:
+            continue
+        have = [k for k in kept if k]
+        fill = max((c for c in pool if c not in have and c not in bad and not s2.isr.same_passive_clash(have + [c])),
+                   key=lambda c: (worth.get(c, -1e9), c))
+        kept[i] = fill
+        changes.append((i + 1, order[i], fill))
+    return kept, changes
+
+
+def known_builds(sh):
+    """Every known build for a shaper, (label, order): step (g)'s two runs
+    (run.log pass 1 picks; pass 2's search pick and final, at 6c14933), the
+    game's suggested build, and the live guide builds (Basko, Petrus, Freia)."""
+    out = []
+    for lab, o in STEP_G_BUILDS.get(sh, []):
+        out.append((lab, list(o)))
+    out.append(("the game's suggested build (data/suggested_builds.json)", sp.suggested_build(sh)))
+    if sh == "basko":     # guide_data.py: sim_builds["basko"]["full"] = basko_his_build.json pick full
+        hb = json.load(open(os.path.join(RESULTS, "basko_his_build.json"), encoding="utf-8"))["pick"]["full"]
+        out.append(("live guide (guide_data.py sim_builds['basko'], basko_his_build.json)", list(hb)))
+    if sh == "petrus":
+        for tab, t in sp.live_tabs().items():
+            out.append((f"live guide tab '{tab}' (guide_data.py _tabs)", list(t["full"])))
+    if sh == "freia":     # guide_data.py: sim_builds["freia"]["full"] = freia_last_slot.json pick
+        fl = json.load(open(os.path.join(RESULTS, "freia_last_slot.json"), encoding="utf-8"))["pick"]
+        out.append(("live guide (guide_data.py sim_builds['freia'], freia_last_slot.json)", list(fl)))
+    return out
+
+
+# step (g)'s builds, from results/basic_builds/run.log (pass 1, pass 2) and the
+# JSONs at 6c14933; all made on the OLD Haste formula
+STEP_G_BUILDS = {
+    "basko": [("step g pass 1 pick", ["Conquest", "Fluidity", "Ambition", "Judgement", "Finesse", "Justice"]),
+              ("step g final (pass 2)", ["Conquest", "Strife", "Ambition", "Judgement", "Finesse", "Justice"])],
+    "petrus": [("step g pass 2 pick = final", ["Decay", "Conquest", "Fluidity", "Faith", "Order", "Rampancy"])],
+    "salous": [("step g pass 1 / 2 pick = final", ["Judgement", "Conquest", "Fluidity", "Strife", "Ambition", "Justice"])],
+    "freia": [("step g pass 1 / 2 pick", ["Fluidity", "Ambition", "Faith", "Strife", "Equilibrium", "Judgement"]),
+              ("step g final (pass 2)", ["Decay", "Ambition", "Faith", "Strife", "Equilibrium", "Judgement"])],
+    "desecrator": [("step g pass 2 pick", ["Destruction", "Fluidity", "Faith", "Order", "Oppression", "Conquest"]),
+                   ("step g final (pass 2)", ["Destruction", "Decay", "Faith", "Order", "Oppression", "Conquest"])],
+    "viridian": [("step g pass 2 pick", ["Conquest", "Fluidity", "Ambition", "Equilibrium", "Faith", "Judgement"]),
+                 ("step g final (pass 2)", ["Conquest", "Decay", "Ambition", "Equilibrium", "Faith", "Judgement"])],
+}
+
+
+def write_seeds(path=SEEDS_PATH):
+    """results/basic_builds/seeds.json: every known build per basic goal,
+    made legal (worth = coach_worth's basic-goal efficiency)."""
+    goals = s2.load_goals()
+    cw = json.load(open(os.path.join(RESULTS, "coach_worth.json"), encoding="utf-8"))["shapers"]
+    out = {"note": "g review: known builds the basic-build climb is checked against (tools/basic_builds.py seed_check). "
+                   "After the climb from the search pick, every seed plays the same 81-state grid; the best seed, if it "
+                   "beats the climbed build by more than the tie, gets its own climb and the better final is the basic "
+                   "build. Why: stage 1 is a soft ranking and can rank a good build out. A build that broke the goal's "
+                   "rules was made legal (make_legal: the breaking item out, the best-worth legal item in; 'made_legal'). "
+                   "Written by `python tools/basic_builds.py --seeds`.",
+           "goals": {}}
+    for sh in SHAPERS:
+        key = f"{sh}_basic"
+        worth = {n: v["goals"][key]["efficiency"] for n, v in cw[sh]["items"].items() if key in v["goals"]}
+        rows, seen = [], set()
+        for lab, o in known_builds(sh):
+            lo, ch = make_legal(o, goals[key], worth)
+            row = {"order": lo, "from": lab}
+            if ch:
+                row["made_legal"] = [{"slot": a, "old": b, "new": c} for a, b, c in ch]
+                row["as_written"] = o
+            if tuple(lo) in seen:
+                continue
+            seen.add(tuple(lo))
+            rows.append(row)
+        out["goals"][key] = rows
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        json.dump(out, f, indent=1)
+    return out
 
 
 def seed_check(goal, setup, res, key, seeds, log=print, tie=None):
@@ -320,10 +412,20 @@ def seed_check(goal, setup, res, key, seeds, log=print, tie=None):
     (the search pick's swaps, res["swaps"], stay as they were). Returns the
     record: every seed's grid mean and margin, and which was taken."""
     tie = s2.TIE if tie is None else tie
-    seeds = [tuple(s) for s in seeds if s2.legal(tuple(s), goal)]
+    rows = [s if isinstance(s, dict) else {"order": list(s), "from": "seed"} for s in seeds]
+    pick = res.get("pick", {}).get("order")
+    if pick:
+        rows = [{"order": list(pick), "from": "this run's search pick"}] + rows
     cur = tuple(res["climb"]["final"]["order"])
-    seeds = [s for s in seeds if s != cur]
-    rec = {"tried": [], "taken": None}
+    label, seeds = {}, []
+    for r in rows:
+        o = tuple(r["order"])
+        if o == cur:
+            label.setdefault(cur, r["from"])
+        if o != cur and s2.legal(o, goal) and o not in label:
+            label[o] = r["from"]
+            seeds.append(o)
+    rec = {"tried": [], "taken": None, "climbed_build_is_also": label.get(cur)}
     if not seeds:
         return rec
     grid_scen = the_grid()
@@ -332,9 +434,9 @@ def seed_check(goal, setup, res, key, seeds, log=print, tie=None):
     base = float(np.dot(g[cur], w))
     for s in seeds:
         m = float(np.dot(g[s], w)) - base
-        rec["tried"].append({"order": list(s), "mean": round(base + m, 4), "margin_vs_climbed": round(m, 4),
+        rec["tried"].append({"order": list(s), "from": label[s], "mean": round(base + m, 4), "margin_vs_climbed": round(m, 4),
                              "beats_tie": m > tie})
-        log(f"  seed {list(s)}: grid {base + m:+.4f} vs the climbed build {base:+.4f} ({m:+.4f})")
+        log(f"  seed {list(s)} ({label[s]}): grid {base + m:+.4f} vs the climbed build {base:+.4f} ({m:+.4f})")
     best = max(rec["tried"], key=lambda x: x["margin_vs_climbed"])
     if not best["beats_tie"]:
         return rec
@@ -343,7 +445,7 @@ def seed_check(goal, setup, res, key, seeds, log=print, tie=None):
     if cl2["steps"][0].get("report") is None:      # the seed's own first round (res["swaps"] is the search pick's)
         cl2["steps"][0]["report"] = first
     if cl2["final"]["mean"] > res["climb"]["final"]["mean"]:
-        rec["taken"] = {"seed": best["order"], "final": cl2["final"]["order"], "mean": cl2["final"]["mean"],
+        rec["taken"] = {"seed": best["order"], "seed_from": best["from"], "final": cl2["final"]["order"], "mean": cl2["final"]["mean"],
                         "replaced": {"order": res["climb"]["final"]["order"], "mean": res["climb"]["final"]["mean"]}}
         cl2["from_seed"] = best["order"]
         res["climb"] = cl2
@@ -502,7 +604,7 @@ def write_report(allres=None):
         L.append(f"- Search pick: {', '.join(r['pick']['order'])} (grid mean {r['pick']['mean']:+.3f}, top share {r['pick']['top_share']:.0%}; "
                  f"vs suggested {vs['margin']:+.3f}, {vs['verdict']}). Identity: {r['pick'].get('identity')}.")
         for sd in (r.get("seeds") or {}).get("tried", []):
-            L.append(f"- Seed check (g review): {', '.join(sd['order'])} plays the grid at {sd['mean']:+.3f}, "
+            L.append(f"- Seed check (g review), {sd.get('from', 'seed')}: {', '.join(sd['order'])} plays the grid at {sd['mean']:+.3f}, "
                      f"{sd['margin_vs_climbed']:+.3f} vs the build climbed from the search pick"
                      + (" -> **beats the tie: the climb ran from it**" if sd["beats_tie"] else " (inside the tie or behind: not used)"))
         if cl.get("from_seed"):
@@ -550,6 +652,10 @@ def main(argv):
         return
     if "--report" in argv:
         write_report()
+        return
+    if "--seeds" in argv:
+        for k, v in write_seeds()["goals"].items():
+            print(k, [(r["from"], r["order"], r.get("made_legal")) for r in v])
         return
     keys = [a for a in argv if not a.startswith("--")]
     goals = s2.load_goals()
