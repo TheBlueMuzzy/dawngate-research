@@ -5,7 +5,10 @@ Branch `dev/sim2-c`. What this is: every result in results/OLD_HASTE.md re-run o
 ## Progress (updated as runs finish)
 - 02:01 started the first-clear tree for Petrus and Freia (their human / 2014-humans cell, the one the build picks read) + the old worth table (results/vim_values.json, done 02:06).
 - 02:14 both tree cells done (below). 02:07 fixed-route picks running; 02:23 tree picks running; Basko's tree table running.
+- 03:25 done: fixed-route Armor, Scaling, Freia on-hit; tree Armor, Scaling, Freia on-hit. Running: both Burst picks (the long ones), Basko's tree table (4 of 6 cells, ~13 min a cell).
+- First look (tree picks = the live tabs): Armor slot 4 Subjugation -> Justice, but the live build has the best mean on the new grid (+0.108 vs the pick's +0.091): the tie-break chose Justice. Scaling slot 6 Rampancy -> Justice, gap 0.0006 (coin flip, as before). Full tables when all are in.
 - Next: risky picks, the rest of the tree table, Basko, Freia, the Haste study.
+- The machine: CPU at 100% with 3 runs (32 cores, 90 workers), memory near the commit limit: 3 at once stays the cap.
 - Throwaway logs: `.scratch/dawngate-engine-rerun/` (under Documents/dev).
 
 ## Found so far
