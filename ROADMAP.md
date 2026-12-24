@@ -25,6 +25,8 @@ Coach foundation: a sim that plays the early game like a real match.
 ## ⏭ Next — more foundation (order = my pick, Muzzy can reorder)
 1. `/deliver` — Salous, Desecrator, Viridian on the guide; refresh the other 3
 2. Matchup builds — "what to buy vs this team" per shaper (the threat table, used in the build search) → the coach's core lookup
+   - Muzzy's notes for it (2026-12-24, his words condensed): human players buy Armor heavier when an enemy physical shaper is "popping off" (MR the same vs magic), but still inside their role — an ADC buys Armor that also has Power; a tank buys Health + resistances, sometimes Haste with them. Rage is bought in answer to armor stacking ("rarely bought unless the enemy tankiness is a problem"). Junglers duel more than most (counter-jungling, meeting the other jungler, a laner rotating to push them off), so dueling matters for a jungler overall — maybe why Conquest earlier feels right.
+   - So: the enemy's items react to the threat (by role), pierce items (Rage etc.) are judged against that enemy at each buy time, and each goal's duel weight gets a look for junglers.
 3. Back-timing table — when a back pays (Vim carried, minute, Health) → the coach's "back now?"
 4. Milestone table — when Parasite / spirit wells pay, solo or with a laner → the coach's "go now?"
 5. Playstyle builds — only for playstyles Muzzy names (e.g. on-hit Salous)
