@@ -211,7 +211,94 @@ def slot_swaps(goal, setup, curves, pick, key, log=print):
     return rep
 
 
+CLIMB_ROUNDS = 4        # at most this many swaps taken in a row
+
+
+def the_grid():
+    scen = s2.scenarios_grid()
+    return [dict(sc, dt=dt) for sc in scen for dt in s2.STEPS]
+
+
+def grid_summary(scores, grid_scen):
+    w = s2.scen_weights(grid_scen)
+    return {"mean": round(float(np.dot(scores, w)), 4), "worst": round(float(np.min(scores)), 4)}
+
+
+def take_swap(on_grid, tie=None):
+    """The swap to take: the one with the biggest grid mean margin, if that
+    margin is more than the tie threshold; else None (the build stays)."""
+    tie = s2.TIE if tie is None else tie
+    ok = [x for x in on_grid if x.get("grid") and x["grid"]["mean_margin"] > tie]
+    return max(ok, key=lambda x: x["grid"]["mean_margin"]) if ok else None
+
+
+def climb(goal, setup, curves, pick, key, suggested=None, log=print, rounds=CLIMB_ROUNDS):
+    """Muzzy's cross-check, done until it settles: swap rounds from the
+    search's pick; a swap is TAKEN when it wins on the whole grid by more
+    than the tie threshold (mean margin), then the swaps are tried again
+    from the new build. Stops when no swap wins by more than the tie (or
+    after `rounds` swaps). The final build and the suggested build then
+    play the same grid."""
+    cur, steps, first = tuple(pick), [], None
+    for r in range(rounds + 1):
+        rep = slot_swaps(goal, setup, curves, cur, key, log=log)
+        first = first or rep
+        best = max(rep["on_grid"], key=lambda x: x["grid"]["mean_margin"], default=None)
+        step = {"round": r + 1, "from": list(cur), "judged": rep["judged"], "wins_at_centre": len(rep["wins"]),
+                "beat_tie_at_centre": sum(x["beats_tie"] for x in rep["wins"]),
+                "best_on_grid": None if best is None else {k: best[k] for k in ("slot", "old", "new", "t", "margin")}
+                | {"grid_mean_margin": best["grid"]["mean_margin"], "grid_win_share": best["grid"]["win_share"]},
+                "report": rep if r else None}
+        steps.append(step)
+        took = take_swap(rep["on_grid"])
+        if took is None or r == rounds:
+            break
+        step["taken"] = {k: took[k] for k in ("slot", "old", "new", "t", "margin")} | {"grid": took["grid"]}
+        log(f"  climb round {r + 1}: slot {took['slot']} {took['old']} -> {took['new']} wins the grid by "
+            f"{took['grid']['mean_margin']:+.4f} (> tie {s2.TIE}): taken")
+        cur = tuple(took["order"])
+    grid_scen = the_grid()
+    orders = [cur] + ([tuple(suggested)] if suggested and tuple(suggested) != cur else [])
+    g = {tuple(r["order"]): r["scores"] for r in sp.judge_grid(goal, setup, curves, orders, grid_scen, key)}
+    centre = {tuple(r["order"]): r for r in s2.judge_builds(goal, setup, curves, orders, goal_key=key)}
+    final = {"order": list(cur), **grid_summary(g[cur], grid_scen), "centre_score": round(centre[cur]["score"], 4),
+             "per_buy": centre[cur]["per_buy"], "swaps_taken": [s["taken"] for s in steps if s.get("taken")]}
+    out = {"first_round": first, "steps": steps, "final": final}
+    if suggested:
+        sg = tuple(suggested)
+        sug = {"order": list(sg), **grid_summary(g[sg], grid_scen), "centre_score": round(centre[sg]["score"], 4),
+               "per_buy": centre[sg]["per_buy"]}
+        m = final["mean"] - sug["mean"]
+        out["final_vs_suggested"] = {"final": final["order"], "suggested": sug, "margin": round(m, 4), "tie": s2.TIE,
+                                     "verdict": verdict(m),
+                                     "by": scenario_wins(g[sg], g[cur], grid_scen)["by"]}
+    return out
+
+
+def verdict(m, tie=None):
+    tie = s2.TIE if tie is None else tie
+    return "beats it" if m > tie else "tie (within the threshold)" if m >= -tie else "loses to it"
+
+
 # ------------------------------------------------------------ 2. one basic goal
+NOT_SIM_CODE = ("basic_builds.py", "coach_tables.py", "item_types.py", "item_pools.py", "items_page.py")
+
+
+def sim_code_hash():
+    """sim2_cache.code_hash without this step's report / table / data-making
+    scripts (they never change a judged number: the pools they write are in
+    data/*.json, which IS hashed), so fixing a report line keeps the cache."""
+    import hashlib
+    h = hashlib.sha1()
+    for sub, ext in (("tools", ".py"), ("data", ".json")):
+        d = os.path.join(gamedata.ROOT, sub)
+        for n in sorted(os.listdir(d)):
+            if n.endswith(ext) and n not in NOT_SIM_CODE:
+                with open(os.path.join(d, n), "rb") as f:
+                    h.update(n.encode("utf-8") + b"\0" + f.read())
+    return h.hexdigest()
+
+
 def run_basic(key, goals=None, vv=None, log=sp.log):
     goals = goals or s2.load_goals()
     goal = goals[key]
@@ -222,13 +309,16 @@ def run_basic(key, goals=None, vv=None, log=sp.log):
     old = {n: KNOBS.get(n) for n in gk}
     KNOBS.update(gk)
     cache = sim2_cache.Cache(f"g_{key}")
+    cache.code = sim_code_hash()
     s2.pmap = cache.pmap
     t0 = time.time()
     try:
         with anchors_set(anc):
             res = sp.run_goal(key, goal, vv["shapers"], None)
             setup = s2.shaper_setup(sh)
-            res["swaps"] = slot_swaps(goal, setup, res["curves"], res["pick"]["order"], key, log=log)
+            cl = climb(goal, setup, res["curves"], res["pick"]["order"], key, suggested=res.get("live"), log=log)
+            res["swaps"] = cl.pop("first_round")       # every swap tried from the search's pick
+            res["climb"] = cl                           # the swaps taken, the final build, final vs suggested
     finally:
         KNOBS.update(old)
         s2.pmap = parallel.pmap
@@ -242,8 +332,10 @@ def run_basic(key, goals=None, vv=None, log=sp.log):
     with open(os.path.join(OUT_DIR, f"{key}.json"), "w", encoding="utf-8", newline="") as f:
         json.dump(res, f, indent=1, default=str)
     w = res["swaps"]["wins"]
-    log(f"  {key}: pick {res['pick']['order']}; vs suggested {res['vs_suggested']['margin']:+.4f} "
-        f"({res['vs_suggested']['verdict']}); {len(w)} winning swaps, {sum(x['beats_tie'] for x in w)} beat the tie")
+    fin, fvs = res["climb"]["final"], res["climb"].get("final_vs_suggested") or {}
+    log(f"  {key}: search pick {res['pick']['order']}; {len(w)} winning swaps from it, {sum(x['beats_tie'] for x in w)} beat the tie; "
+        f"basic build {fin['order']} (grid mean {fin['mean']:+.4f}); vs suggested {fvs.get('margin', float('nan')):+.4f} "
+        f"({fvs.get('verdict', '-')})")
     return res
 
 
@@ -255,9 +347,8 @@ def vs_suggested(res, tie=None):
     if not s:
         return {"margin": float("nan"), "verdict": "no suggested build judged"}
     m = p["mean"] - s["mean"]
-    verdict = "beats it" if m > tie else "tie (within the threshold)" if m >= -tie else "loses to it"
     return {"pick": p["order"], "suggested": s["order"], "pick_mean": p["mean"], "suggested_mean": s["mean"],
-            "margin": round(m, 4), "tie": tie, "verdict": verdict, "suggested_legal_in_pool": s["legal_for_goal"],
+            "margin": round(m, 4), "tie": tie, "verdict": verdict(m, tie), "suggested_legal_in_pool": s["legal_for_goal"],
             "pick_top_share": p["top_share"], "suggested_top_share": s["top_share"],
             "pick_worst": p["worst"], "suggested_worst": s["worst"]}
 
@@ -278,68 +369,85 @@ def load_results():
     return out
 
 
+def build_text(order, per_buy):
+    return ", ".join(f"{n} {fmt_t(b['t'])}" for n, b in zip(order, per_buy)) if per_buy else ", ".join(order)
+
+
+def where_text(g):
+    if not g:
+        return "-"
+    ws = [f"{k} {v['win_share']:.0%}" for k, v in g["by"].items() if v["win_share"] >= 0.5]
+    return f"{g['win_share']:.0%} of the grid (mean {g['mean_margin']:+.3f})" + (f"; {', '.join(ws)}" if ws else "")
+
+
 def write_report(allres=None):
     allres = allres if allres is not None else load_results()
     L = ["# Basic builds for the six junglers (Sim 2.0 step g)", "",
          "Made by `tools/basic_builds.py --report` from results/basic_builds/<goal>.json. Method and reading: notes/sim2/STEP_G.md.",
          f"Judge: duel 1, gank 1, reach 0.25. Tie threshold {s2.TIE}. 'mean' = the robustness grid's weighted mean score "
-         "(0 = even with a shaper who spent the same vim on plain stats).", ""]
-    L.append("| Jungler | Basic build (buy order, buy time) | grid mean | vs suggested | swaps that win (beat the tie) |")
-    L.append("|---|---|---|---|---|")
+         "(0 = even with a shaper who spent the same vim on plain stats).",
+         "- **Search pick** = the two-stage search's robust pick. **Basic build** = the search pick after the swaps that win "
+         "the whole grid by more than the tie (taken one at a time, re-tried after each).", ""]
+    L.append("| Jungler | Basic build (buy order, buy time) | grid mean | swaps taken | vs suggested | search pick |")
+    L.append("|---|---|---|---|---|---|")
     summary = {}
     for key, r in allres.items():
-        pb = r["pick"].get("per_buy") or []
-        order = ", ".join(f"{n} {fmt_t(b['t'])}" for n, b in zip(r["pick"]["order"], pb)) if pb else ", ".join(r["pick"]["order"])
-        vs = r["vs_suggested"]
-        w = r["swaps"]["wins"]
-        L.append(f"| {r['shaper'].capitalize()} | {order} | {r['pick']['mean']:+.3f} | {vs['margin']:+.3f} ({vs['verdict']}) | "
-                 f"{len(w)} ({sum(x['beats_tie'] for x in w)}) |")
-        summary[key] = {"shaper": r["shaper"], "pick": r["pick"]["order"], "buy_times": [b["t"] for b in pb],
-                        "levels": [b["level"] for b in pb], "mean": r["pick"]["mean"], "vs_suggested": vs,
-                        "winning_swaps": w, "swaps_on_grid": r["swaps"]["on_grid"]}
+        cl = r["climb"]
+        fin, fvs = cl["final"], cl.get("final_vs_suggested") or {}
+        taken = "; ".join(f"{t['slot']}: {t['old']} -> {t['new']}" for t in fin["swaps_taken"]) or "none"
+        L.append(f"| {r['shaper'].capitalize()} | {build_text(fin['order'], fin['per_buy'])} | {fin['mean']:+.3f} | {taken} | "
+                 f"{fvs.get('margin', float('nan')):+.3f} ({fvs.get('verdict', '-')}) | {', '.join(r['pick']['order'])} |")
+        summary[key] = {"shaper": r["shaper"], "basic_build": fin["order"], "buy_times": [b["t"] for b in fin["per_buy"]],
+                        "levels": [b["level"] for b in fin["per_buy"]], "grid_mean": fin["mean"], "grid_worst": fin["worst"],
+                        "swaps_taken": fin["swaps_taken"], "vs_suggested": fvs, "search_pick": r["pick"]["order"],
+                        "search_pick_vs_suggested": r["vs_suggested"], "winning_swaps_from_search_pick": r["swaps"]["wins"]}
     L.append("")
     for key, r in allres.items():
-        vs = r["vs_suggested"]
+        vs, cl = r["vs_suggested"], r["climb"]
+        fin, fvs = cl["final"], cl.get("final_vs_suggested") or {}
         L.append(f"## {r['shaper'].capitalize()}")
         L.append("")
         L.append(f"- Pool: {len(r['pool'])} items (data/item_pools.json). First back: {r['first_back'] or 'nothing (all into legendaries)'}; "
                  f"curves from the tree: {[a for a in r['curves_from']['policy']['actions'] if a != 'next']}.")
-        L.append(f"- Pick: **{', '.join(r['pick']['order'])}** (grid mean {r['pick']['mean']:+.3f}, worst {r['pick']['worst']:+.3f}, "
-                 f"top share {r['pick']['top_share']:.0%}). Identity: {r['pick'].get('identity')}.")
-        L.append(f"- Suggested: {', '.join(vs['suggested'])} (mean {vs['suggested_mean']:+.3f}, top share {vs['suggested_top_share']:.0%}"
-                 f"{'' if vs['suggested_legal_in_pool'] else '; holds items outside his pool'}). "
-                 f"Margin {vs['margin']:+.3f} vs tie {vs['tie']}: **{vs['verdict']}**.")
-        L.append(f"- Stage 1 -> 2: winner's stage-1 rank {r['check']['stage2_winner_stage1_rank']} of {r['stage1_count']}; "
-                 f"rank correlation {r['check']['spearman_all_judged']}.")
+        L.append(f"- **Basic build: {build_text(fin['order'], fin['per_buy'])}** (grid mean {fin['mean']:+.3f}, worst {fin['worst']:+.3f}).")
+        if fvs:
+            sg = fvs["suggested"]
+            L.append(f"- Suggested: {', '.join(sg['order'])} (grid mean {sg['mean']:+.3f}, worst {sg['worst']:+.3f}"
+                     f"{'' if vs.get('suggested_legal_in_pool', True) else '; holds items outside his pool'}). "
+                     f"Basic build - suggested = {fvs['margin']:+.3f} vs tie {fvs['tie']}: **{fvs['verdict']}**.")
+            lose = [f"{k} ({v['mean_margin']:+.3f})" for k, v in fvs["by"].items() if v["mean_margin"] < 0]
+            if lose:
+                L.append(f"  - where the suggested build is ahead: {', '.join(lose)}")
+        L.append(f"- Search pick: {', '.join(r['pick']['order'])} (grid mean {r['pick']['mean']:+.3f}, top share {r['pick']['top_share']:.0%}; "
+                 f"vs suggested {vs['margin']:+.3f}, {vs['verdict']}). Identity: {r['pick'].get('identity')}.")
+        L.append(f"- Stage 1 -> 2: the stage-2 winner's stage-1 rank {r['check']['stage2_winner_stage1_rank']} of {r['stage1_count']:,}; "
+                 f"rank correlation {r['check']['spearman_all_judged']} (all judged), {r['check']['spearman_top_n']} (top N).")
+        for st in cl["steps"]:
+            b = st["best_on_grid"]
+            t = st.get("taken")
+            L.append(f"- Swap round {st['round']} from {', '.join(st['from'])}: {st['judged']} swaps, {st['wins_at_centre']} win at the centre "
+                     f"({st['beat_tie_at_centre']} beat the tie); best on the grid: slot {b['slot']} {b['old']} -> {b['new']} "
+                     f"{b['grid_mean_margin']:+.4f}" + (" -> **taken**" if t else " -> not taken (inside the tie)"))
+        L.append("")
+        L.append("Every swap that wins at the centre, from the search pick:")
         L.append("")
         L.append("| slot | buy | old -> new | margin (whole game) | at that buy | beats tie? | on the grid: wins where |")
         L.append("|---|---|---|---|---|---|---|")
         grid = {(x["slot"], x["new"]): x.get("grid") for x in r["swaps"]["on_grid"]}
-        shown = r["swaps"]["wins"] or []
-        for x in shown:
-            g = grid.get((x["slot"], x["new"]))
-            where = "-"
-            if g:
-                ws = [f"{k} {v['win_share']:.0%}" for k, v in g["by"].items() if v["win_share"] >= 0.5]
-                where = f"{g['win_share']:.0%} of the grid" + (f"; {', '.join(ws)}" if ws else "")
+        for x in r["swaps"]["wins"]:
             L.append(f"| {x['slot']} | {fmt_t(x['t'])} lv{x['level']} | {x['old']} -> {x['new']} | {x['margin']:+.4f} | "
-                     f"{x['at_buy']:+.4f} | {'yes' if x['beats_tie'] else 'no'} | {where} |")
-        if not shown:
+                     f"{x['at_buy']:+.4f} | {'yes' if x['beats_tie'] else 'no'} | {where_text(grid.get((x['slot'], x['new'])))} |")
+        if not r["swaps"]["wins"]:
             L.append("| - | - | no swap wins at the centre | - | - | - | - |")
         L.append("")
-        L.append("Best swap per slot (wins or not), and where it wins on the grid:")
+        L.append("Best swap per slot from the search pick (wins or not), and where it wins on the grid:")
         L.append("")
         for x in r["swaps"]["best_per_slot"]:
-            g = grid.get((x["slot"], x["new"]))
-            gt = ""
-            if g:
-                top = sorted(g["by"].items(), key=lambda kv: -kv[1]["mean_margin"])[:2]
-                gt = f"; grid: wins {g['win_share']:.0%} of scenarios, most in " + ", ".join(
-                    f"{k} ({v['mean_margin']:+.3f})" for k, v in top)
-            L.append(f"- slot {x['slot']} ({fmt_t(x['t'])}): {x['old']} -> {x['new']} {x['margin']:+.4f}{gt}")
+            L.append(f"- slot {x['slot']} ({fmt_t(x['t'])}): {x['old']} -> {x['new']} {x['margin']:+.4f}; "
+                     f"grid: {where_text(grid.get((x['slot'], x['new'])))}")
         L.append("")
     with open(os.path.join(RESULTS, "basic_builds.md"), "w", encoding="utf-8", newline="") as f:
-        f.write("\n".join(L) + "\n")
+        f.write(chr(10).join(L) + chr(10))
     with open(os.path.join(RESULTS, "basic_builds.json"), "w", encoding="utf-8", newline="") as f:
         json.dump({"note": "tools/basic_builds.py --report: one row per basic goal (full results in results/basic_builds/).",
                    "tie": s2.TIE, "goals": summary}, f, indent=1, default=str)

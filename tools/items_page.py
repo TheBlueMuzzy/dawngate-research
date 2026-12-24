@@ -74,26 +74,29 @@ for it in items:
     r['icon_file'] = it['name'].lower().replace(' ', '_').replace("'", '') + '.png'
     r['icon_i'] = len(rows)
     rows.append(r)
-# Per-shaper worth (Sim 2.0 step b, results/vim_values.md): "Worth / price" = what the passive does for him / what it costs;
-# "Vim curve" = (stats + measured passive worth) / price. Legendaries only, 4 shapers.
-import re
-VV = open(f'{ROOT}/results/vim_values.md', encoding='utf-8').read()
-SHAPERS_VV = ('Basko', 'Petrus', 'Salous', 'Freia')
+# Per-shaper worth (Sim 2.0 step g, results/coach_worth.json, made by tools/coach_tables.py from results/vim_values_g.json:
+# today's sim, his own curve): under his BASIC goal (duel 1 / gank 1 / reach 0.25).
+#   value_<shaper> = (stats at vim rates + measured passive worth) / price ("Worth to <shaper>", the vim curve)
+#   worth_<shaper> = passive worth / passive price (None when the passive is priced under 100 vim)
+#   goals_<shaper> = the same efficiency under each of his goals {goal key: efficiency} (worth is per goal, never one number)
+# Legendaries only, all 6 junglers. (Before step g: 4 shapers from results/vim_values.md, 2026-12-22.)
+SHAPERS_VV = ('basko', 'petrus', 'salous', 'freia', 'desecrator', 'viridian')
+CW = json.load(open(f'{ROOT}/results/coach_worth.json', encoding='utf-8'))['shapers']
 for sh in SHAPERS_VV:
-    part = VV.split(f'## {sh}\n', 1)[1].split('\n## ', 1)[0]
-    tab = part.split('| Item | Price | Passive price', 1)[1]
-    got = {}
-    for line in tab.splitlines()[2:]:
-        if not line.startswith('|'):
-            break
-        c = [x.strip() for x in line.strip('|').split('|')]
-        num = lambda s: float(s) if re.fullmatch(r'-?\d+(\.\d+)?', s) else None   # '-' = no passive price to compare
-        got[c[0]] = (num(c[5]), num(c[7].split()[0]) if c[7].split() else None)
+    got = {x['item']: x for x in CW[sh]['items']}
     for r in rows:
-        w = got.get(r['name'])
-        r[f'worth_{sh.lower()}'] = w[0] if w else None
-        r[f'value_{sh.lower()}'] = w[1] if w else None
+        x = got.get(r['name'])
+        g = x['goals'][f'{sh}_basic'] if x else None
+        r[f'worth_{sh}'] = g['passive_ratio'] if g else None
+        r[f'value_{sh}'] = g['efficiency'] if g else None
+        r[f'goals_{sh}'] = {k: v['efficiency'] for k, v in x['goals'].items()} if x else None
+        r[f'pool_{sh}'] = x['in_basic_pool'] if x else None
 print('per-shaper rows', sum(1 for r in rows if r['worth_basko'] is not None))
+# Item type tags from what the passives do (step g, data/item_types.json, tools/item_types.py).
+TY = json.load(open(f'{ROOT}/data/item_types.json', encoding='utf-8'))
+for r in rows:
+    t = TY['items'].get(r['name'])
+    r['type_tags'] = ', '.join(t['tags']) if t and t['tags'] else '-'
 
 meta = [
     {'label': 'make_items.py', 'value': open(__file__, encoding='utf-8').read(), 'type': 'code', 'lang': 'python'},

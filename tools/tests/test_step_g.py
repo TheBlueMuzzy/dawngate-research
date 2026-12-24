@@ -277,6 +277,44 @@ def test_scenario_wins_groups():
     assert r["by"]["mix=phys"]["mean_margin"] == pytest.approx(0.05) and r["by"]["mix=magic"]["mean_margin"] == pytest.approx(0.04)
 
 
+def test_take_swap_only_past_the_tie_on_the_grid():
+    on_grid = [{"new": "A", "grid": {"mean_margin": 0.03}}, {"new": "B", "grid": {"mean_margin": 0.06}},
+               {"new": "C", "grid": {"mean_margin": 0.05}}, {"new": "D"}]
+    assert bb.take_swap(on_grid, tie=0.04)["new"] == "B"
+    assert bb.take_swap(on_grid[:1], tie=0.04) is None          # wins, but inside the tie: the build stays
+    assert bb.verdict(0.05, 0.04) == "beats it" and bb.verdict(-0.04, 0.04) == "tie (within the threshold)"
+    assert bb.verdict(-0.041, 0.04) == "loses to it"
+
+
+def test_climb_takes_winning_swaps_until_none_beats_the_tie(monkeypatch):
+    """The climb on a toy scorer: an item's score is fixed; the build's score
+    = the sum. It swaps in the best items one at a time and stops."""
+    worth = {"A": 0.0, "B": 0.0, "C": 0.0, "D": 0.0, "E": 0.0, "F": 0.0, "X": 0.10, "Y": 0.05, "Z": 0.01}
+    goal = {"name": "t", "shaper": "basko", "required": [], "forbidden": [], "first": [], "pool": list(worth), "judge": {"duel": 1.0}}
+    monkeypatch.setattr(s2, "legal", lambda o, g: len(set(o)) == 6)
+    monkeypatch.setattr(s2, "goal_pool", lambda g: list(worth))
+    monkeypatch.setattr(s2, "scenarios_grid", lambda: [{"label": "m", "enemy": 1.0, "timing": 1.0, "w": 1.0, "mix": 0.4}])
+
+    def score(o):
+        return sum(worth[n] for n in o)
+
+    def judge_builds(goal, setup, curves, orders, goal_key=None):
+        return [{"order": list(o), "score": score(o),
+                 "per_buy": [{"k": i + 1, "t": 600 + 60 * i, "level": 8 + i, "score": score(o)} for i in range(6)]} for o in orders]
+
+    def judge_grid(goal, setup, curves, orders, grid_scen, key):
+        return [{"order": list(o), "scores": [score(o)] * len(grid_scen)} for o in orders]
+    monkeypatch.setattr(s2, "judge_builds", judge_builds)
+    monkeypatch.setattr(sp, "judge_grid", judge_grid)
+    out = bb.climb(goal, {}, {}, tuple("ABCDEF"), "k", suggested=list("ABCDEZ"), log=lambda m: None)
+    taken = [t["new"] for t in out["final"]["swaps_taken"]]
+    assert taken == ["X", "Y"]                                   # Z (+0.01) is inside the tie: not taken
+    assert "X" in out["final"]["order"] and "Y" in out["final"]["order"] and "Z" not in out["final"]["order"]
+    assert out["final"]["mean"] == pytest.approx(0.15)
+    assert out["final_vs_suggested"]["margin"] == pytest.approx(0.14) and out["final_vs_suggested"]["verdict"] == "beats it"
+    assert len(out["steps"]) == 3 and "taken" not in out["steps"][-1]
+
+
 # ------------------------------------------------------------ coach tables
 def test_profile_from_book():
     book = [(10.0, "physical", 100.0), (11.0, "magic", 100.0), (12.9, "magic", 100.0), (14.0, "physical", 100.0)]
@@ -286,9 +324,15 @@ def test_profile_from_book():
 
 
 def test_classify_thresholds():
-    assert ct.classify({"magic_share": 0.8, "burst_share": 0.6, "hard_cc_s": 0.0}) == ["magic", "burst"]
-    assert ct.classify({"magic_share": 0.1, "burst_share": 0.2, "hard_cc_s": 2.0}) == ["physical", "sustained", "cc_heavy"]
-    assert ct.classify({"magic_share": 0.5, "burst_share": 0.4, "hard_cc_s": 1.0}) == []
+    cuts = (0.5, 0.65)
+    assert ct.classify({"magic_share": 0.8, "burst_share": 0.7, "hard_cc_s": 0.0}, cuts) == ["magic", "burst"]
+    assert ct.classify({"magic_share": 0.1, "burst_share": 0.4, "hard_cc_s": 2.0}, cuts) == ["physical", "sustained", "cc_heavy"]
+    assert ct.classify({"magic_share": 0.5, "burst_share": 0.6, "hard_cc_s": 1.0}, cuts) == []
+
+
+def test_burst_cuts_split_in_thirds():
+    lo, hi = ct.burst_cuts([0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9])
+    assert lo == pytest.approx(0.5) and hi == pytest.approx(0.7)
 
 
 def test_group_values_relative_to_all_kits():

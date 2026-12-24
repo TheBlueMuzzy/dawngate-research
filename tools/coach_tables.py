@@ -45,8 +45,9 @@ BURST_WINDOW_S = 3.0
 PROFILE_RULES = {
     "physical": "70% or more of what it dealt him was physical",
     "magic": "70% or more was magic",
-    "burst": f"half or more of its damage landed in the first {BURST_WINDOW_S:.0f} s of the fight",
-    "sustained": f"under a third landed in the first {BURST_WINDOW_S:.0f} s (it wins by keeping up the damage)",
+    "burst": f"the third of the kits that land the biggest share of their damage in the first {BURST_WINDOW_S:.0f} s "
+             "(a relative cut: in a duel every kit opens with its abilities, so an absolute line puts nearly all of them in 'burst')",
+    "sustained": f"the third that land the smallest share in the first {BURST_WINDOW_S:.0f} s (they win by keeping up the damage)",
     "cc_heavy": "1.5 s or more of hard crowd control on him per fight",
 }
 
@@ -196,16 +197,23 @@ def _profile_job(sh, enemy, dt):
     return p
 
 
-def classify(p):
-    """The groups an enemy kit's profile falls in (PROFILE_RULES)."""
+def burst_cuts(shares):
+    """(sustained at or below, burst at or above): the kits' first-3 s shares split in thirds."""
+    xs = np.array(sorted(shares), dtype=float)
+    return float(np.quantile(xs, 1 / 3)), float(np.quantile(xs, 2 / 3))
+
+
+def classify(p, cuts=(1 / 3, 0.5)):
+    """The groups an enemy kit's profile falls in (PROFILE_RULES); cuts =
+    burst_cuts over all kits (sustained <= cuts[0], burst >= cuts[1])."""
     g = []
     if p["magic_share"] <= 0.3:
         g.append("physical")
     if p["magic_share"] >= 0.7:
         g.append("magic")
-    if p["burst_share"] >= 0.5:
+    if p["burst_share"] >= cuts[1]:
         g.append("burst")
-    if p["burst_share"] < 1 / 3:
+    if p["burst_share"] <= cuts[0]:
         g.append("sustained")
     if p["hard_cc_s"] >= 1.5:
         g.append("cc_heavy")
@@ -224,8 +232,11 @@ def enemy_profiles(enemies=None, shapers=SHAPERS):
         rs = res[q * n:(q + 1) * n]
         p = {k: round(float(np.mean([r[k] for r in rs])), 3) for k in ("magic_share", "burst_share", "hard_cc_s", "slow_s", "dealt", "ttk")}
         p["jungler_wins"] = round(float(np.mean([r["won"] for r in rs])), 3)
-        p["groups"] = classify(p)
         out[e] = p
+    cuts = burst_cuts([p["burst_share"] for p in out.values()])
+    for p in out.values():
+        p["groups"] = classify(p, cuts)
+        p["burst_cuts"] = [round(c, 3) for c in cuts]
     return out
 
 
