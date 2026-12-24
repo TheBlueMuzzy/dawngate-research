@@ -254,7 +254,8 @@ Judge: tools/route_order.py (early score: clear + walk to lane + level 3/6 ganks
 
 ## Tests
 - `python -m pytest tools/tests -q`: **448 passed** (5 min 33 s, 2026-12-24 05:00).
-- After the review fixes: **448 passed** (6 min 57 s, 2026-12-24 06:10). The tests that pin old-Haste numbers run on the old set (tools/tests/conftest.py `old_haste`) and still pass.
+- After the review fixes: **448 passed** (6 min 57 s, 2026-12-24 06:10).
+- After tree pass 2 + the new sensitivity file: **448 passed** (4 min 55 s, 2026-12-24 07:20). The tests that pin old-Haste numbers run on the old set (tools/tests/conftest.py `old_haste`) and still pass.
 
 ## Runs (late)
 - Sensitivity: done (the first try died at 05:44, 'insufficient system resources' with another session's run on the machine; re-run in 3 pieces, 05:45-06:08).
