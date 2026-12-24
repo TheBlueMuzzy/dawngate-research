@@ -1,0 +1,161 @@
+{
+ "armor": {
+  "order": [
+   "Passion",
+   "Decay",
+   "Ambition",
+   "Adamance",
+   "Defiance",
+   "Justice"
+  ],
+  "stats_25": {
+   "max_hp": 3118,
+   "armor": 211,
+   "mr": 48,
+   "power": 174,
+   "haste": 45
+  },
+  "ttk_11": 5.1,
+  "ttk_16": 5.7,
+  "full": {
+   "items": [
+    "Passion",
+    "Decay",
+    "Ambition",
+    "Adamance",
+    "Defiance",
+    "Justice"
+   ],
+   "gank": 3.0775,
+   "duel": 0.1545,
+   "score": 1.616
+  },
+  "alt": {
+   "Faith": {
+    "sell": "Ambition",
+    "score": 1.5888,
+    "duel": 0.1214,
+    "all": {
+     "Passion": 1.5852,
+     "Decay": 0.9796,
+     "Ambition": 1.5888,
+     "Justice": 1.4108
+    }
+   },
+   "Stability": {
+    "sell": "Justice",
+    "score": 1.5845,
+    "duel": 0.1393,
+    "all": {
+     "Passion": 1.5513,
+     "Decay": 0.9755,
+     "Ambition": 1.4961,
+     "Justice": 1.5845
+    }
+   }
+  }
+ },
+ "scaling": {
+  "order": [
+   "Strife",
+   "Justice",
+   "Glory",
+   "Prosperity",
+   "Rebirth",
+   "Faith"
+  ],
+  "stats_25": {
+   "max_hp": 4322,
+   "armor": 154,
+   "mr": 125,
+   "power": 105,
+   "haste": 55
+  },
+  "ttk_11": 4.13,
+  "ttk_16": 7.63,
+  "full": {
+   "items": [
+    "Strife",
+    "Justice",
+    "Glory",
+    "Prosperity",
+    "Rebirth",
+    "Faith"
+   ],
+   "gank": 3.098,
+   "duel": 0.1715,
+   "score": 1.6348
+  },
+  "alt": {
+   "Stability": {
+    "sell": "Rebirth",
+    "score": 1.5281,
+    "duel": 0.0066,
+    "all": {
+     "Justice": 0.9012,
+     "Glory": 0.8081,
+     "Rebirth": 1.5281,
+     "Faith": 1.5014
+    }
+   }
+  }
+ },
+ "burst": {
+  "order": [
+   "Potency",
+   "Destruction",
+   "Decay",
+   "Strife",
+   "Judgement",
+   "Justice"
+  ],
+  "stats_25": {
+   "max_hp": 2889,
+   "armor": 76,
+   "mr": 48,
+   "power": 233,
+   "haste": 50
+  },
+  "ttk_11": 3.35,
+  "ttk_16": 3.85,
+  "full": {
+   "items": [
+    "Potency",
+    "Destruction",
+    "Decay",
+    "Strife",
+    "Judgement",
+    "Justice"
+   ],
+   "gank": 3.121,
+   "duel": -0.0866,
+   "score": 1.5172
+  },
+  "alt": {
+   "Faith": {
+    "sell": "Destruction",
+    "score": 1.696,
+    "duel": 0.1613,
+    "all": {
+     "Destruction": 1.696,
+     "Decay": 1.6727,
+     "Strife": 1.6852,
+     "Judgement": 1.6622,
+     "Justice": 1.6109
+    }
+   },
+   "Stability": {
+    "sell": "Destruction",
+    "score": 1.5939,
+    "duel": -0.0054,
+    "all": {
+     "Destruction": 1.5939,
+     "Decay": 1.5689,
+     "Strife": 1.5586,
+     "Judgement": 1.5498,
+     "Justice": 1.5231
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+last card's Burst ['Potency', 'Destruction', 'Decay', 'Strife', 'Judgement', 'Justice']: {'order': ['Potency', 'Destruction', 'Decay', 'Strife', 'Judgement', 'Justice'], 'burst11': 0.9952, 'burst16': 0.8673, 'ttk11': 3.35, 'ttk16': 3.85, 'margin16': -0.0375, 'score': 0.8372}
+  add Destruction   0.750
+  add Rage          0.916
+  add Divinity      0.976
+  add Decay         1.170
+PICK {'order': ['Judgement', 'Destruction', 'Divinity', 'Potency', 'Rage', 'Decay'], 'burst11': 1.0, 'burst16': 1.0, 'ttk11': 2.35, 'ttk16': 2.33, 'margin16': 0.169, 'score': 1.2812}  stats25 {'max_hp': 2268, 'armor': 76, 'mr': 48, 'power': 254, 'haste': 30}
+  also {'order': ['Potency', 'Judgement', 'Destruction', 'Rage', 'Divinity', 'Decay'], 'burst11': 1.0, 'burst16': 1.0, 'ttk11': 2.85, 'ttk16': 2.33, 'margin16': 0.169, 'score': 1.1696}
+  also {'order': ['Potency', 'Destruction', 'Divinity', 'Judgement', 'Rage', 'Decay'], 'burst11': 1.0, 'burst16': 1.0, 'ttk11': 2.85, 'ttk16': 2.33, 'margin16': 0.169, 'score': 1.1696}
+  also {'order': ['Judgement', 'Destruction', 'Decay', 'Potency', 'Rage', 'Divinity'], 'burst11': 1.0, 'burst16': 1.0, 'ttk11': 2.85, 'ttk16': 2.33, 'margin16': 0.169, 'score': 1.1696}
+first back ['Resilience', 'Aggression'] (+0.112)
+alt Faith: sell Decay burst 1.088 margin16 +0.113
+alt Stability: sell Decay burst 1.088 margin16 -0.118

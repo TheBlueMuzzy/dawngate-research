@@ -1,0 +1,77 @@
+{
+ "note": "Petrus Scaling tab = the Glory tank (Muzzy 2026-12-21: \"glory fits a tanky\nbuild best. put it in whichever is the tanky build\"): its first back (parts of\nits own core only) and its Alt final (Faith = MR item, Stability = vs high CC:\nwhich item each replaces best on the tab judge, gank + duel).\n\n    python tools/petrus_scaling_alt.py -> results/petrus_scaling_alt.json + .log",
+ "order": [
+  "Strife",
+  "Glory",
+  "Justice",
+  "Prosperity",
+  "Rebirth",
+  "Subjugation"
+ ],
+ "base": {
+  "order": [
+   "Strife",
+   "Glory",
+   "Justice",
+   "Prosperity",
+   "Rebirth",
+   "Subjugation"
+  ],
+  "core": 1.5588,
+  "full": 1.4848,
+  "duel16": 0.1233,
+  "score": 1.5218
+ },
+ "alt": {
+  "Faith": {
+   "sell": "Subjugation",
+   "order": [
+    "Strife",
+    "Glory",
+    "Justice",
+    "Prosperity",
+    "Rebirth",
+    "Faith"
+   ],
+   "core": 1.5588,
+   "full": 1.6267,
+   "duel16": 0.1553,
+   "score": 1.5928
+  },
+  "Stability": {
+   "sell": "Rebirth",
+   "order": [
+    "Strife",
+    "Glory",
+    "Justice",
+    "Prosperity",
+    "Stability",
+    "Subjugation"
+   ],
+   "core": 1.5588,
+   "full": 1.5007,
+   "duel16": 0.0149,
+   "score": 1.5297
+  }
+ },
+ "first_back": {
+  "buys": [
+   "Life",
+   "Might"
+  ],
+  "inventory": [
+   "Resilience",
+   "Life",
+   "Might"
+  ],
+  "cost": 1280,
+  "farm_by_10": 78.0,
+  "level_by_10": 9.0,
+  "xp_by_10": 4767,
+  "vim_by_10": 4127,
+  "health_10": 1529,
+  "loop_part": 0.0181,
+  "duel8": 0.2518,
+  "score": 0.1349
+ }
+}
