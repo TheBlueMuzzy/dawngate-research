@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\joebr\Documents\dev\research\dawngate\tools\starting_items.py", line 14, in <module>
+    if importlib.util.find_spec(m.split(".")[0]) is None or isinstance(sys.modules.get(m.split(".")[0]), MagicMock):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 108, in find_spec
+ValueError: scipy.__spec__ is not set
