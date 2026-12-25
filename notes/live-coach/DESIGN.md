@@ -27,12 +27,17 @@ Started 2026-12-25. Wireframe stage: nothing here is built into a live app. Earl
 - **Abilities:** show the spells (learned at 1, 10 and 20: that is why 10 and 20 have no ability point).
 - **Categories:** "I'm not sure these are all the right categories ... let's define them first." Icons come after that (his ideas: hammer = Build, flame = Vim, fist = Fights, minion silhouette = Farm).
 
-## OPEN, his pick (asked 2026-12-25)
-1. **Which messages may the top box show?** Until he picks, it shows only "ability point unspent" and "enough Vim for X", else a placeholder. Proposed: Vim / farm behind or ahead of your usual · Vim unspent for over a minute · camps left up · deaths above your usual · off your build · ability point unspent.
-2. **Which categories?** Proposed: Farm (creatures + minions killed), Spending (Vim turned into the right items), Fighting (kills + assists), Survival (deaths), Objectives (ones he was there for). Vim total = a headline number, not a grade: Farm and Vim now count nearly the same thing twice.
+### His picks (2026-12-25), after seeing the lists
+- **Messages, only these:** Take Parasite · Take a spirit well · Buy X · Farm more · X buff up · Consider X spell · Sell X for Y. "if I didn't call it out. then i didn't like it from your list. mostly because the things you were syaing were all pretty visible elsewhere."
+- **Items** (was Build): "how many items you 'should' have at any time ... you should have 3 Legendary, but you only have 2 legendary and a basic, so you're behind, and thus some grade is given."
+- **Vim:** "should be around this vim value at this point ... essentially equivalent to Items in a way. so maybe we try it for now, but it might go."
+- **KDA** (was Fights): "Assists can just count nearly the same as kills ... supports don't always get kills, but they do participate. KDA = successful fight participation".
+- **Farm:** "good as is i think."
+- **Objectives:** keep, it's the team's: "the grade may make you realize you need to help, or get the team to go for something. Again, measured against what other games have accomplished by this time."
+- **Icons:** "much simpler icons ... some are too detailed, and don't even match" -> five plain solid shapes drawn as one set (hammer, flame, fist, minion, flag). The flag is my pick.
 
 ## Mock-up 3 (2026-12-25), waiting for his notes. My calls, not his:
-- **Bar ends:** the lowest and highest of the 79 real junglers at that minute (high end stretched if his usual is above it); Build 0-120%, Objectives 0-100%. Past the end = full bar. Numbers are in the hover card.
+- **Bar ends:** the lowest and highest of the 79 real junglers at that minute (high end stretched if his usual is above it). Past the end = full bar. Numbers are in the hover card.
 - **Trees:** green dot = already held. A part he holds counts for the next item first.
 - **Spells:** the guide's picks dimmed until learned, then the one he really took.
 
@@ -43,25 +48,29 @@ Started 2026-12-25. Wireframe stage: nothing here is built into a live app. Earl
 - **Abilities:** solid = points spent, outline = the guide's order for what's left.
 - **Ping:** when a message appears.
 
-| Grade | Measured by | 50 (typical) is | Weight |
-|---|---|---|---|
-| Build | worth held / worth the guide's build should have by now | the middle human jungler's share of plan (about 55-75%); on plan = 85 (S) | 25% |
-| Vim | total Vim earned | the middle human jungler at this minute | 25% |
-| Fights | kills minus deaths | same | 20% |
-| Farm | creatures + minions killed | same | 15% |
-| Objectives | team share: Parasite 3, well 2, binding 1 | an even split | 15% |
+| Grade (20% each) | Measured by |
+|---|---|
+| Items | legendaries finished; a part counts as its price's share of a legendary (2,800) |
+| Vim | total Vim earned |
+| KDA | kills + 0.8 x assists - deaths |
+| Farm | creatures + minions killed |
+| Objectives | bindings + spirit wells our team took (1 each) |
 
-- **Letters:** S+ 95, S 85, A 65, B 40, C 20, D 8, F. For Vim, Fights and Farm that is his place among real junglers.
+- **Letters:** S+ 95, S 85, A 65, B 40, C 20, D 8, F. Every grade is his place among real junglers at that minute (Objectives: our team's place among their teams).
 - **Report card:** letters = average over the match; bars = the final numbers; best stretch; what to work on; final build.
 
 ## The yardstick: humans.json
-- 79 human Hunters from the 40 newest all-human main-server matches of 20+ minutes (2026-12-25, listed as custom games). Per minute to 37:00. No names kept. Build uses the 36 of them who played one of the guide's six shapers.
-- **"Usual" is a stand-in:** his 3 server matches (1081, 1096, 1098) are practice games with 7-9 bots each, so no match of his against people is known yet. The real coach needs two averages: vs bots and vs people. No usual for Objectives yet.
+- 79 human Hunters from the 40 newest all-human main-server matches of 20+ minutes (2026-12-25). Per minute to 37:00. No names kept. The pages are cached in results/live_feed/pages/ (git-ignored).
+- **Guessed part:** public pages don't say when assists happen, so a jungler's final assists are spread over his teammates' kills.
+- **Left out:** Parasite. Public pages don't show who took it, so it can't be compared and isn't in the Objectives grade.
+- **"Usual" is a stand-in:** his 3 server matches (1081, 1096, 1098) are practice games with 7-9 bots each, so no match of his against people is known yet. The real coach needs two averages: vs bots and vs people.
 
 ## Known weak spots
 - Many shapers have no damage profile (coach_threat.json has 16), so the magic share is a guess for some teams. The guide has defence swaps for Basko, Freia and Petrus only.
-- Public pages have no assists over time and no Parasite events. The yardstick mixes shapers, winners and losers, and thins out after 20:00.
+- "Sell X for Y" needs six finished legendaries; neither recording got there. Forced with five, it stayed silent (nothing left was worth more to him) and only spoke with the margin switched off. The margin (300 Vim of worth) is a guess.
+- "Consider X spell" always names the guide's pick, not one chosen for this enemy team.
+- The yardstick mixes shapers, winners and losers, and thins out after 20:00.
 - Vision is not graded: neither recording has ward records.
 
 ## Files (`wireframe/`)
-- `humans.mjs` fetches the yardstick (about a minute, one request a second) · `grade.mjs <match folders>` grades recordings and builds `index.html` from `page.html` · `build.mjs` = what a build is worth · all first-guess numbers are in RULES at the top of `grade.mjs` · the page loads its icons from `site/public/img`, so open it from inside the repo · his 3 match pages sit in results/live_feed/his/ (git-ignored).
+- `humans.mjs` fetches the yardstick (about a minute, one request a second) · `grade.mjs <match folders>` grades recordings and builds `index.html` from `page.html` · `build.mjs` = items, the guide's build and the five graded numbers · all first-guess numbers are in RULES at the top of `grade.mjs` · the page loads its icons from `site/public/img`, so open it from inside the repo · his 3 match pages sit in results/live_feed/his/ (git-ignored).

@@ -21,7 +21,7 @@ b{font-weight:700}img{display:block}
 #now svg{width:74%}#now .serif{font-size:4.2rem;text-wrap:balance}#now p{margin:.6rem 0 0;font-size:2.1rem;font-weight:600}
 #now.flash{animation:f .8s}@keyframes f{0%,45%{box-shadow:0 0 0 .7rem #fff}100%{box-shadow:0 0 0 0 #fff0}}
 @media(prefers-reduced-motion:reduce){#now.flash{animation:none}}
-.buy{--f:#8a6410}.rank{--f:#23599f}.none{--f:transparent;border:.2rem dashed #55565e;color:var(--dim)}.none .art{display:none!important}
+.buy{--f:#8a6410}.rank{--f:#23599f}.farm{--f:#23603d}.go{--f:#6a37a8}.none{--f:var(--panel)}.none>*{display:none!important}
 #soon{display:flex;flex-direction:column;gap:.55rem}
 h2{margin:0;font-size:1.6rem}
 .s{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;gap:1rem;align-items:center;font-size:1.5rem;font-weight:600;line-height:1.1}
@@ -33,9 +33,9 @@ h2{margin:0;font-size:1.6rem}
 /* 2: grades */
 #cats{grid-template-columns:repeat(5,minmax(0,1fr))}
 .cat{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.cat .t{display:flex;justify-content:space-between;align-items:baseline;font-size:1.6rem}.cat .t i{font-style:normal;font-size:1.15rem;font-weight:700}
+.cat .t{display:flex;justify-content:space-between;align-items:center;height:2.2rem;font-size:1.6rem}.cat .t b{display:flex;gap:.6rem;align-items:center}.ic{width:1.9rem;height:1.9rem;flex:none}.cat .mid small{display:block;font-size:1.3rem;font-weight:600;color:var(--dim);text-align:right}.cat .mid strong{line-height:1.05;text-align:right}.cat .t i{font-style:normal;font-size:1.15rem;font-weight:700}
 .up{color:#6fdc8c}.down{color:#ff8a80}
-.cat .g{font-size:5.4rem}.cat .mid{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.cat .mid strong{font-size:2.9rem;font-weight:700;font-variant-numeric:tabular-nums}
+.cat .g{font-size:5.4rem}.cat .mid{height:5.6rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}.cat .mid strong{font-size:2.9rem;font-weight:700;font-variant-numeric:tabular-nums}
 /* one bar: fill = you now, tall white line = your usual, faint line = real players */
 .bar{position:relative;height:2.2rem;margin:.6rem 0 .5rem;cursor:help}
 .bar u{display:block;height:100%;border-radius:.4rem;background:var(--tile);overflow:hidden}.bar u i{display:block;height:100%;background:var(--h)}
@@ -113,10 +113,10 @@ const IMG='../../../site/public/img/',$=i=>document.getElementById(i),n=v=>v.toL
 const letter=v=>v==null?'–':D.bands.find(b=>v>=b[1])[0];
 const HUE={'S+':'#ffd75e',S:'#ffd75e',A:'#6fdc8c',B:'#7fb2ff',C:'#e8e4d8',D:'#ffa24a',F:'#ff6b66','–':'#8d8c86'},hue=v=>HUE[letter(v)];
 const SLOT={Q:'#f0666a',W:'#5aa2f0',E:'#5cc470',R:'#e6c263'};
-const HOME='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 52 50 18l38 34M26 46v38h48V46"/></svg>',TICK='<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-9"/></svg>';
+const TICK='<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-9"/></svg>';
 const CAMP={parasite:'parasite',well:'minimap-spirit-well',fungus:'fungus-medium',ugger:'ugger-medium',fish:'fish-medium',pig:'money-pig-large','buff-fungus':'shroomling-queen-fungus-buff','buff-ugger':'ugger-chieftain-buff','buff-fish':'scarscale-fish-buff'};
 const item=x=>IMG+'items/'+x.toLowerCase().replace(/ /g,'-')+'.png',abil=k=>`${IMG}abilities/${m.key}-${k.toLowerCase()}.png`;
-const art=a=>{if(!a||a==='home')return HOME;if(a==='me')return `<img src="${IMG}portraits/${m.key}.png" alt="">`;const [k,v]=a.split(':');return `<img src="${k==='item'?item(v):k==='ability'?abil(v):IMG+'camps/'+CAMP[v]+'.png'}" alt="">`};
+const art=a=>{if(!a)return '';const [k,v]=a.split(':');return `<img src="${k==='item'?item(v):k==='spell'?IMG+'spells/'+v.toLowerCase()+'.png':IMG+'camps/'+CAMP[v]+'.png'}" alt="">`};
 /* stat words in the game's colours, as in the guide */
 const WORDS='Health Regen per 5 Seconds|Health Regen|Regen/5s|Magic Resist(?:ance)?|MR|Lifedrain(?: [(]%[)])?|Movement Speed(?: [(]%[)])?|Mastery|Power|Haste|Health|Armor';
 const RE=new RegExp(`([(][+]\\d[\\d.]*%[^)]*[)]|(?:[+]?\\d[\\d.]*%?\\s)?(?:${WORDS}))`,'g');
@@ -125,23 +125,27 @@ const tint=s=>s.split(RE).map((p,i)=>i%2?`<span class="st-${cls(p)}">${p}</span>
 const KIND={unique:'Unique Passive',stacking:'Stackable Passive',use:'Active'};
 const itemTip=x=>{const d=m.items[x];return `<div class="tip"><b>${x}</b>${d?`<span class="cd">${n(d.cost)} Vim${d.from?.length?', from '+d.from.join(' + '):''}</span><p>${tint(Object.entries(d.stats).map(([a,b])=>b+' '+a).join(', '))}</p>${(d.effects??[]).map(e=>`<p><span class="kind">${KIND[e.kind]??'Passive'}</span> <span class="eff">${e.name}</span>: ${tint(e.text)}</p>`).join('')}`:''}</div>`};
 const abilTip=k=>{const a=m.abilityText[k];return `<div class="tip"><b>${k}: ${m.abilities[k]}</b>${a?.cooldown?`<span class="cd">Cooldown ${a.cooldown} s</span>`:''}<p>${tint(a?.text??'')}</p></div>`};
-const NAMES=['Build','Vim','Fights','Farm','Objectives'];
+const NAMES=['Items','Vim','KDA','Farm','Objectives'];
+/* one matching set: solid shapes, nothing inside them */
+const ICONS=["<g transform='rotate(40 12 12)'><path d='M5 2h11a4 4 0 0 1 4 4v3H5z'/><path d='M10 9h5v14h-5z'/></g>","<path d='M12 2c1 4 7 7 7 13a7 7 0 0 1-14 0c0-3 1.500-5 3-6.500 0 2 .8 3 2 3.500C9.500 8 10 5 12 2z'/>","<path d='M4 5.500a2 2 0 0 1 4 0V12H4zM8.700 4.500a2 2 0 0 1 4 0V12h-4zM13.400 5a2 2 0 0 1 4 0v7h-4zM18.100 6.500a1.700 1.700 0 0 1 3.400 0V16a5 5 0 0 1-2.500 4.300V23H7v-3a6 6 0 0 1-3-5v-2.200h10a1.700 1.700 0 0 1 0 3.400h-3V17h3.500a2.500 2.500 0 0 0 3.600-2.500z'/>","<path fill-rule='evenodd' d='M4 21v-9a8 8 0 0 1 16 0v9zM7.500 11v4h3v-4zM13.500 11v4h3v-4z'/>","<path d='M4 2h3v20H4z'/><path d='M8.500 3H21l-3.500 5 3.500 5H8.500z'/>"].map(p=>`<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p}</svg>`);
 /* value -> words */
-const say=[v=>v+'%',v=>n(Math.round(v)),v=>(v>0?'+':'')+v,v=>n(Math.round(v)),v=>v+'%'];
+const say=[v=>v+' legendaries',v=>n(Math.round(v))+' Vim',v=>(v>0?'+':'')+v+' (kills + assists - deaths)',v=>n(Math.round(v))+' killed',v=>v+' taken'];
 function bars(k,v){const [now,us,ot,lo,hi]=v,at=x=>Math.max(0,Math.min(100,100*(x-lo)/(hi-lo||1)));
  return `<div class="bar tipwrap" tabindex="0"><u><i style="width:${now==null?0:Math.max(2,at(now))}%"></i></u>${ot==null?'':`<s class="ot" style="left:${at(ot)}%"></s>`}${us==null?'':`<s class="us" style="left:${at(us)}%"></s>`}<div class="tip"><b>${now==null?'Not measured yet':'You now: '+say[k](now)}</b><p>You usually: ${us==null?'not known yet':say[k](us)}\nOther players: ${ot==null?'not known yet':say[k](ot)}\nBar runs from ${say[k](lo)} to ${say[k](hi)}</p></div></div>`}
-const cat=(k,v,w,rows,val,extra='')=>`<section class="panel cat" style="--h:${hue(v)}"><div class="t"><b>${NAMES[k]}</b>${w}</div><div><div class="mid"><div class="rk g" style="color:var(--h)">${letter(v)}</div><strong>${val==null?'':say[k](val)}</strong></div>${extra}</div><div>${rows}</div></section>`;
+const big=(k,r)=>k===0?r[17][0]+(r[17][1]?`<small>+ ${r[17][1]}</small>`:''):k===2?r[16].join('/'):n(r[11+k][0]);
+const cat=(k,v,w,rows,val,extra='')=>`<section class="panel cat" style="--h:${hue(v)}"><div class="t"><b>${ICONS[k]}${NAMES[k]}</b>${w}</div><div><div class="mid"><div class="rk g" style="color:var(--h)">${letter(v)}</div><strong>${val??''}</strong></div>${extra}</div><div>${rows}</div></section>`;
 let m,t=317,shown=-1,timer=0,ac,last='';
 const lastOf=(a,s)=>Math.max(0,a.findLastIndex(x=>x[0]<=s));
-const loud=i=>i>0&&m.orders[i][1]!=='none';
+/* the same message back within two minutes stays silent */
+const loud=i=>{const o=m.orders[i];if(i<1||o[1]==='none')return false;const j=m.orders.findLastIndex((x,q)=>q<i&&x[2]===o[2]);return j<0||o[0]-m.orders[j+1][0]>120};
 function ping(){if($('snd').getAttribute('aria-pressed')!=='true')return;try{ac??=new AudioContext();[[880,0],[1320,.13]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+d;o.frequency.value=f;o.connect(g).connect(ac.destination);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.28,a+.01);g.gain.exponentialRampToValueAtTime(.0001,a+.3);o.start(a);o.stop(a+.35)})}catch{}}
 function put(id,html){const e=$(id);if(e._h!==html){e._h=html;e.innerHTML=html}} /* only touch what changed, so an open hover card stays open */
 function draw(alert){const r=m.rows[lastOf(m.rows,t)],b=m.rows[lastOf(m.rows,t-60)],i=lastOf(m.orders,t),o=m.orders[i];
- if(i!==shown){$('now').className=o[1];void $('now').offsetWidth}put('art',art(o[4]));$('art').className='art'+(/^camp|home/.test(o[4]??'home')?' small':'');put('do',o[2]);put('why',o[3]);
+ if(i!==shown){$('now').className=o[1];void $('now').offsetWidth}put('art',art(o[4]));$('art').className='art'+(/^(camp|spell)/.test(o[4]??'')?' small':'');put('do',o[2]);put('why',o[3]);
  if(i!==shown&&alert&&loud(i)){ping();void $('now').offsetWidth;$('now').classList.add('flash')}shown=i;
  const up=m.soon[lastOf(m.soon,t)][1].filter(x=>x[2]>t);put('soon','<h2>Start thinking about</h2>'+(up.length?up.map(x=>`<div class="s ${x[2]-t<=20?'near':''}">${art(x[0])}<b>${x[1]}</b><span>${clock(x[2]-t)}</span></div>`).join(''):'<p style="font-size:1.5rem;color:var(--dim);margin:0">Nothing in the next two minutes.</p>'));
  $('clock').textContent=clock(t);put('overall',letter(r[6]));$('overall').style.color=hue(r[6]);
- put('cats',NAMES.map((_,k)=>{const v=r[k+1],w=b[k+1],d=v==null||w==null?0:v-w;return cat(k,v,d>4?'<i class="up">Climbing</i>':d<-4?'<i class="down">Slipping</i>':'',bars(k,r[11+k]),v==null?null:r[11+k][0])}).join(''));
+ put('cats',NAMES.map((_,k)=>{const v=r[k+1],w=b[k+1],d=v==null||w==null?0:v-w;return cat(k,v,d>4?'<i class="up">Climbing</i>':d<-4?'<i class="down">Slipping</i>':'',bars(k,r[11+k]),v==null?null:big(k,r))}).join(''));
  const a=m.aims[lastOf(m.aims,t)],need=a[5]-a[4],have=Math.min(need,r[10]);
  /* the pieces he holds go to the next item first; the white ring sits on the dearest piece his Vim can buy now */
  const pool=[...a[6]],take=x=>{const j=pool.indexOf(x);if(j<0)return false;pool.splice(j,1);return true},cost=x=>m.items[x].cost,from=x=>m.items[x]?.from??[];
@@ -161,8 +165,8 @@ function report(){const a=m.mean,R=m.rows,L=R.at(-1),F=m.aims.at(-1);
  const k=a.slice(0,5).reduce((x,v,i)=>v<a[x]?i:x,0),V=R.filter(r=>r[k+1]!=null);let bad=[101,0];for(let i=0;i+36<=V.length;i++){const s=V.slice(i,i+36).reduce((x,r)=>x+r[k+1],0)/36;if(s<bad[0])bad=[s,V[i][0]]}
  const line=j=>`<svg class="graph" viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="${NAMES[j]} over the match"><path d="M0 50H600" stroke="#8d8c86" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><polyline points="${R.filter(r=>r[j+1]!=null).map(r=>(r[0]/m.seconds*600).toFixed(0)+','+(97-r[j+1]*.94).toFixed(0)).join(' ')}" fill="none" stroke="${hue(a[j])}" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>`;
  $('rep').innerHTML=`<section class="panel top"><img src="${IMG}portraits/${m.key}.png" alt=""><div class="rk" style="color:${hue(a[5])}">${letter(a[5])}</div><div><h1 class="serif">${m.shaper}, ${m.won?'won':'lost'}</h1><p>${clock(m.seconds)}</p><p>${L[16][0]} kills, ${L[16][1]} death${L[16][1]===1?'':'s'}, ${L[16][2]} assist${L[16][2]===1?'':'s'}</p></div><div><h2>Best stretch</h2><p>${clock(best[1])} to ${clock(best[1]+300)}, averaging ${letter(best[0])}</p></div><div><h2>Work on next time</h2><p>${NAMES[k]}. Weakest ${clock(bad[1])} to ${clock(bad[1]+180)}, averaging ${letter(bad[0])}</p></div></section>
- <div class="row" id="e-cats" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NAMES.map((_,j)=>cat(j,a[j],'',bars(j,L[11+j]),L[11+j][0],line(j))).join('')}</div>
- <section class="panel"><div class="head"><h2>Final build</h2><span>Letters are your average over the whole match. Bars are the final numbers: tall white line = you usually, faint line = other players. Dashed line = typical real jungler.</span></div><div class="slots" style="margin-top:.8rem">${F[1].map(([x,c,own])=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''}" tabindex="0"><div class="pic"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${own?x:x+' (not finished)'}${itemTip(x)}</div>`).join('')}</div></section>`}
+ <div class="row" id="e-cats" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NAMES.map((_,j)=>cat(j,a[j],'',bars(j,L[11+j]),big(j,L),line(j))).join('')}</div>
+ <section class="panel"><div class="head"><h2>Final build</h2><span>Letters are your average over the whole match. Bars are the final numbers: tall white line = you usually, faint line = other players. Dashed line = other players.</span></div><div class="slots" style="margin-top:.8rem">${F[1].map(([x,c,own])=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''}" tabindex="0"><div class="pic"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${own?x:x+' (not finished)'}${itemTip(x)}</div>`).join('')}</div></section>`}
 function stop(){clearInterval(timer);timer=0;$('play').textContent='Play'}
 function view(e){$('hud').hidden=e;$('rep').hidden=!e;$('end').setAttribute('aria-pressed',e);if(e)stop()}
 function pick(i){m=D.matches[i];$('match').value=i;$('t').max=m.seconds;t=Math.min(t,m.seconds);shown=-1;$('face').src=`${IMG}portraits/${m.key}.png`;draw();report()}

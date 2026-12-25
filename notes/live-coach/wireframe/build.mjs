@@ -1,7 +1,7 @@
-// What a build is worth, and what the guide's build should be worth by now. Shared by grade.mjs and humans.mjs.
+// Items and what they build from, the guide's build, and the five graded numbers. Shared by grade.mjs and humans.mjs.
 import fs from "node:fs";
 import path from "node:path";
-const ROOT = path.join(import.meta.dirname, "../../..");
+export const ROOT = path.join(import.meta.dirname, "../../..");
 export const json = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 export const at = (pts, x) => {
   if (x <= pts[0][0]) return pts[0][1];
@@ -14,7 +14,7 @@ export const at = (pts, x) => {
 const file = json("data/items.json");
 export const items = new Map((Array.isArray(file) ? file : Object.values(file).find(Array.isArray)).map((i) => [i.name, i]));
 export const guide = json("site/src/data/guide.json");
-const worths = json("results/coach_worth.json").shapers, sims = json("results/basic_builds.json").goals;
+const worths = json("results/coach_worth.json").shapers;
 export const isItem = (n) => items.has(n) && items.get(n).tier_generic !== "consumable";
 export const isFinal = (n) => items.get(n)?.tier_generic === "final";
 
@@ -35,26 +35,37 @@ export class Bag {
     return items.get(n).cost_total - parts(n);
   }
 }
-// The yardstick for one shaper: the guide's six items, at the minutes the sim says each is finished.
+// The guide's six items for one shaper, and what an item is worth to him at second t (sim's table; null = not in it).
 export function planFor(shaper) {
   const g = guide.builds_sim[shaper], goal = `${shaper}_basic`;
-  if (!g?.full || !worths[shaper] || !sims[goal]) return null;
-  const anchors = worths[shaper].anchors.map((a) => a.t), table = worths[shaper].items, times = sims[goal].buy_times;
-  const row = (n) => (Array.isArray(table) ? table.find((x) => x.item === n) : table[n]);
+  if (!g?.full || !worths[shaper]) return null;
+  const anchors = worths[shaper].anchors.map((a) => a.t), table = worths[shaper].items;
   const worth = (n, t) => {
-    const e = row(n)?.goals?.[goal]?.by_anchor;
-    return (items.get(n)?.cost_total ?? 0) * (e ? at(anchors.map((a, i) => [a, e[i]]), t) : 1);
+    const e = (Array.isArray(table) ? table.find((x) => x.item === n) : table[n])?.goals?.[goal]?.by_anchor;
+    return e ? items.get(n).cost_total * at(anchors.map((a, i) => [a, e[i]]), t) : null;
   };
-  const target = (t) => at([[0, 380], [275, 1500], ...times.map((b, i) => [b, g.full.slice(0, i + 1).reduce((s, n) => s + worth(n, t), 0)])], t);
-  return { ...g, times, worth, target, ratio: (held, t) => held.reduce((s, n) => s + worth(n, t), 0) / target(t) };
+  return { ...g, worth };
 }
-// The same, minute by minute, from a public match page's shopping list
-export function buildLine(shaper, purchases, secs) {
-  const plan = planFor(shaper);
-  if (!plan) return null;
-  const bag = new Bag(), todo = purchases.filter((p) => isItem(p.name)).sort((a, b) => a.ms - b.ms);
-  return secs.map((t) => {
-    while (todo.length && todo[0].ms <= t * 1000) { const p = todo.shift(); if (p.kind === "sell") bag.drop(p.name); else if (p.kind === "buy") bag.buy(p.name); }
-    return t < 275 ? null : plan.ratio(bag.held, t);
+
+// The five grades (Muzzy, 2026-12-25), one number each:
+export const GRADES = ["items", "vim", "kda", "farm", "objectives"];
+const LEGENDARY = 2800; // an average legendary's price: a part counts as its share of one
+export const itemCount = (held) => held.reduce((s, n) => s + (isFinal(n) ? 1 : items.get(n).cost_total / LEGENDARY), 0);
+export const kdaScore = (k, d, a) => k + 0.8 * a - d; // "assists can just count nearly the same as kills"
+// Those numbers minute by minute, from a public match page.
+// Assist times aren't public: his final assists are spread over his teammates' kills. Parasite isn't public either:
+// objectives = bindings + spirit wells his team took.
+export function lineOf(m, seat) {
+  const t = m.timeline, line = t.seats.find((x) => (x.seat ?? x.index) === seat.seat);
+  if (!line) return null;
+  const kills = t.events.filter((e) => e.kind === "kill"), mates = new Set(m.seats.filter((s) => s.team === seat.team && s.seat !== seat.seat).map((s) => s.seat));
+  const taken = t.events.filter((e) => e.a === seat.team && (e.kind === "well" || (e.kind === "structure" && e.b === 9))); // 9 = binding
+  const theirs = kills.filter((e) => mates.has(e.a)).length || 1;
+  const bag = new Bag(), todo = seat.purchases.filter((p) => isItem(p.name)).sort((a, b) => a.ms - b.ms);
+  return t.sec.map((sec, i) => {
+    const ms = sec * 1000, past = kills.filter((e) => e.ms <= ms), n = (f) => past.filter(f).length;
+    while (todo.length && todo[0].ms <= ms) { const p = todo.shift(); if (p.kind === "buy") bag.buy(p.name); else bag.drop(p.name); }
+    const assists = (seat.assists * n((e) => mates.has(e.a))) / theirs;
+    return [itemCount(bag.held), line.gold[i], kdaScore(n((e) => e.a === seat.seat), n((e) => e.b === seat.seat), assists), line.cs[i], taken.filter((e) => e.ms <= ms).length];
   });
 }

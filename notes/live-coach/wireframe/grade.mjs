@@ -4,12 +4,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseRecord } from "../../../tools/live_feed/feed.mjs";
-import { Bag, at, buildLine, guide, isFinal, isItem, items, json, planFor } from "./build.mjs";
+import { Bag, GRADES, at, guide, isFinal, isItem, itemCount, items, json, kdaScore, lineOf, planFor } from "./build.mjs";
 
 const RULES = {
   bands: [["S+", 95], ["S", 85], ["A", 65], ["B", 40], ["C", 20], ["D", 8], ["F", 0]],
-  weights: { build: 25, vim: 25, fights: 20, farm: 15, objectives: 15 },
-  objectivePoints: { parasite: 3, well: 2, binding: 1 }, // score = our team's share of the points so far, pulled to 50 early on
+  weights: { items: 20, vim: 20, kda: 20, farm: 20, objectives: 20 },
+  firstGrade: { items: 275, vim: 0, kda: 0, farm: 120, objectives: 0 }, // too early to say anything before this second
+  farmMore: 25, farmFine: 40, // "Farm more" starts under the first grade number and stops over the second
+  eventSeconds: 45, buffSeconds: 20, // how long "Take Parasite" / "Take a spirit well" and "X buff up" stay
+  sellGain: 300, // "Sell X for Y" only when Y is worth at least this much Vim more to him
   holdSeconds: 5, soonSeconds: 120,
   magicTeam: 0.6, physicalTeam: 0.4, // share of the enemy team's damage that is magic, counting kills
 };
@@ -32,19 +35,11 @@ const place = (what, value, t) => {
   if (over >= under) return ((under + over) / 2) * 5;
   return under === 0 ? 0 : (under - 1 + (value - q[under - 1]) / (q[under] - q[under - 1])) * 5;
 };
-// Build: a typical jungler's share of the plan = 50, on plan = 85 (S)
-const typicalBuild = (t) => Math.min(0.9, mix((m) => m.build ?? 0.55, Math.max(300, t)));
-const buildScore = (ratio, t) => at([[0, 0], [typicalBuild(t), 50], [1, 85], [1.2, 100]], ratio);
-
 // Muzzy's usual: his own finished server matches, by minute (three practice matches, so against bots).
 function usual(files) {
-  const lines = files.filter((f) => fs.existsSync(f)).map((f) => JSON.parse(fs.readFileSync(f, "utf8")).match).map((m) => {
-    const s = m.seats.find((x) => x.roleName === "Hunter" && !x.bot), t = m.timeline, line = t.seats.find((x) => (x.seat ?? x.index) === s.seat);
-    const kills = t.events.filter((e) => e.kind === "kill"), b = buildLine(s.shaper.toLowerCase(), s.purchases, t.sec);
-    return t.sec.map((sec, i) => { const p = kills.filter((e) => e.ms <= sec * 1000); return [b?.[i] ?? null, line.gold[i], p.filter((e) => e.a === s.seat).length - p.filter((e) => e.b === s.seat).length, line.cs[i]]; });
-  });
-  return (t) => [0, 1, 2, 3].map((k) => {
-    const v = lines.map((l) => at(l.map((r, i) => [(i + 1) * 60, r[k] ?? 0]), t));
+  const lines = files.filter((f) => fs.existsSync(f)).map((f) => JSON.parse(fs.readFileSync(f, "utf8")).match).map((m) => lineOf(m, m.seats.find((x) => x.roleName === "Hunter" && !x.bot)));
+  return (t) => GRADES.map((_, k) => {
+    const v = lines.map((l) => at([[0, 0], ...l.map((r, i) => [(i + 1) * 60, r[k]])], t));
     return v.length ? v.reduce((a, b) => a + b) / v.length : null;
   });
 }
@@ -60,8 +55,8 @@ function grade(dir) {
   const seats = recs.filter((r) => r.type === "P"), me = seats.find((s) => !s.bot), side = me.team === 1 ? 1 : -1;
   const shaper = nameOf(ids.shapers[me.noun]), sk = shaper.toLowerCase(), plan = planFor(sk), G = guide.shapers[sk];
   const foes = seats.filter((s) => s.team !== me.team).map((s) => ({ seat: s.seat, name: nameOf(ids.shapers[s.noun]), kills: 0 }));
-  const bag = new Bag(), pts = [0, 0, 0], wells = {}, bind = {}, camps = {}, ranks = [], c = { k: 0, d: 0, a: 0, cs: 0 };
-  let para = { state: "U", since: 0 }, lastObjective = null, now = null, order = null, cand = null, candSince = 0, wellLocks = {}, next5 = 0, lastSec = -1;
+  const bag = new Bag(), taken = [0, 0, 0], wells = {}, bind = {}, camps = {}, ranks = [], c = { k: 0, d: 0, a: 0, cs: 0 };
+  let para = { state: "U", since: 0 }, now = null, order = null, cand = null, candSince = 0, wellLocks = {}, next5 = 0, lastSec = -1, wellOpen = null, buffUp = null, farmLow = false;
   const rows = [], orders = [], spells = [], soon = [], aims = [], recent = [];
 
   // The six items to aim for: what he already finished stays, then the core, then the flexible ones for this enemy team.
@@ -79,21 +74,35 @@ function grade(dir) {
     // his own finds can fill more than the three flexible places: then the last core item he skipped gives way
     for (const n of extra) if (!slots.some((s) => s.n === n)) { const i = slots.findLastIndex((s) => !s.own); if (i >= 0) slots[i] = { n, core: 0, own: 1 }; }
     const next = slots.find((s) => !s.own);
-    return { slots, next: next?.n ?? null, why };
+    return { slots, next: next?.n ?? null, why, want: swap && t > 300 ? [swap.item] : [] };
   };
-  // Never tells him where to go or when to back off (Muzzy, 2026-12-25). Only facts about his own play; the full list is still his to pick.
+  // The defence swap can come after he bought the item it replaces, and an off-plan item can block a better one.
+  const sellFor = (t, a) => {
+    const own = bag.held.filter(isFinal);
+    if (own.length < 6) return null;
+    const worth = (n) => plan.worth(n, t), out = own.filter((n) => worth(n) != null).sort((x, y) => worth(x) - worth(y))[0];
+    const want = [...new Set([...a.want, ...plan.full])].filter((n) => !own.includes(n) && worth(n) != null).sort((x, y) => worth(y) - worth(x))[0];
+    if (!out || !want || worth(want) - worth(out) < RULES.sellGain) return null;
+    return now.vim + Math.floor(items.get(out).cost_total / 2) >= items.get(want).cost_total ? [out, want] : null; // a sale gives half back
+  };
+  // The only messages he picked (2026-12-25), most fleeting first. Nothing else goes in this box.
   const step = (t, a) => {
-    const slots = RANKS.map((k) => ranks.filter((r) => r[1] === k).length);
-    if (ranks.length < now.level - Math.floor(now.level / 10) && t > 5) { const k = nextRank(slots, now.level); if (k) return ["rank", "Ability point unspent", `Next in your order: ${k}`, "ability:" + k]; }
-    if (a.next && t > 200 && now.vim >= bag.cost(a.next)) return ["buy", `Enough Vim for ${a.next}`, `${Math.floor(now.vim).toLocaleString("en-US")} Vim unspent`, "item:" + a.next];
-    return ["none", "Feedback goes here", "Waiting for your pick of messages", null];
+    if (para.state === "A" && t - para.since < RULES.eventSeconds) return ["go", "Take Parasite", "It just came up", "camp:parasite"];
+    if (wellOpen !== null && t - wellOpen < RULES.eventSeconds) return ["go", "Take a spirit well", "Just unlocked", "camp:well"];
+    const learned = spells.map((x) => x[1]), spell = SPELLS[spells.length];
+    if (spell && now.level >= spell[0] && t > 5) { const n = spell[1].find((x) => !learned.includes(x)); if (n) return ["rank", `Consider ${n}`, "You can learn a spell", "spell:" + n]; }
+    const swap = sellFor(t, a);
+    if (swap) return ["buy", `Sell ${swap[0]} for ${swap[1]}`, "Worth more to you now", "item:" + swap[1]];
+    if (a.next && t > 200) {
+      const part = items.get(a.next).builds_from?.[0], have = `You have ${Math.floor(now.vim).toLocaleString("en-US")} Vim`;
+      if (now.vim >= bag.cost(a.next)) return ["buy", `Buy ${a.next}`, have, "item:" + a.next];
+      if (part && !bag.held.includes(part) && now.vim >= bag.cost(part)) return ["buy", `Buy ${part}`, `Builds into ${a.next}`, "item:" + part];
+    }
+    if (buffUp && t - buffUp[1] < RULES.buffSeconds) return ["farm", `${CAMP_SAY[buffUp[0]]} up`, "On your side", "camp:" + buffUp[0]];
+    if (farmLow) return ["farm", "Farm more", `${Math.max(1, Math.round(typical("farm", t) - c.cs))} behind other players`, "camp:fungus"];
+    return ["none", "", "", null];
   };
   const limit = (k, level) => (k === "R" ? [6, 11, 16].filter((x) => level >= x).length : Math.min(5, Math.ceil(level / 2)));
-  const nextRank = (have, level) => {
-    const want = { Q: 0, W: 0, E: 0, R: 0 };
-    for (const k of G.levels) if (k && ++want[k] > have[RANKS.indexOf(k)] && have[RANKS.indexOf(k)] < limit(k, level)) return k;
-    return null;
-  };
   // What to start thinking about: [icon, words, second it happens]
   const ahead = (t, a) => {
     const out = [], add = (icon, say, when) => { if (when > t && when - t <= RULES.soonSeconds) out.push([icon, say, Math.round(when)]); };
@@ -118,21 +127,24 @@ function grade(dir) {
       const f = foes.find((x) => x.seat === r.killer); if (f) f.kills++;
     } else if (r.type === "E" && r.kind === "death") {
       if (Number(r.fields[3]) === me.seat && ["Jungle", "Minions"].includes(r.fields[0]) && ["0", "1", "3"].includes(r.fields[1])) c.cs++;
-      if (r.fields[0] === "Objectives") lastObjective = r;
     } else if (r.type === "E" && r.kind === "item" && r.seat === me.seat && r.result === "done") {
       const n = nameOf(ids.items[r.item]);
       if (SPELL_NAMES.includes(n) && r.action === "purchase") spells.push([Math.round(t), n]);
       if (isItem(n)) { if (r.action === "purchase") bag.buy(n); else if (r.action === "sell") bag.drop(n); }
-    } else if (r.type === "K") camps[r.camp] = r;
+    } else if (r.type === "K") {
+      if (camps[r.camp] && camps[r.camp].state !== "A" && r.state === "A" && r.name.includes("Buff") && (r.x + r.y) * side < 20) buffUp = [campOf(r), t];
+      camps[r.camp] = r;
+    }
     else if (r.type === "O") {
-      if (r.state === "D" && para.state === "A") { pts[seats.find((p) => p.seat === Number(lastObjective?.fields[3]))?.team ?? 0] += RULES.objectivePoints.parasite; para.died = t; }
+      if (r.state === "D" && para.state === "A") para.died = t;
       if (r.state !== para.state) para = { ...para, state: r.state, since: t };
     } else if (r.type === "Q") {
-      if (wells[r.well] && wells[r.well] !== r.owner) { pts[r.owner] += RULES.objectivePoints.well; wellLocks[r.well] = t + 240; }
-      wells[r.well] = r.owner;
+      if (wells[r.well] && wells[r.well] !== r.owner) { taken[r.owner]++; wellLocks[r.well] = t + 240; }
+      if (wells[r.well + "locked"] === "1" && r.locked === "0" && r.owner !== me.team) wellOpen = t;
+      wells[r.well] = r.owner; wells[r.well + "locked"] = r.locked;
     } else if (r.type === "T" && r.fields[2] === "B") {
       const [id, team, , state] = r.fields;
-      if (bind[id] === "A" && state !== "A") pts[3 - team] += RULES.objectivePoints.binding;
+      if (bind[id] === "A" && state !== "A") taken[3 - team]++;
       bind[id] = state;
     } else if (r.type === "C" && r.seat === me.seat && r.kind === "rankup" && now) {
       const k = RANKS[Number(r.slot) - 3], have = ranks.filter((x) => x[1] === k).length; // slots 3-6 = Q W E R
@@ -142,6 +154,8 @@ function grade(dir) {
       const sec = Math.floor(t);
       if (sec === lastSec) continue;
       lastSec = sec;
+      const farm = t < 300 ? 100 : place("farm", c.cs, t);
+      farmLow = farm < (farmLow ? RULES.farmFine : RULES.farmMore);
       const a = aim(t), o = step(t, a), id = o[1] + o[4];
       if (id !== cand) { cand = id; candSince = t; }
       if (id !== order && t - candSince >= (order === null ? 0 : RULES.holdSeconds)) { order = id; orders.push([Math.round(t), ...o]); }
@@ -152,19 +166,17 @@ function grade(dir) {
       const part = a.next ? [items.get(a.next).cost_total - bag.cost(a.next), items.get(a.next).cost_total] : [0, 0];
       const view = JSON.stringify([a.slots.map((x) => [x.n, x.core, x.own]), a.next, a.why, part[0], part[1], bag.held.filter((n) => !isFinal(n))]);
       if (view !== aims.at(-1)?.[1]) aims.push([Math.round(t), view]);
-      const ratio = plan.ratio(bag.held, t), got = pts[me.team], all = pts[1] + pts[2], u = his(t), share = (got + 1) / (all + 2);
-      const early = t < 275, sc = {
-        build: early ? null : buildScore(ratio, t), vim: place("vim", r.vimTotal, t), fights: c.k + c.d ? place("fights", c.k - c.d, t) : null,
-        farm: t < 120 ? null : place("farm", c.cs, t), objectives: all ? 100 * share : null,
-      };
+      const u = his(t), mine = [itemCount(bag.held), r.vimTotal, kdaScore(c.k, c.d, c.a), c.cs, taken[me.team]];
+      const nothingYet = { kda: !(c.k + c.d + c.a), objectives: !mine[4] && typical("objectives", t) < 0.5 };
+      const sc = Object.fromEntries(GRADES.map((g, k) => [g, t < RULES.firstGrade[g] || nothingYet[g] ? null : place(g, mine[k], t)]));
       let sum = 0, w = 0;
       for (const [k, v] of Object.entries(sc)) if (v !== null) { sum += v * RULES.weights[k]; w += RULES.weights[k]; }
-      const f = (v) => (v == null ? null : Math.round(v)), pc = (v) => (v == null ? null : Math.round(v * 100));
-      rows.push([Math.round(t), f(sc.build), f(sc.vim), f(sc.fights), f(sc.farm), f(sc.objectives), f(sum / w), r.level, r.hp, r.hpMax, r.vim,
+      const f = (v) => (v == null ? null : Math.round(v)), d = (v) => (v == null ? null : +v.toFixed(1)), tier = bag.held.filter((n) => !isFinal(n)).sort((x, y) => items.get(y).cost_total - items.get(x).cost_total)[0];
+      rows.push([Math.round(t), ...GRADES.map((g) => f(sc[g])), f(sum / w), r.level, r.hp, r.hpMax, r.vim,
         // each grade: now, usual, typical real jungler, then the bar's low and high end:
         // the lowest and highest real jungler at this minute (stretched if his usual is above that)
-        [pc(ratio), early ? null : pc(u[0]), early ? null : pc(typicalBuild(t)), 0, 120], [r.vimTotal, f(u[1]), f(typical("vim", t)), ...ends("vim", t, u[1])], [c.k - c.d, u[2] == null ? null : +u[2].toFixed(1), +typical("fights", t).toFixed(1), ...ends("fights", t, u[2])],
-        [c.cs, f(u[3]), f(typical("farm", t)), ...ends("farm", t, u[3])], [all ? Math.round((100 * got) / all) : null, null, 50, 0, 100], [c.k, c.d, c.a], [got, all - got]]);
+        ...GRADES.map((g, k) => [d(mine[k]), d(u[k]), d(typical(g, t)), ...ends(g, t, u[k])]),
+        [c.k, c.d, c.a], [bag.held.filter(isFinal).length, tier ? (items.get(tier).builds_from?.length ? "advanced" : "basic") : ""]]);
     }
   }
   const mean = [1, 2, 3, 4, 5, 6].map((i) => { const v = rows.map((x) => x[i]).filter((x) => x !== null); return Math.round(v.reduce((a, b) => a + b) / v.length); });
