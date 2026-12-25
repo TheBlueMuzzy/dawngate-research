@@ -145,11 +145,13 @@ let m=null,t=0,shown=-1,timer=0,ac,last='';
 const lastOf=(a,s)=>Math.max(0,a.findLastIndex(x=>x[0]<=s));
 /* only news pings; what to do meanwhile changes quietly. The same message back within two minutes stays silent */
 const loud=i=>{const o=m.orders[i];if(i<1||o[5])return false;const j=m.orders.findLastIndex((x,q)=>q<i&&x[2]===o[2]);return j<0||o[0]-m.orders[j+1][0]>120};
-function ping(){if($('snd').getAttribute('aria-pressed')!=='true')return;try{ac??=new AudioContext();[[880,0],[1320,.13]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+d;o.frequency.value=f;o.connect(g).connect(ac.destination);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.28,a+.01);g.gain.exponentialRampToValueAtTime(.0001,a+.3);o.start(a);o.stop(a+.35)})}catch{}}
+/* two sounds (Muzzy, 2026-12-25): items = two low notes going down, everything on the map = two high notes going up */
+const SOUNDS={buy:['triangle',[[523,0],[349,.16]]],map:['sine',[[880,0],[1320,.13]]]};
+function ping(kind,wait=0){if($('snd').getAttribute('aria-pressed')!=='true')return;try{ac??=new AudioContext();const [wave,notes]=SOUNDS[kind==='buy'?'buy':'map'];notes.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+d+wait;o.type=wave;o.frequency.value=f;o.connect(g).connect(ac.destination);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.28,a+.01);g.gain.exponentialRampToValueAtTime(.0001,a+.3);o.start(a);o.stop(a+.35)})}catch{}}
 function put(id,html){const e=$(id);if(e._h!==html){e._h=html;e.innerHTML=html}} /* only touch what changed, so an open hover card stays open */
 function draw(alert){const r=m.rows[lastOf(m.rows,t)],b=m.rows[lastOf(m.rows,t-60)],i=lastOf(m.orders,t),o=m.orders[i];
  if(i!==shown){$('now').className=o[1];void $('now').offsetWidth}put('art',art(o[4]));$('art').className='art'+(/^camp/.test(o[4]??'')?' small':'');put('do',o[2]);put('why',o[3].replace(/\{(\d+)\}/,(_,x)=>clock(Math.max(0,x-t))));
- if(i!==shown&&alert&&loud(i)){ping();void $('now').offsetWidth;$('now').classList.add('flash')}shown=i;
+ if(i!==shown&&alert&&loud(i)){ping(o[1]);void $('now').offsetWidth;$('now').classList.add('flash')}shown=i;
  const up=m.soon[lastOf(m.soon,t)][1].filter(x=>x[2]>t);put('soon','<h2>Start thinking about</h2>'+(up.length?up.map(x=>`<div class="s ${x[2]-t<=20?'near':''}">${art(x[0])}<b>${x[1]}</b><span>${clock(x[2]-t)}</span></div>`).join(''):'<p style="font-size:1.5rem;color:var(--dim);margin:0">Nothing in the next two minutes.</p>'));
  $('clock').textContent=clock(t);put('overall',letter(r[6]));$('overall').style.color=hue(r[6]);
  put('cats',NAMES.map((_,k)=>{const v=r[k+1],w=b[k+1],d=v==null||w==null?0:v-w;return cat(k,v,d>4?'<i class="up">Climbing</i>':d<-4?'<i class="down">Slipping</i>':'',bars(k,r[11+k],r[18]),v==null?null:big(k,r))}).join(''));
@@ -210,7 +212,7 @@ $('t').oninput=e=>{t=+e.target.value;screen('hud');draw()};
 $('play').onclick=()=>{if(timer)return stop();screen('hud');if(t>=m.seconds)t=0;$('play').textContent='Pause';timer=setInterval(()=>{t=Math.min(m.seconds,t+.1*$('speed').value);draw(true);if(t>=m.seconds){stop();screen('rep')}},100)};
 $('nxt').onclick=()=>{stop();screen('hud');let i=lastOf(m.orders,t)+1;while(i<m.orders.length&&!loud(i))i++;t=(m.orders[i]??m.orders[0])[0];shown=-1;draw(true)};
 function sound(on){$('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'Ping on':'Ping off';try{localStorage.ping=on}catch{}}
-$('snd').onclick=()=>{const on=$('snd').getAttribute('aria-pressed')!=='true';sound(on);if(on)ping()};
+$('snd').onclick=()=>{const on=$('snd').getAttribute('aria-pressed')!=='true';sound(on);if(on){ping('map');ping('buy',.7)}} /* turning it on plays both */;
 $('end').onclick=()=>screen($('rep').hidden?'rep':'hud');
 try{sound(localStorage.ping!=='false')}catch{}
 list();buttons();
