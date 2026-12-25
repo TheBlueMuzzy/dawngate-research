@@ -33,7 +33,7 @@ Coach foundation: a sim that plays the early game like a real match.
 5. Playstyle builds — only for playstyles Muzzy names (e.g. on-hit Salous)
 
 ## 🚀 Later — the Live Coach (separate project step)
-- First hurdle: getting live data out of the game (self-hosted match logs: dgsim.log + matchrec_*.txt; the main server's API needs a token)
+- First hurdle: getting live data out of the game (self-hosted match logs: dgsim.log + matchrec_*.txt; finished main-server matches are public, see notes/live-coach/FEED.md)
 - Then: read the match state → look up the tables → suggest. Design it in /ideate → /define when we get there.
 
 ## Ideas
