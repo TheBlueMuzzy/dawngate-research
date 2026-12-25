@@ -6,6 +6,7 @@
 - FOR THE (h) REVIEW (my note 17:45): Petrus matchup logs show stage-1 rank vs stage-2 result correlation ~0 (-0.05 / +0.05; winner at stage-1 rank 303 / 406 of ~200 judged + 23 grid finalists?) -> check the shortlist isn't missing the real best (stage-2 on a random sample beyond the shortlist; compare to step g's correlation).
 - MUZZY DECIDED (2026-12-24 ~18:50), his words: "I think .05(5%) is a decent improvement. I trust that's worth making a change for. so keep .05, .04 is a tie" -> CHANGE = gain >= 0.05; under 0.05 = TIE (basic build stays). Scale I gave him: 0 = plain-stat jungler of the same Vim; duel part = Health-share margin, +0.05 ~ 5% more Health left (~150 on 3,000); reach x0.25. Reviewer: measure the seed noise behind the line.
 - In flight (18:50): h-builder runs Petrus + Basko (4 runs, ETA 21-22h), then Salous/Freia/Desecrator/Viridian (+ Muzzy's 2 playstyle seeds), then the cross table; then review helper -> fix -> report card -> (h2) playstyle tabs. Asked builder: stage-1/stage-2 correlation check (sample beyond the shortlist) before the Desecrator/Viridian batch.
+- MACHINE (2026-12-24 21:20, measured): commit limit now 227 GB (was ~346: page file smaller); each sim worker ~1.8 GB private; 3 pools = 183 GB (80%). queue_2 died 20:32 (BrokenProcessPool) with 5 pools running -> rule: max 3 pools, check worker cache growth (told h-builder).
 - DOING: helper h-builder. If it died: read its 'Sim2 (h)' commits + STEP_H.md, finish from there.
 
 ## (earlier) guide update LIVE (2026-12-24)
