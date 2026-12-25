@@ -64,6 +64,10 @@ Started 2026-12-25. Wireframe stage: nothing here is built into a live app. Earl
 - **Gank** = an enemy his team can see right now, in a lane, under 60% health or on our half. Under 35% and close by = news.
 - "Buy <part>" shows for 20 s, "Buy <legendary>" until bought.
 
+## Starting items (Muzzy, 2026-12-25)
+- The big box says "Buy Resilience + 3 potions" (Power for Viridian) from 0:00 to 1:00, then "Start at <buff>". Not shown in the build section.
+- Mock-up 6 approved with this: "it's feeling right now. continue".
+
 ## Mock-up 3 (2026-12-25), waiting for his notes. My calls, not his:
 - **Bar ends:** the lowest and highest of the 79 real junglers at that minute (high end stretched if his usual is above it). Past the end = full bar. Numbers are in the hover card.
 - **Trees:** green dot = already held. A part he holds counts for the next item first.
