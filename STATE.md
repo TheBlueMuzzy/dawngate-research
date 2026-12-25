@@ -14,7 +14,7 @@
 - 2026-12-25: his notes on mock-up 2 done -> mock-up 3 (one bar per grade, item trees, spells, thick ranks, no more orders like "go back").
 - 2026-12-25: his picks on messages + categories are in (DESIGN.md, "His picks") -> mock-up 4: Items / Vim / KDA / Farm / Objectives with icons, only his 7 messages.
 - 2026-12-25: mock-up 5: box never blank (weakest of Farm / Objectives / KDA), This Game / Your Average / Community Average, Parasite + assists read from Vim jumps (DESIGN.md).
-- NEXT: his look at mock-up 5 -> page.html / RULES in grade.mjs, rebuild, reopen. When he likes it: /define the first version. No live app before he says so.
+- NEXT (/sketch): build mock-up 6 from "TO BUILD NEXT" in notes/live-coach/DESIGN.md: 1. on the expected value = A in all five grades, 2. the shaper's own camps instead of "Farm more". Ask him the 2 open camp questions there first. Then his look -> page.html / RULES in grade.mjs, rebuild, reopen. When he likes it: /define the first version. No live app before he says so.
 - PC status unknown (he lost remote access 2026-12-25): its last push was 5667521, 2026-12-24 21:31.
 - He should copy B:\\Dawngate\\logs\\hosts (4 Petrus matches) on the PC before about 2027-01-20.
 - The PC works on dev/matchup-builds (below is its story): do not touch that branch from here.
