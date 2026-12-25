@@ -28,7 +28,7 @@ server_flags = --gms-options match_record_units=1;damage_log_limit=200000
 - `node tools/live_feed/probe.mjs --latest` reports on the newest finished match
 - `node --test tools/live_feed/feed.test.mjs` checks the reader
 - `feed.mjs` is the reader a coach would import; `fairView(team)` is what the coach may use
-- `data/game_ids.json` turns the recorder's hex ids into item and shaper names (every item in `items.json`, 57 shapers; the last 14 items came from the server code's own table)
+- `data/game_ids.json` turns the recorder's hex ids into item and shaper names (every item in `items.json`, 56 shapers; the last 14 items came from the server code's own table)
 
 ## Rules for the coach
 - The recorder sees through the fog of war: the coach reads only `fairView(team)` (Muzzy, 2026-12-25: "yes, hide enemies my team can't see"). Left out for now because the recorder doesn't say who sees them: enemy minions, enemy wards, enemy purchases. The raw hit log has no who-sees-it either: use only hits with our own player in them.
