@@ -27,15 +27,15 @@ server_flags = --gms-options match_record_units=1;damage_log_limit=200000
 - `node tools/live_feed/probe.mjs` waits for the next match, prints a live line every 5 s, writes `results/live_feed/match_<n>.json` (kinds of data, amounts, delays)
 - `node tools/live_feed/probe.mjs --latest` reports on the newest finished match
 - `node --test tools/live_feed/feed.test.mjs` checks the reader
-- `feed.mjs` is the reader a coach would import; `fairPlayers(team)` hides enemies the team can't see
-- `data/game_ids.json` turns the recorder's hex ids into item and shaper names (90 items, 30 shapers; 14 items not seen yet)
+- `feed.mjs` is the reader a coach would import; `fairView(team)` is what the coach may use
+- `data/game_ids.json` turns the recorder's hex ids into item and shaper names (every item in `items.json`, 57 shapers; the last 14 items came from the server code's own table)
 
 ## Rules for the coach
-- The recorder sees through the fog of war: always go through the fair view.
+- The recorder sees through the fog of war: the coach reads only `fairView(team)` (Muzzy, 2026-12-25: "yes, hide enemies my team can't see"). Left out for now because the recorder doesn't say who sees them: enemy minions, enemy wards, enemy purchases. The raw hit log has no who-sees-it either: use only hits with our own player in them.
 - Recordings, logs and the probe reports (`results/live_feed/`, git-ignored) can hold account numbers and names: never commit them (this repo is public).
 - Main server: its terms ban programs that "give you an advantage" or "read what you shouldn't see". No live coach there without Aisoga's yes. After a match, the public page `https://opendawngate.com/api/site/games/<id>` (list: `/api/site/games?player=TheBlueMuzzy`) has purchases with times, damage by source and Vim by source, no login or token needed.
 
 ## Still to find out
 1. The measured delays, and which log lines are useful (first real match)
 2. Do the hits carry enough to follow one player when both teams have the same shaper?
-3. Is 5 s fast enough? Fine for "buy next" and "back now"; for anything quicker use `dgsim.log`
+3. DECIDED: 5 s is fast enough (Muzzy, 2026-12-25: "that' sfast enough for sure")

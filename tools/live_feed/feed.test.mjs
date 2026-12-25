@@ -42,6 +42,22 @@ test("the fair view hides an enemy my team can't see", () => {
   assert.ok(m.fairPlayers(1).find((p) => p.seat === 5).now);
 });
 
+test("the fair view hides camps, the parasite, wards, units and purchases too", () => {
+  const m = new MatchState();
+  [seat(0, 1, "human", "savage.Noun"), seat(5, 2, "bot", "x.Noun"),
+    "K\t9000\tAA\tred\t1\tD\t0\t0\t900\t95000\t-\t95000\t2\t4\t1.0\t2.0", // cleared by team 2; team 1's icon is still up
+    "O\t9000\tparasite\tA\tBB\t500\t900\t1.0\t2.0\t4",
+    "R\t9000\tCC\t2\tA\t1.0\t2.0", "R\t9000\tDD\t1\tA\t1.0\t2.0",
+    "U\t9000\tM\tE1\t2\t0\t1.0\t2.0\t10\t20\t1\t-", "U\t9000\tC\tE2\t3\t3\t1.0\t2.0\t10\t20\tAA\t2",
+    "E\t9000\titem\t5\tbot\tbuy\t848E0E69\t1\tdone\t500\t100", "E\t9000\titem\t0\thuman\tbuy\t848E0E69\t1\tdone\t500\t100",
+  ].forEach((l) => m.add(parseRecord(l)));
+  const v = m.fairView(1);
+  assert.deepEqual([v.camps[0].icon, v.camps[0].respawnMs, v.camps[0].hp], [true, null, null]);
+  assert.equal(v.parasite, null);
+  assert.deepEqual([v.wards.map((w) => w.ward), v.units.map((u) => u.id), v.events.map((e) => e.seat)], [["DD"], ["E2"], [0]]);
+  assert.equal(m.fairView(2).parasite.hp, 500);
+});
+
 test("a half-written line waits for its other half", () => {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "feed-")), "t.txt");
   fs.writeFileSync(f, "one\ntw");
