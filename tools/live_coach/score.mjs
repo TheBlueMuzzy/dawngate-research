@@ -6,7 +6,7 @@ export const letter = (v) => BANDS.find((b) => v >= b[1])[0];
 const ON_PAR = 75, AHEAD = 20, BEHIND = 32; // points for one normal-sized lead or deficit
 // The smallest gap that counts as normal-sized, so one kill or one camp early on doesn't swing a grade
 const FLOOR = { items: 0.25, vim: 100, kda: 1.5, farm: 5, objectives: 1 };
-export const people = json("notes/live-coach/wireframe/humans.json");
+export const people = json("tools/live_coach/humans.json");
 const flat = (v) => Array(21).fill(v);
 const minutes = [{ items: flat(0), vim: flat(500), kda: flat(0), farm: flat(0), objectives: flat(0) }, ...people.minutes]; // 0:00 = 500 Vim, nothing else
 export const quant = (what, q, t) => {

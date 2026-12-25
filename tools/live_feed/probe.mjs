@@ -4,12 +4,11 @@
 // Options: --hosts <folder>  --out <folder>  --quiet  --idle <seconds without a new line before it stops, 120>
 import fs from "node:fs";
 import path from "node:path";
-import { MatchState, RECORD_NAMES, Tail, isClosed, newestRecording, parseLog, parseRecord, sizeNow } from "./feed.mjs";
+import { HOSTS as DEFAULT_HOSTS, MatchState, RECORD_NAMES, Tail, isClosed, newestRecording, parseLog, parseRecord, sizeNow } from "./feed.mjs";
 
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const has = (k) => process.argv.includes(k);
-const HOSTS = arg("--hosts", process.env.DAWNGATE_HOSTS ??
-  "C:/Games/Dawngate/OpenDawngate-opendawngate.com/v1.4/Dawngate-Data/logs/hosts");
+const HOSTS = arg("--hosts", DEFAULT_HOSTS);
 const OUT = arg("--out", path.join(import.meta.dirname, "../../results/live_feed"));
 const IDLE_MS = Number(arg("--idle", 120)) * 1000;
 const POLL_MS = 100;

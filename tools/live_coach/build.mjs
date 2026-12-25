@@ -1,7 +1,7 @@
-// Items and what they build from, the guide's build, and the five graded numbers. Shared by grade.mjs and humans.mjs.
+// Items and what they build from, the guide's build, and the five graded numbers. Shared by engine.mjs and humans.mjs.
 import fs from "node:fs";
 import path from "node:path";
-export const ROOT = path.join(import.meta.dirname, "../../..");
+export const ROOT = path.join(import.meta.dirname, "../..");
 export const json = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 export const at = (pts, x) => {
   if (x <= pts[0][0]) return pts[0][1];

@@ -1,11 +1,11 @@
-// Plays a recorded "This PC" match back and works out, every 5 seconds, what the Live Coach would show.
-//   node notes/live-coach/wireframe/grade.mjs <match folder> [...]   -> matches.json + index.html (from page.html)
+// The Live Coach's brain. It is handed a match's recorder lines one by one, live or from a finished recording,
+// and works out every 5 seconds what the page shows. It never looks ahead, so both give the same answers.
 // Everything Muzzy may want to change is in RULES here and at the top of score.mjs (the grades).
 import fs from "node:fs";
 import path from "node:path";
-import { parseRecord, visibleTo } from "../../../tools/live_feed/feed.mjs";
-import { Bag, GRADES, at, guide, isFinal, isItem, itemCount, items, json, kdaScore, lineOf, planFor } from "./build.mjs";
-import { BANDS, expected, lead, objectiveLead, people, quant, score, usualFirst, usualWorkers } from "./score.mjs";
+import { parseRecord, visibleTo } from "../live_feed/feed.mjs";
+import { Bag, GRADES, ROOT, at, guide, isFinal, isItem, itemCount, items, json, kdaScore, lineOf, planFor } from "./build.mjs";
+import { expected, lead, objectiveLead, quant, score, usualFirst, usualWorkers } from "./score.mjs";
 
 const RULES = {
   weights: { items: 20, vim: 20, kda: 20, farm: 20, objectives: 20 },
@@ -21,20 +21,25 @@ const RULES = {
 // Muzzy's spell picks, learned at levels 1, 10 and 20 (same as SPELLS in site/src/guide.ts)
 const SPELLS = [[1, ["Vanquish"]], [10, ["Blink"]], [20, ["Blitz", "Wither"]]];
 const SPELL_NAMES = ["Bastion", "Blink", "Blitz", "Deflect", "Dispel", "Drain", "Exceed", "Stagger", "Stasis", "Tailwind", "Vanquish", "Wither"];
-const RANKS = ["Q", "W", "E", "R"], here = (n) => path.join(import.meta.dirname, n);
+const RANKS = ["Q", "W", "E", "R"];
 const ids = json("data/game_ids.json"), nameOf = (v) => v?.name ?? v;
 const threat = json("results/coach_threat.json").profiles;
 const ends = (what, t, usual) => { const e = expected(what, t), room = { items: 0.5, vim: 200, kda: 3, farm: 10, objectives: 2 }[what]; return [Math.max(what === "kda" ? -99 : 0, Math.min(quant(what, 0, t), e - room)), Math.max(quant(what, 20, t), e + room, (usual ?? 0) * 1.08)].map((v) => +v.toFixed(1)); };
-// Muzzy's usual: his own finished server matches, by minute (three practice matches, so against bots).
-function usual(files) {
-  const lines = files.filter((f) => fs.existsSync(f)).map((f) => JSON.parse(fs.readFileSync(f, "utf8")).match).map((m) => lineOf(m, m.seats.find((x) => x.roleName === "Hunter" && !x.bot)));
+// Your Average = his own finished matches, minute by minute: a line per match, [the five numbers] per minute.
+// pageLines: from public match pages. viewLine: from a match this coach followed.
+export function pageLines(files) {
+  return files.filter((f) => fs.existsSync(f)).map((f) => JSON.parse(fs.readFileSync(f, "utf8")).match).map((m) => lineOf(m, m.seats.find((x) => x.roleName === "Hunter" && !x.bot)));
+}
+export const viewLine = (v) => Array.from({ length: Math.floor(v.seconds / 60) }, (_, i) => {
+  const r = v.rows.findLast((x) => x[0] <= (i + 1) * 60);
+  return [r[11][0], r[12][0], r[13][0], r[14][0], r[18][0]]; // items, Vim, KDA, farm, objectives taken
+});
+export function usual(lines) {
   return (t) => GRADES.map((_, k) => {
-    const v = lines.map((l) => at([[0, k === 1 ? 500 : 0], ...l.map((r, i) => [(i + 1) * 60, r[k]])], t));
+    const v = lines.filter((l) => l.length * 60 >= t).map((l) => at([[0, k === 1 ? 500 : 0], ...l.map((r, i) => [(i + 1) * 60, r[k]])], t));
     return v.length ? v.reduce((a, b) => a + b) / v.length : null;
   });
 }
-const API = process.env.HIS_MATCHES ?? path.join(import.meta.dirname, "../../../results/live_feed/his");
-const his = usual([1098, 1096, 1081].map((n) => path.join(API, `games_${n}.json`)));
 
 const CAMP = { Fungus: "fungus", Ugger: "ugger", Fish: "fish", Pig: "pig", Boar: "pig" };
 const campOf = (k) => { const f = Object.keys(CAMP).find((x) => k.name.includes(x)); return (k.name.includes("Buff") ? "buff-" : "") + (CAMP[f] ?? "fungus"); };
@@ -43,16 +48,38 @@ const colourOf = (k) => campOf(k).replace("buff-", ""), isBuff = (k) => k.name.i
 const campSay = (k) => (colourOf(k) === "pig" ? "Money Pigs" : COLOUR[colourOf(k)] + (isBuff(k) ? " buff" : " camp"));
 const campsSay = (c) => (c === "pig" ? "Money Pigs" : COLOUR[c] + " camps");
 
-const faceOf = (n) => { const k = n.toLowerCase().replace(/[^a-z]+/g, "-"); return fs.existsSync(path.join(import.meta.dirname, "../../../site/public/img/portraits", k + ".png")) ? "face:" + k : "camp:tower"; };
+const faceOf = (n) => { const k = n.toLowerCase().replace(/[^a-z]+/g, "-"); return fs.existsSync(path.join(ROOT, "site/public/img/portraits", k + ".png")) ? "face:" + k : "camp:tower"; };
 
-function grade(dir) {
-  const recs = fs.readFileSync(path.join(dir, fs.readdirSync(dir).find((n) => /^matchrec_/.test(n))), "utf8").split(/\r?\n/).filter(Boolean).map(parseRecord).filter(Boolean);
-  const seats = recs.filter((r) => r.type === "P"), me = seats.find((s) => !s.bot), side = me.team === 1 ? 1 : -1;
-  const shaper = nameOf(ids.shapers[me.noun]), sk = shaper.toLowerCase(), plan = planFor(sk), G = guide.shapers[sk], start = guide.builds.shapers[sk]?.picked_start;
-  if (!start) throw new Error(`${shaper} has no tested starting item yet: run tools/starting_items.py, then add picked_start to data/suggested_builds.json`);
-  const foes = seats.filter((s) => s.team !== me.team).map((s) => ({ seat: s.seat, team: s.team, name: nameOf(ids.shapers[s.noun]), kills: 0 }));
+// A camp as the team's minimap shows it: a camp the enemy stole stays up until his team finds out.
+// Everything else the engine reads is public (kills, wells, bindings, the Parasite callout), his own team's, or checked by visibleTo.
+export const campAsSeen = (k, team) => (k.icons & (1 << team) ? "A" : k.state === "A" ? "D" : k.state);
+
+// One match. add(line) takes the recorder's lines in order; view() is what the page draws, or null before the first second.
+// his(t) = Your Average at second t.
+export function coach(his) {
+  const seats = [];
+  let match = null, ended = false;
+  return {
+    add(line) {
+      const r = parseRecord(line);
+      if (!r) return;
+      if (r.type === "X") ended = true; // the recorder's last line
+      if (r.type === "P") seats.push(r);
+      else if (seats.length && r.ms !== undefined) (match ??= start(seats, his)).add(r);
+    },
+    view: () => match?.view() ?? null,
+    ended: () => ended,
+  };
+}
+
+function start(seats, his) {
+  const me = seats.find((s) => !s.bot), side = me.team === 1 ? 1 : -1;
+  const shaper = nameOf(ids.shapers[me.noun]) ?? "this shaper", sk = shaper.toLowerCase(), plan = planFor(sk), G = guide.shapers[sk], start = guide.builds.shapers[sk]?.picked_start;
+  // No guide, or no tested starting item (run tools/starting_items.py, then add picked_start to data/suggested_builds.json)
+  if (!plan || !G || !start) return { add() {}, view: () => ({ shaper, noGuide: true, known: Object.keys(guide.shapers).filter((k) => guide.builds.shapers[k]?.picked_start && planFor(k)).map((k) => k[0].toUpperCase() + k.slice(1)) }) };
+  const foes = seats.filter((s) => s.team !== me.team).map((s) => ({ seat: s.seat, team: s.team, name: nameOf(ids.shapers[s.noun]) ?? "An enemy", kills: 0 }));
   const bag = new Bag(), taken = [0, 0, 0], wells = {}, bind = {}, camps = {}, ranks = [], c = { k: 0, d: 0, a: 0, cs: 0 };
-  let para = { state: "U", since: 0 }, now = null, order = null, cand = null, candSince = 0, wellLocks = {}, next5 = 0, lastSec = -1, wellOpen = null, buffUp = null, partSince = null, sc = {}, orderAt = 0, standing = false, lastColour = null, clearDone = null, campsBack = null, workers = 0, firstBinding = null, theirFirst = false;
+  let para = { state: "U", since: 0 }, now = null, order = null, cand = null, candSince = 0, wellLocks = {}, next5 = 0, lastSec = -1, wellOpen = null, buffUp = null, partSince = null, sc = {}, orderAt = 0, standing = false, lastColour = null, clearDone = null, campsBack = null, workers = {}, won = null, firstBinding = null, theirFirst = false;
   const lanes = {}, seen = {}, cleared = new Set();
   const rows = [], orders = [], spells = [], soon = [], aims = [], recent = [];
 
@@ -158,8 +185,10 @@ function grade(dir) {
     return out.sort((x, y) => x[2] - y[2]).filter((x, i, all) => all.findIndex((y) => y[1] === x[1]) === i).slice(0, 3);
   };
 
-  for (const r of recs) {
+  const add = (r) => {
+    if (r.type === "K") r = { ...r, state: campAsSeen(r, me.team) };
     const t = r.ms / 1000;
+    if (r.type === "E" && r.kind === "end") won = Number(r.fields[0]) === me.team;
     if (r.type === "E" && r.kind === "kill") {
       if (r.killer === me.seat) c.k++;
       if (r.victim === me.seat) c.d++;
@@ -206,7 +235,7 @@ function grade(dir) {
     else if (r.type === "S") {
       now = r;
       const sec = Math.floor(t);
-      if (sec === lastSec || Object.keys(camps).length < 20) continue; // the camp list comes a moment after the first snapshot
+      if (sec === lastSec || Object.keys(camps).length < 20) return; // the camp list comes a moment after the first snapshot
       lastSec = sec;
       const mine = [itemCount(bag.held), r.vimTotal, kdaScore(c.k, c.d, c.a), c.cs, taken[me.team]];
       const objectives = { taken: taken[me.team], workers: Math.max(workers.n ?? 0, workers.last ?? 0), first: firstBinding, theyHaveFirst: theirFirst };
@@ -216,7 +245,7 @@ function grade(dir) {
       if (id !== cand) { cand = id; candSince = t; }
       const ready = standing && o[4] && o[0] !== orders.at(-1)[1] ? t - orderAt >= RULES.standSeconds : t - candSince >= (order === null ? 0 : RULES.holdSeconds);
       if (id !== order && ready) { order = id; orderAt = t; standing = !!o[4]; orders.push([Math.round(t), ...o]); }
-      if (t < next5) continue;
+      if (t < next5) return;
       next5 += 5;
       recent.push([t, r.vimTotal]); if (recent.length > 24) recent.shift();
       const s = JSON.stringify(ahead(t, a)); if (s !== soon.at(-1)?.[1]) soon.push([Math.round(t), s]);
@@ -236,23 +265,15 @@ function grade(dir) {
         [c.k, c.d, c.a], [bag.held.filter(isFinal).length, tier ? (items.get(tier).builds_from?.length ? "advanced" : "basic") : ""],
         [objectives.taken, d(expected("objectives", t)), objectives.workers, Math.round(usualWorkers(t)), firstBinding && Math.round(firstBinding), usualFirst]]);
     }
-  }
-  const mean = [1, 2, 3, 4, 5, 6].map((i) => { const v = rows.map((x) => x[i]).filter((x) => x !== null); return Math.round(v.reduce((a, b) => a + b) / v.length); });
-  const cost = (n) => guide.items[n] ?? { cost: items.get(n).cost_total, stats: items.get(n).stats ?? {}, from: items.get(n).builds_from ?? [], effects: [] }, used = new Set([...aims.flatMap((x) => JSON.parse(x[1])[0].map((s) => s[0])), ...aims.flatMap((x) => JSON.parse(x[1])[5]), ...orders.map((o) => o[4]).filter((x) => x?.startsWith("item:")).map((x) => x.slice(5)), ...soon.flatMap((x) => JSON.parse(x[1])).map((x) => x[0]).filter((x) => x.startsWith("item:")).map((x) => x.slice(5))]);
-  for (const n of used) for (const p of items.get(n)?.builds_from ?? []) used.add(p); // a Set grows while it is walked: basics come along too
-  return { shaper, key: sk, won: recs.some((r) => r.type === "E" && r.kind === "end" && Number(r.fields[0]) === me.team), seconds: rows.at(-1)[0], mean, orders, ranks, spells, spellPlan: SPELLS,
-    soon: soon.map(([t, s]) => [t, JSON.parse(s)]), aims: aims.map(([t, s]) => [t, ...JSON.parse(s)]), levels: G.levels, abilities: G.abilities, abilityText: G.ability_text,
-    items: Object.fromEntries([...used].map((n) => [n, cost(n)])), rows };
+  };
+  const view = () => {
+    if (!rows.length) return null;
+    const mean = [1, 2, 3, 4, 5, 6].map((i) => { const v = rows.map((x) => x[i]).filter((x) => x !== null); return Math.round(v.reduce((a, b) => a + b) / v.length); });
+    const cost = (n) => guide.items[n] ?? { cost: items.get(n).cost_total, stats: items.get(n).stats ?? {}, from: items.get(n).builds_from ?? [], effects: [] }, used = new Set([...aims.flatMap((x) => JSON.parse(x[1])[0].map((s) => s[0])), ...aims.flatMap((x) => JSON.parse(x[1])[5]), ...orders.map((o) => o[4]).filter((x) => x?.startsWith("item:")).map((x) => x.slice(5)), ...soon.flatMap((x) => JSON.parse(x[1])).map((x) => x[0]).filter((x) => x.startsWith("item:")).map((x) => x.slice(5))]);
+    for (const n of used) for (const p of items.get(n)?.builds_from ?? []) used.add(p); // a Set grows while it is walked: basics come along too
+    return { shaper, key: sk, won, seconds: rows.at(-1)[0], mean, orders, ranks, spells, spellPlan: SPELLS,
+      soon: soon.map(([t, s]) => [t, JSON.parse(s)]), aims: aims.map(([t, s]) => [t, ...JSON.parse(s)]), levels: G.levels, abilities: G.abilities, abilityText: G.ability_text,
+      items: Object.fromEntries([...used].map((n) => [n, cost(n)])), rows };
+  };
+  return { add, view };
 }
-
-const out = process.argv.slice(2).map(grade);
-for (const m of out) {
-  console.log(`\n${m.shaper} mean ${m.mean} orders ${m.orders.length} ranks ${m.ranks.map((r) => r[1]).join("")} (${m.ranks.length}) no text: ${Object.entries(m.items).filter(([, v]) => !v).map(([k]) => k)}`);
-  console.log("plan ", m.levels.join(""));
-  for (const t of [300, 600, 1200, 1800]) { const r = m.rows.find((x) => x[0] >= t); console.log(t, r.slice(1, 7).join(" "), JSON.stringify(r.slice(11))); }
-  for (const a of m.aims.filter((_, i) => i % 6 === 0)) console.log(a[0], a[1].map((s) => (s[2] ? "*" : "") + s[0] + (s[1] ? "!" : "")).join(" "), "| next", a[2], a[4] + "/" + a[5], a[3]);
-  console.log("orders", m.orders.slice(0, 26).map((o) => o[0] + " " + o[2] + "/" + o[3]).join("; "));
-  console.log("soon", m.soon.slice(0, 200).filter((_, i) => i % 14 === 0).map((s) => s[0] + ":" + s[1].map((x) => x[1] + "@" + x[2]).join("+")).join("; "));
-}
-fs.writeFileSync(here("matches.json"), JSON.stringify({ bands: BANDS, junglers: people.junglers, matches: out }));
-fs.writeFileSync(here("index.html"), fs.readFileSync(here("page.html"), "utf8").replace("/*DATA*/null", () => fs.readFileSync(here("matches.json"), "utf8")));

@@ -1,5 +1,5 @@
 // The coach's yardstick: junglers in real, all-human main-server matches (public match pages, no login).
-//   node notes/live-coach/wireframe/humans.mjs [matches, 40]   -> writes humans.json: numbers only, no names
+//   node tools/live_coach/humans.mjs [matches, 40]   -> writes humans.json: numbers only, no names
 // Match pages are kept in results/live_feed/pages/ (git-ignored), so a second run only fetches new ones.
 import fs from "node:fs";
 import path from "node:path";

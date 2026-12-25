@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live Coach mock-up</title>
+<title>Dawngate Live Coach</title>
+<link rel="icon" href="/img/camps/parasite.png">
 <meta name="description" content="Second-monitor Live Coach: one coloured instruction, what's coming, five grades against your usual and real junglers, the build and the ability chart.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700;900&display=swap">
 <style>
@@ -89,10 +90,16 @@ h2{margin:0;font-size:1.6rem}
 #rep .top img{width:9.5rem;border-radius:.6rem}#rep .top .rk{font-size:9rem}#rep h1{margin:0;font-size:3.2rem}#rep .top p{margin:.5rem 0 0;font-size:1.5rem;font-weight:600;color:var(--dim)}
 #rep h2+p{color:var(--ink)!important}
 .graph{width:100%;height:5.6rem;margin:.4rem 0}
+/* nothing to show yet */
+#wait{height:calc(100vh - 60px);display:grid;place-content:center;justify-items:center;gap:1.2rem;text-align:center;padding:2rem}
+#wait h1{margin:0;font-size:4.2rem;text-wrap:balance}#wait p{margin:0;font-size:1.8rem;font-weight:600;color:var(--dim);max-width:46rem}
+#replay{display:contents}
+#state{flex:1;font-weight:600;color:var(--dim);text-align:right}#state.bad{color:#ffa24a}
 [hidden]{display:none!important}
 @media(max-width:900px){html{font-size:13px}#hud,#rep{height:auto}#hud{grid-template-rows:none}#r1,#r3,#rep .top{grid-template-columns:minmax(0,1fr)}#cats,#e-cats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#now{padding:1.2rem;gap:1.2rem}#now .art{width:8rem;height:8rem}#now .serif{font-size:3.4rem}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.lv{grid-template-columns:4.4rem repeat(20,minmax(0,1fr));gap:1px}.lv>span{font-size:.8rem}#ctl{flex-wrap:wrap;height:auto;padding:10px}#build{gap:1rem}.cat .g{margin:.6rem 0}}
 </style></head><body>
-<main id="hud">
+<main id="wait"><h1 class="serif" id="wait-h">Waiting for a match</h1><p id="wait-p">Start one on This PC and the coach joins by itself.</p></main>
+<main id="hud" hidden>
  <div class="row" id="r1">
   <section id="now"><div class="art" id="art"></div><div><div class="serif" id="do"></div><p id="why"></p></div></section>
   <section class="panel" id="soon"></section>
@@ -106,11 +113,10 @@ h2{margin:0;font-size:1.6rem}
  </div>
 </main>
 <main id="rep" hidden></main>
-<div id="ctl"><button id="play">Play</button><button id="nxt">Next ping</button><button id="snd" aria-pressed="true">Sound</button><input type="range" id="t" min="0" aria-label="Match time"><select id="speed" aria-label="Speed"><option value="1">1x</option><option value="5" selected>5x</option><option value="20">20x</option></select><select id="match" aria-label="Sample match"></select><button id="end" aria-pressed="false">Report card</button></div>
+<div id="ctl"><select id="match" aria-label="Match"></select><button id="snd" aria-pressed="true">Ping on</button><button id="end" aria-pressed="false">Report card</button><span id="replay" hidden><button id="play">Play</button><button id="nxt">Next ping</button><input type="range" id="t" min="0" aria-label="Match time"><select id="speed" aria-label="Speed"><option value="1">1x</option><option value="5" selected>5x</option><option value="20">20x</option></select></span><span id="state" role="status"></span></div>
 <script>{
-const D=/*DATA*/null;
-const IMG='../../../site/public/img/',$=i=>document.getElementById(i),n=v=>v.toLocaleString('en-US'),clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-const letter=v=>v==null?'–':D.bands.find(b=>v>=b[1])[0];
+let BANDS=[];const IMG='/img/',$=i=>document.getElementById(i),n=v=>v.toLocaleString('en-US'),clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const letter=v=>v==null?'–':BANDS.find(b=>v>=b[1])?.[0]??'F';
 const HUE={'S+':'#ffd75e',S:'#ffd75e',A:'#6fdc8c',B:'#7fb2ff',C:'#e8e4d8',D:'#ffa24a',F:'#ff6b66','–':'#8d8c86'},hue=v=>HUE[letter(v)];
 const SLOT={Q:'#f0666a',W:'#5aa2f0',E:'#5cc470',R:'#e6c263'};
 const TICK='<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-9"/></svg>';
@@ -135,7 +141,7 @@ function bars(k,v,o){const [now,us,ot,lo,hi]=v,at=x=>Math.max(0,Math.min(100,100
  return `<div class="bar tipwrap" tabindex="0"><u><i style="width:${now==null?0:Math.max(2,at(now))}%"></i></u>${ot==null?'':`<s class="ot" style="left:${at(ot)}%"></s>`}${us==null?'':`<s class="us" style="left:${at(us)}%"></s>`}<div class="tip" ${k>2?'style="left:auto;right:0"':''}>${k===4?objTip(o):`<b>${now==null?'Not measured yet':'This Game: '+say[k](now)}</b><p>Your Average: ${us==null?'not known yet':say[k](us)}\nCommunity Average: ${ot==null?'not known yet':say[k](ot)}\nBar runs from ${say[k](lo)} to ${say[k](hi)}</p>`}</div></div>`}
 const big=(k,r)=>k===4?r[18][0]+`<small>${r[18][2]} workers</small>`:k===0?r[17][0]+(r[17][1]?`<small>+ ${r[17][1]}</small>`:''):k===2?r[16].join('/'):n(r[11+k][0]);
 const cat=(k,v,w,rows,val,extra='')=>`<section class="panel cat" style="--h:${hue(v)}"><div class="t"><b>${ICONS[k]}${NAMES[k]}</b>${w}</div><div><div class="mid"><div class="rk g" style="color:var(--h)">${letter(v)}</div><strong>${val??''}</strong></div>${extra}</div><div>${rows}</div></section>`;
-let m,t=317,shown=-1,timer=0,ac,last='';
+let m=null,t=0,shown=-1,timer=0,ac,last='';
 const lastOf=(a,s)=>Math.max(0,a.findLastIndex(x=>x[0]<=s));
 /* only news pings; what to do meanwhile changes quietly. The same message back within two minutes stays silent */
 const loud=i=>{const o=m.orders[i];if(i<1||o[5])return false;const j=m.orders.findLastIndex((x,q)=>q<i&&x[2]===o[2]);return j<0||o[0]-m.orders[j+1][0]>120};
@@ -165,17 +171,47 @@ function report(){const a=m.mean,R=m.rows,L=R.at(-1),F=m.aims.at(-1);
  let best=[-1,0];for(let i=24;i+60<=R.length;i++){const s=R.slice(i,i+60).reduce((x,r)=>x+r[6],0)/60;if(s>best[0])best=[s,R[i][0]]}
  const k=a.slice(0,5).reduce((x,v,i)=>v<a[x]?i:x,0),V=R.filter(r=>r[k+1]!=null);let bad=[101,0];for(let i=0;i+36<=V.length;i++){const s=V.slice(i,i+36).reduce((x,r)=>x+r[k+1],0)/36;if(s<bad[0])bad=[s,V[i][0]]}
  const line=j=>`<svg class="graph" viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="${NAMES[j]} over the match"><path d="M0 26.5H600" stroke="#8d8c86" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><polyline points="${R.filter(r=>r[j+1]!=null).map(r=>(r[0]/m.seconds*600).toFixed(0)+','+(97-r[j+1]*.94).toFixed(0)).join(' ')}" fill="none" stroke="${hue(a[j])}" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>`;
- $('rep').innerHTML=`<section class="panel top"><img src="${IMG}portraits/${m.key}.png" alt=""><div class="rk" style="color:${hue(a[5])}">${letter(a[5])}</div><div><h1 class="serif">${m.shaper}, ${m.won?'won':'lost'}</h1><p>${clock(m.seconds)}</p><p>${L[16][0]} kills, ${L[16][1]} death${L[16][1]===1?'':'s'}, ${L[16][2]} assist${L[16][2]===1?'':'s'}</p></div><div><h2>Best stretch</h2><p>${clock(best[1])} to ${clock(best[1]+300)}, averaging ${letter(best[0])}</p></div><div><h2>Work on next time</h2><p>${NAMES[k]}. Weakest ${clock(bad[1])} to ${clock(bad[1]+180)}, averaging ${letter(bad[0])}</p></div></section>
+ $('rep').innerHTML=`<section class="panel top"><img src="${IMG}portraits/${m.key}.png" alt=""><div class="rk" style="color:${hue(a[5])}">${letter(a[5])}</div><div><h1 class="serif">${m.shaper}${m.won==null?'':m.won?', won':', lost'}</h1><p>${clock(m.seconds)}</p><p>${L[16][0]} kills, ${L[16][1]} death${L[16][1]===1?'':'s'}, ${L[16][2]} assist${L[16][2]===1?'':'s'}</p></div><div><h2>Best stretch</h2><p>${clock(best[1])} to ${clock(best[1]+300)}, averaging ${letter(best[0])}</p></div><div><h2>Work on next time</h2><p>${NAMES[k]}. Weakest ${clock(bad[1])} to ${clock(bad[1]+180)}, averaging ${letter(bad[0])}</p></div></section>
  <div class="row" id="e-cats" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NAMES.map((_,j)=>cat(j,a[j],'',bars(j,L[11+j],L[18]),big(j,L),line(j))).join('')}</div>
  <section class="panel"><div class="head"><h2>Final build</h2><span>Letters are your average over the whole match. Bars are the final numbers: tall white line = Your Average, faint and dashed lines = Community Average.</span></div><div class="slots" style="margin-top:.8rem">${F[1].map(([x,c,own])=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''}" tabindex="0"><div class="pic"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${own?x:x+' (not finished)'}${itemTip(x)}</div>`).join('')}</div></section>`}
 function stop(){clearInterval(timer);timer=0;$('play').textContent='Play'}
-function view(e){$('hud').hidden=e;$('rep').hidden=!e;$('end').setAttribute('aria-pressed',e);if(e)stop()}
-function pick(i){m=D.matches[i];$('match').value=i;$('t').max=m.seconds;t=Math.min(t,m.seconds);shown=-1;$('face').src=`${IMG}portraits/${m.key}.png`;draw();report()}
-$('match').innerHTML=D.matches.map((x,i)=>`<option value="${i}">${x.shaper} (bots)</option>`).join('');
-$('match').onchange=e=>{stop();pick(+e.target.value)};$('t').oninput=e=>{t=+e.target.value;view(false);draw()};
-$('play').onclick=()=>{if(timer)return stop();view(false);if(t>=m.seconds)t=0;$('play').textContent='Pause';timer=setInterval(()=>{t=Math.min(m.seconds,t+.1*$('speed').value);draw(true);if(t>=m.seconds){stop();view(true)}},100)};
-$('nxt').onclick=()=>{view(false);let i=lastOf(m.orders,t)+1;while(i<m.orders.length&&!loud(i))i++;t=(m.orders[i]??m.orders[0])[0];shown=-1;draw(true)};
-$('snd').onclick=e=>e.currentTarget.setAttribute('aria-pressed',e.currentTarget.getAttribute('aria-pressed')!=='true');
-$('end').onclick=()=>view($('rep').hidden);
-pick(0);
+/* one of three screens: waiting, the coach, the report card */
+let mode='live',now={status:'waiting',view:null},heard=0,lost=false,past=[];
+const LONG=600; /* seconds: a shorter match has no report card */
+function screen(x){$('wait').hidden=x!=='wait';$('hud').hidden=x!=='hud';$('rep').hidden=x!=='rep';$('end').setAttribute('aria-pressed',x==='rep');if(x!=='hud')stop()}
+function wait(h,p){m=null;$('wait-h').textContent=h;$('wait-p').textContent=p;screen('wait');buttons()}
+function buttons(){const replay=mode!=='live'&&!!m;$('replay').hidden=!replay;$('state').hidden=mode!=='live';$('end').hidden=!m||m.seconds<LONG||(mode==='live'&&now.status!=='over')}
+function use(v){m=v;shown=-1;$('face').src=`${IMG}portraits/${m.key}.png`;$('t').max=m.seconds}
+const date=d=>new Date(d.replace(/(....)(..)(..)-(..)(..)(..)/,'$1-$2-$3T$4:$5:$6Z')).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function list(){$('match').innerHTML='<option value="live">Live</option>'+past.map(x=>`<option value="${x.id}">${x.shaper}, ${x.won?'won':'lost'}, ${date(x.day)}</option>`).join('');$('match').value=mode}
+/* live: the game saves about every 5 seconds, so between saves the clock runs on by itself */
+const liveTime=()=>Math.min(now.ms/1000+(Date.now()-heard)/1000,now.ms/1000+6);
+function live(fresh){const v=now.view;
+ if(v?.noGuide)return wait('No guide for '+v.shaper+' yet','The coach knows '+v.known.join(', ')+'.');
+ if(!v)return now.status==='live'?wait('Match found','The coach starts with the match.'):wait('Waiting for a match','Start one on This PC and the coach joins by itself.');
+ if(now.status==='over'&&v.seconds<LONG)return wait('Match over','Under 10 minutes, so no report card.');
+ if(fresh||!m){use(v);t=0}else{m=v;$('t').max=m.seconds}
+ if(now.status==='over'){t=m.seconds;draw();report();screen('rep')}else{screen('hud');tick()}
+ buttons()}
+function tick(){if(lost||mode!=='live'||now.status!=='live')return;const quiet=(Date.now()-heard)/1000;
+ $('state').className=quiet>15?'bad':'';$('state').textContent=quiet>15?'Nothing new for '+clock(quiet)+'. Paused, or the match was closed.':'Live';
+ if(!m)return;const x=liveTime();t=x<t&&t-x<8?t:x;draw(shown>=0)}
+setInterval(tick,250);
+const from=new EventSource('/live');
+from.addEventListener('hello',e=>{const d=JSON.parse(e.data);BANDS=d.bands;past=d.past;list()});
+from.addEventListener('past',e=>{past=JSON.parse(e.data);list()});
+from.addEventListener('match',e=>{const d=JSON.parse(e.data),fresh=d.id!==now.id;now=d;lost=false;heard=Date.now()-d.age;
+ if(fresh&&d.status==='live'&&mode!=='live'){mode='live';m=null;list()}
+ if(mode==='live'){if(d.status!=='live'||!d.view){$('state').className='';$('state').textContent=d.status==='over'?'Match over. Waiting for the next one.':''}live(fresh)}});
+from.onerror=()=>{$('state').className='bad';$('state').textContent='The coach was closed. Start it again.';lost=true};
+$('match').onchange=async e=>{stop();mode=e.target.value;if(mode==='live'){m=null;return live(true)}
+ const id=mode,v=await (await fetch('/saved/'+id)).json();if(mode!==id)return;use(v);t=m.seconds;draw();report();screen('rep');buttons()};
+$('t').oninput=e=>{t=+e.target.value;screen('hud');draw()};
+$('play').onclick=()=>{if(timer)return stop();screen('hud');if(t>=m.seconds)t=0;$('play').textContent='Pause';timer=setInterval(()=>{t=Math.min(m.seconds,t+.1*$('speed').value);draw(true);if(t>=m.seconds){stop();screen('rep')}},100)};
+$('nxt').onclick=()=>{stop();screen('hud');let i=lastOf(m.orders,t)+1;while(i<m.orders.length&&!loud(i))i++;t=(m.orders[i]??m.orders[0])[0];shown=-1;draw(true)};
+function sound(on){$('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'Ping on':'Ping off';try{localStorage.ping=on}catch{}}
+$('snd').onclick=()=>{const on=$('snd').getAttribute('aria-pressed')!=='true';sound(on);if(on)ping()};
+$('end').onclick=()=>screen($('rep').hidden?'rep':'hud');
+try{sound(localStorage.ping!=='false')}catch{}
+list();buttons();
 }</script></body></html>

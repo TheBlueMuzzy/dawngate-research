@@ -138,16 +138,19 @@ export class Tail {
   }
 }
 
-// The newest recording under Dawngate-Data\logs\hosts, or null. It goes by the recording, not the folder:
+export const HOSTS = process.env.DAWNGATE_HOSTS ?? "C:/Games/Dawngate/OpenDawngate-opendawngate.com/v1.4/Dawngate-Data/logs/hosts";
+
+// Every recording under Dawngate-Data\logs\hosts, newest first. It goes by the recording, not the folder:
 // the game reuses a folder after a launch that closed before the match began.
-export function newestRecording(hosts) {
-  if (!fs.existsSync(hosts)) return null;
+export function recordings(hosts) {
+  if (!fs.existsSync(hosts)) return [];
   const files = fs.readdirSync(hosts, { withFileTypes: true }).filter((d) => d.isDirectory())
     .map((d) => path.join(hosts, d.name)).filter((d) => fs.existsSync(path.join(d, "dgsim.log")))
     .flatMap((d) => fs.readdirSync(d).filter((n) => /^matchrec_.*\.txt$/.test(n)).map((n) => path.join(d, n)));
   const born = new Map(files.map((f) => [f, fs.statSync(f).birthtimeMs]));
-  return files.sort((a, b) => born.get(b) - born.get(a))[0] ?? null;
+  return files.sort((a, b) => born.get(b) - born.get(a));
 }
+export const newestRecording = (hosts) => recordings(hosts)[0] ?? null;
 
 // A file's size right now. Windows' folder listing lags behind while the game holds the file open.
 export function sizeNow(file) {

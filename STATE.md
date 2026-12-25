@@ -10,7 +10,7 @@
 - 2026-12-25 ~03:20: he described the coach screen; his words, the first-guess grades and the weak spots are in notes/live-coach/DESIGN.md. Wireframe made: open notes/live-coach/wireframe/index.html in a browser (not published).
 - 2026-12-25 ~04:20: his notes on wireframe 1 done -> mock-up 2 (dark, icons, build, abilities, coming-up box, now/usual/others bars).
 - Closed 2026-12-25: don't look up his account (no games against people yet).
-- Rebuild the mock-up: `node notes/live-coach/wireframe/grade.mjs results/live_feed/raw/match_2_20261225-0231 results/live_feed/raw/match_1_20261225-0135` (recordings are on the laptop only). Edit page.html, never index.html (it is built). After his OK on the screen: /define the first version.
+- Mock-up 6 stays as notes/live-coach/wireframe/index.html (approved picture, never edit). The working code moved to tools/live_coach/ (page.html is the live page).
 - 2026-12-25: his notes on mock-up 2 done -> mock-up 3 (one bar per grade, item trees, spells, thick ranks, no more orders like "go back").
 - 2026-12-25: his picks on messages + categories are in (DESIGN.md, "His picks") -> mock-up 4: Items / Vim / KDA / Farm / Objectives with icons, only his 7 messages.
 - 2026-12-25: mock-up 5: box never blank (weakest of Farm / Objectives / KDA), This Game / Your Average / Community Average, Parasite + assists read from Vim jumps (DESIGN.md).
@@ -19,7 +19,11 @@
 - MEASURED 2026-12-25 (Muzzy asked): at buff camps, buff monster first beats small ones first when fighting the whole camp (3-12 s faster for 5 of 6, same or more Health; Salous 6 s faster but 60 Health lower; Viridian 4 s slower but dips far less). `tools/buff_camp_order.py <tools folder>` -> results/buff_camp_order.txt. Sim only.
 - APPROVED 2026-12-25 (Muzzy on mock-up 6: "it's feeling right now. continue"). His one change, done: the big box shows the starting items until 1:00, then the buff to start at, so the build section never shows them.
 - DEFINED 2026-12-25: version 1 = mock-up 6's screen running live on This PC matches (DESIGN.md, "Version 1"). Muzzy: "just move forward", so no GDD, and /design is skipped (the screen is approved).
-- NEXT: /develop version 1. First: one engine shared by playback and live (from wireframe/grade.mjs), proven by feeding recording 2 in piece by piece; then the live page + double-click start, Your Average from his own matches, report card.
+- BUILT 2026-12-25: Live Coach version 1. Start: "Start Live Coach.cmd" in the repo (shortcut on the laptop's desktop). Not yet tried in a real running match, only on recordings played back as live.
+- How it works: tools/live_coach/server.mjs (watches the game's folder, own Edge window on the second screen, port 5310) -> engine.mjs (all grades + messages, shared by live and finished files) -> page.html. Finished matches: results/live_coach/ (git-ignored, this computer only) = Your Average + past report cards.
+- Proof: engine = mock-up 6 exactly on both recordings, before two wanted changes: camps now as his team's minimap shows them; Your Average only counts matches that lasted that long. Tests: `node --test tools/live_coach/*.test.mjs tools/live_feed/*.test.mjs` (16). Try without playing: `node tools/live_coach/demo.mjs <match folder> --speed 10`.
+- Muzzy: play one This PC match with it on, then say which pings annoyed him and whether Vim stays.
+- NEXT: his notes from that match -> fix -> /deliver.
 - PC status unknown (he lost remote access 2026-12-25): its last push was 5667521, 2026-12-24 21:31.
 - He should copy B:\\Dawngate\\logs\\hosts (4 Petrus matches) on the PC before about 2027-01-20.
 - The PC works on dev/matchup-builds (below is its story): do not touch that branch from here.

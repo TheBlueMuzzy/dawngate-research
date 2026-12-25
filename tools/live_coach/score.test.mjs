@@ -1,4 +1,4 @@
-// node --test notes/live-coach/wireframe/score.test.mjs
+// node --test tools/live_coach/score.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import { expected, lead, letter, objectiveLead, score, usualFirst, usualWorkers } from "./score.mjs";

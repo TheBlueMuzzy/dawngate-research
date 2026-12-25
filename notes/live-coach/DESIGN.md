@@ -1,6 +1,6 @@
 # Live Coach: the design so far
 
-Started 2026-12-25. Screen approved, version 1 defined; the live app isn't built yet. Earlier feature ideas: ROADMAP.md (Ideas) and, on `dev/matchup-builds`, the S+ to F build grade.
+Started 2026-12-25. Screen approved, version 1 built (tools/live_coach/). Earlier feature ideas: ROADMAP.md (Ideas) and, on `dev/matchup-builds`, the S+ to F build grade.
 
 ## Decided (Muzzy, 2026-12-25, his words)
 - **Ping:** "an audible ping that says "look at me" when a state changes would be good."
@@ -135,5 +135,6 @@ Muzzy: "you can just move forward ... we're not changing anything". So this is t
 - The yardstick mixes shapers, winners and losers, and thins out after 20:00.
 - Vision is not graded: neither recording has ward records.
 
-## Files (`wireframe/`)
+## Files (now in `tools/live_coach/`; `wireframe/` keeps the approved mock-up 6)
+- `server.mjs` follows the game and serves the page · `engine.mjs` was `grade.mjs` · `demo.mjs` plays a recording back as if live. Below: the mock-up's description.
 - `humans.mjs` fetches the yardstick (about a minute, one request a second) · `grade.mjs <match folders>` grades recordings and builds `index.html` from `page.html` · `build.mjs` = items, the guide's build and the five graded numbers · all first-guess numbers are in RULES at the top of `grade.mjs` · the page loads its icons from `site/public/img`, so open it from inside the repo · his 3 match pages sit in results/live_feed/his/ (git-ignored).
