@@ -21,7 +21,7 @@ b{font-weight:700}img{display:block}
 #now .art img{width:100%;height:100%;object-fit:contain}#now .art.small img{width:78%;height:78%}
 #now svg{width:74%}#now .serif{font-size:4.2rem;text-wrap:balance}#now p{margin:.6rem 0 0;font-size:2.1rem;font-weight:600}
 #now.flash{animation:f .8s}@keyframes f{0%,45%{box-shadow:0 0 0 .7rem #fff}100%{box-shadow:0 0 0 0 #fff0}}
-@media(prefers-reduced-motion:reduce){#now.flash{animation:none}}
+@media(prefers-reduced-motion:reduce){#now.flash,.pulse,.sell.ready{animation:none!important}}
 .buy{--f:#8a6410}.fight{--f:#23599f}.farm{--f:#23603d}.go{--f:#6a37a8}
 #soon{display:flex;flex-direction:column;gap:.55rem}
 h2{margin:0;font-size:1.6rem}
@@ -34,7 +34,7 @@ h2{margin:0;font-size:1.6rem}
 /* 2: grades */
 #cats{grid-template-columns:repeat(5,minmax(0,1fr))}
 .cat{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.cat .t{display:flex;justify-content:space-between;align-items:center;height:2.2rem;font-size:1.6rem}.cat .t b{display:flex;gap:.6rem;align-items:center}.ic{width:1.9rem;height:1.9rem;flex:none}.cat .mid small{display:block;font-size:1.3rem;font-weight:600;color:var(--dim);text-align:right}.cat .mid strong{line-height:1.05;text-align:right}.cat .t i{font-style:normal;font-size:1.15rem;font-weight:700}
+.cat .t{display:flex;justify-content:space-between;align-items:center;height:2.2rem;font-size:1.6rem}.cat .t b{display:flex;gap:.6rem;align-items:center}.ic{width:1.9rem;height:1.9rem;flex:none}.cat .mid small{display:block;font-size:1.3rem;font-weight:600;color:var(--dim);text-align:right}.cat .mid small.down{color:#ff8a80;white-space:nowrap;font-size:1.2rem}.cat .mid strong{line-height:1.05;text-align:right}.cat .t i{font-style:normal;font-size:1.15rem;font-weight:700}
 .up{color:#6fdc8c}.down{color:#ff8a80}
 .cat .g{font-size:5.4rem}.cat .mid{height:5.6rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}.cat .mid strong{font-size:2.9rem;font-weight:700;font-variant-numeric:tabular-nums}
 /* one bar: fill = you now, tall white line = your usual, faint line = real players */
@@ -54,7 +54,11 @@ h2{margin:0;font-size:1.6rem}
 .slot .pic{position:relative;width:min(100%,7rem);aspect-ratio:1;margin:0 auto .4rem;border-radius:.6rem;border:.25rem solid #4a4b53}
 .slot .pic>img{width:100%;height:100%;border-radius:.35rem;filter:grayscale(.75) brightness(.5)}
 .slot.core .pic{border-color:var(--gold)}
-.slot.own{color:var(--ink)}.slot.own .pic>img,.slot.next .pic>img{filter:none}
+/* bought = dimmed with a tick, still to buy = nearly full colour, next = full colour and pulsing */
+.slot .pic>img{filter:brightness(.8)}.slot.own .pic>img{filter:grayscale(.7) brightness(.4)}.slot.own .tree{opacity:.35}.slot.next .pic>img{filter:none}
+.pulse{animation:grow 1.5s ease-in-out infinite}@keyframes grow{50%{transform:scale(1.1)}}
+.sell{outline:.3rem solid #ff4d4d;outline-offset:.1rem}.sell.ready{animation:shrink 1.5s ease-in-out infinite}@keyframes shrink{50%{transform:scale(.86)}}.slot.own .pic.sell>img{filter:none}
+#rep .slot.own .pic>img{filter:none}.also{display:flex;align-items:center;gap:.6rem;color:var(--dim);font-weight:600}.trade{display:flex;align-items:center;gap:.6rem}.trade img{width:2.4rem;height:2.4rem;border-radius:.35rem}.trade em{font-style:normal}
 .slot.next{color:var(--ink)}
 .pic s{position:absolute;right:-.5rem;bottom:-.5rem;width:2rem;height:2rem;border-radius:50%;background:#3fae5f;border:.2rem solid var(--panel);display:grid;place-items:center;text-decoration:none}.pic s svg{width:1.1rem}
 /* what it builds out of: basic, then advanced, above the legendary */
@@ -86,9 +90,9 @@ h2{margin:0;font-size:1.6rem}
 :focus-visible{outline:3px solid var(--you);outline-offset:2px}
 /* report */
 #rep{min-height:calc(100vh - 60px);padding:1rem;display:grid;gap:.8rem;grid-template-rows:auto minmax(0,1fr) auto}
-#rep .top{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:2.2rem;align-items:center}
+#rep .top{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1fr);gap:2.2rem;align-items:center}
 #rep .top img{width:9.5rem;border-radius:.6rem}#rep .top .rk{font-size:9rem}#rep h1{margin:0;font-size:3.2rem}#rep .top p{margin:.5rem 0 0;font-size:1.5rem;font-weight:600;color:var(--dim)}
-#rep h2+p{color:var(--ink)!important}
+.avg{text-align:center;font-size:1.4rem}#rep h2+p{color:var(--ink)!important}
 .graph{width:100%;height:5.6rem;margin:.4rem 0}
 /* nothing to show yet */
 #wait{height:calc(100vh - 60px);display:grid;place-content:center;justify-items:center;gap:1.2rem;text-align:center;padding:2rem}
@@ -103,7 +107,7 @@ h2{margin:0;font-size:1.6rem}
  <div class="row" id="r1">
   <section id="now"><div class="art" id="art"></div><div><div class="serif" id="do"></div><p id="why"></p></div></section>
   <section class="panel" id="soon"></section>
-  <section class="panel" id="all"><div class="who"><img id="face" alt=""><span id="clock"></span></div><div class="rk" id="overall"></div><b style="font-size:1.4rem">Overall right now</b></section>
+  <section class="panel" id="all"><div class="who"><img id="face" alt=""><span id="clock"></span></div><div class="rk" id="overall"></div><b style="font-size:1.4rem">Match Average</b></section>
  </div>
  <div class="row" id="cats"></div>
  <div id="key"><span><i></i>This Game</span><span><i class="us"></i>Your Average</span><span><i class="ot"></i>Community Average</span></div>
@@ -137,11 +141,15 @@ const ICONS=["<g transform='rotate(40 12 12)'><path d='M5 2h11a4 4 0 0 1 4 4v3H5
 /* value -> words */
 const say=[v=>v+' legendaries',v=>n(Math.round(v))+' Vim',v=>(v>0?'+':'')+v+' (kills + assists - deaths)',v=>n(Math.round(v))+' killed',v=>v+' taken'];
 const objTip=o=>`<b>This Game: ${o[0]} taken</b><p>Community Average: ${o[1]} taken by now\nWorkers: ${o[2]}, usually ${o[3]}\nFirst binding: ${o[4]?clock(o[4]):'not yet'}, usually ${clock(o[5])}</p>`;
+/* what he is behind on, in the Objectives box */
+const behind=o=>o[7]==null?'':o[6]<=o[7]-1?`${o[6]} binding${o[6]===1?'':'s'}, usually ${Math.round(o[7])}`:o[4]==null&&o[5]&&t>o[5]?'No binding yet, usually '+clock(o[5]):o[2]<=o[3]-6?`${o[2]} workers, usually ${o[3]}`:'';
 function bars(k,v,o){const [now,us,ot,lo,hi]=v,at=x=>Math.max(0,Math.min(100,100*(x-lo)/(hi-lo||1)));
  return `<div class="bar tipwrap" tabindex="0"><u><i style="width:${now==null?0:Math.max(2,at(now))}%"></i></u>${ot==null?'':`<s class="ot" style="left:${at(ot)}%"></s>`}${us==null?'':`<s class="us" style="left:${at(us)}%"></s>`}<div class="tip" ${k>2?'style="left:auto;right:0"':''}>${k===4?objTip(o):`<b>${now==null?'Not measured yet':'This Game: '+say[k](now)}</b><p>Your Average: ${us==null?'not known yet':say[k](us)}\nCommunity Average: ${ot==null?'not known yet':say[k](ot)}\nBar runs from ${say[k](lo)} to ${say[k](hi)}</p>`}</div></div>`}
-const big=(k,r)=>k===4?r[18][0]+`<small>${r[18][2]} workers</small>`:k===0?r[17][0]+(r[17][1]?`<small>+ ${r[17][1]}</small>`:''):k===2?r[16].join('/'):n(r[11+k][0]);
+const big=(k,r)=>k===4?r[18][0]+(behind(r[18])?`<small class="down">${behind(r[18])}</small>`:`<small>${r[18][2]} workers</small>`):k===0?r[17][0]+(r[17][1]?`<small>+ ${r[17][1]}</small>`:''):k===2?r[16].join('/'):n(r[11+k][0]);
 const cat=(k,v,w,rows,val,extra='')=>`<section class="panel cat" style="--h:${hue(v)}"><div class="t"><b>${ICONS[k]}${NAMES[k]}</b>${w}</div><div><div class="mid"><div class="rk g" style="color:var(--h)">${letter(v)}</div><strong>${val??''}</strong></div>${extra}</div><div>${rows}</div></section>`;
 let m=null,t=0,shown=-1,timer=0,ac,last='';
+/* Match Average = the five grades averaged. S+ only when all five are S+: one weaker grade pulls it down */
+const average=r=>{const g=r.slice(1,6).filter(v=>v!=null),mean=g.reduce((a,b)=>a+b,0)/g.length,top=BANDS[0]?.[1]??95;return g.every(v=>v>=top)?mean:Math.min(mean,top-1)};
 const lastOf=(a,s)=>Math.max(0,a.findLastIndex(x=>x[0]<=s));
 /* only news pings; what to do meanwhile changes quietly. The same message back within two minutes stays silent */
 const loud=i=>{const o=m.orders[i];if(i<1||o[5])return false;const j=m.orders.findLastIndex((x,q)=>q<i&&x[2]===o[2]);return j<0||o[0]-m.orders[j+1][0]>120};
@@ -152,17 +160,21 @@ function put(id,html){const e=$(id);if(e._h!==html){e._h=html;e.innerHTML=html}}
 function draw(alert){const r=m.rows[lastOf(m.rows,t)],b=m.rows[lastOf(m.rows,t-60)],i=lastOf(m.orders,t),o=m.orders[i];
  if(i!==shown){$('now').className=o[1];void $('now').offsetWidth}put('art',art(o[4]));$('art').className='art'+(/^camp/.test(o[4]??'')?' small':'');put('do',o[2]);put('why',o[3].replace(/\{(\d+)\}/,(_,x)=>clock(Math.max(0,x-t))));
  if(i!==shown&&alert&&loud(i)){ping(o[1]);void $('now').offsetWidth;$('now').classList.add('flash')}shown=i;
- const up=m.soon[lastOf(m.soon,t)][1].filter(x=>x[2]>t);put('soon','<h2>Start thinking about</h2>'+(up.length?up.map(x=>`<div class="s ${x[2]-t<=20?'near':''}">${art(x[0])}<b>${x[1]}</b><span>${clock(x[2]-t)}</span></div>`).join(''):'<p style="font-size:1.5rem;color:var(--dim);margin:0">Nothing in the next two minutes.</p>'));
- $('clock').textContent=clock(t);put('overall',letter(r[6]));$('overall').style.color=hue(r[6]);
+ const up=m.soon[lastOf(m.soon,t)][1].filter(x=>x[3]?x[3]>r[10]:x[2]>t);put('soon','<h2>Coming up</h2>'+(up.length?up.map(x=>`<div class="s ${x[3]?(x[3]-r[10]<=100?'near':''):x[2]-t<=20?'near':''}">${art(x[0])}<b>${x[1]}</b><span>${x[3]?n(x[3]-r[10])+' Vim':clock(x[2]-t)}</span></div>`).join(''):'<p style="font-size:1.5rem;color:var(--dim);margin:0">Nothing in the next two minutes.</p>'));
+ $('clock').textContent=clock(t);put('overall',letter(average(r)));$('overall').style.color=hue(average(r));
  put('cats',NAMES.map((_,k)=>{const v=r[k+1],w=b[k+1],d=v==null||w==null?0:v-w;return cat(k,v,d>4?'<i class="up">Climbing</i>':d<-4?'<i class="down">Slipping</i>':'',bars(k,r[11+k],r[18]),v==null?null:big(k,r))}).join(''));
- const a=m.aims[lastOf(m.aims,t)],need=a[5]-a[4],have=Math.min(need,r[10]);
+ const a=m.aims[lastOf(m.aims,t)],need=a[5]-a[4],have=Math.min(need,r[10]),sell=a[7]??null;
  /* the pieces he holds go to the next item first; the white ring sits on the dearest piece his Vim can buy now */
  const pool=[...a[6]],take=x=>{const j=pool.indexOf(x);if(j<0)return false;pool.splice(j,1);return true},cost=x=>m.items[x].cost,from=x=>m.items[x]?.from??[];
- const trees=a[1].map(([x,c,own])=>{if(own)return null;const adv=from(x).map(p=>({p,got:take(p),kids:[]}));for(const q of adv)q.kids=from(q.p).map(p=>({p,got:q.got||take(p)}));return adv});
- let ring=null;if(a[2]){if(r[10]>=need)ring=a[2];else{const T=trees[a[1].findIndex(s=>s[0]===a[2])]??[],can=[...T.filter(q=>!q.got).map(q=>[q.p,cost(q.p)-q.kids.reduce((s,k)=>s+(k.got?cost(k.p):0),0)]),...T.flatMap(q=>q.kids).filter(k=>!k.got).map(k=>[k.p,cost(k.p)])].filter(q=>q[1]<=r[10]).sort((p,q)=>cost(q[0])-cost(p[0]));ring=can[0]?.[0]??null}}
- const mini=(q,on)=>`<div class="mini tipwrap ${q.got?'got':''} ${on&&!q.got&&q.p===ring?'ring':''}" tabindex="0"><img src="${item(q.p)}" alt="${q.p}">${itemTip(q.p)}</div>`;
+ const trees=[];for(const [[x,c,own],j] of a[1].map((s,j)=>[s,j]).sort((p,q)=>(q[0][0]===a[2])-(p[0][0]===a[2]))){if(own)continue;const adv=from(x).map(p=>({p,got:take(p),kids:[]}));for(const q of adv)q.kids=from(q.p).map(p=>({p,got:q.got||take(p)}));trees[j]=adv}
+ /* what is left of his pieces fits nothing in the row */
+ const also=pool.length?`<div class="also">Also holding ${pool.map(x=>`<div class="mini got tipwrap ${sell?.[0]===x?'sell '+(r[10]>=sell[2]?'ready':''):''}" tabindex="0"><img src="${item(x)}" alt="${x}">${itemTip(x)}</div>`).join('')}</div>`:'';
+ let ring=null;if(a[2]&&sell){if(r[10]>=sell[2])ring=sell[1]}else if(a[2]){if(r[10]>=need)ring=a[2];else{const T=trees[a[1].findIndex(s=>s[0]===a[2])]??[],can=[...T.filter(q=>!q.got).map(q=>[q.p,cost(q.p)-q.kids.reduce((s,k)=>s+(k.got?cost(k.p):0),0)]),...T.flatMap(q=>q.kids).filter(k=>!k.got).map(k=>[k.p,cost(k.p)])].filter(q=>q[1]<=r[10]).sort((p,q)=>cost(q[0])-cost(p[0]));ring=can[0]?.[0]??null}}
+ /* the next thing to buy always pulses; the white ring says his Vim is enough */
+ const goal=ring??(sell?sell[1]:null)??(()=>{const T=trees[a[1].findIndex(s=>s[0]===a[2])]?.[0];return T&&!T.got?T.p:a[2]})();
+ const mini=(q,on)=>`<div class="mini tipwrap ${q.got?'got':''} ${on&&!q.got&&q.p===goal?'pulse':''} ${on&&!q.got&&q.p===ring?'ring':''}" tabindex="0"><img src="${item(q.p)}" alt="${q.p}">${itemTip(q.p)}</div>`;
  const tree=(x,j)=>{const T=trees[j]??from(x).map(p=>({p,got:true,kids:from(p).map(q=>({p:q,got:true}))})),on=x===a[2];return `<div class="tree">${T.flatMap(q=>q.kids).map(q=>mini(q,on)).join('')}<em>›</em>${T.map(q=>mini(q,on)).join('')}</div>`};
- put('build',`<div class="head"><h2>Build to aim for</h2><span>${a[3]||'Gold = core. White = you can buy it now.'}</span></div><div class="slots">${a[1].map(([x,c,own],j)=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''} ${x===a[2]?'next':''}" tabindex="0">${tree(x,j)}<div class="pic ${x===ring?'ring':''}"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${x}${itemTip(x)}</div>`).join('')}</div>${a[2]?`<div id="next"><span><b>Next</b> ${a[2]}</span><u><i style="width:${100*(a[4]+have)/a[5]}%"></i></u><span class="v">${need>r[10]?'Need <b>'+n(need-r[10])+'</b> Vim':'<b>Enough Vim</b>'}</span></div>`:'<div id="next"><span>Full build</span></div>'}`);
+ put('build',`<div class="head"><h2>Build to aim for</h2>${also}<span>${a[3]||'Gold = core. White = you can buy it now.'}</span></div><div class="slots">${a[1].map(([x,c,own],j)=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''} ${x===a[2]?'next':''}" tabindex="0">${tree(x,j)}<div class="pic ${x===goal&&!own?'pulse':''} ${x===ring?'ring':''} ${own&&sell?.[0]===x?'sell '+(r[10]>=sell[2]?'ready':''):''}"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${x}${itemTip(x)}</div>`).join('')}</div>${sell?`<div id="next"><span class="trade"><b>Sell</b><img src="${item(sell[0])}" alt="">${sell[0]}<em>→</em><img src="${item(sell[1])}" alt="">${sell[1]}</span><u><i style="width:${Math.min(100,100*r[10]/Math.max(1,sell[2]))}%"></i></u><span class="v">${sell[2]>r[10]?'Need <b>'+n(sell[2]-r[10])+'</b> Vim':'<b>Enough Vim</b>'}</span></div>`:a[2]?`<div id="next"><span><b>Next</b> ${a[2]}</span><u><i style="width:${100*(a[4]+have)/a[5]}%"></i></u><span class="v">${need>r[10]?'Need <b>'+n(need-r[10])+'</b> Vim':'<b>Enough Vim</b>'}</span></div>`:'<div id="next"><span>Full build</span></div>'}`);
  const got=m.ranks.filter(x=>x[0]<=t).map(x=>x[1]),cols=Array.from({length:20},(_,c)=>c+1),point=cols.filter(c=>c%10),left={Q:0,W:0,E:0,R:0};
  got.forEach(k=>left[k]++);const rest=[];{const seen={Q:0,W:0,E:0,R:0};m.levels.filter(Boolean).forEach(k=>{if(++seen[k]>left[k])rest.push(k)})}
  const at=c=>{const j=point.indexOf(c);return j<0?null:j<got.length?[got[j],'on']:[rest[j-got.length],point.filter(p=>p<=r[7]).length>j?'go':'plan']};
@@ -170,12 +182,11 @@ function draw(alert){const r=m.rows[lastOf(m.rows,t)],b=m.rows[lastOf(m.rows,t-6
  put('lv','<span class="h"></span>'+cols.map(c=>`<span class="h ${c===r[7]?'cur':''}">${c}</span>`).join('')+['Q','W','E','R'].map(k=>`<span class="k tipwrap" tabindex="0"><img src="${abil(k)}" alt="">${k}${abilTip(k)}</span>`+cols.map(c=>{const x=at(c);return x&&x[0]===k?`<span class="${x[1]}" style="--c:${SLOT[k]}">${k}</span>`:'<span></span>'}).join('')).join('')+`<span class="k kt">Spells</span>`+cols.map(c=>{const j=m.spellPlan.findIndex(s=>s[0]===c);if(j<0)return '<span class="sp"></span>';const mine=m.spells[j]&&m.spells[j][0]<=t?m.spells[j][1]:null,known=m.spells.filter(s=>s[0]<=t).map(s=>s[1]),L=mine?[mine]:m.spellPlan[j][1].filter(x=>!known.includes(x));return `<span class="sp tipwrap ${mine?'got':''}" tabindex="0"><span class="${L.length>1?'two':''}">${L.map(x=>`<img src="${IMG}spells/${x.toLowerCase()}.png" alt="${x}">`).join('')}</span><div class="tip" style="left:auto;right:0"><b>${L.join(' or ')}</b><p>${mine?'Learned.':'The guide\'s pick at level '+c+'.'}</p></div></span>`}).join(''));
  $('t').value=t}
 function report(){const a=m.mean,R=m.rows,L=R.at(-1),F=m.aims.at(-1);
- let best=[-1,0];for(let i=24;i+60<=R.length;i++){const s=R.slice(i,i+60).reduce((x,r)=>x+r[6],0)/60;if(s>best[0])best=[s,R[i][0]]}
  const k=a.slice(0,5).reduce((x,v,i)=>v<a[x]?i:x,0),V=R.filter(r=>r[k+1]!=null);let bad=[101,0];for(let i=0;i+36<=V.length;i++){const s=V.slice(i,i+36).reduce((x,r)=>x+r[k+1],0)/36;if(s<bad[0])bad=[s,V[i][0]]}
- const line=j=>`<svg class="graph" viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="${NAMES[j]} over the match"><path d="M0 26.5H600" stroke="#8d8c86" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><polyline points="${R.filter(r=>r[j+1]!=null).map(r=>(r[0]/m.seconds*600).toFixed(0)+','+(97-r[j+1]*.94).toFixed(0)).join(' ')}" fill="none" stroke="${hue(a[j])}" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>`;
- $('rep').innerHTML=`<section class="panel top"><img src="${IMG}portraits/${m.key}.png" alt=""><div class="rk" style="color:${hue(a[5])}">${letter(a[5])}</div><div><h1 class="serif">${m.shaper}${m.won==null?'':m.won?', won':', lost'}</h1><p>${clock(m.seconds)}</p><p>${L[16][0]} kills, ${L[16][1]} death${L[16][1]===1?'':'s'}, ${L[16][2]} assist${L[16][2]===1?'':'s'}</p></div><div><h2>Best stretch</h2><p>${clock(best[1])} to ${clock(best[1]+300)}, averaging ${letter(best[0])}</p></div><div><h2>Work on next time</h2><p>${NAMES[k]}. Weakest ${clock(bad[1])} to ${clock(bad[1]+180)}, averaging ${letter(bad[0])}</p></div></section>
- <div class="row" id="e-cats" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NAMES.map((_,j)=>cat(j,a[j],'',bars(j,L[11+j],L[18]),big(j,L),line(j))).join('')}</div>
- <section class="panel"><div class="head"><h2>Final build</h2><span>Letters are your average over the whole match. Bars are the final numbers: tall white line = Your Average, faint and dashed lines = Community Average.</span></div><div class="slots" style="margin-top:.8rem">${F[1].map(([x,c,own])=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''}" tabindex="0"><div class="pic"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${own?x:x+' (not finished)'}${itemTip(x)}</div>`).join('')}</div></section>`}
+ const line=j=>`<svg class="graph" viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="${NAMES[j]} over the match"><path d="M0 26.5H600" stroke="#8d8c86" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><polyline points="${R.filter(r=>r[j+1]!=null).map(r=>(r[0]/m.seconds*600).toFixed(0)+','+(97-r[j+1]*.94).toFixed(0)).join(' ')}" fill="none" stroke="${hue(L[j+1])}" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>`;
+ $('rep').innerHTML=`<section class="panel top"><img src="${IMG}portraits/${m.key}.png" alt=""><div class="avg"><div class="rk" style="color:${hue(average(L))}">${letter(average(L))}</div><b>Match Average</b></div><div><h1 class="serif">${m.shaper}${m.won==null?'':m.won?', won':', lost'}</h1><p>${clock(m.seconds)}</p><p>${L[16][0]} kills, ${L[16][1]} death${L[16][1]===1?'':'s'}, ${L[16][2]} assist${L[16][2]===1?'':'s'}</p></div><div><h2>Work on next time</h2><p>${NAMES[k]}, weakest from ${clock(bad[1])} to ${clock(Math.min(m.seconds,bad[1]+180))}</p></div></section>
+ <div class="row" id="e-cats" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NAMES.map((_,j)=>cat(j,L[j+1],'',bars(j,L[11+j],L[18]),big(j,L),line(j))).join('')}</div>
+ <section class="panel"><div class="head"><h2>Final build</h2><span>Letters and bars are where you finished. Tall white line = Your Average, faint and dashed lines = Community Average.</span></div><div class="slots" style="margin-top:.8rem">${F[1].map(([x,c,own])=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''}" tabindex="0"><div class="pic"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${own?x:x+' (not finished)'}${itemTip(x)}</div>`).join('')}</div></section>`}
 function stop(){clearInterval(timer);timer=0;$('play').textContent='Play'}
 /* one of three screens: waiting, the coach, the report card */
 let mode='live',now={status:'waiting',view:null},heard=0,lost=false,past=[];

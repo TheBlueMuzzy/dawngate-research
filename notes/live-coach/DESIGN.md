@@ -43,6 +43,19 @@ Started 2026-12-25. Screen approved, version 1 built (tools/live_coach/). Earlie
 - **His ideas, both proven:** tell who took Parasite from the Vim it gives; tell when an assist happened from the Vim it pays.
 - No games against people on the main server yet, so don't look his account up; asked and closed.
 
+## After the first real match (2026-12-25): BUILT, waiting for his next match
+His words: "zero messages about the enemy state going forward ... just guide us on obvious map situations and build flow" · "buy > Wells > parasite > buffs is a better order" · "the goal is for the coach to give the 'best option' in the moment, not just the best option overall" · "the Objectives section should tell the player when they are behind on something".
+- **Messages:** no ganks, nothing about enemies, no "Take Parasite / a well / a binding". Parasite only spawns or evolves. Every well unlock is told, whoever holds it. Dead: only shopping.
+- **Coming up -> Do this now:** what happens becomes news, 12 s each, in his order; older than 45 s = dropped. Small camps are only the filler. Money Pigs count as a buff (my call).
+- **Vim to go instead of a time:** five ways to guess the time, backtested on 3 matches, were often more than 15 s off.
+- **Build row = advisor.mjs** (its top explains the rating; TUNE has every number). The guide's six stand unless this match or his own buys speak for something else: a plain rating of single items would have rewritten tested builds in normal matches.
+  - Uses the enemy picks and their kills, silently. It does NOT see enemy items: the fair view leaves enemy purchases out.
+  - Off-plan legendary: takes the place of the open item most like it, flexible first. Off-plan advanced: the best legendary it builds into. Basic: "Also holding".
+  - Sell: bag full with a leftover in the way, or a full build with an item that is wasted in this match (600+ better, and 600+ of it because of this match).
+- **Grades:** letters = where he is now, at the end = where he finished. Match Average = the five averaged, S+ only when all five are S+. "Best stretch" is gone.
+- **Objectives** says what he is behind on: bindings (new: usual count per minute, humans.json), first binding, workers.
+- My numbers, not his: 12 s, 45 s, all of TUNE.
+
 ## Version 1: DEFINED 2026-12-25
 Muzzy: "you can just move forward ... we're not changing anything". So this is the short define: no pillars or pitch, the approved screen (mock-up 6) already settles them. The scope calls below are Claude's.
 

@@ -63,3 +63,26 @@ test("live, saved in blocks: the same coach as reading the finished file; then t
     assert.equal((await fetch(at + "/img/%2e%2e%2f%2e%2e%2f%2e%2e%2fSTATE.md")).status, 404);
   } finally { halt.abort(); child.kill(); await sleep(300); fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
 });
+
+// Every recording on this computer, read as the coach reads it
+const RUNS = fs.existsSync(RAW) ? fs.readdirSync(RAW).map((d) => path.join(RAW, d)) : [];
+test("messages on real matches: nothing about enemies, no orders, every well and buff gets its turn", { skip: !RUNS.length && "no recording here", timeout: 120000 }, () => {
+  for (const d of RUNS) {
+    const c = coach(usual([])), wells = [];
+    let me = null, dead = [], lock = {};
+    for (const l of fs.readFileSync(path.join(d, fs.readdirSync(d).find((n) => /^matchrec_/.test(n))), "utf8").split(/\r?\n/)) {
+      if (!l) continue;
+      c.add(l);
+      const f = l.split("\t"), t = Number(f[1]) / 1000;
+      if (f[0] === "P" && f[3] === "human") me = f[1];
+      if (f[0] === "S" && f[2] === me && f[3] === "D") dead.push(t);
+      if (f[0] === "Q") { if (lock[f[2]] === "1" && f[4] === "0") wells.push(t); lock[f[2]] = f[4]; }
+    }
+    const v = c.view(), said = v.orders.map((o) => `${o[2]}. ${o[3]}`);
+    for (const s of [...said, ...v.aims.map((a) => a[3])]) assert.ok(!/gank|enem|\btheir|they |hurt|pushed|binding|take parasite/i.test(s), s);
+    assert.ok(wells.length > 0);
+    for (const t of wells) if (!dead.some((x) => x >= t && x <= t + 45) && t < v.seconds - 45) assert.ok(v.orders.some((o) => /spirit well/i.test(o[2]) && o[0] >= t - 1 && o[0] <= t + 45), `${d}: the well at ${Math.round(t)} s`);
+    // "Buy X" is gone within 2 seconds of buying it
+    v.orders.forEach((o, i) => { const n = /^Buy (.+)$/.exec(o[2])?.[1], owned = n && v.aims.find((a) => a[1].some((x) => x[0] === n && x[2])); if (owned) assert.ok((v.orders[i + 1]?.[0] ?? v.seconds) <= owned[0] + 2, `${n} still showing`); });
+  }
+});

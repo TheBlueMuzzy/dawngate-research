@@ -24,6 +24,8 @@ export const score = (z) => Math.max(0, Math.min(100, ON_PAR + z * (z > 0 ? AHEA
 //   first    our first binding against the usual time; also behind while they have one and we don't
 export const usualWorkers = (t) => Math.min((8 * t) / 60, people.wells.workers);
 export const usualFirst = people.wells.firstBinding;
+// How many bindings a usual team has taken by second t
+export const usualBindings = (t) => { const b = [0, ...people.bindings], m = Math.min(b.length - 1, t / 60), i = Math.floor(m); return b[i] + ((b[i + 1] ?? b[i]) - b[i]) * (m - i); };
 export function objectiveLead({ taken, workers, first, theyHaveFirst }, t) {
   const clamp = (v) => Math.max(-1.5, Math.min(1.5, v));
   const late = first != null ? (usualFirst - first) / 300 : Math.min(t > usualFirst ? (usualFirst - t) / 300 : 0, theyHaveFirst ? -0.7 : 0);

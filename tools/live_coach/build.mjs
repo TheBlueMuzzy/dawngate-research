@@ -35,16 +35,18 @@ export class Bag {
     return items.get(n).cost_total - parts(n);
   }
 }
-// The guide's six items for one shaper, and what an item is worth to him at second t (sim's table; null = not in it).
+// The guide's six items for one shaper, the items worth considering for him (pool), and what an item bought at second t
+// is worth to him at second `now` (sim's table; null = not in it). An item that grows counts what it will have grown to.
 export function planFor(shaper) {
   const g = guide.builds_sim[shaper], goal = `${shaper}_basic`;
   if (!g?.full || !worths[shaper]) return null;
   const anchors = worths[shaper].anchors.map((a) => a.t), table = worths[shaper].items;
-  const worth = (n, t) => {
-    const e = (Array.isArray(table) ? table.find((x) => x.item === n) : table[n])?.goals?.[goal]?.by_anchor;
-    return e ? items.get(n).cost_total * at(anchors.map((a, i) => [a, e[i]]), t) : null;
+  const line = (ys, x) => at(anchors.map((a, i) => [a, ys[i]]), x);
+  const worth = (n, t, now = t) => {
+    const e = table[n]?.goals?.[goal];
+    return e?.by_anchor ? items.get(n).cost_total * Math.max(line(e.by_anchor, now), e.to_end ? line(e.to_end, t) : 0) : null;
   };
-  return { ...g, worth };
+  return { ...g, worth, pool: Object.keys(table).filter((n) => table[n].in_basic_pool) };
 }
 
 // The five grades (Muzzy, 2026-12-25), one number each:

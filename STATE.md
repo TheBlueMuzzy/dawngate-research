@@ -23,8 +23,9 @@
 - How it works: tools/live_coach/server.mjs (watches the game's folder, own Edge window on the second screen, port 5310) -> engine.mjs (all grades + messages, shared by live and finished files) -> page.html. Finished matches: results/live_coach/ (git-ignored, this computer only) = Your Average + past report cards.
 - Proof: engine = mock-up 6 exactly on both recordings, before two wanted changes: camps now as his team's minimap shows them; Your Average only counts matches that lasted that long. Tests: `node --test tools/live_coach/*.test.mjs tools/live_feed/*.test.mjs` (16). Try without playing: `node tools/live_coach/demo.mjs <match folder> --speed 10`.
 - MUZZY 2026-12-25: "i'm okay with the pings"; item buys sound different from map pings (built: two sounds in page.html, SOUNDS). Vim grade stays, one grade ("2 different ones" meant the two sounds: done).
-- Muzzy: play one This PC match with it on.
-- NEXT: his notes from that match -> fix -> /deliver.
+- PLAYED 2026-12-25 (Salous, 30:55, won): prices, Vim, level, farm, kills, objectives all matched the game; the messages didn't always. His notes are BUILT the same evening (DESIGN.md, "After the first real match"; new file tools/live_coach/advisor.mjs). 25 tests pass, checked on 3 recordings played back.
+- NOT tried yet: a live match with the new version, and the "sell a legendary" advice in a real full build (only tested on made-up teams).
+- NEXT: Muzzy closes and reopens the Live Coach, plays one match -> his notes -> /deliver.
 - PC status unknown (he lost remote access 2026-12-25): its last push was 5667521, 2026-12-24 21:31.
 - He should copy B:\\Dawngate\\logs\\hosts (4 Petrus matches) on the PC before about 2027-01-20.
 - The PC works on dev/matchup-builds (below is its story): do not touch that branch from here.

@@ -40,7 +40,7 @@ export function parseRecord(line) {
     return { ...r, camp: f[2], name: f[3], role: num(f[4]), state: f[5], living: num(f[6]), hp: num(f[7]), hpMax: num(f[8]),
       respawnMs: num(f[9]), knownMs: { 1: num(f[10]), 2: num(f[11]) }, icons: num(f[12]), seenBy: num(f[13]), x: num(f[14]), y: num(f[15]) };
   if (t === "O") return { ...r, state: f[3], hp: num(f[5]), hpMax: num(f[6]), seenBy: num(f[9]) };
-  if (t === "Q") return { ...r, well: f[2], owner: num(f[3]), locked: f[4], captureMs: num(f[8]) };
+  if (t === "Q") return { ...r, well: f[2], owner: num(f[3]), locked: f[4], captureMs: num(f[8]), x: num(f[10]), y: num(f[11]) };
   if (t === "R") return { ...r, ward: f[2], team: num(f[3]), state: f[4], x: num(f[5]), y: num(f[6]) };
   if (t === "U")
     return { ...r, kind: f[2], id: f[3], team: num(f[4]), npc: num(f[5]), x: num(f[6]), y: num(f[7]), hp: num(f[8]),

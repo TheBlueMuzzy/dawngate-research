@@ -47,6 +47,9 @@ for (let i = 0; ; i++) { // minute i + 1, while at least 20 junglers are still p
   if (now.length < 20) break;
   table.minutes.push({ n: now.length, ...Object.fromEntries(GRADES.map((g, k) => [g, quant(now.map((l) => l[i][k]))])) });
 }
+// Bindings a usual team has taken by minute i + 1, over the matches still running
+const ran = await Promise.all(picked.map(page));
+table.bindings = table.minutes.map((_, i) => { const on = ran.filter((m) => m.timeline && m.durationSec >= (i + 1) * 60); return +(on.reduce((s, m) => s + m.timeline.events.filter((e) => e.kind === "structure" && e.b === 9 && e.ms <= (i + 1) * 60000).length, 0) / on.length / 2).toFixed(2); });
 fs.writeFileSync(path.join(import.meta.dirname, "humans.json"), JSON.stringify(table));
 console.log("junglers", table.junglers, "matches", picked.length, "minutes", table.minutes.length, table.wells);
 for (const k of [5, 10, 15, 20, 25, 30]) { const x = table.minutes[k - 1]; if (x) console.log(`${k}:00 n ${x.n}`, GRADES.map((g) => `${g} ${[0, 5, 10, 15, 20].map((q) => x[g][q]).join("/")}`).join(" | ")); }
