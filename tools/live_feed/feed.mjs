@@ -28,7 +28,7 @@ export function parseRecord(line) {
     return { ...r, seat: num(f[2]), state: f[3], x: num(f[4]), y: num(f[5]), hp: num(f[7]), hpMax: num(f[8]),
       res: num(f[9]), resMax: num(f[10]), level: num(f[11]), vim: num(f[12]), vimTotal: num(f[13]), target: f[14],
       seenBy: num(f[15]) };
-  if (t === "C") return { ...r, seat: num(f[2]), bot: f[3] === "bot", source: f[4], kind: f[5] };
+  if (t === "C") return { ...r, seat: num(f[2]), bot: f[3] === "bot", source: f[4], kind: f[5], slot: num(f[7]) };
   if (t === "E") {
     const e = { ...r, kind: f[2], fields: f.slice(3) };
     if (e.kind === "item")

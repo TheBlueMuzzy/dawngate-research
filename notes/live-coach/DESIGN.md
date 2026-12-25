@@ -19,28 +19,33 @@ Started 2026-12-25. Wireframe stage: nothing here is built into a live app. Earl
 - **Split the top box:** left = what to do now; right = "start thinking about this" (e.g. Parasite coming up soon).
 - **Build:** "full build with proper icons and hoverstates like in the other artifact". Dynamic, "changing to show me what I should be aiming for". 3 items are core ("like a yellow outline or something"), "the other 3 are usually the flexible ones."
 
-## First guesses, waiting for his notes
-| Grade | Measured by | Compared with | Weight |
-|---|---|---|---|
-| Build | worth of the items held (coach_worth) | the sim's basic build at this minute | 25% |
-| Vim | total Vim earned | real junglers at this minute | 25% |
-| Fights | kills minus deaths | real junglers at this minute | 20% |
-| Farm | creatures + minions killed | real junglers at this minute | 15% |
-| Objectives | team share: Parasite 3, well 2, binding 1 | even split = the middle | 15% |
+## Mock-up 2 (2026-12-25), waiting for his notes. My calls, not his:
+- **Top:** the instruction box changes colour by kind (red danger, gold buy, green farm, purple objective, blue fight or level up) so it reads from the corner of the eye. Right of it: up to 3 things due in the next 2 minutes, counting down. Then clock + overall.
+- **Grades:** letter, the number, and three bars on one scale: Now / Usual / Others. "Climbing" or "Slipping" = moved more than 4 points in a minute (replaces the arrows).
+- **Build:** the guide's build (site/src/data/guide.json). Core = gold border; bought = full colour + tick; next = white ring; the rest dimmed. Items he buys off-plan take a flexible place. The flexible defence swap (Faith / Glory for Basko) follows the enemy team's magic share, weighted by kills: 60% magic or more, 40% or less.
+- **Abilities:** solid = points spent, outline = the guide's order for what's left.
+- **Ping:** only when the kind of instruction changes; camp to camp is silent. Danger has its own triple beep.
 
-- **Letters** = place among real junglers: S+ top 5%, S 15%, A 35%, B 60%, C 80%, D 92%, F the rest. Build and Objectives sit on their own 0-100 scale with the same cut-offs.
-- **Report card** = the average over the whole match, plus best stretch and what to work on.
-- **Do this now**, first match wins: dead > buy (at base) > low Health > can afford the next buy > Parasite just up > wells just unlocked > nearest own camp > look for a fight. A change must hold 5 s before it pings: 30 and 33 pings in the two sample matches, about one a minute.
+| Grade | Measured by | 50 (typical) is | Weight |
+|---|---|---|---|
+| Build | worth held / worth the guide's build should have by now | the middle human jungler's share of plan (about 55-75%); on plan = 85 (S) | 25% |
+| Vim | total Vim earned | the middle human jungler at this minute | 25% |
+| Fights | kills minus deaths | same | 20% |
+| Farm | creatures + minions killed | same | 15% |
+| Objectives | team share: Parasite 3, well 2, binding 1 | an even split | 15% |
+
+- **Letters:** S+ 95, S 85, A 65, B 40, C 20, D 8, F. For Vim, Fights and Farm that is his place among real junglers.
+- **Report card:** letters = average over the match; bars = the final numbers; best stretch; what to work on; final build.
 
 ## The yardstick: humans.json
-- 79 human Hunters from the 40 newest all-human main-server matches of 20+ minutes that the public match pages gave (2026-12-25). Per minute, 1:00 to 37:00: spread of Vim, creep score, kills minus deaths. No names kept. The matches are listed as custom games.
-- Typical (middle) Vim: 5:00 2,086 · 10:00 4,123 · 15:00 6,636 · 20:00 8,928 · 25:00 11,085 · 30:00 13,070.
+- 79 human Hunters from the 40 newest all-human main-server matches of 20+ minutes (2026-12-25, listed as custom games). Per minute to 37:00. No names kept. Build uses the 36 of them who played one of the guide's six shapers.
+- **"Usual" is a stand-in:** his 3 server matches (1081, 1096, 1098) are practice games with 7-9 bots each, so no match of his against people is known yet. The real coach needs two averages: vs bots and vs people. No usual for Objectives yet.
 
 ## Known weak spots
-- The order rules are rough guesses: no sim or table says when to back or take an objective yet (ROADMAP Next 3 and 4). The buy order follows the basic build, not matchup builds.
-- The public pages have no assists over time, so Fights leaves assists out. They have no Parasite events either, so Objectives has no human comparison.
-- The yardstick mixes all Hunter shapers and both winners and losers. After 20:00 fewer matches are left, so it gets shakier.
-- Vision is not graded: neither sample match has any ward records, so there is nothing to check it on.
+- The instruction rules are rough: no sim or table says when to back or take an objective yet (ROADMAP Next 3 and 4). Camp advice only knows "nearest one that's up on our side".
+- Many shapers have no damage profile (coach_threat.json has 16), so the magic share is a guess for some teams. The guide has defence swaps for Basko, Freia and Petrus only.
+- Public pages have no assists over time and no Parasite events. The yardstick mixes shapers, winners and losers, and thins out after 20:00.
+- Vision is not graded: neither recording has ward records.
 
 ## Files (`wireframe/`)
-- `humans.mjs` fetches the yardstick (about a minute, one request a second) · `grade.mjs <match folders>` grades recordings and builds `index.html` from `page.html` · all first-guess numbers are in RULES at the top of `grade.mjs`.
+- `humans.mjs` fetches the yardstick (about a minute, one request a second) · `grade.mjs <match folders>` grades recordings and builds `index.html` from `page.html` · `build.mjs` = what a build is worth · all first-guess numbers are in RULES at the top of `grade.mjs` · the page loads its icons from `site/public/img`, so open it from inside the repo · his 3 match pages sit in results/live_feed/his/ (git-ignored).

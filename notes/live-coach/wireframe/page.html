@@ -1,118 +1,157 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live Coach wireframe</title>
-<meta name="claude:search" content="Clickable wireframe of a live coach screen for the game Dawngate. A big do-this-now box with one icon sits above five graded categories, and a second view shows the end-of-match report card. Play or scrub a recorded match to watch the grades move and hear the ping. Grey boxes with lettered parts for giving layout notes.">
-<meta name="description" content="Tries the Live Coach layout: is the one instruction readable at a glance, and are these the right grades? Give notes by letter.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<title>Live Coach mock-up</title>
+<meta name="description" content="Second-monitor Live Coach: one coloured instruction, what's coming, five grades against your usual and real junglers, the build and the ability chart.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#111,#f2f2f2);--dim:light-dark(#5a5a5a,#adadad);--box:light-dark(#ececec,#262626);--line:light-dark(#8a8a8a,#777);--hot:#ff5a1f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#111214;--panel:#1b1c20;--tile:#2a2b31;--ink:#f3f1ea;--dim:#b9b7ae;--gold:#e6c263;--you:#7fb2ff;--them:#8d8c86}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1100px;margin:auto;padding:20px 16px 48px}
-h1,h2,.big,.g{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
-h1{font-size:32px}h2{font-size:24px;margin:36px 0 10px}
-p{margin:6px 0;max-width:70ch}.dim{color:var(--dim)}small{font-size:14px;color:var(--dim)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
-button,select{font:600 15px Inter,system-ui;min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.screen{border:2px solid var(--ink);padding:16px;border-radius:8px}
-.p{position:relative;border:1.5px dashed var(--line);border-radius:6px;padding:14px 14px 14px 44px}
-.p>b.t{position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;line-height:24px;text-align:center}
-#top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-#top .g{font-size:40px}#clock{font-size:28px}
-#now{display:grid;grid-template-columns:minmax(110px,220px) minmax(0,1fr);gap:24px;align-items:center;background:var(--box);min-height:230px;margin-bottom:12px}
-#now svg{width:100%;height:auto;display:block}#now .big{font-size:clamp(34px,7vw,72px);font-weight:700}#now p{font-size:20px}
-#now.ping{animation:ping .9s}@keyframes ping{0%,60%{background:var(--hot);color:#111}}
-@media(prefers-reduced-motion:reduce){#now.ping{animation:none;outline:4px solid var(--hot)}}
-.cats{display:grid;gap:8px}
-.cat{display:grid;grid-template-columns:120px 70px 24px minmax(0,1fr);gap:4px 14px;align-items:center}
-.cat .g{font-size:36px;font-weight:700}.cat .n{font-weight:600;font-size:18px}
-.track{height:12px;background:var(--box);position:relative;border-radius:6px}.track i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:6px}
-.track u{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--hot)}
-.cols{grid-template-columns:repeat(5,minmax(0,1fr))}.cols .cat{grid-template-columns:1fr;padding:44px 12px 12px;text-align:center;align-content:start}
-@media(max-width:720px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.rows .cat{grid-template-columns:1fr 60px 20px}.rows .cat .w{grid-column:1/-1}}
-input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
-#end .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:var(--box);margin-bottom:12px}
-#end .head .g{font-size:clamp(88px,18vw,170px);font-weight:700}
-#end .cat{grid-template-columns:120px 70px minmax(0,1fr)}#end svg{width:100%;height:56px;display:block}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.two .big{font-size:22px;margin-bottom:4px}
-@media(max-width:600px){#now,#end .head{grid-template-columns:1fr}#now svg{width:120px}#end .cat{grid-template-columns:1fr 60px}#end .cat>div:last-child{grid-column:1/-1}}
-dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;margin:0}dt{font-weight:600}dd{margin:0}
+html{font-size:clamp(11px,min(1vw,1.76vh),32px);background:var(--bg)}
+body{margin:0;color:var(--ink);font:1.15rem/1.3 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+b{font-weight:700}img{display:block}
+.serif{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1}
+#hud{height:calc(100vh - 60px);padding:1rem;display:grid;gap:.8rem;grid-template-rows:minmax(0,1fr) minmax(0,.96fr) auto}
+.row{display:grid;gap:.8rem;min-height:0}
+.panel{background:var(--panel);border-radius:.6rem;padding:1rem 1.2rem}
+/* 1: now, soon, overall */
+#r1{grid-template-columns:minmax(0,2.3fr) minmax(0,1.5fr) minmax(0,.8fr)}
+#now{border-radius:.6rem;padding:1.2rem 2rem;display:flex;align-items:center;gap:2.2rem;background:var(--f,#24573a);transition:background .15s}
+#now .art{flex:none;width:11.5rem;height:11.5rem;border-radius:.8rem;background:#0005;display:grid;place-items:center;overflow:hidden}
+#now .art img{width:100%;height:100%;object-fit:contain}#now .art.small img{width:78%;height:78%}
+#now svg{width:74%}#now .serif{font-size:5.2rem;text-wrap:balance}#now p{margin:.6rem 0 0;font-size:2.1rem;font-weight:600}
+#now.flash{animation:f .8s}@keyframes f{0%,45%{box-shadow:0 0 0 .7rem #fff}100%{box-shadow:0 0 0 0 #fff0}}
+@media(prefers-reduced-motion:reduce){#now.flash{animation:none}}
+.danger{--f:#b3202a}.buy{--f:#8a6410}.farm{--f:#23603d}.go{--f:#6a37a8}.fight,.rank{--f:#23599f}.wait{--f:#3b3c44}
+#soon{display:flex;flex-direction:column;gap:.55rem}
+h2{margin:0;font-size:1.6rem}
+.s{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;gap:1rem;align-items:center;font-size:1.5rem;font-weight:600;line-height:1.1}
+.s img{width:3.2rem;height:3.2rem;border-radius:.5rem;object-fit:contain;background:#0006}.s span{font-size:2.3rem;font-weight:700;font-variant-numeric:tabular-nums}.s.near span{color:var(--gold)}
+#all{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+#all .who{display:flex;gap:.8rem;align-items:center;font-size:2.4rem;font-weight:700;font-variant-numeric:tabular-nums}#all .who img{width:3.6rem;height:3.6rem;border-radius:.5rem}
+#overall{font-size:7rem}
+/* 2: grades */
+#cats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cat{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.cat .t{display:flex;justify-content:space-between;align-items:baseline;font-size:1.6rem}.cat .t i{font-style:normal;font-size:1.15rem;font-weight:700}
+.up{color:#6fdc8c}.down{color:#ff8a80}
+.cat .g{font-size:5.4rem}.cat .mid{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.cat .mid strong{font-size:2.9rem;font-weight:700;font-variant-numeric:tabular-nums}
+.b{display:grid;grid-template-columns:3.7rem minmax(0,1fr) 3.5rem;gap:.5rem;align-items:center;font-size:1.2rem;font-weight:600;color:var(--dim)}
+.b u{height:.95rem;border-radius:.35rem;background:var(--tile);overflow:hidden;text-decoration:none}.b u i{display:block;height:100%;border-radius:.35rem}
+.b em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.b.me{color:var(--ink);font-size:1.4rem;font-weight:700}.b.me u{height:1.9rem;border-radius:.4rem}.b.me u,.b.me{margin-bottom:.15rem}
+/* 3: build + levels */
+#r3{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#build{display:flex;flex-direction:column;justify-content:space-between}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}.head span{color:var(--dim);font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.9rem}
+.slot{text-align:center;font-weight:600;font-size:1.2rem;color:var(--dim)}
+.slot .pic{position:relative;width:min(100%,7rem);aspect-ratio:1;margin:0 auto .4rem;border-radius:.6rem;border:.25rem solid #4a4b53}
+.slot .pic>img{width:100%;height:100%;border-radius:.35rem;filter:grayscale(.75) brightness(.5)}
+.slot.core .pic{border-color:var(--gold)}
+.slot.own{color:var(--ink)}.slot.own .pic>img,.slot.next .pic>img{filter:none}
+.slot.next{color:var(--ink)}.slot.next .pic{outline:.3rem solid #fff;outline-offset:.2rem}
+.pic s{position:absolute;right:-.5rem;bottom:-.5rem;width:2rem;height:2rem;border-radius:50%;background:#3fae5f;border:.2rem solid var(--panel);display:grid;place-items:center;text-decoration:none}.pic s svg{width:1.1rem}
+#next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1rem;align-items:center;font-size:1.4rem;font-weight:700}
+#next u{height:1.1rem;border-radius:.55rem;background:var(--tile);overflow:hidden;text-decoration:none}#next u i{display:block;height:100%;background:var(--gold)}
+#next .v{color:var(--gold);font-variant-numeric:tabular-nums}
+.lv{display:grid;grid-template-columns:4.6rem repeat(20,minmax(0,1fr));gap:.18rem;margin-top:.5rem}
+.lv>span{height:2.7rem;border-radius:.25rem;background:var(--tile);display:grid;place-items:center;font-weight:900;font-size:1.15rem;color:#111}
+.lv .h{background:none;color:var(--dim);height:1.9rem;font-weight:600;font-size:1.05rem}.lv .h.cur{background:#fff;color:#111;font-weight:900}
+.lv .k{background:none;color:var(--ink);display:flex;align-items:center;gap:.5rem;font-size:1.4rem}.lv .k img{width:2.6rem;height:2.6rem;border-radius:.4rem}
+.lv .plan{background:none;box-shadow:inset 0 0 0 .18rem var(--c);color:var(--c)}.lv .on{background:var(--c)}.lv .go{background:#fff;color:#111;box-shadow:0 0 0 .2rem var(--c)}
+/* hover cards, as in the guide */
+.tipwrap{position:relative;cursor:help}
+.tip{display:none;position:absolute;z-index:20;left:0;bottom:calc(100% + .6rem);width:max(21rem,300px);max-width:80vw;background:#0c0c0e;border:1px solid #50515a;border-radius:.6rem;padding:.9rem 1.1rem;font-size:max(1.05rem,14px);line-height:1.4;color:var(--ink);text-align:left;font-weight:400;box-shadow:0 .5rem 1.6rem #000c}
+.tipwrap:hover .tip,.tipwrap:focus .tip{display:block}.tip b{display:block;font-size:1.35em}.tip .cd{color:var(--gold)}.tip p{margin:.5rem 0 0;color:#d2d0c8;white-space:pre-line}
+.slot:nth-child(n+4) .tip{left:auto;right:0}
+.kind{color:#9696fa}.eff{font-weight:700;color:#f4f493}
+.st-power{color:#55fe55}.st-haste{color:#8585ff}.st-health{color:#ff5050}.st-regen{color:#fe5561}.st-armor{color:#fe8800}.st-mr{color:#c08bff}.st-lifedrain{color:#f7df54}.st-move{color:#55d8fe}.st-mastery{color:#befed3}
+/* replay bar */
+#ctl{height:60px;display:flex;gap:10px;align-items:center;padding:0 16px;background:#000;font-size:15px}
+#ctl button,#ctl select{font:600 15px "Source Sans 3",system-ui;height:44px;padding:0 14px;border:1px solid #55565e;border-radius:6px;background:#1b1c20;color:#fff;cursor:pointer;flex:none}
+#ctl button[aria-pressed=true]{background:#f3f1ea;color:#111}#ctl input{flex:1;height:44px;accent-color:var(--gold);min-width:80px}
+:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+/* report */
+#rep{min-height:calc(100vh - 60px);padding:1rem;display:grid;gap:.8rem;grid-template-rows:auto minmax(0,1fr) auto}
+#rep .top{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:2.2rem;align-items:center}
+#rep .top img{width:9.5rem;border-radius:.6rem}#rep .top .g{font-size:9rem}#rep h1{margin:0;font-size:3.2rem}#rep .top p{margin:.5rem 0 0;font-size:1.5rem;font-weight:600;color:var(--dim)}
+#rep h2+p{color:var(--ink)!important}
+.graph{width:100%;height:5.6rem;margin:.4rem 0}
 [hidden]{display:none!important}
-</style></head><body><main>
-<h1>Live Coach wireframe</h1>
-<p>Give notes by letter ("B bigger", "drop F"). Grey boxes only: this is about layout, not looks.</p>
-<div class="bar"><button id="v-live" aria-pressed="true">During the match</button><button id="v-end" aria-pressed="false">End of match</button>
-<select id="match" aria-label="Sample match"></select></div>
-
-<section id="live">
- <div class="screen">
-  <div id="top" class="p"><b class="t">A</b><span class="big" id="clock"></span><span>Overall right now <span class="g" id="overall"></span></span></div>
-  <div id="now" class="p"><b class="t">B</b><div id="icon"></div><div><div class="big" id="do"></div><p id="why"></p></div></div>
-  <div id="cats" class="cats rows"></div>
+@media(max-width:900px){html{font-size:13px}#hud,#rep{height:auto}#hud{grid-template-rows:none}#r1,#r3,#rep .top{grid-template-columns:minmax(0,1fr)}#cats,#e-cats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#now{padding:1.2rem;gap:1.2rem}#now .art{width:8rem;height:8rem}#now .serif{font-size:3.4rem}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.lv{grid-template-columns:4.4rem repeat(20,minmax(0,1fr));gap:1px}.lv>span{font-size:.8rem}#ctl{flex-wrap:wrap;height:auto;padding:10px}#build{gap:1rem}.cat .g{margin:.6rem 0}}
+</style></head><body>
+<main id="hud">
+ <div class="row" id="r1">
+  <section id="now"><div class="art" id="art"></div><div><div class="serif" id="do"></div><p id="why"></p></div></section>
+  <section class="panel" id="soon"></section>
+  <section class="panel" id="all"><div class="who"><img id="face" alt=""><span id="clock"></span></div><div class="serif" id="overall"></div><b style="font-size:1.4rem">Overall right now</b></section>
  </div>
- <input type="range" id="t" min="0" step="1" aria-label="Match time">
- <div class="bar"><button id="play">Play match</button><button id="next">Next ping</button><button id="sound" aria-pressed="true">Ping sound</button><button id="shape" aria-pressed="false">Categories side by side</button></div>
- <small id="count"></small>
-</section>
-
-<section id="end" hidden><div class="screen">
- <div class="head p"><b class="t">H</b><div class="g" id="e-g"></div><div><div class="big" style="font-size:30px" id="e-t"></div><p id="e-s"></p></div></div>
- <div id="e-cats" class="cats"></div>
- <div class="two"><div class="p"><b class="t">J</b><div class="big">Best stretch</div><p id="e-best"></p></div><div class="p"><b class="t">K</b><div class="big">Work on next time</div><p id="e-work"></p></div></div>
-</div><small>The report uses your average over the whole match, so a strong finish can't hide a slow start. Orange line = a typical real jungler.</small></section>
-
-<h2>How each grade is worked out</h2>
-<dl>
-<dt>Build</dt><dd>What your items are worth right now, against the sim's best build at this minute. It slips as the clock runs if you don't buy.</dd>
-<dt>Vim</dt><dd>Total Vim earned, against real junglers at this minute.</dd>
-<dt>Fights</dt><dd>Kills minus deaths, against real junglers at this minute.</dd>
-<dt>Farm</dt><dd>Creatures and minions killed, against real junglers at this minute.</dd>
-<dt>Objectives</dt><dd>Your team's share of Parasite (3 points), spirit wells (2) and bindings (1).</dd>
-<dt>Overall</dt><dd>Build 25%, Vim 25%, Fights 20%, Farm 15%, Objectives 15%.</dd>
-<dt>Letters</dt><dd>S+ is the top 5%, S top 15%, A top 35%, B top 60%, C top 80%, D top 92%, F the rest. Build and Objectives use the same letters on their own scale.</dd>
-</dl>
-<p class="dim" id="src"></p>
+ <div class="row" id="cats"></div>
+ <div class="row" id="r3">
+  <section class="panel" id="build"></section>
+  <section class="panel"><div class="head"><h2>Abilities</h2><span id="lvl"></span></div><div class="lv" id="lv"></div></section>
+ </div>
 </main>
+<main id="rep" hidden></main>
+<div id="ctl"><button id="play">Play</button><button id="nxt">Next ping</button><button id="snd" aria-pressed="true">Sound</button><input type="range" id="t" min="0" aria-label="Match time"><select id="speed" aria-label="Speed"><option value="1">1x</option><option value="5" selected>5x</option><option value="20">20x</option></select><select id="match" aria-label="Sample match"></select><button id="end" aria-pressed="false">Report card</button></div>
 <script>{
 const D=/*DATA*/null;
-const $=i=>document.getElementById(i),NAMES=['Build','Vim','Fights','Farm','Objectives'],TAG='CDEFG';
-const letter=v=>v==null?'–':D.bands.find(b=>v>=b[1])[0],clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),n=v=>v.toLocaleString('en-US');
-const press=(b,on)=>b.setAttribute('aria-pressed',on),pressed=b=>b.getAttribute('aria-pressed')==='true';
-const S=p=>`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const ICON={back:S('<path d="M18 50 50 20l32 30M28 44v38h44V44M50 74V52M41 60l9-9 9 9"/>'),buy:S('<path d="M22 36h56l-6 48H28zM36 36c0-22 28-22 28 0M50 48v24M38 60h24"/>'),
-camp:S('<ellipse cx="50" cy="66" rx="20" ry="16"/><circle cx="24" cy="46" r="7"/><circle cx="41" cy="28" r="7"/><circle cx="59" cy="28" r="7"/><circle cx="76" cy="46" r="7"/>'),
-parasite:S('<ellipse cx="50" cy="56" rx="18" ry="26"/><path d="M50 30v52M32 46 14 36M32 58H12M34 70 18 82M68 46l18-10M68 58h20M66 70l16 12M42 30l-8-14M58 30l8-14"/>'),
-well:S('<path d="M50 14c16 22 26 34 26 46a26 26 0 0 1-52 0c0-12 10-24 26-46zM38 62c0 8 5 13 12 13"/>'),
-gank:S('<path d="M20 18l46 46M80 18 34 64M58 72l16-16M42 72 26 56M66 64l16 18M34 64 18 82"/>'),dead:S('<path d="M28 16h44M28 84h44M34 16c0 22 32 46 32 68M66 16c0 22-32 46-32 68"/>')};
-let m,t=317,shown=-1,timer=0,ac;
-const row=s=>m.rows[Math.max(0,m.rows.findLastIndex(r=>r[0]<=s))];
-const order=s=>Math.max(0,m.orders.findLastIndex(o=>o[0]<=s));
-function ping(){if(!pressed($('sound')))return;try{ac??=new AudioContext();[[880,0],[1320,.13]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+d;o.frequency.value=f;o.connect(g).connect(ac.destination);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.25,a+.01);g.gain.exponentialRampToValueAtTime(.0001,a+.35);o.start(a);o.stop(a+.4)})}catch{}}
-const facts=r=>[r[1]==null?'Graded from the first trip back':`Items worth ${n(r[13])} · plan ${n(r[14])}`,`${n(r[11])} earned · typical ${n(r[12])}`,r[3]==null?'Nothing yet':`${r[15]} kills, ${r[16]} deaths, ${r[17]} assists`,r[4]==null?'Graded from 2:00':`${r[18]} killed · typical ${r[19]}`,r[5]==null?'Nothing taken yet':`Your team ${r[20]} points · theirs ${r[21]}`];
-function draw(alert){const r=row(t),b=row(t-60),i=order(t),o=m.orders[i];
- $('clock').textContent=clock(t);$('overall').textContent=letter(r[6]);$('t').value=t;$('t').setAttribute('aria-valuetext',clock(t));
- $('do').textContent=o[2];$('why').textContent=o[3];$('icon').innerHTML=ICON[o[1]];
- if(i!==shown&&alert){ping();$('now').classList.remove('ping');void $('now').offsetWidth;$('now').classList.add('ping')}shown=i;
- const f=facts(r);$('cats').innerHTML=NAMES.map((c,k)=>{const v=r[k+1],w=b[k+1],d=v==null||w==null?0:v-w;return `<div class="cat p"><b class="t">${TAG[k]}</b><span class="n">${c}</span><span class="g">${letter(v)}</span><span>${d>4?'▲':d<-4?'▼':''}</span><div class="w"><div class="track"><i style="width:${v??0}%"></i><u></u></div><small>${f[k]}</small></div></div>`}).join('')}
-function report(){const a=m.mean,L=m.rows.at(-1);$('e-g').textContent=letter(a[5]);$('e-t').textContent=`${m.shaper}, ${m.won?'won':'lost'} in ${clock(m.seconds)}`;$('e-s').textContent=`${L[15]} kills, ${L[16]} deaths, ${L[17]} assists · ${n(L[11])} Vim · ${L[18]} creatures and minions`;
- $('e-cats').innerHTML=NAMES.map((c,k)=>{const p=m.rows.filter(r=>r[k+1]!=null).map(r=>`${(r[0]/m.seconds*600).toFixed(0)},${(54-r[k+1]/100*50).toFixed(0)}`).join(' ');return `<div class="cat p"><b class="t">I</b><span class="n">${c}</span><span class="g">${letter(a[k])}</span><div><svg viewBox="0 0 600 58" preserveAspectRatio="none" role="img" aria-label="${c} over the match"><path d="M0 29H600" stroke="#ff5a1f" stroke-width="1.5" vector-effect="non-scaling-stroke"/><polyline points="${p}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div></div>`}).join('');
- const R=m.rows;let best=[-1,0];for(let i=24;i+60<=R.length;i++){const s=R.slice(i,i+60).reduce((x,r)=>x+r[6],0)/60;if(s>best[0])best=[s,R[i][0]]}
- $('e-best').textContent=`${clock(best[1])} to ${clock(best[1]+300)}, averaging ${letter(best[0])}.`;
- const k=a.slice(0,5).reduce((x,v,i)=>v!=null&&v<a[x]?i:x,0);let bad=[101,0];const V=R.filter(r=>r[k+1]!=null);for(let i=0;i+36<=V.length;i++){const s=V.slice(i,i+36).reduce((x,r)=>x+r[k+1],0)/36;if(s<bad[0])bad=[s,V[i][0]]}
- $('e-work').textContent=`${NAMES[k]}. Weakest from ${clock(bad[1])} to ${clock(bad[1]+180)}, averaging ${letter(bad[0])}.`}
-function pick(i){m=D.matches[i];$('match').value=i;$('t').max=m.seconds;t=Math.min(t,m.seconds);shown=-1;$('count').textContent=`${m.orders.length-1} pings in this match, about one every ${Math.round(m.seconds/(m.orders.length-1))} seconds. Play runs at 10x speed.`;draw();report()}
-function stop(){clearInterval(timer);timer=0;$('play').textContent='Play match'}
-function view(e){$('live').hidden=e;$('end').hidden=!e;press($('v-live'),!e);press($('v-end'),e);if(e)stop()}
-$('match').innerHTML=D.matches.map((x,i)=>`<option value="${i}">Sample: ${x.shaper}, against bots</option>`).join('');
-$('match').onchange=e=>{stop();pick(+e.target.value)};$('t').oninput=e=>{t=+e.target.value;draw()};
-$('play').onclick=()=>{if(timer)return stop();if(t>=m.seconds)t=0;$('play').textContent='Pause';timer=setInterval(()=>{t=Math.min(m.seconds,t+1);draw(true);if(t>=m.seconds)stop()},100)};
-$('next').onclick=()=>{const o=m.orders[order(t)+1]??m.orders[0];t=o[0];shown=-1;draw(true)};
-$('sound').onclick=e=>press(e.currentTarget,!pressed(e.currentTarget));
-$('shape').onclick=e=>{const c=!pressed(e.currentTarget);press(e.currentTarget,c);$('cats').className='cats '+(c?'cols':'rows')};
-$('v-live').onclick=()=>view(false);$('v-end').onclick=()=>view(true);
-$('src').textContent=`Real junglers: ${D.junglers} of them, from 40 recent all-human matches on the main server. The two sample matches are against bots, so their grades run high. They only show the layout moving; they are never the yardstick.`;
+const IMG='../../../site/public/img/',$=i=>document.getElementById(i),n=v=>v.toLocaleString('en-US'),clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const letter=v=>v==null?'–':D.bands.find(b=>v>=b[1])[0];
+const HUE={'S+':'#ffd75e',S:'#ffd75e',A:'#6fdc8c',B:'#7fb2ff',C:'#e8e4d8',D:'#ffa24a',F:'#ff6b66','–':'#8d8c86'},hue=v=>HUE[letter(v)];
+const SLOT={Q:'#f0666a',W:'#5aa2f0',E:'#5cc470',R:'#e6c263'};
+const HOME='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 52 50 18l38 34M26 46v38h48V46"/></svg>',TICK='<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-9"/></svg>';
+const CAMP={parasite:'parasite',well:'minimap-spirit-well',fungus:'fungus-medium',ugger:'ugger-medium',fish:'fish-medium',pig:'money-pig-large','buff-fungus':'shroomling-queen-fungus-buff','buff-ugger':'ugger-chieftain-buff','buff-fish':'scarscale-fish-buff'};
+const item=x=>IMG+'items/'+x.toLowerCase().replace(/ /g,'-')+'.png',abil=k=>`${IMG}abilities/${m.key}-${k.toLowerCase()}.png`;
+const art=a=>{if(!a||a==='home')return HOME;if(a==='me')return `<img src="${IMG}portraits/${m.key}.png" alt="">`;const [k,v]=a.split(':');return `<img src="${k==='item'?item(v):k==='ability'?abil(v):IMG+'camps/'+CAMP[v]+'.png'}" alt="">`};
+/* stat words in the game's colours, as in the guide */
+const WORDS='Health Regen per 5 Seconds|Health Regen|Regen/5s|Magic Resist(?:ance)?|MR|Lifedrain(?: [(]%[)])?|Movement Speed(?: [(]%[)])?|Mastery|Power|Haste|Health|Armor';
+const RE=new RegExp(`([(][+]\\d[\\d.]*%[^)]*[)]|(?:[+]?\\d[\\d.]*%?\\s)?(?:${WORDS}))`,'g');
+const cls=s=>s[0]==='('?'power':/Regen/.test(s)?'regen':/Magic Resist|MR/.test(s)?'mr':/Lifedrain/.test(s)?'lifedrain':/Movement/.test(s)?'move':/Mastery/.test(s)?'mastery':/Power/.test(s)?'power':/Haste/.test(s)?'haste':/Health/.test(s)?'health':'armor';
+const tint=s=>s.split(RE).map((p,i)=>i%2?`<span class="st-${cls(p)}">${p}</span>`:p).join('');
+const KIND={unique:'Unique Passive',stacking:'Stackable Passive',use:'Active'};
+const itemTip=x=>{const d=m.items[x];return `<div class="tip"><b>${x}</b>${d?`<span class="cd">${n(d.cost)} Vim${d.from?.length?', from '+d.from.join(' + '):''}</span><p>${tint(Object.entries(d.stats).map(([a,b])=>b+' '+a).join(', '))}</p>${(d.effects??[]).map(e=>`<p><span class="kind">${KIND[e.kind]??'Passive'}</span> <span class="eff">${e.name}</span>: ${tint(e.text)}</p>`).join('')}`:''}</div>`};
+const abilTip=k=>{const a=m.abilityText[k];return `<div class="tip"><b>${k}: ${m.abilities[k]}</b>${a?.cooldown?`<span class="cd">Cooldown ${a.cooldown} s</span>`:''}<p>${tint(a?.text??'')}</p></div>`};
+const NAMES=['Build','Vim','Fights','Farm','Objectives'];
+/* value -> words and bar length; every bar in a card shares one scale */
+const say=[v=>v+'%',v=>n(v),v=>(v>0?'+':'')+v,v=>n(v),v=>v+'%'];
+function bars(k,v,first='Now'){const top=k===2?0:k===4?100:Math.max(...v.filter(x=>x!=null))*1.08||1,len=x=>x==null?0:k===2?Math.max(3,Math.min(100,50+x*3.2)):100*x/top;
+ return [[first,v[0],'me'],['Usual',v[1],'var(--you)'],['Others',v[2],'var(--them)']].map(([w,x,c])=>`<div class="b ${c==='me'?'me':''}">${w}<u><i style="width:${len(x)}%;background:${c==='me'?'var(--h)':c}"></i></u><em>${c==='me'?'':x==null?'–':say[k](x)}</em></div>`).join('')}
+const cat=(k,v,w,rows,val,extra='')=>`<section class="panel cat" style="--h:${hue(v)}"><div class="t"><b>${NAMES[k]}</b>${w}</div><div><div class="mid"><div class="serif g" style="color:var(--h)">${letter(v)}</div><strong>${val==null?'':say[k](val)}</strong></div>${extra}</div><div>${rows}</div></section>`;
+let m,t=317,shown=-1,timer=0,ac,last='';
+const lastOf=(a,s)=>Math.max(0,a.findLastIndex(x=>x[0]<=s));
+/* farm to farm is a quiet change; everything else is worth a look */
+const loud=i=>i>0&&!(m.orders[i][1]==='farm'&&m.orders[i-1][1]==='farm');
+function ping(danger){if($('snd').getAttribute('aria-pressed')!=='true')return;try{ac??=new AudioContext();(danger?[[988,0],[988,.14],[988,.28]]:[[880,0],[1320,.13]]).forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+d;o.frequency.value=f;o.connect(g).connect(ac.destination);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.28,a+.01);g.gain.exponentialRampToValueAtTime(.0001,a+.3);o.start(a);o.stop(a+.35)})}catch{}}
+function put(id,html){const e=$(id);if(e._h!==html){e._h=html;e.innerHTML=html}} /* only touch what changed, so an open hover card stays open */
+function draw(alert){const r=m.rows[lastOf(m.rows,t)],b=m.rows[lastOf(m.rows,t-60)],i=lastOf(m.orders,t),o=m.orders[i];
+ if(i!==shown){$('now').className=o[1];void $('now').offsetWidth}put('art',art(o[4]));$('art').className='art'+(/^camp|home/.test(o[4]??'home')?' small':'');put('do',o[2]);put('why',o[3]);
+ if(i!==shown&&alert&&loud(i)){ping(o[1]==='danger');void $('now').offsetWidth;$('now').classList.add('flash')}shown=i;
+ const up=m.soon[lastOf(m.soon,t)][1].filter(x=>x[2]>t);put('soon','<h2>Start thinking about</h2>'+(up.length?up.map(x=>`<div class="s ${x[2]-t<=20?'near':''}">${art(x[0])}<b>${x[1]}</b><span>${clock(x[2]-t)}</span></div>`).join(''):'<p style="font-size:1.5rem;color:var(--dim);margin:0">Nothing in the next two minutes.</p>'));
+ $('clock').textContent=clock(t);put('overall',letter(r[6]));$('overall').style.color=hue(r[6]);
+ put('cats',NAMES.map((_,k)=>{const v=r[k+1],w=b[k+1],d=v==null||w==null?0:v-w;return cat(k,v,d>4?'<i class="up">Climbing</i>':d<-4?'<i class="down">Slipping</i>':'',bars(k,r[11+k]),v==null?null:r[11+k][0])}).join(''));
+ const a=m.aims[lastOf(m.aims,t)],need=a[5]-a[4],have=Math.min(need,r[10]);
+ put('build',`<div class="head"><h2>Build to aim for</h2><span>${a[3]||'Gold border = core item'}</span></div><div class="slots">${a[1].map(([x,c,own])=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''} ${x===a[2]?'next':''}" tabindex="0"><div class="pic"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${x}${itemTip(x)}</div>`).join('')}</div>${a[2]?`<div id="next"><span>Next: ${a[2]}</span><u><i style="width:${100*(a[4]+have)/a[5]}%"></i></u><span class="v">${need>r[10]?n(need-r[10])+' Vim to go':'Ready to buy'}</span></div>`:'<div id="next"><span>Full build</span></div>'}`);
+ const got=m.ranks.filter(x=>x[0]<=t).map(x=>x[1]),cols=Array.from({length:20},(_,c)=>c+1),point=cols.filter(c=>c%10),left={Q:0,W:0,E:0,R:0};
+ got.forEach(k=>left[k]++);const rest=[];{const seen={Q:0,W:0,E:0,R:0};m.levels.filter(Boolean).forEach(k=>{if(++seen[k]>left[k])rest.push(k)})}
+ const at=c=>{const j=point.indexOf(c);return j<0?null:j<got.length?[got[j],'on']:[rest[j-got.length],point.filter(p=>p<=r[7]).length>j?'go':'plan']};
+ $('lvl').textContent='Level '+r[7];
+ put('lv','<span class="h"></span>'+cols.map(c=>`<span class="h ${c===r[7]?'cur':''}">${c}</span>`).join('')+['Q','W','E','R'].map(k=>`<span class="k tipwrap" tabindex="0"><img src="${abil(k)}" alt="">${k}${abilTip(k)}</span>`+cols.map(c=>{const x=at(c);return x&&x[0]===k?`<span class="${x[1]}" style="--c:${SLOT[k]}">${k}</span>`:'<span></span>'}).join('')).join(''));
+ $('t').value=t}
+function report(){const a=m.mean,R=m.rows,L=R.at(-1),F=m.aims.at(-1);
+ let best=[-1,0];for(let i=24;i+60<=R.length;i++){const s=R.slice(i,i+60).reduce((x,r)=>x+r[6],0)/60;if(s>best[0])best=[s,R[i][0]]}
+ const k=a.slice(0,5).reduce((x,v,i)=>v<a[x]?i:x,0),V=R.filter(r=>r[k+1]!=null);let bad=[101,0];for(let i=0;i+36<=V.length;i++){const s=V.slice(i,i+36).reduce((x,r)=>x+r[k+1],0)/36;if(s<bad[0])bad=[s,V[i][0]]}
+ const line=j=>`<svg class="graph" viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="${NAMES[j]} over the match"><path d="M0 50H600" stroke="#8d8c86" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><polyline points="${R.filter(r=>r[j+1]!=null).map(r=>(r[0]/m.seconds*600).toFixed(0)+','+(97-r[j+1]*.94).toFixed(0)).join(' ')}" fill="none" stroke="${hue(a[j])}" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>`;
+ $('rep').innerHTML=`<section class="panel top"><img src="${IMG}portraits/${m.key}.png" alt=""><div class="serif g" style="color:${hue(a[5])}">${letter(a[5])}</div><div><h1 class="serif">${m.shaper}, ${m.won?'won':'lost'}</h1><p>${clock(m.seconds)}</p><p>${L[16][0]} kills, ${L[16][1]} death${L[16][1]===1?'':'s'}, ${L[16][2]} assist${L[16][2]===1?'':'s'}</p></div><div><h2>Best stretch</h2><p>${clock(best[1])} to ${clock(best[1]+300)}, averaging ${letter(best[0])}</p></div><div><h2>Work on next time</h2><p>${NAMES[k]}. Weakest ${clock(bad[1])} to ${clock(bad[1]+180)}, averaging ${letter(bad[0])}</p></div></section>
+ <div class="row" id="e-cats" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NAMES.map((_,j)=>cat(j,a[j],'',bars(j,L[11+j],'Final'),L[11+j][0],line(j))).join('')}</div>
+ <section class="panel"><div class="head"><h2>Final build</h2><span>Letters are your average over the whole match. Bars are the final numbers. Dashed line = typical real jungler.</span></div><div class="slots" style="margin-top:.8rem">${F[1].map(([x,c,own])=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''}" tabindex="0"><div class="pic"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${own?x:x+' (not finished)'}${itemTip(x)}</div>`).join('')}</div></section>`}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Play'}
+function view(e){$('hud').hidden=e;$('rep').hidden=!e;$('end').setAttribute('aria-pressed',e);if(e)stop()}
+function pick(i){m=D.matches[i];$('match').value=i;$('t').max=m.seconds;t=Math.min(t,m.seconds);shown=-1;$('face').src=`${IMG}portraits/${m.key}.png`;draw();report()}
+$('match').innerHTML=D.matches.map((x,i)=>`<option value="${i}">${x.shaper} (bots)</option>`).join('');
+$('match').onchange=e=>{stop();pick(+e.target.value)};$('t').oninput=e=>{t=+e.target.value;view(false);draw()};
+$('play').onclick=()=>{if(timer)return stop();view(false);if(t>=m.seconds)t=0;$('play').textContent='Pause';timer=setInterval(()=>{t=Math.min(m.seconds,t+.1*$('speed').value);draw(true);if(t>=m.seconds){stop();view(true)}},100)};
+$('nxt').onclick=()=>{view(false);let i=lastOf(m.orders,t)+1;while(i<m.orders.length&&!loud(i))i++;t=(m.orders[i]??m.orders[0])[0];shown=-1;draw(true)};
+$('snd').onclick=e=>e.currentTarget.setAttribute('aria-pressed',e.currentTarget.getAttribute('aria-pressed')!=='true');
+$('end').onclick=()=>view($('rep').hidden);
 pick(0);
-const h=window.claude?.hot;h?.snapshot?.(()=>({t,i:$('match').value,e:!$('end').hidden}));h?.ready?.(d=>{if(d&&d.t!=null){t=d.t;pick(+d.i||0);view(!!d.e)}});
 }</script></body></html>
