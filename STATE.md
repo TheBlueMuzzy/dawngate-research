@@ -7,7 +7,9 @@
 - DONE 2026-12-25: a full 36:26 match recorded (reused folder 1), copied to results/live_feed/raw/, findings in FEED.md. The watcher missed it (folder reused), so no delays.
 - DONE 2026-12-25 (his OK): both probe.mjs faults fixed, 7 tests pass, fixed watcher running on the laptop (gone after a restart: run results/live_feed/watch.cmd).
 - DONE 2026-12-25: match 2 (31:31) watched live, delays measured: hits about 0.1 s, everything else 0-5 s (FEED.md). The watcher stops after one match: run results/live_feed/watch.cmd for the next.
-- The live-feed research question is answered. NEXT is his call: start defining the coach, or park it. Do not build before he says so.
+- 2026-12-25 ~03:20: he described the coach screen; his words, the first-guess grades and the weak spots are in notes/live-coach/DESIGN.md. Wireframe made: open notes/live-coach/wireframe/index.html in a browser (not published).
+- NEXT: his notes on the wireframe (parts are lettered A to K) -> change page.html / RULES in grade.mjs, rebuild, reopen. No live app before he says so.
+- PC status unknown (he lost remote access 2026-12-25): its last push was 5667521, 2026-12-24 21:31.
 - He should copy B:\\Dawngate\\logs\\hosts (4 Petrus matches) on the PC before about 2027-01-20.
 - The PC works on dev/matchup-builds (below is its story): do not touch that branch from here.
 

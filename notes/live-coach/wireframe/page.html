@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Coach wireframe</title>
+<meta name="claude:search" content="Clickable wireframe of a live coach screen for the game Dawngate. A big do-this-now box with one icon sits above five graded categories, and a second view shows the end-of-match report card. Play or scrub a recorded match to watch the grades move and hear the ping. Grey boxes with lettered parts for giving layout notes.">
+<meta name="description" content="Tries the Live Coach layout: is the one instruction readable at a glance, and are these the right grades? Give notes by letter.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#111,#f2f2f2);--dim:light-dark(#5a5a5a,#adadad);--box:light-dark(#ececec,#262626);--line:light-dark(#8a8a8a,#777);--hot:#ff5a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:auto;padding:20px 16px 48px}
+h1,h2,.big,.g{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:32px}h2{font-size:24px;margin:36px 0 10px}
+p{margin:6px 0;max-width:70ch}.dim{color:var(--dim)}small{font-size:14px;color:var(--dim)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+button,select{font:600 15px Inter,system-ui;min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.screen{border:2px solid var(--ink);padding:16px;border-radius:8px}
+.p{position:relative;border:1.5px dashed var(--line);border-radius:6px;padding:14px 14px 14px 44px}
+.p>b.t{position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;line-height:24px;text-align:center}
+#top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#top .g{font-size:40px}#clock{font-size:28px}
+#now{display:grid;grid-template-columns:minmax(110px,220px) minmax(0,1fr);gap:24px;align-items:center;background:var(--box);min-height:230px;margin-bottom:12px}
+#now svg{width:100%;height:auto;display:block}#now .big{font-size:clamp(34px,7vw,72px);font-weight:700}#now p{font-size:20px}
+#now.ping{animation:ping .9s}@keyframes ping{0%,60%{background:var(--hot);color:#111}}
+@media(prefers-reduced-motion:reduce){#now.ping{animation:none;outline:4px solid var(--hot)}}
+.cats{display:grid;gap:8px}
+.cat{display:grid;grid-template-columns:120px 70px 24px minmax(0,1fr);gap:4px 14px;align-items:center}
+.cat .g{font-size:36px;font-weight:700}.cat .n{font-weight:600;font-size:18px}
+.track{height:12px;background:var(--box);position:relative;border-radius:6px}.track i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:6px}
+.track u{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--hot)}
+.cols{grid-template-columns:repeat(5,minmax(0,1fr))}.cols .cat{grid-template-columns:1fr;padding:44px 12px 12px;text-align:center;align-content:start}
+@media(max-width:720px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.rows .cat{grid-template-columns:1fr 60px 20px}.rows .cat .w{grid-column:1/-1}}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
+#end .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:var(--box);margin-bottom:12px}
+#end .head .g{font-size:clamp(88px,18vw,170px);font-weight:700}
+#end .cat{grid-template-columns:120px 70px minmax(0,1fr)}#end svg{width:100%;height:56px;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.two .big{font-size:22px;margin-bottom:4px}
+@media(max-width:600px){#now,#end .head{grid-template-columns:1fr}#now svg{width:120px}#end .cat{grid-template-columns:1fr 60px}#end .cat>div:last-child{grid-column:1/-1}}
+dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;margin:0}dt{font-weight:600}dd{margin:0}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Live Coach wireframe</h1>
+<p>Give notes by letter ("B bigger", "drop F"). Grey boxes only: this is about layout, not looks.</p>
+<div class="bar"><button id="v-live" aria-pressed="true">During the match</button><button id="v-end" aria-pressed="false">End of match</button>
+<select id="match" aria-label="Sample match"></select></div>
+
+<section id="live">
+ <div class="screen">
+  <div id="top" class="p"><b class="t">A</b><span class="big" id="clock"></span><span>Overall right now <span class="g" id="overall"></span></span></div>
+  <div id="now" class="p"><b class="t">B</b><div id="icon"></div><div><div class="big" id="do"></div><p id="why"></p></div></div>
+  <div id="cats" class="cats rows"></div>
+ </div>
+ <input type="range" id="t" min="0" step="1" aria-label="Match time">
+ <div class="bar"><button id="play">Play match</button><button id="next">Next ping</button><button id="sound" aria-pressed="true">Ping sound</button><button id="shape" aria-pressed="false">Categories side by side</button></div>
+ <small id="count"></small>
+</section>
+
+<section id="end" hidden><div class="screen">
+ <div class="head p"><b class="t">H</b><div class="g" id="e-g"></div><div><div class="big" style="font-size:30px" id="e-t"></div><p id="e-s"></p></div></div>
+ <div id="e-cats" class="cats"></div>
+ <div class="two"><div class="p"><b class="t">J</b><div class="big">Best stretch</div><p id="e-best"></p></div><div class="p"><b class="t">K</b><div class="big">Work on next time</div><p id="e-work"></p></div></div>
+</div><small>The report uses your average over the whole match, so a strong finish can't hide a slow start. Orange line = a typical real jungler.</small></section>
+
+<h2>How each grade is worked out</h2>
+<dl>
+<dt>Build</dt><dd>What your items are worth right now, against the sim's best build at this minute. It slips as the clock runs if you don't buy.</dd>
+<dt>Vim</dt><dd>Total Vim earned, against real junglers at this minute.</dd>
+<dt>Fights</dt><dd>Kills minus deaths, against real junglers at this minute.</dd>
+<dt>Farm</dt><dd>Creatures and minions killed, against real junglers at this minute.</dd>
+<dt>Objectives</dt><dd>Your team's share of Parasite (3 points), spirit wells (2) and bindings (1).</dd>
+<dt>Overall</dt><dd>Build 25%, Vim 25%, Fights 20%, Farm 15%, Objectives 15%.</dd>
+<dt>Letters</dt><dd>S+ is the top 5%, S top 15%, A top 35%, B top 60%, C top 80%, D top 92%, F the rest. Build and Objectives use the same letters on their own scale.</dd>
+</dl>
+<p class="dim" id="src"></p>
+</main>
+<script>{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),NAMES=['Build','Vim','Fights','Farm','Objectives'],TAG='CDEFG';
+const letter=v=>v==null?'–':D.bands.find(b=>v>=b[1])[0],clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),n=v=>v.toLocaleString('en-US');
+const press=(b,on)=>b.setAttribute('aria-pressed',on),pressed=b=>b.getAttribute('aria-pressed')==='true';
+const S=p=>`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON={back:S('<path d="M18 50 50 20l32 30M28 44v38h44V44M50 74V52M41 60l9-9 9 9"/>'),buy:S('<path d="M22 36h56l-6 48H28zM36 36c0-22 28-22 28 0M50 48v24M38 60h24"/>'),
+camp:S('<ellipse cx="50" cy="66" rx="20" ry="16"/><circle cx="24" cy="46" r="7"/><circle cx="41" cy="28" r="7"/><circle cx="59" cy="28" r="7"/><circle cx="76" cy="46" r="7"/>'),
+parasite:S('<ellipse cx="50" cy="56" rx="18" ry="26"/><path d="M50 30v52M32 46 14 36M32 58H12M34 70 18 82M68 46l18-10M68 58h20M66 70l16 12M42 30l-8-14M58 30l8-14"/>'),
+well:S('<path d="M50 14c16 22 26 34 26 46a26 26 0 0 1-52 0c0-12 10-24 26-46zM38 62c0 8 5 13 12 13"/>'),
+gank:S('<path d="M20 18l46 46M80 18 34 64M58 72l16-16M42 72 26 56M66 64l16 18M34 64 18 82"/>'),dead:S('<path d="M28 16h44M28 84h44M34 16c0 22 32 46 32 68M66 16c0 22-32 46-32 68"/>')};
+let m,t=317,shown=-1,timer=0,ac;
+const row=s=>m.rows[Math.max(0,m.rows.findLastIndex(r=>r[0]<=s))];
+const order=s=>Math.max(0,m.orders.findLastIndex(o=>o[0]<=s));
+function ping(){if(!pressed($('sound')))return;try{ac??=new AudioContext();[[880,0],[1320,.13]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+d;o.frequency.value=f;o.connect(g).connect(ac.destination);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.25,a+.01);g.gain.exponentialRampToValueAtTime(.0001,a+.35);o.start(a);o.stop(a+.4)})}catch{}}
+const facts=r=>[r[1]==null?'Graded from the first trip back':`Items worth ${n(r[13])} · plan ${n(r[14])}`,`${n(r[11])} earned · typical ${n(r[12])}`,r[3]==null?'Nothing yet':`${r[15]} kills, ${r[16]} deaths, ${r[17]} assists`,r[4]==null?'Graded from 2:00':`${r[18]} killed · typical ${r[19]}`,r[5]==null?'Nothing taken yet':`Your team ${r[20]} points · theirs ${r[21]}`];
+function draw(alert){const r=row(t),b=row(t-60),i=order(t),o=m.orders[i];
+ $('clock').textContent=clock(t);$('overall').textContent=letter(r[6]);$('t').value=t;$('t').setAttribute('aria-valuetext',clock(t));
+ $('do').textContent=o[2];$('why').textContent=o[3];$('icon').innerHTML=ICON[o[1]];
+ if(i!==shown&&alert){ping();$('now').classList.remove('ping');void $('now').offsetWidth;$('now').classList.add('ping')}shown=i;
+ const f=facts(r);$('cats').innerHTML=NAMES.map((c,k)=>{const v=r[k+1],w=b[k+1],d=v==null||w==null?0:v-w;return `<div class="cat p"><b class="t">${TAG[k]}</b><span class="n">${c}</span><span class="g">${letter(v)}</span><span>${d>4?'▲':d<-4?'▼':''}</span><div class="w"><div class="track"><i style="width:${v??0}%"></i><u></u></div><small>${f[k]}</small></div></div>`}).join('')}
+function report(){const a=m.mean,L=m.rows.at(-1);$('e-g').textContent=letter(a[5]);$('e-t').textContent=`${m.shaper}, ${m.won?'won':'lost'} in ${clock(m.seconds)}`;$('e-s').textContent=`${L[15]} kills, ${L[16]} deaths, ${L[17]} assists · ${n(L[11])} Vim · ${L[18]} creatures and minions`;
+ $('e-cats').innerHTML=NAMES.map((c,k)=>{const p=m.rows.filter(r=>r[k+1]!=null).map(r=>`${(r[0]/m.seconds*600).toFixed(0)},${(54-r[k+1]/100*50).toFixed(0)}`).join(' ');return `<div class="cat p"><b class="t">I</b><span class="n">${c}</span><span class="g">${letter(a[k])}</span><div><svg viewBox="0 0 600 58" preserveAspectRatio="none" role="img" aria-label="${c} over the match"><path d="M0 29H600" stroke="#ff5a1f" stroke-width="1.5" vector-effect="non-scaling-stroke"/><polyline points="${p}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div></div>`}).join('');
+ const R=m.rows;let best=[-1,0];for(let i=24;i+60<=R.length;i++){const s=R.slice(i,i+60).reduce((x,r)=>x+r[6],0)/60;if(s>best[0])best=[s,R[i][0]]}
+ $('e-best').textContent=`${clock(best[1])} to ${clock(best[1]+300)}, averaging ${letter(best[0])}.`;
+ const k=a.slice(0,5).reduce((x,v,i)=>v!=null&&v<a[x]?i:x,0);let bad=[101,0];const V=R.filter(r=>r[k+1]!=null);for(let i=0;i+36<=V.length;i++){const s=V.slice(i,i+36).reduce((x,r)=>x+r[k+1],0)/36;if(s<bad[0])bad=[s,V[i][0]]}
+ $('e-work').textContent=`${NAMES[k]}. Weakest from ${clock(bad[1])} to ${clock(bad[1]+180)}, averaging ${letter(bad[0])}.`}
+function pick(i){m=D.matches[i];$('match').value=i;$('t').max=m.seconds;t=Math.min(t,m.seconds);shown=-1;$('count').textContent=`${m.orders.length-1} pings in this match, about one every ${Math.round(m.seconds/(m.orders.length-1))} seconds. Play runs at 10x speed.`;draw();report()}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Play match'}
+function view(e){$('live').hidden=e;$('end').hidden=!e;press($('v-live'),!e);press($('v-end'),e);if(e)stop()}
+$('match').innerHTML=D.matches.map((x,i)=>`<option value="${i}">Sample: ${x.shaper}, against bots</option>`).join('');
+$('match').onchange=e=>{stop();pick(+e.target.value)};$('t').oninput=e=>{t=+e.target.value;draw()};
+$('play').onclick=()=>{if(timer)return stop();if(t>=m.seconds)t=0;$('play').textContent='Pause';timer=setInterval(()=>{t=Math.min(m.seconds,t+1);draw(true);if(t>=m.seconds)stop()},100)};
+$('next').onclick=()=>{const o=m.orders[order(t)+1]??m.orders[0];t=o[0];shown=-1;draw(true)};
+$('sound').onclick=e=>press(e.currentTarget,!pressed(e.currentTarget));
+$('shape').onclick=e=>{const c=!pressed(e.currentTarget);press(e.currentTarget,c);$('cats').className='cats '+(c?'cols':'rows')};
+$('v-live').onclick=()=>view(false);$('v-end').onclick=()=>view(true);
+$('src').textContent=`Real junglers: ${D.junglers} of them, from 40 recent all-human matches on the main server. The two sample matches are against bots, so their grades run high. They only show the layout moving; they are never the yardstick.`;
+pick(0);
+const h=window.claude?.hot;h?.snapshot?.(()=>({t,i:$('match').value,e:!$('end').hidden}));h?.ready?.(d=>{if(d&&d.t!=null){t=d.t;pick(+d.i||0);view(!!d.e)}});
+}</script></body></html>
