@@ -11,7 +11,7 @@ from unittest.mock import MagicMock
 import importlib.util
 # Drawing / solver libraries this test never calls: stand-ins only where they are not installed.
 for m in ("scipy","scipy.optimize","scipy.ndimage","scipy.spatial","matplotlib","matplotlib.pyplot","matplotlib.patches","matplotlib.colors","matplotlib.lines","matplotlib.path","matplotlib.collections","matplotlib.patheffects","PIL","PIL.Image"):
-    if importlib.util.find_spec(m.split(".")[0]) is None or isinstance(sys.modules.get(m.split(".")[0]), MagicMock):
+    if isinstance(sys.modules.get(m.split(".")[0]), MagicMock) or importlib.util.find_spec(m.split(".")[0]) is None:
         sys.modules.setdefault(m, MagicMock())
 sys.path.insert(0,sys.argv[1] if len(sys.argv)>1 else "")
 import search2,sim,salous

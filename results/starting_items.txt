@@ -1,6 +1,506 @@
-Traceback (most recent call last):
-  File "C:\Users\joebr\Documents\dev\research\dawngate\tools\starting_items.py", line 14, in <module>
-    if importlib.util.find_spec(m.split(".")[0]) is None or isinstance(sys.modules.get(m.split(".")[0]), MagicMock):
-       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib.util>", line 108, in find_spec
-ValueError: scipy.__spec__ is not set
+{'page': {'Health': 34.5, 'Lifedrain_pct': 4.0, 'Power': 4.4}, 'passive': ('warden',), 'items': ['Resilience'], 'consumables': ['Vitality Potion', 'Vitality Potion', 'Vitality Potion'], 'order': 'WQWEW', 'route': ['buff-fungus-sw', 'fungus-w', 'buff-ugger-w', 'ugger-wnw', 'ugger-w', 'fungus-wsw', 'fungus-ssw', 'fish-s', 'buff-fish-s', 'fish-se'], 'shaper': 'salous'} dt 0.05 W haste [20, 30, 40, 50, 60] W cd [11, 10, 9, 8, 7]
+
+ basko guide 1 {} all_in
+Resilience+3  clear  241.4 (240..243) fight  163.6 hp   799 (683..858) low   533 (527..536) max 858 L5 taken  2395 pot 0.0 W 11 gank full 0.55/0.36 real net 0.209
+
+ basko guide 1 {} one_by_one
+Resilience+3  clear  269.0 (268..271) fight  191.3 hp   792 (774..801) low   530 (527..536) max 858 L5 taken  2207 pot 0.0 W 10 gank full 0.55/0.36 real net 0.212
+
+ basko guide 1 {} all_in
+Life+3        clear  241.4 (240..243) fight  163.6 hp   535 (413..624) low   498 (376..587) max 958 L5 taken  3141 pot 0.0 W 11 gank full 0.55/0.37 real net 0.235
+
+ basko guide 1 {} one_by_one
+Life+3        clear  269.0 (268..271) fight  191.3 hp   704 (633..774) low   530 (520..551) max 958 L5 taken  2909 pot 0.0 W 10 gank full 0.55/0.37 real net 0.239
+
+ basko guide 1 {} all_in
+Power+3       clear  221.9 (221..223) fight  144.0 hp   615 (515..671) low   502 (491..508) max 858 L5 taken  2796 pot 0.0 W 9 gank full 0.60/0.42 real net 0.233
+
+ basko guide 1 {} one_by_one
+Power+3       clear  247.8 (247..249) fight  170.1 hp   693 (666..706) low   510 (507..517) max 858 L5 taken  2475 pot 0.0 W 9 gank full 0.60/0.42 real net 0.230
+
+ basko guide 1 {} all_in
+Hunger+1      clear  233.9 (233..236) fight  156.1 hp   743 (704..768) low   518 (514..519) max 858 L5 taken  2997 pot 0.0 W 9 gank full 0.58/0.37 real net 0.251
+
+ basko guide 1 {} one_by_one
+Hunger+1      clear  261.3 (261..262) fight  183.6 hp   813 (806..817) low   532 (528..534) max 858 L5 taken  2734 pot 0.0 W 9 gank full 0.58/0.37 real net 0.228
+
+ basko guide 1 {} all_in
+Time+2        clear  228.8 (227..230) fight  152.5 hp   245 (197..308) low   220 (173..283) max 858 L5 taken  2972 pot 0.0 W 11 gank full 0.56/0.41 real net 0.192
+
+ basko guide 1 {} one_by_one
+Time+2        clear  252.7 (251..254) fight  176.3 hp   525 (502..549) low   422 (420..424) max 858 L5 taken  2613 pot 0.0 W 9 gank full 0.56/0.41 real net 0.196
+
+ basko guide 1 {} all_in
+nothing+3     clear  241.4 (240..243) fight  163.6 hp   217 (95..304) low   192 (70..279) max 858 L5 taken  3141 pot 0.0 W 11 gank full 0.55/0.42 real net 0.179
+
+ basko guide 1 {} one_by_one
+nothing+3     clear  268.5 (268..270) fight  190.7 hp   395 (335..442) low   370 (310..417) max 858 L5 taken  2877 pot 0.0 W 10 gank full 0.55/0.42 real net 0.178
+
+ petrus guide 1 {} all_in
+Resilience+3  clear  195.8 (195..196) fight  118.0 hp   494 (444..529) low   449 (419..464) max 851 L5 taken  2136 pot 0.0 W 13 gank full 0.44/0.41 real net 0.064
+
+ petrus guide 1 {} one_by_one
+Resilience+3  clear  277.6 (276..279) fight  199.8 hp   565 (558..578) low   505 (505..506) max 851 L5 taken  2385 pot 0.0 W 9 gank full 0.44/0.41 real net 0.064
+
+ petrus guide 1 {} all_in
+Life+3        clear  195.8 (195..196) fight  118.0 hp    58 (5..85) low    21 (-32..48) max 951 L5 taken  2930 pot 0.0 W 13 gank full 0.44/0.42 real net 0.050
+
+ petrus guide 1 {} one_by_one
+Life+3        clear  277.6 (276..279) fight  199.8 hp   227 (214..248) low   189 (176..210) max 951 L5 taken  3166 pot 0.0 W 9 gank full 0.44/0.42 real net 0.050
+
+ petrus guide 1 {} all_in
+Power+3       clear  188.1 (187..190) fight  110.4 hp   -62 (-85..-17) low   -87 (-110..-42) max 851 L5 taken  2665 pot 0.0 W 9 gank full 0.48/0.47 real net 0.033
+
+ petrus guide 1 {} one_by_one
+Power+3       clear  257.1 (256..258) fight  179.7 hp   100 (63..143) low    75 (38..118) max 851 L5 taken  2828 pot 0.0 W 9 gank full 0.48/0.47 real net 0.033
+
+ petrus guide 1 {} all_in
+Hunger+1      clear  191.4 (190..194) fight  113.7 hp   320 (313..332) low   295 (288..307) max 851 L5 taken  2703 pot 0.0 W 10 gank full 0.46/0.44 real net 0.057
+
+ petrus guide 1 {} one_by_one
+Hunger+1      clear  261.4 (260..263) fight  184.0 hp   611 (562..637) low   391 (368..405) max 851 L5 taken  2892 pot 0.0 W 9 gank full 0.46/0.44 real net 0.057
+
+ petrus guide 1 {} all_in
+Time+2        clear  190.5 (190..192) fight  114.1 hp  -353 (-366..-334) low  -378 (-390..-359) max 851 L5 taken  2825 pot 0.0 W 13 gank full 0.46/0.47 real net 0.019
+
+ petrus guide 1 {} one_by_one
+Time+2        clear  260.3 (259..262) fight  184.2 hp   -86 (-91..-82) low  -110 (-115..-107) max 851 L5 taken  2886 pot 0.0 W 9 gank full 0.46/0.47 real net 0.019
+
+ petrus guide 1 {} all_in
+nothing+3     clear  195.8 (195..196) fight  118.0 hp  -302 (-357..-274) low  -327 (-382..-299) max 851 L5 taken  2930 pot 0.0 W 13 gank full 0.44/0.47 real net -0.004
+
+ petrus guide 1 {} one_by_one
+nothing+3     clear  277.6 (276..279) fight  199.8 hp  -181 (-193..-160) low  -207 (-218..-185) max 851 L5 taken  3166 pot 0.0 W 9 gank full 0.44/0.47 real net -0.004
+
+ salous guide 1 {} all_in
+Resilience+3  clear  280.1 (280..281) fight  165.4 hp   619 (570..672) low   421 (420..421) max 858 L5 taken  2483 pot 0.0 W 23 gank full 0.51/0.43 real net 0.119
+
+ salous guide 1 {} one_by_one
+Resilience+3  clear  352.1 (350..354) fight  237.3 hp   675 (675..676) low   504 (502..509) max 858 L5 taken  2653 pot 0.0 W 18 gank full 0.51/0.43 real net 0.119
+
+ salous guide 1 {} all_in
+Life+3        clear  280.1 (280..281) fight  165.4 hp   385 (322..456) low   319 (283..352) max 958 L5 taken  3242 pot 0.0 W 23 gank full 0.51/0.43 real net 0.104
+
+ salous guide 1 {} one_by_one
+Life+3        clear  352.1 (350..354) fight  237.3 hp   451 (412..479) low   381 (363..395) max 958 L5 taken  3494 pot 0.0 W 18 gank full 0.51/0.43 real net 0.104
+
+ salous guide 1 {} all_in
+Power+3       clear  269.1 (269..269) fight  154.8 hp   115 (60..161) low    89 (35..135) max 858 L5 taken  3053 pot 0.0 W 23 gank full 0.56/0.49 real net 0.096
+
+ salous guide 1 {} one_by_one
+Power+3       clear  320.7 (319..322) fight  206.1 hp   262 (226..294) low   237 (200..269) max 858 L5 taken  3087 pot 0.0 W 19 gank full 0.56/0.49 real net 0.096
+
+ salous guide 1 {} all_in
+Hunger+1      clear  274.3 (274..274) fight  159.9 hp   520 (426..610) low   234 (188..263) max 858 L5 taken  3187 pot 0.0 W 23 gank full 0.53/0.45 real net 0.137
+
+ salous guide 1 {} one_by_one
+Hunger+1      clear  332.5 (331..335) fight  217.7 hp   522 (499..536) low   392 (378..404) max 858 L5 taken  3337 pot 0.0 W 19 gank full 0.53/0.45 real net 0.137
+
+ salous guide 1 {} all_in
+Time+2        clear  266.3 (266..268) fight  154.0 hp  -101 (-116..-87) low  -127 (-141..-112) max 858 L5 taken  3100 pot 0.0 W 24 gank full 0.53/0.49 real net 0.066
+
+ salous guide 1 {} one_by_one
+Time+2        clear  326.0 (324..328) fight  213.4 hp  -101 (-122..-76) low  -126 (-147..-101) max 858 L5 taken  3269 pot 0.0 W 20 gank full 0.53/0.49 real net 0.066
+
+ salous guide 1 {} all_in
+nothing+3     clear  280.1 (280..281) fight  165.4 hp   -94 (-154..-26) low  -120 (-179..-52) max 858 L5 taken  3242 pot 0.0 W 23 gank full 0.51/0.49 real net 0.048
+
+ salous guide 1 {} one_by_one
+nothing+3     clear  352.1 (350..354) fight  237.3 hp  -101 (-140..-74) low  -126 (-166..-99) max 858 L5 taken  3494 pot 0.0 W 18 gank full 0.51/0.49 real net 0.048
+
+ freia guide 1 {} all_in
+Resilience+3  clear  202.7 (201..204) fight  129.1 hp   298 (295..300) low   270 (267..272) max 860 L5 taken  1900 pot 0.0 W 16 gank full 0.63/0.43 real net 0.232
+
+ freia guide 1 {} one_by_one
+Resilience+3  clear  209.8 (208..212) fight  135.7 hp   711 (675..732) low   540 (540..540) max 860 L5 taken  1478 pot 0.0 W 10 gank full 0.63/0.43 real net 0.228
+
+ freia guide 1 {} all_in
+Life+3        clear  202.7 (201..204) fight  129.1 hp    95 (87..99) low    55 (47..59) max 960 L5 taken  2502 pot 0.0 W 16 gank full 0.63/0.44 real net 0.218
+
+ freia guide 1 {} one_by_one
+Life+3        clear  209.8 (208..212) fight  135.7 hp   603 (578..640) low   562 (539..598) max 960 L5 taken  1954 pot 0.0 W 10 gank full 0.63/0.44 real net 0.218
+
+ freia guide 1 {} all_in
+Power+3       clear  194.8 (193..198) fight  120.1 hp  -126 (-149..-89) low  -155 (-177..-119) max 860 L5 taken  2337 pot 0.0 W 13 gank full 0.69/0.50 real net 0.216
+
+ freia guide 1 {} one_by_one
+Power+3       clear  198.6 (196..201) fight  125.1 hp   410 (356..447) low   380 (327..417) max 860 L5 taken  1788 pot 0.0 W 15 gank full 0.69/0.50 real net 0.216
+
+ freia guide 1 {} all_in
+Hunger+1      clear  201.1 (199..204) fight  127.2 hp   199 (141..241) low   172 (113..214) max 860 L5 taken  2353 pot 0.0 W 15 gank full 0.66/0.45 real net 0.261
+
+ freia guide 1 {} one_by_one
+Hunger+1      clear  201.4 (200..203) fight  127.8 hp   723 (717..732) low   540 (540..540) max 860 L5 taken  1839 pot 0.0 W 14 gank full 0.66/0.45 real net 0.255
+
+ freia guide 1 {} all_in
+Time+2        clear  191.0 (189..195) fight  118.1 hp  -238 (-352..-164) low  -266 (-379..-191) max 860 L5 taken  2289 pot 0.0 W 12 gank full 0.67/0.50 real net 0.195
+
+ freia guide 1 {} one_by_one
+Time+2        clear  198.6 (197..202) fight  125.4 hp   251 (157..303) low   222 (128..274) max 860 L5 taken  1809 pot 0.0 W 13 gank full 0.67/0.50 real net 0.195
+
+ freia guide 1 {} all_in
+nothing+3     clear  202.7 (201..204) fight  129.1 hp  -287 (-306..-251) low  -316 (-334..-279) max 860 L5 taken  2502 pot 0.0 W 16 gank full 0.63/0.50 real net 0.161
+
+ freia guide 1 {} one_by_one
+nothing+3     clear  209.8 (208..212) fight  135.7 hp   277 (248..291) low   248 (218..263) max 860 L5 taken  1954 pot 0.0 W 10 gank full 0.63/0.50 real net 0.161
+
+ desecrator guide 1 {} all_in
+Resilience+3  clear  238.2 (237..240) fight  159.3 hp   610 (586..656) low   478 (476..480) max 876 L5 taken  2455 pot 0.0 W 16 gank full 0.50/0.43 real net 0.112
+
+ desecrator guide 1 {} one_by_one
+Resilience+3  clear  279.9 (278..283) fight  200.6 hp   712 (708..714) low   548 (547..548) max 876 L5 taken  2276 pot 0.0 W 13 gank full 0.50/0.43 real net 0.112
+
+ desecrator guide 1 {} all_in
+Life+3        clear  238.2 (237..240) fight  159.3 hp   335 (321..360) low   295 (281..320) max 976 L5 taken  3213 pot 0.0 W 16 gank full 0.50/0.45 real net 0.093
+
+ desecrator guide 1 {} one_by_one
+Life+3        clear  279.9 (278..283) fight  200.6 hp   536 (512..564) low   495 (471..522) max 976 L5 taken  2981 pot 0.0 W 13 gank full 0.50/0.45 real net 0.093
+
+ desecrator guide 1 {} all_in
+Power+3       clear  222.6 (221..225) fight  143.6 hp   176 (169..188) low   148 (141..161) max 876 L5 taken  2922 pot 0.0 W 15 gank full 0.55/0.51 real net 0.074
+
+ desecrator guide 1 {} one_by_one
+Power+3       clear  257.1 (256..258) fight  178.1 hp   622 (619..623) low   527 (527..527) max 876 L5 taken  2524 pot 0.0 W 13 gank full 0.55/0.51 real net 0.074
+
+ desecrator guide 1 {} all_in
+Hunger+1      clear  224.6 (223..227) fight  145.6 hp   369 (329..389) low   270 (260..275) max 876 L5 taken  3034 pot 0.0 W 15 gank full 0.52/0.47 real net 0.106
+
+ desecrator guide 1 {} one_by_one
+Hunger+1      clear  261.6 (261..263) fight  182.7 hp   804 (785..821) low   554 (550..561) max 876 L5 taken  2621 pot 0.0 W 14 gank full 0.52/0.47 real net 0.077
+
+ desecrator guide 1 {} all_in
+Time+2        clear  225.5 (225..226) fight  148.1 hp   -93 (-101..-78) low  -120 (-128..-105) max 876 L5 taken  3034 pot 0.0 W 16 gank full 0.51/0.51 real net 0.037
+
+ desecrator guide 1 {} one_by_one
+Time+2        clear  262.3 (261..264) fight  184.7 hp   350 (322..378) low   323 (295..351) max 876 L5 taken  2686 pot 0.0 W 13 gank full 0.51/0.51 real net 0.037
+
+ desecrator guide 1 {} all_in
+nothing+3     clear  238.2 (237..240) fight  159.3 hp   -96 (-109..-72) low  -124 (-137..-100) max 876 L5 taken  3213 pot 0.0 W 16 gank full 0.50/0.51 real net 0.029
+
+ desecrator guide 1 {} one_by_one
+nothing+3     clear  279.9 (278..283) fight  200.6 hp   181 (157..210) low   153 (128..181) max 876 L5 taken  2981 pot 0.0 W 13 gank full 0.50/0.51 real net 0.029
+
+ viridian guide 1 {} all_in
+Resilience+3  clear  262.5 (262..263) fight  186.7 hp   870 (870..870) low   558 (558..558) max 870 L5 taken  2491 pot 1.0 W 26 gank full 0.21/0.35 real net -0.138
+
+ viridian guide 1 {} one_by_one
+Resilience+3  clear  269.7 (267..275) fight  193.0 hp   870 (870..870) low   558 (558..558) max 870 L5 taken  2160 pot 2.0 W 26 gank full 0.21/0.35 real net -0.138
+
+ viridian guide 1 {} all_in
+Life+3        clear  262.5 (262..263) fight  186.7 hp   918 (916..921) low   658 (658..658) max 970 L5 taken  3278 pot 0.0 W 26 gank full 0.21/0.35 real net -0.132
+
+ viridian guide 1 {} one_by_one
+Life+3        clear  269.7 (267..275) fight  193.0 hp   970 (970..970) low   658 (658..658) max 970 L5 taken  2852 pot 2.0 W 26 gank full 0.21/0.35 real net -0.139
+
+ viridian guide 1 {} all_in
+Power+3       clear  255.1 (251..262) fight  178.9 hp   865 (865..865) low   544 (540..553) max 870 L5 taken  3181 pot 0.0 W 25 gank full 0.23/0.39 real net -0.162
+
+ viridian guide 1 {} one_by_one
+Power+3       clear  254.2 (253..255) fight  177.8 hp   870 (870..870) low   558 (558..558) max 870 L5 taken  2725 pot 0.7 W 23 gank full 0.23/0.39 real net -0.167
+
+ viridian guide 1 {} all_in
+Hunger+1      clear  254.9 (252..258) fight  178.7 hp   870 (870..870) low   558 (558..558) max 870 L5 taken  3217 pot 0.0 W 26 gank full 0.22/0.38 real net -0.164
+
+ viridian guide 1 {} one_by_one
+Hunger+1      clear  262.7 (261..264) fight  186.1 hp   870 (870..870) low   558 (558..558) max 870 L5 taken  2855 pot 0.0 W 23 gank full 0.22/0.38 real net -0.164
+
+ viridian guide 1 {} all_in
+Time+2        clear  250.9 (249..253) fight  176.5 hp   817 (799..828) low   548 (540..558) max 870 L5 taken  3137 pot 0.0 W 27 gank full 0.23/0.39 real net -0.151
+
+ viridian guide 1 {} one_by_one
+Time+2        clear  258.6 (258..259) fight  183.9 hp   870 (870..870) low   558 (558..558) max 870 L5 taken  2695 pot 0.7 W 27 gank full 0.23/0.39 real net -0.158
+
+ viridian guide 1 {} all_in
+nothing+3     clear  262.5 (262..263) fight  186.7 hp   781 (779..785) low   536 (525..558) max 870 L5 taken  3278 pot 0.0 W 26 gank full 0.21/0.39 real net -0.169
+
+ viridian guide 1 {} one_by_one
+nothing+3     clear  269.7 (267..275) fight  193.0 hp   870 (870..870) low   558 (558..558) max 870 L5 taken  2852 pot 1.0 W 26 gank full 0.21/0.39 real net -0.184
+
+ salous WQEWW 1 {} all_in
+Resilience+3  clear  282.2 (281..283) fight  167.5 hp   617 (570..665) low   421 (420..421) max 858 L5 taken  2500 pot 0.0 W 23 gank full 0.51/0.43 real net 0.119
+
+ salous WQEWW 1 {} one_by_one
+Resilience+3  clear  351.2 (350..354) fight  236.5 hp   675 (675..676) low   504 (502..509) max 858 L5 taken  2653 pot 0.0 W 18 gank full 0.51/0.43 real net 0.119
+
+ salous WQEWW 1 {} all_in
+Life+3        clear  282.2 (281..283) fight  167.5 hp   379 (323..433) low   330 (285..368) max 958 L5 taken  3262 pot 0.0 W 23 gank full 0.51/0.43 real net 0.104
+
+ salous WQEWW 1 {} one_by_one
+Life+3        clear  351.2 (350..354) fight  236.5 hp   454 (427..491) low   377 (363..397) max 958 L5 taken  3490 pot 0.0 W 18 gank full 0.51/0.43 real net 0.104
+
+ salous WQEWW 1 {} all_in
+Power+3       clear  271.4 (269..273) fight  157.0 hp   119 (33..234) low    93 (7..208) max 858 L5 taken  3065 pot 0.0 W 23 gank full 0.56/0.49 real net 0.096
+
+ salous WQEWW 1 {} one_by_one
+Power+3       clear  319.5 (317..323) fight  204.8 hp   281 (202..334) low   256 (177..309) max 858 L5 taken  3065 pot 0.0 W 19 gank full 0.56/0.49 real net 0.096
+
+ salous WQEWW 1 {} all_in
+Hunger+1      clear  276.2 (276..276) fight  161.7 hp   493 (418..537) low   243 (185..278) max 858 L5 taken  3234 pot 0.0 W 23 gank full 0.53/0.45 real net 0.137
+
+ salous WQEWW 1 {} one_by_one
+Hunger+1      clear  331.8 (329..335) fight  217.0 hp   522 (499..536) low   399 (388..404) max 858 L5 taken  3317 pot 0.0 W 19 gank full 0.53/0.45 real net 0.137
+
+ salous WQEWW 1 {} all_in
+Time+2        clear  268.6 (268..270) fight  156.2 hp  -105 (-127..-89) low  -130 (-152..-114) max 858 L5 taken  3115 pot 0.0 W 24 gank full 0.53/0.49 real net 0.066
+
+ salous WQEWW 1 {} one_by_one
+Time+2        clear  325.0 (322..328) fight  212.4 hp   -82 (-109..-44) low  -108 (-135..-70) max 858 L5 taken  3250 pot 0.0 W 20 gank full 0.53/0.49 real net 0.066
+
+ salous WQEWW 1 {} all_in
+nothing+3     clear  282.2 (281..283) fight  167.5 hp  -103 (-154..-50) low  -129 (-180..-76) max 858 L5 taken  3262 pot 0.0 W 23 gank full 0.51/0.49 real net 0.048
+
+ salous WQEWW 1 {} one_by_one
+nothing+3     clear  351.2 (350..354) fight  236.5 hp   -97 (-124..-61) low  -123 (-149..-86) max 858 L5 taken  3490 pot 0.0 W 18 gank full 0.51/0.49 real net 0.048
+
+ salous WEWQW 1 {} all_in
+Resilience+3  clear  293.4 (293..295) fight  178.9 hp   479 (425..519) low   380 (364..409) max 858 L5 taken  2715 pot 0.0 W 26 gank full 0.51/0.43 real net 0.119
+
+ salous WEWQW 1 {} one_by_one
+Resilience+3  clear  364.5 (361..368) fight  249.7 hp   578 (566..600) low   409 (408..410) max 883 L6 taken  2853 pot 0.0 W 18 gank full 0.50/0.42 real net 0.107
+
+ salous WEWQW 1 {} all_in
+Life+3        clear  293.4 (293..295) fight  178.9 hp   133 (64..180) low    95 (25..142) max 958 L5 taken  3563 pot 0.0 W 26 gank full 0.51/0.43 real net 0.104
+
+ salous WEWQW 1 {} one_by_one
+Life+3        clear  364.5 (361..368) fight  249.7 hp   271 (255..282) low   233 (217..242) max 983 L6 taken  3754 pot 0.0 W 18 gank full 0.50/0.43 real net 0.093
+
+ salous WEWQW 1 {} all_in
+Power+3       clear  277.2 (275..279) fight  162.7 hp    87 (59..139) low    61 (33..114) max 858 L5 taken  3099 pot 0.0 W 23 gank full 0.56/0.49 real net 0.096
+
+ salous WEWQW 1 {} one_by_one
+Power+3       clear  324.2 (322..327) fight  209.5 hp   155 (97..211) low   129 (72..186) max 858 L5 taken  3165 pot 0.0 W 19 gank full 0.56/0.49 real net 0.096
+
+ salous WEWQW 1 {} all_in
+Hunger+1      clear  285.2 (282..287) fight  170.7 hp   437 (373..511) low   180 (148..214) max 858 L5 taken  3314 pot 0.0 W 24 gank full 0.53/0.45 real net 0.137
+
+ salous WEWQW 1 {} one_by_one
+Hunger+1      clear  337.4 (336..340) fight  222.5 hp   534 (531..536) low   308 (282..323) max 858 L5 taken  3435 pot 0.0 W 20 gank full 0.53/0.45 real net 0.137
+
+ salous WEWQW 1 {} all_in
+Time+2        clear  277.2 (277..278) fight  164.9 hp  -245 (-264..-208) low  -270 (-289..-233) max 858 L5 taken  3265 pot 0.0 W 26 gank full 0.53/0.49 real net 0.066
+
+ salous WEWQW 1 {} one_by_one
+Time+2        clear  333.0 (331..334) fight  220.5 hp  -212 (-264..-161) low  -238 (-290..-186) max 858 L5 taken  3401 pot 0.0 W 21 gank full 0.53/0.49 real net 0.066
+
+ salous WEWQW 1 {} all_in
+nothing+3     clear  293.4 (293..295) fight  178.9 hp  -364 (-434..-317) low  -390 (-459..-343) max 858 L5 taken  3563 pot 0.0 W 26 gank full 0.51/0.49 real net 0.048
+
+ salous WEWQW 1 {} one_by_one
+nothing+3     clear  364.5 (361..368) fight  249.7 hp  -295 (-312..-286) low  -321 (-338..-312) max 883 L6 taken  3754 pot 0.0 W 18 gank full 0.50/0.48 real net 0.039
+
+ salous QWEWW 1 {} all_in
+Resilience+3  clear  284.7 (283..287) fight  169.9 hp   600 (552..647) low   396 (389..409) max 858 L5 taken  2563 pot 0.0 W 20 gank full 0.51/0.43 real net 0.119
+
+ salous QWEWW 1 {} one_by_one
+Resilience+3  clear  344.9 (343..348) fight  230.1 hp   675 (675..676) low   528 (511..537) max 858 L5 taken  2502 pot 0.0 W 19 gank full 0.51/0.43 real net 0.119
+
+ salous QWEWW 1 {} all_in
+Life+3        clear  284.7 (283..287) fight  169.9 hp   308 (252..360) low   259 (213..295) max 958 L5 taken  3345 pot 0.0 W 20 gank full 0.51/0.43 real net 0.104
+
+ salous QWEWW 1 {} one_by_one
+Life+3        clear  344.9 (343..348) fight  230.1 hp   551 (497..590) low   457 (415..479) max 958 L5 taken  3306 pot 0.0 W 19 gank full 0.51/0.43 real net 0.104
+
+ salous QWEWW 1 {} all_in
+Power+3       clear  269.5 (269..270) fight  155.1 hp    47 (37..65) low    21 (11..39) max 858 L5 taken  3134 pot 0.0 W 19 gank full 0.56/0.49 real net 0.096
+
+ salous QWEWW 1 {} one_by_one
+Power+3       clear  315.8 (314..320) fight  201.1 hp   321 (184..436) low   296 (158..410) max 858 L5 taken  2962 pot 0.0 W 18 gank full 0.56/0.49 real net 0.096
+
+ salous QWEWW 1 {} all_in
+Hunger+1      clear  275.4 (274..276) fight  161.0 hp   471 (440..506) low   181 (128..211) max 858 L5 taken  3245 pot 0.0 W 20 gank full 0.53/0.45 real net 0.137
+
+ salous QWEWW 1 {} one_by_one
+Hunger+1      clear  328.0 (325..332) fight  213.1 hp   522 (499..536) low   482 (452..497) max 858 L5 taken  3216 pot 0.0 W 18 gank full 0.53/0.45 real net 0.137
+
+ salous QWEWW 1 {} all_in
+Time+2        clear  269.8 (269..271) fight  157.5 hp  -132 (-167..-114) low  -158 (-192..-139) max 858 L5 taken  3144 pot 0.0 W 21 gank full 0.53/0.49 real net 0.066
+
+ salous QWEWW 1 {} one_by_one
+Time+2        clear  321.9 (319..325) fight  209.3 hp    38 (12..76) low    13 (-14..51) max 858 L5 taken  3121 pot 0.0 W 19 gank full 0.53/0.49 real net 0.066
+
+ salous QWEWW 1 {} all_in
+nothing+3     clear  284.7 (283..287) fight  169.9 hp  -176 (-228..-126) low  -202 (-254..-152) max 858 L5 taken  3345 pot 0.0 W 20 gank full 0.51/0.49 real net 0.048
+
+ salous QWEWW 1 {} one_by_one
+nothing+3     clear  344.9 (343..348) fight  230.1 hp    74 (-7..128) low    49 (-33..102) max 858 L5 taken  3306 pot 0.0 W 19 gank full 0.51/0.49 real net 0.048
+
+ salous WQWEQ 1 {} all_in
+Resilience+3  clear  281.2 (281..282) fight  166.6 hp   590 (527..640) low   421 (420..421) max 858 L5 taken  2522 pot 0.0 W 23 gank full 0.46/0.42 real net 0.071
+
+ salous WQWEQ 1 {} one_by_one
+Resilience+3  clear  352.4 (350..355) fight  237.4 hp   711 (711..711) low   504 (502..509) max 858 L5 taken  2624 pot 0.0 W 18 gank full 0.46/0.42 real net 0.065
+
+ salous WQWEQ 1 {} all_in
+Life+3        clear  281.2 (281..282) fight  166.6 hp   344 (267..402) low   301 (229..352) max 958 L5 taken  3291 pot 0.0 W 23 gank full 0.46/0.43 real net 0.057
+
+ salous WQWEQ 1 {} one_by_one
+Life+3        clear  352.4 (350..355) fight  237.4 hp   490 (436..524) low   381 (363..395) max 958 L5 taken  3457 pot 0.0 W 18 gank full 0.46/0.43 real net 0.057
+
+ salous WQWEQ 1 {} all_in
+Power+3       clear  268.7 (269..269) fight  154.5 hp   116 (61..162) low    90 (36..136) max 858 L5 taken  3054 pot 0.0 W 23 gank full 0.50/0.48 real net 0.045
+
+ salous WQWEQ 1 {} one_by_one
+Power+3       clear  323.1 (322..325) fight  208.3 hp   189 (163..216) low   163 (137..190) max 858 L5 taken  3169 pot 0.0 W 19 gank full 0.50/0.48 real net 0.045
+
+ salous WQWEQ 1 {} all_in
+Hunger+1      clear  275.0 (275..276) fight  160.6 hp   502 (421..567) low   234 (188..263) max 858 L5 taken  3207 pot 0.0 W 23 gank full 0.48/0.44 real net 0.083
+
+ salous WQWEQ 1 {} one_by_one
+Hunger+1      clear  332.1 (330..335) fight  217.2 hp   532 (521..544) low   392 (378..404) max 858 L5 taken  3330 pot 0.0 W 19 gank full 0.48/0.44 real net 0.083
+
+ salous WQWEQ 1 {} all_in
+Time+2        clear  266.6 (266..268) fight  154.2 hp  -105 (-113..-100) low  -131 (-138..-126) max 858 L5 taken  3107 pot 0.0 W 24 gank full 0.50/0.49 real net 0.037
+
+ salous WQWEQ 1 {} one_by_one
+Time+2        clear  326.6 (325..329) fight  213.9 hp  -108 (-160..-70) low  -133 (-186..-95) max 858 L5 taken  3282 pot 0.0 W 19 gank full 0.50/0.49 real net 0.037
+
+ salous WQWEQ 1 {} all_in
+nothing+3     clear  281.2 (281..282) fight  166.6 hp  -137 (-209..-82) low  -163 (-235..-107) max 858 L5 taken  3291 pot 0.0 W 23 gank full 0.46/0.48 real net 0.003
+
+ salous WQWEQ 1 {} one_by_one
+nothing+3     clear  352.4 (350..355) fight  237.4 hp   -63 (-116..-28) low   -88 (-141..-54) max 858 L5 taken  3457 pot 0.0 W 18 gank full 0.46/0.48 real net 0.003
+
+ salous QWEQQ 1 {} all_in
+Resilience+3  clear  288.5 (286..291) fight  173.7 hp   532 (521..554) low   396 (389..409) max 858 L5 taken  2683 pot 0.0 W 20 gank full 0.43/0.42 real net 0.042
+
+ salous QWEQQ 1 {} one_by_one
+Resilience+3  clear  345.6 (344..349) fight  230.3 hp   705 (695..710) low   528 (511..537) max 858 L5 taken  2513 pot 0.0 W 17 gank full 0.43/0.42 real net 0.038
+
+ salous QWEQQ 1 {} all_in
+Life+3        clear  288.5 (286..291) fight  173.7 hp   198 (179..229) low   160 (140..191) max 958 L5 taken  3514 pot 0.0 W 20 gank full 0.43/0.43 real net 0.028
+
+ salous QWEQQ 1 {} one_by_one
+Life+3        clear  345.6 (344..349) fight  230.3 hp   548 (486..592) low   457 (415..479) max 958 L5 taken  3324 pot 0.0 W 17 gank full 0.43/0.43 real net 0.028
+
+ salous QWEQQ 1 {} all_in
+Power+3       clear  272.7 (272..273) fight  158.1 hp    82 (70..101) low    56 (44..75) max 858 L5 taken  3126 pot 0.0 W 18 gank full 0.47/0.48 real net 0.013
+
+ salous QWEQQ 1 {} one_by_one
+Power+3       clear  316.3 (315..319) fight  201.2 hp   292 (221..365) low   266 (195..339) max 858 L5 taken  3016 pot 0.0 W 17 gank full 0.47/0.48 real net 0.013
+
+ salous QWEQQ 1 {} all_in
+Hunger+1      clear  278.7 (278..281) fight  164.1 hp   369 (313..402) low   181 (128..211) max 858 L5 taken  3365 pot 0.0 W 20 gank full 0.45/0.44 real net 0.053
+
+ salous QWEQQ 1 {} one_by_one
+Hunger+1      clear  328.2 (326..332) fight  213.1 hp   503 (473..519) low   477 (447..493) max 858 L5 taken  3293 pot 0.0 W 18 gank full 0.45/0.44 real net 0.053
+
+ salous QWEQQ 1 {} all_in
+Time+2        clear  274.7 (274..275) fight  162.0 hp  -202 (-206..-195) low  -227 (-231..-220) max 858 L5 taken  3242 pot 0.0 W 20 gank full 0.46/0.49 real net -0.001
+
+ salous QWEQQ 1 {} one_by_one
+Time+2        clear  321.5 (319..324) fight  208.3 hp    86 (72..96) low    61 (46..71) max 858 L5 taken  3109 pot 0.0 W 16 gank full 0.46/0.49 real net -0.001
+
+ salous QWEQQ 1 {} all_in
+nothing+3     clear  288.5 (286..291) fight  173.7 hp  -292 (-311..-262) low  -318 (-336..-288) max 858 L5 taken  3514 pot 0.0 W 20 gank full 0.43/0.48 real net -0.027
+
+ salous QWEQQ 1 {} one_by_one
+nothing+3     clear  345.6 (344..349) fight  230.3 hp    70 (-19..128) low    45 (-45..103) max 858 L5 taken  3324 pot 0.0 W 17 gank full 0.43/0.48 real net -0.027
+
+ salous guide 0 {} all_in
+Resilience+3  clear  288.4 (288..289) fight  173.1 hp   473 (460..481) low   409 (405..416) max 858 L5 taken  2694 pot 0.0 W 23
+
+ salous guide 0 {} one_by_one
+Resilience+3  clear  359.8 (358..362) fight  244.1 hp   634 (596..655) low   486 (444..510) max 858 L5 taken  2748 pot 0.0 W 19
+
+ salous guide 0 {} all_in
+Life+3        clear  288.4 (288..289) fight  173.1 hp   143 (127..158) low   104 (89..119) max 958 L5 taken  3522 pot 0.0 W 23
+
+ salous guide 0 {} one_by_one
+Life+3        clear  359.8 (358..362) fight  244.1 hp   347 (342..350) low   309 (304..312) max 958 L5 taken  3615 pot 0.0 W 19
+
+ salous guide 0 {} all_in
+Power+3       clear  272.3 (271..273) fight  157.0 hp   -13 (-21..-3) low   -38 (-47..-28) max 858 L5 taken  3169 pot 0.0 W 22
+
+ salous guide 0 {} one_by_one
+Power+3       clear  330.3 (329..331) fight  214.7 hp    61 (20..96) low    36 (-5..71) max 858 L5 taken  3301 pot 0.0 W 19
+
+ salous guide 0 {} all_in
+Hunger+1      clear  280.4 (279..281) fight  165.1 hp   280 (268..295) low   127 (117..137) max 858 L5 taken  3413 pot 0.0 W 23
+
+ salous guide 0 {} one_by_one
+Hunger+1      clear  338.8 (338..340) fight  223.2 hp   493 (486..498) low   362 (343..384) max 858 L5 taken  3464 pot 0.0 W 20
+
+ salous guide 0 {} all_in
+Time+2        clear  273.9 (274..274) fight  160.7 hp  -275 (-285..-266) low  -300 (-310..-291) max 858 L5 taken  3270 pot 0.0 W 24
+
+ salous guide 0 {} one_by_one
+Time+2        clear  333.4 (332..335) fight  220.0 hp  -235 (-269..-215) low  -260 (-294..-241) max 858 L5 taken  3429 pot 0.0 W 21
+
+ salous guide 0 {} all_in
+nothing+3     clear  288.4 (288..289) fight  173.1 hp  -348 (-364..-333) low  -373 (-390..-359) max 858 L5 taken  3522 pot 0.0 W 23
+
+ salous guide 0 {} one_by_one
+nothing+3     clear  359.8 (358..362) fight  244.1 hp  -212 (-216..-209) low  -238 (-242..-235) max 858 L5 taken  3615 pot 0.0 W 19
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} all_in
+Resilience+3  clear  281.3 (280..284) fight  166.8 hp   562 (531..580) low   405 (405..406) max 858 L5 taken  2580 pot 0.0 W 24
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} one_by_one
+Resilience+3  clear  354.0 (352..356) fight  239.0 hp   695 (695..695) low   485 (473..508) max 858 L5 taken  2640 pot 0.0 W 18
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} all_in
+Life+3        clear  281.3 (280..284) fight  166.8 hp   274 (245..300) low   236 (207..262) max 958 L5 taken  3390 pot 0.0 W 24
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} one_by_one
+Life+3        clear  354.0 (352..356) fight  239.0 hp   481 (468..505) low   369 (356..395) max 958 L5 taken  3477 pot 0.0 W 18
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} all_in
+Power+3       clear  265.0 (265..265) fight  150.7 hp   125 (123..129) low   100 (98..104) max 858 L5 taken  3039 pot 0.0 W 22
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} one_by_one
+Power+3       clear  319.6 (318..321) fight  205.1 hp   331 (287..353) low   305 (262..328) max 858 L5 taken  3014 pot 0.0 W 19
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} all_in
+Hunger+1      clear  276.5 (275..279) fight  162.2 hp   464 (403..529) low   214 (186..228) max 858 L5 taken  3265 pot 0.0 W 24
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} one_by_one
+Hunger+1      clear  331.4 (330..334) fight  216.6 hp   512 (496..544) low   383 (371..394) max 858 L5 taken  3306 pot 0.0 W 19
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} all_in
+Time+2        clear  269.5 (269..270) fight  157.2 hp  -176 (-183..-168) low  -201 (-208..-193) max 858 L5 taken  3190 pot 0.0 W 24
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} one_by_one
+Time+2        clear  327.9 (326..329) fight  215.1 hp   -42 (-77..-1) low   -68 (-102..-27) max 858 L5 taken  3243 pot 0.0 W 20
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} all_in
+nothing+3     clear  281.3 (280..284) fight  166.8 hp  -211 (-238..-183) low  -236 (-264..-209) max 858 L5 taken  3390 pot 0.0 W 24
+
+ salous guide 1 {'salous_w_seal_break_s': 1.0} one_by_one
+nothing+3     clear  354.0 (352..356) fight  239.0 hp   -69 (-82..-44) low   -94 (-107..-70) max 858 L5 taken  3477 pot 0.0 W 18
+
+ salous guide 1 {'salous_q_camp_hits': 2} all_in
+Resilience+3  clear  283.2 (283..284) fight  168.8 hp   614 (584..657) low   421 (420..421) max 858 L5 taken  2553 pot 0.0 W 24
+
+ salous guide 1 {'salous_q_camp_hits': 2} one_by_one
+Resilience+3  clear  352.1 (350..354) fight  237.3 hp   675 (675..676) low   504 (502..509) max 858 L5 taken  2653 pot 0.0 W 18
+
+ salous guide 1 {'salous_q_camp_hits': 2} all_in
+Life+3        clear  283.2 (283..284) fight  168.8 hp   324 (298..372) low   275 (259..301) max 958 L5 taken  3338 pot 0.0 W 24
+
+ salous guide 1 {'salous_q_camp_hits': 2} one_by_one
+Life+3        clear  352.1 (350..354) fight  237.3 hp   451 (412..479) low   381 (363..395) max 958 L5 taken  3494 pot 0.0 W 18
+
+ salous guide 1 {'salous_q_camp_hits': 2} all_in
+Power+3       clear  266.5 (266..267) fight  152.1 hp   230 (213..259) low   205 (188..234) max 858 L5 taken  2932 pot 0.0 W 22
+
+ salous guide 1 {'salous_q_camp_hits': 2} one_by_one
+Power+3       clear  320.7 (319..322) fight  206.1 hp   262 (226..294) low   237 (200..269) max 858 L5 taken  3087 pot 0.0 W 19
+
+ salous guide 1 {'salous_q_camp_hits': 2} all_in
+Hunger+1      clear  276.6 (276..277) fight  162.2 hp   525 (466..557) low   216 (174..248) max 858 L5 taken  3205 pot 0.0 W 23
+
+ salous guide 1 {'salous_q_camp_hits': 2} one_by_one
+Hunger+1      clear  332.5 (331..335) fight  217.7 hp   522 (499..536) low   392 (378..404) max 858 L5 taken  3337 pot 0.0 W 19
+
+ salous guide 1 {'salous_q_camp_hits': 2} all_in
+Time+2        clear  267.8 (267..269) fight  155.5 hp   -94 (-124..-63) low  -119 (-149..-88) max 858 L5 taken  3086 pot 0.0 W 24
+
+ salous guide 1 {'salous_q_camp_hits': 2} one_by_one
+Time+2        clear  326.0 (324..328) fight  213.4 hp  -101 (-122..-76) low  -126 (-147..-101) max 858 L5 taken  3269 pot 0.0 W 20
+
+ salous guide 1 {'salous_q_camp_hits': 2} all_in
+nothing+3     clear  283.2 (283..284) fight  168.8 hp  -161 (-188..-113) low  -187 (-214..-139) max 858 L5 taken  3338 pot 0.0 W 24
+
+ salous guide 1 {'salous_q_camp_hits': 2} one_by_one
+nothing+3     clear  352.1 (350..354) fight  237.3 hp  -101 (-140..-74) low  -126 (-166..-99) max 858 L5 taken  3494 pot 0.0 W 18
+secs 15
