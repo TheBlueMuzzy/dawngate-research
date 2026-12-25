@@ -36,14 +36,14 @@ while (!dir) {
   if (d && d !== before) dir = d;
   else await sleep(500);
 }
-console.log(`Watching match ${path.basename(dir)}`);
+console.log(`Match ${path.basename(dir)} found. Recording shows here once the match itself begins.`);
 
 const state = new MatchState();
 const log = new Tail(path.join(dir, "dgsim.log"));
 let rec = null;
 const records = {}, topics = {}, kinds = {}, unknown = [];
 const waits = [], gaps = [], logOffsets = [];
-let hits = 0, myHits = 0, lastBatch = 0, lastNew = Date.now(), lastShown = 0, firstRec = true, firstLog = true;
+let hits = 0, myHits = 0, lastBatch = 0, lastNew = Date.now(), lastShown = 0, firstRec = true, firstLog = true, hostGone = false;
 const count = (o, k, line) => {
   const e = (o[k] ??= { lines: 0, bytes: 0, example: line.slice(0, 220) });
   e.lines++;
@@ -58,6 +58,7 @@ for (;;) {
     const l = parseLog(line);
     if (!l) continue;
     count(topics, l.topic, line);
+    if (l.text.startsWith("host timing: exit")) hostGone = true;
     if (!firstLog) logOffsets.push(now - l.ms);
     if (l.hit) {
       hits++;
@@ -102,8 +103,13 @@ for (;;) {
     console.log(`${clock(state.ms)}  ${me.shaper} lv ${mine.level}  HP ${mine.hp}/${mine.hpMax}  Vim ${mine.vim} (earned ${mine.vimTotal})` +
       `  enemies in sight ${seen}  camps up ${up}  hits logged ${hits}`);
   }
-  if (state.ended || latest || now - lastNew > IDLE_MS) break;
+  if (state.ended || latest || hostGone || now - lastNew > IDLE_MS) break;
   await sleep(POLL_MS);
+}
+
+if (!rec) {
+  console.log(`Match ${path.basename(dir)} closed before it started: nothing recorded.`);
+  process.exit(3);
 }
 
 const base = logOffsets.reduce((a, b) => Math.min(a, b), Infinity); // the quickest line = no delay

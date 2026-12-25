@@ -1,5 +1,13 @@
 # STATE — Dawngate research
 
+## ▶ LAPTOP, branch dev/live-feed (2026-12-25): Live Coach RESEARCH, waiting on one bot match
+- Muzzy: "we're not building anyting. just learning". Research only: what live data a This PC match gives, and how late. All findings: notes/live-coach/FEED.md.
+- Set up: recorder on (v1.4 Start-Server.ini; confirmed in match 1's dgsim.log: 5 Hz, units on, hit limit 200000). Match 1 closed before it started = nothing recorded.
+- The watcher runs outside the chat (hidden) and writes results/live_feed/live.log + match_<n>.json (git-ignored). If it is gone: `node tools/live_feed/probe.mjs --latest` still reports on the newest match, only without the delays.
+- NEXT: when Muzzy says "done": read match_<n>.json, tell him the measured delays and which data is worth using, put them in FEED.md. Then stop; no coach.
+- He should copy B:\\Dawngate\\logs\\hosts (4 Petrus matches) on the PC before about 2027-01-20.
+- The PC works on dev/matchup-builds (below is its story): do not touch that branch from here.
+
 ## ▶ RESUME HERE (2026-12-24): guide update LIVE (6 shapers). Next: Matchup builds (ROADMAP Next #2).
 - DELIVERED (2026-12-24 ~14:30, Muzzy: "yes. /deliver"): dev/sim2-c merged to main (32197c7), pushed; Pages deploys site/. Live: https://thebluemuzzy.github.io/dawngate-research/ . NEXT: /sprint or /develop for Matchup builds (ROADMAP Next #2) on a new dev/ branch.
 - (was) - GUIDE BUILT, WAITING ON MUZZY'S LOOK (2026-12-24 ~14:30): a636846..3d18a18 on dev/sim2-c (not live). 6 shapers on the guide; sim's picks per the ~08:50 line; 'What the sim can't see' box per build; Burst kill 3.35/2.83 s (ground-truth judge, tools/guide_numbers.py). Checks: 448 pass (helper 14:11), smoke 6/6 (I re-ran it), 28 shots .scratch/dawngate-guide/. Reviewed through: 3d18a18 (I read the site diff; helper re-ran alt sells). Calls to show Muzzy: Desecrator Warden / Viridian Ravager pages untested (note on page); their routes end with a back, no gank; step-g first back = biggest part of the 1st legendary; Freia first back Hunger+Consumption (Clarity left with Zeal); Basko both alt rows sell Conquest; Burst alt rows both sell Conquest; Salous fish start (+0.05) kept aside. Smoke crashed once with a bare Node error (passed on re-run). NEXT: Muzzy's OK -> /deliver dawngate.
