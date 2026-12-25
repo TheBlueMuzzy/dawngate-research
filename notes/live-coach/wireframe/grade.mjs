@@ -47,7 +47,9 @@ const faceOf = (n) => { const k = n.toLowerCase().replace(/[^a-z]+/g, "-"); retu
 function grade(dir) {
   const recs = fs.readFileSync(path.join(dir, fs.readdirSync(dir).find((n) => /^matchrec_/.test(n))), "utf8").split(/\r?\n/).filter(Boolean).map(parseRecord).filter(Boolean);
   const seats = recs.filter((r) => r.type === "P"), me = seats.find((s) => !s.bot), side = me.team === 1 ? 1 : -1;
-  const shaper = nameOf(ids.shapers[me.noun]), sk = shaper.toLowerCase(), plan = planFor(sk), G = guide.shapers[sk];
+  const shaper = nameOf(ids.shapers[me.noun]), sk = shaper.toLowerCase(), plan = planFor(sk), G = guide.shapers[sk], start = guide.builds.shapers[sk]?.picked_start;
+  if (!start) throw new Error(`${shaper} has no tested starting item yet: run tools/starting_items.py, then add picked_start to data/suggested_builds.json`);
+  let bought = 0, potions = 0; // items and potions bought so far
   const foes = seats.filter((s) => s.team !== me.team).map((s) => ({ seat: s.seat, team: s.team, name: nameOf(ids.shapers[s.noun]), kills: 0 }));
   const bag = new Bag(), taken = [0, 0, 0], wells = {}, bind = {}, camps = {}, ranks = [], c = { k: 0, d: 0, a: 0, cs: 0 };
   let para = { state: "U", since: 0 }, now = null, order = null, cand = null, candSince = 0, wellLocks = {}, next5 = 0, lastSec = -1, wellOpen = null, buffUp = null, partSince = null, sc = {}, orderAt = 0, standing = false, lastColour = null, clearDone = null, campsBack = null, workers = 0, firstBinding = null, theirFirst = false;
@@ -110,6 +112,7 @@ function grade(dir) {
   // First what's new (his picks, 2026-12-25). Then there is always something to do (his words): whichever of
   // Farm, Objectives and KDA grades lowest right now, if it can be done.
   const step = (t, a) => {
+    if (t < 90 && (!bought || potions < start.potions)) return ["buy", `Buy ${start.item} + ${start.potions} potions`, "Your starting items", "item:" + start.item];
     if (para.state === "A" && t - para.since < RULES.eventSeconds) return ["go", "Take Parasite", "It just came up", "camp:parasite"];
     if (wellOpen !== null && t - wellOpen < RULES.eventSeconds) return ["go", "Take a spirit well", "Just unlocked", "camp:well"];
     if (clearDone !== null && t - clearDone < RULES.standSeconds) {
@@ -169,7 +172,8 @@ function grade(dir) {
     } else if (r.type === "E" && r.kind === "item" && r.seat === me.seat && r.result === "done") {
       const n = nameOf(ids.items[r.item]);
       if (SPELL_NAMES.includes(n) && r.action === "purchase") spells.push([Math.round(t), n]);
-      if (isItem(n)) { if (r.action === "purchase") bag.buy(n); else if (r.action === "sell") bag.drop(n); }
+      if (n === "Vitality Potion" && r.action === "purchase") potions++;
+      if (isItem(n)) { if (r.action === "purchase") { bag.buy(n); bought++; } else if (r.action === "sell") bag.drop(n); }
     } else if (r.type === "K") {
       const was = camps[r.camp]?.state, mine = (r.x + r.y) * side < 20, up = () => ours().filter((k) => !isBuff(k) && colourOf(k) === colourOf(r) && k.state === "A").length;
       const before = mine ? up() : 0;

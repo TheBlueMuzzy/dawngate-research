@@ -22,7 +22,7 @@ const D = data as unknown as {
   camps: { id: string; x: number; y: number; name: string }[]
   shapers: Record<ShaperId, ShaperData>
   items: Record<string, Item>
-  builds: { start: { items: string[] }; shapers: Record<ShaperId, { core: string[]; offensive: string[]; defensive: string[] }> }
+  builds: { shapers: Record<ShaperId, { picked_start: { item: string; potions: number }; core: string[]; offensive: string[]; defensive: string[] }> }
   passive_text?: Record<string, string>
   builds_sim: Partial<Record<ShaperId, SimBuild & { tabs?: (SimBuild & { id: string; name: string; note: string })[] }>>
 }
@@ -342,7 +342,7 @@ function Items({ sh }: { sh: ShaperId }) {
   const tabs = s0?.tabs
   const tab = tabs ? (tabs.find(t => t.id === tabId) ?? tabs[0]) : undefined
   const s = tab ?? s0
-  const start: [string, number?][] = [...D.builds.start.items.map(n => [n] as [string]), ['Vitality Potion', 3]]
+  const start: [string, number?][] = [[b.picked_start.item], ['Vitality Potion', b.picked_start.potions]]
   const one = (l: string[]) => l.map(n => [n] as [string])
   const rows: [string, [string, number?][]][] = pick === 'sim' && s
     ? [['Start', start], ['First back', one(s.first_back)], ['Core', one(s.core)], ['Full build', one(s.full.filter(n => !s.core.includes(n)))]]   // only what's added after the core (Muzzy 2026-12-21)

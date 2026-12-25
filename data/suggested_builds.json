@@ -11,12 +11,13 @@
   ],
   "start": {"items": ["Resilience"], "consumables": ["Vitality Potion", "Vitality Potion", "Vitality Potion"]},
   "shapers": {
-    "basko": {"core": ["Glory", "Rebirth", "Subjugation"], "offensive": ["Adamance", "Betrayal"], "defensive": ["Faith", "Defiance"]},
-    "petrus": {"core": ["Adamance", "Stability", "Subjugation"], "offensive": ["Preservation", "Judgement"], "defensive": ["Passion", "Faith"]},
-    "salous": {"core": ["Vengeance", "Passion", "Betrayal"], "offensive": ["Ambition", "Adamance"], "defensive": ["Preservation", "Retribution"]},
-    "freia": {"core": ["Adamance", "Ambition", "Ruin"], "offensive": ["Betrayal", "Finesse"], "defensive": ["Rebirth", "Defiance"]},
-    "desecrator": {"core": ["Equilibrium", "Oppression", "Decay"], "offensive": ["Chaos", "Adamance"], "defensive": ["Subjugation", "Rebirth"], "wiki_start": ["Life", "Vitality Potion"]},
-    "viridian": {"core": ["Conquest", "Passion", "Divinity"], "offensive": ["Rage", "Adamance"], "defensive": ["Subjugation", "Defiance"], "wiki_start": ["Power", "Vitality Potion"]}
+    "basko": {"picked_start": {"item": "Resilience", "potions": 3}, "core": ["Glory", "Rebirth", "Subjugation"], "offensive": ["Adamance", "Betrayal"], "defensive": ["Faith", "Defiance"]},
+    "petrus": {"picked_start": {"item": "Resilience", "potions": 3}, "core": ["Adamance", "Stability", "Subjugation"], "offensive": ["Preservation", "Judgement"], "defensive": ["Passion", "Faith"]},
+    "salous": {"picked_start": {"item": "Resilience", "potions": 3}, "core": ["Vengeance", "Passion", "Betrayal"], "offensive": ["Ambition", "Adamance"], "defensive": ["Preservation", "Retribution"]},
+    "freia": {"picked_start": {"item": "Resilience", "potions": 3}, "core": ["Adamance", "Ambition", "Ruin"], "offensive": ["Betrayal", "Finesse"], "defensive": ["Rebirth", "Defiance"]},
+    "desecrator": {"picked_start": {"item": "Resilience", "potions": 3}, "core": ["Equilibrium", "Oppression", "Decay"], "offensive": ["Chaos", "Adamance"], "defensive": ["Subjugation", "Rebirth"], "wiki_start": ["Life", "Vitality Potion"]},
+    "viridian": {"picked_start": {"item": "Power", "potions": 3}, "core": ["Conquest", "Passion", "Divinity"], "offensive": ["Rage", "Adamance"], "defensive": ["Subjugation", "Defiance"], "wiki_start": ["Power", "Vitality Potion"]}
   },
+  "note_picked_start": "Muzzy, 2026-12-25: what the guide and the coach tell him to buy first. Resilience + 3 potions for everyone, Power + 3 for Viridian, from tools/starting_items.py (results/starting_items.txt). Every new shaper gets this test before it gets a picked_start (tools/tests/test_starting_items.py checks). The sim itself still starts everyone on the shared start above.",
   "note_sim2c": "Sim 2.0 (c), 2026-12-22: desecrator + viridian rows added from their wiki pages. 'wiki_start' = that shaper's own suggested start on the wiki; the sim still uses the shared start above for everyone."
 }

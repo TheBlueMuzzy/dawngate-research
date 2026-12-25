@@ -6,7 +6,7 @@ Health below 0 = he would have died (the sim lets the clear run on).
 
     python tools/starting_items.py <tools folder> <raw json out>  > results/starting_items.txt
 """
-import sys,time,json,types
+import os,sys,time,json,types
 from unittest.mock import MagicMock
 import importlib.util
 # Drawing / solver libraries this test never calls: stand-ins only where they are not installed.
@@ -19,6 +19,8 @@ from knobs import KNOBS
 from concurrent.futures import ProcessPoolExecutor
 V="Vitality Potion"
 ST={"Resilience+3":("Resilience",3),"Life+3":("Life",3),"Power+3":("Power",3),"Hunger+1":("Hunger",1),"Time+2":("Time",2),"nothing+3":(None,3)}
+# every shaper with a build: a new one joins this test by itself
+SHAPERS=list(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","data","suggested_builds.json"),encoding="utf-8"))["shapers"])
 BASEW=list(salous.W_HASTE)
 def one(j):
     sh,st,tac,dt,order,wh,kn=j
@@ -40,7 +42,7 @@ def one(j):
     finally: KNOBS.update(old)
 if __name__=="__main__":
     t=time.time(); D=(.05,.025,.0125); T=("all_in","one_by_one"); J=[]
-    for sh in("basko","petrus","salous","freia","desecrator","viridian"):
+    for sh in SHAPERS:
         J+=[(sh,s,tac,d,None,1,{}) for s in ST for tac in T for d in D]
     for o in("WQEWW","WEWQW","QWEWW","WQWEQ","QWEQQ"): J+=[("salous",s,tac,d,o,1,{}) for s in ST for tac in T for d in D]
     J+=[("salous",s,tac,d,None,0,{}) for s in ST for tac in T for d in D]

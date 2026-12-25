@@ -31,8 +31,9 @@ Coach foundation: a sim that plays the early game like a real match.
 3. Back-timing table — when a back pays (Vim carried, minute, Health) → the coach's "back now?"
 4. Milestone table — when Parasite / spirit wells pay, solo or with a laner → the coach's "go now?"
 5. Playstyle builds — only for playstyles Muzzy names (e.g. on-hit Salous)
-6. Starting items: SIMMED 2026-12-25 on the laptop (tools/starting_items.py → results/starting_items.txt); left: Muzzy's pick, then show it in the coach
-   - Resilience + 3 potions is the safe start for Basko, Petrus, Salous, Freia, Desecrator. Hunger + 1 is the close second (Freia: about even). Viridian ends near full Health with any start.
+6. ✅ (2026-12-25) Starting items: Muzzy picked Resilience + 3 potions for everyone, Power + 3 for Viridian (tools/starting_items.py → results/starting_items.txt; data: picked_start). In the Live Coach mock-up; on the guide site at the next /deliver.
+   - **Every new shaper gets this test before its start is shown** (Muzzy). tools/tests/test_starting_items.py fails and the coach refuses the shaper without it.
+   - Hunger + 1 is the close second for some, not picked: "I don't mind hunger if it's actually a healthy clear, but it doesn't really look like it". Viridian ends near full Health with any start.
    - Time + 2 on Salous (Muzzy's idea: Time brings W back sooner, W gives Haste): the fastest clear (266 s vs 280 s) but he dies in it. W's Haste doesn't compound with Time: Time saves 11.4 s of fighting with W's Haste on, 12.4 s with it off.
    - Life + 3 for Desecrator (the wiki's start) loses to Resilience: same clear time, 335 vs 610 Health left.
    - Not checked against a real clear on Salous, Desecrator or Viridian.
