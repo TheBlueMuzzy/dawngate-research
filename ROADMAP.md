@@ -38,9 +38,10 @@ Coach foundation: a sim that plays the early game like a real match.
    - Life + 3 for Desecrator (the wiki's start) loses to Resilience: same clear time, 335 vs 610 Health left.
    - Not checked against a real clear on Salous, Desecrator or Viridian.
 
-## 🚀 Later — the Live Coach (separate project step)
+## 🚀 Live Coach — version 1 defined 2026-12-25 (notes/live-coach/DESIGN.md, "Version 1"), next: build it on `dev/live-feed`
 - First hurdle: getting live data out of the game (self-hosted match logs: dgsim.log + matchrec_*.txt; finished main-server matches are public, see notes/live-coach/FEED.md)
-- Then: read the match state → look up the tables → suggest. Design it in /ideate → /define when we get there.
+- ✅ live data proven, screen approved, version 1 scope set
+- Next: build version 1 (the approved screen, live on This PC matches)
 
 ## Ideas
 - 2026-12-23 — Live Coach features (Muzzy): expected Vim now vs actual → ping to farm more / money pigs / spirit well caps; expected farm now vs actual; Parasite evolution timers; buff camp spawn pings; spirit well unlock + cap pings; next item to buy, updating live; "whatever is possibly useful and helpful for the player based on all the data". Data we already have for it: expected Vim curves per jungler + opening (first-clear tree, step f), camp/Parasite timings (notes/sim2/map_vim.md), next buy + swaps (coach_lookup, step g). Missing: spirit well timings as a table, a 'behind by X → do Y' table, live match data.

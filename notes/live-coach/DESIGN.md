@@ -1,6 +1,6 @@
 # Live Coach: the design so far
 
-Started 2026-12-25. Wireframe stage: nothing here is built into a live app. Earlier feature ideas: ROADMAP.md (Ideas) and, on `dev/matchup-builds`, the S+ to F build grade.
+Started 2026-12-25. Screen approved, version 1 defined; the live app isn't built yet. Earlier feature ideas: ROADMAP.md (Ideas) and, on `dev/matchup-builds`, the S+ to F build grade.
 
 ## Decided (Muzzy, 2026-12-25, his words)
 - **Ping:** "an audible ping that says "look at me" when a state changes would be good."
@@ -43,7 +43,38 @@ Started 2026-12-25. Wireframe stage: nothing here is built into a live app. Earl
 - **His ideas, both proven:** tell who took Parasite from the Vim it gives; tell when an assist happened from the Vim it pays.
 - No games against people on the main server yet, so don't look his account up; asked and closed.
 
-## Mock-up 6 (2026-12-25): BUILT, waiting for his look
+## Version 1: DEFINED 2026-12-25
+Muzzy: "you can just move forward ... we're not changing anything". So this is the short define: no pillars or pitch, the approved screen (mock-up 6) already settles them. The scope calls below are Claude's.
+
+**How it should feel** (his picks)
+- Main: "I always know what's next" and "I'm beating my own average". A little of "I'm getting better, and I can see where".
+- "This is a coach. you're not bossy, you're informative."
+- It works when: he uses its messages without the pings annoying him, and he looks at This Game against Your Average on his own.
+
+**In one line:** the approved screen, running by itself on the second monitor during a real This PC match.
+
+| Must | Why |
+|---|---|
+| Mock-up 6's screen fed by the running match, up to 5 s late | the point of it |
+| One double-click starts it; it waits for a match, follows it, then waits for the next | no commands to type |
+| The ping, with its on/off button | he looks over when something is new |
+| Report card when the match ends | his "end of match report card" |
+| Every finished match goes into Your Average | "I beat my average" needs his own real matches |
+| Only what his team can see | his rule; the mock-up still reads some things raw (well, Parasite, binding and camp states): check each one |
+| The 6 shapers with a guide; any other gets a plain "no guide for X yet" | build, camps and start come from the guide |
+
+- **Should:** grades only (no build or camps) for the other shapers · a list of past report cards.
+- **Could:** voice instead of a ping · hits and Health from the instant log.
+- **Won't, for now:** main-server matches (its terms; needs Aisoga's yes) · orders like "go in / back off" · vision grade · phone page.
+- **Vim grade:** stays in; decide after real matches ("maybe we try it for now, but it might go").
+
+**Risks, and the cheapest test**
+- Bots flatter Community Average (real players): the two recordings average 87 and 77 overall, and end at 98 and 91. So Your Average is the bar to watch against bots; his average is made of bot matches too.
+- Pings: 25 and 36 news messages in the two recordings (some are silent repeats). Test: one real match, then ask which ones annoyed him.
+- Live must equal the mock-up: feed a recording in piece by piece, and the grades and messages must match mock-up 6, apart from what the fair view hides.
+- Runs on the laptop first. The PC last had launcher v1.2, which doesn't record: it needs v1.4 and the two Start-Server.ini lines (FEED.md).
+
+## Mock-up 6 (2026-12-25): BUILT, approved
 ### 1. Grades: on the expected value = A
 - His words: "i see F when i start the game, for VIM, but technically i'm A (equal to the expected value at that moment). when i get behind, my rank drops, when i go above, my rank increases. that kind of functionality is what I want all of the categories to do really. if we're ahead on spiritwell workers, my grade goes up, if we're behind on when the first binding is taken, then my rank goes down. you should be able to grasp that and extrapolate functionality across the rest."
 - **Built (score.mjs, 5 tests):** expected = the middle half of real junglers at that second, averaged; 0:00 = 500 Vim and nothing else. On it = 75 points (A). One normal-sized lead = +20, one deficit = -32; "normal-sized" is how much real junglers differ then, with a floor so one kill or camp early on doesn't swing it. No blank grades.

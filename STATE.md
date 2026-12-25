@@ -18,7 +18,8 @@
 - DECIDED 2026-12-25 (Muzzy): start = Resilience + 3 potions for everyone, Power + 3 for Viridian; "every time we add a new shaper, we test this" (tools/starting_items.py). In the mock-up (first message) and in the guide site code; the live site gets it at the next /deliver. Python on the laptop = a portable copy in a temp folder, not installed.
 - MEASURED 2026-12-25 (Muzzy asked): at buff camps, buff monster first beats small ones first when fighting the whole camp (3-12 s faster for 5 of 6, same or more Health; Salous 6 s faster but 60 Health lower; Viridian 4 s slower but dips far less). `tools/buff_camp_order.py <tools folder>` -> results/buff_camp_order.txt. Sim only.
 - APPROVED 2026-12-25 (Muzzy on mock-up 6: "it's feeling right now. continue"). His one change, done: the big box shows the starting items until 1:00, then the buff to start at, so the build section never shows them.
-- NEXT: /define the first real Live Coach (what's in version 1). No live app is built before that's agreed.
+- DEFINED 2026-12-25: version 1 = mock-up 6's screen running live on This PC matches (DESIGN.md, "Version 1"). Muzzy: "just move forward", so no GDD, and /design is skipped (the screen is approved).
+- NEXT: /develop version 1. First: one engine shared by playback and live (from wireframe/grade.mjs), proven by feeding recording 2 in piece by piece; then the live page + double-click start, Your Average from his own matches, report card.
 - PC status unknown (he lost remote access 2026-12-25): its last push was 5667521, 2026-12-24 21:31.
 - He should copy B:\\Dawngate\\logs\\hosts (4 Petrus matches) on the PC before about 2027-01-20.
 - The PC works on dev/matchup-builds (below is its story): do not touch that branch from here.
