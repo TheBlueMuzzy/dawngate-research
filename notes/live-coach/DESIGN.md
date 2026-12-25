@@ -43,21 +43,21 @@ Started 2026-12-25. Wireframe stage: nothing here is built into a live app. Earl
 - **His ideas, both proven:** tell who took Parasite from the Vim it gives; tell when an assist happened from the Vim it pays.
 - No games against people on the main server yet, so don't look his account up; asked and closed.
 
-## TO BUILD NEXT = mock-up 6 (his notes on mock-up 5, 2026-12-25). Nothing below is built yet.
-### 1. Grades: on the expected value = A (do this first)
+## Mock-up 6 (2026-12-25): BUILT, waiting for his look
+### 1. Grades: on the expected value = A
 - His words: "i see F when i start the game, for VIM, but technically i'm A (equal to the expected value at that moment). when i get behind, my rank drops, when i go above, my rank increases. that kind of functionality is what I want all of the categories to do really. if we're ahead on spiritwell workers, my grade goes up, if we're behind on when the first binding is taken, then my rank goes down. you should be able to grasp that and extrapolate functionality across the rest."
-- He stopped watching the mock-ups until this works in ALL five categories.
-- **Why it's wrong now:** `place()` in grade.mjs grades his rank among 79 junglers (middle = B), and before 1:00 it compares him with everyone's 1:00 numbers, so 500 Vim at 0:00 = last = F.
-- **My proposal, not checked with him:** expected = Community Average at that second (a real 0:00 row: 500 Vim, 0 of the rest). On it = A; the further ahead, the closer to S+; the further behind, the closer to F; no jumps. How far a letter reaches comes from how much real junglers differ at that minute, with a floor so one kill or one camp early on doesn't swing it.
-- **Every category, from 0:00, no blank grades:** Items, Vim, KDA, Farm = his number against the expected one. Objectives = several small leads added up: bindings, wells and Parasites against the usual count by now, being early or late on the first binding, and spirit well workers (still to find: whether the recording and the public pages show workers over time; pages do have killsWorkers and goldFromWellPassive totals).
-- The report card and "weakest grade" in the big box follow the same grades. Test: 0:00 = A everywhere; exactly on the average all match = A all match; ahead goes up, behind goes down.
+- **Built (score.mjs, 5 tests):** expected = the middle half of real junglers at that second, averaged; 0:00 = 500 Vim and nothing else. On it = 75 points (A). One normal-sized lead = +20, one deficit = -32; "normal-sized" is how much real junglers differ then, with a floor so one kill or camp early on doesn't swing it. No blank grades.
+- **Objectives = three leads added:** taken (bindings + wells + Parasites) against the usual count by now (x0.6) · our workers against a usual team's (x0.5) · our first binding against the usual 13:48 (x0.5), also behind while they have one and we don't. Its bar shows that total lead, middle = usual.
+- **Usual workers = 30** (8 more a minute until then), worked out from real teams' well Vim at 1.5 a minute per worker. Enemy workers are not used: they can be in the fog.
+- My numbers, not his: 75 / 20 / 32, the floors, and the x0.6 / x0.5 weights.
 
 ### 2. Which camp to clear, instead of "Farm more"
 - His words: "until the first camps spawn. it says 'farm more'. it should say which camp to go for - which is specific to each shaper. after the buff clear, it should say either 'clear all blue/green/red camps' or clear Blue/Green/Red camp. basically, you've created the guide for which camp to clear already for some shapers. so just tell me which ones at the approximate right time since you know when they clear. then you'll have approximate timers for them to let me know when they come back up."
-- **Data:** `route` per shaper in site/src/data/guide.json (6 shapers, bottom-left side only: mirror it for the other side; end = gank or back). Salous starts at the Blue buff, the other five at the Green buff. fungus = Blue, fish = Green, ugger = Red (his word; the guide says orange), boar = Money Pigs.
+- **Data:** `route` per shaper in site/src/data/guide.json (6 shapers, bottom-left side only: mirror it for the other side; end = gank or back). Salous starts at the Blue buff, the other five at the Green buff. fungus = Blue, fish = Green, ugger = Orange, boar = Money Pigs.
 - **Timers are exact:** the recording has each camp's death and return time (small camps 3:00, buffs and pigs 5:00; both recordings agree).
-- **Plan shown to him:** before 1:30 "Start at Blue buff" with a countdown · then "Clear Blue camps" (3 left), or "Clear Blue camp" where the route splits a colour · next colour · route done: Gank top/bottom, or go back and shop · later "Blue camps are back" · countdowns per colour in "Start thinking about". Go by what is really dead or alive, not a fixed clock.
-- **Ask him (asked once, unanswered):** (a) call Ugger camps Red (my pick) or Orange? (b) when he leaves the guide's order (he did in both recordings), stay with the guide's route (my pick) or suggest the nearest colour still up?
+- **His answers:** Ugger = Orange ("i mistakenly called it red"). "i don't want it to say wrong way ... players can choose to not follow your advice because of many reasons. let them do that, but suggest the 'right' thing. stick to the guides route, but also, it's okay if they deviate - this is a game of reactions".
+- **Built:** "Start at Blue buff" + countdown · "Clear Blue camps" (3 left), "Clear Blue camp" where the route splits a colour · if he goes another way it finishes the colour he is on, then returns to the route, and never mentions it · route done: gank or shop · after 8:00 the fullest, nearest colour · "Blue camps are back" (two small ones up) · countdowns per colour. Buffs are named by colour too.
+- Not seen in a recording: the gank / shop line at the end of the route (he never finished it inside 8:00), and the mirrored side (both matches were bottom-left).
 
 ## Mock-up 5 (2026-12-25). My calls, not his:
 - **When nothing is new** the box takes the lowest grade of Farm / Objectives / KDA that can be acted on: Farm more · Take Parasite, a well or a binding · Gank top/bottom. It holds at least 20 s and makes no sound; only news pings.
@@ -84,7 +84,7 @@ Started 2026-12-25. Wireframe stage: nothing here is built into a live app. Earl
 | Farm | creatures + minions killed |
 | Objectives | bindings + spirit wells + Parasites our team took (1 each) |
 
-- **Letters (being replaced, see TO BUILD NEXT 1):** S+ 95, S 85, A 65, B 40, C 20, D 8, F. Every grade is his place among real junglers at that minute (Objectives: our team's place among their teams).
+- **Letters:** S+ 95, S 85, A 65, B 40, C 20, D 8, F.
 - **Report card:** letters = average over the match; bars = the final numbers; best stretch; what to work on; final build.
 
 ## The yardstick: humans.json

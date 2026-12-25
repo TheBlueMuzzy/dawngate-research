@@ -28,13 +28,25 @@ for (const id of picked) {
   if (!m.timeline) continue;
   for (const s of m.seats) if (s.roleName === "Hunter" && !s.left) { const l = lineOf(m, s); if (l) lines.push(l); }
 }
+// A usual team's spirit well workers (a well pays 1.5 Vim a minute per worker) and first binding
+const teams = [];
+for (const id of picked) {
+  const m = await page(id);
+  for (const k of [1, 2]) {
+    const S = m.seats.filter((s) => s.team === k), min = m.durationSec / 60, b = m.timeline?.events.find((e) => e.kind === "structure" && e.b === 9 && e.a === k);
+    const mean = S.map((s) => s.stats.goldFromWellPassive ?? 0).sort((x, y) => x - y)[2] / 1.5 / min;
+    let w = mean; for (let i = 0; i < 20; i++) w = mean + (w * w) / 16 / min; // they start at 0 and gain 8 a minute
+    teams.push([w, b ? b.ms / 1000 : 1e9]);
+  }
+}
+const middle = (k) => teams.map((x) => x[k]).sort((a, b) => a - b)[Math.floor(teams.length / 2)];
 const quant = (a) => { a.sort((x, y) => x - y); return Array.from({ length: 21 }, (_, i) => { const p = (i / 20) * (a.length - 1), l = Math.floor(p); return +(a[l] + (a[Math.min(l + 1, a.length - 1)] - a[l]) * (p - l)).toFixed(2); }); };
-const table = { junglers: lines.length, matches: picked.length, minutes: [] };
+const table = { junglers: lines.length, matches: picked.length, wells: { workers: +middle(0).toFixed(1), firstBinding: Math.round(middle(1)) }, minutes: [] };
 for (let i = 0; ; i++) { // minute i + 1, while at least 20 junglers are still playing
   const now = lines.filter((l) => l[i]);
   if (now.length < 20) break;
   table.minutes.push({ n: now.length, ...Object.fromEntries(GRADES.map((g, k) => [g, quant(now.map((l) => l[i][k]))])) });
 }
 fs.writeFileSync(path.join(import.meta.dirname, "humans.json"), JSON.stringify(table));
-console.log("junglers", table.junglers, "matches", picked.length, "minutes", table.minutes.length);
+console.log("junglers", table.junglers, "matches", picked.length, "minutes", table.minutes.length, table.wells);
 for (const k of [5, 10, 15, 20, 25, 30]) { const x = table.minutes[k - 1]; if (x) console.log(`${k}:00 n ${x.n}`, GRADES.map((g) => `${g} ${[0, 5, 10, 15, 20].map((q) => x[g][q]).join("/")}`).join(" | ")); }

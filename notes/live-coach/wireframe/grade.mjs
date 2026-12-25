@@ -1,16 +1,16 @@
 // Plays a recorded "This PC" match back and works out, every 5 seconds, what the Live Coach would show.
 //   node notes/live-coach/wireframe/grade.mjs <match folder> [...]   -> matches.json + index.html (from page.html)
-// Everything Muzzy may want to change is in RULES. Grades: 0-100, 50 = a typical real jungler. Never bots (Muzzy, 2026-12-25).
+// Everything Muzzy may want to change is in RULES here and at the top of score.mjs (the grades).
 import fs from "node:fs";
 import path from "node:path";
 import { parseRecord, visibleTo } from "../../../tools/live_feed/feed.mjs";
 import { Bag, GRADES, at, guide, isFinal, isItem, itemCount, items, json, kdaScore, lineOf, planFor } from "./build.mjs";
+import { BANDS, expected, lead, objectiveLead, people, quant, score, usualFirst, usualWorkers } from "./score.mjs";
 
 const RULES = {
-  bands: [["S+", 95], ["S", 85], ["A", 65], ["B", 40], ["C", 20], ["D", 8], ["F", 0]],
   weights: { items: 20, vim: 20, kda: 20, farm: 20, objectives: 20 },
-  firstGrade: { items: 275, vim: 0, kda: 0, farm: 120, objectives: 0 }, // too early to say anything before this second
   eventSeconds: 45, buffSeconds: 20, // how long "Take Parasite" / "Take a spirit well" stay as news; "X buff up" and "Buy <part>"
+  firstClearEnds: 480, // after this the first-clear route is over, finished or not
   gankHealth: 0.6, killHealth: 0.35, killNear: 120, laneWidth: 25, // gank an enemy the team sees in a lane: hurt or on our half; news when nearly dead and close
   standSeconds: 20, // when nothing new happens the box holds each suggestion at least this long
   sellGain: 300, // "Sell X for Y" only when Y is worth at least this much Vim more to him
@@ -23,24 +23,12 @@ const SPELL_NAMES = ["Bastion", "Blink", "Blitz", "Deflect", "Dispel", "Drain", 
 const RANKS = ["Q", "W", "E", "R"], here = (n) => path.join(import.meta.dirname, n);
 const ids = json("data/game_ids.json"), nameOf = (v) => v?.name ?? v;
 const threat = json("results/coach_threat.json").profiles;
-const people = json("notes/live-coach/wireframe/humans.json"), humans = people.minutes;
-const minute = (t) => { const m = Math.min(humans.length, Math.max(1, t / 60)), i = Math.floor(m) - 1; return [i, m - 1 - i]; };
-const mix = (get, t) => { const [i, f] = minute(t), a = get(humans[i]), b = get(humans[i + 1] ?? humans[i]); return a + ((b ?? a) - a) * f; };
-const typical = (what, t) => mix((m) => m[what][10], t);
-const ends = (what, t, usual) => [mix((m) => m[what][0], t), Math.max(mix((m) => m[what][20], t), (usual ?? 0) * 1.08)].map((v) => +v.toFixed(1));
-// Your place, 0-100, among human junglers at second t (ties share the middle).
-const place = (what, value, t) => {
-  const q = Array.from({ length: 21 }, (_, k) => mix((m) => m[what][k], t));
-  const under = q.findIndex((v) => v >= value), over = q.findLastIndex((v) => v <= value);
-  if (under < 0) return 100;
-  if (over >= under) return ((under + over) / 2) * 5;
-  return under === 0 ? 0 : (under - 1 + (value - q[under - 1]) / (q[under] - q[under - 1])) * 5;
-};
+const ends = (what, t, usual) => { const e = expected(what, t), room = { items: 0.5, vim: 200, kda: 3, farm: 10, objectives: 2 }[what]; return [Math.max(what === "kda" ? -99 : 0, Math.min(quant(what, 0, t), e - room)), Math.max(quant(what, 20, t), e + room, (usual ?? 0) * 1.08)].map((v) => +v.toFixed(1)); };
 // Muzzy's usual: his own finished server matches, by minute (three practice matches, so against bots).
 function usual(files) {
   const lines = files.filter((f) => fs.existsSync(f)).map((f) => JSON.parse(fs.readFileSync(f, "utf8")).match).map((m) => lineOf(m, m.seats.find((x) => x.roleName === "Hunter" && !x.bot)));
   return (t) => GRADES.map((_, k) => {
-    const v = lines.map((l) => at([[0, 0], ...l.map((r, i) => [(i + 1) * 60, r[k]])], t));
+    const v = lines.map((l) => at([[0, k === 1 ? 500 : 0], ...l.map((r, i) => [(i + 1) * 60, r[k]])], t));
     return v.length ? v.reduce((a, b) => a + b) / v.length : null;
   });
 }
@@ -49,7 +37,10 @@ const his = usual([1098, 1096, 1081].map((n) => path.join(API, `games_${n}.json`
 
 const CAMP = { Fungus: "fungus", Ugger: "ugger", Fish: "fish", Pig: "pig", Boar: "pig" };
 const campOf = (k) => { const f = Object.keys(CAMP).find((x) => k.name.includes(x)); return (k.name.includes("Buff") ? "buff-" : "") + (CAMP[f] ?? "fungus"); };
-const CAMP_SAY = { fungus: "Fungus camp", ugger: "Ugger camp", fish: "Fish camp", pig: "Money pigs", "buff-fungus": "Haste buff", "buff-ugger": "Armor buff", "buff-fish": "Power buff" };
+const COLOUR = { fungus: "Blue", fish: "Green", ugger: "Orange", pig: "Money Pigs" }; // his names for them
+const colourOf = (k) => campOf(k).replace("buff-", ""), isBuff = (k) => k.name.includes("Buff");
+const campSay = (k) => (colourOf(k) === "pig" ? "Money Pigs" : COLOUR[colourOf(k)] + (isBuff(k) ? " buff" : " camp"));
+const campsSay = (c) => (c === "pig" ? "Money Pigs" : COLOUR[c] + " camps");
 
 const faceOf = (n) => { const k = n.toLowerCase().replace(/[^a-z]+/g, "-"); return fs.existsSync(path.join(import.meta.dirname, "../../../site/public/img/portraits", k + ".png")) ? "face:" + k : "camp:tower"; };
 
@@ -59,8 +50,8 @@ function grade(dir) {
   const shaper = nameOf(ids.shapers[me.noun]), sk = shaper.toLowerCase(), plan = planFor(sk), G = guide.shapers[sk];
   const foes = seats.filter((s) => s.team !== me.team).map((s) => ({ seat: s.seat, team: s.team, name: nameOf(ids.shapers[s.noun]), kills: 0 }));
   const bag = new Bag(), taken = [0, 0, 0], wells = {}, bind = {}, camps = {}, ranks = [], c = { k: 0, d: 0, a: 0, cs: 0 };
-  let para = { state: "U", since: 0 }, now = null, order = null, cand = null, candSince = 0, wellLocks = {}, next5 = 0, lastSec = -1, wellOpen = null, buffUp = null, partSince = null, sc = {}, orderAt = 0, standing = false;
-  const lanes = {}, seen = {};
+  let para = { state: "U", since: 0 }, now = null, order = null, cand = null, candSince = 0, wellLocks = {}, next5 = 0, lastSec = -1, wellOpen = null, buffUp = null, partSince = null, sc = {}, orderAt = 0, standing = false, lastColour = null, clearDone = null, campsBack = null, workers = 0, firstBinding = null, theirFirst = false;
+  const lanes = {}, seen = {}, cleared = new Set();
   const rows = [], orders = [], spells = [], soon = [], aims = [], recent = [];
 
   // The six items to aim for: what he already finished stays, then the core, then the flexible ones for this enemy team.
@@ -89,8 +80,28 @@ function grade(dir) {
     if (!out || !want || worth(want) - worth(out) < RULES.sellGain) return null;
     return now.vim + Math.floor(items.get(out).cost_total / 2) >= items.get(want).cost_total ? [out, want] : null; // a sale gives half back
   };
-  // The nearest camp on our side that is up
-  const near = () => Object.values(camps).filter((k) => k.state === "A" && (k.x + k.y) * side < 20).sort((a, b) => Math.hypot(a.x - now.x, a.y - now.y) - Math.hypot(b.x - now.x, b.y - now.y))[0];
+  const ours = () => Object.values(camps).filter((k) => (k.x + k.y) * side < 20);
+  // The guide's first clear for this shaper, as the recording's camps. The guide is drawn for the bottom-left side; the other side is its mirror.
+  let routeCamps = null;
+  const route = () => (routeCamps ??= G.route.map((id) => { const c = guide.camps.find((x) => x.id === id), x = (c.x - 360) * 0.7315 * side, y = (360 - c.y) * 0.7315 * side; return Object.values(camps).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0].camp; }));
+  // Which camps to clear. It suggests the guide's order and goes along when he plays another one: the colour he is on first, then the route.
+  const campAdvice = (t) => {
+    if (t < 90) return ["farm", `Start at ${campSay(camps[route()[0]])}`, "Camps open in {90}", "camp:" + campOf(camps[route()[0]]), 2];
+    const left = clearDone === null && t < RULES.firstClearEnds ? route().filter((c) => !cleared.has(c)).map((c) => camps[c]).filter((k) => k.state === "A") : [];
+    if (left.length) {
+      const first = left.find((k) => colourOf(k) === lastColour) ?? left[0], c = colourOf(first), same = left.filter((k) => colourOf(k) === c);
+      const from = left.indexOf(first), split = c !== lastColour && same.some((k) => left.slice(from, left.indexOf(k)).some((x) => colourOf(x) !== c)); // the route leaves this colour and comes back
+      if (cleared.size === 0) return ["farm", `Start at ${campSay(first)}`, "Camps are up", "camp:" + campOf(first), 2];
+      return same.length === 1 || split ? ["farm", `Clear ${campSay(first)}`, "Next on your first clear", "camp:" + campOf(first), 2] : ["farm", `Clear ${campsSay(c)}`, `${same.length} left${same.some(isBuff) ? ", buff too" : ""}`, "camp:" + campOf(first), 2];
+    }
+    const up = {};
+    for (const k of ours()) if (k.state === "A") (up[colourOf(k)] ??= []).push(k);
+    const far = (l) => Math.min(...l.map((k) => Math.hypot(k.x - now.x, k.y - now.y)));
+    const best = Object.entries(up).sort((a, b) => b[1].length - far(b[1]) / 100 - (a[1].length - far(a[1]) / 100))[0];
+    if (best) return ["farm", `Clear ${best[1].length > 1 || best[0] === "pig" ? campsSay(best[0]) : campSay(best[1][0])}`, best[1].length > 1 ? `${best[1].length} up` : "It's up", "camp:" + campOf(best[1][0]), 2];
+    const back = ours().filter((k) => k.knownMs[me.team] / 1000 > t).sort((a, b) => a.knownMs[me.team] - b.knownMs[me.team])[0];
+    return ["farm", "Take the minion waves", back ? `${campSay(back)} back in {${Math.round(back.knownMs[me.team] / 1000)}}` : "Your camps are down", "camp:" + (back ? campOf(back) : "fungus"), 2];
+  };
   // An enemy in a lane who can be ganked. Only enemies his team can see right now (fair view).
   const laneOf = (p) => Object.keys(lanes).find((l) => lanes[l].some((q, i, all) => { if (!i) return false; const a = all[i - 1], vx = q[0] - a[0], vy = q[1] - a[1], k = Math.max(0, Math.min(1, ((p.x - a[0]) * vx + (p.y - a[1]) * vy) / (vx * vx + vy * vy))); return Math.hypot(p.x - a[0] - k * vx, p.y - a[1] - k * vy) < RULES.laneWidth; }));
   const gank = () => foes.map((f) => ({ ...f, p: seen[f.seat] })).filter((f) => f.p && f.p.state !== "D" && f.p.hp > 0 && visibleTo(me.team, f.team, f.p.seenBy)).map((f) => ({ ...f, lane: laneOf(f.p), health: f.p.hp / f.p.hpMax, pushed: (f.p.x + f.p.y) * side < 0, far: Math.hypot(f.p.x - now.x, f.p.y - now.y) }))
@@ -101,6 +112,10 @@ function grade(dir) {
   const step = (t, a) => {
     if (para.state === "A" && t - para.since < RULES.eventSeconds) return ["go", "Take Parasite", "It just came up", "camp:parasite"];
     if (wellOpen !== null && t - wellOpen < RULES.eventSeconds) return ["go", "Take a spirit well", "Just unlocked", "camp:well"];
+    if (clearDone !== null && t - clearDone < RULES.standSeconds) {
+      if (G.end === "back") return ["buy", "Go back and shop", "First clear done", a.next ? "item:" + a.next : "camp:tower"];
+      return ["fight", `Gank ${(G.lane === "lane-top") === (side === 1) ? "top" : "bottom"}`, "First clear done", "camp:tower"];
+    }
     const g = gank();
     if (g && g.health < RULES.killHealth && g.far < RULES.killNear && now.state !== "D") return gankSay(g);
     const swap = sellFor(t, a);
@@ -111,15 +126,16 @@ function grade(dir) {
       if (!part || bag.held.includes(part) || now.vim < bag.cost(part)) partSince = null;
       else { partSince ??= t; if (t - partSince < RULES.buffSeconds) return ["buy", `Buy ${part}`, `Builds into ${a.next}`, "item:" + part]; }
     }
-    if (buffUp && t - buffUp[1] < RULES.buffSeconds) return ["farm", `${CAMP_SAY[buffUp[0]]} up`, "On your side", "camp:" + buffUp[0]];
+    if (clearDone === null && t < RULES.firstClearEnds && route().some((c) => camps[c].state === "A" && !cleared.has(c))) return campAdvice(t); // the first clear comes before everything that can wait
+    if (buffUp && t - buffUp[1] < RULES.buffSeconds) return ["farm", `${buffUp[0]} up`, "On your side", "camp:" + buffUp[2]];
+    if (campsBack && t - campsBack[1] < RULES.buffSeconds) return ["farm", `${campsSay(campsBack[0])} are back`, "On your side", "camp:" + campsBack[0]];
     const enemyWell = Object.values(wells).some((w) => w.owner !== me.team && w.locked === "0"), enemyBinding = Object.values(bind).some((b) => b.team !== me.team && b.state === "A");
-    const camp = near(), behind = Math.round(typical("farm", t) - c.cs);
-    const farm = ["farm", "Farm more", t < 90 ? "Camps open at 1:30" : behind > 0 ? `${behind} behind the community average` : camp ? `${CAMP_SAY[campOf(camp)]} is up` : "Take the minion waves", "camp:" + (camp ? campOf(camp) : "fungus"), 1];
+    const farm = campAdvice(t);
     const can = {
       objectives: para.state === "A" ? ["go", "Take Parasite", "It's still up", "camp:parasite", 1] : enemyWell ? ["go", "Take a spirit well", "They hold one that's unlocked", "camp:well", 1] : enemyBinding && t > 300 ? ["go", "Take a binding", `Your team has ${taken[me.team]} objective${taken[me.team] === 1 ? "" : "s"}`, "camp:tower", 1] : null,
       kda: g ? [...gankSay(g), 1] : null, farm,
     };
-    return t < 240 ? farm : can[Object.keys(can).filter((k) => can[k]).sort((x, y) => (sc[x] ?? 50) - (sc[y] ?? 50))[0]];
+    return t < 240 ? farm : can[Object.keys(can).filter((k) => can[k]).sort((x, y) => sc[x] - sc[y])[0]];
   };
   const limit = (k, level) => (k === "R" ? [6, 11, 16].filter((x) => level >= x).length : Math.min(5, Math.ceil(level / 2)));
   // What to start thinking about: [icon, words, second it happens]
@@ -133,7 +149,9 @@ function grade(dir) {
       const need = bag.cost(a.next) - now.vim, old = recent[0], rate = old && t > old[0] ? (now.vimTotal - old[1]) / (t - old[0]) : 0;
       if (need > 0 && rate > 1) add("item:" + a.next, `You can buy ${a.next}`, t + need / rate);
     }
-    for (const k of Object.values(camps)) if (k.state !== "A" && k.name.includes("Buff") && (k.x + k.y) * side < 20 && k.knownMs[me.team]) add("camp:" + campOf(k), `${CAMP_SAY[campOf(k)]} is back`, k.knownMs[me.team] / 1000);
+    for (const k of ours()) if (k.state !== "A" && (isBuff(k) || colourOf(k) === "pig") && k.knownMs[me.team]) add("camp:" + campOf(k), `${campSay(k)} back`, k.knownMs[me.team] / 1000);
+    // a colour is back when a second small camp of it stands again
+    for (const c of ["fungus", "fish", "ugger"]) { const small = ours().filter((k) => !isBuff(k) && colourOf(k) === c), when = small.map((k) => (k.state === "A" ? 0 : (k.knownMs[me.team] || 1e9) / 1000)).sort((x, y) => x - y)[1]; if (when) add("camp:" + c, `${campsSay(c)} back`, when); }
     return out.sort((x, y) => x[2] - y[2]).filter((x, i, all) => all.findIndex((y) => y[1] === x[1]) === i).slice(0, 3);
   };
 
@@ -153,8 +171,15 @@ function grade(dir) {
       if (SPELL_NAMES.includes(n) && r.action === "purchase") spells.push([Math.round(t), n]);
       if (isItem(n)) { if (r.action === "purchase") bag.buy(n); else if (r.action === "sell") bag.drop(n); }
     } else if (r.type === "K") {
-      if (camps[r.camp] && camps[r.camp].state !== "A" && r.state === "A" && r.name.includes("Buff") && (r.x + r.y) * side < 20) buffUp = [campOf(r), t];
+      const was = camps[r.camp]?.state, mine = (r.x + r.y) * side < 20, up = () => ours().filter((k) => !isBuff(k) && colourOf(k) === colourOf(r) && k.state === "A").length;
+      const before = mine ? up() : 0;
       camps[r.camp] = r;
+      if (mine && was && was !== "A" && r.state === "A" && t > 95) { if (isBuff(r)) buffUp = [campSay(r), t, campOf(r)]; else if (before === 1 && up() === 2) campsBack = [colourOf(r), t]; }
+      if (mine && was === "A" && r.state !== "A") {
+        cleared.add(r.camp);
+        if (now && Math.hypot(r.x - now.x, r.y - now.y) < 60) lastColour = colourOf(r);
+        if (clearDone === null && t < RULES.firstClearEnds && route().every((c) => cleared.has(c))) clearDone = t;
+      }
     }
     else if (r.type === "O") {
       if (r.state === "D" && para.state === "A") para.died = t;
@@ -166,23 +191,27 @@ function grade(dir) {
       wells[r.well] = { owner: r.owner, locked: r.locked };
     } else if (r.type === "T" && r.fields[2] === "B") {
       const [id, team, , state] = r.fields;
-      if (bind[id]?.state === "A" && state !== "A") taken[3 - team]++;
+      if (bind[id]?.state === "A" && state !== "A") { taken[3 - team]++; if (Number(team) === me.team) theirFirst = true; else firstBinding ??= t; }
       bind[id] = { team: Number(team), state };
     } else if (r.type === "C" && r.seat === me.seat && r.kind === "rankup" && now) {
       const k = RANKS[Number(r.slot) - 3], have = ranks.filter((x) => x[1] === k).length; // slots 3-6 = Q W E R
       if (k && have < limit(k, now.level) && ranks.length < now.level - Math.floor(now.level / 10)) ranks.push([Math.round(t), k]); // the game refuses the rest
+    } else if (r.type === "U") {
+      if (r.ms !== workers.ms) workers = { ms: r.ms, n: 0, last: workers.n ?? 0 };
+      if (r.kind === "W" && r.team === me.team) workers.n++;
     } else if (r.type === "S" && r.seat !== me.seat) seen[r.seat] = r;
     else if (r.type === "S") {
       now = r;
       const sec = Math.floor(t);
-      if (sec === lastSec) continue;
+      if (sec === lastSec || Object.keys(camps).length < 20) continue; // the camp list comes a moment after the first snapshot
       lastSec = sec;
       const mine = [itemCount(bag.held), r.vimTotal, kdaScore(c.k, c.d, c.a), c.cs, taken[me.team]];
-      const nothingYet = { kda: !(c.k + c.d + c.a), objectives: !mine[4] && typical("objectives", t) < 0.5 };
-      sc = Object.fromEntries(GRADES.map((g, k) => [g, t < RULES.firstGrade[g] || nothingYet[g] ? null : place(g, mine[k], t)]));
-      const a = aim(t), o = step(t, a), id = o[1] + o[2].replace(/[0-9,]+/, "");
+      const objectives = { taken: taken[me.team], workers: Math.max(workers.n ?? 0, workers.last ?? 0), first: firstBinding, theyHaveFirst: theirFirst };
+      const oz = objectiveLead(objectives, t);
+      sc = Object.fromEntries(GRADES.map((g, k) => [g, score(g === "objectives" ? oz : lead(g, mine[k], t))]));
+      const a = aim(t), o = step(t, a), id = o[1] + (o[4] === 2 ? o[2] : o[2].replace(/[0-9,]+/, ""));
       if (id !== cand) { cand = id; candSince = t; }
-      const ready = standing && o[4] ? t - orderAt >= RULES.standSeconds : t - candSince >= (order === null ? 0 : RULES.holdSeconds);
+      const ready = standing && o[4] && o[0] !== orders.at(-1)[1] ? t - orderAt >= RULES.standSeconds : t - candSince >= (order === null ? 0 : RULES.holdSeconds);
       if (id !== order && ready) { order = id; orderAt = t; standing = !!o[4]; orders.push([Math.round(t), ...o]); }
       if (t < next5) continue;
       next5 += 5;
@@ -198,8 +227,11 @@ function grade(dir) {
       rows.push([Math.round(t), ...GRADES.map((g) => f(sc[g])), f(sum / w), r.level, r.hp, r.hpMax, r.vim,
         // each grade: now, usual, typical real jungler, then the bar's low and high end:
         // the lowest and highest real jungler at this minute (stretched if his usual is above that)
-        ...GRADES.map((g, k) => [d(mine[k]), d(u[k]), d(typical(g, t)), ...ends(g, t, u[k])]),
-        [c.k, c.d, c.a], [bag.held.filter(isFinal).length, tier ? (items.get(tier).builds_from?.length ? "advanced" : "basic") : ""]]);
+        ...GRADES.map((g, k) => [d(mine[k]), d(u[k]), d(expected(g, t)), ...ends(g, t, u[k])]).slice(0, 4),
+        // Objectives is three leads added up, so its bar shows the lead itself: 0 = usual
+        [d(oz), d(0.6 * lead("objectives", u[4] ?? 0, t)), 0, -2.5, 2.5],
+        [c.k, c.d, c.a], [bag.held.filter(isFinal).length, tier ? (items.get(tier).builds_from?.length ? "advanced" : "basic") : ""],
+        [objectives.taken, d(expected("objectives", t)), objectives.workers, Math.round(usualWorkers(t)), firstBinding && Math.round(firstBinding), usualFirst]]);
     }
   }
   const mean = [1, 2, 3, 4, 5, 6].map((i) => { const v = rows.map((x) => x[i]).filter((x) => x !== null); return Math.round(v.reduce((a, b) => a + b) / v.length); });
@@ -219,5 +251,5 @@ for (const m of out) {
   console.log("orders", m.orders.slice(0, 26).map((o) => o[0] + " " + o[2] + "/" + o[3]).join("; "));
   console.log("soon", m.soon.slice(0, 200).filter((_, i) => i % 14 === 0).map((s) => s[0] + ":" + s[1].map((x) => x[1] + "@" + x[2]).join("+")).join("; "));
 }
-fs.writeFileSync(here("matches.json"), JSON.stringify({ bands: RULES.bands, junglers: people.junglers, matches: out }));
+fs.writeFileSync(here("matches.json"), JSON.stringify({ bands: BANDS, junglers: people.junglers, matches: out }));
 fs.writeFileSync(here("index.html"), fs.readFileSync(here("page.html"), "utf8").replace("/*DATA*/null", () => fs.readFileSync(here("matches.json"), "utf8")));
