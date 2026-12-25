@@ -1,0 +1,14 @@
+  baseline basko: {'basic': {'Judgement': {'at': 4, 'by_slot': {'1': {'default': 0.1243, 'duel_heavy': 0.1295}, '2': {'default': 0.1432, 'duel_heavy': 0.1412}, '3': {'default': 0.1662, 'duel_heavy': 0.1663}, '4': {'default': 0.1618, 'duel_heavy': 0.1609}, '5': {'default': 0.1533, 'duel_heavy': 0.1501}, '6': {'default': 0.1441, 'duel_heavy': 0.1381}}, 'best': {'default': 3, 'duel_heavy': 3}}}}
+  baseline petrus: {'basic': {'Judgement': {'at': 1, 'by_slot': {'1': {'default': 0.1591, 'duel_heavy': 0.1601}, '2': {'default': 0.1456, 'duel_heavy': 0.1429}, '3': {'default': 0.1, 'duel_heavy': 0.0957}, '4': {'default': 0.0499, 'duel_heavy': 0.0508}, '5': {'default': 0.0319, 'duel_heavy': 0.0296}, '6': {'default': 0.0146, 'duel_heavy': 0.0138}}, 'best': {'default': 1, 'duel_heavy': 1}}, 'Rage': {'at': 5, 'by_slot': {'1': {'default': 0.0402, 'duel_heavy': 0.0446}, '2': {'default': 0.0989, 'duel_heavy': 0.1071}, '3': {'default': 0.1391, 'duel_heavy': 0.1411}, '4': {'default': 0.1415, 'duel_heavy': 0.1415}, '5': {'default': 0.1591, 'duel_heavy': 0.1601}, '6': {'default': 0.1638, 'duel_heavy': 0.1656}}, 'best': {'default': 6, 'duel_heavy': 6}}}}
+  cross basko on physical_heavy: 10 builds, cache 936 hits / 684 new
+  cross basko on magic_heavy: 10 builds, cache 1080 hits / 540 new
+  cross basko on burst_heavy: 10 builds, cache 1035 hits / 585 new
+  cross basko on cc_heavy: 10 builds, cache 1008 hits / 612 new
+  cross basko on tanky: 10 builds, cache 828 hits / 792 new
+  cross basko on balanced: 10 builds, cache 1038 hits / 582 new
+  cross petrus on physical_heavy: 13 builds, cache 1263 hits / 843 new
+  cross petrus on magic_heavy: 13 builds, cache 726 hits / 1380 new
+  cross petrus on burst_heavy: 13 builds, cache 1206 hits / 900 new
+  cross petrus on cc_heavy: 13 builds, cache 1281 hits / 825 new
+  cross petrus on tanky: 13 builds, cache 1197 hits / 909 new
+  cross petrus on balanced: 13 builds, cache 1197 hits / 909 new

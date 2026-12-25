@@ -303,6 +303,123 @@ def cell_path(sh, arch, wname):
     return os.path.join(CELL_DIR, f"{sh}_{arch}_{wname}.json")
 
 
+def verdict_fields(goal, setup, curves, key, fin, basic):
+    """The cell's answer from the best build found (fin) vs his basic build,
+    on the same grid and judge (the knobs already set): gain, verdict
+    (CHANGE when the gain beats the tie, else TIE = keep the basic build),
+    the answer, its buy times, the slot diff, where on the grid it wins,
+    the centre per-buy numbers, and the pierce study."""
+    fin, basic = tuple(fin), list(basic)
+    grid_scen = bb.the_grid()
+    rows = sp.judge_grid(goal, setup, curves, list({fin: 0, tuple(basic): 0}), grid_scen, key)
+    gm = grid_means(rows, grid_scen, goal["judge"])
+    gs = {tuple(r["order"]): r for r in rows}
+    centre = {tuple(r["order"]): r for r in s2.judge_builds(goal, setup, curves, [fin, tuple(basic)], goal_key=key)}
+    gain = gm[fin] - gm[tuple(basic)]
+    change = gain > s2.TIE
+    answer = list(fin) if change else basic
+    builds = {"answer": answer, "basic": basic}
+    if list(fin) != answer:
+        builds["best_found"] = list(fin)
+    sc = [float(s2.combine(c, goal["judge"])) for c in gs[tuple(basic)]["comps"]]
+    sf = [float(s2.combine(c, goal["judge"])) for c in gs[fin]["comps"]]
+    return {"verdict": "CHANGE" if change else "TIE", "gain": round(gain, 4),
+            "build": answer, "buy_times": [b["t"] for b in centre[tuple(answer)]["per_buy"]],
+            "levels": [b["level"] for b in centre[tuple(answer)]["per_buy"]],
+            "basic_build": basic, "basic_buy_times": [b["t"] for b in centre[tuple(basic)]["per_buy"]],
+            "diff": [{"slot": k + 1, "basic": a, "matchup": b} for k, (a, b) in enumerate(zip(basic, answer)) if a != b],
+            "best_found": list(fin), "best_found_gain": round(gain, 4),
+            "grid_mean": round(gm[tuple(answer)], 4), "basic_grid_mean": round(gm[tuple(basic)], 4),
+            "where": bb.scenario_wins(sc, sf, grid_scen),
+            "per_buy": {"answer": centre[tuple(answer)]["per_buy"], "basic": centre[tuple(basic)]["per_buy"],
+                        "best_found": centre[fin]["per_buy"]},
+            "pierce": pierce_study(goal, setup, curves, builds, key, grid_scen)}
+
+
+def arch_context(sh, arch, rules=None, arch_all=None, log=sp.log):
+    """Set the knobs for one shaper vs one archetype (goal knobs, the matchup
+    knob, the archetype's mix file, the fight cache). Returns (setup,
+    curves, key, cache, restore()) - call restore() when done."""
+    rules = rules or load_rules()
+    arch_all = arch_all or archetypes(rules=rules)
+    gk = s2.load_goals()[f"{sh}_basic"].get("knobs") or {}
+    keep = {n: KNOBS.get(n) for n in list(gk) + ["sim2_damage_mix_file", "sim2_anchors"]}
+    KNOBS.update(gk)
+    setup = s2.shaper_setup(sh)
+    curves, _ = sp.goal_curves(sh, setup, s2.default_first_back(sh))
+    mu, _ = mu_knob(sh, arch, arch_all[arch], curves, rules, log=log)
+    KNOBS["matchup"] = mu
+    KNOBS["sim2_damage_mix_file"] = mix_file(arch, arch_all[arch]["phys"])
+    KNOBS["sim2_anchors"] = [dict(a) for a in bb.load_values()["shapers"][sh]["anchors"]]
+    key = f"h_{sh}_{arch}"
+    cache = sim2_cache.Cache(key)
+    cache.code = code_hash()
+    s2.pmap = cache.pmap
+
+    def restore():
+        KNOBS.pop("matchup", None)
+        KNOBS.update(keep)
+        s2.pmap = parallel.pmap
+    return setup, curves, key, cache, restore
+
+
+def reseed(sh, log=sp.log, rounds=2):
+    """The seed check, widened to every matchup build found for him: on each
+    team's grid, every cell's answer and best-found build (all six teams,
+    both weightings) plays against the cell's own best found. One that beats
+    it by more than the tie gets the climb (every slot tried at its buy
+    time, vs that team), and the climb's final replaces the cell's best
+    found if it is better; the verdict vs the basic build is then made again.
+    Why: the searches are path-dependent (stage 1 is a soft ranking), and
+    the cross table showed another team's build beating a team's own answer
+    by more than the tie. Repeated until nothing changes (at most `rounds`)."""
+    rules = load_rules()
+    arch_all = archetypes(rules=rules)
+    goals = s2.load_goals()
+    basic = basic_build(sh)
+    for rnd in range(rounds):
+        cells = {(a, w): json.load(open(cell_path(sh, a, w), encoding="utf-8")) for a in ARCHETYPES for w in WEIGHTS}
+        seeds = {}
+        for (a, w), c in cells.items():
+            for lab, o in ((f"{a}/{w}", c["build"]), (f"{a}/{w}/best_found", c["best_found"])):
+                seeds.setdefault(tuple(o), lab)
+        changed = 0
+        for a in ARCHETYPES:
+            setup, curves, key, cache, restore = arch_context(sh, a, rules, arch_all, log)
+            try:
+                grid_scen = bb.the_grid()
+                rows = sp.judge_grid(goals[f"{sh}_basic"], setup, curves, list(seeds), grid_scen, key)
+                for w in WEIGHTS:
+                    c = cells[(a, w)]
+                    goal = copy.deepcopy(goals[f"{sh}_basic"])
+                    goal["judge"] = dict(WEIGHTS[w])
+                    m = grid_means(rows, grid_scen, goal["judge"])
+                    cur = tuple(c["best_found"])
+                    best = max(m, key=lambda o: (m[o], o))
+                    rec = {"round": rnd + 1, "best_seed": list(best), "from": seeds[best],
+                           "margin_vs_best_found": round(m[best] - m[cur], 4), "climbed": None}
+                    if m[best] - m[cur] > s2.TIE:
+                        cl2 = bb.climb(goal, setup, curves, best, key, log=log)
+                        fin = tuple(cl2["final"]["order"])
+                        mf = cl2["final"]["mean"]
+                        rec["climbed"] = {"final": list(fin), "mean": mf, "swaps_taken": cl2["final"]["swaps_taken"]}
+                        if mf > m[cur]:
+                            vf = verdict_fields(goal, setup, curves, key, fin, basic)
+                            c.setdefault("first_pass", {k: c[k] for k in ("verdict", "gain", "build", "best_found", "best_found_gain")})
+                            c.update(vf)
+                            changed += 1
+                            log(f"  reseed {sh} / {a} / {w}: {seeds[best]} {list(best)} beat the best found by "
+                                f"{m[best] - m[cur]:+.4f}; climbed to {list(fin)}: {c['verdict']} gain {c['gain']:+.4f}")
+                    c.setdefault("reseed", []).append(rec)
+                    with open(cell_path(sh, a, w), "w", encoding="utf-8", newline="") as f:
+                        json.dump(c, f, indent=1, default=str)
+            finally:
+                restore()
+        log(f"  reseed {sh} round {rnd + 1}: {changed} cells changed")
+        if not changed:
+            break
+
+
 def run_cell(sh, arch, wname, arch_all=None, log=sp.log):
     """One cell: (shaper, archetype, weighting) -> results/matchup_builds/cells/<sh>_<arch>_<w>.json.
     Skipped when the file exists (resumable; the fight cache keeps a half-done run)."""
@@ -359,41 +476,18 @@ def run_cell(sh, arch, wname, arch_all=None, log=sp.log):
             seeds = [{"order": basic, "from": "his basic build (step g)"}] + bb.load_seeds().get(f"{sh}_basic", [])
             res["seeds"] = bb.seed_check(goal, setup, res, key, seeds, log=log)
             fin = tuple(res["climb"]["final"]["order"])
-            grid_scen = bb.the_grid()
-            rows = sp.judge_grid(goal, setup, res["curves"], list({fin: 0, tuple(basic): 0}), grid_scen, key)
-            gm = grid_means(rows, grid_scen, goal["judge"])
-            gs = {tuple(r["order"]): r for r in rows}
-            centre = {tuple(r["order"]): r for r in s2.judge_builds(goal, setup, res["curves"], [fin, tuple(basic)], goal_key=key)}
-            gain = gm[fin] - gm[tuple(basic)]
-            change = gain > s2.TIE
-            answer = list(fin) if change else basic
-            builds = {"answer": answer, "basic": basic}
-            if list(fin) != answer:
-                builds["best_found"] = list(fin)
-            pierce = pierce_study(goal, setup, res["curves"], builds, key, grid_scen)
+            vf = verdict_fields(goal, setup, res["curves"], key, fin, basic)
     finally:
         KNOBS.pop("matchup", None)
         KNOBS.update(keep)
         s2.pmap = parallel.pmap
-    sc = [float(s2.combine(c, goal["judge"])) for c in gs[tuple(basic)]["comps"]]
-    sf = [float(s2.combine(c, goal["judge"])) for c in gs[fin]["comps"]]
-    cell = {"shaper": sh, "archetype": arch, "weights": wname, "judge": goal["judge"], "tie": s2.TIE,
-            "verdict": "CHANGE" if change else "TIE", "gain": round(gain, 4),
-            "build": answer, "buy_times": [b["t"] for b in centre[tuple(answer)]["per_buy"]],
-            "levels": [b["level"] for b in centre[tuple(answer)]["per_buy"]],
-            "basic_build": basic, "basic_buy_times": [b["t"] for b in centre[tuple(basic)]["per_buy"]],
-            "diff": [{"slot": k + 1, "basic": a, "matchup": b} for k, (a, b) in enumerate(zip(basic, answer)) if a != b],
-            "best_found": list(fin), "best_found_gain": round(gain, 4),
-            "grid_mean": round(gm[tuple(answer)], 4), "basic_grid_mean": round(gm[tuple(basic)], 4),
-            "where": bb.scenario_wins(sc, sf, grid_scen),
-            "per_buy": {"answer": centre[tuple(answer)]["per_buy"], "basic": centre[tuple(basic)]["per_buy"],
-                        "best_found": centre[fin]["per_buy"]},
+    cell = {"shaper": sh, "archetype": arch, "weights": wname, "judge": goal["judge"], "tie": s2.TIE, **vf,
             "search_pick": res["pick"]["order"], "search_pick_mean": res["pick"]["mean"],
             "climb": {"swaps_taken": res["climb"]["final"]["swaps_taken"], "from_seed": res["climb"].get("from_seed"),
                       "steps": [{k: s[k] for k in ("round", "from", "judged", "wins_at_centre", "beat_tie_at_centre", "best_on_grid")}
                                 for s in res["climb"]["steps"]]},
             "winning_swaps_from_final": bb.last_round(res)["wins"],
-            "seed_check": res["seeds"], "pierce": pierce,
+            "seed_check": res["seeds"],
             "stage1": {"count": res["stage1_count"], "winner_rank": res["check"]["stage2_winner_stage1_rank"],
                        "spearman_all": res["check"]["spearman_all_judged"]},
             "suggested": res.get("live_stats", {}).get("order"),
@@ -409,7 +503,7 @@ def run_cell(sh, arch, wname, arch_all=None, log=sp.log):
         res.pop(k, None)
     with open(full, "w", encoding="utf-8", newline="") as f:
         json.dump(res, f, default=str)
-    log(f"  CELL {sh} / {arch} / {wname}: {cell['verdict']} gain {gain:+.4f}; answer {answer}; "
+    log(f"  CELL {sh} / {arch} / {wname}: {cell['verdict']} gain {cell['gain']:+.4f}; answer {cell['build']}; "
         f"diff {[(d['slot'], d['basic'], d['matchup']) for d in cell['diff']]}; {cell['seconds']} s")
     return cell
 
@@ -524,6 +618,12 @@ def main(argv):
         return
     if "--cross" in argv:
         for sh in [a for a in argv if not a.startswith("--")]:
+            cross(sh)
+        parallel.shutdown()
+        return
+    if "--reseed" in argv:          # then --cross again: the cells may have changed
+        for sh in [a for a in argv if not a.startswith("--")]:
+            reseed(sh)
             cross(sh)
         parallel.shutdown()
         return

@@ -1,0 +1,35 @@
+  calibration salous / magic_heavy: 168 kit x moment lines in 15 s; 0 off the range
+
+##### salous vs magic_heavy (default): 8 comps, kits [['Desecrator', 0.285714], ['Amarynth', 0.107143], ['Dibs', 0.107143], ['Faris', 0.107143], ['Mikella', 0.107143], ['Mina', 0.107143], ['Nissa', 0.107143], ['Fenmore', 0.071429]], physical share 0.4525
+  vim values salous: 579 variants x 3 steps = 1737 sims
+
+=== Matchup vs magic_heavy (default) (salous); first back []; vim curve [(0, 0), (328, 1697), (600, 3454), (1500, 17100)]
+  curves from the tree (default, salous/human/human2014): ['route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w', 'camp:fungus-w', 'camp:buff-ugger-w', 'pigs', 'back']; first back 328 s (fixed 404), Vim then 1697 (fixed 1892), at 10:00 3454 (fixed 3215); chosen: best at 8:00
+  pair values salous: 1264 pairs x 3 anchors x 3 steps = 11376 sims
+  stage 1: 15829142 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 290.6 s; best ['Conquest', 'Strife', 'Fluidity', 'Faith', 'Ambition', 'Impulse'] est +0.1728
+  stage 2: 189 builds judged in 118.1 s; best ['Conquest', 'Strife', 'Fluidity', 'Faith', 'Ambition', 'Judgement'] +0.0898 (stage-1 rank 388); rank correlation all 0.142, top-N -0.117
+  grid: 25 more finalists x 27 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 153 s
+  tie group: 17 builds within 0.04 of the best mean; pick ['Conquest', 'Strife', 'Fluidity', 'Faith', 'Order', 'Judgement']: fewer gap flags (0) than 4 of the 16 others; a clearer identity ('on-hit bruiser', 59% of its damage from one source) than 5 others (at most 56%); the highest mean (+0.085) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x2', 'duel off', 'gank x0.5', 'gank off', 'reach x0.5', 'reach off'] of 9 variants
+  study Glory: best with ['Conquest', 'Strife', 'Fluidity', 'Faith', 'Glory', 'Judgement'] vs without ['Conquest', 'Strife', 'Fluidity', 'Faith', 'Order', 'Judgement']; with wins 0%
+  under 'old': pick ['Conquest', 'Strife', 'Fluidity', 'Faith', 'Subjugation', 'Judgement'] (CHANGES)
+  PICK ['Conquest', 'Strife', 'Fluidity', 'Faith', 'Order', 'Judgement'] mean +0.0848 worst -0.0978 top share 100%
+  LIVE ['Vengeance', 'Passion', 'Betrayal', 'Ambition', 'Adamance', 'Preservation'] mean -0.1207 worst -0.2962 top share 0%
+  slot 4: Faith tops 100% of scenarios (confident)
+  slot 5: Preservation tops 100% of scenarios -> options ['Preservation', 'Order']
+  slot 6: Ambition tops 100% of scenarios -> options ['Ambition', 'Equilibrium']
+  timings {'pairs': 547.7, 'stage1': 290.6, 'stage2': 118.1, 'grid': 217.3, 'playstyle': 159.5, 'other_haste_model': 84.2, 'total': 1441.1}
+  swaps: 265 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 27 scenarios
+  seed ['Judgement', 'Strife', 'Conquest', 'Ambition', 'Rampancy', 'Justice'] (his basic build (step g)): grid +0.0803 vs the climbed build +0.0848 (-0.0045)
+  seed ['Judgement', 'Conquest', 'Fluidity', 'Strife', 'Ambition', 'Justice'] (step g pass 1 / 2 pick = final): grid +0.0015 vs the climbed build +0.0848 (-0.0833)
+  seed ['Vengeance', 'Passion', 'Betrayal', 'Ambition', 'Adamance', 'Conquest'] (the game's suggested build (data/suggested_builds.json)): grid -0.1191 vs the climbed build +0.0848 (-0.2039)
+  CELL salous / magic_heavy / default: TIE gain +0.0045; answer ['Judgement', 'Strife', 'Conquest', 'Ambition', 'Rampancy', 'Justice']; diff []; 1754 s
+
+##### salous vs magic_heavy (duel_heavy): 8 comps, kits [['Desecrator', 0.285714], ['Amarynth', 0.107143], ['Dibs', 0.107143], ['Faris', 0.107143], ['Mikella', 0.107143], ['Mina', 0.107143], ['Nissa', 0.107143], ['Fenmore', 0.071429]], physical share 0.4525
+
+=== Matchup vs magic_heavy (duel_heavy) (salous); first back []; vim curve [(0, 0), (328, 1697), (600, 3454), (1500, 17100)]
+  curves from the tree (default, salous/human/human2014): ['route:buff-fish-s,fish-se,fish-s,fungus-ssw,buff-fungus-sw,fungus-wsw,fungus-w,ugger-w,ugger-wnw,buff-ugger-w', 'camp:fungus-w', 'camp:buff-ugger-w', 'pigs', 'back']; first back 328 s (fixed 404), Vim then 1697 (fixed 1892), at 10:00 3454 (fixed 3215); chosen: best at 8:00
+  pair values salous: 1264 pairs x 3 anchors x 3 steps = 11376 sims

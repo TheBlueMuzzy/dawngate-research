@@ -1,0 +1,73 @@
+{
+ "shaper": "petrus",
+ "pierce": {
+  "basic": {
+   "Judgement": {
+    "at": 1,
+    "by_slot": {
+     "1": {
+      "default": 0.1591,
+      "duel_heavy": 0.1601
+     },
+     "2": {
+      "default": 0.1456,
+      "duel_heavy": 0.1429
+     },
+     "3": {
+      "default": 0.1,
+      "duel_heavy": 0.0957
+     },
+     "4": {
+      "default": 0.0499,
+      "duel_heavy": 0.0508
+     },
+     "5": {
+      "default": 0.0319,
+      "duel_heavy": 0.0296
+     },
+     "6": {
+      "default": 0.0146,
+      "duel_heavy": 0.0138
+     }
+    },
+    "best": {
+     "default": 1,
+     "duel_heavy": 1
+    }
+   },
+   "Rage": {
+    "at": 5,
+    "by_slot": {
+     "1": {
+      "default": 0.0402,
+      "duel_heavy": 0.0446
+     },
+     "2": {
+      "default": 0.0989,
+      "duel_heavy": 0.1071
+     },
+     "3": {
+      "default": 0.1391,
+      "duel_heavy": 0.1411
+     },
+     "4": {
+      "default": 0.1415,
+      "duel_heavy": 0.1415
+     },
+     "5": {
+      "default": 0.1591,
+      "duel_heavy": 0.1601
+     },
+     "6": {
+      "default": 0.1638,
+      "duel_heavy": 0.1656
+     }
+    },
+    "best": {
+     "default": 6,
+     "duel_heavy": 6
+    }
+   }
+  }
+ }
+}

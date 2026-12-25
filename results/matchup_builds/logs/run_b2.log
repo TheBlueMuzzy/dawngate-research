@@ -38,3 +38,159 @@
   curves from the tree (default, basko/human/human2014): ['camp:fish-s', 'camp:fungus-w', 'camp:ugger-w', 'camp:buff-ugger-w', 'pigs']; first back 383 s (fixed 366), Vim then 1838 (fixed 1794), at 10:00 3354 (fixed 3211); chosen: a tie at 8:00 (4 Vim behind) broken by 7:30 / 8:30: 7:30 +9, 8:00 -4, 8:30 +19
   pair values basko: 1264 pairs x 3 anchors x 3 steps = 11376 sims
   stage 1: 15829142 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 398.6 s; best ['Conquest', 'Equilibrium', 'Fluidity', 'Order', 'Finesse', 'Influence'] est +0.3262
+  stage 2 winner was outside stage 1's top 150: widening by 450
+  stage 2 winner was outside stage 1's top 600: widening by 300
+  stage 2: 940 builds judged in 126.3 s; best ['Conquest', 'Decay', 'Order', 'Fluidity', 'Adamance', 'Ambition'] +0.0792 (stage-1 rank 315187); rank correlation all -0.023, top-N -0.064
+  grid: 25 more finalists x 27 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 145 s
+  tie group: 11 builds within 0.04 of the best mean; pick ['Conquest', 'Decay', 'Order', 'Valor', 'Adamance', 'Ambition']: a clearer identity ('on-hit glass cannon', 52% of its damage from one source) than 3 others (at most 48%); the highest mean (+0.107) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x0.5', 'duel off'] of 9 variants
+  study Glory: best with ['Conquest', 'Decay', 'Order', 'Glory', 'Adamance', 'Ambition'] vs without ['Conquest', 'Decay', 'Order', 'Valor', 'Adamance', 'Ambition']; with wins 0%
+  under 'old': pick ['Conquest', 'Decay', 'Order', 'Valor', 'Adamance', 'Ambition'] (same)
+  PICK ['Conquest', 'Decay', 'Order', 'Valor', 'Adamance', 'Ambition'] mean +0.1073 worst -0.1245 top share 100%
+  LIVE ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] mean -0.1027 worst -0.3421 top share 0%
+  slot 4: Passion tops 100% of scenarios -> options ['Passion', 'Equilibrium']
+  slot 5: Adamance tops 100% of scenarios (confident)
+  slot 6: Ambition tops 100% of scenarios (confident)
+  timings {'pairs': 25.3, 'stage1': 398.6, 'stage2': 126.3, 'grid': 175.3, 'playstyle': 150.9, 'other_haste_model': 109.7, 'total': 1050.9}
+  swaps: 260 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 27 scenarios
+  seed ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Ruin', 'Justice'] (his basic build (step g)): grid +0.0801 vs the climbed build +0.1073 (-0.0272)
+  seed ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (step g pass 1 pick): grid -0.0799 vs the climbed build +0.1073 (-0.1872)
+  seed ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (step g final (pass 2)): grid +0.0920 vs the climbed build +0.1073 (-0.0153)
+  seed ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] (the game's suggested build (data/suggested_builds.json)): grid -0.1027 vs the climbed build +0.1073 (-0.2100)
+  seed ['Justice', 'Ambition', 'Subjugation', 'Rebirth', 'Conquest', 'Momentum'] (live guide (guide_data.py sim_builds['basko'], basko_his_build.json)): grid -0.1235 vs the climbed build +0.1073 (-0.2308)
+  CELL basko / cc_heavy / duel_heavy: TIE gain +0.0272; answer ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Ruin', 'Justice']; diff []; 1271 s
+
+##### basko vs tanky (default): 8 comps, kits [['Freia', 0.2], ['Mikella', 0.175], ['Nissa', 0.125], ['Renzo', 0.125], ['Cerulean', 0.1], ['Desecrator', 0.1], ['Vex', 0.1], ['Raina', 0.075]], physical share 0.915
+  vim values basko: 579 variants x 3 steps = 1737 sims
+
+=== Matchup vs tanky (default) (basko); first back []; vim curve [(0, 0), (383, 1838), (600, 3354), (1500, 17100)]
+  curves from the tree (default, basko/human/human2014): ['camp:fish-s', 'camp:fungus-w', 'camp:ugger-w', 'camp:buff-ugger-w', 'pigs']; first back 383 s (fixed 366), Vim then 1838 (fixed 1794), at 10:00 3354 (fixed 3211); chosen: a tie at 8:00 (4 Vim behind) broken by 7:30 / 8:30: 7:30 +9, 8:00 -4, 8:30 +19
+  pair values basko: 1264 pairs x 3 anchors x 3 steps = 11376 sims
+  stage 1: 15829142 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 412.1 s; best ['Conquest', 'Fluidity', 'Order', 'Equilibrium', 'Corruption', 'Influence'] est +0.4524
+  stage 2: 189 builds judged in 213.1 s; best ['Conquest', 'Fluidity', 'Order', 'Equilibrium', 'Ambition', 'Finesse'] +0.1150 (stage-1 rank 924); rank correlation all 0.448, top-N 0.175
+  study Glory: only 1 judged builds hold it; judging 12 more from stage 1
+  grid: 26 more finalists x 27 scenarios
+  grid: 10 more finalists x 27 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 271 s
+  tie group: 10 builds within 0.04 of the best mean; pick ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Equilibrium', 'Justice']: fewer gap flags (0) than 3 of the 9 others; a clearer identity ('auto-attack assassin', 55% of its damage from one source) than 1 others (at most 52%); the highest mean (+0.179) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel off'] of 9 variants
+  study Glory: best with ['Conquest', 'Equilibrium', 'Fluidity', 'Order', 'Impulse', 'Glory'] vs without ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Equilibrium', 'Justice']; with wins 0%
+  under 'old': pick ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Equilibrium', 'Justice'] (same)
+  PICK ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Equilibrium', 'Justice'] mean +0.1793 worst -0.0311 top share 100%
+  LIVE ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] mean -0.0984 worst -0.3102 top share 0%
+  slot 4: Equilibrium tops 100% of scenarios -> options ['Equilibrium', 'Judgement']
+  slot 5: Passion tops 100% of scenarios -> options ['Passion', 'Order']
+  slot 6: Justice tops 100% of scenarios -> options ['Justice', 'Order']
+  timings {'pairs': 431.6, 'stage1': 412.1, 'stage2': 213.1, 'grid': 382.7, 'playstyle': 278.9, 'other_haste_model': 85.8, 'total': 1855.0}
+  swaps: 270 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 27 scenarios
+  seed ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Ruin', 'Justice'] (his basic build (step g)): grid +0.1286 vs the climbed build +0.1793 (-0.0508)
+  seed ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (step g pass 1 pick): grid +0.0124 vs the climbed build +0.1793 (-0.1669)
+  seed ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (step g final (pass 2)): grid +0.1433 vs the climbed build +0.1793 (-0.0360)
+  seed ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] (the game's suggested build (data/suggested_builds.json)): grid -0.0984 vs the climbed build +0.1793 (-0.2778)
+  seed ['Justice', 'Ambition', 'Subjugation', 'Rebirth', 'Conquest', 'Momentum'] (live guide (guide_data.py sim_builds['basko'], basko_his_build.json)): grid -0.0732 vs the climbed build +0.1793 (-0.2525)
+  CELL basko / tanky / default: CHANGE gain +0.0508; answer ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Equilibrium', 'Justice']; diff [(5, 'Ruin', 'Equilibrium')]; 2212 s
+
+##### basko vs tanky (duel_heavy): 8 comps, kits [['Freia', 0.2], ['Mikella', 0.175], ['Nissa', 0.125], ['Renzo', 0.125], ['Cerulean', 0.1], ['Desecrator', 0.1], ['Vex', 0.1], ['Raina', 0.075]], physical share 0.915
+
+=== Matchup vs tanky (duel_heavy) (basko); first back []; vim curve [(0, 0), (383, 1838), (600, 3354), (1500, 17100)]
+  curves from the tree (default, basko/human/human2014): ['camp:fish-s', 'camp:fungus-w', 'camp:ugger-w', 'camp:buff-ugger-w', 'pigs']; first back 383 s (fixed 366), Vim then 1838 (fixed 1794), at 10:00 3354 (fixed 3211); chosen: a tie at 8:00 (4 Vim behind) broken by 7:30 / 8:30: 7:30 +9, 8:00 -4, 8:30 +19
+  pair values basko: 1264 pairs x 3 anchors x 3 steps = 11376 sims
+  stage 1: 15829142 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 183.1 s; best ['Conquest', 'Equilibrium', 'Fluidity', 'Order', 'Creation', 'Influence'] est +0.4166
+  stage 2 winner was outside stage 1's top 150: widening by 450
+  stage 2: 641 builds judged in 146.3 s; best ['Conquest', 'Equilibrium', 'Fluidity', 'Order', 'Ambition', 'Voracity'] +0.1330 (stage-1 rank 4025); rank correlation all 0.171, top-N 0.122
+  grid: 25 more finalists x 27 scenarios
+  grid: 10 more finalists x 27 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 109 s
+  tie group: 10 builds within 0.04 of the best mean; pick ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Equilibrium', 'Justice']: fewer gap flags (0) than 3 of the 9 others; a clearer identity ('auto-attack assassin', 55% of its damage from one source) than 1 others (at most 52%); the highest mean (+0.181) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x0.5', 'duel off'] of 9 variants
+  study Glory: best with ['Conquest', 'Equilibrium', 'Fluidity', 'Order', 'Influence', 'Glory'] vs without ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Equilibrium', 'Justice']; with wins 0%
+  under 'old': pick ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Equilibrium', 'Justice'] (same)
+  PICK ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Equilibrium', 'Justice'] mean +0.1808 worst -0.0645 top share 100%
+  LIVE ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] mean -0.0612 worst -0.2961 top share 0%
+  slot 4: Equilibrium tops 100% of scenarios -> options ['Equilibrium', 'Judgement']
+  slot 5: Order tops 100% of scenarios -> options ['Order', 'Ruin']
+  slot 6: Justice tops 100% of scenarios -> options ['Justice', 'Order']
+  timings {'pairs': 6.1, 'stage1': 183.1, 'stage2': 146.3, 'grid': 119.3, 'playstyle': 117.7, 'other_haste_model': 6.1, 'total': 602.0}
+  swaps: 270 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 27 scenarios
+  seed ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Ruin', 'Justice'] (his basic build (step g)): grid +0.1205 vs the climbed build +0.1808 (-0.0602)
+  seed ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (step g pass 1 pick): grid -0.0308 vs the climbed build +0.1808 (-0.2116)
+  seed ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (step g final (pass 2)): grid +0.1391 vs the climbed build +0.1808 (-0.0417)
+  seed ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] (the game's suggested build (data/suggested_builds.json)): grid -0.0612 vs the climbed build +0.1808 (-0.2420)
+  seed ['Justice', 'Ambition', 'Subjugation', 'Rebirth', 'Conquest', 'Momentum'] (live guide (guide_data.py sim_builds['basko'], basko_his_build.json)): grid -0.0850 vs the climbed build +0.1808 (-0.2658)
+  CELL basko / tanky / duel_heavy: CHANGE gain +0.0602; answer ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Equilibrium', 'Justice']; diff [(5, 'Ruin', 'Equilibrium')]; 659 s
+
+##### basko vs balanced (default): 12 comps, kits [['Amarynth', 0.142857], ['Fenmore', 0.142857], ['Renzo', 0.142857], ['Dibs', 0.114286], ['Freia', 0.114286], ['Mikella', 0.114286], ['Nissa', 0.114286], ['Varion', 0.114286]], physical share 0.6308
+  vim values basko: 579 variants x 3 steps = 1737 sims
+
+=== Matchup vs balanced (default) (basko); first back []; vim curve [(0, 0), (383, 1838), (600, 3354), (1500, 17100)]
+  curves from the tree (default, basko/human/human2014): ['camp:fish-s', 'camp:fungus-w', 'camp:ugger-w', 'camp:buff-ugger-w', 'pigs']; first back 383 s (fixed 366), Vim then 1838 (fixed 1794), at 10:00 3354 (fixed 3211); chosen: a tie at 8:00 (4 Vim behind) broken by 7:30 / 8:30: 7:30 +9, 8:00 -4, 8:30 +19
+  pair values basko: 1264 pairs x 3 anchors x 3 steps = 11376 sims
+  stage 1: 15829142 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 388.0 s; best ['Conquest', 'Fluidity', 'Influence', 'Equilibrium', 'Corruption', 'Impulse'] est +0.3486
+  stage 2 winner was outside stage 1's top 150: widening by 449
+  stage 2 winner was outside stage 1's top 600: widening by 300
+  stage 2: 940 builds judged in 243.6 s; best ['Conquest', 'Strife', 'Fluidity', 'Ambition', 'Justice', 'Corruption'] -0.0129 (stage-1 rank 54015); rank correlation all -0.165, top-N -0.179
+  grid: 25 more finalists x 27 scenarios
+  grid: 10 more finalists x 27 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 131 s
+  tie group: 10 builds within 0.04 of the best mean; pick ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Hope', 'Justice']: fewer gap flags (0) than 2 of the 9 others; the highest mean (+0.100) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel x0.5', 'duel off', 'gank x2', 'reach x2'] of 9 variants
+  study Glory: best with ['Conquest', 'Fluidity', 'Justice', 'Influence', 'Corruption', 'Glory'] vs without ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Hope', 'Justice']; with wins 0%
+  under 'old': pick ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Hope', 'Justice'] (same)
+  PICK ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Hope', 'Justice'] mean +0.1000 worst -0.1033 top share 100%
+  LIVE ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] mean -0.1489 worst -0.3626 top share 0%
+  slot 4: Hope tops 100% of scenarios -> options ['Hope', 'Judgement']
+  slot 5: Ruin tops 100% of scenarios -> options ['Ruin', 'Hope']
+  slot 6: Justice tops 100% of scenarios -> options ['Justice', 'Hope']
+  timings {'pairs': 584.4, 'stage1': 388.0, 'stage2': 243.6, 'grid': 342.0, 'playstyle': 134.1, 'other_haste_model': 50.1, 'total': 1822.2}
+  swaps: 270 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 27 scenarios
+  seed ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Ruin', 'Justice'] (his basic build (step g)): grid +0.0474 vs the climbed build +0.1000 (-0.0526)
+  seed ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (step g pass 1 pick): grid -0.0873 vs the climbed build +0.1000 (-0.1873)
+  seed ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (step g final (pass 2)): grid +0.0561 vs the climbed build +0.1000 (-0.0439)
+  seed ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] (the game's suggested build (data/suggested_builds.json)): grid -0.1489 vs the climbed build +0.1000 (-0.2489)
+  seed ['Justice', 'Ambition', 'Subjugation', 'Rebirth', 'Conquest', 'Momentum'] (live guide (guide_data.py sim_builds['basko'], basko_his_build.json)): grid -0.1388 vs the climbed build +0.1000 (-0.2387)
+  CELL basko / balanced / default: CHANGE gain +0.0526; answer ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Hope', 'Justice']; diff [(5, 'Ruin', 'Hope')]; 2184 s
+
+##### basko vs balanced (duel_heavy): 12 comps, kits [['Amarynth', 0.142857], ['Fenmore', 0.142857], ['Renzo', 0.142857], ['Dibs', 0.114286], ['Freia', 0.114286], ['Mikella', 0.114286], ['Nissa', 0.114286], ['Varion', 0.114286]], physical share 0.6308
+
+=== Matchup vs balanced (duel_heavy) (basko); first back []; vim curve [(0, 0), (383, 1838), (600, 3354), (1500, 17100)]
+  curves from the tree (default, basko/human/human2014): ['camp:fish-s', 'camp:fungus-w', 'camp:ugger-w', 'camp:buff-ugger-w', 'pigs']; first back 383 s (fixed 366), Vim then 1838 (fixed 1794), at 10:00 3354 (fixed 3211); chosen: a tie at 8:00 (4 Vim behind) broken by 7:30 / 8:30: 7:30 +9, 8:00 -4, 8:30 +19
+  pair values basko: 1264 pairs x 3 anchors x 3 steps = 11376 sims
+  stage 1: 15829142 sets, kept the best 20000 by an order-free estimate
+  stage 1: 14400000 legal ordered builds ranked in 341.9 s; best ['Conquest', 'Fluidity', 'Equilibrium', 'Influence', 'Corruption', 'Justice'] est +0.2449
+  stage 2 winner was outside stage 1's top 150: widening by 450
+  stage 2 winner was outside stage 1's top 600: widening by 300
+  stage 2: 940 builds judged in 113.7 s; best ['Conquest', 'Strife', 'Fluidity', 'Judgement', 'Ambition', 'Preservation'] +0.0054 (stage-1 rank 6526); rank correlation all -0.093, top-N -0.100
+  study Glory: only 3 judged builds hold it; judging 10 more from stage 1
+  grid: 25 more finalists x 27 scenarios
+  playstyle: what-if centre runs ['base', 'haste_old', 'armor_mr_x1.5', 'armor_mr_/1.5'] in 82 s
+  tie group: 12 builds within 0.04 of the best mean; pick ['Conquest', 'Strife', 'Fluidity', 'Hope', 'Ambition', 'Preservation']: fewer gap flags (0) than 1 of the 11 others; a clearer identity ('on-hit glass cannon', 60% of its damage from one source) than 4 others (at most 55%); the highest mean (+0.036) of the equally clear ones with the top share (100%)
+  judge weights: pick changes under ['duel off', 'gank off'] of 9 variants
+  study Glory: best with ['Conquest', 'Fluidity', 'Ambition', 'Preservation', 'Influence', 'Glory'] vs without ['Conquest', 'Strife', 'Fluidity', 'Hope', 'Ambition', 'Preservation']; with wins 0%
+  under 'old': pick ['Conquest', 'Strife', 'Fluidity', 'Hope', 'Ambition', 'Preservation'] (same)
+  PICK ['Conquest', 'Strife', 'Fluidity', 'Hope', 'Ambition', 'Preservation'] mean +0.0356 worst -0.2042 top share 100%
+  LIVE ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] mean -0.1217 worst -0.3581 top share 0%
+  slot 4: Hope tops 100% of scenarios -> options ['Hope', 'Subjugation']
+  slot 5: Ambition tops 100% of scenarios -> options ['Ambition', 'Hope']
+  slot 6: Subjugation tops 100% of scenarios -> options ['Subjugation', 'Hope']
+  timings {'pairs': 24.7, 'stage1': 341.9, 'stage2': 113.7, 'grid': 120.7, 'playstyle': 87.2, 'other_haste_model': 58.0, 'total': 814.7}
+  swaps: 265 single-slot swaps judged at the centre
+  swaps: 18 on the grid x 27 scenarios
+  climb round 1: slot 3 Fluidity -> Judgement wins the grid by +0.0703 (> tie 0.04): taken
+  swaps: 265 single-slot swaps judged at the centre
+  swaps: 12 on the grid x 27 scenarios
+  seed ['Conquest', 'Strife', 'Fluidity', 'Hope', 'Ambition', 'Preservation'] (this run's search pick): grid +0.0356 vs the climbed build +0.1059 (-0.0703)
+  seed ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Ruin', 'Justice'] (his basic build (step g)): grid +0.0205 vs the climbed build +0.1059 (-0.0854)
+  seed ['Conquest', 'Fluidity', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (step g pass 1 pick): grid -0.1528 vs the climbed build +0.1059 (-0.2587)
+  seed ['Conquest', 'Strife', 'Ambition', 'Judgement', 'Finesse', 'Justice'] (step g final (pass 2)): grid +0.0316 vs the climbed build +0.1059 (-0.0743)
+  seed ['Glory', 'Rebirth', 'Subjugation', 'Adamance', 'Betrayal', 'Faith'] (the game's suggested build (data/suggested_builds.json)): grid -0.1217 vs the climbed build +0.1059 (-0.2276)
+  seed ['Justice', 'Ambition', 'Subjugation', 'Rebirth', 'Conquest', 'Momentum'] (live guide (guide_data.py sim_builds['basko'], basko_his_build.json)): grid -0.1651 vs the climbed build +0.1059 (-0.2710)
+  CELL basko / balanced / duel_heavy: CHANGE gain +0.0854; answer ['Conquest', 'Strife', 'Judgement', 'Hope', 'Ambition', 'Preservation']; diff [(3, 'Ambition', 'Judgement'), (4, 'Judgement', 'Hope'), (5, 'Ruin', 'Ambition'), (6, 'Justice', 'Preservation')]; 1136 s

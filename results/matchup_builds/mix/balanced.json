@@ -1,0 +1,10 @@
+{
+ "note": "step (h): the balanced archetype's mean physical share (its comps, data/enemy_pools.json)",
+ "mixes": [
+  {
+   "physical_share": 0.6308,
+   "weight": 1.0,
+   "label": "balanced"
+  }
+ ]
+}

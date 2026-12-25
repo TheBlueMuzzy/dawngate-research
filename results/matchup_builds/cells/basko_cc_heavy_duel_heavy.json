@@ -1,0 +1,1241 @@
+{
+ "shaper": "basko",
+ "archetype": "cc_heavy",
+ "weights": "duel_heavy",
+ "judge": {
+  "duel": 1.5,
+  "gank": 1.0,
+  "reach": 0.25
+ },
+ "tie": 0.04,
+ "verdict": "TIE",
+ "gain": 0.0272,
+ "build": [
+  "Conquest",
+  "Strife",
+  "Ambition",
+  "Judgement",
+  "Ruin",
+  "Justice"
+ ],
+ "buy_times": [
+  506,
+  714,
+  891,
+  1068,
+  1264,
+  1480
+ ],
+ "levels": [
+  7,
+  9,
+  10,
+  12,
+  14,
+  15
+ ],
+ "basic_build": [
+  "Conquest",
+  "Strife",
+  "Ambition",
+  "Judgement",
+  "Ruin",
+  "Justice"
+ ],
+ "basic_buy_times": [
+  506,
+  714,
+  891,
+  1068,
+  1264,
+  1480
+ ],
+ "diff": [],
+ "best_found": [
+  "Conquest",
+  "Decay",
+  "Order",
+  "Valor",
+  "Adamance",
+  "Ambition"
+ ],
+ "best_found_gain": 0.0272,
+ "grid_mean": 0.0801,
+ "basic_grid_mean": 0.0801,
+ "where": {
+  "mean_margin": 0.0272,
+  "win_share": 0.296,
+  "by": {
+   "mix=cc_heavy": {
+    "win_share": 0.296,
+    "mean_margin": 0.0272
+   },
+   "enemy=0.85": {
+    "win_share": 0.111,
+    "mean_margin": 0.0191
+   },
+   "enemy=1.0": {
+    "win_share": 0.222,
+    "mean_margin": 0.0308
+   },
+   "enemy=1.15": {
+    "win_share": 0.556,
+    "mean_margin": 0.0318
+   },
+   "timing=0.85": {
+    "win_share": 0.556,
+    "mean_margin": 0.0394
+   },
+   "timing=1.0": {
+    "win_share": 0.333,
+    "mean_margin": 0.0258
+   },
+   "timing=1.15": {
+    "win_share": 0.0,
+    "mean_margin": 0.0164
+   }
+  }
+ },
+ "per_buy": {
+  "answer": [
+   {
+    "k": 1,
+    "t": 506,
+    "level": 7,
+    "weight": 207.94060290150117,
+    "score": 0.18854904098273792,
+    "duel": -0.1917,
+    "gank": 0.796,
+    "reach": 0.0402
+   },
+   {
+    "k": 2,
+    "t": 714,
+    "level": 9,
+    "weight": 176.7841469818369,
+    "score": 0.12417532368031046,
+    "duel": -0.119,
+    "gank": 0.5171,
+    "reach": 0.0112
+   },
+   {
+    "k": 3,
+    "t": 891,
+    "level": 10,
+    "weight": 176.7841469818369,
+    "score": 0.06765178604131686,
+    "duel": 0.0731,
+    "gank": 0.0743,
+    "reach": 0.0084
+   },
+   {
+    "k": 4,
+    "t": 1068,
+    "level": 12,
+    "weight": 196.42682997981888,
+    "score": 0.11750018751802847,
+    "duel": 0.2151,
+    "gank": 0.005,
+    "reach": -0.0185
+   },
+   {
+    "k": 5,
+    "t": 1264,
+    "level": 14,
+    "weight": 216.06951297780074,
+    "score": 0.050387955302255046,
+    "duel": 0.1021,
+    "gank": -0.011,
+    "reach": -0.0145
+   },
+   {
+    "k": 6,
+    "t": 1480,
+    "level": 15,
+    "weight": 319.64268299798186,
+    "score": 0.08381961466590336,
+    "duel": 0.1701,
+    "gank": -0.0177,
+    "reach": -0.0274
+   }
+  ],
+  "basic": [
+   {
+    "k": 1,
+    "t": 506,
+    "level": 7,
+    "weight": 207.94060290150117,
+    "score": 0.18854904098273792,
+    "duel": -0.1917,
+    "gank": 0.796,
+    "reach": 0.0402
+   },
+   {
+    "k": 2,
+    "t": 714,
+    "level": 9,
+    "weight": 176.7841469818369,
+    "score": 0.12417532368031046,
+    "duel": -0.119,
+    "gank": 0.5171,
+    "reach": 0.0112
+   },
+   {
+    "k": 3,
+    "t": 891,
+    "level": 10,
+    "weight": 176.7841469818369,
+    "score": 0.06765178604131686,
+    "duel": 0.0731,
+    "gank": 0.0743,
+    "reach": 0.0084
+   },
+   {
+    "k": 4,
+    "t": 1068,
+    "level": 12,
+    "weight": 196.42682997981888,
+    "score": 0.11750018751802847,
+    "duel": 0.2151,
+    "gank": 0.005,
+    "reach": -0.0185
+   },
+   {
+    "k": 5,
+    "t": 1264,
+    "level": 14,
+    "weight": 216.06951297780074,
+    "score": 0.050387955302255046,
+    "duel": 0.1021,
+    "gank": -0.011,
+    "reach": -0.0145
+   },
+   {
+    "k": 6,
+    "t": 1480,
+    "level": 15,
+    "weight": 319.64268299798186,
+    "score": 0.08381961466590336,
+    "duel": 0.1701,
+    "gank": -0.0177,
+    "reach": -0.0274
+   }
+  ],
+  "best_found": [
+   {
+    "k": 1,
+    "t": 506,
+    "level": 7,
+    "weight": 227.58328589948303,
+    "score": 0.18854904098273792,
+    "duel": -0.1917,
+    "gank": 0.796,
+    "reach": 0.0402
+   },
+   {
+    "k": 2,
+    "t": 734,
+    "level": 9,
+    "weight": 137.49878098587317,
+    "score": 0.10285913341848082,
+    "duel": -0.0791,
+    "gank": 0.3996,
+    "reach": 0.0081
+   },
+   {
+    "k": 3,
+    "t": 871,
+    "level": 10,
+    "weight": 196.42682997981876,
+    "score": 0.10491742422719295,
+    "duel": 0.1246,
+    "gank": 0.1049,
+    "reach": -0.0132
+   },
+   {
+    "k": 4,
+    "t": 1068,
+    "level": 12,
+    "weight": 196.42682997981888,
+    "score": 0.11977993293845923,
+    "duel": 0.2388,
+    "gank": -0.0182,
+    "reach": -0.0424
+   },
+   {
+    "k": 5,
+    "t": 1264,
+    "level": 14,
+    "weight": 176.784146981837,
+    "score": 0.09853437050944795,
+    "duel": 0.2112,
+    "gank": -0.0283,
+    "reach": -0.0702
+   },
+   {
+    "k": 6,
+    "t": 1441,
+    "level": 15,
+    "weight": 358.9280489939456,
+    "score": 0.1314417177978141,
+    "duel": 0.2893,
+    "gank": -0.0546,
+    "reach": -0.0716
+   }
+  ]
+ },
+ "search_pick": [
+  "Conquest",
+  "Decay",
+  "Order",
+  "Valor",
+  "Adamance",
+  "Ambition"
+ ],
+ "search_pick_mean": 0.1073,
+ "climb": {
+  "swaps_taken": [],
+  "from_seed": null,
+  "steps": [
+   {
+    "round": 1,
+    "from": [
+     "Conquest",
+     "Decay",
+     "Order",
+     "Valor",
+     "Adamance",
+     "Ambition"
+    ],
+    "judged": 260,
+    "wins_at_centre": 16,
+    "beat_tie_at_centre": 1,
+    "best_on_grid": {
+     "slot": 2,
+     "old": "Decay",
+     "new": "Strife",
+     "t": 734,
+     "margin": 0.0349,
+     "grid_mean_margin": 0.0344,
+     "grid_win_share": 0.259
+    }
+   }
+  ]
+ },
+ "winning_swaps_from_final": [
+  {
+   "slot": 1,
+   "old": "Conquest",
+   "new": "Judgement",
+   "t": 506,
+   "t_swapped": 506,
+   "level": 7,
+   "margin": 0.044,
+   "at_buy": 0.078,
+   "wins": true,
+   "beats_tie": true,
+   "tie": 0.04,
+   "order": [
+    "Judgement",
+    "Decay",
+    "Order",
+    "Valor",
+    "Adamance",
+    "Ambition"
+   ],
+   "grid": {
+    "mean_margin": 0.028,
+    "win_share": 0.222,
+    "by": {
+     "mix=cc_heavy": {
+      "win_share": 0.222,
+      "mean_margin": 0.028
+     },
+     "enemy=0.85": {
+      "win_share": 0.222,
+      "mean_margin": 0.0284
+     },
+     "enemy=1.0": {
+      "win_share": 0.222,
+      "mean_margin": 0.0225
+     },
+     "enemy=1.15": {
+      "win_share": 0.222,
+      "mean_margin": 0.033
+     },
+     "timing=0.85": {
+      "win_share": 0.0,
+      "mean_margin": 0.024
+     },
+     "timing=1.0": {
+      "win_share": 0.444,
+      "mean_margin": 0.0414
+     },
+     "timing=1.15": {
+      "win_share": 0.222,
+      "mean_margin": 0.0186
+     }
+    }
+   }
+  },
+  {
+   "slot": 2,
+   "old": "Decay",
+   "new": "Strife",
+   "t": 734,
+   "t_swapped": 714,
+   "level": 9,
+   "margin": 0.0349,
+   "at_buy": 0.0213,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Strife",
+    "Order",
+    "Valor",
+    "Adamance",
+    "Ambition"
+   ],
+   "grid": {
+    "mean_margin": 0.0344,
+    "win_share": 0.259,
+    "by": {
+     "mix=cc_heavy": {
+      "win_share": 0.259,
+      "mean_margin": 0.0344
+     },
+     "enemy=0.85": {
+      "win_share": 0.222,
+      "mean_margin": 0.0323
+     },
+     "enemy=1.0": {
+      "win_share": 0.111,
+      "mean_margin": 0.0275
+     },
+     "enemy=1.15": {
+      "win_share": 0.444,
+      "mean_margin": 0.0432
+     },
+     "timing=0.85": {
+      "win_share": 0.556,
+      "mean_margin": 0.0432
+     },
+     "timing=1.0": {
+      "win_share": 0.222,
+      "mean_margin": 0.0382
+     },
+     "timing=1.15": {
+      "win_share": 0.0,
+      "mean_margin": 0.0216
+     }
+    }
+   }
+  },
+  {
+   "slot": 5,
+   "old": "Adamance",
+   "new": "Judgement",
+   "t": 1264,
+   "t_swapped": 1245,
+   "level": 14,
+   "margin": 0.0222,
+   "at_buy": 0.0621,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Judgement",
+    "Ambition"
+   ],
+   "grid": {
+    "mean_margin": 0.0174,
+    "win_share": 0.0,
+    "by": {
+     "mix=cc_heavy": {
+      "win_share": 0.0,
+      "mean_margin": 0.0174
+     },
+     "enemy=0.85": {
+      "win_share": 0.0,
+      "mean_margin": 0.0199
+     },
+     "enemy=1.0": {
+      "win_share": 0.0,
+      "mean_margin": 0.0145
+     },
+     "enemy=1.15": {
+      "win_share": 0.0,
+      "mean_margin": 0.0178
+     },
+     "timing=0.85": {
+      "win_share": 0.0,
+      "mean_margin": 0.0167
+     },
+     "timing=1.0": {
+      "win_share": 0.0,
+      "mean_margin": 0.0212
+     },
+     "timing=1.15": {
+      "win_share": 0.0,
+      "mean_margin": 0.0144
+     }
+    }
+   }
+  },
+  {
+   "slot": 5,
+   "old": "Adamance",
+   "new": "Vengeance",
+   "t": 1264,
+   "t_swapped": 1264,
+   "level": 14,
+   "margin": 0.0174,
+   "at_buy": 0.0387,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Vengeance",
+    "Ambition"
+   ],
+   "grid": {
+    "mean_margin": 0.012,
+    "win_share": 0.0,
+    "by": {
+     "mix=cc_heavy": {
+      "win_share": 0.0,
+      "mean_margin": 0.012
+     },
+     "enemy=0.85": {
+      "win_share": 0.0,
+      "mean_margin": 0.0119
+     },
+     "enemy=1.0": {
+      "win_share": 0.0,
+      "mean_margin": 0.007
+     },
+     "enemy=1.15": {
+      "win_share": 0.0,
+      "mean_margin": 0.017
+     },
+     "timing=0.85": {
+      "win_share": 0.0,
+      "mean_margin": 0.0116
+     },
+     "timing=1.0": {
+      "win_share": 0.0,
+      "mean_margin": 0.0175
+     },
+     "timing=1.15": {
+      "win_share": 0.0,
+      "mean_margin": 0.0068
+     }
+    }
+   }
+  },
+  {
+   "slot": 5,
+   "old": "Adamance",
+   "new": "Glory",
+   "t": 1264,
+   "t_swapped": 1245,
+   "level": 14,
+   "margin": 0.0169,
+   "at_buy": 0.0505,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Glory",
+    "Ambition"
+   ]
+  },
+  {
+   "slot": 5,
+   "old": "Adamance",
+   "new": "Subjugation",
+   "t": 1264,
+   "t_swapped": 1264,
+   "level": 14,
+   "margin": 0.0159,
+   "at_buy": 0.0236,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Subjugation",
+    "Ambition"
+   ]
+  },
+  {
+   "slot": 5,
+   "old": "Adamance",
+   "new": "Rampancy",
+   "t": 1264,
+   "t_swapped": 1225,
+   "level": 14,
+   "margin": 0.0157,
+   "at_buy": 0.0435,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Rampancy",
+    "Ambition"
+   ]
+  },
+  {
+   "slot": 5,
+   "old": "Adamance",
+   "new": "Passion",
+   "t": 1264,
+   "t_swapped": 1264,
+   "level": 14,
+   "margin": 0.0151,
+   "at_buy": 0.0583,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Passion",
+    "Ambition"
+   ]
+  },
+  {
+   "slot": 5,
+   "old": "Adamance",
+   "new": "Hope",
+   "t": 1264,
+   "t_swapped": 1264,
+   "level": 14,
+   "margin": 0.0146,
+   "at_buy": 0.0234,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Hope",
+    "Ambition"
+   ]
+  },
+  {
+   "slot": 5,
+   "old": "Adamance",
+   "new": "Equilibrium",
+   "t": 1264,
+   "t_swapped": 1245,
+   "level": 14,
+   "margin": 0.0108,
+   "at_buy": 0.0487,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Equilibrium",
+    "Ambition"
+   ]
+  },
+  {
+   "slot": 2,
+   "old": "Decay",
+   "new": "Vengeance",
+   "t": 734,
+   "t_swapped": 754,
+   "level": 9,
+   "margin": 0.0058,
+   "at_buy": 0.0582,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Vengeance",
+    "Order",
+    "Valor",
+    "Adamance",
+    "Ambition"
+   ],
+   "grid": {
+    "mean_margin": 0.0075,
+    "win_share": 0.0,
+    "by": {
+     "mix=cc_heavy": {
+      "win_share": 0.0,
+      "mean_margin": 0.0075
+     },
+     "enemy=0.85": {
+      "win_share": 0.0,
+      "mean_margin": 0.0099
+     },
+     "enemy=1.0": {
+      "win_share": 0.0,
+      "mean_margin": 0.0038
+     },
+     "enemy=1.15": {
+      "win_share": 0.0,
+      "mean_margin": 0.0089
+     },
+     "timing=0.85": {
+      "win_share": 0.0,
+      "mean_margin": 0.0108
+     },
+     "timing=1.0": {
+      "win_share": 0.0,
+      "mean_margin": 0.0016
+     },
+     "timing=1.15": {
+      "win_share": 0.0,
+      "mean_margin": 0.0103
+     }
+    }
+   }
+  },
+  {
+   "slot": 5,
+   "old": "Adamance",
+   "new": "Hostility",
+   "t": 1264,
+   "t_swapped": 1264,
+   "level": 14,
+   "margin": 0.0042,
+   "at_buy": 0.0189,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Hostility",
+    "Ambition"
+   ]
+  },
+  {
+   "slot": 5,
+   "old": "Adamance",
+   "new": "Zeal",
+   "t": 1264,
+   "t_swapped": 1245,
+   "level": 14,
+   "margin": 0.0033,
+   "at_buy": -0.0084,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Zeal",
+    "Ambition"
+   ]
+  },
+  {
+   "slot": 5,
+   "old": "Adamance",
+   "new": "Preservation",
+   "t": 1264,
+   "t_swapped": 1245,
+   "level": 14,
+   "margin": 0.0023,
+   "at_buy": 0.0322,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Preservation",
+    "Ambition"
+   ]
+  },
+  {
+   "slot": 4,
+   "old": "Valor",
+   "new": "Judgement",
+   "t": 1068,
+   "t_swapped": 1048,
+   "level": 12,
+   "margin": 0.0014,
+   "at_buy": 0.0065,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Judgement",
+    "Adamance",
+    "Ambition"
+   ],
+   "grid": {
+    "mean_margin": 0.0044,
+    "win_share": 0.0,
+    "by": {
+     "mix=cc_heavy": {
+      "win_share": 0.0,
+      "mean_margin": 0.0044
+     },
+     "enemy=0.85": {
+      "win_share": 0.0,
+      "mean_margin": 0.01
+     },
+     "enemy=1.0": {
+      "win_share": 0.0,
+      "mean_margin": -0.0001
+     },
+     "enemy=1.15": {
+      "win_share": 0.0,
+      "mean_margin": 0.0034
+     },
+     "timing=0.85": {
+      "win_share": 0.0,
+      "mean_margin": 0.0102
+     },
+     "timing=1.0": {
+      "win_share": 0.0,
+      "mean_margin": 0.0032
+     },
+     "timing=1.15": {
+      "win_share": 0.0,
+      "mean_margin": -0.0002
+     }
+    }
+   }
+  },
+  {
+   "slot": 6,
+   "old": "Ambition",
+   "new": "Subjugation",
+   "t": 1441,
+   "t_swapped": 1461,
+   "level": 15,
+   "margin": 0.0005,
+   "at_buy": 0.0038,
+   "wins": true,
+   "beats_tie": false,
+   "tie": 0.04,
+   "order": [
+    "Conquest",
+    "Decay",
+    "Order",
+    "Valor",
+    "Adamance",
+    "Subjugation"
+   ],
+   "grid": {
+    "mean_margin": -0.004,
+    "win_share": 0.0,
+    "by": {
+     "mix=cc_heavy": {
+      "win_share": 0.0,
+      "mean_margin": -0.004
+     },
+     "enemy=0.85": {
+      "win_share": 0.0,
+      "mean_margin": -0.0019
+     },
+     "enemy=1.0": {
+      "win_share": 0.0,
+      "mean_margin": -0.0085
+     },
+     "enemy=1.15": {
+      "win_share": 0.0,
+      "mean_margin": -0.0015
+     },
+     "timing=0.85": {
+      "win_share": 0.0,
+      "mean_margin": -0.002
+     },
+     "timing=1.0": {
+      "win_share": 0.0,
+      "mean_margin": -0.0008
+     },
+     "timing=1.15": {
+      "win_share": 0.0,
+      "mean_margin": -0.0092
+     }
+    }
+   }
+  }
+ ],
+ "seed_check": {
+  "tried": [
+   {
+    "order": [
+     "Conquest",
+     "Strife",
+     "Ambition",
+     "Judgement",
+     "Ruin",
+     "Justice"
+    ],
+    "from": "his basic build (step g)",
+    "mean": 0.0801,
+    "margin_vs_climbed": -0.0272,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Conquest",
+     "Fluidity",
+     "Ambition",
+     "Judgement",
+     "Finesse",
+     "Justice"
+    ],
+    "from": "step g pass 1 pick",
+    "mean": -0.0799,
+    "margin_vs_climbed": -0.1872,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Conquest",
+     "Strife",
+     "Ambition",
+     "Judgement",
+     "Finesse",
+     "Justice"
+    ],
+    "from": "step g final (pass 2)",
+    "mean": 0.092,
+    "margin_vs_climbed": -0.0153,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Glory",
+     "Rebirth",
+     "Subjugation",
+     "Adamance",
+     "Betrayal",
+     "Faith"
+    ],
+    "from": "the game's suggested build (data/suggested_builds.json)",
+    "mean": -0.1027,
+    "margin_vs_climbed": -0.21,
+    "beats_tie": false
+   },
+   {
+    "order": [
+     "Justice",
+     "Ambition",
+     "Subjugation",
+     "Rebirth",
+     "Conquest",
+     "Momentum"
+    ],
+    "from": "live guide (guide_data.py sim_builds['basko'], basko_his_build.json)",
+    "mean": -0.1235,
+    "margin_vs_climbed": -0.2308,
+    "beats_tie": false
+   }
+  ],
+  "taken": null,
+  "climbed_build_is_also": "this run's search pick"
+ },
+ "pierce": {
+  "answer": {
+   "Judgement": {
+    "at": 4,
+    "by_slot": {
+     "1": {
+      "default": 0.0565,
+      "duel_heavy": 0.0468
+     },
+     "2": {
+      "default": 0.0664,
+      "duel_heavy": 0.0475
+     },
+     "3": {
+      "default": 0.0989,
+      "duel_heavy": 0.0841
+     },
+     "4": {
+      "default": 0.0957,
+      "duel_heavy": 0.0801
+     },
+     "5": {
+      "default": 0.0804,
+      "duel_heavy": 0.0605
+     },
+     "6": {
+      "default": 0.0741,
+      "duel_heavy": 0.0522
+     }
+    },
+    "best": {
+     "default": 3,
+     "duel_heavy": 3
+    }
+   }
+  },
+  "basic": {
+   "Judgement": {
+    "at": 4,
+    "by_slot": {
+     "1": {
+      "default": 0.0565,
+      "duel_heavy": 0.0468
+     },
+     "2": {
+      "default": 0.0664,
+      "duel_heavy": 0.0475
+     },
+     "3": {
+      "default": 0.0989,
+      "duel_heavy": 0.0841
+     },
+     "4": {
+      "default": 0.0957,
+      "duel_heavy": 0.0801
+     },
+     "5": {
+      "default": 0.0804,
+      "duel_heavy": 0.0605
+     },
+     "6": {
+      "default": 0.0741,
+      "duel_heavy": 0.0522
+     }
+    },
+    "best": {
+     "default": 3,
+     "duel_heavy": 3
+    }
+   }
+  },
+  "best_found": {
+   "Decay": {
+    "at": 2,
+    "by_slot": {
+     "1": {
+      "default": 0.0791,
+      "duel_heavy": 0.0855
+     },
+     "2": {
+      "default": 0.1128,
+      "duel_heavy": 0.1073
+     },
+     "3": {
+      "default": 0.1106,
+      "duel_heavy": 0.1065
+     },
+     "4": {
+      "default": 0.1119,
+      "duel_heavy": 0.1078
+     },
+     "5": {
+      "default": 0.1058,
+      "duel_heavy": 0.1003
+     },
+     "6": {
+      "default": 0.1061,
+      "duel_heavy": 0.1006
+     }
+    },
+    "best": {
+     "default": 2,
+     "duel_heavy": 4
+    }
+   },
+   "Valor": {
+    "at": 4,
+    "by_slot": {
+     "1": {
+      "default": 0.027,
+      "duel_heavy": 0.0381
+     },
+     "2": {
+      "default": 0.0966,
+      "duel_heavy": 0.0891
+     },
+     "3": {
+      "default": 0.0975,
+      "duel_heavy": 0.0904
+     },
+     "4": {
+      "default": 0.1128,
+      "duel_heavy": 0.1073
+     },
+     "5": {
+      "default": 0.1062,
+      "duel_heavy": 0.0985
+     },
+     "6": {
+      "default": 0.1074,
+      "duel_heavy": 0.0991
+     }
+    },
+    "best": {
+     "default": 4,
+     "duel_heavy": 4
+    }
+   }
+  }
+ },
+ "stage1": {
+  "count": 14400000,
+  "winner_rank": 315187,
+  "spearman_all": -0.023
+ },
+ "suggested": [
+  "Glory",
+  "Rebirth",
+  "Subjugation",
+  "Adamance",
+  "Betrayal",
+  "Faith"
+ ],
+ "matchup_knob": {
+  "id": "d000cce718f2c640",
+  "kits": [
+   [
+    "Freia",
+    0.2
+   ],
+   [
+    "Mikella",
+    0.171429
+   ],
+   [
+    "Nissa",
+    0.142857
+   ],
+   [
+    "Desecrator",
+    0.114286
+   ],
+   [
+    "Renzo",
+    0.114286
+   ],
+   [
+    "Raina",
+    0.085714
+   ],
+   [
+    "Vex",
+    0.085714
+   ],
+   [
+    "Zeri",
+    0.085714
+   ]
+  ],
+  "peaks": {
+   "Freia": [
+    1.4,
+    1.0
+   ],
+   "Mikella": [
+    1.3,
+    1.0
+   ],
+   "Nissa": [
+    1.3,
+    1.0
+   ],
+   "Desecrator": [
+    1.6,
+    1.0
+   ],
+   "Renzo": [
+    1.6,
+    1.0
+   ],
+   "Raina": [
+    1.6,
+    1.0
+   ],
+   "Vex": [
+    1.3,
+    1.0
+   ],
+   "Zeri": [
+    1.2,
+    1.0
+   ]
+  },
+  "ramp": [
+   [
+    540,
+    0.0
+   ],
+   [
+    1500,
+    1.0
+   ]
+  ]
+ },
+ "calib_flags": [],
+ "archetype_info": {
+  "comps": [
+   0,
+   2,
+   5,
+   7,
+   12,
+   14,
+   15
+  ],
+  "phys": 0.8329,
+  "kit_cover": 1.0,
+  "appearances": {
+   "Freia": 7,
+   "Mikella": 6,
+   "Nissa": 5,
+   "Desecrator": 4,
+   "Renzo": 4,
+   "Raina": 3,
+   "Vex": 3,
+   "Zeri": 3
+  },
+  "unmodelled": []
+ },
+ "cache": {
+  "hits": 38373,
+  "misses": 13360
+ },
+ "seconds": 1271
+}

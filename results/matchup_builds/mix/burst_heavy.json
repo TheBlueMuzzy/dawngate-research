@@ -1,0 +1,10 @@
+{
+ "note": "step (h): the burst_heavy archetype's mean physical share (its comps, data/enemy_pools.json)",
+ "mixes": [
+  {
+   "physical_share": 0.585,
+   "weight": 1.0,
+   "label": "burst_heavy"
+  }
+ ]
+}

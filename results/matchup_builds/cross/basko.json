@@ -1,0 +1,819 @@
+{
+ "shaper": "basko",
+ "builds": {
+  "basic": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Ruin",
+   "Justice"
+  ],
+  "physical_heavy/default": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Equilibrium",
+   "Justice"
+  ],
+  "physical_heavy/default/best_found": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Equilibrium",
+   "Justice"
+  ],
+  "physical_heavy/duel_heavy": [
+   "Conquest",
+   "Strife",
+   "Equilibrium",
+   "Ambition",
+   "Passion",
+   "Creation"
+  ],
+  "physical_heavy/duel_heavy/best_found": [
+   "Conquest",
+   "Strife",
+   "Equilibrium",
+   "Ambition",
+   "Passion",
+   "Creation"
+  ],
+  "magic_heavy/default": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Ruin",
+   "Justice"
+  ],
+  "magic_heavy/default/best_found": [
+   "Conquest",
+   "Faith",
+   "Fluidity",
+   "Judgement",
+   "Decay",
+   "Ambition"
+  ],
+  "magic_heavy/duel_heavy": [
+   "Conquest",
+   "Strife",
+   "Hope",
+   "Valor",
+   "Ambition",
+   "Subjugation"
+  ],
+  "magic_heavy/duel_heavy/best_found": [
+   "Conquest",
+   "Strife",
+   "Hope",
+   "Valor",
+   "Ambition",
+   "Subjugation"
+  ],
+  "burst_heavy/default": [
+   "Conquest",
+   "Strife",
+   "Judgement",
+   "Faith",
+   "Equilibrium",
+   "Impulse"
+  ],
+  "burst_heavy/default/best_found": [
+   "Conquest",
+   "Strife",
+   "Judgement",
+   "Faith",
+   "Equilibrium",
+   "Impulse"
+  ],
+  "burst_heavy/duel_heavy": [
+   "Conquest",
+   "Strife",
+   "Valor",
+   "Order",
+   "Subjugation",
+   "Rebirth"
+  ],
+  "burst_heavy/duel_heavy/best_found": [
+   "Conquest",
+   "Strife",
+   "Valor",
+   "Order",
+   "Subjugation",
+   "Rebirth"
+  ],
+  "cc_heavy/default": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Equilibrium",
+   "Justice"
+  ],
+  "cc_heavy/default/best_found": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Equilibrium",
+   "Justice"
+  ],
+  "cc_heavy/duel_heavy": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Ruin",
+   "Justice"
+  ],
+  "cc_heavy/duel_heavy/best_found": [
+   "Conquest",
+   "Decay",
+   "Order",
+   "Valor",
+   "Adamance",
+   "Ambition"
+  ],
+  "tanky/default": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Equilibrium",
+   "Justice"
+  ],
+  "tanky/default/best_found": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Equilibrium",
+   "Justice"
+  ],
+  "tanky/duel_heavy": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Equilibrium",
+   "Justice"
+  ],
+  "tanky/duel_heavy/best_found": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Equilibrium",
+   "Justice"
+  ],
+  "balanced/default": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Hope",
+   "Justice"
+  ],
+  "balanced/default/best_found": [
+   "Conquest",
+   "Strife",
+   "Ambition",
+   "Judgement",
+   "Hope",
+   "Justice"
+  ],
+  "balanced/duel_heavy": [
+   "Conquest",
+   "Strife",
+   "Judgement",
+   "Hope",
+   "Ambition",
+   "Preservation"
+  ],
+  "balanced/duel_heavy/best_found": [
+   "Conquest",
+   "Strife",
+   "Judgement",
+   "Hope",
+   "Ambition",
+   "Preservation"
+  ]
+ },
+ "means": {
+  "physical_heavy": {
+   "basic": {
+    "default": 0.1257,
+    "duel_heavy": 0.1169
+   },
+   "physical_heavy/default": {
+    "default": 0.1774,
+    "duel_heavy": 0.1783
+   },
+   "physical_heavy/default/best_found": {
+    "default": 0.1774,
+    "duel_heavy": 0.1783
+   },
+   "physical_heavy/duel_heavy": {
+    "default": 0.2091,
+    "duel_heavy": 0.2173
+   },
+   "physical_heavy/duel_heavy/best_found": {
+    "default": 0.2091,
+    "duel_heavy": 0.2173
+   },
+   "magic_heavy/default": {
+    "default": 0.1257,
+    "duel_heavy": 0.1169
+   },
+   "magic_heavy/default/best_found": {
+    "default": -0.0658,
+    "duel_heavy": -0.1081
+   },
+   "magic_heavy/duel_heavy": {
+    "default": 0.1198,
+    "duel_heavy": 0.1165
+   },
+   "magic_heavy/duel_heavy/best_found": {
+    "default": 0.1198,
+    "duel_heavy": 0.1165
+   },
+   "burst_heavy/default": {
+    "default": 0.1143,
+    "duel_heavy": 0.1013
+   },
+   "burst_heavy/default/best_found": {
+    "default": 0.1143,
+    "duel_heavy": 0.1013
+   },
+   "burst_heavy/duel_heavy": {
+    "default": 0.1268,
+    "duel_heavy": 0.1235
+   },
+   "burst_heavy/duel_heavy/best_found": {
+    "default": 0.1268,
+    "duel_heavy": 0.1235
+   },
+   "cc_heavy/default": {
+    "default": 0.1774,
+    "duel_heavy": 0.1783
+   },
+   "cc_heavy/default/best_found": {
+    "default": 0.1774,
+    "duel_heavy": 0.1783
+   },
+   "cc_heavy/duel_heavy": {
+    "default": 0.1257,
+    "duel_heavy": 0.1169
+   },
+   "cc_heavy/duel_heavy/best_found": {
+    "default": 0.1404,
+    "duel_heavy": 0.1412
+   },
+   "tanky/default": {
+    "default": 0.1774,
+    "duel_heavy": 0.1783
+   },
+   "tanky/default/best_found": {
+    "default": 0.1774,
+    "duel_heavy": 0.1783
+   },
+   "tanky/duel_heavy": {
+    "default": 0.1774,
+    "duel_heavy": 0.1783
+   },
+   "tanky/duel_heavy/best_found": {
+    "default": 0.1774,
+    "duel_heavy": 0.1783
+   },
+   "balanced/default": {
+    "default": 0.148,
+    "duel_heavy": 0.1456
+   },
+   "balanced/default/best_found": {
+    "default": 0.148,
+    "duel_heavy": 0.1456
+   },
+   "balanced/duel_heavy": {
+    "default": 0.1562,
+    "duel_heavy": 0.1564
+   },
+   "balanced/duel_heavy/best_found": {
+    "default": 0.1562,
+    "duel_heavy": 0.1564
+   }
+  },
+  "magic_heavy": {
+   "basic": {
+    "default": 0.0117,
+    "duel_heavy": -0.0233
+   },
+   "physical_heavy/default": {
+    "default": 0.0302,
+    "duel_heavy": -0.0016
+   },
+   "physical_heavy/default/best_found": {
+    "default": 0.0302,
+    "duel_heavy": -0.0016
+   },
+   "physical_heavy/duel_heavy": {
+    "default": 0.0024,
+    "duel_heavy": -0.0328
+   },
+   "physical_heavy/duel_heavy/best_found": {
+    "default": 0.0024,
+    "duel_heavy": -0.0328
+   },
+   "magic_heavy/default": {
+    "default": 0.0117,
+    "duel_heavy": -0.0233
+   },
+   "magic_heavy/default/best_found": {
+    "default": 0.0185,
+    "duel_heavy": -0.0187
+   },
+   "magic_heavy/duel_heavy": {
+    "default": 0.1117,
+    "duel_heavy": 0.1054
+   },
+   "magic_heavy/duel_heavy/best_found": {
+    "default": 0.1117,
+    "duel_heavy": 0.1054
+   },
+   "burst_heavy/default": {
+    "default": 0.1019,
+    "duel_heavy": 0.0843
+   },
+   "burst_heavy/default/best_found": {
+    "default": 0.1019,
+    "duel_heavy": 0.0843
+   },
+   "burst_heavy/duel_heavy": {
+    "default": 0.1066,
+    "duel_heavy": 0.0977
+   },
+   "burst_heavy/duel_heavy/best_found": {
+    "default": 0.1066,
+    "duel_heavy": 0.0977
+   },
+   "cc_heavy/default": {
+    "default": 0.0302,
+    "duel_heavy": -0.0016
+   },
+   "cc_heavy/default/best_found": {
+    "default": 0.0302,
+    "duel_heavy": -0.0016
+   },
+   "cc_heavy/duel_heavy": {
+    "default": 0.0117,
+    "duel_heavy": -0.0233
+   },
+   "cc_heavy/duel_heavy/best_found": {
+    "default": 0.0124,
+    "duel_heavy": -0.0136
+   },
+   "tanky/default": {
+    "default": 0.0302,
+    "duel_heavy": -0.0016
+   },
+   "tanky/default/best_found": {
+    "default": 0.0302,
+    "duel_heavy": -0.0016
+   },
+   "tanky/duel_heavy": {
+    "default": 0.0302,
+    "duel_heavy": -0.0016
+   },
+   "tanky/duel_heavy/best_found": {
+    "default": 0.0302,
+    "duel_heavy": -0.0016
+   },
+   "balanced/default": {
+    "default": 0.0809,
+    "duel_heavy": 0.063
+   },
+   "balanced/default/best_found": {
+    "default": 0.0809,
+    "duel_heavy": 0.063
+   },
+   "balanced/duel_heavy": {
+    "default": 0.1031,
+    "duel_heavy": 0.0909
+   },
+   "balanced/duel_heavy/best_found": {
+    "default": 0.1031,
+    "duel_heavy": 0.0909
+   }
+  },
+  "burst_heavy": {
+   "basic": {
+    "default": 0.0228,
+    "duel_heavy": -0.0097
+   },
+   "physical_heavy/default": {
+    "default": 0.049,
+    "duel_heavy": 0.021
+   },
+   "physical_heavy/default/best_found": {
+    "default": 0.049,
+    "duel_heavy": 0.021
+   },
+   "physical_heavy/duel_heavy": {
+    "default": 0.0418,
+    "duel_heavy": 0.0143
+   },
+   "physical_heavy/duel_heavy/best_found": {
+    "default": 0.0418,
+    "duel_heavy": 0.0143
+   },
+   "magic_heavy/default": {
+    "default": 0.0228,
+    "duel_heavy": -0.0097
+   },
+   "magic_heavy/default/best_found": {
+    "default": -0.0163,
+    "duel_heavy": -0.0572
+   },
+   "magic_heavy/duel_heavy": {
+    "default": 0.1106,
+    "duel_heavy": 0.1043
+   },
+   "magic_heavy/duel_heavy/best_found": {
+    "default": 0.1106,
+    "duel_heavy": 0.1043
+   },
+   "burst_heavy/default": {
+    "default": 0.0945,
+    "duel_heavy": 0.0751
+   },
+   "burst_heavy/default/best_found": {
+    "default": 0.0945,
+    "duel_heavy": 0.0751
+   },
+   "burst_heavy/duel_heavy": {
+    "default": 0.1107,
+    "duel_heavy": 0.1029
+   },
+   "burst_heavy/duel_heavy/best_found": {
+    "default": 0.1107,
+    "duel_heavy": 0.1029
+   },
+   "cc_heavy/default": {
+    "default": 0.049,
+    "duel_heavy": 0.021
+   },
+   "cc_heavy/default/best_found": {
+    "default": 0.049,
+    "duel_heavy": 0.021
+   },
+   "cc_heavy/duel_heavy": {
+    "default": 0.0228,
+    "duel_heavy": -0.0097
+   },
+   "cc_heavy/duel_heavy/best_found": {
+    "default": 0.0337,
+    "duel_heavy": 0.0113
+   },
+   "tanky/default": {
+    "default": 0.049,
+    "duel_heavy": 0.021
+   },
+   "tanky/default/best_found": {
+    "default": 0.049,
+    "duel_heavy": 0.021
+   },
+   "tanky/duel_heavy": {
+    "default": 0.049,
+    "duel_heavy": 0.021
+   },
+   "tanky/duel_heavy/best_found": {
+    "default": 0.049,
+    "duel_heavy": 0.021
+   },
+   "balanced/default": {
+    "default": 0.0824,
+    "duel_heavy": 0.0648
+   },
+   "balanced/default/best_found": {
+    "default": 0.0824,
+    "duel_heavy": 0.0648
+   },
+   "balanced/duel_heavy": {
+    "default": 0.1041,
+    "duel_heavy": 0.092
+   },
+   "balanced/duel_heavy/best_found": {
+    "default": 0.1041,
+    "duel_heavy": 0.092
+   }
+  },
+  "cc_heavy": {
+   "basic": {
+    "default": 0.0957,
+    "duel_heavy": 0.0801
+   },
+   "physical_heavy/default": {
+    "default": 0.1422,
+    "duel_heavy": 0.1352
+   },
+   "physical_heavy/default/best_found": {
+    "default": 0.1422,
+    "duel_heavy": 0.1352
+   },
+   "physical_heavy/duel_heavy": {
+    "default": 0.1639,
+    "duel_heavy": 0.162
+   },
+   "physical_heavy/duel_heavy/best_found": {
+    "default": 0.1639,
+    "duel_heavy": 0.162
+   },
+   "magic_heavy/default": {
+    "default": 0.0957,
+    "duel_heavy": 0.0801
+   },
+   "magic_heavy/default/best_found": {
+    "default": -0.0541,
+    "duel_heavy": -0.095
+   },
+   "magic_heavy/duel_heavy": {
+    "default": 0.1143,
+    "duel_heavy": 0.1096
+   },
+   "magic_heavy/duel_heavy/best_found": {
+    "default": 0.1143,
+    "duel_heavy": 0.1096
+   },
+   "burst_heavy/default": {
+    "default": 0.1072,
+    "duel_heavy": 0.0923
+   },
+   "burst_heavy/default/best_found": {
+    "default": 0.1072,
+    "duel_heavy": 0.0923
+   },
+   "burst_heavy/duel_heavy": {
+    "default": 0.118,
+    "duel_heavy": 0.1125
+   },
+   "burst_heavy/duel_heavy/best_found": {
+    "default": 0.118,
+    "duel_heavy": 0.1125
+   },
+   "cc_heavy/default": {
+    "default": 0.1422,
+    "duel_heavy": 0.1352
+   },
+   "cc_heavy/default/best_found": {
+    "default": 0.1422,
+    "duel_heavy": 0.1352
+   },
+   "cc_heavy/duel_heavy": {
+    "default": 0.0957,
+    "duel_heavy": 0.0801
+   },
+   "cc_heavy/duel_heavy/best_found": {
+    "default": 0.1128,
+    "duel_heavy": 0.1073
+   },
+   "tanky/default": {
+    "default": 0.1422,
+    "duel_heavy": 0.1352
+   },
+   "tanky/default/best_found": {
+    "default": 0.1422,
+    "duel_heavy": 0.1352
+   },
+   "tanky/duel_heavy": {
+    "default": 0.1422,
+    "duel_heavy": 0.1352
+   },
+   "tanky/duel_heavy/best_found": {
+    "default": 0.1422,
+    "duel_heavy": 0.1352
+   },
+   "balanced/default": {
+    "default": 0.1315,
+    "duel_heavy": 0.1253
+   },
+   "balanced/default/best_found": {
+    "default": 0.1315,
+    "duel_heavy": 0.1253
+   },
+   "balanced/duel_heavy": {
+    "default": 0.14,
+    "duel_heavy": 0.1363
+   },
+   "balanced/duel_heavy/best_found": {
+    "default": 0.14,
+    "duel_heavy": 0.1363
+   }
+  },
+  "tanky": {
+   "basic": {
+    "default": 0.1286,
+    "duel_heavy": 0.1205
+   },
+   "physical_heavy/default": {
+    "default": 0.1793,
+    "duel_heavy": 0.1808
+   },
+   "physical_heavy/default/best_found": {
+    "default": 0.1793,
+    "duel_heavy": 0.1808
+   },
+   "physical_heavy/duel_heavy": {
+    "default": 0.2056,
+    "duel_heavy": 0.2131
+   },
+   "physical_heavy/duel_heavy/best_found": {
+    "default": 0.2056,
+    "duel_heavy": 0.2131
+   },
+   "magic_heavy/default": {
+    "default": 0.1286,
+    "duel_heavy": 0.1205
+   },
+   "magic_heavy/default/best_found": {
+    "default": -0.0648,
+    "duel_heavy": -0.1051
+   },
+   "magic_heavy/duel_heavy": {
+    "default": 0.1138,
+    "duel_heavy": 0.1093
+   },
+   "magic_heavy/duel_heavy/best_found": {
+    "default": 0.1138,
+    "duel_heavy": 0.1093
+   },
+   "burst_heavy/default": {
+    "default": 0.1116,
+    "duel_heavy": 0.0984
+   },
+   "burst_heavy/default/best_found": {
+    "default": 0.1116,
+    "duel_heavy": 0.0984
+   },
+   "burst_heavy/duel_heavy": {
+    "default": 0.1271,
+    "duel_heavy": 0.1241
+   },
+   "burst_heavy/duel_heavy/best_found": {
+    "default": 0.1271,
+    "duel_heavy": 0.1241
+   },
+   "cc_heavy/default": {
+    "default": 0.1793,
+    "duel_heavy": 0.1808
+   },
+   "cc_heavy/default/best_found": {
+    "default": 0.1793,
+    "duel_heavy": 0.1808
+   },
+   "cc_heavy/duel_heavy": {
+    "default": 0.1286,
+    "duel_heavy": 0.1205
+   },
+   "cc_heavy/duel_heavy/best_found": {
+    "default": 0.1393,
+    "duel_heavy": 0.14
+   },
+   "tanky/default": {
+    "default": 0.1793,
+    "duel_heavy": 0.1808
+   },
+   "tanky/default/best_found": {
+    "default": 0.1793,
+    "duel_heavy": 0.1808
+   },
+   "tanky/duel_heavy": {
+    "default": 0.1793,
+    "duel_heavy": 0.1808
+   },
+   "tanky/duel_heavy/best_found": {
+    "default": 0.1793,
+    "duel_heavy": 0.1808
+   },
+   "balanced/default": {
+    "default": 0.1489,
+    "duel_heavy": 0.1468
+   },
+   "balanced/default/best_found": {
+    "default": 0.1489,
+    "duel_heavy": 0.1468
+   },
+   "balanced/duel_heavy": {
+    "default": 0.1528,
+    "duel_heavy": 0.1524
+   },
+   "balanced/duel_heavy/best_found": {
+    "default": 0.1528,
+    "duel_heavy": 0.1524
+   }
+  },
+  "balanced": {
+   "basic": {
+    "default": 0.0474,
+    "duel_heavy": 0.0205
+   },
+   "physical_heavy/default": {
+    "default": 0.0822,
+    "duel_heavy": 0.0616
+   },
+   "physical_heavy/default/best_found": {
+    "default": 0.0822,
+    "duel_heavy": 0.0616
+   },
+   "physical_heavy/duel_heavy": {
+    "default": 0.0805,
+    "duel_heavy": 0.0612
+   },
+   "physical_heavy/duel_heavy/best_found": {
+    "default": 0.0805,
+    "duel_heavy": 0.0612
+   },
+   "magic_heavy/default": {
+    "default": 0.0474,
+    "duel_heavy": 0.0205
+   },
+   "magic_heavy/default/best_found": {
+    "default": -0.0336,
+    "duel_heavy": -0.077
+   },
+   "magic_heavy/duel_heavy": {
+    "default": 0.1019,
+    "duel_heavy": 0.0937
+   },
+   "magic_heavy/duel_heavy/best_found": {
+    "default": 0.1019,
+    "duel_heavy": 0.0937
+   },
+   "burst_heavy/default": {
+    "default": 0.0944,
+    "duel_heavy": 0.0752
+   },
+   "burst_heavy/default/best_found": {
+    "default": 0.0944,
+    "duel_heavy": 0.0752
+   },
+   "burst_heavy/duel_heavy": {
+    "default": 0.1029,
+    "duel_heavy": 0.0932
+   },
+   "burst_heavy/duel_heavy/best_found": {
+    "default": 0.1029,
+    "duel_heavy": 0.0932
+   },
+   "cc_heavy/default": {
+    "default": 0.0822,
+    "duel_heavy": 0.0616
+   },
+   "cc_heavy/default/best_found": {
+    "default": 0.0822,
+    "duel_heavy": 0.0616
+   },
+   "cc_heavy/duel_heavy": {
+    "default": 0.0474,
+    "duel_heavy": 0.0205
+   },
+   "cc_heavy/duel_heavy/best_found": {
+    "default": 0.0534,
+    "duel_heavy": 0.0351
+   },
+   "tanky/default": {
+    "default": 0.0822,
+    "duel_heavy": 0.0616
+   },
+   "tanky/default/best_found": {
+    "default": 0.0822,
+    "duel_heavy": 0.0616
+   },
+   "tanky/duel_heavy": {
+    "default": 0.0822,
+    "duel_heavy": 0.0616
+   },
+   "tanky/duel_heavy/best_found": {
+    "default": 0.0822,
+    "duel_heavy": 0.0616
+   },
+   "balanced/default": {
+    "default": 0.1,
+    "duel_heavy": 0.0864
+   },
+   "balanced/default/best_found": {
+    "default": 0.1,
+    "duel_heavy": 0.0864
+   },
+   "balanced/duel_heavy": {
+    "default": 0.1154,
+    "duel_heavy": 0.1059
+   },
+   "balanced/duel_heavy/best_found": {
+    "default": 0.1154,
+    "duel_heavy": 0.1059
+   }
+  }
+ }
+}

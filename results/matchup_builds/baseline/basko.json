@@ -1,0 +1,40 @@
+{
+ "shaper": "basko",
+ "pierce": {
+  "basic": {
+   "Judgement": {
+    "at": 4,
+    "by_slot": {
+     "1": {
+      "default": 0.1243,
+      "duel_heavy": 0.1295
+     },
+     "2": {
+      "default": 0.1432,
+      "duel_heavy": 0.1412
+     },
+     "3": {
+      "default": 0.1662,
+      "duel_heavy": 0.1663
+     },
+     "4": {
+      "default": 0.1618,
+      "duel_heavy": 0.1609
+     },
+     "5": {
+      "default": 0.1533,
+      "duel_heavy": 0.1501
+     },
+     "6": {
+      "default": 0.1441,
+      "duel_heavy": 0.1381
+     }
+    },
+    "best": {
+     "default": 3,
+     "duel_heavy": 3
+    }
+   }
+  }
+ }
+}
