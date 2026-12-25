@@ -22,7 +22,7 @@
 - BUILT 2026-12-25: Live Coach version 1. Start: "Start Live Coach.cmd" in the repo (shortcut on the laptop's desktop). Not yet tried in a real running match, only on recordings played back as live.
 - How it works: tools/live_coach/server.mjs (watches the game's folder, own Edge window on the second screen, port 5310) -> engine.mjs (all grades + messages, shared by live and finished files) -> page.html. Finished matches: results/live_coach/ (git-ignored, this computer only) = Your Average + past report cards.
 - Proof: engine = mock-up 6 exactly on both recordings, before two wanted changes: camps now as his team's minimap shows them; Your Average only counts matches that lasted that long. Tests: `node --test tools/live_coach/*.test.mjs tools/live_feed/*.test.mjs` (16). Try without playing: `node tools/live_coach/demo.mjs <match folder> --speed 10`.
-- MUZZY 2026-12-25: "i'm okay with the pings"; item buys sound different from map pings (built: two sounds in page.html, SOUNDS). Vim grade stays ("2.a really but maybe 2 different ones?": asked what the 2 are).
+- MUZZY 2026-12-25: "i'm okay with the pings"; item buys sound different from map pings (built: two sounds in page.html, SOUNDS). Vim grade stays, one grade ("2 different ones" meant the two sounds: done).
 - Muzzy: play one This PC match with it on.
 - NEXT: his notes from that match -> fix -> /deliver.
 - PC status unknown (he lost remote access 2026-12-25): its last push was 5667521, 2026-12-24 21:31.
