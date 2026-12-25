@@ -16,6 +16,7 @@
 - 2026-12-25: mock-up 5: box never blank (weakest of Farm / Objectives / KDA), This Game / Your Average / Community Average, Parasite + assists read from Vim jumps (DESIGN.md).
 - 2026-12-25: mock-up 6 BUILT: on the expected value = A in all five grades (score.mjs + tests), the shaper's own camps instead of "Farm more" (DESIGN.md).
 - DECIDED 2026-12-25 (Muzzy): start = Resilience + 3 potions for everyone, Power + 3 for Viridian; "every time we add a new shaper, we test this" (tools/starting_items.py). In the mock-up (first message) and in the guide site code; the live site gets it at the next /deliver. Python on the laptop = a portable copy in a temp folder, not installed.
+- MEASURED 2026-12-25 (Muzzy asked): at buff camps, buff monster first beats small ones first when fighting the whole camp (3-12 s faster for 5 of 6, same or more Health; Salous 6 s faster but 60 Health lower; Viridian 4 s slower but dips far less). `tools/buff_camp_order.py <tools folder>` -> results/buff_camp_order.txt. Sim only.
 - NEXT: his look at mock-up 6 -> page.html / RULES in grade.mjs, rebuild, reopen. When he likes it: /define the first version. No live app before he says so.
 - PC status unknown (he lost remote access 2026-12-25): its last push was 5667521, 2026-12-24 21:31.
 - He should copy B:\\Dawngate\\logs\\hosts (4 Petrus matches) on the PC before about 2027-01-20.

@@ -1,0 +1,86 @@
+petrus target knob biggest
+
+basko all_in
+  sim        clear  241.4 (240..243) buffcamps  48.8s hp   799 (683..858) low   533 (527..536) taken  2395 pots left 0.0 L5
+  small      clear  247.9 (245..251) buffcamps  57.0s hp   625 (575..700) low   430 (430..431) taken  2774 pots left 0.0 L5
+  small_hold clear  247.9 (245..251) buffcamps  57.0s hp   697 (652..724) low   474 (466..490) taken  2511 pots left 0.0 L5
+  weave      clear  243.7 (241..247) buffcamps  54.4s hp   647 (608..712) low   444 (442..449) taken  2707 pots left 0.0 L5
+  big        clear  240.4 (239..242) buffcamps  47.8s hp   754 (684..858) low   533 (527..536) taken  2414 pots left 0.0 L5
+
+basko one_by_one
+  sim        clear  269.0 (268..271) buffcamps  57.2s hp   792 (774..801) low   530 (527..536) taken  2207 pots left 0.0 L5
+  small      clear  270.6 (269..272) buffcamps  59.9s hp   759 (727..786) low   430 (430..431) taken  2492 pots left 0.0 L5
+  small_hold clear  270.9 (269..273) buffcamps  60.6s hp   799 (794..801) low   474 (466..490) taken  2157 pots left 0.0 L5
+  weave      clear  266.8 (266..268) buffcamps  56.9s hp   785 (774..790) low   444 (442..449) taken  2424 pots left 0.0 L5
+  big        clear  269.0 (268..271) buffcamps  57.2s hp   792 (774..801) low   530 (527..536) taken  2207 pots left 0.0 L5
+
+petrus all_in
+  sim        clear  195.8 (195..196) buffcamps  35.6s hp   494 (444..529) low   449 (419..464) taken  2136 pots left 0.0 L5
+  small      clear  201.8 (202..202) buffcamps  41.4s hp   499 (470..523) low   469 (445..485) taken  2143 pots left 0.0 L5
+  small_hold clear  201.8 (202..202) buffcamps  41.4s hp   499 (470..523) low   469 (445..485) taken  2143 pots left 0.0 L5
+  weave      clear  199.8 (199..200) buffcamps  38.7s hp   452 (420..478) low   427 (395..453) taken  2194 pots left 0.0 L5
+  big        clear  195.8 (195..196) buffcamps  35.6s hp   494 (444..529) low   449 (419..464) taken  2136 pots left 0.0 L5
+
+petrus one_by_one
+  sim        clear  277.6 (276..279) buffcamps  59.6s hp   565 (558..578) low   505 (505..506) taken  2385 pots left 0.0 L5
+  small      clear  264.6 (263..266) buffcamps  50.3s hp   453 (445..464) low   428 (420..439) taken  2428 pots left 0.0 L5
+  small_hold clear  270.7 (270..272) buffcamps  56.5s hp   580 (557..609) low   479 (477..480) taken  2180 pots left 0.0 L5
+  weave      clear  267.5 (266..269) buffcamps  53.1s hp   420 (400..441) low   395 (375..416) taken  2459 pots left 0.0 L5
+  big        clear  284.7 (284..287) buffcamps  66.3s hp   560 (549..569) low   521 (520..522) taken  2408 pots left 0.0 L5
+
+salous all_in
+  sim        clear  280.1 (280..281) buffcamps  58.6s hp   619 (570..672) low   421 (420..421) taken  2483 pots left 0.0 L5
+  small      clear  280.5 (280..282) buffcamps  58.9s hp   604 (554..667) low   418 (417..420) taken  2501 pots left 0.0 L5
+  small_hold clear  280.7 (280..282) buffcamps  60.5s hp   630 (582..670) low   412 (411..414) taken  2478 pots left 0.0 L5
+  weave      clear  274.8 (275..275) buffcamps  53.8s hp   571 (502..607) low   407 (397..425) taken  2533 pots left 0.0 L5
+  big        clear  274.2 (274..274) buffcamps  52.4s hp   545 (497..603) low   387 (386..388) taken  2545 pots left 0.0 L5
+
+salous one_by_one
+  sim        clear  352.1 (350..354) buffcamps  81.2s hp   675 (675..676) low   504 (502..509) taken  2653 pots left 0.0 L5
+  small      clear  330.4 (329..332) buffcamps  67.0s hp   626 (614..633) low   376 (367..396) taken  2656 pots left 0.0 L5
+  small_hold clear  341.1 (340..343) buffcamps  75.4s hp   681 (681..682) low   436 (435..437) taken  2441 pots left 0.0 L5
+  weave      clear  344.2 (342..347) buffcamps  74.6s hp   461 (439..490) low   347 (344..348) taken  2888 pots left 0.0 L5
+  big        clear  352.1 (350..354) buffcamps  81.2s hp   675 (675..676) low   504 (502..509) taken  2653 pots left 0.0 L5
+
+freia all_in
+  sim        clear  202.7 (201..204) buffcamps  36.1s hp   298 (295..300) low   270 (267..272) taken  1900 pots left 0.0 L5
+  small      clear  206.0 (205..208) buffcamps  38.8s hp   195 (178..219) low   167 (150..191) taken  2043 pots left 0.0 L5
+  small_hold clear  206.0 (205..208) buffcamps  38.8s hp   331 (313..347) low   303 (285..319) taken  1866 pots left 0.0 L5
+  weave      clear  205.3 (204..206) buffcamps  37.2s hp   141 (106..164) low   112 (76..137) taken  2095 pots left 0.0 L5
+  big        clear  202.9 (202..205) buffcamps  36.2s hp   328 (324..331) low   299 (296..302) taken  1871 pots left 0.0 L5
+
+freia one_by_one
+  sim        clear  209.8 (208..212) buffcamps  38.8s hp   711 (675..732) low   540 (540..540) taken  1478 pots left 0.0 L5
+  small      clear  210.7 (209..214) buffcamps  39.4s hp   497 (460..534) low   440 (430..458) taken  1752 pots left 0.0 L5
+  small_hold clear  212.5 (212..213) buffcamps  40.1s hp   619 (591..642) low   504 (501..508) taken  1562 pots left 0.0 L5
+  weave      clear  212.5 (212..213) buffcamps  39.0s hp   451 (434..472) low   421 (406..442) taken  1802 pots left 0.0 L5
+  big        clear  209.8 (208..212) buffcamps  38.8s hp   711 (675..732) low   540 (540..540) taken  1478 pots left 0.0 L5
+
+desecrator all_in
+  sim        clear  238.2 (237..240) buffcamps  48.3s hp   610 (586..656) low   478 (476..480) taken  2455 pots left 0.0 L5
+  small      clear  244.5 (244..245) buffcamps  56.0s hp   525 (492..556) low   476 (465..497) taken  2580 pots left 0.0 L5
+  small_hold clear  244.5 (244..245) buffcamps  56.0s hp   574 (541..604) low   477 (467..497) taken  2531 pots left 0.0 L5
+  weave      clear  234.4 (232..238) buffcamps  47.0s hp   584 (546..656) low   474 (472..477) taken  2475 pots left 0.0 L5
+  big        clear  232.3 (231..234) buffcamps  43.8s hp   626 (617..642) low   509 (508..512) taken  2457 pots left 0.0 L5
+
+desecrator one_by_one
+  sim        clear  279.9 (278..283) buffcamps  57.9s hp   712 (708..714) low   548 (547..548) taken  2276 pots left 0.0 L5
+  small      clear  271.1 (270..272) buffcamps  53.6s hp   764 (761..769) low   488 (479..505) taken  2369 pots left 0.0 L5
+  small_hold clear  278.1 (277..280) buffcamps  57.8s hp   726 (724..728) low   506 (498..522) taken  2244 pots left 0.0 L5
+  weave      clear  272.1 (271..273) buffcamps  54.5s hp   755 (734..767) low   482 (481..483) taken  2396 pots left 0.0 L5
+  big        clear  279.9 (278..283) buffcamps  57.9s hp   712 (708..714) low   548 (547..548) taken  2276 pots left 0.0 L5
+
+viridian all_in
+  sim        clear  255.1 (251..262) buffcamps  53.0s hp   865 (865..865) low   544 (540..553) taken  3181 pots left 0.0 L5
+  small      clear  251.5 (250..255) buffcamps  57.0s hp   865 (865..865) low   321 (319..327) taken  3385 pots left 0.0 L5
+  small_hold clear  251.5 (250..255) buffcamps  57.0s hp   865 (865..865) low   415 (413..418) taken  3055 pots left 0.0 L5
+  weave      clear  251.9 (250..256) buffcamps  57.7s hp   865 (865..865) low   286 (283..291) taken  3426 pots left 0.0 L5
+  big        clear  255.8 (251..263) buffcamps  53.2s hp   865 (865..865) low   558 (558..558) taken  3222 pots left 0.0 L5
+
+viridian one_by_one
+  sim        clear  254.2 (253..255) buffcamps  51.2s hp   870 (870..870) low   558 (558..558) taken  2725 pots left 0.7 L5
+  small      clear  252.1 (252..253) buffcamps  57.2s hp   870 (870..870) low   321 (319..327) taken  3116 pots left 0.0 L5
+  small_hold clear  253.6 (253..254) buffcamps  58.5s hp   870 (870..870) low   409 (408..412) taken  2725 pots left 0.0 L5
+  weave      clear  252.0 (251..253) buffcamps  57.1s hp   870 (870..870) low   317 (315..322) taken  3098 pots left 0.0 L5
+  big        clear  254.2 (253..255) buffcamps  51.2s hp   870 (870..870) low   558 (558..558) taken  2725 pots left 0.7 L5
+secs 4
