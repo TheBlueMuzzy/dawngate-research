@@ -21,7 +21,7 @@ b{font-weight:700}img{display:block}
 #now svg{width:74%}#now .serif{font-size:4.2rem;text-wrap:balance}#now p{margin:.6rem 0 0;font-size:2.1rem;font-weight:600}
 #now.flash{animation:f .8s}@keyframes f{0%,45%{box-shadow:0 0 0 .7rem #fff}100%{box-shadow:0 0 0 0 #fff0}}
 @media(prefers-reduced-motion:reduce){#now.flash{animation:none}}
-.buy{--f:#8a6410}.rank{--f:#23599f}.farm{--f:#23603d}.go{--f:#6a37a8}.none{--f:var(--panel)}.none>*{display:none!important}
+.buy{--f:#8a6410}.fight{--f:#23599f}.farm{--f:#23603d}.go{--f:#6a37a8}
 #soon{display:flex;flex-direction:column;gap:.55rem}
 h2{margin:0;font-size:1.6rem}
 .s{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;gap:1rem;align-items:center;font-size:1.5rem;font-weight:600;line-height:1.1}
@@ -99,7 +99,7 @@ h2{margin:0;font-size:1.6rem}
   <section class="panel" id="all"><div class="who"><img id="face" alt=""><span id="clock"></span></div><div class="rk" id="overall"></div><b style="font-size:1.4rem">Overall right now</b></section>
  </div>
  <div class="row" id="cats"></div>
- <div id="key"><span><i></i>You now</span><span><i class="us"></i>You usually</span><span><i class="ot"></i>Other players</span></div>
+ <div id="key"><span><i></i>This Game</span><span><i class="us"></i>Your Average</span><span><i class="ot"></i>Community Average</span></div>
  <div class="row" id="r3">
   <section class="panel" id="build"></section>
   <section class="panel"><div class="head"><h2>Abilities</h2><span id="lvl"></span></div><div class="lv" id="lv"></div></section>
@@ -114,9 +114,9 @@ const letter=v=>v==null?'–':D.bands.find(b=>v>=b[1])[0];
 const HUE={'S+':'#ffd75e',S:'#ffd75e',A:'#6fdc8c',B:'#7fb2ff',C:'#e8e4d8',D:'#ffa24a',F:'#ff6b66','–':'#8d8c86'},hue=v=>HUE[letter(v)];
 const SLOT={Q:'#f0666a',W:'#5aa2f0',E:'#5cc470',R:'#e6c263'};
 const TICK='<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-9"/></svg>';
-const CAMP={parasite:'parasite',well:'minimap-spirit-well',fungus:'fungus-medium',ugger:'ugger-medium',fish:'fish-medium',pig:'money-pig-large','buff-fungus':'shroomling-queen-fungus-buff','buff-ugger':'ugger-chieftain-buff','buff-fish':'scarscale-fish-buff'};
+const CAMP={parasite:'parasite',well:'minimap-spirit-well',fungus:'fungus-medium',ugger:'ugger-medium',fish:'fish-medium',pig:'money-pig-large',tower:'minimap-tower','buff-fungus':'shroomling-queen-fungus-buff','buff-ugger':'ugger-chieftain-buff','buff-fish':'scarscale-fish-buff'};
 const item=x=>IMG+'items/'+x.toLowerCase().replace(/ /g,'-')+'.png',abil=k=>`${IMG}abilities/${m.key}-${k.toLowerCase()}.png`;
-const art=a=>{if(!a)return '';const [k,v]=a.split(':');return `<img src="${k==='item'?item(v):k==='spell'?IMG+'spells/'+v.toLowerCase()+'.png':IMG+'camps/'+CAMP[v]+'.png'}" alt="">`};
+const art=a=>{if(!a)return '';const [k,v]=a.split(':');return `<img src="${k==='item'?item(v):k==='face'?`${IMG}portraits/${v}.png`:IMG+'camps/'+CAMP[v]+'.png'}" alt="">`};
 /* stat words in the game's colours, as in the guide */
 const WORDS='Health Regen per 5 Seconds|Health Regen|Regen/5s|Magic Resist(?:ance)?|MR|Lifedrain(?: [(]%[)])?|Movement Speed(?: [(]%[)])?|Mastery|Power|Haste|Health|Armor';
 const RE=new RegExp(`([(][+]\\d[\\d.]*%[^)]*[)]|(?:[+]?\\d[\\d.]*%?\\s)?(?:${WORDS}))`,'g');
@@ -131,17 +131,17 @@ const ICONS=["<g transform='rotate(40 12 12)'><path d='M5 2h11a4 4 0 0 1 4 4v3H5
 /* value -> words */
 const say=[v=>v+' legendaries',v=>n(Math.round(v))+' Vim',v=>(v>0?'+':'')+v+' (kills + assists - deaths)',v=>n(Math.round(v))+' killed',v=>v+' taken'];
 function bars(k,v){const [now,us,ot,lo,hi]=v,at=x=>Math.max(0,Math.min(100,100*(x-lo)/(hi-lo||1)));
- return `<div class="bar tipwrap" tabindex="0"><u><i style="width:${now==null?0:Math.max(2,at(now))}%"></i></u>${ot==null?'':`<s class="ot" style="left:${at(ot)}%"></s>`}${us==null?'':`<s class="us" style="left:${at(us)}%"></s>`}<div class="tip"><b>${now==null?'Not measured yet':'You now: '+say[k](now)}</b><p>You usually: ${us==null?'not known yet':say[k](us)}\nOther players: ${ot==null?'not known yet':say[k](ot)}\nBar runs from ${say[k](lo)} to ${say[k](hi)}</p></div></div>`}
+ return `<div class="bar tipwrap" tabindex="0"><u><i style="width:${now==null?0:Math.max(2,at(now))}%"></i></u>${ot==null?'':`<s class="ot" style="left:${at(ot)}%"></s>`}${us==null?'':`<s class="us" style="left:${at(us)}%"></s>`}<div class="tip"><b>${now==null?'Not measured yet':'This Game: '+say[k](now)}</b><p>Your Average: ${us==null?'not known yet':say[k](us)}\nCommunity Average: ${ot==null?'not known yet':say[k](ot)}\nBar runs from ${say[k](lo)} to ${say[k](hi)}</p></div></div>`}
 const big=(k,r)=>k===0?r[17][0]+(r[17][1]?`<small>+ ${r[17][1]}</small>`:''):k===2?r[16].join('/'):n(r[11+k][0]);
 const cat=(k,v,w,rows,val,extra='')=>`<section class="panel cat" style="--h:${hue(v)}"><div class="t"><b>${ICONS[k]}${NAMES[k]}</b>${w}</div><div><div class="mid"><div class="rk g" style="color:var(--h)">${letter(v)}</div><strong>${val??''}</strong></div>${extra}</div><div>${rows}</div></section>`;
 let m,t=317,shown=-1,timer=0,ac,last='';
 const lastOf=(a,s)=>Math.max(0,a.findLastIndex(x=>x[0]<=s));
-/* the same message back within two minutes stays silent */
-const loud=i=>{const o=m.orders[i];if(i<1||o[1]==='none')return false;const j=m.orders.findLastIndex((x,q)=>q<i&&x[2]===o[2]);return j<0||o[0]-m.orders[j+1][0]>120};
+/* only news pings; what to do meanwhile changes quietly. The same message back within two minutes stays silent */
+const loud=i=>{const o=m.orders[i];if(i<1||o[5])return false;const j=m.orders.findLastIndex((x,q)=>q<i&&x[2]===o[2]);return j<0||o[0]-m.orders[j+1][0]>120};
 function ping(){if($('snd').getAttribute('aria-pressed')!=='true')return;try{ac??=new AudioContext();[[880,0],[1320,.13]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+d;o.frequency.value=f;o.connect(g).connect(ac.destination);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.28,a+.01);g.gain.exponentialRampToValueAtTime(.0001,a+.3);o.start(a);o.stop(a+.35)})}catch{}}
 function put(id,html){const e=$(id);if(e._h!==html){e._h=html;e.innerHTML=html}} /* only touch what changed, so an open hover card stays open */
 function draw(alert){const r=m.rows[lastOf(m.rows,t)],b=m.rows[lastOf(m.rows,t-60)],i=lastOf(m.orders,t),o=m.orders[i];
- if(i!==shown){$('now').className=o[1];void $('now').offsetWidth}put('art',art(o[4]));$('art').className='art'+(/^(camp|spell)/.test(o[4]??'')?' small':'');put('do',o[2]);put('why',o[3]);
+ if(i!==shown){$('now').className=o[1];void $('now').offsetWidth}put('art',art(o[4]));$('art').className='art'+(/^camp/.test(o[4]??'')?' small':'');put('do',o[2]);put('why',o[3]);
  if(i!==shown&&alert&&loud(i)){ping();void $('now').offsetWidth;$('now').classList.add('flash')}shown=i;
  const up=m.soon[lastOf(m.soon,t)][1].filter(x=>x[2]>t);put('soon','<h2>Start thinking about</h2>'+(up.length?up.map(x=>`<div class="s ${x[2]-t<=20?'near':''}">${art(x[0])}<b>${x[1]}</b><span>${clock(x[2]-t)}</span></div>`).join(''):'<p style="font-size:1.5rem;color:var(--dim);margin:0">Nothing in the next two minutes.</p>'));
  $('clock').textContent=clock(t);put('overall',letter(r[6]));$('overall').style.color=hue(r[6]);
@@ -166,7 +166,7 @@ function report(){const a=m.mean,R=m.rows,L=R.at(-1),F=m.aims.at(-1);
  const line=j=>`<svg class="graph" viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="${NAMES[j]} over the match"><path d="M0 50H600" stroke="#8d8c86" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><polyline points="${R.filter(r=>r[j+1]!=null).map(r=>(r[0]/m.seconds*600).toFixed(0)+','+(97-r[j+1]*.94).toFixed(0)).join(' ')}" fill="none" stroke="${hue(a[j])}" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>`;
  $('rep').innerHTML=`<section class="panel top"><img src="${IMG}portraits/${m.key}.png" alt=""><div class="rk" style="color:${hue(a[5])}">${letter(a[5])}</div><div><h1 class="serif">${m.shaper}, ${m.won?'won':'lost'}</h1><p>${clock(m.seconds)}</p><p>${L[16][0]} kills, ${L[16][1]} death${L[16][1]===1?'':'s'}, ${L[16][2]} assist${L[16][2]===1?'':'s'}</p></div><div><h2>Best stretch</h2><p>${clock(best[1])} to ${clock(best[1]+300)}, averaging ${letter(best[0])}</p></div><div><h2>Work on next time</h2><p>${NAMES[k]}. Weakest ${clock(bad[1])} to ${clock(bad[1]+180)}, averaging ${letter(bad[0])}</p></div></section>
  <div class="row" id="e-cats" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NAMES.map((_,j)=>cat(j,a[j],'',bars(j,L[11+j]),big(j,L),line(j))).join('')}</div>
- <section class="panel"><div class="head"><h2>Final build</h2><span>Letters are your average over the whole match. Bars are the final numbers: tall white line = you usually, faint line = other players. Dashed line = other players.</span></div><div class="slots" style="margin-top:.8rem">${F[1].map(([x,c,own])=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''}" tabindex="0"><div class="pic"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${own?x:x+' (not finished)'}${itemTip(x)}</div>`).join('')}</div></section>`}
+ <section class="panel"><div class="head"><h2>Final build</h2><span>Letters are your average over the whole match. Bars are the final numbers: tall white line = Your Average, faint and dashed lines = Community Average.</span></div><div class="slots" style="margin-top:.8rem">${F[1].map(([x,c,own])=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''}" tabindex="0"><div class="pic"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${own?x:x+' (not finished)'}${itemTip(x)}</div>`).join('')}</div></section>`}
 function stop(){clearInterval(timer);timer=0;$('play').textContent='Play'}
 function view(e){$('hud').hidden=e;$('rep').hidden=!e;$('end').setAttribute('aria-pressed',e);if(e)stop()}
 function pick(i){m=D.matches[i];$('match').value=i;$('t').max=m.seconds;t=Math.min(t,m.seconds);shown=-1;$('face').src=`${IMG}portraits/${m.key}.png`;draw();report()}

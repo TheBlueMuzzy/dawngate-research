@@ -3,15 +3,16 @@
 // Everything Muzzy may want to change is in RULES. Grades: 0-100, 50 = a typical real jungler. Never bots (Muzzy, 2026-12-25).
 import fs from "node:fs";
 import path from "node:path";
-import { parseRecord } from "../../../tools/live_feed/feed.mjs";
+import { parseRecord, visibleTo } from "../../../tools/live_feed/feed.mjs";
 import { Bag, GRADES, at, guide, isFinal, isItem, itemCount, items, json, kdaScore, lineOf, planFor } from "./build.mjs";
 
 const RULES = {
   bands: [["S+", 95], ["S", 85], ["A", 65], ["B", 40], ["C", 20], ["D", 8], ["F", 0]],
   weights: { items: 20, vim: 20, kda: 20, farm: 20, objectives: 20 },
   firstGrade: { items: 275, vim: 0, kda: 0, farm: 120, objectives: 0 }, // too early to say anything before this second
-  farmMore: 25, farmFine: 40, // "Farm more" starts under the first grade number and stops over the second
-  eventSeconds: 45, buffSeconds: 20, // how long "Take Parasite" / "Take a spirit well" and "X buff up" stay
+  eventSeconds: 45, buffSeconds: 20, // how long "Take Parasite" / "Take a spirit well" stay as news; "X buff up" and "Buy <part>"
+  gankHealth: 0.6, killHealth: 0.35, killNear: 120, laneWidth: 25, // gank an enemy the team sees in a lane: hurt or on our half; news when nearly dead and close
+  standSeconds: 20, // when nothing new happens the box holds each suggestion at least this long
   sellGain: 300, // "Sell X for Y" only when Y is worth at least this much Vim more to him
   holdSeconds: 5, soonSeconds: 120,
   magicTeam: 0.6, physicalTeam: 0.4, // share of the enemy team's damage that is magic, counting kills
@@ -50,13 +51,16 @@ const CAMP = { Fungus: "fungus", Ugger: "ugger", Fish: "fish", Pig: "pig", Boar:
 const campOf = (k) => { const f = Object.keys(CAMP).find((x) => k.name.includes(x)); return (k.name.includes("Buff") ? "buff-" : "") + (CAMP[f] ?? "fungus"); };
 const CAMP_SAY = { fungus: "Fungus camp", ugger: "Ugger camp", fish: "Fish camp", pig: "Money pigs", "buff-fungus": "Haste buff", "buff-ugger": "Armor buff", "buff-fish": "Power buff" };
 
+const faceOf = (n) => { const k = n.toLowerCase().replace(/[^a-z]+/g, "-"); return fs.existsSync(path.join(import.meta.dirname, "../../../site/public/img/portraits", k + ".png")) ? "face:" + k : "camp:tower"; };
+
 function grade(dir) {
   const recs = fs.readFileSync(path.join(dir, fs.readdirSync(dir).find((n) => /^matchrec_/.test(n))), "utf8").split(/\r?\n/).filter(Boolean).map(parseRecord).filter(Boolean);
   const seats = recs.filter((r) => r.type === "P"), me = seats.find((s) => !s.bot), side = me.team === 1 ? 1 : -1;
   const shaper = nameOf(ids.shapers[me.noun]), sk = shaper.toLowerCase(), plan = planFor(sk), G = guide.shapers[sk];
-  const foes = seats.filter((s) => s.team !== me.team).map((s) => ({ seat: s.seat, name: nameOf(ids.shapers[s.noun]), kills: 0 }));
+  const foes = seats.filter((s) => s.team !== me.team).map((s) => ({ seat: s.seat, team: s.team, name: nameOf(ids.shapers[s.noun]), kills: 0 }));
   const bag = new Bag(), taken = [0, 0, 0], wells = {}, bind = {}, camps = {}, ranks = [], c = { k: 0, d: 0, a: 0, cs: 0 };
-  let para = { state: "U", since: 0 }, now = null, order = null, cand = null, candSince = 0, wellLocks = {}, next5 = 0, lastSec = -1, wellOpen = null, buffUp = null, farmLow = false;
+  let para = { state: "U", since: 0 }, now = null, order = null, cand = null, candSince = 0, wellLocks = {}, next5 = 0, lastSec = -1, wellOpen = null, buffUp = null, partSince = null, sc = {}, orderAt = 0, standing = false;
+  const lanes = {}, seen = {};
   const rows = [], orders = [], spells = [], soon = [], aims = [], recent = [];
 
   // The six items to aim for: what he already finished stays, then the core, then the flexible ones for this enemy team.
@@ -85,22 +89,37 @@ function grade(dir) {
     if (!out || !want || worth(want) - worth(out) < RULES.sellGain) return null;
     return now.vim + Math.floor(items.get(out).cost_total / 2) >= items.get(want).cost_total ? [out, want] : null; // a sale gives half back
   };
-  // The only messages he picked (2026-12-25), most fleeting first. Nothing else goes in this box.
+  // The nearest camp on our side that is up
+  const near = () => Object.values(camps).filter((k) => k.state === "A" && (k.x + k.y) * side < 20).sort((a, b) => Math.hypot(a.x - now.x, a.y - now.y) - Math.hypot(b.x - now.x, b.y - now.y))[0];
+  // An enemy in a lane who can be ganked. Only enemies his team can see right now (fair view).
+  const laneOf = (p) => Object.keys(lanes).find((l) => lanes[l].some((q, i, all) => { if (!i) return false; const a = all[i - 1], vx = q[0] - a[0], vy = q[1] - a[1], k = Math.max(0, Math.min(1, ((p.x - a[0]) * vx + (p.y - a[1]) * vy) / (vx * vx + vy * vy))); return Math.hypot(p.x - a[0] - k * vx, p.y - a[1] - k * vy) < RULES.laneWidth; }));
+  const gank = () => foes.map((f) => ({ ...f, p: seen[f.seat] })).filter((f) => f.p && f.p.state !== "D" && f.p.hp > 0 && visibleTo(me.team, f.team, f.p.seenBy)).map((f) => ({ ...f, lane: laneOf(f.p), health: f.p.hp / f.p.hpMax, pushed: (f.p.x + f.p.y) * side < 0, far: Math.hypot(f.p.x - now.x, f.p.y - now.y) }))
+    .filter((f) => f.lane && (f.health < RULES.gankHealth || f.pushed)).sort((a, b) => a.health - (a.pushed ? 0.3 : 0) - (b.health - (b.pushed ? 0.3 : 0)))[0];
+  const gankSay = (g) => ["fight", `Gank ${g.lane === "1" ? "top" : "bottom"}`, g.health < RULES.gankHealth ? `${g.name} is hurt` : `${g.name} is pushed up`, faceOf(g.name)];
+  // First what's new (his picks, 2026-12-25). Then there is always something to do (his words): whichever of
+  // Farm, Objectives and KDA grades lowest right now, if it can be done.
   const step = (t, a) => {
     if (para.state === "A" && t - para.since < RULES.eventSeconds) return ["go", "Take Parasite", "It just came up", "camp:parasite"];
     if (wellOpen !== null && t - wellOpen < RULES.eventSeconds) return ["go", "Take a spirit well", "Just unlocked", "camp:well"];
-    const learned = spells.map((x) => x[1]), spell = SPELLS[spells.length];
-    if (spell && now.level >= spell[0] && t > 5) { const n = spell[1].find((x) => !learned.includes(x)); if (n) return ["rank", `Consider ${n}`, "You can learn a spell", "spell:" + n]; }
+    const g = gank();
+    if (g && g.health < RULES.killHealth && g.far < RULES.killNear && now.state !== "D") return gankSay(g);
     const swap = sellFor(t, a);
     if (swap) return ["buy", `Sell ${swap[0]} for ${swap[1]}`, "Worth more to you now", "item:" + swap[1]];
     if (a.next && t > 200) {
-      const part = items.get(a.next).builds_from?.[0], have = `You have ${Math.floor(now.vim).toLocaleString("en-US")} Vim`;
-      if (now.vim >= bag.cost(a.next)) return ["buy", `Buy ${a.next}`, have, "item:" + a.next];
-      if (part && !bag.held.includes(part) && now.vim >= bag.cost(part)) return ["buy", `Buy ${part}`, `Builds into ${a.next}`, "item:" + part];
+      const part = items.get(a.next).builds_from?.[0];
+      if (now.vim >= bag.cost(a.next)) return ["buy", `Buy ${a.next}`, `You have ${Math.floor(now.vim).toLocaleString("en-US")} Vim`, "item:" + a.next];
+      if (!part || bag.held.includes(part) || now.vim < bag.cost(part)) partSince = null;
+      else { partSince ??= t; if (t - partSince < RULES.buffSeconds) return ["buy", `Buy ${part}`, `Builds into ${a.next}`, "item:" + part]; }
     }
     if (buffUp && t - buffUp[1] < RULES.buffSeconds) return ["farm", `${CAMP_SAY[buffUp[0]]} up`, "On your side", "camp:" + buffUp[0]];
-    if (farmLow) return ["farm", "Farm more", `${Math.max(1, Math.round(typical("farm", t) - c.cs))} behind other players`, "camp:fungus"];
-    return ["none", "", "", null];
+    const enemyWell = Object.values(wells).some((w) => w.owner !== me.team && w.locked === "0"), enemyBinding = Object.values(bind).some((b) => b.team !== me.team && b.state === "A");
+    const camp = near(), behind = Math.round(typical("farm", t) - c.cs);
+    const farm = ["farm", "Farm more", t < 90 ? "Camps open at 1:30" : behind > 0 ? `${behind} behind the community average` : camp ? `${CAMP_SAY[campOf(camp)]} is up` : "Take the minion waves", "camp:" + (camp ? campOf(camp) : "fungus"), 1];
+    const can = {
+      objectives: para.state === "A" ? ["go", "Take Parasite", "It's still up", "camp:parasite", 1] : enemyWell ? ["go", "Take a spirit well", "They hold one that's unlocked", "camp:well", 1] : enemyBinding && t > 300 ? ["go", "Take a binding", `Your team has ${taken[me.team]} objective${taken[me.team] === 1 ? "" : "s"}`, "camp:tower", 1] : null,
+      kda: g ? [...gankSay(g), 1] : null, farm,
+    };
+    return t < 240 ? farm : can[Object.keys(can).filter((k) => can[k]).sort((x, y) => (sc[x] ?? 50) - (sc[y] ?? 50))[0]];
   };
   const limit = (k, level) => (k === "R" ? [6, 11, 16].filter((x) => level >= x).length : Math.min(5, Math.ceil(level / 2)));
   // What to start thinking about: [icon, words, second it happens]
@@ -125,7 +144,9 @@ function grade(dir) {
       if (r.victim === me.seat) c.d++;
       if (r.assists.includes(me.seat)) c.a++;
       const f = foes.find((x) => x.seat === r.killer); if (f) f.kills++;
-    } else if (r.type === "E" && r.kind === "death") {
+    } else if (r.type === "L") lanes[r.fields[0]] = r.fields[1].split(";").map((p) => p.split(",").map(Number));
+    else if (r.type === "E" && r.kind === "death") {
+      if (r.fields[0] === "Objectives" && r.fields[1] === "8") taken[seats.find((p) => p.seat === Number(r.fields[3]))?.team ?? 0]++; // 8 = Parasite; the Vim agrees
       if (Number(r.fields[3]) === me.seat && ["Jungle", "Minions"].includes(r.fields[0]) && ["0", "1", "3"].includes(r.fields[1])) c.cs++;
     } else if (r.type === "E" && r.kind === "item" && r.seat === me.seat && r.result === "done") {
       const n = nameOf(ids.items[r.item]);
@@ -139,26 +160,30 @@ function grade(dir) {
       if (r.state === "D" && para.state === "A") para.died = t;
       if (r.state !== para.state) para = { ...para, state: r.state, since: t };
     } else if (r.type === "Q") {
-      if (wells[r.well] && wells[r.well] !== r.owner) { taken[r.owner]++; wellLocks[r.well] = t + 240; }
-      if (wells[r.well + "locked"] === "1" && r.locked === "0" && r.owner !== me.team) wellOpen = t;
-      wells[r.well] = r.owner; wells[r.well + "locked"] = r.locked;
+      const w = wells[r.well];
+      if (w && w.owner !== r.owner) { taken[r.owner]++; wellLocks[r.well] = t + 240; }
+      if (w?.locked === "1" && r.locked === "0" && r.owner !== me.team) wellOpen = t;
+      wells[r.well] = { owner: r.owner, locked: r.locked };
     } else if (r.type === "T" && r.fields[2] === "B") {
       const [id, team, , state] = r.fields;
-      if (bind[id] === "A" && state !== "A") taken[3 - team]++;
-      bind[id] = state;
+      if (bind[id]?.state === "A" && state !== "A") taken[3 - team]++;
+      bind[id] = { team: Number(team), state };
     } else if (r.type === "C" && r.seat === me.seat && r.kind === "rankup" && now) {
       const k = RANKS[Number(r.slot) - 3], have = ranks.filter((x) => x[1] === k).length; // slots 3-6 = Q W E R
       if (k && have < limit(k, now.level) && ranks.length < now.level - Math.floor(now.level / 10)) ranks.push([Math.round(t), k]); // the game refuses the rest
-    } else if (r.type === "S" && r.seat === me.seat) {
+    } else if (r.type === "S" && r.seat !== me.seat) seen[r.seat] = r;
+    else if (r.type === "S") {
       now = r;
       const sec = Math.floor(t);
       if (sec === lastSec) continue;
       lastSec = sec;
-      const farm = t < 300 ? 100 : place("farm", c.cs, t);
-      farmLow = farm < (farmLow ? RULES.farmFine : RULES.farmMore);
-      const a = aim(t), o = step(t, a), id = o[1] + o[4];
+      const mine = [itemCount(bag.held), r.vimTotal, kdaScore(c.k, c.d, c.a), c.cs, taken[me.team]];
+      const nothingYet = { kda: !(c.k + c.d + c.a), objectives: !mine[4] && typical("objectives", t) < 0.5 };
+      sc = Object.fromEntries(GRADES.map((g, k) => [g, t < RULES.firstGrade[g] || nothingYet[g] ? null : place(g, mine[k], t)]));
+      const a = aim(t), o = step(t, a), id = o[1] + o[2].replace(/[0-9,]+/, "");
       if (id !== cand) { cand = id; candSince = t; }
-      if (id !== order && t - candSince >= (order === null ? 0 : RULES.holdSeconds)) { order = id; orders.push([Math.round(t), ...o]); }
+      const ready = standing && o[4] ? t - orderAt >= RULES.standSeconds : t - candSince >= (order === null ? 0 : RULES.holdSeconds);
+      if (id !== order && ready) { order = id; orderAt = t; standing = !!o[4]; orders.push([Math.round(t), ...o]); }
       if (t < next5) continue;
       next5 += 5;
       recent.push([t, r.vimTotal]); if (recent.length > 24) recent.shift();
@@ -166,9 +191,7 @@ function grade(dir) {
       const part = a.next ? [items.get(a.next).cost_total - bag.cost(a.next), items.get(a.next).cost_total] : [0, 0];
       const view = JSON.stringify([a.slots.map((x) => [x.n, x.core, x.own]), a.next, a.why, part[0], part[1], bag.held.filter((n) => !isFinal(n))]);
       if (view !== aims.at(-1)?.[1]) aims.push([Math.round(t), view]);
-      const u = his(t), mine = [itemCount(bag.held), r.vimTotal, kdaScore(c.k, c.d, c.a), c.cs, taken[me.team]];
-      const nothingYet = { kda: !(c.k + c.d + c.a), objectives: !mine[4] && typical("objectives", t) < 0.5 };
-      const sc = Object.fromEntries(GRADES.map((g, k) => [g, t < RULES.firstGrade[g] || nothingYet[g] ? null : place(g, mine[k], t)]));
+      const u = his(t);
       let sum = 0, w = 0;
       for (const [k, v] of Object.entries(sc)) if (v !== null) { sum += v * RULES.weights[k]; w += RULES.weights[k]; }
       const f = (v) => (v == null ? null : Math.round(v)), d = (v) => (v == null ? null : +v.toFixed(1)), tier = bag.held.filter((n) => !isFinal(n)).sort((x, y) => items.get(y).cost_total - items.get(x).cost_total)[0];

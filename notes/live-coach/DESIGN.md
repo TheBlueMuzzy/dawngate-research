@@ -36,6 +36,18 @@ Started 2026-12-25. Wireframe stage: nothing here is built into a live app. Earl
 - **Objectives:** keep, it's the team's: "the grade may make you realize you need to help, or get the team to go for something. Again, measured against what other games have accomplished by this time."
 - **Icons:** "much simpler icons ... some are too detailed, and don't even match" -> five plain solid shapes drawn as one set (hammer, flame, fist, minion, flag). The flag is my pick.
 
+### His notes on mock-up 4 (2026-12-25)
+- **Never blank:** "There's ALWAYS something to do though. Farm, Objectives, Gank, etc. figure it out."
+- **Names:** This Game, Your Average, Community Average.
+- **Dropped:** "Consider X spell". **Kept:** "Sell X for Y" ("it COULD show in longer games").
+- **His ideas, both proven:** tell who took Parasite from the Vim it gives; tell when an assist happened from the Vim it pays.
+- No games against people on the main server yet, so don't look his account up; asked and closed.
+
+## Mock-up 5 (2026-12-25), waiting for his notes. My calls, not his:
+- **When nothing is new** the box takes the lowest grade of Farm / Objectives / KDA that can be acted on: Farm more · Take Parasite, a well or a binding · Gank top/bottom. It holds at least 20 s and makes no sound; only news pings.
+- **Gank** = an enemy his team can see right now, in a lane, under 60% health or on our half. Under 35% and close by = news.
+- "Buy <part>" shows for 20 s, "Buy <legendary>" until bought.
+
 ## Mock-up 3 (2026-12-25), waiting for his notes. My calls, not his:
 - **Bar ends:** the lowest and highest of the 79 real junglers at that minute (high end stretched if his usual is above it). Past the end = full bar. Numbers are in the hover card.
 - **Trees:** green dot = already held. A part he holds counts for the next item first.
@@ -54,21 +66,21 @@ Started 2026-12-25. Wireframe stage: nothing here is built into a live app. Earl
 | Vim | total Vim earned |
 | KDA | kills + 0.8 x assists - deaths |
 | Farm | creatures + minions killed |
-| Objectives | bindings + spirit wells our team took (1 each) |
+| Objectives | bindings + spirit wells + Parasites our team took (1 each) |
 
 - **Letters:** S+ 95, S 85, A 65, B 40, C 20, D 8, F. Every grade is his place among real junglers at that minute (Objectives: our team's place among their teams).
 - **Report card:** letters = average over the match; bars = the final numbers; best stretch; what to work on; final build.
 
 ## The yardstick: humans.json
 - 79 human Hunters from the 40 newest all-human main-server matches of 20+ minutes (2026-12-25). Per minute to 37:00. No names kept. The pages are cached in results/live_feed/pages/ (git-ignored).
-- **Guessed part:** public pages don't say when assists happen, so a jungler's final assists are spread over his teammates' kills.
-- **Left out:** Parasite. Public pages don't show who took it, so it can't be compared and isn't in the Objectives grade.
+- **Parasite (exact who, inferred when):** a page's lowest goldFromObjective on a team = 50 x wells + its Parasite Vim. The minutes that add up to it and match the five players' jumps are the takes. Checked: 4 of 4 right in his recordings (team known there); all 80 public teams add up.
+- **Assists (estimate):** an assist pays about 70% of the kill's Vim, split between the helpers. Final assists go to the minutes teammates killed and his Vim jumped: 0.33 assists off on average, against 0.45 when spread evenly (his two recordings).
 - **"Usual" is a stand-in:** his 3 server matches (1081, 1096, 1098) are practice games with 7-9 bots each, so no match of his against people is known yet. The real coach needs two averages: vs bots and vs people.
 
 ## Known weak spots
 - Many shapers have no damage profile (coach_threat.json has 16), so the magic share is a guess for some teams. The guide has defence swaps for Basko, Freia and Petrus only.
 - "Sell X for Y" needs six finished legendaries; neither recording got there. Forced with five, it stayed silent (nothing left was worth more to him) and only spoke with the margin switched off. The margin (300 Vim of worth) is a guess.
-- "Consider X spell" always names the guide's pick, not one chosen for this enemy team.
+- The gank rules (health, our half) are first guesses: nothing checks whether the gank would work.
 - The yardstick mixes shapers, winners and losers, and thins out after 20:00.
 - Vision is not graded: neither recording has ward records.
 

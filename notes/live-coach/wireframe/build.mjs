@@ -52,20 +52,49 @@ export const GRADES = ["items", "vim", "kda", "farm", "objectives"];
 const LEGENDARY = 2800; // an average legendary's price: a part counts as its share of one
 export const itemCount = (held) => held.reduce((s, n) => s + (isFinal(n) ? 1 : items.get(n).cost_total / LEGENDARY), 0);
 export const kdaScore = (k, d, a) => k + 0.8 * a - d; // "assists can just count nearly the same as kills"
-// Those numbers minute by minute, from a public match page.
-// Assist times aren't public: his final assists are spread over his teammates' kills. Parasite isn't public either:
-// objectives = bindings + spirit wells his team took.
+// Muzzy's idea (2026-12-25): Parasite pays all five players of the team that takes it, so the Vim tells who took it and when.
+// Bounty at second t: 150 / 250 / 350 a stage + 5 a level (data/parasite.json).
+const bounty = (t) => (t >= 1500 ? 350 : (t >= 900 ? 250 : 150) + 5 * Math.min(20, Math.max(1, Math.floor((t - (t >= 900 ? 930 : 330)) / 30) + 2)));
+// gold: the five players' Vim per minute. paid: the team's Parasite Vim per player over the whole match, which is exact:
+// a match page's lowest goldFromObjective minus 50 for each well. Returns the minutes that add up to it and fit the jumps best.
+export function parasiteTakes(gold, paid) {
+  if (paid < 155) return [];
+  const n = Math.min(...gold.map((g) => g.length)), low = Array.from({ length: n }, (_, i) => (i ? Math.min(...gold.map((g) => g[i] - g[i - 1])) : 0));
+  const jump = (i) => { const near = [i - 2, i - 1, i + 1, i + 2].filter((j) => j > 0 && j < n).map((j) => low[j]).sort((a, b) => a - b); return low[i] - (near[Math.floor((near.length - 1) / 2)] ?? 0); };
+  const best = []; // best[minute] = sum -> { score, takes }
+  for (let i = 0; i < n; i++) {
+    const row = new Map(i ? best[i - 1] : [[0, { score: 0, takes: [] }]]);
+    // its level is fixed when the fight starts, so the bounty can be up to a minute and a half behind the clock
+    if (i >= 5) for (let b = bounty(Math.max(300, i * 60 - 90)); b <= bounty(i * 60 + 60); b += 5) {
+      const j = jump(i), fit = Math.abs(j) - Math.abs(j - b);
+      for (const [sum, v] of best[i - 5]) if (sum + b <= paid && !(row.get(sum + b)?.score >= v.score + fit)) row.set(sum + b, { score: v.score + fit, takes: [...v.takes, i] });
+    }
+    best.push(row);
+  }
+  return best.at(-1).get(paid)?.takes ?? null; // null = nothing adds up
+}
+// His final assists, minute by minute: an assist pays Vim, so they go to the minutes his teammates killed someone and his Vim jumped.
+export function assistLine(gold, mateKills, ownKills, assists) {
+  const step = gold.map((g, i) => (i ? g - gold[i - 1] : 0)), quiet = step.filter((_, i) => i > 2 && !mateKills[i] && !ownKills[i]).sort((a, b) => a - b), usual = quiet[Math.floor(quiet.length / 2)] ?? 0;
+  const share = mateKills.map((k, i) => (k ? k * Math.max(0.05, Math.min(1, (step[i] - usual - ownKills[i] * 250) / (120 * k))) : 0)), all = share.reduce((a, b) => a + b, 0) || 1;
+  let sum = 0;
+  return share.map((x) => (sum += (assists * x) / all));
+}
+// The five numbers minute by minute, from a public match page. Objectives = bindings + spirit wells + Parasites his team took.
 export function lineOf(m, seat) {
-  const t = m.timeline, line = t.seats.find((x) => (x.seat ?? x.index) === seat.seat);
+  const t = m.timeline, lineFor = (n) => t.seats.find((x) => (x.seat ?? x.index) === n), line = lineFor(seat.seat), n = t.sec.length;
   if (!line) return null;
-  const kills = t.events.filter((e) => e.kind === "kill"), mates = new Set(m.seats.filter((s) => s.team === seat.team && s.seat !== seat.seat).map((s) => s.seat));
-  const taken = t.events.filter((e) => e.a === seat.team && (e.kind === "well" || (e.kind === "structure" && e.b === 9))); // 9 = binding
-  const theirs = kills.filter((e) => mates.has(e.a)).length || 1;
+  const kills = t.events.filter((e) => e.kind === "kill"), team = m.seats.filter((s) => s.team === seat.team), mates = new Set(team.filter((s) => s !== seat).map((s) => s.seat));
+  const perMinute = (f) => { const out = Array(n).fill(0); for (const e of kills.filter(f)) out[Math.min(n - 1, t.sec.findIndex((x) => x * 1000 >= e.ms) + (t.sec.at(-1) * 1000 < e.ms ? n : 0))]++; return out; };
+  const assists = assistLine(line.gold, perMinute((e) => mates.has(e.a)), perMinute((e) => e.a === seat.seat), seat.assists);
+  const wells = t.events.filter((e) => e.a === seat.team && e.kind === "well").length;
+  const paid = Math.min(...team.map((s) => s.stats.goldFromObjective ?? 0)) - 50 * wells;
+  const parasites = (parasiteTakes(team.map((s) => lineFor(s.seat).gold), paid) ?? []).map((i) => ({ ms: t.sec[i] * 1000 }));
+  const taken = [...parasites, ...t.events.filter((e) => e.a === seat.team && (e.kind === "well" || (e.kind === "structure" && e.b === 9)))]; // 9 = binding
   const bag = new Bag(), todo = seat.purchases.filter((p) => isItem(p.name)).sort((a, b) => a.ms - b.ms);
   return t.sec.map((sec, i) => {
-    const ms = sec * 1000, past = kills.filter((e) => e.ms <= ms), n = (f) => past.filter(f).length;
+    const ms = sec * 1000, past = kills.filter((e) => e.ms <= ms), count = (f) => past.filter(f).length;
     while (todo.length && todo[0].ms <= ms) { const p = todo.shift(); if (p.kind === "buy") bag.buy(p.name); else bag.drop(p.name); }
-    const assists = (seat.assists * n((e) => mates.has(e.a))) / theirs;
-    return [itemCount(bag.held), line.gold[i], kdaScore(n((e) => e.a === seat.seat), n((e) => e.b === seat.seat), assists), line.cs[i], taken.filter((e) => e.ms <= ms).length];
+    return [itemCount(bag.held), line.gold[i], kdaScore(count((e) => e.a === seat.seat), count((e) => e.b === seat.seat), assists[i]), line.cs[i], taken.filter((e) => e.ms <= ms).length];
   });
 }
