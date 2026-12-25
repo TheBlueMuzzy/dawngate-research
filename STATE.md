@@ -9,9 +9,10 @@
 - DONE 2026-12-25: match 2 (31:31) watched live, delays measured: hits about 0.1 s, everything else 0-5 s (FEED.md). The watcher stops after one match: run results/live_feed/watch.cmd for the next.
 - 2026-12-25 ~03:20: he described the coach screen; his words, the first-guess grades and the weak spots are in notes/live-coach/DESIGN.md. Wireframe made: open notes/live-coach/wireframe/index.html in a browser (not published).
 - 2026-12-25 ~04:20: his notes on wireframe 1 done -> mock-up 2 (dark, icons, build, abilities, coming-up box, now/usual/others bars).
-- Ask Muzzy (asked 2026-12-25, unanswered): (1) may Claude look up his matches by player name on opendawngate.com, to find games against people for a real "Usual"? my pick yes; don't do it before he says so. (2) danger has its own triple beep, my pick keep.
+- Ask Muzzy (asked 2026-12-25, unanswered): (1) may Claude look up his matches by player name on opendawngate.com, to find games against people for a real "Usual"? my pick yes; don't do it before he says so. (2) which messages, (3) which grade categories: both under OPEN in notes/live-coach/DESIGN.md.
 - Rebuild the mock-up: `node notes/live-coach/wireframe/grade.mjs results/live_feed/raw/match_2_20261225-0231 results/live_feed/raw/match_1_20261225-0135` (recordings are on the laptop only). Edit page.html, never index.html (it is built). After his OK on the screen: /define the first version.
-- NEXT: his notes on mock-up 2 -> change page.html / RULES in grade.mjs, rebuild, reopen. No live app before he says so.
+- 2026-12-25: his notes on mock-up 2 done -> mock-up 3 (one bar per grade, item trees, spells, thick ranks, no more orders like "go back").
+- NEXT: his picks on messages + categories -> then category icons -> page.html / RULES in grade.mjs, rebuild, reopen. No live app before he says so.
 - PC status unknown (he lost remote access 2026-12-25): its last push was 5667521, 2026-12-24 21:31.
 - He should copy B:\\Dawngate\\logs\\hosts (4 Petrus matches) on the PC before about 2027-01-20.
 - The PC works on dev/matchup-builds (below is its story): do not touch that branch from here.
