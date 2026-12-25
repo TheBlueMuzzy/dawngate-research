@@ -138,16 +138,25 @@ export class Tail {
   }
 }
 
-// The newest match folder under Dawngate-Data\logs\hosts, or null.
-export function newestMatch(hosts) {
+// The newest recording under Dawngate-Data\logs\hosts, or null. It goes by the recording, not the folder:
+// the game reuses a folder after a launch that closed before the match began.
+export function newestRecording(hosts) {
   if (!fs.existsSync(hosts)) return null;
-  const dirs = fs.readdirSync(hosts, { withFileTypes: true }).filter((d) => d.isDirectory())
-    .map((d) => path.join(hosts, d.name)).filter((d) => fs.existsSync(path.join(d, "dgsim.log")));
-  const born = (d) => fs.statSync(path.join(d, "dgsim.log")).birthtimeMs;
-  return dirs.sort((a, b) => born(b) - born(a))[0] ?? null;
+  const files = fs.readdirSync(hosts, { withFileTypes: true }).filter((d) => d.isDirectory())
+    .map((d) => path.join(hosts, d.name)).filter((d) => fs.existsSync(path.join(d, "dgsim.log")))
+    .flatMap((d) => fs.readdirSync(d).filter((n) => /^matchrec_.*\.txt$/.test(n)).map((n) => path.join(d, n)));
+  const born = new Map(files.map((f) => [f, fs.statSync(f).birthtimeMs]));
+  return files.sort((a, b) => born.get(b) - born.get(a))[0] ?? null;
 }
 
-export const recording = (dir) => {
-  const f = fs.readdirSync(dir).filter((n) => /^matchrec_.*\.txt$/.test(n)).sort().at(-1);
-  return f ? path.join(dir, f) : null;
-};
+// A file's size right now. Windows' folder listing lags behind while the game holds the file open.
+export function sizeNow(file) {
+  const fd = fs.openSync(file, "r");
+  try { return fs.fstatSync(fd).size; } finally { fs.closeSync(fd); }
+}
+
+// Did the match end? The recorder's last line is then an X line.
+export function isClosed(file) {
+  const t = new Tail(file);
+  try { return t.read().at(-1)?.startsWith("X\t") ?? false; } finally { t.close(); }
+}

@@ -1,10 +1,10 @@
 // Watches a "This PC" match while it runs and measures what we get and how late.
-//   node tools/live_feed/probe.mjs            waits for the next match, watches it, writes a report at the end
+//   node tools/live_feed/probe.mjs            joins the running match or waits for the next, writes a report at the end
 //   node tools/live_feed/probe.mjs --latest   reports on the newest finished match (no timing: it is all there already)
 // Options: --hosts <folder>  --out <folder>  --quiet  --idle <seconds without a new line before it stops, 120>
 import fs from "node:fs";
 import path from "node:path";
-import { MatchState, RECORD_NAMES, Tail, newestMatch, parseLog, parseRecord, recording } from "./feed.mjs";
+import { MatchState, RECORD_NAMES, Tail, isClosed, newestRecording, parseLog, parseRecord, sizeNow } from "./feed.mjs";
 
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const has = (k) => process.argv.includes(k);
@@ -23,24 +23,28 @@ const stats = (a) => {
   return { typical: at(0.5), slow: at(0.95), worst: Math.round(s.at(-1)), samples: s.length };
 };
 
-// Wait for a match folder that wasn't there when we started.
-const before = newestMatch(HOSTS);
-let dir = latest ? before : null;
-if (latest && !dir) {
+// Wait for a recording that wasn't there when we started, or join one that is still being played.
+const before = newestRecording(HOSTS);
+let file = latest ? before : null;
+if (latest && !file) {
   console.log(`No match yet in ${HOSTS}`);
   process.exit(1);
 }
-if (!dir) console.log(`Waiting for a match on This PC... (${HOSTS})`);
-while (!dir) {
-  const d = newestMatch(HOSTS);
-  if (d && d !== before) dir = d;
+if (!file) console.log(`Waiting for a match on This PC... (${HOSTS})`);
+const logOf = (f) => path.join(path.dirname(f), "dgsim.log");
+const openLog = !latest && before && !isClosed(before) ? logOf(before) : null; // no end line: may still be running
+const openSize = openLog ? sizeNow(openLog) : 0;
+while (!file) {
+  const f = newestRecording(HOSTS);
+  if (f && (f !== before || (openLog && sizeNow(openLog) > openSize))) file = f;
   else await sleep(500);
 }
-console.log(`Match ${path.basename(dir)} found. Recording shows here once the match itself begins.`);
+const name = path.basename(file, ".txt").replace("matchrec_", "");
+console.log(`Match ${name} found. Watching.`);
 
 const state = new MatchState();
-const log = new Tail(path.join(dir, "dgsim.log"));
-let rec = null;
+const log = new Tail(logOf(file)), rec = new Tail(file);
+const early = []; // hits read before the recorder has said who I am
 const records = {}, topics = {}, kinds = {}, unknown = [];
 const waits = [], gaps = [], logOffsets = [];
 let hits = 0, myHits = 0, lastBatch = 0, lastNew = Date.now(), lastShown = 0, firstRec = true, firstLog = true, hostGone = false;
@@ -62,16 +66,11 @@ for (;;) {
     if (!firstLog) logOffsets.push(now - l.ms);
     if (l.hit) {
       hits++;
-      const me = bare(state.me()?.shaper);
-      if (me && (bare(l.hit.attacker) === me || bare(l.hit.target) === me)) myHits++;
+      early.push(l.hit);
     }
   }
   firstLog = false;
-  if (!rec) {
-    const f = recording(dir);
-    if (f) rec = new Tail(f);
-  }
-  const lines = rec ? rec.read() : [];
+  const lines = rec.read();
   if (lines.length) {
     lastNew = now;
     const batch = [];
@@ -96,6 +95,10 @@ for (;;) {
     lastBatch = now;
   }
   const me = state.me(), mine = me && state.now[me.seat];
+  if (me) {
+    for (const h of early) if (bare(h.attacker) === bare(me.shaper) || bare(h.target) === bare(me.shaper)) myHits++;
+    early.length = 0;
+  }
   if (mine && !has("--quiet") && !latest && now - lastShown > 5000) {
     lastShown = now;
     const seen = state.fairPlayers(me.team).filter((p) => p.team !== me.team && p.now).length;
@@ -107,19 +110,13 @@ for (;;) {
   await sleep(POLL_MS);
 }
 
-if (!rec) {
-  console.log(`Match ${path.basename(dir)} closed before it started: nothing recorded.`);
-  process.exit(3);
-}
-
 const base = logOffsets.reduce((a, b) => Math.min(a, b), Infinity); // the quickest line = no delay
 const minutes = state.ms / 60000 || 1;
 const table = (o) => Object.fromEntries(Object.entries(o).sort((a, b) => b[1].bytes - a[1].bytes)
   .map(([k, e]) => [k, { lines: e.lines, perMinute: Math.round(e.lines / minutes), kbPerMinute: +(e.bytes / 1024 / minutes).toFixed(1), example: e.example }]));
 const report = {
   schema: ["timingMs: milliseconds", "recorder/log: per kind of line", "example: the first line of its kind"],
-  match: path.basename(dir), map: state.facts.map, matchLength: clock(state.ms), ended: state.ended ?? "stopped early",
-  recorderFound: !!rec,
+  match: name, map: state.facts.map, matchLength: clock(state.ms), ended: state.ended ?? "stopped early",
   timingMs: { recorderLineWaited: stats(waits), betweenRecorderSaves: stats(gaps), logLineDelay: stats(logOffsets.map((o) => o - base)) },
   events: kinds, hits, hitsWithMe: myHits,
   recorder: Object.fromEntries(Object.entries(table(records)).map(([k, v]) => [`${k} ${RECORD_NAMES[k]}`,
@@ -127,7 +124,7 @@ const report = {
   log: table(topics), unknown,
 };
 fs.mkdirSync(OUT, { recursive: true });
-const file = path.join(OUT, `match_${path.basename(dir)}.json`);
-fs.writeFileSync(file, JSON.stringify(report, null, 1));
+const out = path.join(OUT, `match_${name}.json`);
+fs.writeFileSync(out, JSON.stringify(report, null, 1));
 console.log(JSON.stringify({ ...report, schema: undefined, recorder: Object.fromEntries(Object.entries(report.recorder).map(([k, v]) => [k, v.lines])), log: undefined }, null, 1));
-console.log(`Report: ${file}`);
+console.log(`Report: ${out}`);

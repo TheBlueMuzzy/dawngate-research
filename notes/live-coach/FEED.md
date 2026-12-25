@@ -2,7 +2,20 @@
 
 Started 2026-12-25 on the laptop, branch `dev/live-feed`. Research and setup only; the coach itself isn't being built yet (Muzzy: "we're not building teh bot, just doing research and setting up whatever we need to make this work").
 
-**Status:** set up and tested on a made-up match. NOT yet proven on a real one: needs one bot match on This PC.
+**Status:** proven on one real bot match (below), except the live delays: still NOT measured.
+
+## First real match (2026-12-25, match 1, Salous, 36:26, on the laptop)
+- Everything was recorded, start to end: all 10 players 5x a second (longest gap 0.26 s), 35,279 hits, 44 kills, every purchase, no unknown lines. Pausing did no harm.
+- Hits with Muzzy in them: 4,135 (3,025 dealt, 1,110 taken). He kept one id in the hit log all match, through 2 deaths.
+- Size: recorder 28.4 MB (about 0.8 MB a match minute, so the 64 MB stop is at roughly 85 min), dgsim.log 61.7 MB.
+- Safe copy: results/live_feed/raw/match_1_20261225-0135/ (git-ignored, laptop only).
+- Same shaper on both teams (High Huntress): the hit log gives each its own id, so they can be told apart.
+- Delays missing: the watcher never saw the match. It waited for a NEW folder, but the game reused folder 1, left from a launch that closed before it started. FIXED the same night: it goes by the recording file, not the folder, and can join a match already running (both tested on a made-up match).
+- probe.mjs --latest said hitsWithMe 0 because it read the hits before it knew who he is. FIXED: it now says 4,135.
+
+## Feeding a coach while the match runs (Muzzy asked, 2026-12-25; not built)
+- The watcher already reads each new line as it lands and keeps the match state. A coach would import feed.mjs and be handed events: from the hit log (hits, his health) and from the recorder (his buys, kills, camps, Vim; up to about 5 s late by the source code).
+- Only fairView(team) and hits with him in them may reach it (rules below).
 
 ## Where the data comes from (This PC, bot matches)
 Folder: `Dawngate-Data\logs\hosts\<match>\`
@@ -37,7 +50,7 @@ server_flags = --gms-options match_record_units=1;damage_log_limit=200000
 
 ## Still to find out
 1. The measured delays, and which log lines are useful (first real match)
-2. Do the hits carry enough to follow one player when both teams have the same shaper?
+2. ANSWERED (first real match): yes, every player has their own id in the hit log. The reader still matches by name, so it has to use the id before a coach relies on it.
 3. DECIDED: 5 s is fast enough (Muzzy, 2026-12-25: "that' sfast enough for sure")
 
 ## What the repo already taught us (read 2026-12-25: STATE.md, coach_lookup.py, branch dev/matchup-builds)

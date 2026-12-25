@@ -68,17 +68,21 @@ test("a half-written line waits for its other half", () => {
   t.close();
 });
 
-test("the probe follows a running match and measures the delay", { timeout: 30000 }, async () => {
+// The game reuses a folder after a launch that closed early (2026-12-25: the watcher missed a whole match that way),
+// and the watcher may be started when the match is already on.
+for (const [title, started] of [["a new match in a reused folder", false], ["a match that is already running", true]])
+test(`the probe follows ${title} and measures the delay`, { timeout: 30000 }, async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "probe-"));
   const hosts = path.join(root, "hosts"), out = path.join(root, "out"), dir = path.join(hosts, "7");
-  fs.mkdirSync(hosts);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "dgsim.log"), logLine(0, "left over from a launch that closed early") + "\n");
+  if (started) fs.writeFileSync(path.join(dir, "matchrec_7_x.txt"), "");
   const p = spawn(process.execPath, [path.join(import.meta.dirname, "probe.mjs"), "--hosts", hosts, "--out", out, "--idle", "10"]);
   let said = "";
   p.stdout.on("data", (d) => (said += d));
   p.stderr.on("data", (d) => (said += d));
   const done = new Promise((r) => p.on("close", r));
   await sleep(700);
-  fs.mkdirSync(dir);
   const rec = fs.openSync(path.join(dir, "matchrec_7_x.txt"), "w"), log = fs.openSync(path.join(dir, "dgsim.log"), "w");
   const t0 = Date.now();
   let buf = ["#dgmatchrec\t3", "H\tmap\ttest", seat(0, 1, "human", "savage.Noun"), seat(5, 2, "bot", "x.Noun")];
@@ -96,10 +100,10 @@ test("the probe follows a running match and measures the delay", { timeout: 3000
   const end = Date.now() - t0;
   fs.writeSync(rec, [...buf, `E\t${end}\tend\t1\t0\t${end}`, `X\t${end}\tend`].join("\n") + "\n");
   assert.equal(await done, 0, said);
-  const r = JSON.parse(fs.readFileSync(path.join(out, "match_7.json"), "utf8"));
+  const r = JSON.parse(fs.readFileSync(path.join(out, "match_7_x.json"), "utf8"));
   assert.equal(r.ended, "end");
   assert.equal(r.hits, 25);
-  assert.equal(r.hitsWithMe >= 15, true, `hitsWithMe ${r.hitsWithMe}`);
+  assert.equal(r.hitsWithMe, 25);
   assert.equal(r.recorder["S player snapshots"].lines, 50);
   assert.ok(r.timingMs.betweenRecorderSaves.typical > 700 && r.timingMs.betweenRecorderSaves.typical < 1600, JSON.stringify(r.timingMs));
   assert.ok(r.timingMs.logLineDelay.typical < 300, JSON.stringify(r.timingMs));

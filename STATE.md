@@ -1,10 +1,12 @@
 # STATE — Dawngate research
 
-## ▶ LAPTOP, branch dev/live-feed (2026-12-25): Live Coach RESEARCH, waiting on one bot match
+## ▶ LAPTOP, branch dev/live-feed (2026-12-25): Live Coach RESEARCH, first real match recorded, delays still to measure
 - Muzzy: "we're not building anyting. just learning". Research only: what live data a This PC match gives, and how late. All findings: notes/live-coach/FEED.md.
 - Set up: recorder on (v1.4 Start-Server.ini; confirmed in match 1's dgsim.log: 5 Hz, units on, hit limit 200000). Match 1 closed before it started = nothing recorded.
 - The watcher runs outside the chat (hidden) and writes results/live_feed/live.log + match_<n>.json (git-ignored). If it is gone: `node tools/live_feed/probe.mjs --latest` still reports on the newest match, only without the delays.
-- NEXT: when Muzzy says "done": read match_<n>.json, tell him the measured delays and which data is worth using, put them in FEED.md. Then stop; no coach.
+- DONE 2026-12-25: a full 36:26 match recorded (reused folder 1), copied to results/live_feed/raw/, findings in FEED.md. The watcher missed it (folder reused), so no delays.
+- DONE 2026-12-25 (his OK): both probe.mjs faults fixed, 7 tests pass, fixed watcher running on the laptop (gone after a restart: run results/live_feed/watch.cmd).
+- NEXT: a short bot match (about 5 min) to measure the delays; read results/live_feed/match_<n>_<time>.json, put them in FEED.md. Then stop; no coach.
 - He should copy B:\\Dawngate\\logs\\hosts (4 Petrus matches) on the PC before about 2027-01-20.
 - The PC works on dev/matchup-builds (below is its story): do not touch that branch from here.
 
