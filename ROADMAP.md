@@ -31,6 +31,10 @@ Coach foundation: a sim that plays the early game like a real match.
 3. Back-timing table — when a back pays (Vim carried, minute, Health) → the coach's "back now?"
 4. Milestone table — when Parasite / spirit wells pay, solo or with a laner → the coach's "go now?"
 5. Playstyle builds — only for playstyles Muzzy names (e.g. on-hit Salous)
+6. Starting-item test (Muzzy, 2026-12-25; needs Python = the PC) — which first buy is best per shaper, for all 6 junglers on the current sim → shown in the coach
+   - Starts (500 Vim): Resilience + 3 potions, Life + 3, Power + 3, Hunger + 1, Time + 2 (Time is Muzzy's idea: more Haste could suit low-cooldown shapers; "prob not, but worth testing").
+   - Judge: first clear time, Health left, lowest Health, first gank, first back time. Try each start with its own ability order.
+   - Why: the sim gives everyone Resilience + 3, but the wiki suggests Life for Desecrator and Power for Viridian. The only comparison (results/basko_hunter.md) is Basko, before Vanquish, without Time; its Hunger winner felt weak to Muzzy in play.
 
 ## 🚀 Later — the Live Coach (separate project step)
 - First hurdle: getting live data out of the game (self-hosted match logs: dgsim.log + matchrec_*.txt; finished main-server matches are public, see notes/live-coach/FEED.md)
