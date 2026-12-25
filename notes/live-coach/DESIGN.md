@@ -10,6 +10,15 @@ Started 2026-12-25. Wireframe stage: nothing here is built into a live app. Earl
 - **At the end:** "end of match report card with overall rank".
 - **Yardstick:** never bot matches. "that match was against bots and i was absolutely trouncing them ... that's likely not wha tyou should be basing values against".
 
+### His notes on wireframe 1 (2026-12-25)
+- **Where:** second monitor. Dark mode. No A-G tags ("it's distracting").
+- **Pace:** "i'd be checking in every 5 seconds, a lot can change suddenly." So everything must pass a glance.
+- **Layout:** categories side by side ("i kind of like the side by side better"), "then under that would be the build + ability leveling chart you made in the artifact" (= the live guide's, site/).
+- **Looks:** "barely any visual hierarchy, some fonts are so small and won't pass the glance test. You're not using Dawngate Icons and font colors where you should." The up/down arrows were unclear; the bars should be much clearer.
+- **Three-way comparison on each grade:** this match, "my usual score", and "where other players are on average", all at once.
+- **Split the top box:** left = what to do now; right = "start thinking about this" (e.g. Parasite coming up soon).
+- **Build:** "full build with proper icons and hoverstates like in the other artifact". Dynamic, "changing to show me what I should be aiming for". 3 items are core ("like a yellow outline or something"), "the other 3 are usually the flexible ones."
+
 ## First guesses, waiting for his notes
 | Grade | Measured by | Compared with | Weight |
 |---|---|---|---|
