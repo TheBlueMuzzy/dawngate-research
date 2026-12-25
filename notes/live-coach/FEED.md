@@ -2,7 +2,17 @@
 
 Started 2026-12-25 on the laptop, branch `dev/live-feed`. Research and setup only; the coach itself isn't being built yet (Muzzy: "we're not building teh bot, just doing research and setting up whatever we need to make this work").
 
-**Status:** proven on one real bot match (below), except the live delays: still NOT measured.
+**Status:** proven on two real bot matches, live delays measured. The watcher followed match 2 from start to end.
+
+## Measured delays (2026-12-25, match 2, 31:31, watched live on the laptop)
+| Source | Typical | Slow (1 in 20) | Worst |
+|---|---|---|---|
+| Hit log, behind its own quickest line (our 0.1 s check included) | 0.06 s | 0.11 s | 0.13 s |
+| Recorder: how long a line waits before it is saved | 2.0 s | 4.3 s | 5.0 s |
+| Recorder: time between two saves | 4.1 s | 5.0 s | 5.1 s |
+
+- So: hits and his health are as good as instant; Vim, level, camps, kills and purchases are 0-5 s old. He called 5 s fast enough.
+- Safe copy: results/live_feed/raw/match_2_20261225-0231/ (git-ignored, laptop only).
 
 ## First real match (2026-12-25, match 1, Salous, 36:26, on the laptop)
 - Everything was recorded, start to end: all 10 players 5x a second (longest gap 0.26 s), 35,279 hits, 44 kills, every purchase, no unknown lines. Pausing did no harm.
@@ -10,11 +20,11 @@ Started 2026-12-25 on the laptop, branch `dev/live-feed`. Research and setup onl
 - Size: recorder 28.4 MB (about 0.8 MB a match minute, so the 64 MB stop is at roughly 85 min), dgsim.log 61.7 MB.
 - Safe copy: results/live_feed/raw/match_1_20261225-0135/ (git-ignored, laptop only).
 - Same shaper on both teams (High Huntress): the hit log gives each its own id, so they can be told apart.
-- Delays missing: the watcher never saw the match. It waited for a NEW folder, but the game reused folder 1, left from a launch that closed before it started. FIXED the same night: it goes by the recording file, not the folder, and can join a match already running (both tested on a made-up match).
+- Delays missing in this match: the watcher never saw it. It waited for a NEW folder, but the game reused folder 1, left from a launch that closed before it started. FIXED the same night: it goes by the recording file, not the folder, and can join a match already running (a live match caught: match 2; the reused folder and joining late: tested on a made-up match only).
 - probe.mjs --latest said hitsWithMe 0 because it read the hits before it knew who he is. FIXED: it now says 4,135.
 
 ## Feeding a coach while the match runs (Muzzy asked, 2026-12-25; not built)
-- The watcher already reads each new line as it lands and keeps the match state. A coach would import feed.mjs and be handed events: from the hit log (hits, his health) and from the recorder (his buys, kills, camps, Vim; up to about 5 s late by the source code).
+- The watcher already reads each new line as it lands and keeps the match state. A coach would import feed.mjs and be handed events: from the hit log (hits, his health) and from the recorder (his buys, kills, camps, Vim; up to 5 s late, measured).
 - Only fairView(team) and hits with him in them may reach it (rules below).
 
 ## Where the data comes from (This PC, bot matches)
@@ -25,7 +35,7 @@ Folder: `Dawngate-Data\logs\hosts\<match>\`
 | `matchrec_*.txt` | all 10 players 5x a second (place, Health, Vim, level, target, who sees them); every command, purchase and kill; once a second: waves, towers, camps + respawns, wells, Parasite, wards, every minion and creature | every 5 s of match time (`matchrec.cpp:36`) |
 | `dgsim.log` | the host's log: every hit (damage, crit, Health after), plus much more | every line at once (`log.cpp:63`) |
 
-From the source code, not measured yet: the recorder is 0-5 s behind; the log should be close to instant. About 350 KB per match minute, double with the minion list; the recorder stops at 64 MB.
+Measured: the recorder is 0-5 s behind, the log about 0.1 s (table above). About 350 KB per match minute, double with the minion list; the recorder stops at 64 MB.
 
 ## Settings (v1.4, `Start-Server.ini` next to `Start-Client.exe`)
 ```ini
@@ -49,7 +59,7 @@ server_flags = --gms-options match_record_units=1;damage_log_limit=200000
 - Main server: its terms ban programs that "give you an advantage" or "read what you shouldn't see". No live coach there without Aisoga's yes. After a match, the public page `https://opendawngate.com/api/site/games/<id>` (list: `/api/site/games?player=TheBlueMuzzy`) has purchases with times, damage by source and Vim by source, no login or token needed.
 
 ## Still to find out
-1. The measured delays, and which log lines are useful (first real match)
+1. ANSWERED: the delays (table above). Useful log lines so far: the hits; the rest of the log is not sorted through yet.
 2. ANSWERED (first real match): yes, every player has their own id in the hit log. The reader still matches by name, so it has to use the id before a coach relies on it.
 3. DECIDED: 5 s is fast enough (Muzzy, 2026-12-25: "that' sfast enough for sure")
 
