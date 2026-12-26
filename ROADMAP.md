@@ -23,7 +23,7 @@ Coach foundation: a sim that plays the early game like a real match.
 - (g) basic build for all 6 on the game's real cooldown formula (approved 2026-12-24); coach lookup tables (worth, threat, item types) + tools/coach_lookup.py; Petrus Fluidity checks
 
 ## 🔨 Now — value engine, step 1: the real clock (branch `dev/real-clock`, notes/VALUE-ENGINE-AUDIT.md)
-- ✅ step 1 searched 2026-12-26, 4 build changes OK'd (STATE.md) · step 2, worth table per playstyle: approved, next
+- ✅ step 1 searched 2026-12-26, 4 build changes OK'd (STATE.md) · ✅ step 2, item values per playstyle in the coach (2026-12-26) · both wait for /deliver
 - Steps 3-5 proposed 2026-12-26, not approved yet: group fights · Vim into win chance (covers Next #3 and #4) · missing enemy kits (feeds Next #2)
 
 ## ⏭ Next — more foundation (order = my pick, Muzzy can reorder)

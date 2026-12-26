@@ -1,9 +1,13 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (laptop, 2026-12-26 night): value engine on branch dev/real-clock: the 4 build changes are IN (not live yet), step 2 (item values per playstyle) is being built
+## ▶ RESUME HERE (laptop, 2026-12-26 night): value engine on branch dev/real-clock: steps 1 + 2 DONE, tested, NOT LIVE: waiting for his OK, then /deliver dawngate
 - STEP 2, how: tools/style_worth.py rates all legendaries for each of the 20 playstyles with that style's own judge on the real clock (its header explains it) -> results/style_worth/<shaper>_<style>.json, then `tools/style_worth.py table` -> results/style_worth.json, which tools/live_coach/build.mjs reads. results/coach_worth.json stays on the old clock ON PURPOSE: old tools read it, and the coach only uses it for "Guide Build", which no shaper shows any more.
   - A changed build in playstyles.json = run that style again + table (table refuses a stale one).
-  - Left: ratings for all 20, table, coach tests, replay his 7 recordings old against new, review, then /deliver on his OK (site + coach). He restarts the coach to get it.
+  - All 20 rated. The ratings are scaled so a style's own six average 1 (else a specialist's items all read 1.3-1.7 and drown what the enemy team changes). Checked: Petrus Burst on 3x the situations gives the same order (0.99).
+  - Coach before / after: his 7 recordings x every style of that shaper, and 100 made-up teams a style: about as many item changes (693 / 678) and sales (153 / 148) as before.
+  - Found on the way, fixed (advisor.mjs price()): a part he held for a core item also counted as a discount on other items built from it (Aggression for Judgement made Rage look cheap), so the row could flip. One Rage-and-back is left in his Viridian match (9:10 and 13:40).
+  - The site's "only if needed" swaps come from the coach's rule, so many changed too (results/guide_alts.json).
+  - Not tried in a live match. Tests: tools/tests/test_style_worth.py + tools/live_coach. Next after the deliver: his notes from playing, his new-shaper idea, then steps 3-5 (ask first).
 - Muzzy asked for the engine audit and said "yes, then clear, then dev it" = step 1 (notes/VALUE-ENGINE-AUDIT.md). Built: env DG_CLOCK=human (tools/knobs.py human_clock, like DG_HASTE). Off = every old number identical (same fingerprint on fights, orders and scores). Tests: tools/tests/test_clock.py.
 - What it changes: Vim at 25:00 10,393 instead of 17,100 (up to 10:00 the sim was already right: 3,300-3,945 against 3,610) · last hits at 25:00 137 instead of 250 (NOT in the audit, found while building: Strife counts last hits, so the growing builds were flattered) · a buy counts for the seconds it is really played over 289 real match lengths · anchors follow · damage mix.
 - Damage mix checked (tools/audit/damage_mix.mjs): 47% magic before his Armor / Magic Resistance (95%: 45-48%), not the audit's 58%; the sim had 40%. NPC damage is 5% magic. Three mixes: 32 / 46 / 62% magic, equal weight.

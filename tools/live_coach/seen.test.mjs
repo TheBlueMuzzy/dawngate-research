@@ -41,7 +41,7 @@ const team = (...gear) => gear.map((held, i) => ({ name: "Unknown " + i, kills: 
 // The enemy team's items at the end of his first match with the coach: about the usual share of Armor and Magic Resistance
 const NORMAL = [["Ambition", "Destruction", "Pursuit"], ["Chaos", "Destruction"], ["Dominance"], ["Prosperity", "Rebirth"], ["Adamance", "Ambition"]];
 const TANKS = Array(5).fill(["Order", "Adamance", "Equilibrium"]);
-const start = (sk, foes) => { const bag = new Bag(), plan = planFor(sk), a = new Advisor(sk, plan, foes, bag, "Resilience"); return { a, bag, plan, row: () => a.slots.map((s) => s.n) }; };
+const start = (sk, foes, style) => { const bag = new Bag(), plan = planFor(sk, style), a = new Advisor(sk, plan, foes, bag, "Resilience"); return { a, bag, plan, row: () => a.slots.map((s) => s.n) }; };
 
 test("enemies with a normal mix of items: every shaper keeps the guide's build", () => {
   for (const sk of Object.keys(guide.builds_sim)) {
@@ -56,7 +56,8 @@ test("enemies stacking Armor bring in Rage for a physical shaper, without a word
   assert.ok(s.row().includes("Rage"), s.row().join());
   assert.deepEqual(s.row().slice(0, 3), s.plan.core);
   assert.ok(!/enem|their|armor|tank/i.test(s.a.why), s.a.why);
-  assert.ok(start("desecrator", team(...TANKS)).a.match("Rage") < 0); // he deals magic: their Armor doesn't matter to him
+  assert.ok(start("desecrator", team(...TANKS), "dot").a.match("Rage") < 0); // he deals magic: their Armor doesn't matter to him
+  assert.ok(start("desecrator", team(...TANKS), "speedy-cc-tank").a.match("Rage") <= 0); // and as a tank he isn't there for damage at all
 });
 test("a change has to be better than the guide's item for that place, not just than what stands there now", () => {
   const s = start("basko", team(...TANKS)), seen = new Set();

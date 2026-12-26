@@ -38,7 +38,11 @@ Muzzy, 2026-12-26: "yes, then clear, then dev it" = save this, he clears, then b
 - Up to 10:00 the sim was already right. After it: Vim, levels, anchors, match lengths, and last hits (137 at 25:00 against the sim's 250; not in the gaps above).
 - Damage mix: 47% magic before defences, not the 58% of gap 6 (that was after his Armor). Results per style: STATE.md.
 
+## Step 2 built (2026-12-26): tools/style_worth.py
+- Gap 3 is closed: the coach rates items per playstyle (results/style_worth.json). How and why: the tool's header, results: STATE.md.
+
 ## Run it again (from the repo root)
+- `python tools/style_worth.py <shaper:style,...>` then `python tools/style_worth.py table`
 - `node tools/audit/damage_mix.mjs` -> data/damage_mix_human.json · `python tools/clock_search.py <shaper:style,...|report>` · `python tools/clock_hand.py`
 - `node tools/audit/fetch_pages.mjs` more matches (into results/live_feed/pages, git-ignored, holds player names) · `node tools/audit/human_clock.mjs` -> data/human_clock.json
 - `node tools/audit/human_check.mjs [folder]` engine against real matches (item lines only make sense on matches with purchase lists) · `node tools/audit/win_check.mjs` Vim and winning

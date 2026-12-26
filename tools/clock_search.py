@@ -29,7 +29,7 @@ RULES = {                # style: (judge, rule). Not listed = playstyle_rework.p
     "salous:speedy-on-hit": (ps.TOUGH, lambda o: count(o, ps.HITS) >= 3 and count(o[:3], FAST_HITS) >= 1 and count(o, FAST_HITS) >= 4 and count(o, sp.DRAIN) >= 1),
     "basko:burst": (ps.KILL, burst),
     "petrus:burst": (ps.KILL, lambda o: burst(o) and {"Potency", "Judgement"} <= set(o)),
-    "petrus:armor-bruiser": (ps.TOUGH, lambda o: calm(o) and {"Adamance", "Defiance"} <= set(o) and total(o, "Armor") >= 150),
+    "petrus:armor-bruiser": (ps.TOUGH, lambda o: calm(o) and {"Adamance", "Defiance"} <= set(o) and total(o, "Armor") >= 140),
     "petrus:scaling-bruiser": (pr.GROWING, lambda o: calm(o) and o[0] == "Strife" and {"Decay", "Rampancy"} <= set(o) and count(o, ps.TANKY) >= 3),
     "salous:dot-tank": (pr.DOT, lambda o: pr.dots(o) and total(o, "Haste") >= 30),       # his pick over the same build without Haste
     "basko:dot-tank": (pr.DOT, lambda o: pr.dots(o) and total(o, "Haste") >= 30),
