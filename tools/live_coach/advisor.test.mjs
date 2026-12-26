@@ -4,7 +4,7 @@ import test from "node:test";
 import { Advisor } from "./advisor.mjs";
 import { Bag, guide, items, planFor } from "./build.mjs";
 
-const start = (sk = "salous", foes = []) => { const bag = new Bag(), plan = planFor(sk), a = new Advisor(sk, plan, foes, bag, "Resilience"); return { a, bag, plan, row: () => a.slots.map((s) => s.n), buy: (n, t) => { bag.buy(n); a.bought(n, t); }, sell: (n, t) => { bag.drop(n); a.sold(n, t); } }; };
+const start = (sk = "salous", foes = [], plan = planFor(sk)) => { const bag = new Bag(), a = new Advisor(sk, plan, foes, bag, "Resilience"); return { a, bag, plan, row: () => a.slots.map((s) => s.n), buy: (n, t) => { bag.buy(n); a.bought(n, t); }, sell: (n, t) => { bag.drop(n); a.sold(n, t); } }; };
 const foe = (name, kills = 0) => ({ name, kills });
 
 test("a normal match played by the guide keeps the guide's build, for every shaper", () => {
@@ -58,8 +58,21 @@ test("a full bag: sell the starting item first, unless the next item is built fr
   s.sell("Resilience", 201);
   assert.equal(s.a.look(202, 1300).swap, null);
 });
+test("Viridian gets the kill build, and only ever swaps to another damage item", () => {
+  const plan = planFor("viridian"), full = ["Destruction", "Conquest", "Judgement", "Decay", "Potency", "Dominance"];
+  const tanks = Array.from({ length: 5 }, (_, i) => ({ name: "Unknown " + i, kills: 1, level: 14, held: ["Order", "Adamance", "Equilibrium"] }));
+  const magic = [foe("Desecrator", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")];
+  assert.deepEqual(plan.full, full);
+  assert.ok(plan.pool.every((n) => plan.worth(n, 900) > 0));
+  for (const foes of [[], tanks, magic]) {
+    const s = start("viridian", foes);
+    for (let t = 301; t < 1500; t += 5) s.a.look(t, 0);
+    assert.deepEqual(s.row().slice(0, 3), full.slice(0, 3));
+    assert.ok(s.row().every((n) => plan.pool.includes(n)), s.row().join());
+  }
+});
 test("full build: only a clearly better item for this match is worth a sale, and it lands in the same place", () => {
-  const s = start("viridian", [foe("Nissa", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")]);
+  const s = start("viridian", [foe("Nissa", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")], planFor("viridian", null)); // on the guide's build, not his kill build
   s.plan.full.forEach((n) => s.buy(n, 1500));
   const v = s.a.look(2000, 9999);
   assert.equal(v.swap?.out, "Betrayal"); // his Magic Resistance item, wasted on a physical team

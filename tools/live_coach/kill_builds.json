@@ -1,0 +1,9 @@
+{
+  "_about": "Shapers the Live Coach plans a kill build for, instead of the guide site's build (Muzzy, 2026-12-25). swaps = the only other items it may put in: damage items from the best builds of the kill search, so it never drifts to a defensive build. He stays on it when behind on Vim (his pick 2a).",
+  "viridian": {
+    "full": ["Destruction", "Conquest", "Judgement", "Decay", "Potency", "Dominance"],
+    "core": ["Destruction", "Conquest", "Judgement"],
+    "swaps": ["Rage", "Pain", "Divinity", "Wisdom", "Hostility"],
+    "from": "tools/viridian_kill_search.py, tools/viridian_kill_compare.py"
+  }
+}

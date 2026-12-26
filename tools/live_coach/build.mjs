@@ -46,8 +46,10 @@ export class Bag {
 }
 // The guide's six items for one shaper, the items worth considering for him (pool), and what an item bought at second t
 // is worth to him at second `now` (sim's table; null = not in it). An item that grows counts what it will have grown to.
-export function planFor(shaper) {
-  const g = guide.builds_sim[shaper], goal = `${shaper}_basic`;
+// A shaper in kill_builds.json gets that build instead of the guide's, and only its own swaps.
+const kills = json("tools/live_coach/kill_builds.json");
+export function planFor(shaper, kill = kills[shaper]) {
+  const g = kill ? { ...guide.builds_sim[shaper], ...kill } : guide.builds_sim[shaper], goal = `${shaper}_basic`;
   if (!g?.full || !worths[shaper]) return null;
   const anchors = worths[shaper].anchors.map((a) => a.t), table = worths[shaper].items;
   const line = (ys, x) => at(anchors.map((a, i) => [a, ys[i]]), x);
@@ -56,7 +58,7 @@ export function planFor(shaper) {
     return e?.by_anchor ? items.get(n).cost_total * Math.max(line(e.by_anchor, now), e.to_end ? line(e.to_end, t) : 0) : null;
   };
   const passive = (n) => table[n].goals[goal].passive_worth; // what its passive alone is worth to him, in Vim
-  return { ...g, worth, passive, pool: Object.keys(table).filter((n) => table[n].in_basic_pool) };
+  return { ...g, worth, passive, pool: kill ? [...kill.full, ...kill.swaps] : Object.keys(table).filter((n) => table[n].in_basic_pool) };
 }
 
 // The five grades (Muzzy, 2026-12-25), one number each:
