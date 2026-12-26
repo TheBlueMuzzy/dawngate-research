@@ -1,0 +1,661 @@
+{
+ "plan": [
+  "Destruction",
+  "Conquest",
+  "Judgement",
+  "Decay",
+  "Potency",
+  "Dominance"
+ ],
+ "tie": 0.04,
+ "rows": [
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Pain",
+   "vim": 2400,
+   "on_time": {
+    "kill": 0.011,
+    "live": -0.052
+   },
+   "behind_15": {
+    "kill": 0.051,
+    "live": -0.035
+   },
+   "behind_30": {
+    "kill": -0.122,
+    "live": -0.13
+   }
+  },
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Decay",
+   "vim": 2700,
+   "on_time": {
+    "kill": -0.016,
+    "live": 0.016
+   },
+   "behind_15": {
+    "kill": -0.018,
+    "live": 0.019
+   },
+   "behind_30": {
+    "kill": -0.015,
+    "live": 0.037
+   }
+  },
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Judgement",
+   "vim": 2700,
+   "on_time": {
+    "kill": -0.02,
+    "live": 0.005
+   },
+   "behind_15": {
+    "kill": -0.023,
+    "live": 0.004
+   },
+   "behind_30": {
+    "kill": -0.019,
+    "live": 0.017
+   }
+  },
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Hostility",
+   "vim": 3000,
+   "on_time": {
+    "kill": -0.037,
+    "live": 0.002
+   },
+   "behind_15": {
+    "kill": -0.043,
+    "live": -0.017
+   },
+   "behind_30": {
+    "kill": -0.131,
+    "live": -0.075
+   }
+  },
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Dominance",
+   "vim": 3600,
+   "on_time": {
+    "kill": -0.088,
+    "live": -0.081
+   },
+   "behind_15": {
+    "kill": -0.07,
+    "live": -0.024
+   },
+   "behind_30": {
+    "kill": -0.162,
+    "live": -0.105
+   }
+  },
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Divinity",
+   "vim": 3300,
+   "on_time": {
+    "kill": -0.093,
+    "live": -0.082
+   },
+   "behind_15": {
+    "kill": -0.063,
+    "live": -0.042
+   },
+   "behind_30": {
+    "kill": -0.156,
+    "live": -0.12
+   }
+  },
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Supremacy",
+   "vim": 2700,
+   "on_time": {
+    "kill": -0.038,
+    "live": -0.056
+   },
+   "behind_15": {
+    "kill": -0.044,
+    "live": -0.064
+   },
+   "behind_30": {
+    "kill": -0.131,
+    "live": -0.118
+   }
+  },
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Strife",
+   "vim": 2400,
+   "on_time": {
+    "kill": -0.123,
+    "live": -0.003
+   },
+   "behind_15": {
+    "kill": -0.171,
+    "live": 0.024
+   },
+   "behind_30": {
+    "kill": -0.185,
+    "live": -0.076
+   }
+  },
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Vengeance",
+   "vim": 3000,
+   "on_time": {
+    "kill": -0.221,
+    "live": 0.025
+   },
+   "behind_15": {
+    "kill": -0.187,
+    "live": 0.011
+   },
+   "behind_30": {
+    "kill": -0.19,
+    "live": -0.043
+   }
+  },
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Glory",
+   "vim": 2700,
+   "on_time": {
+    "kill": -0.219,
+    "live": 0.02
+   },
+   "behind_15": {
+    "kill": -0.204,
+    "live": -0.001
+   },
+   "behind_30": {
+    "kill": -0.227,
+    "live": -0.051
+   }
+  },
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Justice",
+   "vim": 3300,
+   "on_time": {
+    "kill": -0.162,
+    "live": -0.035
+   },
+   "behind_15": {
+    "kill": -0.168,
+    "live": -0.041
+   },
+   "behind_30": {
+    "kill": -0.23,
+    "live": -0.124
+   }
+  },
+  {
+   "owned": 1,
+   "next": "Conquest",
+   "item": "Rampancy",
+   "vim": 2400,
+   "on_time": {
+    "kill": -0.285,
+    "live": -0.027
+   },
+   "behind_15": {
+    "kill": -0.231,
+    "live": -0.004
+   },
+   "behind_30": {
+    "kill": -0.269,
+    "live": -0.097
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Decay",
+   "vim": 2700,
+   "on_time": {
+    "kill": 0.002,
+    "live": 0.005
+   },
+   "behind_15": {
+    "kill": 0.002,
+    "live": 0.008
+   },
+   "behind_30": {
+    "kill": 0.001,
+    "live": 0.004
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Pain",
+   "vim": 2400,
+   "on_time": {
+    "kill": 0.019,
+    "live": -0.053
+   },
+   "behind_15": {
+    "kill": 0.02,
+    "live": -0.038
+   },
+   "behind_30": {
+    "kill": -0.016,
+    "live": -0.075
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Hostility",
+   "vim": 3000,
+   "on_time": {
+    "kill": -0.047,
+    "live": -0.032
+   },
+   "behind_15": {
+    "kill": -0.018,
+    "live": -0.017
+   },
+   "behind_30": {
+    "kill": -0.03,
+    "live": -0.062
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Supremacy",
+   "vim": 2700,
+   "on_time": {
+    "kill": -0.026,
+    "live": -0.073
+   },
+   "behind_15": {
+    "kill": -0.009,
+    "live": -0.042
+   },
+   "behind_30": {
+    "kill": -0.026,
+    "live": -0.083
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Rampancy",
+   "vim": 2400,
+   "on_time": {
+    "kill": -0.379,
+    "live": -0.025
+   },
+   "behind_15": {
+    "kill": -0.097,
+    "live": 0.025
+   },
+   "behind_30": {
+    "kill": -0.146,
+    "live": -0.009
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Wisdom",
+   "vim": 3000,
+   "on_time": {
+    "kill": -0.057,
+    "live": -0.063
+   },
+   "behind_15": {
+    "kill": -0.03,
+    "live": -0.055
+   },
+   "behind_30": {
+    "kill": -0.044,
+    "live": -0.111
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Preservation",
+   "vim": 2700,
+   "on_time": {
+    "kill": -0.333,
+    "live": -0.062
+   },
+   "behind_15": {
+    "kill": -0.088,
+    "live": 0.001
+   },
+   "behind_30": {
+    "kill": -0.092,
+    "live": -0.048
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Strife",
+   "vim": 2400,
+   "on_time": {
+    "kill": -0.286,
+    "live": -0.03
+   },
+   "behind_15": {
+    "kill": -0.101,
+    "live": 0.008
+   },
+   "behind_30": {
+    "kill": -0.077,
+    "live": -0.002
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Divinity",
+   "vim": 3300,
+   "on_time": {
+    "kill": -0.096,
+    "live": -0.086
+   },
+   "behind_15": {
+    "kill": -0.036,
+    "live": -0.059
+   },
+   "behind_30": {
+    "kill": -0.06,
+    "live": -0.126
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Glory",
+   "vim": 2700,
+   "on_time": {
+    "kill": -0.434,
+    "live": -0.022
+   },
+   "behind_15": {
+    "kill": -0.116,
+    "live": 0.018
+   },
+   "behind_30": {
+    "kill": -0.151,
+    "live": -0.011
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Valor",
+   "vim": 3000,
+   "on_time": {
+    "kill": -0.439,
+    "live": -0.021
+   },
+   "behind_15": {
+    "kill": -0.125,
+    "live": 0.027
+   },
+   "behind_30": {
+    "kill": -0.094,
+    "live": -0.022
+   }
+  },
+  {
+   "owned": 2,
+   "next": "Judgement",
+   "item": "Dominance",
+   "vim": 3600,
+   "on_time": {
+    "kill": -0.128,
+    "live": -0.072
+   },
+   "behind_15": {
+    "kill": -0.049,
+    "live": -0.057
+   },
+   "behind_30": {
+    "kill": -0.065,
+    "live": -0.13
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Wisdom",
+   "vim": 3000,
+   "on_time": {
+    "kill": -0.076,
+    "live": -0.03
+   },
+   "behind_15": {
+    "kill": 0.259,
+    "live": -0.017
+   },
+   "behind_30": {
+    "kill": -0.076,
+    "live": -0.067
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Divinity",
+   "vim": 3300,
+   "on_time": {
+    "kill": -0.107,
+    "live": -0.044
+   },
+   "behind_15": {
+    "kill": 0.23,
+    "live": -0.02
+   },
+   "behind_30": {
+    "kill": -0.08,
+    "live": -0.077
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Dominance",
+   "vim": 3600,
+   "on_time": {
+    "kill": -0.135,
+    "live": -0.049
+   },
+   "behind_15": {
+    "kill": 0.202,
+    "live": -0.024
+   },
+   "behind_30": {
+    "kill": -0.08,
+    "live": -0.052
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Pain",
+   "vim": 2400,
+   "on_time": {
+    "kill": -0.013,
+    "live": -0.011
+   },
+   "behind_15": {
+    "kill": 0.175,
+    "live": -0.017
+   },
+   "behind_30": {
+    "kill": -0.048,
+    "live": -0.058
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Supremacy",
+   "vim": 2700,
+   "on_time": {
+    "kill": -0.046,
+    "live": -0.02
+   },
+   "behind_15": {
+    "kill": 0.101,
+    "live": -0.033
+   },
+   "behind_30": {
+    "kill": -0.084,
+    "live": -0.084
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Rage",
+   "vim": 2400,
+   "on_time": {
+    "kill": -0.276,
+    "live": -0.049
+   },
+   "behind_15": {
+    "kill": 0.08,
+    "live": -0.028
+   },
+   "behind_30": {
+    "kill": -0.048,
+    "live": -0.059
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Ambition",
+   "vim": 2700,
+   "on_time": {
+    "kill": -0.5,
+    "live": -0.017
+   },
+   "behind_15": {
+    "kill": -0.027,
+    "live": 0.069
+   },
+   "behind_30": {
+    "kill": -0.211,
+    "live": 0.067
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Assimilation",
+   "vim": 3000,
+   "on_time": {
+    "kill": -0.066,
+    "live": 0.012
+   },
+   "behind_15": {
+    "kill": 0.023,
+    "live": -0.002
+   },
+   "behind_30": {
+    "kill": -0.087,
+    "live": -0.04
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Hostility",
+   "vim": 3000,
+   "on_time": {
+    "kill": -0.072,
+    "live": -0.012
+   },
+   "behind_15": {
+    "kill": 0.016,
+    "live": -0.012
+   },
+   "behind_30": {
+    "kill": -0.058,
+    "live": -0.028
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Potency",
+   "vim": 3000,
+   "on_time": {
+    "kill": -0.269,
+    "live": -0.06
+   },
+   "behind_15": {
+    "kill": 0.012,
+    "live": -0.019
+   },
+   "behind_30": {
+    "kill": -0.002,
+    "live": -0.015
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Rampancy",
+   "vim": 2400,
+   "on_time": {
+    "kill": -0.305,
+    "live": -0.022
+   },
+   "behind_15": {
+    "kill": -0.037,
+    "live": 0.013
+   },
+   "behind_30": {
+    "kill": -0.143,
+    "live": 0.008
+   }
+  },
+  {
+   "owned": 3,
+   "next": "Decay",
+   "item": "Glory",
+   "vim": 2700,
+   "on_time": {
+    "kill": -0.556,
+    "live": -0.029
+   },
+   "behind_15": {
+    "kill": -0.05,
+    "live": 0.009
+   },
+   "behind_30": {
+    "kill": -0.158,
+    "live": 0.023
+   }
+  }
+ ]
+}
