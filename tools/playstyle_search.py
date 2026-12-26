@@ -40,7 +40,7 @@ STYLES = {
                           [("Adamance", "Passion", "Equilibrium", "Conquest", "Judgement", "Destruction"), ("Preservation", "Passion", "Subjugation", "Ambition", "Conquest", "Judgement")]),
     # Strife and Rampancy: Health and Power that keep growing, as in Petrus's Scaling tab
     "basko:scaling-bruiser": (TOUGH, lambda o: {"Strife", "Rampancy"} <= set(o) and count(o, TANKY | {"Strife", "Judgement", "Decay"}) >= 4,
-                              [("Strife", "Subjugation", "Judgement", "Decay", "Faith", "Rampancy"), ("Strife", "Ambition", "Justice", "Rampancy", "Subjugation", "Conquest")]),
+                              [("Strife", "Subjugation", "Judgement", "Decay", "Faith", "Rampancy"), ("Strife", "Ambition", "Justice", "Rampancy", "Subjugation", "Rebirth")]),
     # The sim's enemy barely feels stuns, so Haste (his stuns back sooner) is a rule here, not something the score finds
     "desecrator:speedy-cc-tank": (TANK, lambda o: count(o, FAST) >= 4 and count(o, TANKY) >= 4,
                                   [("Equilibrium", "Subjugation", "Rebirth", "Creation", "Influence", "Faith"), ("Subjugation", "Ambition", "Equilibrium", "Vibrance", "Betrayal", "Rebirth")]),
