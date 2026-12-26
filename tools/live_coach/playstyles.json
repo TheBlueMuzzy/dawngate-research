@@ -312,12 +312,59 @@
     {
       "id": "armor-burst",
       "name": "Armor Burst",
-      "line": "Tough, with one big hit."
+      "line": "Tough, with one big hit.",
+      "full": [
+        "Destruction",
+        "Conquest",
+        "Judgement",
+        "Passion",
+        "Preservation",
+        "Hope"
+      ],
+      "core": [
+        "Destruction",
+        "Conquest",
+        "Judgement"
+      ],
+      "swaps": [
+        "Order",
+        "Equilibrium",
+        "Empathy",
+        "Adamance"
+      ],
+      "from": "tools/playstyle_search.py, results/playstyle_basko_armor-burst.json; Claude's pick 2026-12-26: best at all three enemy Armor levels; Preservation adds damage from his Armor to every ability, last item a tie",
+      "keep": [
+        "Preservation"
+      ]
     },
     {
       "id": "scaling-bruiser",
       "name": "Scaling Bruiser",
-      "line": "Slow start. Your Health and Power keep growing."
+      "line": "The more you farm, the bigger your Health and Power get.",
+      "full": [
+        "Destruction",
+        "Strife",
+        "Conquest",
+        "Judgement",
+        "Decay",
+        "Rampancy"
+      ],
+      "core": [
+        "Destruction",
+        "Strife",
+        "Conquest"
+      ],
+      "swaps": [
+        "Valor",
+        "Equilibrium",
+        "Hope",
+        "Faith",
+        "Passion"
+      ],
+      "from": "tools/playstyle_search.py, results/playstyle_basko_scaling-bruiser.json; Claude's pick 2026-12-26: a tie with Valor for Decay; Decay grows with farming too, so it fits the name better",
+      "keep": [
+        "Rampancy"
+      ]
     }
   ],
   "desecrator": [

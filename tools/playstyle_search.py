@@ -30,8 +30,9 @@ dot_tank = lambda o: count(o, BURN) >= 2 and count(o, TANKY) >= 4
 STYLES = {
     "freia:burst": (KILL, burst, [("Destruction", "Conquest", "Judgement", "Ambition", "Potency", "Rampancy"), ("Destruction", "Judgement", "Rage", "Divinity", "Potency", "Conquest")]),
     "salous:dot-tank": (TANK, dot_tank, [("Vengeance", "Decay", "Ambition", "Subjugation", "Adamance", "Defiance"), ("Decay", "Glory", "Vengeance", "Passion", "Faith", "Rebirth")]),
-    # at least 4 items that work on every hit or give attack speed, 3 of them real on-hit items, and healing
-    "salous:speedy-on-hit": (TOUGH, lambda o: count(o, HITS) >= 3 and count(o, HITS | FAST) >= 4 and count(o, sp.DRAIN) >= 1,
+    # Fast from the first buy: the first three all work on every hit or give attack speed, 5 of the 6 in the end, and healing.
+    # (With a looser rule the sim opened with Destruction > Judgement: a burst build that ends on-hit. Score +0.05 against the guide's +0.03.)
+    "salous:speedy-on-hit": (TOUGH, lambda o: count(o, HITS) >= 3 and count(o[:3], HITS | FAST) == 3 and count(o, HITS | FAST) >= 5 and count(o, sp.DRAIN) >= 1,
                              [("Ambition", "Conquest", "Vengeance", "Voracity", "Ruin", "Finesse"), ("Ambition", "Finesse", "Voracity", "Creation", "Ruin", "Passion")]),
     "basko:burst": (KILL, burst, [("Destruction", "Conquest", "Judgement", "Divinity", "Potency", "Dominance"), ("Destruction", "Judgement", "Rage", "Wisdom", "Supremacy", "Conquest")]),
     "basko:dot-tank": (TANK, dot_tank, [("Decay", "Vengeance", "Ambition", "Subjugation", "Adamance", "Defiance"), ("Decay", "Glory", "Vengeance", "Passion", "Faith", "Rebirth")]),
@@ -44,8 +45,9 @@ STYLES = {
     # The sim's enemy barely feels stuns, so Haste (his stuns back sooner) is a rule here, not something the score finds
     "desecrator:speedy-cc-tank": (TANK, lambda o: count(o, FAST) >= 4 and count(o, TANKY) >= 4,
                                   [("Equilibrium", "Subjugation", "Rebirth", "Creation", "Influence", "Faith"), ("Subjugation", "Ambition", "Equilibrium", "Vibrance", "Betrayal", "Rebirth")]),
-    # Deathfog ticks for 8 s and every tick keeps Decay burning
-    "desecrator:dot": (KILL, lambda o: "Decay" in o[:3], [("Destruction", "Decay", "Faith", "Order", "Oppression", "Conquest"), ("Decay", "Destruction", "Oppression", "Judgement", "Wisdom", "Glory")]),
+    # Deathfog ticks for 8 s and every tick keeps Decay burning. Two burn items: with only Decay the sim made it a plain burst build
+    # (Destruction > Decay > Judgement > Conquest > Rage > Wisdom, +0.39 at medium Armor)
+    "desecrator:dot": (KILL, lambda o: "Decay" in o[:3] and count(o, SLOW_BURN) >= 2, [("Destruction", "Decay", "Judgement", "Vengeance", "Rage", "Wisdom"), ("Decay", "Destruction", "Oppression", "Judgement", "Wisdom", "Glory")]),
 }
 FINAL = 6
 

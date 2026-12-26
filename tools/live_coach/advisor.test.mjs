@@ -139,9 +139,9 @@ test("a part he buys for another item never pushes out an item he chose himself"
   ["Destruction", "Conquest", "Judgement", "Aggression"].forEach((n, i) => s.buy(n, 1000 + i));
   assert.ok(s.row().includes("Passion"), s.row().join());
 });
-test("the playstyle screen: 11 styles with a build, 5 coming soon, and always one to click", () => {
+test("the playstyle screen: 13 styles with a build, 3 coming soon, and always one to click", () => {
   const all = ["freia", "viridian", "salous", "petrus", "basko", "desecrator"].map(stylesFor), own = all.flat().filter((s) => s.id !== "guide");
-  assert.deepEqual([own.filter((s) => s.full).length, own.filter((s) => !s.full).length], [11, 5]);
+  assert.deepEqual([own.filter((s) => s.full).length, own.filter((s) => !s.full).length], [13, 3]);
   for (const list of all) { assert.ok(list.some((s) => s.full)); assert.ok(list.every((s) => /^[a-z-]+$/.test(s.id) && s.name && s.line)); }
   assert.deepEqual(stylesFor("petrus").map((s) => planFor("petrus", s.id).full), stylesFor("petrus").map((s) => s.full));
   assert.equal(planFor("basko", "guide").style, "Guide Build");
