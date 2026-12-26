@@ -6,7 +6,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { HOSTS, Tail, isClosed, newestRecording, recordings, sizeNow } from "../live_feed/feed.mjs";
-import { ROOT } from "./build.mjs";
+import { ROOT, stylesFor } from "./build.mjs";
 import { coach, pageLines, usual, viewLine } from "./engine.mjs";
 import { BANDS } from "./score.mjs";
 
@@ -29,6 +29,14 @@ const average = () => {
   return usual([...pageLines(pages), ...savedIds().map((id) => viewLine(readSaved(id)))]);
 };
 const past = () => savedIds().map((id) => { const v = readSaved(id); return { id, shaper: v.shaper, won: v.won, seconds: v.seconds, day: day(id) }; });
+// The playstyle he picked for each match, on disk so a restarted coach still knows it
+const PICKS = path.join(SAVED, "playstyles.json");
+const picks = fs.existsSync(PICKS) ? JSON.parse(fs.readFileSync(PICKS, "utf8")) : {};
+function remember(id, style) {
+  picks[id] = style;
+  fs.writeFileSync(PICKS + ".tmp", JSON.stringify(picks, null, 1));
+  fs.renameSync(PICKS + ".tmp", PICKS);
+}
 // Only a match played to its end counts: the recorder's "end" line says who won.
 function keep(id, view) {
   if (!view || view.noGuide || view.won === null || view.seconds < SHORTEST) return false;
@@ -43,7 +51,7 @@ const open = new Set();
 let latest = { status: "waiting", id: null, view: null, ms: 0 }, sentAt = Date.now();
 const packet = (kind, data) => `event: ${kind}\ndata: ${JSON.stringify(data)}\n\n`;
 const tell = (kind, data) => { for (const res of open) res.write(packet(kind, data)); };
-const show = (now) => { latest = now; sentAt = Date.now(); tell("match", { ...latest, age: 0 }); };
+const show = (now, at = Date.now()) => { latest = now; sentAt = at; tell("match", { ...latest, age: Date.now() - at }); };
 
 const server = http.createServer((req, res) => {
   const send = (code, type, body) => { res.writeHead(code, { "content-type": type, "cache-control": "no-store" }); res.end(body); };
@@ -55,6 +63,11 @@ const server = http.createServer((req, res) => {
     res.write(packet("hello", { bands: BANDS, past: past() }) + packet("match", { ...latest, age: Date.now() - sentAt }));
     open.add(res);
     return req.on("close", () => open.delete(res));
+  }
+  const pick = /^\/pick\/(\d+_\d{8}-\d{6})\/([a-z-]+)$/.exec(url);
+  if (pick && req.method === "POST") {
+    if (req.headers.origin && ![`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`].includes(req.headers.origin)) return send(403, "text/plain", "Only the coach's own page");
+    return choose(pick[1], pick[2]) ? send(200, "text/plain", "ok") : send(409, "text/plain", "Not a playstyle of this match");
   }
   const saved = /^\/saved\/(\d+_\d{8}-\d{6})$/.exec(url)?.[1];
   if (saved && fs.existsSync(savedFile(saved))) return send(200, "application/json", fs.readFileSync(savedFile(saved)));
@@ -88,26 +101,46 @@ function catchUp() { // matches played while the coach was off
     if (!isClosed(file)) { stale ??= { file, size: sizeNow(file) }; continue; } // running, or the game was closed halfway
     done.add(file);
     if (fs.existsSync(savedFile(idOf(file)))) continue;
-    const c = coach(average()), t = new Tail(file);
+    const c = coach(average(), picks[idOf(file)]), t = new Tail(file);
     for (const line of t.read()) c.add(line);
     t.close();
     if (keep(idOf(file), c.view())) say(`Added an earlier match: ${c.view().shaper}`);
   }
 }
 
+function feed(lines) { for (const line of lines) { now.coach.add(line); if (line.startsWith("S\t")) now.ms = Number(line.split("\t", 2)[1]); } }
+// What the page shows while the match runs: first the playstyle screen, until he picked one, then the coach
+function showLive(at) {
+  const who = picks[now.id] ? null : now.coach.who();
+  show({ status: "live", id: now.id, view: who ? null : now.coach.view(), pick: who && { ...who, styles: stylesFor(who.key) }, ms: now.ms }, at);
+}
+// He picked: read the match again from its start with that build, so the coach is the same whenever he picks.
+function choose(id, style) {
+  const who = now?.id === id && !picks[id] ? now.coach.who() : null, found = who && stylesFor(who.key).find((s) => s.id === style && s.full);
+  if (!found) return false;
+  remember(id, style);
+  now.tail.close();
+  now.tail = new Tail(now.file);
+  now.coach = coach(average(), style);
+  feed(now.tail.read());
+  say(`Playstyle: ${who.shaper}, ${found.name}`);
+  showLive(sentAt);
+  return true;
+}
+
 function look() {
   if (Date.now() - lastLook > 1000) { lastLook = Date.now(); newest = newestRecording(HOSTS); }
   if (newest && newest !== now?.file && !done.has(newest) && !(stale?.file === newest && sizeNow(newest) === stale.size)) {
     now?.tail.close();
-    now = { file: newest, id: idOf(newest), tail: new Tail(newest), coach: coach(average()), ms: 0 };
+    now = { file: newest, id: idOf(newest), tail: new Tail(newest), coach: coach(average(), picks[idOf(newest)]), ms: 0 };
     say("Match found. Coaching.");
   }
   if (!now) return;
   const lines = now.tail.read();
   if (!lines.length) return;
-  for (const line of lines) { now.coach.add(line); if (line.startsWith("S\t")) now.ms = Number(line.split("\t", 2)[1]); }
+  feed(lines);
+  if (!now.coach.ended()) return showLive();
   const view = now.coach.view();
-  if (!now.coach.ended()) return show({ status: "live", id: now.id, view, ms: now.ms });
   const kept = keep(now.id, view);
   if (kept) tell("past", past());
   say(kept ? `Match over: ${view.shaper}. Report card saved.` : "Match over. Not counted (too short, not finished, or no guide for this shaper).");

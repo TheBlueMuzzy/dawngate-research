@@ -1,0 +1,249 @@
+{
+  "_about": "The playstyles he picks from before the match, per shaper, in the order the screen shows them (names and builds: Muzzy left them to Claude, 2026-12-26). No full = no build found yet: the screen says 'Coming soon'. full = the six items in buying order. swaps = the only other items the coach may bring in, so a build never leaves its style. keep = items he chose himself: the coach never swaps them out. The first one with a build is used when nobody picked (old matches). A shaper with no build at all gets the guide's as 'Guide Build', with guide_line.",
+  "freia": [
+    {
+      "id": "speedy-sustain",
+      "name": "Speedy Sustain",
+      "line": "Attack fast and heal from every hit. Best in long fights.",
+      "full": [
+        "Ambition",
+        "Finesse",
+        "Voracity",
+        "Creation",
+        "Ruin",
+        "Passion"
+      ],
+      "core": [
+        "Ambition",
+        "Finesse",
+        "Voracity"
+      ],
+      "swaps": [
+        "Assimilation",
+        "Betrayal",
+        "Resonance",
+        "Zeal"
+      ],
+      "from": "tools/freia_rhythm.py (in-and-out fights measured from his matches); Muzzy 2026-12-26: do everything fast and heal through it, no Hope, no Strife (no Haste, boring), Creation after 2 Lifedrain items, Finesse 2nd (\"1a\"). Not locked: the build is where she starts, the match may change it"
+    },
+    {
+      "id": "burst",
+      "name": "Burst",
+      "line": "Jump in and kill before they can answer."
+    }
+  ],
+  "viridian": [
+    {
+      "id": "burst",
+      "name": "Burst",
+      "line": "Jump in and kill before they can answer.",
+      "full": [
+        "Destruction",
+        "Conquest",
+        "Judgement",
+        "Passion",
+        "Potency",
+        "Dominance"
+      ],
+      "core": [
+        "Destruction",
+        "Conquest",
+        "Judgement"
+      ],
+      "swaps": [
+        "Rage",
+        "Pain",
+        "Divinity",
+        "Wisdom",
+        "Hostility"
+      ],
+      "from": "tools/specialty_search.py, tools/viridian_passion.py; Muzzy 2026-12-26: no Decay (its burn takes 3 s, he wants the damage up front), Passion in, 4th so he heals up by farming sooner (tools/viridian_early_drain.py)",
+      "keep": [
+        "Passion"
+      ]
+    },
+    {
+      "id": "speedy-bruiser",
+      "name": "Speedy Bruiser",
+      "line": "Fast abilities, and tough enough to stay in the fight.",
+      "full": [
+        "Conquest",
+        "Ambition",
+        "Creation",
+        "Subjugation",
+        "Betrayal",
+        "Equilibrium"
+      ],
+      "core": [
+        "Conquest",
+        "Ambition",
+        "Creation"
+      ],
+      "swaps": [
+        "Rebirth",
+        "Justice",
+        "Momentum",
+        "Passion",
+        "Vibrance"
+      ],
+      "from": "site/src/data/guide.json; swaps picked by Claude 2026-12-26 to stay inside the style, not tested in the sim"
+    }
+  ],
+  "salous": [
+    {
+      "id": "burst",
+      "name": "Burst",
+      "line": "Jump in and kill before they can answer.",
+      "full": [
+        "Destruction",
+        "Judgement",
+        "Divinity",
+        "Conquest",
+        "Wisdom",
+        "Assimilation"
+      ],
+      "core": [
+        "Destruction",
+        "Judgement",
+        "Divinity"
+      ],
+      "swaps": [
+        "Pain",
+        "Supremacy",
+        "Rage",
+        "Potency",
+        "Dominance"
+      ],
+      "from": "tools/specialty_search.py (kill 5, 0.381 against 0.401 with Decay = tie); Muzzy 2026-12-26: no Decay, a slow burn is for bruisers and tanks"
+    },
+    {
+      "id": "dot-tank",
+      "name": "DoT Tank",
+      "line": "Stay close and let the burns do the work."
+    },
+    {
+      "id": "speedy-on-hit",
+      "name": "Speedy On Hit",
+      "line": "Attack fast, with extra damage on every hit."
+    }
+  ],
+  "petrus": [
+    {
+      "id": "burst",
+      "name": "Burst",
+      "line": "Cut their Armor, then land everything at once.",
+      "full": [
+        "Destruction",
+        "Judgement",
+        "Rage",
+        "Divinity",
+        "Potency",
+        "Conquest"
+      ],
+      "core": [
+        "Destruction",
+        "Judgement",
+        "Rage"
+      ],
+      "swaps": [
+        "Dominance",
+        "Supremacy",
+        "Pain",
+        "Wisdom",
+        "Hostility"
+      ],
+      "from": "site/src/data/guide.json; swaps picked by Claude 2026-12-26 to stay inside the style, not tested in the sim"
+    },
+    {
+      "id": "armor-bruiser",
+      "name": "Armor Bruiser",
+      "line": "Stack Armor and burn whoever you hit.",
+      "full": [
+        "Decay",
+        "Vengeance",
+        "Ambition",
+        "Subjugation",
+        "Adamance",
+        "Defiance"
+      ],
+      "core": [
+        "Decay",
+        "Vengeance",
+        "Ambition"
+      ],
+      "swaps": [
+        "Faith",
+        "Stability",
+        "Passion",
+        "Preservation",
+        "Equilibrium",
+        "Glory"
+      ],
+      "from": "site/src/data/guide.json; swaps picked by Claude 2026-12-26 to stay inside the style, not tested in the sim"
+    },
+    {
+      "id": "scaling-bruiser",
+      "name": "Scaling Bruiser",
+      "line": "Slow start. Your Health and Power keep growing.",
+      "full": [
+        "Strife",
+        "Subjugation",
+        "Judgement",
+        "Decay",
+        "Faith",
+        "Rampancy"
+      ],
+      "core": [
+        "Strife",
+        "Subjugation",
+        "Judgement"
+      ],
+      "swaps": [
+        "Stability",
+        "Rebirth",
+        "Defiance",
+        "Vengeance",
+        "Betrayal"
+      ],
+      "from": "site/src/data/guide.json; swaps picked by Claude 2026-12-26 to stay inside the style, not tested in the sim"
+    }
+  ],
+  "basko": [
+    {
+      "id": "burst",
+      "name": "Burst",
+      "line": "Jump in and kill before they can answer."
+    },
+    {
+      "id": "dot-tank",
+      "name": "DoT Tank",
+      "line": "Stay close and let the burns do the work."
+    },
+    {
+      "id": "armor-burst",
+      "name": "Armor Burst",
+      "line": "Tough, with one big hit."
+    },
+    {
+      "id": "scaling-bruiser",
+      "name": "Scaling Bruiser",
+      "line": "Slow start. Your Health and Power keep growing."
+    }
+  ],
+  "desecrator": [
+    {
+      "id": "speedy-cc-tank",
+      "name": "Speedy CC Tank",
+      "line": "Stun and slow them again and again, and don't die."
+    },
+    {
+      "id": "dot",
+      "name": "DoT",
+      "line": "Burn them down bit by bit."
+    }
+  ],
+  "guide_line": {
+    "basko": "Fast abilities, and tough enough to stay in the fight.",
+    "desecrator": "The guide's own build, until these are ready."
+  }
+}

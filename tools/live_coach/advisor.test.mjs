@@ -2,10 +2,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { Advisor } from "./advisor.mjs";
-import { Bag, guide, items, planFor } from "./build.mjs";
+import { Bag, guide, items, planFor, stylesFor } from "./build.mjs";
 
 const start = (sk = "salous", foes = [], plan = planFor(sk)) => { const bag = new Bag(), a = new Advisor(sk, plan, foes, bag, "Resilience"); return { a, bag, plan, row: () => a.slots.map((s) => s.n), buy: (n, t) => { bag.buy(n); a.bought(n, t); }, sell: (n, t) => { bag.drop(n); a.sold(n, t); } }; };
-const onGuide = (foes = []) => start("salous", foes, planFor("salous", null)); // the rules below are tested on a guide build
+const onGuide = (foes = []) => start("salous", foes, planFor("salous", "guide")); // the rules below are tested on a guide build
 const foe = (name, kills = 0) => ({ name, kills });
 
 test("a normal match played by the guide keeps the guide's build, for every shaper", () => {
@@ -74,7 +74,7 @@ test("Viridian gets the kill build, and only ever swaps to another damage item",
   }
 });
 test("full build: only a clearly better item for this match is worth a sale, and it lands in the same place", () => {
-  const s = start("viridian", [foe("Nissa", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")], planFor("viridian", null)); // on the guide's build, not his kill build
+  const s = start("viridian", [foe("Nissa", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")], planFor("viridian", "guide")); // on the guide's build, not his kill build
   s.plan.full.forEach((n) => s.buy(n, 1500));
   const v = s.a.look(2000, 9999);
   assert.equal(v.swap?.out, "Betrayal"); // his Magic Resistance item, wasted on a physical team
@@ -107,11 +107,11 @@ test("his own sale with nothing bought after it: the coach fills the place later
   assert.ok(v.next && v.next !== "Dominance" && s.plan.swaps.includes(v.next), v.next);
 });
 test("every build of his: six legendaries that go together, all rated, and only its own swaps against any team", () => {
-  for (const sk of ["viridian", "freia", "salous"]) {
-    const plan = planFor(sk);
+  for (const [sk, id] of Object.keys(guide.builds_sim).flatMap((k) => stylesFor(k).filter((s) => s.full && s.id !== "guide").map((s) => [k, s.id]))) {
+    const plan = planFor(sk, id);
     assert.equal(new Set(plan.full).size, 6, sk);
     assert.ok(plan.pool.every((n) => items.has(n) && plan.worth(n, 900) > 0), sk);
-    const s = start(sk, [foe("Desecrator", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")]);
+    const s = start(sk, [foe("Desecrator", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")], plan);
     for (let t = 301; t < 1500; t += 5) s.a.look(t, 0);
     assert.deepEqual(s.row().slice(0, 3), plan.core, sk);
     assert.ok(s.row().every((n) => plan.pool.includes(n)), s.row().join());
@@ -138,4 +138,11 @@ test("a part he buys for another item never pushes out an item he chose himself"
   const s = start("viridian");
   ["Destruction", "Conquest", "Judgement", "Aggression"].forEach((n, i) => s.buy(n, 1000 + i));
   assert.ok(s.row().includes("Passion"), s.row().join());
+});
+test("the playstyle screen: 7 styles with a build, 9 coming soon, and always one to click", () => {
+  const all = ["freia", "viridian", "salous", "petrus", "basko", "desecrator"].map(stylesFor), own = all.flat().filter((s) => s.id !== "guide");
+  assert.deepEqual([own.filter((s) => s.full).length, own.filter((s) => !s.full).length], [7, 9]);
+  for (const list of all) { assert.ok(list.some((s) => s.full)); assert.ok(list.every((s) => /^[a-z-]+$/.test(s.id) && s.name && s.line)); }
+  assert.deepEqual(stylesFor("petrus").map((s) => planFor("petrus", s.id).full), stylesFor("petrus").map((s) => s.full));
+  assert.equal(planFor("basko", "guide").style, "Guide Build");
 });

@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { ROOT } from "./build.mjs";
+import { ROOT, stylesFor } from "./build.mjs";
 import { campAsSeen, coach, usual, viewLine } from "./engine.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -45,8 +45,10 @@ const RAW = path.join(ROOT, "results/live_feed/raw");
 const dir = fs.existsSync(RAW) && fs.readdirSync(RAW).sort().map((d) => path.join(RAW, d)).at(-1);
 test("live, saved in blocks: the same coach as reading the finished file; then the report card counts", { skip: !dir && "no recording here", timeout: 90000 }, async () => {
   const name = fs.readdirSync(dir).find((n) => /^matchrec_/.test(n)), text = fs.readFileSync(path.join(dir, name));
-  const whole = coach(usual([]));
-  for (const l of text.toString().split(/\r?\n/)) if (l) whole.add(l);
+  const all = text.toString().split(/\r?\n/).filter(Boolean), first = coach(usual([]));
+  for (const l of all.slice(0, 200)) first.add(l);
+  const { key } = first.who(), style = stylesFor(key).findLast((s) => s.full).id, whole = coach(usual([]), style);
+  for (const l of all) whole.add(l);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "coach-")), host = path.join(tmp, "hosts/1"), saved = path.join(tmp, "saved"), PORT = 5312, at = `http://127.0.0.1:${PORT}`;
   fs.mkdirSync(host, { recursive: true });
   const child = spawn(process.execPath, [path.join(import.meta.dirname, "server.mjs"), "--no-window"], { env: { ...process.env, DAWNGATE_HOSTS: path.join(tmp, "hosts"), COACH_SAVED: saved, COACH_PORT: String(PORT) } });
@@ -55,14 +57,25 @@ test("live, saved in blocks: the same coach as reading the finished file; then t
     await until("the coach to start", () => fetch(at).then((r) => r.ok, () => false));
     (async () => { let rest = ""; const res = await fetch(at + "/live", { signal: halt.signal }); for await (const b of res.body.pipeThrough(new TextDecoderStream())) { rest += b; const parts = rest.split("\n\n"); rest = parts.pop(); for (const p of parts) { const [, kind, data] = /^event: (\w+)\ndata: ([\s\S]*)$/.exec(p); told.push([kind, JSON.parse(data)]); } } })().catch(() => {});
     fs.writeFileSync(path.join(host, "dgsim.log"), "");
+    // nothing but the playstyle screen until he picks, and only a style of this match counts
+    const FIRST = 2_000_003, id = name.replace(/matchrec_|\.txt/g, ""), post = (style, headers = {}) => fetch(`${at}/pick/${id}/${style}`, { method: "POST", headers }).then((r) => r.status);
+    fs.appendFileSync(path.join(host, name), text.subarray(0, FIRST));
+    const asked = await until("the playstyle screen", () => told.find(([k, d]) => k === "match" && d.pick)?.[1]);
+    assert.deepEqual([asked.view, asked.pick.key, asked.pick.styles], [null, key, stylesFor(key)]);
+    assert.equal(await post("no-such-style"), 409);
+    assert.equal(await post(style, { origin: "http://example.com" }), 403);
+    assert.ok(!told.some(([k, d]) => k === "match" && d.view));
+    assert.equal(await post(style), 200);
+    assert.equal(await post(style), 409); // one pick is final
+    assert.equal(JSON.parse(fs.readFileSync(path.join(saved, "playstyles.json")))[id], style);
     // blocks cut anywhere, even in the middle of a line
-    for (let i = 0; i < text.length; i += 1_300_007) { fs.appendFileSync(path.join(host, name), text.subarray(i, i + 1_300_007)); await sleep(300); }
+    for (let i = FIRST; i < text.length; i += 1_300_007) { fs.appendFileSync(path.join(host, name), text.subarray(i, i + 1_300_007)); await sleep(300); }
     const over = await until("the report card", () => told.find(([k, d]) => k === "match" && d.status === "over")?.[1]);
     assert.ok(told.filter(([k, d]) => k === "match" && d.status === "live" && d.view).length > 5, "it followed the match while it ran");
     const plain = (v) => JSON.parse(JSON.stringify({ ...v, rows: v.rows.map((r) => [...r.slice(0, 11), ...r.slice(11).map((x) => (x.length === 5 ? x[0] : x))]) })); // Your Average differs here on purpose
     assert.deepEqual(plain(over.view), plain(whole.view()));
     assert.equal(over.kept, true);
-    const file = path.join(saved, fs.readdirSync(saved)[0]);
+    const file = path.join(saved, fs.readdirSync(saved).find((n) => /^\d/.test(n)));
     assert.equal(usual([viewLine(JSON.parse(fs.readFileSync(file)))])(600)[1], whole.view().rows.find((r) => r[0] === 600)[12][0]);
     assert.ok(!/human|PC_/.test(fs.readFileSync(file, "utf8")), "no account lines in the saved match");
     assert.equal((await fetch(at + "/img/../../../STATE.md")).status, 404);

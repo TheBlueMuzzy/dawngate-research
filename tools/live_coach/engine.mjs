@@ -54,8 +54,8 @@ const campsSay = (c) => (c === "pig" ? "Money Pigs" : COLOUR[c] + " camps");
 export const campAsSeen = (k, team) => (k.icons & (1 << team) ? "A" : k.state === "A" ? "D" : k.state);
 
 // One match. add(line) takes the recorder's lines in order; view() is what the page draws, or null before the first second.
-// his(t) = Your Average at second t.
-export function coach(his) {
+// his(t) = Your Average at second t. style = the playstyle he picked (see planFor).
+export function coach(his, style) {
   const seats = [];
   let match = null, ended = false;
   return {
@@ -64,18 +64,23 @@ export function coach(his) {
       if (!r) return;
       if (r.type === "X") ended = true; // the recorder's last line
       if (r.type === "P") seats.push(r);
-      else if (seats.length && r.ms !== undefined) (match ??= start(seats, his)).add(r);
+      else if (seats.length && r.ms !== undefined) (match ??= start(seats, his, style)).add(r);
     },
     view: () => match?.view() ?? null,
+    // Who he plays, known before the match starts: { shaper, key }, or null (not known yet, or no guide for this shaper)
+    who: () => { const me = seats.find((s) => !s.bot), shaper = me && nameOf(ids.shapers[me.noun]), key = shaper?.toLowerCase(); return key && hasGuide(key) ? { shaper, key } : null; },
     ended: () => ended,
   };
 }
 
-function start(seats, his) {
+// A shaper the coach can help with: a guide, a build and a tested starting item
+const hasGuide = (k) => !!(guide.shapers[k] && guide.builds.shapers[k]?.picked_start && planFor(k));
+
+function start(seats, his, style) {
   const me = seats.find((s) => !s.bot), side = me.team === 1 ? 1 : -1;
-  const shaper = nameOf(ids.shapers[me.noun]) ?? "this shaper", sk = shaper.toLowerCase(), plan = planFor(sk), G = guide.shapers[sk], start = guide.builds.shapers[sk]?.picked_start;
+  const shaper = nameOf(ids.shapers[me.noun]) ?? "this shaper", sk = shaper.toLowerCase(), plan = planFor(sk, style), G = guide.shapers[sk], start = guide.builds.shapers[sk]?.picked_start;
   // No guide, or no tested starting item (run tools/starting_items.py, then add picked_start to data/suggested_builds.json)
-  if (!plan || !G || !start) return { add() {}, view: () => ({ shaper, noGuide: true, known: Object.keys(guide.shapers).filter((k) => guide.builds.shapers[k]?.picked_start && planFor(k)).map((k) => k[0].toUpperCase() + k.slice(1)) }) };
+  if (!hasGuide(sk)) return { add() {}, view: () => ({ shaper, noGuide: true, known: Object.keys(guide.shapers).filter(hasGuide).map((k) => k[0].toUpperCase() + k.slice(1)) }) };
   const foes = seats.filter((s) => s.team !== me.team).map((s) => ({ seat: s.seat, team: s.team, name: nameOf(ids.shapers[s.noun]) ?? "An enemy", kills: 0 }));
   const seen = new LastSeen(me.team, foes);
   const bag = new Bag(), taken = [0, 0, 0], wells = {}, bind = {}, camps = {}, ranks = [], c = { k: 0, d: 0, a: 0, cs: 0 };
@@ -250,7 +255,7 @@ function start(seats, his) {
     const mean = [1, 2, 3, 4, 5, 6].map((i) => { const v = rows.map((x) => x[i]).filter((x) => x !== null); return Math.round(v.reduce((a, b) => a + b) / v.length); });
     const cost = (n) => guide.items[n] ?? { cost: items.get(n).cost_total, stats: items.get(n).stats ?? {}, from: items.get(n).builds_from ?? [], effects: [] }, used = new Set([...aims.flatMap((x) => JSON.parse(x[1])[0].map((s) => s[0])), ...aims.flatMap((x) => JSON.parse(x[1])[5]), ...aims.flatMap((x) => JSON.parse(x[1])[6]?.slice(0, 2) ?? []), ...orders.map((o) => o[4]).filter((x) => x?.startsWith("item:")).map((x) => x.slice(5)), ...soon.flatMap((x) => JSON.parse(x[1])).map((x) => x[0]).filter((x) => x.startsWith("item:")).map((x) => x.slice(5))]);
     for (const n of used) for (const p of items.get(n)?.builds_from ?? []) used.add(p); // a Set grows while it is walked: basics come along too
-    return { shaper, key: sk, won, seconds: rows.at(-1)[0], mean, orders, ranks, spells, spellPlan: SPELLS,
+    return { shaper, key: sk, style: plan.style, won, seconds: rows.at(-1)[0], mean, orders, ranks, spells, spellPlan: SPELLS,
       soon: soon.map(([t, s]) => [t, JSON.parse(s)]), aims: aims.map(([t, s]) => [t, ...JSON.parse(s)]), levels: G.levels, abilities: G.abilities, abilityText: G.ability_text,
       items: Object.fromEntries([...used].map((n) => [n, cost(n)])), rows };
   };

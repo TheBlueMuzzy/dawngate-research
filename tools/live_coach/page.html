@@ -94,15 +94,26 @@ h2{margin:0;font-size:1.6rem}
 #rep .top img{width:9.5rem;border-radius:.6rem}#rep .top .rk{font-size:9rem}#rep h1{margin:0;font-size:3.2rem}#rep .top p{margin:.5rem 0 0;font-size:1.5rem;font-weight:600;color:var(--dim)}
 .avg{text-align:center;font-size:1.4rem}#rep h2+p{color:var(--ink)!important}
 .graph{width:100%;height:5.6rem;margin:.4rem 0}
+/* the playstyle screen, before the match (picture: notes/live-coach/wireframe/playstyle.html) */
+#pick{height:calc(100vh - 60px);padding:2.5rem 3rem;display:grid;grid-template-columns:24rem minmax(0,1fr);gap:3.5rem;align-items:center}
+#pick-who{text-align:center}#pick-who img{width:24rem;height:24rem;border-radius:1rem}#pick-who h1{font-size:4.6rem;margin:1.6rem 0 0}#pick-who p{margin:.7rem 0 0;font-size:1.9rem;font-weight:600;color:var(--gold)}#pick-who p.down{color:#ff8a80}
+#styles{display:grid;gap:1.2rem}
+.style{width:100%;padding:1.8rem 2.2rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.4rem;align-items:center;text-align:left;font:inherit;color:inherit;background:var(--panel);border:.25rem solid #4a4b53;border-radius:1rem;cursor:pointer;transition:background .12s,border-color .12s}
+.style:hover,.style:focus-visible,.style.picked{background:var(--tile);border-color:var(--gold);outline:none}
+.style .serif{display:block;font-size:3rem}.style .line{display:block;margin-top:.6rem;font-size:1.6rem;font-weight:600;color:var(--dim);text-wrap:balance}
+.six{display:grid;grid-template-columns:repeat(6,5.6rem);gap:.8rem}.six span{text-align:center;font-size:1.1rem;font-weight:600;color:var(--dim)}.six img{width:5.6rem;height:5.6rem;border-radius:.6rem;margin-bottom:.4rem}
+.style.none{cursor:default;background:none;border-style:dashed;border-color:#3a3b42;padding-block:1.4rem}.style.none .serif,.style .later{color:#8d8c86}.style .later{font-size:1.5rem;font-weight:700}
+#styles.many{gap:.9rem}#styles.many .style{padding-block:1.1rem}#styles.many .none{padding-block:.9rem}
 /* nothing to show yet */
 #wait{height:calc(100vh - 60px);display:grid;place-content:center;justify-items:center;gap:1.2rem;text-align:center;padding:2rem}
 #wait h1{margin:0;font-size:4.2rem;text-wrap:balance}#wait p{margin:0;font-size:1.8rem;font-weight:600;color:var(--dim);max-width:46rem}
 #replay{display:contents}
 #state{flex:1;font-weight:600;color:var(--dim);text-align:right}#state.bad{color:#ffa24a}
 [hidden]{display:none!important}
-@media(max-width:900px){html{font-size:13px}#hud,#rep{height:auto}#hud{grid-template-rows:none}#r1,#r3,#rep .top{grid-template-columns:minmax(0,1fr)}#cats,#e-cats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#now{padding:1.2rem;gap:1.2rem}#now .art{width:8rem;height:8rem}#now .serif{font-size:3.4rem}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.lv{grid-template-columns:4.4rem repeat(20,minmax(0,1fr));gap:1px}.lv>span{font-size:.8rem}#ctl{flex-wrap:wrap;height:auto;padding:10px}#build{gap:1rem}.cat .g{margin:.6rem 0}}
+@media(max-width:900px){#pick{height:auto;grid-template-columns:minmax(0,1fr);padding:1.5rem}#pick-who img{width:14rem;height:14rem;margin:auto}.style{grid-template-columns:minmax(0,1fr)}.six{grid-template-columns:repeat(6,minmax(0,1fr))}.six img{width:100%;height:auto}html{font-size:13px}#hud,#rep{height:auto}#hud{grid-template-rows:none}#r1,#r3,#rep .top{grid-template-columns:minmax(0,1fr)}#cats,#e-cats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#now{padding:1.2rem;gap:1.2rem}#now .art{width:8rem;height:8rem}#now .serif{font-size:3.4rem}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.lv{grid-template-columns:4.4rem repeat(20,minmax(0,1fr));gap:1px}.lv>span{font-size:.8rem}#ctl{flex-wrap:wrap;height:auto;padding:10px}#build{gap:1rem}.cat .g{margin:.6rem 0}}
 </style></head><body>
 <main id="wait"><h1 class="serif" id="wait-h">Waiting for a match</h1><p id="wait-p">Start one on This PC and the coach joins by itself.</p></main>
+<main id="pick" hidden><section id="pick-who"></section><section id="styles"></section></main>
 <main id="hud" hidden>
  <div class="row" id="r1">
   <section id="now"><div class="art" id="art"></div><div><div class="serif" id="do"></div><p id="why"></p></div></section>
@@ -174,7 +185,7 @@ function draw(alert){const r=m.rows[lastOf(m.rows,t)],b=m.rows[lastOf(m.rows,t-6
  const goal=ring??(sell?sell[1]:null)??(()=>{const T=trees[a[1].findIndex(s=>s[0]===a[2])]?.[0];return T&&!T.got?T.p:a[2]})();
  const mini=(q,on)=>`<div class="mini tipwrap ${q.got?'got':''} ${on&&!q.got&&q.p===goal?'pulse':''} ${on&&!q.got&&q.p===ring?'ring':''}" tabindex="0"><img src="${item(q.p)}" alt="${q.p}">${itemTip(q.p)}</div>`;
  const tree=(x,j)=>{const T=trees[j]??from(x).map(p=>({p,got:true,kids:from(p).map(q=>({p:q,got:true}))})),on=x===a[2];return `<div class="tree">${T.flatMap(q=>q.kids).map(q=>mini(q,on)).join('')}<em>›</em>${T.map(q=>mini(q,on)).join('')}</div>`};
- put('build',`<div class="head"><h2>Build to aim for</h2>${also}<span>${a[3]||'Gold = core. White = you can buy it now.'}</span></div><div class="slots">${a[1].map(([x,c,own],j)=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''} ${x===a[2]?'next':''}" tabindex="0">${tree(x,j)}<div class="pic ${x===goal&&!own?'pulse':''} ${x===ring?'ring':''} ${own&&sell?.[0]===x?'sell '+(r[10]>=sell[2]?'ready':''):''}"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${x}${itemTip(x)}</div>`).join('')}</div>${sell?`<div id="next"><span class="trade"><b>Sell</b><img src="${item(sell[0])}" alt="">${sell[0]}<em>→</em><img src="${item(sell[1])}" alt="">${sell[1]}</span><u><i style="width:${Math.min(100,100*r[10]/Math.max(1,sell[2]))}%"></i></u><span class="v">${sell[2]>r[10]?'Need <b>'+n(sell[2]-r[10])+'</b> Vim':'<b>Enough Vim</b>'}</span></div>`:a[2]?`<div id="next"><span><b>Next</b> ${a[2]}</span><u><i style="width:${100*(a[4]+have)/a[5]}%"></i></u><span class="v">${need>r[10]?'Need <b>'+n(need-r[10])+'</b> Vim':'<b>Enough Vim</b>'}</span></div>`:'<div id="next"><span>Full build</span></div>'}`);
+ put('build',`<div class="head"><h2>${m.style||'Build to aim for'}</h2>${also}<span>${a[3]||'Gold = core. White = you can buy it now.'}</span></div><div class="slots">${a[1].map(([x,c,own],j)=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''} ${x===a[2]?'next':''}" tabindex="0">${tree(x,j)}<div class="pic ${x===goal&&!own?'pulse':''} ${x===ring?'ring':''} ${own&&sell?.[0]===x?'sell '+(r[10]>=sell[2]?'ready':''):''}"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${x}${itemTip(x)}</div>`).join('')}</div>${sell?`<div id="next"><span class="trade"><b>Sell</b><img src="${item(sell[0])}" alt="">${sell[0]}<em>→</em><img src="${item(sell[1])}" alt="">${sell[1]}</span><u><i style="width:${Math.min(100,100*r[10]/Math.max(1,sell[2]))}%"></i></u><span class="v">${sell[2]>r[10]?'Need <b>'+n(sell[2]-r[10])+'</b> Vim':'<b>Enough Vim</b>'}</span></div>`:a[2]?`<div id="next"><span><b>Next</b> ${a[2]}</span><u><i style="width:${100*(a[4]+have)/a[5]}%"></i></u><span class="v">${need>r[10]?'Need <b>'+n(need-r[10])+'</b> Vim':'<b>Enough Vim</b>'}</span></div>`:'<div id="next"><span>Full build</span></div>'}`);
  const got=m.ranks.filter(x=>x[0]<=t).map(x=>x[1]),cols=Array.from({length:20},(_,c)=>c+1),point=cols.filter(c=>c%10),left={Q:0,W:0,E:0,R:0};
  got.forEach(k=>left[k]++);const rest=[];{const seen={Q:0,W:0,E:0,R:0};m.levels.filter(Boolean).forEach(k=>{if(++seen[k]>left[k])rest.push(k)})}
  const at=c=>{const j=point.indexOf(c);return j<0?null:j<got.length?[got[j],'on']:[rest[j-got.length],point.filter(p=>p<=r[7]).length>j?'go':'plan']};
@@ -184,15 +195,24 @@ function draw(alert){const r=m.rows[lastOf(m.rows,t)],b=m.rows[lastOf(m.rows,t-6
 function report(){const a=m.mean,R=m.rows,L=R.at(-1),F=m.aims.at(-1);
  const k=a.slice(0,5).reduce((x,v,i)=>v<a[x]?i:x,0),V=R.filter(r=>r[k+1]!=null);let bad=[101,0];for(let i=0;i+36<=V.length;i++){const s=V.slice(i,i+36).reduce((x,r)=>x+r[k+1],0)/36;if(s<bad[0])bad=[s,V[i][0]]}
  const line=j=>`<svg class="graph" viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="${NAMES[j]} over the match"><path d="M0 26.5H600" stroke="#8d8c86" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/><polyline points="${R.filter(r=>r[j+1]!=null).map(r=>(r[0]/m.seconds*600).toFixed(0)+','+(97-r[j+1]*.94).toFixed(0)).join(' ')}" fill="none" stroke="${hue(L[j+1])}" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>`;
- $('rep').innerHTML=`<section class="panel top"><img src="${IMG}portraits/${m.key}.png" alt=""><div class="avg"><div class="rk" style="color:${hue(average(L))}">${letter(average(L))}</div><b>Match Average</b></div><div><h1 class="serif">${m.shaper}${m.won==null?'':m.won?', won':', lost'}</h1><p>${clock(m.seconds)}</p><p>${L[16][0]} kills, ${L[16][1]} death${L[16][1]===1?'':'s'}, ${L[16][2]} assist${L[16][2]===1?'':'s'}</p></div><div><h2>Work on next time</h2><p>${NAMES[k]}, weakest from ${clock(bad[1])} to ${clock(Math.min(m.seconds,bad[1]+180))}</p></div></section>
+ $('rep').innerHTML=`<section class="panel top"><img src="${IMG}portraits/${m.key}.png" alt=""><div class="avg"><div class="rk" style="color:${hue(average(L))}">${letter(average(L))}</div><b>Match Average</b></div><div><h1 class="serif">${m.shaper}${m.won==null?'':m.won?', won':', lost'}</h1><p>${clock(m.seconds)}${m.style?', '+m.style:''}</p><p>${L[16][0]} kills, ${L[16][1]} death${L[16][1]===1?'':'s'}, ${L[16][2]} assist${L[16][2]===1?'':'s'}</p></div><div><h2>Work on next time</h2><p>${NAMES[k]}, weakest from ${clock(bad[1])} to ${clock(Math.min(m.seconds,bad[1]+180))}</p></div></section>
  <div class="row" id="e-cats" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NAMES.map((_,j)=>cat(j,L[j+1],'',bars(j,L[11+j],L[18]),big(j,L),line(j))).join('')}</div>
  <section class="panel"><div class="head"><h2>Final build</h2><span>Letters and bars are where you finished. Tall white line = Your Average, faint and dashed lines = Community Average.</span></div><div class="slots" style="margin-top:.8rem">${F[1].map(([x,c,own])=>`<div class="slot tipwrap ${c?'core':''} ${own?'own':''}" tabindex="0"><div class="pic"><img src="${item(x)}" alt="">${own?`<s>${TICK}</s>`:''}</div>${own?x:x+' (not finished)'}${itemTip(x)}</div>`).join('')}</div></section>`}
 function stop(){clearInterval(timer);timer=0;$('play').textContent='Play'}
-/* one of three screens: waiting, the coach, the report card */
+/* one of four screens: waiting, the playstyles, the coach, the report card */
 let mode='live',now={status:'waiting',view:null},heard=0,lost=false,past=[];
 const LONG=600; /* seconds: a shorter match has no report card */
-function screen(x){$('wait').hidden=x!=='wait';$('hud').hidden=x!=='hud';$('rep').hidden=x!=='rep';$('end').setAttribute('aria-pressed',x==='rep');if(x!=='hud')stop()}
+function screen(x){$('wait').hidden=x!=='wait';$('pick').hidden=x!=='pick';$('hud').hidden=x!=='hud';$('rep').hidden=x!=='rep';$('end').setAttribute('aria-pressed',x==='rep');if(x!=='hud')stop()}
 function wait(h,p){m=null;$('wait-h').textContent=h;$('wait-p').textContent=p;screen('wait');buttons()}
+/* he has to pick before the coach starts. One click is final */
+let asked='';
+function pick(p){m=null;if(asked!==now.id){asked=now.id;$('styles').className=p.styles.length>3?'many':'';
+ $('pick-who').innerHTML=`<img src="${IMG}portraits/${p.key}.png" alt=""><h1 class="serif">${p.shaper}</h1><p id="pick-say">Pick your playstyle</p>`;
+ $('styles').innerHTML=p.styles.map(s=>`<button class="style ${s.full?'':'none'}" data-style="${s.id}" ${s.full?'':'disabled'}><span><span class="serif">${s.name}</span><span class="line">${s.line}</span></span>${s.full?`<span class="six">${s.full.map(x=>`<span><img src="${item(x)}" alt="">${x}</span>`).join('')}</span>`:'<span class="later">Coming soon</span>'}</button>`).join('')}
+ screen('pick');buttons()}
+$('styles').onclick=async e=>{const b=e.target.closest('.style');if(!b||b.disabled)return;const all=[...$('styles').querySelectorAll('.style:enabled')];all.forEach(x=>x.disabled=true);b.classList.add('picked');
+ const ok=await fetch(`/pick/${now.id}/${b.dataset.style}`,{method:'POST'}).then(r=>r.ok,()=>false);if(ok)return;
+ all.forEach(x=>x.disabled=false);b.classList.remove('picked');$('pick-say').className='down';$('pick-say').textContent="That didn't work. Click it again."};
 function buttons(){const replay=mode!=='live'&&!!m;$('replay').hidden=!replay;$('state').hidden=mode!=='live';$('end').hidden=!m||m.seconds<LONG||(mode==='live'&&now.status!=='over')}
 function use(v){m=v;shown=-1;$('face').src=`${IMG}portraits/${m.key}.png`;$('t').max=m.seconds}
 const date=d=>new Date(d.replace(/(....)(..)(..)-(..)(..)(..)/,'$1-$2-$3T$4:$5:$6Z')).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -201,6 +221,7 @@ function list(){$('match').innerHTML='<option value="live">Live</option>'+past.m
 const liveTime=()=>Math.min(now.ms/1000+(Date.now()-heard)/1000,now.ms/1000+6);
 function live(fresh){const v=now.view;
  if(v?.noGuide)return wait('No guide for '+v.shaper+' yet','The coach knows '+v.known.join(', ')+'.');
+ if(now.pick)return pick(now.pick);
  if(!v)return now.status==='live'?wait('Match found','The coach starts with the match.'):wait('Waiting for a match','Start one on This PC and the coach joins by itself.');
  if(now.status==='over'&&v.seconds<LONG)return wait('Match over','Under 10 minutes, so no report card.');
  if(fresh||!m){use(v);t=0}else{m=v;$('t').max=m.seconds}
