@@ -225,25 +225,28 @@ _tabs = [
      "first_back": _INV(_R(os.path.join("engine_rerun", "first_back_in_build.json"))["petrus"]["best"]),
      # Sim 2.0 pick with weaving (Muzzy 2026-12-22 "1. sims"; results/sim2_picks.md: +0.096, top share 100%).
      # Engine re-run: slot 4 Justice is a tie-break inside the tie (live +0.018 ahead on mean) -> kept.
-     "full": ["Decay", "Vengeance", "Ambition", "Subjugation", "Adamance", "Defiance"],
+     # 2026-12-26, real clock (results/clock_petrus_armor-bruiser.json, Muzzy "all 4"): Judgement in for Vengeance,
+     # Adamance before Subjugation. No "at 25:00" numbers any more: real junglers have 4 legendaries by then, not 6.
+     "full": ["Decay", "Judgement", "Ambition", "Adamance", "Subjugation", "Defiance"],
      "defence": _alt("petrus_armor"),
-     "note": "Armor bruiser: Decay, then Vengeance (Health, Armor, and basic attacks that burn), then Ambition "
-             "(more Haste and Lifedrain the lower your Health). Subjugation cuts the damage of whoever you hit; "
-             "Adamance and Defiance finish it. Land a basic attack between abilities. First back: Hunger (it "
-             "builds into Ambition) + Might (into Decay). " + _st("armor"),
+     "note": "Armor bruiser: Decay, then Judgement (every hit cuts their Armor or Magic Resist, up to 20%), then "
+             "Ambition (more Haste and Lifedrain the lower your Health). Adamance adds 10% of your Armor to your "
+             "abilities, Subjugation cuts the damage of whoever you hit, and Defiance finishes it. Land a basic "
+             "attack between abilities. First back: Hunger (it builds into Ambition) + Might (into Decay).",
      "blind": [_STUN]},
     # Scaling, updated after two watched practice matches (Muzzy 2026-12-21): Glory out, Subjugation in; his order.
     # Justice before Decay (Muzzy 2026-12-23 "1. yes"). Sim 2.0 pick with weaving; 6th = Rampancy: his rule
     # "whichever one keeps me alive for longer". Engine re-run: Rampancy vs Justice 6th is a coin flip (gap 0.0006)
     # -> keep Rampancy (Muzzy "sure" 2026-12-24).
+    # 2026-12-26, real clock (results/clock_petrus_scaling-bruiser.json, Muzzy "all 4"): the same six, new order.
     {"id": "scaling", "name": "Scaling", "first_back": ["Might", "Life"],
-     "full": ["Strife", "Subjugation", "Judgement", "Decay", "Faith", "Rampancy"],
+     "full": ["Strife", "Judgement", "Decay", "Subjugation", "Rampancy", "Faith"],
      "defence": _alt("petrus_scaling"),
      "note": "Strife first. Then buy a second Might straight away: Strife replaces Might's Soul Collector, so a "
              "new Might starts its stacks again (up to 30: +120 Health, +15 Power) and carries them into Decay. "
-             "Turn your starting Resilience into Discipline, then Subjugation: it cuts the damage of whoever you "
-             "hit, so you don't need to stay on them. Then Judgement, Decay, Faith (Magic Resist and a magic "
-             "shield) and Rampancy (Power = 1.5% of your max Health). " + _st("scaling"),
+             "Judgement second (every hit cuts their Armor or Magic Resist), then Decay. Subjugation (your starting "
+             "Resilience builds into it) cuts the damage of whoever you hit, so you don't need to stay on them. "
+             "Rampancy (Power = 1.5% of your max Health) and Faith (Magic Resist and a magic shield) last.",
      "blind": [_STUN]},
     {"id": "burst", "name": "Burst",
      # Aggression: the guide-rule first back on the engine formula (results/engine_rerun/fb_guide_rule.json "burst",

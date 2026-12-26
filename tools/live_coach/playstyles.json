@@ -297,15 +297,15 @@
       "line": "Stack Armor and burn whoever you hit.",
       "full": [
         "Decay",
-        "Vengeance",
+        "Judgement",
         "Ambition",
-        "Subjugation",
         "Adamance",
+        "Subjugation",
         "Defiance"
       ],
       "core": [
         "Decay",
-        "Vengeance",
+        "Judgement",
         "Ambition"
       ],
       "swaps": [
@@ -316,7 +316,7 @@
         "Equilibrium",
         "Glory"
       ],
-      "from": "site/src/data/guide.json; swaps picked by Claude 2026-12-26 to stay inside the style, not tested in the sim"
+      "from": "tools/clock_search.py, on how fast real matches go (289 human matches); Muzzy OK'd 2026-12-26"
     },
     {
       "id": "scaling-bruiser",
@@ -324,16 +324,16 @@
       "line": "Slow start. Your Health and Power keep growing.",
       "full": [
         "Strife",
-        "Subjugation",
         "Judgement",
         "Decay",
-        "Faith",
-        "Rampancy"
+        "Subjugation",
+        "Rampancy",
+        "Faith"
       ],
       "core": [
         "Strife",
-        "Subjugation",
-        "Judgement"
+        "Judgement",
+        "Decay"
       ],
       "swaps": [
         "Stability",
@@ -342,7 +342,7 @@
         "Vengeance",
         "Betrayal"
       ],
-      "from": "site/src/data/guide.json; swaps picked by Claude 2026-12-26 to stay inside the style, not tested in the sim"
+      "from": "tools/clock_search.py, on how fast real matches go (289 human matches); Muzzy OK'd 2026-12-26"
     },
     {
       "id": "speedy-cc-tank",
@@ -350,16 +350,16 @@
       "line": "Stun and slow them again and again, and don't die.",
       "full": [
         "Defiance",
-        "Equilibrium",
         "Hope",
-        "Creation",
+        "Rebirth",
+        "Equilibrium",
         "Order",
-        "Rebirth"
+        "Creation"
       ],
       "core": [
         "Defiance",
-        "Equilibrium",
-        "Hope"
+        "Hope",
+        "Rebirth"
       ],
       "swaps": [
         "Subjugation",
@@ -368,8 +368,8 @@
         "Influence",
         "Vibrance"
       ],
-      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26",
-      "note": "A tank who is there to disrupt, not to kill. Defiance first: 900 Health, and below 25% Health your abilities come back at once. Equilibrium and Order stack Armor, Hope and Creation keep you healthy, and Rebirth heals 30% of your Health when you drop low."
+      "from": "tools/clock_search.py, on how fast real matches go (289 human matches); Muzzy OK'd 2026-12-26",
+      "note": "A tank who is there to disrupt, not to kill. Defiance first: 900 Health, and below 25% Health your abilities come back at once. Hope makes your Armor and Magic Resist jump when you drop below half Health, and Rebirth heals 30% of your Health when you drop lower. Equilibrium and Order stack more Armor, and Creation makes every heal on you 30% stronger."
     },
     {
       "id": "armor-burst",
@@ -534,26 +534,26 @@
       "line": "Stun and slow them again and again, and don't die.",
       "full": [
         "Defiance",
-        "Hope",
-        "Order",
         "Rebirth",
-        "Equilibrium",
-        "Influence"
+        "Order",
+        "Creation",
+        "Hope",
+        "Equilibrium"
       ],
       "core": [
         "Defiance",
-        "Hope",
+        "Rebirth",
         "Order"
       ],
       "swaps": [
         "Subjugation",
-        "Creation",
+        "Influence",
         "Stability",
         "Faith",
         "Harmony"
       ],
-      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26",
-      "note": "A tank who is there to disrupt, not to kill. Defiance first: 900 Health, and below 25% Health your abilities come back at once. Hope, Order and Equilibrium stack Armor, Rebirth heals 30% of your Health when you drop low, and Influence adds Haste and makes slows on you weaker."
+      "from": "tools/clock_search.py, on how fast real matches go (289 human matches); Muzzy OK'd 2026-12-26",
+      "note": "A tank who is there to disrupt, not to kill. Defiance first: 900 Health, and below 25% Health your abilities come back at once. Rebirth heals 30% of your Health when you drop low, and Order cuts basic attack damage by 20%. Creation makes every heal on you 30% stronger. Hope and Equilibrium finish the Armor and Magic Resist."
     },
     {
       "id": "dot",
