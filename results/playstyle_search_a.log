@@ -1,0 +1,132 @@
+freia:burst round 1: 610 builds, best +0.172 Destruction > Conquest > Judgement > Ambition > Wisdom > Rampancy, 71 s
+freia:burst round 2: 1122 builds, best +0.175 Destruction > Judgement > Conquest > Ambition > Wisdom > Rampancy, 95 s
+freia:burst round 3: 1668 builds, best +0.179 Judgement > Destruction > Conquest > Ambition > Wisdom > Rampancy, 120 s
+freia:burst round 4: 2261 builds, best +0.179 Judgement > Destruction > Conquest > Ambition > Wisdom > Rampancy, 170 s
+freia:burst round 5: 2512 builds, best +0.179 Judgement > Destruction > Conquest > Ambition > Wisdom > Rampancy, 180 s
+freia:burst round 6: 2806 builds, best +0.179 Judgement > Destruction > Conquest > Ambition > Wisdom > Rampancy, 194 s
+freia:burst round 7: 3050 builds, best +0.179 Judgement > Destruction > Conquest > Ambition > Wisdom > Rampancy, 204 s
+freia:burst, enemy Armor x0.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 6  +0.123 | +0.41 -0.21 -0.02 -0.06 |  44% | 4.5 3.6 3.2 3.4 2.9 2.5 | 0.98 1.08 1.30 1.02 1.57 2.03 | Judgement > Destruction > Conquest > Passion > Pain > Assimilation
+  pick 1  +0.100 | +0.35 -0.22 -0.01 -0.05 |  35% | 4.5 3.6 3.2 3.4 2.7 2.9 | 0.98 1.08 1.30 0.91 1.77 1.65 | Judgement > Destruction > Conquest > Ambition > Wisdom > Rampancy
+  pick 2  +0.099 | +0.35 -0.23 -0.01 -0.05 |  35% | 4.5 3.6 3.2 3.4 2.7 2.9 | 0.98 1.08 1.30 0.91 1.77 1.70 | Judgement > Destruction > Conquest > Ambition > Wisdom > Oppression
+  pick 3  +0.065 | +0.30 -0.27 -0.02 -0.06 |  42% | 4.5 3.6 3.2 3.4 2.9 3.2 | 0.98 1.08 1.30 1.02 1.57 1.39 | Judgement > Destruction > Conquest > Passion > Pain > Rampancy
+  pick 5  +0.036 | +0.27 -0.33 -0.03 -0.06 |  31% | 4.5 3.6 3.2 3.4 3.5 3.2 | 0.98 1.08 1.30 1.02 0.85 1.14 | Judgement > Destruction > Conquest > Passion > Rage > Assimilation
+  pick 4  +0.016 | +0.24 -0.34 -0.03 -0.06 |  41% | 4.5 3.6 3.2 3.4 3.5 3.5 | 0.98 1.08 1.30 1.02 0.85 0.95 | Judgement > Destruction > Conquest > Passion > Rage > Rampancy
+  guide   -0.077 | -0.01 -0.25 -0.06 -0.04 |   5% | 5.0 4.8 5.0 4.6 4.3 4.1 | 0.81 0.79 0.88 0.81 0.86 0.70 | Voracity > Ambition > Creation > Justice > Betrayal > Resonance
+freia:burst, enemy Armor x0.4: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 1  +0.054 | +0.27 -0.27 -0.01 -0.05 |  41% | 4.7 3.7 3.5 3.7 3.6 3.7 | 1.08 1.43 0.92 0.84 0.74 0.83 | Judgement > Destruction > Conquest > Ambition > Wisdom > Rampancy
+  pick 2  +0.050 | +0.27 -0.29 -0.01 -0.05 |  37% | 4.7 3.7 3.5 3.7 3.6 3.7 | 1.08 1.43 0.92 0.84 0.74 0.80 | Judgement > Destruction > Conquest > Ambition > Wisdom > Oppression
+  pick 6  +0.044 | +0.27 -0.29 -0.02 -0.06 |  40% | 4.7 3.7 3.5 3.8 3.7 3.6 | 1.08 1.43 0.92 0.91 0.80 0.81 | Judgement > Destruction > Conquest > Passion > Pain > Assimilation
+  pick 5  +0.043 | +0.27 -0.29 -0.03 -0.06 |  40% | 4.7 3.7 3.5 3.8 3.7 3.6 | 1.08 1.43 0.92 0.91 0.79 0.81 | Judgement > Destruction > Conquest > Passion > Rage > Assimilation
+  pick 3  +0.042 | +0.26 -0.29 -0.02 -0.06 |  52% | 4.7 3.7 3.5 3.8 3.7 3.7 | 1.08 1.43 0.92 0.91 0.80 0.91 | Judgement > Destruction > Conquest > Passion > Pain > Rampancy
+  pick 4  +0.040 | +0.26 -0.29 -0.03 -0.06 |  52% | 4.7 3.7 3.5 3.8 3.7 3.7 | 1.08 1.43 0.92 0.91 0.79 0.91 | Judgement > Destruction > Conquest > Passion > Rage > Rampancy
+  guide   -0.070 | +0.00 -0.23 -0.06 -0.04 |  14% | 5.2 5.2 6.0 4.8 4.6 4.5 | 0.89 1.00 0.79 0.74 0.79 0.71 | Voracity > Ambition > Creation > Justice > Betrayal > Resonance
+freia:burst, enemy Armor x1.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 5  +0.119 | +0.40 -0.20 -0.03 -0.06 |  61% | 4.8 4.1 4.0 4.3 4.0 3.9 | 1.20 1.32 1.11 1.05 0.92 1.03 | Judgement > Destruction > Conquest > Passion > Rage > Assimilation
+  pick 1  +0.118 | +0.39 -0.21 -0.01 -0.05 |  56% | 4.8 4.1 4.0 4.1 4.1 4.2 | 1.20 1.32 1.11 1.03 0.77 0.98 | Judgement > Destruction > Conquest > Ambition > Wisdom > Rampancy
+  pick 2  +0.114 | +0.38 -0.22 -0.01 -0.05 |  53% | 4.8 4.1 4.0 4.1 4.1 4.2 | 1.20 1.32 1.11 1.03 0.77 0.94 | Judgement > Destruction > Conquest > Ambition > Wisdom > Oppression
+  pick 4  +0.098 | +0.36 -0.23 -0.03 -0.06 |  53% | 4.8 4.1 4.0 4.3 4.0 4.1 | 1.20 1.32 1.11 1.05 0.92 0.94 | Judgement > Destruction > Conquest > Passion > Rage > Rampancy
+  pick 6  +0.093 | +0.36 -0.25 -0.02 -0.06 |  50% | 4.8 4.1 4.0 4.3 4.3 4.3 | 1.20 1.32 1.11 1.05 0.81 0.88 | Judgement > Destruction > Conquest > Passion > Pain > Assimilation
+  pick 3  +0.084 | +0.34 -0.26 -0.02 -0.06 |  50% | 4.8 4.1 4.0 4.3 4.3 4.4 | 1.20 1.32 1.11 1.05 0.81 0.90 | Judgement > Destruction > Conquest > Passion > Pain > Rampancy
+  guide   -0.048 | +0.03 -0.19 -0.06 -0.04 |  22% | 5.6 6.6 7.1 6.6 5.5 5.4 | 0.94 0.89 0.95 0.82 0.89 0.80 | Voracity > Ambition > Creation > Justice > Betrayal > Resonance
+freia:burst: 331 s
+salous:dot-tank round 1: 460 builds, best -0.010 Decay > Glory > Destruction > Passion > Faith > Rebirth, 99 s
+salous:dot-tank round 2: 711 builds, best +0.012 Decay > Glory > Destruction > Hope > Faith > Rebirth, 128 s
+salous:dot-tank round 3: 1039 builds, best +0.032 Decay > Destruction > Glory > Hope > Faith > Rebirth, 172 s
+salous:dot-tank round 4: 1250 builds, best +0.035 Decay > Destruction > Glory > Faith > Hope > Rebirth, 204 s
+salous:dot-tank round 5: 1495 builds, best +0.048 Decay > Destruction > Glory > Faith > Equilibrium > Rebirth, 228 s
+salous:dot-tank round 6: 1738 builds, best +0.050 Destruction > Decay > Glory > Faith > Equilibrium > Rebirth, 256 s
+salous:dot-tank round 7: 1985 builds, best +0.053 Destruction > Decay > Glory > Faith > Equilibrium > Creation, 292 s
+salous:dot-tank round 8: 2211 builds, best +0.053 Destruction > Decay > Glory > Faith > Equilibrium > Creation, 306 s
+salous:dot-tank round 9: 2343 builds, best +0.053 Destruction > Decay > Glory > Faith > Equilibrium > Creation, 324 s
+salous:dot-tank, enemy Armor x0.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 4  -0.002 | +0.17 -0.05 +0.09 -0.09 |  69% | 7.1 4.4 4.7 5.7 7.0 6.6 | 0.88 1.41 1.39 1.40 1.40 1.38 | Destruction > Decay > Glory > Faith > Equilibrium > Rampancy
+  pick 3  -0.012 | +0.15 -0.06 +0.09 -0.09 |  67% | 7.1 4.4 4.7 5.7 7.0 6.8 | 0.88 1.41 1.39 1.40 1.40 1.16 | Destruction > Decay > Glory > Faith > Equilibrium > Rebirth
+  pick 5  -0.013 | +0.16 -0.06 +0.09 -0.10 |  64% | 7.1 4.4 4.7 5.7 7.0 6.9 | 0.88 1.41 1.39 1.40 1.40 1.21 | Destruction > Decay > Glory > Faith > Equilibrium > Oppression
+  pick 6  -0.014 | +0.17 -0.07 +0.10 -0.09 |  61% | 7.1 4.4 4.7 5.7 7.0 6.6 | 0.88 1.41 1.39 1.40 1.40 1.06 | Destruction > Decay > Glory > Faith > Equilibrium > Vibrance
+  pick 2  -0.018 | +0.15 -0.07 +0.09 -0.09 |  63% | 7.1 4.4 4.7 5.7 7.0 6.8 | 0.88 1.41 1.39 1.40 1.40 1.15 | Destruction > Decay > Glory > Faith > Equilibrium > Subjugation
+  guide   -0.018 | +0.24 -0.12 +0.14 -0.04 |  67% | 8.5 7.9 5.1 5.8 4.7 4.0 | 1.02 0.93 1.32 1.38 1.35 1.27 | Judgement > Strife > Conquest > Ambition > Rampancy > Justice
+  pick 1  -0.021 | +0.16 -0.08 +0.10 -0.09 |  64% | 7.1 4.4 4.7 5.7 7.0 6.8 | 0.88 1.41 1.39 1.40 1.40 1.11 | Destruction > Decay > Glory > Faith > Equilibrium > Creation
+salous:dot-tank, enemy Armor x0.4: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 4  -0.014 | +0.16 -0.06 +0.09 -0.09 |  71% | 7.3 5.2 5.5 6.7 7.7 7.6 | 0.90 1.25 1.31 1.28 1.31 1.44 | Destruction > Decay > Glory > Faith > Equilibrium > Rampancy
+  pick 3  -0.015 | +0.15 -0.06 +0.09 -0.09 |  70% | 7.3 5.2 5.5 6.7 7.7 8.1 | 0.90 1.25 1.31 1.28 1.31 1.30 | Destruction > Decay > Glory > Faith > Equilibrium > Rebirth
+  pick 6  -0.016 | +0.16 -0.07 +0.10 -0.09 |  70% | 7.3 5.2 5.5 6.7 7.7 7.9 | 0.90 1.25 1.31 1.28 1.31 1.23 | Destruction > Decay > Glory > Faith > Equilibrium > Vibrance
+  guide   -0.018 | +0.22 -0.11 +0.14 -0.04 |  69% | 8.7 8.1 6.0 6.8 6.2 4.6 | 1.04 0.95 1.20 1.27 1.41 1.36 | Judgement > Strife > Conquest > Ambition > Rampancy > Justice
+  pick 5  -0.018 | +0.17 -0.07 +0.09 -0.10 |  71% | 7.3 5.2 5.5 6.7 7.7 7.8 | 0.90 1.25 1.31 1.28 1.31 1.35 | Destruction > Decay > Glory > Faith > Equilibrium > Oppression
+  pick 2  -0.019 | +0.15 -0.07 +0.09 -0.09 |  70% | 7.3 5.2 5.5 6.7 7.7 8.1 | 0.90 1.25 1.31 1.28 1.31 1.31 | Destruction > Decay > Glory > Faith > Equilibrium > Subjugation
+  pick 1  -0.022 | +0.16 -0.08 +0.10 -0.09 |  71% | 7.3 5.2 5.5 6.7 7.7 7.8 | 0.90 1.25 1.31 1.28 1.31 1.23 | Destruction > Decay > Glory > Faith > Equilibrium > Creation
+salous:dot-tank, enemy Armor x1.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  guide   -0.019 | +0.26 -0.13 +0.14 -0.04 |  60% | 9.5 8.4 7.0 7.6 7.4 5.3 | 0.97 0.95 1.17 1.11 1.29 1.38 | Judgement > Strife > Conquest > Ambition > Rampancy > Justice
+  pick 6  -0.020 | +0.16 -0.08 +0.10 -0.09 |  67% | 7.8 6.9 6.7 7.9 9.0 9.5 | 0.85 1.02 1.27 1.40 1.32 1.25 | Destruction > Decay > Glory > Faith > Equilibrium > Vibrance
+  pick 5  -0.021 | +0.17 -0.08 +0.09 -0.10 |  70% | 7.8 6.9 6.7 7.9 9.0 9.0 | 0.85 1.02 1.27 1.40 1.32 1.38 | Destruction > Decay > Glory > Faith > Equilibrium > Oppression
+  pick 3  -0.021 | +0.15 -0.07 +0.09 -0.09 |  71% | 7.8 6.9 6.7 7.9 9.0 9.6 | 0.85 1.02 1.27 1.40 1.32 1.33 | Destruction > Decay > Glory > Faith > Equilibrium > Rebirth
+  pick 4  -0.021 | +0.17 -0.08 +0.09 -0.09 |  71% | 7.8 6.9 6.7 7.9 9.0 8.8 | 0.85 1.02 1.27 1.40 1.32 1.40 | Destruction > Decay > Glory > Faith > Equilibrium > Rampancy
+  pick 2  -0.024 | +0.15 -0.08 +0.09 -0.09 |  70% | 7.8 6.9 6.7 7.9 9.0 9.9 | 0.85 1.02 1.27 1.40 1.32 1.34 | Destruction > Decay > Glory > Faith > Equilibrium > Subjugation
+  pick 1  -0.027 | +0.16 -0.09 +0.10 -0.09 |  67% | 7.8 6.9 6.7 7.9 9.0 9.2 | 0.85 1.02 1.27 1.40 1.32 1.25 | Destruction > Decay > Glory > Faith > Equilibrium > Creation
+salous:dot-tank: 482 s
+salous:speedy-on-hit round 1: 533 builds, best -0.018 Destruction > Conquest > Vengeance > Voracity > Ruin > Finesse, 106 s
+salous:speedy-on-hit round 2: 953 builds, best +0.048 Destruction > Conquest > Judgement > Voracity > Ruin > Finesse, 158 s
+salous:speedy-on-hit round 3: 1294 builds, best +0.062 Destruction > Judgement > Conquest > Voracity > Ruin > Finesse, 203 s
+salous:speedy-on-hit round 4: 1635 builds, best +0.075 Destruction > Judgement > Conquest > Voracity > Rebirth > Finesse, 231 s
+salous:speedy-on-hit round 5: 1967 builds, best +0.080 Destruction > Judgement > Conquest > Voracity > Rebirth > Zeal, 268 s
+salous:speedy-on-hit round 6: 2230 builds, best +0.087 Destruction > Judgement > Conquest > Voracity > Ambition > Zeal, 285 s
+salous:speedy-on-hit round 7: 2517 builds, best +0.088 Destruction > Judgement > Conquest > Vengeance > Ambition > Zeal, 308 s
+salous:speedy-on-hit round 8: 2824 builds, best +0.094 Destruction > Decay > Conquest > Vengeance > Ambition > Zeal, 349 s
+salous:speedy-on-hit round 9: 3078 builds, best +0.094 Destruction > Decay > Conquest > Vengeance > Ambition > Zeal, 375 s
+salous:speedy-on-hit, enemy Armor x0.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 5  +0.056 | +0.48 -0.16 +0.12 -0.05 |  61% | 7.1 4.7 3.7 3.9 4.0 3.3 | 0.88 1.17 1.41 1.49 1.27 1.16 | Destruction > Judgement > Conquest > Vengeance > Ambition > Resonance
+  pick 2  +0.043 | +0.44 -0.17 +0.12 -0.05 |  57% | 7.1 4.7 3.7 3.9 4.0 4.1 | 0.88 1.17 1.41 1.49 1.27 1.02 | Destruction > Judgement > Conquest > Vengeance > Ambition > Betrayal
+  pick 4  +0.042 | +0.42 -0.16 +0.12 -0.05 |  58% | 7.1 4.4 3.8 4.1 4.2 4.2 | 0.88 1.41 1.41 1.41 1.15 0.95 | Destruction > Decay > Conquest > Vengeance > Ambition > Betrayal
+  pick 3  +0.037 | +0.47 -0.20 +0.12 -0.04 |  51% | 7.1 4.7 3.7 3.7 3.9 3.7 | 0.88 1.17 1.41 1.36 1.09 0.93 | Destruction > Judgement > Conquest > Ambition > Zeal > Voracity
+  pick 6  +0.035 | +0.45 -0.19 +0.12 -0.05 |  57% | 7.1 4.7 3.7 3.9 4.0 3.8 | 0.88 1.17 1.41 1.49 1.27 1.00 | Destruction > Judgement > Conquest > Vengeance > Ambition > Zeal
+  pick 1  +0.033 | +0.43 -0.19 +0.12 -0.05 |  53% | 7.1 4.4 3.8 4.1 4.2 4.0 | 0.88 1.41 1.41 1.41 1.15 0.90 | Destruction > Decay > Conquest > Vengeance > Ambition > Zeal
+  guide   +0.029 | +0.24 -0.12 +0.14 -0.04 |  67% | 8.5 7.9 5.1 5.8 4.7 4.0 | 1.02 0.93 1.32 1.38 1.35 1.27 | Judgement > Strife > Conquest > Ambition > Rampancy > Justice
+salous:speedy-on-hit, enemy Armor x0.4: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 2  +0.063 | +0.47 -0.14 +0.12 -0.05 |  72% | 7.3 5.0 4.1 4.5 4.8 4.7 | 0.90 1.19 1.40 1.45 1.20 1.08 | Destruction > Judgement > Conquest > Vengeance > Ambition > Betrayal
+  pick 5  +0.061 | +0.49 -0.15 +0.12 -0.05 |  69% | 7.3 5.0 4.1 4.5 4.8 4.2 | 0.90 1.19 1.40 1.45 1.20 1.04 | Destruction > Judgement > Conquest > Vengeance > Ambition > Resonance
+  pick 6  +0.054 | +0.48 -0.17 +0.12 -0.05 |  70% | 7.3 5.0 4.1 4.5 4.8 4.2 | 0.90 1.19 1.40 1.45 1.20 1.06 | Destruction > Judgement > Conquest > Vengeance > Ambition > Zeal
+  pick 3  +0.043 | +0.49 -0.20 +0.12 -0.04 |  50% | 7.3 5.0 4.1 4.6 4.4 4.2 | 0.90 1.19 1.40 1.28 1.02 0.94 | Destruction > Judgement > Conquest > Ambition > Zeal > Voracity
+  pick 4  +0.041 | +0.39 -0.15 +0.12 -0.05 |  71% | 7.3 5.2 4.8 4.9 5.1 5.3 | 0.90 1.25 1.26 1.36 1.13 1.05 | Destruction > Decay > Conquest > Vengeance > Ambition > Betrayal
+  pick 1  +0.038 | +0.42 -0.18 +0.12 -0.05 |  70% | 7.3 5.2 4.8 4.9 5.1 4.4 | 0.90 1.25 1.26 1.36 1.13 1.07 | Destruction > Decay > Conquest > Vengeance > Ambition > Zeal
+  guide   +0.027 | +0.22 -0.11 +0.14 -0.04 |  69% | 8.7 8.1 6.0 6.8 6.2 4.6 | 1.04 0.95 1.20 1.27 1.41 1.36 | Judgement > Strife > Conquest > Ambition > Rampancy > Justice
+salous:speedy-on-hit, enemy Armor x1.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  guide   +0.030 | +0.26 -0.13 +0.14 -0.04 |  60% | 9.5 8.4 7.0 7.6 7.4 5.3 | 0.97 0.95 1.17 1.11 1.29 1.38 | Judgement > Strife > Conquest > Ambition > Rampancy > Justice
+  pick 2  +0.026 | +0.39 -0.18 +0.12 -0.05 |  61% | 7.8 6.4 5.6 6.0 6.3 6.5 | 0.85 1.10 1.23 1.48 1.12 1.15 | Destruction > Judgement > Conquest > Vengeance > Ambition > Betrayal
+  pick 5  +0.026 | +0.43 -0.20 +0.12 -0.05 |  57% | 7.8 6.4 5.6 6.0 6.3 5.2 | 0.85 1.10 1.23 1.48 1.12 1.06 | Destruction > Judgement > Conquest > Vengeance > Ambition > Resonance
+  pick 6  +0.022 | +0.43 -0.21 +0.12 -0.05 |  62% | 7.8 6.4 5.6 6.0 6.3 5.5 | 0.85 1.10 1.23 1.48 1.12 1.10 | Destruction > Judgement > Conquest > Vengeance > Ambition > Zeal
+  pick 3  +0.019 | +0.46 -0.24 +0.12 -0.04 |  57% | 7.8 6.4 5.6 6.2 5.3 4.9 | 0.85 1.10 1.23 1.22 1.02 1.00 | Destruction > Judgement > Conquest > Ambition > Zeal > Voracity
+  pick 4  +0.001 | +0.33 -0.21 +0.12 -0.05 |  54% | 7.8 6.9 6.0 6.6 6.8 6.7 | 0.85 1.02 1.18 1.37 1.00 1.06 | Destruction > Decay > Conquest > Vengeance > Ambition > Betrayal
+  pick 1  -0.002 | +0.37 -0.24 +0.12 -0.05 |  58% | 7.8 6.9 6.0 6.6 6.8 5.8 | 0.85 1.02 1.18 1.37 1.00 1.04 | Destruction > Decay > Conquest > Vengeance > Ambition > Zeal
+salous:speedy-on-hit: 550 s
+desecrator:dot round 1: 536 builds, best +0.333 Decay > Destruction > Conquest > Judgement > Wisdom > Glory, 71 s
+desecrator:dot round 2: 978 builds, best +0.365 Destruction > Decay > Divinity > Judgement > Oppression > Conquest, 99 s
+desecrator:dot round 3: 1418 builds, best +0.390 Destruction > Decay > Conquest > Judgement > Wisdom > Rage, 112 s
+desecrator:dot round 4: 1916 builds, best +0.400 Destruction > Decay > Conquest > Judgement > Pain > Rage, 135 s
+desecrator:dot round 5: 2405 builds, best +0.405 Destruction > Decay > Judgement > Conquest > Pain > Rage, 148 s
+desecrator:dot round 6: 2895 builds, best +0.406 Destruction > Decay > Judgement > Conquest > Rage > Hostility, 167 s
+desecrator:dot round 7: 3167 builds, best +0.406 Destruction > Decay > Judgement > Conquest > Rage > Hostility, 175 s
+desecrator:dot, enemy Armor x0.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 2  +0.411 | +0.95 -0.15 +0.15 -0.07 |  89% | 6.8 5.0 3.9 2.4 2.0 1.7 | 1.10 1.25 1.35 1.53 1.48 1.38 | Destruction > Decay > Judgement > Conquest > Pain > Rage
+  pick 4  +0.409 | +0.95 -0.16 +0.14 -0.07 |  88% | 6.8 5.0 3.9 2.4 2.0 1.6 | 1.10 1.25 1.35 1.53 1.47 1.34 | Destruction > Decay > Judgement > Conquest > Rage > Wisdom
+  pick 5  +0.409 | +0.94 -0.15 +0.15 -0.07 |  87% | 6.8 5.0 3.9 2.4 2.0 1.7 | 1.10 1.25 1.35 1.53 1.48 1.33 | Destruction > Decay > Judgement > Conquest > Pain > Wisdom
+  pick 6  +0.407 | +0.94 -0.16 +0.14 -0.07 |  87% | 6.8 5.0 3.9 2.4 2.0 1.7 | 1.10 1.25 1.35 1.53 1.48 1.31 | Destruction > Decay > Judgement > Conquest > Pain > Divinity
+  pick 1  +0.407 | +0.94 -0.15 +0.15 -0.07 |  89% | 6.8 5.0 3.9 2.4 2.0 1.7 | 1.10 1.25 1.35 1.53 1.47 1.43 | Destruction > Decay > Judgement > Conquest > Rage > Hostility
+  pick 3  +0.406 | +0.94 -0.17 +0.14 -0.07 |  89% | 6.8 5.0 3.9 2.4 2.0 1.7 | 1.10 1.25 1.35 1.53 1.47 1.36 | Destruction > Decay > Judgement > Conquest > Rage > Supremacy
+  guide   +0.225 | +0.42 +0.05 +0.16 -0.09 |  92% | 6.8 5.0 5.7 6.0 4.8 4.0 | 1.10 1.25 1.39 1.57 1.76 1.84 | Destruction > Decay > Faith > Order > Oppression > Conquest
+desecrator:dot, enemy Armor x0.4: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 4  +0.401 | +0.93 -0.16 +0.14 -0.07 |  88% | 6.9 5.2 4.1 2.7 2.3 1.8 | 1.12 1.33 1.35 1.45 1.41 1.37 | Destruction > Decay > Judgement > Conquest > Rage > Wisdom
+  pick 2  +0.399 | +0.92 -0.16 +0.15 -0.07 |  89% | 6.9 5.2 4.1 2.7 2.3 1.8 | 1.12 1.33 1.35 1.45 1.41 1.39 | Destruction > Decay > Judgement > Conquest > Pain > Rage
+  pick 3  +0.396 | +0.92 -0.16 +0.14 -0.07 |  88% | 6.9 5.2 4.1 2.7 2.3 1.8 | 1.12 1.33 1.35 1.45 1.41 1.36 | Destruction > Decay > Judgement > Conquest > Rage > Supremacy
+  pick 1  +0.396 | +0.91 -0.15 +0.15 -0.07 |  87% | 6.9 5.2 4.1 2.7 2.3 2.0 | 1.12 1.33 1.35 1.45 1.41 1.44 | Destruction > Decay > Judgement > Conquest > Rage > Hostility
+  pick 5  +0.391 | +0.91 -0.16 +0.15 -0.07 |  87% | 6.9 5.2 4.1 2.7 2.3 2.0 | 1.12 1.33 1.35 1.45 1.41 1.32 | Destruction > Decay > Judgement > Conquest > Pain > Wisdom
+  pick 6  +0.390 | +0.90 -0.16 +0.14 -0.07 |  87% | 6.9 5.2 4.1 2.7 2.3 2.0 | 1.12 1.33 1.35 1.45 1.41 1.30 | Destruction > Decay > Judgement > Conquest > Pain > Divinity
+  guide   +0.210 | +0.40 +0.03 +0.16 -0.09 |  92% | 6.9 5.2 6.1 6.3 5.2 4.4 | 1.12 1.33 1.34 1.51 1.68 1.66 | Destruction > Decay > Faith > Order > Oppression > Conquest
+desecrator:dot, enemy Armor x1.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 4  +0.376 | +0.87 -0.15 +0.14 -0.07 |  88% | 7.0 5.6 4.3 3.2 2.7 2.0 | 1.10 1.27 1.36 1.47 1.48 1.44 | Destruction > Decay > Judgement > Conquest > Rage > Wisdom
+  pick 2  +0.369 | +0.85 -0.16 +0.15 -0.07 |  86% | 7.0 5.6 4.3 3.2 2.9 2.1 | 1.10 1.27 1.36 1.47 1.41 1.45 | Destruction > Decay > Judgement > Conquest > Pain > Rage
+  pick 1  +0.369 | +0.84 -0.14 +0.15 -0.07 |  87% | 7.0 5.6 4.3 3.2 2.7 2.2 | 1.10 1.27 1.36 1.47 1.48 1.51 | Destruction > Decay > Judgement > Conquest > Rage > Hostility
+  pick 3  +0.367 | +0.85 -0.16 +0.14 -0.07 |  88% | 7.0 5.6 4.3 3.2 2.7 2.1 | 1.10 1.27 1.36 1.47 1.48 1.42 | Destruction > Decay > Judgement > Conquest > Rage > Supremacy
+  pick 5  +0.356 | +0.83 -0.17 +0.15 -0.07 |  84% | 7.0 5.6 4.3 3.2 2.9 2.3 | 1.10 1.27 1.36 1.47 1.41 1.36 | Destruction > Decay > Judgement > Conquest > Pain > Wisdom
+  pick 6  +0.351 | +0.82 -0.17 +0.14 -0.07 |  84% | 7.0 5.6 4.3 3.2 2.9 2.3 | 1.10 1.27 1.36 1.47 1.41 1.33 | Destruction > Decay > Judgement > Conquest > Pain > Divinity
+  guide   +0.192 | +0.35 +0.04 +0.16 -0.09 |  89% | 7.0 5.6 6.6 6.7 5.6 5.0 | 1.10 1.27 1.30 1.56 1.82 1.62 | Destruction > Decay > Faith > Order > Oppression > Conquest
+desecrator:dot: 263 s

@@ -1,0 +1,160 @@
+basko:burst round 1: 620 builds, best +0.381 Destruction > Conquest > Judgement > Passion > Potency > Dominance, 72 s
+basko:burst round 2: 1188 builds, best +0.381 Destruction > Conquest > Judgement > Passion > Potency > Dominance, 102 s
+basko:burst round 3: 1447 builds, best +0.381 Destruction > Conquest > Judgement > Passion > Potency > Dominance, 118 s
+basko:burst round 4: 1706 builds, best +0.381 Destruction > Conquest > Judgement > Ambition > Supremacy > Passion, 124 s
+basko:burst round 5: 2013 builds, best +0.381 Destruction > Conquest > Judgement > Ambition > Supremacy > Passion, 142 s
+basko:burst, enemy Armor x0.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 6  +0.399 | +0.80 +0.07 +0.15 -0.03 |  80% | 4.4 3.5 3.4 3.4 2.6 1.7 | 1.31 1.09 1.22 1.48 1.56 1.79 | Destruction > Conquest > Judgement > Ambition > Supremacy > Potency
+  pick 5  +0.374 | +0.74 +0.07 +0.16 -0.04 |  81% | 4.4 3.5 3.4 3.4 2.6 2.4 | 1.31 1.09 1.22 1.48 1.56 1.42 | Destruction > Conquest > Judgement > Ambition > Supremacy > Strife
+  pick 1  +0.369 | +0.72 +0.09 +0.16 -0.04 |  78% | 4.4 3.5 3.4 3.4 2.6 2.7 | 1.31 1.09 1.22 1.48 1.56 1.27 | Destruction > Conquest > Judgement > Ambition > Supremacy > Passion
+  pick 2  +0.367 | +0.73 +0.06 +0.15 -0.04 |  81% | 4.4 3.5 3.4 3.4 3.1 1.7 | 1.31 1.09 1.22 1.36 1.39 1.45 | Destruction > Conquest > Judgement > Passion > Potency > Dominance
+  pick 4  +0.355 | +0.70 +0.05 +0.16 -0.04 |  81% | 4.4 3.5 3.4 3.4 3.1 2.0 | 1.31 1.09 1.22 1.36 1.39 1.51 | Destruction > Conquest > Judgement > Passion > Potency > Justice
+  pick 3  +0.327 | +0.63 +0.10 +0.14 -0.05 |  81% | 4.4 3.5 3.4 3.4 3.4 2.8 | 1.31 1.09 1.22 1.36 1.44 1.52 | Destruction > Conquest > Judgement > Passion > Assimilation > Dominance
+  guide   -0.133 | -0.15 -0.28 -0.01 -0.01 |  30% | 7.5 7.4 8.5 9.0 6.5 5.4 | 0.82 0.99 0.90 0.87 0.89 0.88 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:burst, enemy Armor x0.4: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 6  +0.390 | +0.81 +0.01 +0.15 -0.03 |  76% | 4.6 3.8 3.5 3.5 3.3 2.9 | 1.29 1.12 1.15 1.18 1.34 1.68 | Destruction > Conquest > Judgement > Ambition > Supremacy > Potency
+  pick 2  +0.378 | +0.78 +0.00 +0.15 -0.04 |  76% | 4.6 3.8 3.5 3.6 3.5 2.9 | 1.29 1.12 1.15 1.19 1.41 1.39 | Destruction > Conquest > Judgement > Passion > Potency > Dominance
+  pick 1  +0.363 | +0.74 +0.01 +0.16 -0.04 |  79% | 4.6 3.8 3.5 3.5 3.3 3.5 | 1.29 1.12 1.15 1.18 1.34 1.26 | Destruction > Conquest > Judgement > Ambition > Supremacy > Passion
+  pick 3  +0.360 | +0.73 +0.05 +0.14 -0.05 |  77% | 4.6 3.8 3.5 3.6 3.5 3.5 | 1.29 1.12 1.15 1.19 1.35 1.46 | Destruction > Conquest > Judgement > Passion > Assimilation > Dominance
+  pick 5  +0.359 | +0.74 -0.01 +0.16 -0.04 |  77% | 4.6 3.8 3.5 3.5 3.3 3.4 | 1.29 1.12 1.15 1.18 1.34 1.30 | Destruction > Conquest > Judgement > Ambition > Supremacy > Strife
+  pick 4  +0.359 | +0.74 -0.00 +0.16 -0.04 |  79% | 4.6 3.8 3.5 3.6 3.5 3.3 | 1.29 1.12 1.15 1.19 1.41 1.49 | Destruction > Conquest > Judgement > Passion > Potency > Justice
+  guide   -0.113 | -0.11 -0.27 -0.01 -0.01 |  25% | 8.0 8.2 10.1 10.6 7.6 7.2 | 0.83 0.85 0.77 0.91 1.05 1.04 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:burst, enemy Armor x1.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 6  +0.379 | +0.81 -0.04 +0.15 -0.03 |  86% | 5.5 4.1 3.8 4.2 3.6 3.6 | 1.20 1.17 1.27 1.22 1.25 1.15 | Destruction > Conquest > Judgement > Ambition > Supremacy > Potency
+  pick 5  +0.378 | +0.80 -0.04 +0.16 -0.04 |  91% | 5.5 4.1 3.8 4.2 3.6 3.7 | 1.20 1.17 1.27 1.22 1.25 1.29 | Destruction > Conquest > Judgement > Ambition > Supremacy > Strife
+  pick 1  +0.376 | +0.79 -0.02 +0.16 -0.04 |  91% | 5.5 4.1 3.8 4.2 3.6 4.0 | 1.20 1.17 1.27 1.22 1.25 1.24 | Destruction > Conquest > Judgement > Ambition > Supremacy > Passion
+  pick 2  +0.374 | +0.79 -0.03 +0.15 -0.04 |  88% | 5.5 4.1 3.8 4.3 3.8 3.6 | 1.20 1.17 1.27 1.31 1.16 1.16 | Destruction > Conquest > Judgement > Passion > Potency > Dominance
+  pick 4  +0.367 | +0.77 -0.04 +0.16 -0.04 |  90% | 5.5 4.1 3.8 4.3 3.8 3.8 | 1.20 1.17 1.27 1.31 1.16 1.21 | Destruction > Conquest > Judgement > Passion > Potency > Justice
+  pick 3  +0.358 | +0.75 -0.01 +0.14 -0.05 |  92% | 5.5 4.1 3.8 4.3 4.4 4.2 | 1.20 1.17 1.27 1.31 1.24 1.14 | Destruction > Conquest > Judgement > Passion > Assimilation > Dominance
+  guide   -0.102 | -0.09 -0.25 -0.01 -0.01 |  26% | 9.3 9.9 11.1 12.9 9.3 8.3 | 0.89 0.79 0.76 0.91 0.98 1.05 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:burst: 277 s
+basko:dot-tank round 1: 460 builds, best +0.113 Decay > Destruction > Vengeance > Passion > Faith > Rebirth, 97 s
+basko:dot-tank round 2: 624 builds, best +0.145 Destruction > Decay > Vengeance > Passion > Faith > Rebirth, 111 s
+basko:dot-tank round 3: 860 builds, best +0.152 Destruction > Decay > Passion > Vengeance > Faith > Rebirth, 140 s
+basko:dot-tank round 4: 1116 builds, best +0.159 Destruction > Decay > Passion > Vengeance > Valor > Rebirth, 175 s
+basko:dot-tank round 5: 1346 builds, best +0.168 Destruction > Decay > Passion > Valor > Vengeance > Rebirth, 193 s
+basko:dot-tank round 6: 1586 builds, best +0.176 Destruction > Decay > Passion > Valor > Glory > Rebirth, 210 s
+basko:dot-tank round 7: 1844 builds, best +0.176 Destruction > Decay > Passion > Valor > Glory > Rebirth, 232 s
+basko:dot-tank, enemy Armor x0.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 5  +0.146 | +0.46 +0.14 +0.13 -0.11 |  96% | 4.4 3.8 4.0 4.0 4.1 4.0 | 1.31 1.40 1.46 1.47 1.41 1.39 | Destruction > Decay > Passion > Valor > Glory > Rampancy
+  pick 4  +0.135 | +0.43 +0.12 +0.13 -0.10 |  95% | 4.4 3.8 4.0 4.0 4.1 4.6 | 1.31 1.40 1.46 1.47 1.41 1.22 | Destruction > Decay > Passion > Valor > Glory > Creation
+  pick 2  +0.134 | +0.43 +0.12 +0.13 -0.10 |  86% | 4.4 3.8 4.0 4.0 4.0 4.6 | 1.31 1.40 1.46 1.47 1.32 1.09 | Destruction > Decay > Passion > Valor > Vengeance > Rebirth
+  pick 1  +0.129 | +0.41 +0.12 +0.14 -0.10 |  94% | 4.4 3.8 4.0 4.0 4.1 4.7 | 1.31 1.40 1.46 1.47 1.41 1.13 | Destruction > Decay > Passion > Valor > Glory > Rebirth
+  pick 3  +0.116 | +0.46 +0.08 +0.13 -0.11 |  92% | 4.4 3.8 3.8 3.8 3.8 4.2 | 1.31 1.40 1.44 1.58 1.31 1.27 | Destruction > Decay > Valor > Vengeance > Adamance > Hope
+  pick 6  +0.103 | +0.46 +0.06 +0.13 -0.10 |  86% | 4.4 3.8 3.8 3.8 3.8 4.5 | 1.31 1.40 1.44 1.58 1.31 1.05 | Destruction > Decay > Valor > Vengeance > Adamance > Rebirth
+  guide   -0.183 | -0.15 -0.28 -0.01 -0.01 |  30% | 7.5 7.4 8.5 9.0 6.5 5.4 | 0.82 0.99 0.90 0.87 0.89 0.88 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:dot-tank, enemy Armor x0.4: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 2  +0.151 | +0.46 +0.14 +0.13 -0.10 |  98% | 4.6 4.1 4.6 4.8 5.2 6.2 | 1.29 1.42 1.37 1.49 1.69 1.66 | Destruction > Decay > Passion > Valor > Vengeance > Rebirth
+  pick 5  +0.150 | +0.48 +0.14 +0.13 -0.11 |  99% | 4.6 4.1 4.6 4.8 5.3 5.4 | 1.29 1.42 1.37 1.49 1.72 1.86 | Destruction > Decay > Passion > Valor > Glory > Rampancy
+  pick 1  +0.144 | +0.45 +0.13 +0.14 -0.10 |  98% | 4.6 4.1 4.6 4.8 5.3 6.4 | 1.29 1.42 1.37 1.49 1.72 1.67 | Destruction > Decay > Passion > Valor > Glory > Rebirth
+  pick 4  +0.143 | +0.46 +0.13 +0.13 -0.10 |  97% | 4.6 4.1 4.6 4.8 5.3 6.0 | 1.29 1.42 1.37 1.49 1.72 1.64 | Destruction > Decay > Passion > Valor > Glory > Creation
+  pick 3  +0.136 | +0.51 +0.10 +0.13 -0.11 |  97% | 4.6 4.1 4.2 4.4 4.7 5.9 | 1.29 1.42 1.37 1.59 1.68 1.94 | Destruction > Decay > Valor > Vengeance > Adamance > Hope
+  pick 6  +0.127 | +0.51 +0.09 +0.13 -0.10 |  97% | 4.6 4.1 4.2 4.4 4.7 6.0 | 1.29 1.42 1.37 1.59 1.68 1.61 | Destruction > Decay > Valor > Vengeance > Adamance > Rebirth
+  guide   -0.174 | -0.11 -0.27 -0.01 -0.01 |  25% | 8.0 8.2 10.1 10.6 7.6 7.2 | 0.83 0.85 0.77 0.91 1.05 1.04 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:dot-tank, enemy Armor x1.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 2  +0.132 | +0.39 +0.13 +0.13 -0.10 |  96% | 5.5 4.6 5.9 6.7 6.8 7.7 | 1.20 1.43 1.39 1.56 1.70 1.69 | Destruction > Decay > Passion > Valor > Vengeance > Rebirth
+  pick 5  +0.122 | +0.40 +0.11 +0.13 -0.11 |  95% | 5.5 4.6 5.9 6.7 6.8 7.2 | 1.20 1.43 1.39 1.56 1.64 1.72 | Destruction > Decay > Passion > Valor > Glory > Rampancy
+  pick 1  +0.121 | +0.38 +0.11 +0.14 -0.10 |  95% | 5.5 4.6 5.9 6.7 6.8 8.1 | 1.20 1.43 1.39 1.56 1.64 1.47 | Destruction > Decay > Passion > Valor > Glory > Rebirth
+  pick 6  +0.118 | +0.44 +0.09 +0.13 -0.10 |  98% | 5.5 4.6 5.2 6.0 6.5 7.6 | 1.20 1.43 1.46 1.63 1.62 1.64 | Destruction > Decay > Valor > Vengeance > Adamance > Rebirth
+  pick 3  +0.117 | +0.43 +0.09 +0.13 -0.11 |  98% | 5.5 4.6 5.2 6.0 6.5 7.8 | 1.20 1.43 1.46 1.63 1.62 1.97 | Destruction > Decay > Valor > Vengeance > Adamance > Hope
+  pick 4  +0.115 | +0.38 +0.10 +0.13 -0.10 |  94% | 5.5 4.6 5.9 6.7 6.8 7.6 | 1.20 1.43 1.39 1.56 1.64 1.46 | Destruction > Decay > Passion > Valor > Glory > Creation
+  guide   -0.162 | -0.09 -0.25 -0.01 -0.01 |  26% | 9.3 9.9 11.1 12.9 9.3 8.3 | 0.89 0.79 0.76 0.91 0.98 1.05 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:dot-tank: 384 s
+basko:armor-burst round 1: 299 builds, best +0.166 Destruction > Passion > Equilibrium > Conquest > Judgement > Adamance, 32 s
+basko:armor-burst round 2: 594 builds, best +0.235 Destruction > Passion > Judgement > Conquest > Equilibrium > Adamance, 76 s
+basko:armor-burst round 3: 887 builds, best +0.274 Destruction > Passion > Judgement > Conquest > Equilibrium > Preservation, 113 s
+basko:armor-burst round 4: 1129 builds, best +0.299 Destruction > Conquest > Judgement > Passion > Equilibrium > Preservation, 127 s
+basko:armor-burst round 5: 1418 builds, best +0.310 Destruction > Conquest > Judgement > Passion > Preservation > Equilibrium, 165 s
+basko:armor-burst round 6: 1746 builds, best +0.316 Destruction > Conquest > Judgement > Passion > Preservation > Hope, 180 s
+basko:armor-burst round 7: 2025 builds, best +0.316 Destruction > Conquest > Judgement > Passion > Preservation > Hope, 194 s
+basko:armor-burst round 8: 2188 builds, best +0.316 Destruction > Conquest > Judgement > Passion > Preservation > Hope, 211 s
+basko:armor-burst, enemy Armor x0.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 1  +0.260 | +0.56 +0.09 +0.15 -0.05 |  73% | 4.4 3.5 3.4 3.4 3.4 3.4 | 1.31 1.09 1.22 1.36 1.47 1.34 | Destruction > Conquest > Judgement > Passion > Preservation > Hope
+  pick 2  +0.259 | +0.58 +0.07 +0.16 -0.05 |  78% | 4.4 3.5 3.4 3.4 3.4 3.4 | 1.31 1.09 1.22 1.36 1.47 1.28 | Destruction > Conquest > Judgement > Passion > Preservation > Order
+  pick 3  +0.256 | +0.60 +0.04 +0.16 -0.05 |  76% | 4.4 3.5 3.4 3.4 3.4 3.3 | 1.31 1.09 1.22 1.36 1.47 1.19 | Destruction > Conquest > Judgement > Passion > Preservation > Equilibrium
+  pick 4  +0.251 | +0.56 +0.06 +0.16 -0.05 |  73% | 4.4 3.5 3.4 3.4 3.4 3.5 | 1.31 1.09 1.22 1.36 1.47 1.18 | Destruction > Conquest > Judgement > Passion > Preservation > Empathy
+  pick 6  +0.242 | +0.56 +0.04 +0.16 -0.05 |  74% | 4.4 3.5 3.4 3.4 3.5 3.5 | 1.31 1.09 1.22 1.36 1.36 1.12 | Destruction > Conquest > Judgement > Passion > Adamance > Hope
+  pick 5  +0.237 | +0.54 +0.04 +0.16 -0.05 |  66% | 4.4 3.5 3.7 3.5 3.4 3.5 | 1.31 1.09 1.21 1.39 1.26 1.30 | Destruction > Conquest > Passion > Wisdom > Preservation > Hope
+  guide   -0.159 | -0.15 -0.28 -0.01 -0.01 |  30% | 7.5 7.4 8.5 9.0 6.5 5.4 | 0.82 0.99 0.90 0.87 0.89 0.88 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:armor-burst, enemy Armor x0.4: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 1  +0.293 | +0.70 +0.04 +0.15 -0.05 |  84% | 4.6 3.8 3.5 3.6 3.6 4.0 | 1.29 1.12 1.15 1.19 1.35 1.63 | Destruction > Conquest > Judgement > Passion > Preservation > Hope
+  pick 3  +0.283 | +0.72 -0.00 +0.16 -0.05 |  83% | 4.6 3.8 3.5 3.6 3.6 3.6 | 1.29 1.12 1.15 1.19 1.35 1.35 | Destruction > Conquest > Judgement > Passion > Preservation > Equilibrium
+  pick 4  +0.283 | +0.69 +0.02 +0.16 -0.05 |  84% | 4.6 3.8 3.5 3.6 3.6 4.1 | 1.29 1.12 1.15 1.19 1.35 1.51 | Destruction > Conquest > Judgement > Passion > Preservation > Empathy
+  pick 2  +0.282 | +0.70 +0.01 +0.16 -0.05 |  80% | 4.6 3.8 3.5 3.6 3.6 3.8 | 1.29 1.12 1.15 1.19 1.35 1.37 | Destruction > Conquest > Judgement > Passion > Preservation > Order
+  pick 6  +0.272 | +0.67 +0.01 +0.16 -0.05 |  83% | 4.6 3.8 3.5 3.6 3.7 4.4 | 1.29 1.12 1.15 1.19 1.28 1.58 | Destruction > Conquest > Judgement > Passion > Adamance > Hope
+  pick 5  +0.262 | +0.66 -0.01 +0.16 -0.05 |  77% | 4.6 3.8 4.1 3.7 3.6 4.3 | 1.29 1.12 1.11 1.08 1.37 1.50 | Destruction > Conquest > Passion > Wisdom > Preservation > Hope
+  guide   -0.142 | -0.11 -0.27 -0.01 -0.01 |  25% | 8.0 8.2 10.1 10.6 7.6 7.2 | 0.83 0.85 0.77 0.91 1.05 1.04 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:armor-burst, enemy Armor x1.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 1  +0.282 | +0.69 +0.02 +0.15 -0.05 |  95% | 5.5 4.1 3.8 4.3 4.4 5.6 | 1.20 1.17 1.27 1.31 1.32 1.62 | Destruction > Conquest > Judgement > Passion > Preservation > Hope
+  pick 3  +0.281 | +0.72 -0.01 +0.16 -0.05 |  95% | 5.5 4.1 3.8 4.3 4.4 4.8 | 1.20 1.17 1.27 1.31 1.32 1.37 | Destruction > Conquest > Judgement > Passion > Preservation > Equilibrium
+  pick 2  +0.274 | +0.69 -0.00 +0.16 -0.05 |  96% | 5.5 4.1 3.8 4.3 4.4 5.2 | 1.20 1.17 1.27 1.31 1.32 1.51 | Destruction > Conquest > Judgement > Passion > Preservation > Order
+  pick 4  +0.274 | +0.68 +0.01 +0.16 -0.05 |  95% | 5.5 4.1 3.8 4.3 4.4 5.7 | 1.20 1.17 1.27 1.31 1.32 1.50 | Destruction > Conquest > Judgement > Passion > Preservation > Empathy
+  pick 6  +0.255 | +0.64 -0.00 +0.16 -0.05 |  93% | 5.5 4.1 3.8 4.3 4.8 6.4 | 1.20 1.17 1.27 1.31 1.29 1.57 | Destruction > Conquest > Judgement > Passion > Adamance > Hope
+  pick 5  +0.231 | +0.61 -0.05 +0.16 -0.05 |  89% | 5.5 4.1 5.3 4.7 4.4 5.9 | 1.20 1.17 1.23 1.16 1.16 1.45 | Destruction > Conquest > Passion > Wisdom > Preservation > Hope
+  guide   -0.129 | -0.09 -0.25 -0.01 -0.01 |  26% | 9.3 9.9 11.1 12.9 9.3 8.3 | 0.89 0.79 0.76 0.91 0.98 1.05 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:armor-burst: 346 s
+basko:scaling-bruiser round 1: 383 builds, best +0.141 Strife > Destruction > Judgement > Decay > Faith > Rampancy, 80 s
+basko:scaling-bruiser round 2: 663 builds, best +0.201 Destruction > Strife > Judgement > Decay > Faith > Rampancy, 111 s
+basko:scaling-bruiser round 3: 990 builds, best +0.233 Destruction > Strife > Judgement > Conquest > Faith > Rampancy, 156 s
+basko:scaling-bruiser round 4: 1264 builds, best +0.234 Destruction > Strife > Conquest > Judgement > Faith > Rampancy, 193 s
+basko:scaling-bruiser round 5: 1563 builds, best +0.234 Destruction > Strife > Conquest > Judgement > Equilibrium > Rampancy, 214 s
+basko:scaling-bruiser round 6: 1863 builds, best +0.234 Destruction > Strife > Conquest > Judgement > Equilibrium > Rampancy, 235 s
+basko:scaling-bruiser round 7: 2002 builds, best +0.234 Destruction > Strife > Conquest > Judgement > Equilibrium > Rampancy, 244 s
+basko:scaling-bruiser round 8: 2163 builds, best +0.234 Destruction > Strife > Conquest > Judgement > Equilibrium > Rampancy, 264 s
+basko:scaling-bruiser, enemy Armor x0.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 3  +0.234 | +0.56 +0.19 +0.14 -0.06 |  90% | 4.4 4.0 3.5 3.4 3.4 3.4 | 1.31 1.48 1.36 1.60 2.65 2.73 | Destruction > Strife > Conquest > Judgement > Valor > Rampancy
+  pick 4  +0.218 | +0.56 +0.15 +0.14 -0.06 |  92% | 4.4 4.0 3.5 3.4 3.5 3.4 | 1.31 1.48 1.36 1.60 1.62 2.09 | Destruction > Strife > Conquest > Judgement > Hope > Rampancy
+  pick 6  +0.217 | +0.56 +0.15 +0.14 -0.06 |  93% | 4.4 4.0 3.5 3.4 3.4 3.3 | 1.31 1.48 1.36 1.60 1.95 2.29 | Destruction > Strife > Conquest > Judgement > Decay > Rampancy
+  pick 5  +0.206 | +0.55 +0.13 +0.15 -0.07 |  90% | 4.4 3.9 3.9 3.4 3.4 3.4 | 1.31 1.34 1.41 1.40 1.77 1.97 | Destruction > Judgement > Strife > Conquest > Passion > Rampancy
+  pick 2  +0.205 | +0.54 +0.13 +0.15 -0.06 |  89% | 4.4 4.0 3.5 3.4 3.5 3.4 | 1.31 1.48 1.36 1.60 1.58 1.73 | Destruction > Strife > Conquest > Judgement > Faith > Rampancy
+  pick 1  +0.190 | +0.56 +0.08 +0.15 -0.05 |  90% | 4.4 4.0 3.5 3.4 3.4 3.3 | 1.31 1.48 1.36 1.60 1.47 1.50 | Destruction > Strife > Conquest > Judgement > Equilibrium > Rampancy
+  guide   -0.161 | -0.15 -0.28 -0.01 -0.01 |  30% | 7.5 7.4 8.5 9.0 6.5 5.4 | 0.82 0.99 0.90 0.87 0.89 0.88 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:scaling-bruiser, enemy Armor x0.4: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 3  +0.228 | +0.70 +0.11 +0.14 -0.06 |  93% | 4.6 4.5 3.7 3.5 3.5 3.5 | 1.29 1.43 1.26 1.41 1.82 1.96 | Destruction > Strife > Conquest > Judgement > Valor > Rampancy
+  pick 6  +0.224 | +0.70 +0.10 +0.14 -0.06 |  90% | 4.6 4.5 3.7 3.5 3.5 3.5 | 1.29 1.43 1.26 1.41 1.66 1.74 | Destruction > Strife > Conquest > Judgement > Decay > Rampancy
+  pick 4  +0.219 | +0.67 +0.10 +0.14 -0.06 |  96% | 4.6 4.5 3.7 3.5 3.8 3.8 | 1.29 1.43 1.26 1.41 1.79 1.85 | Destruction > Strife > Conquest > Judgement > Hope > Rampancy
+  pick 1  +0.215 | +0.70 +0.07 +0.15 -0.05 |  95% | 4.6 4.5 3.7 3.5 3.5 3.5 | 1.29 1.43 1.26 1.41 1.58 1.66 | Destruction > Strife > Conquest > Judgement > Equilibrium > Rampancy
+  pick 2  +0.213 | +0.67 +0.09 +0.15 -0.06 |  95% | 4.6 4.5 3.7 3.5 3.9 3.7 | 1.29 1.43 1.26 1.41 1.65 1.68 | Destruction > Strife > Conquest > Judgement > Faith > Rampancy
+  pick 5  +0.213 | +0.69 +0.08 +0.15 -0.07 |  92% | 4.6 4.0 4.1 3.5 3.6 3.6 | 1.29 1.36 1.38 1.30 1.53 1.59 | Destruction > Judgement > Strife > Conquest > Passion > Rampancy
+  guide   -0.149 | -0.11 -0.27 -0.01 -0.01 |  25% | 8.0 8.2 10.1 10.6 7.6 7.2 | 0.83 0.85 0.77 0.91 1.05 1.04 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:scaling-bruiser, enemy Armor x1.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  pick 6  +0.207 | +0.75 +0.04 +0.14 -0.06 | 100% | 5.5 5.7 4.2 3.8 3.8 3.8 | 1.20 1.25 1.35 1.46 1.45 1.58 | Destruction > Strife > Conquest > Judgement > Decay > Rampancy
+  pick 1  +0.202 | +0.68 +0.05 +0.15 -0.05 | 100% | 5.5 5.7 4.2 3.8 4.6 4.6 | 1.20 1.25 1.35 1.46 1.73 1.92 | Destruction > Strife > Conquest > Judgement > Equilibrium > Rampancy
+  pick 3  +0.195 | +0.71 +0.03 +0.14 -0.06 | 100% | 5.5 5.7 4.2 3.8 4.0 4.5 | 1.20 1.25 1.35 1.46 1.63 1.76 | Destruction > Strife > Conquest > Judgement > Valor > Rampancy
+  pick 5  +0.195 | +0.69 +0.04 +0.15 -0.07 |  99% | 5.5 4.6 4.9 3.8 4.5 4.7 | 1.20 1.34 1.39 1.39 1.52 1.69 | Destruction > Judgement > Strife > Conquest > Passion > Rampancy
+  pick 4  +0.192 | +0.64 +0.06 +0.14 -0.06 | 100% | 5.5 5.7 4.2 3.8 5.0 5.3 | 1.20 1.25 1.35 1.46 1.82 2.05 | Destruction > Strife > Conquest > Judgement > Hope > Rampancy
+  pick 2  +0.186 | +0.63 +0.04 +0.15 -0.06 | 100% | 5.5 5.7 4.2 3.8 5.3 5.2 | 1.20 1.25 1.35 1.46 1.65 1.88 | Destruction > Strife > Conquest > Judgement > Faith > Rampancy
+  guide   -0.138 | -0.09 -0.25 -0.01 -0.01 |  26% | 9.3 9.9 11.1 12.9 9.3 8.3 | 0.89 0.79 0.76 0.91 0.98 1.05 | Justice > Ambition > Subjugation > Rebirth > Conquest > Betrayal
+basko:scaling-bruiser: 422 s
+desecrator:speedy-cc-tank round 1: 653 builds, best -0.036 Decay > Ambition > Equilibrium > Vibrance > Betrayal > Rebirth, 141 s
+desecrator:speedy-cc-tank round 2: 969 builds, best +0.004 Decay > Judgement > Equilibrium > Vibrance > Betrayal > Rebirth, 188 s
+desecrator:speedy-cc-tank round 3: 1245 builds, best +0.018 Decay > Judgement > Equilibrium > Rebirth > Betrayal > Vibrance, 215 s
+desecrator:speedy-cc-tank round 4: 1541 builds, best +0.031 Destruction > Defiance > Rebirth > Creation > Vibrance > Subjugation, 235 s
+desecrator:speedy-cc-tank round 5: 1888 builds, best +0.045 Destruction > Defiance > Rebirth > Creation > Subjugation > Vibrance, 298 s
+desecrator:speedy-cc-tank round 6: 2231 builds, best +0.045 Destruction > Defiance > Rebirth > Creation > Subjugation > Vibrance, 320 s
+desecrator:speedy-cc-tank round 7: 2390 builds, best +0.045 Destruction > Defiance > Rebirth > Creation > Subjugation > Vibrance, 342 s
+desecrator:speedy-cc-tank, enemy Armor x0.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  guide   +0.097 | +0.42 +0.05 +0.16 -0.09 |  92% | 6.8 5.0 5.7 6.0 4.8 4.0 | 1.10 1.25 1.39 1.57 1.76 1.84 | Destruction > Decay > Faith > Order > Oppression > Conquest
+  pick 4  +0.001 | +0.14 -0.04 +0.09 -0.05 |  85% | 6.8 7.3 6.6 6.5 7.3 5.9 | 1.10 1.64 1.37 1.15 1.32 1.37 | Destruction > Defiance > Rebirth > Creation > Subjugation > Conquest
+  pick 3  -0.000 | +0.17 -0.05 +0.08 -0.06 |  81% | 6.8 7.3 6.6 6.5 5.3 6.4 | 1.10 1.64 1.37 1.15 1.30 1.38 | Destruction > Defiance > Rebirth > Creation > Betrayal > Subjugation
+  pick 1  -0.001 | +0.08 -0.03 +0.08 -0.06 |  85% | 6.8 7.3 6.6 6.5 7.3 7.7 | 1.10 1.64 1.37 1.15 1.32 1.24 | Destruction > Defiance > Rebirth > Creation > Subjugation > Vibrance
+  pick 5  -0.003 | +0.17 -0.06 +0.11 -0.06 |  83% | 8.1 6.5 6.6 7.0 5.5 5.9 | 1.24 1.16 1.13 1.12 1.24 1.23 | Decay > Judgement > Rebirth > Equilibrium > Betrayal > Creation
+  pick 6  -0.004 | +0.16 -0.06 +0.11 -0.06 |  83% | 8.1 6.5 6.6 7.0 5.5 5.9 | 1.24 1.16 1.13 1.12 1.24 1.20 | Decay > Judgement > Rebirth > Equilibrium > Betrayal > Vibrance
+  pick 2  -0.004 | +0.01 +0.05 -0.20 -0.06 |  99% | 8.1 8.1 7.4 8.1 7.1 7.1 | 1.24 1.54 1.41 1.44 1.55 1.45 | Decay > Defiance > Rebirth > Equilibrium > Betrayal > Creation
+desecrator:speedy-cc-tank, enemy Armor x0.4: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  guide   +0.086 | +0.40 +0.03 +0.16 -0.09 |  92% | 6.9 5.2 6.1 6.3 5.2 4.4 | 1.12 1.33 1.34 1.51 1.68 1.66 | Destruction > Decay > Faith > Order > Oppression > Conquest
+  pick 6  +0.014 | +0.18 -0.03 +0.11 -0.06 |  84% | 8.2 6.7 6.8 7.2 5.8 6.2 | 1.24 1.25 1.19 1.12 1.24 1.23 | Decay > Judgement > Rebirth > Equilibrium > Betrayal > Vibrance
+  pick 5  +0.014 | +0.18 -0.03 +0.11 -0.06 |  85% | 8.2 6.7 6.8 7.2 5.8 6.2 | 1.24 1.25 1.19 1.12 1.24 1.26 | Decay > Judgement > Rebirth > Equilibrium > Betrayal > Creation
+  pick 1  +0.012 | +0.10 -0.01 +0.08 -0.06 |  86% | 6.9 7.7 6.8 6.8 7.7 8.1 | 1.12 1.68 1.38 1.14 1.27 1.28 | Destruction > Defiance > Rebirth > Creation > Subjugation > Vibrance
+  pick 4  +0.011 | +0.14 -0.03 +0.09 -0.05 |  85% | 6.9 7.7 6.8 6.8 7.7 6.6 | 1.12 1.68 1.38 1.14 1.27 1.33 | Destruction > Defiance > Rebirth > Creation > Subjugation > Conquest
+  pick 3  +0.009 | +0.18 -0.03 +0.08 -0.06 |  82% | 6.9 7.7 6.8 6.8 5.7 6.8 | 1.12 1.68 1.38 1.14 1.20 1.37 | Destruction > Defiance > Rebirth > Creation > Betrayal > Subjugation
+  pick 2  +0.007 | +0.01 +0.08 -0.20 -0.06 |  94% | 8.2 8.9 8.5 8.5 7.3 7.6 | 1.24 1.63 1.37 1.42 1.53 1.50 | Decay > Defiance > Rebirth > Equilibrium > Betrayal > Creation
+desecrator:speedy-cc-tank, enemy Armor x1.0: score | kill race gank reach | gets the kill alive | seconds to kill per buy | survived per buy
+  guide   +0.082 | +0.35 +0.04 +0.16 -0.09 |  89% | 7.0 5.6 6.6 6.7 5.6 5.0 | 1.10 1.27 1.30 1.56 1.82 1.62 | Destruction > Decay > Faith > Order > Oppression > Conquest
+  pick 6  +0.027 | +0.17 -0.01 +0.11 -0.06 |  90% | 8.2 6.8 7.0 7.6 6.4 6.8 | 1.24 1.25 1.22 1.28 1.33 1.25 | Decay > Judgement > Rebirth > Equilibrium > Betrayal > Vibrance
+  pick 5  +0.027 | +0.17 -0.01 +0.11 -0.06 |  91% | 8.2 6.8 7.0 7.6 6.4 6.8 | 1.24 1.25 1.22 1.28 1.33 1.29 | Decay > Judgement > Rebirth > Equilibrium > Betrayal > Creation
+  pick 1  +0.021 | +0.09 +0.01 +0.08 -0.06 |  84% | 7.0 7.9 7.4 7.5 8.1 8.4 | 1.10 1.66 1.39 1.24 1.39 1.34 | Destruction > Defiance > Rebirth > Creation > Subjugation > Vibrance
+  pick 3  +0.020 | +0.15 -0.01 +0.08 -0.06 |  81% | 7.0 7.9 7.4 7.5 6.3 7.2 | 1.10 1.66 1.39 1.24 1.27 1.45 | Destruction > Defiance > Rebirth > Creation > Betrayal > Subjugation
+  pick 2  +0.019 | +0.01 +0.10 -0.20 -0.06 |  97% | 8.2 9.3 8.9 9.3 7.6 7.8 | 1.24 1.60 1.38 1.52 1.67 1.57 | Decay > Defiance > Rebirth > Equilibrium > Betrayal > Creation
+  pick 4  +0.014 | +0.12 -0.01 +0.09 -0.05 |  83% | 7.0 7.9 7.4 7.5 8.1 7.1 | 1.10 1.66 1.39 1.24 1.39 1.30 | Destruction > Defiance > Rebirth > Creation > Subjugation > Conquest
+desecrator:speedy-cc-tank: 610 s

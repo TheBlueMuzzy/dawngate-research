@@ -30,10 +30,11 @@ dot_tank = lambda o: count(o, BURN) >= 2 and count(o, TANKY) >= 4
 STYLES = {
     "freia:burst": (KILL, burst, [("Destruction", "Conquest", "Judgement", "Ambition", "Potency", "Rampancy"), ("Destruction", "Judgement", "Rage", "Divinity", "Potency", "Conquest")]),
     "salous:dot-tank": (TANK, dot_tank, [("Vengeance", "Decay", "Ambition", "Subjugation", "Adamance", "Defiance"), ("Decay", "Glory", "Vengeance", "Passion", "Faith", "Rebirth")]),
-    # Fast from the first buy: the first three all work on every hit or give attack speed, 5 of the 6 in the end, and healing.
+    # Fast early: 2 of the first 3 work on every hit or give attack speed, 5 of the 6 in the end, and healing.
+    # (All of the first 3 = he gets the kill alive in 11-27% of moments, -0.05: too weak on Salous.)
     # (With a looser rule the sim opened with Destruction > Judgement: a burst build that ends on-hit. Score +0.05 against the guide's +0.03.)
-    "salous:speedy-on-hit": (TOUGH, lambda o: count(o, HITS) >= 3 and count(o[:3], HITS | FAST) == 3 and count(o, HITS | FAST) >= 5 and count(o, sp.DRAIN) >= 1,
-                             [("Ambition", "Conquest", "Vengeance", "Voracity", "Ruin", "Finesse"), ("Ambition", "Finesse", "Voracity", "Creation", "Ruin", "Passion")]),
+    "salous:speedy-on-hit": (TOUGH, lambda o: count(o, HITS) >= 3 and count(o[:3], HITS | FAST) >= 2 and count(o, HITS | FAST) >= 5 and count(o, sp.DRAIN) >= 1,
+                             [("Destruction", "Conquest", "Vengeance", "Ambition", "Zeal", "Finesse"), ("Ambition", "Conquest", "Vengeance", "Voracity", "Ruin", "Finesse")]),
     "basko:burst": (KILL, burst, [("Destruction", "Conquest", "Judgement", "Divinity", "Potency", "Dominance"), ("Destruction", "Judgement", "Rage", "Wisdom", "Supremacy", "Conquest")]),
     "basko:dot-tank": (TANK, dot_tank, [("Decay", "Vengeance", "Ambition", "Subjugation", "Adamance", "Defiance"), ("Decay", "Glory", "Vengeance", "Passion", "Faith", "Rebirth")]),
     # Adamance or Preservation (they share the passive, so never both): abilities deal extra damage from his Armor

@@ -169,7 +169,28 @@
     {
       "id": "speedy-on-hit",
       "name": "Speedy On Hit",
-      "line": "Attack fast, with extra damage on every hit."
+      "line": "Attack fast, with extra damage on every hit.",
+      "full": [
+        "Conquest",
+        "Destruction",
+        "Judgement",
+        "Vengeance",
+        "Ambition",
+        "Zeal"
+      ],
+      "core": [
+        "Conquest",
+        "Destruction",
+        "Judgement"
+      ],
+      "swaps": [
+        "Resonance",
+        "Betrayal",
+        "Voracity",
+        "Finesse",
+        "Creation"
+      ],
+      "from": "tools/playstyle_search.py, results/playstyle_salous_speedy-on-hit.json; Claude's pick 2026-12-26: order from tools/salous_on_hit_orders.py: a tie with the strongest order, but on-hit and Haste from the first buy. Going all on-hit in the first three buys got the kill alive in only 11-27% of moments, this order in 55-64%"
     }
   ],
   "petrus": [
@@ -371,12 +392,57 @@
     {
       "id": "speedy-cc-tank",
       "name": "Speedy CC Tank",
-      "line": "Stun and slow them again and again, and don't die."
+      "line": "Stun and slow them again and again, and don't die.",
+      "full": [
+        "Destruction",
+        "Defiance",
+        "Rebirth",
+        "Creation",
+        "Subjugation",
+        "Vibrance"
+      ],
+      "core": [
+        "Destruction",
+        "Defiance",
+        "Rebirth"
+      ],
+      "swaps": [
+        "Equilibrium",
+        "Influence",
+        "Betrayal",
+        "Stability",
+        "Faith"
+      ],
+      "from": "tools/playstyle_search.py, results/playstyle_desecrator_speedy-cc-tank.json; Claude's pick 2026-12-26: a tie at the top; this one has the most Health and Haste, and Defiance resets his abilities below 25% Health = more stuns. The sim can't see what his stuns are worth, so it scores below the guide's build"
     },
     {
       "id": "dot",
       "name": "DoT",
-      "line": "Burn them down bit by bit."
+      "line": "Burn them down bit by bit.",
+      "full": [
+        "Destruction",
+        "Decay",
+        "Judgement",
+        "Conquest",
+        "Rage",
+        "Glory"
+      ],
+      "core": [
+        "Destruction",
+        "Decay",
+        "Judgement"
+      ],
+      "swaps": [
+        "Divinity",
+        "Wisdom",
+        "Pestilence",
+        "Dominance",
+        "Pain"
+      ],
+      "from": "tools/playstyle_search.py, results/playstyle_desecrator_dot.json; Claude's pick 2026-12-26: best at all three enemy Armor levels with two burn items",
+      "keep": [
+        "Glory"
+      ]
     }
   ],
   "guide_line": {
