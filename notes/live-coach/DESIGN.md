@@ -52,10 +52,11 @@ His words: "zero messages about the enemy state going forward ... just guide us 
   - Uses the enemy picks, their kills and their items as last seen, silently.
   - Off-plan legendary: takes the place of the open item most like it, flexible first. Off-plan advanced: the best legendary it builds into. Basic: "Also holding".
   - Sell: bag full with a leftover in the way, or a full build with an item that is wasted in this match (600+ better, and 600+ of it because of this match).
+  - His own sales (2026-12-26): quiet for 20 s while he shops, his purchase takes that place, the coach never says to sell an item he picked himself and never suggests one he sold.
 - **Grades:** letters = where he is now, at the end = where he finished. Match Average = the five averaged, S+ only when all five are S+. "Best stretch" is gone.
 - **Objectives** says what he is behind on: bindings (new: usual count per minute, humans.json), first binding, workers.
 - My numbers, not his: 12 s, 45 s, all of TUNE.
-- **Viridian's kill build: DECIDED and BUILT 2026-12-25** (tools/live_coach/kill_builds.json; the guide site keeps its own build). Destruction > Conquest > Judgement > Decay > Potency > Dominance.
+- **Viridian's kill build: DECIDED and BUILT 2026-12-25** (tools/live_coach/kill_builds.json; the guide site keeps its own build). Destruction > Conquest > Judgement > Decay > Potency > Dominance. **Changed 2026-12-26:** Potency, Dominance, Passion last, no Decay (his call); Freia (on-hit) and Salous (kill) have their own builds there too.
   - No "behind" mode: "15% behind is probably fixable by playing smarter - going for the right kills, so I'm not concerned."
   - The coach's own swaps may only bring in Rage, Pain, Divinity, Wisdom or Hostility (my call). What he buys himself still counts, whatever it is.
 - **Enemy items: DECIDED and BUILT 2026-12-25.** His words: "you can see the most up to date information based on the last time you saw them not in teh fog of war. if they go into the fog of war with 28 farm, then they may come out with more ... same for items. so you should only be able to operate on information from the last time they were visible."

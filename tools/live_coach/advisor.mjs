@@ -21,6 +21,7 @@ export const TUNE = {
   gearSoft: 6000, // Vim: enemies with more items count for more, but a lead only matters next to this much. Early on, one item isn't a lead
   switchGain: 400, // an item in the row only changes when this match speaks at least this much more for another one
   sellGain: 600, sellShift: 600, // full build: selling a legendary needs one rated this much higher, and this much of it because of this match
+  sellQuiet: 20, // seconds after he sells a legendary himself: he is still shopping, so no advice
 };
 const threat = json("results/coach_threat.json").shapers;
 // What one point of a stat costs in the shop, from the basic and advanced items
@@ -52,7 +53,7 @@ export function pierceGain(n, base, fromItems, magic) {
 export class Advisor {
   // sk: the shaper's key. plan: planFor(sk). foes: [{ name, kills, held, level }], live; held and level as last seen. startItem: the guide's first buy.
   constructor(sk, plan, foes, bag, startItem) {
-    Object.assign(this, { plan, foes, bag, startItem, kits: threat[sk]?.vs_kits ?? {}, all: threat[sk]?.groups ?? {}, boughtAt: {}, advised: new Set(plan.full), why: "", whyAt: -1e9, swap: null, pool: plan.pool });
+    Object.assign(this, { plan, foes, bag, startItem, kits: threat[sk]?.vs_kits ?? {}, all: threat[sk]?.groups ?? {}, boughtAt: {}, advised: new Set(plan.full), why: "", whyAt: -1e9, swap: null, pool: plan.pool, chosen: new Set(), soldOff: new Set(), soldAt: -1e9 });
     this.magic = MAGIC.has(sk); this.stat = this.magic ? "Magic Resistance" : "Armor"; this.usual = usualPerVim(this.stat);
     // What 1.0 (= 100%) more damage is worth to him: the sim measured Destruction's passive, which is 30 penetration and nothing else,
     // around 15:00, level 11, against an enemy with 7,000 Vim of items
@@ -99,18 +100,20 @@ export class Advisor {
   // The places in the row that may still change: flexible ones first, the core only when nothing else is left
   open() { const free = this.slots.filter((s) => !this.owns(s.n)), flex = free.filter((s) => !s.core); return flex.length ? flex : free; }
   say(t, words) { this.why = words; this.whyAt = t; }
-  put(slot, n) { slot.n = n; slot.core = this.plan.core.includes(n) ? 1 : 0; }
+  put(slot, n) { slot.n = n; slot.sold = null; slot.core = this.plan.core.includes(n) ? 1 : 0; }
 
   // He bought something (the bag already holds it).
   bought(n, t) {
-    if (isFinal(n)) this.boughtAt[n] = t;
-    if (this.slots.some((s) => s.n === n)) return;
+    if (isFinal(n)) { this.boughtAt[n] = t; this.soldOff.delete(n); }
+    const planned = this.slots.find((s) => s.n === n);
+    if (planned) { planned.sold = null; return; }
+    if (isFinal(n)) this.chosen.add(n); // his own pick: the coach never tells him to sell it (Muzzy, 2026-12-26)
     if (isFinal(n)) { // it takes the place of the item that does the most similar job
-      const slot = this.open().sort((a, b) => alike(vector(b.n), vector(n)) - alike(vector(a.n), vector(n)))[0];
-      if (slot) { this.say(t, `${n} takes the place of ${slot.n}`); this.put(slot, n); }
+      const slot = this.slots.find((s) => s.sold && !this.owns(s.n)) ?? this.open().sort((a, b) => alike(vector(b.n), vector(n)) - alike(vector(a.n), vector(n)))[0];
+      if (slot) { this.say(t, `${n} takes the place of ${slot.sold ?? slot.n}`); this.put(slot, n); }
     } else if (partOf(n) && !this.slots.some((s) => !this.owns(s.n) && partOf(s.n) === n)) { // an advanced item no open place needs
       const into = this.best(items.get(n).builds_into.map((b) => b.name).filter((x) => !this.owns(x) && this.plan.worth(x, t) != null), t);
-      const slot = this.open().sort((a, b) => this.rating(a.n, t) - this.rating(b.n, t))[0];
+      const kept = (s) => (this.plan.keep?.includes(s.n) ? 1 : 0), slot = this.open().sort((a, b) => kept(a) - kept(b) || this.rating(a.n, t) - this.rating(b.n, t))[0];
       if (into && slot) { this.say(t, `${into[0]} is the best use of ${n}`); this.put(slot, into[0]); }
     }
   }
@@ -118,17 +121,29 @@ export class Advisor {
   sold(n, t) {
     const slot = this.slots.find((s) => s.n === n);
     if (!slot || !isFinal(n)) return;
-    const to = this.swap?.out === n ? this.swap.in : this.best(this.pool.filter((x) => x !== n && !this.slots.some((s) => s.n === x)), t)?.[0];
-    if (to) { this.say(t, `${to} takes the place of ${n}`); this.put(slot, to); }
+    this.soldOff.add(n); this.chosen.delete(n);
+    if (this.swap?.out === n) { this.say(t, `${this.swap.in} takes the place of ${n}`); this.put(slot, this.swap.in); } // the coach's own advice
+    else { slot.sold = n; this.soldAt = t; this.why = ""; } // his own idea: wait and see what he buys
+  }
+  // Items it may bring in: never one he sold
+  choices() { return this.pool.filter((n) => !this.soldOff.has(n)); }
+  // He sold something himself and hasn't filled the place: after a while, suggest what fits best there
+  refill(t) {
+    for (const slot of this.slots.filter((s) => s.sold && !this.owns(s.n))) {
+      const sold = slot.sold, to = this.best(this.choices().filter((x) => !this.slots.some((s) => s.n === x)), t)?.[0];
+      if (to) { this.advised.add(to); this.put(slot, to); this.say(t, `${to} takes the place of ${sold}`); }
+    }
   }
   // Once a second: does the match ask for something else? Then what to buy next, and what is in the way.
   look(t, vim) {
-    const held = this.bag.held;
+    const held = this.bag.held, row = () => this.slots.map((s) => ({ n: s.n, core: s.core, own: this.owns(s.n) ? 1 : 0 }));
+    if (t - this.soldAt < TUNE.sellQuiet && this.slots.some((s) => s.sold)) { this.swap = null; return { slots: row(), next: null, why: "", swap: null }; }
+    this.refill(t);
     if (t > TUNE.adaptFrom) {
-      const slot = this.slots.filter((s) => !s.core && !this.owns(s.n) && !held.includes(partOf(s.n))).sort((a, b) => this.rating(a.n, t) - this.rating(b.n, t))[0];
+      const slot = this.slots.filter((s) => !s.core && !this.plan.keep?.includes(s.n) && !this.owns(s.n) && !held.includes(partOf(s.n))).sort((a, b) => this.rating(a.n, t) - this.rating(b.n, t))[0];
       const inGuide = slot && this.plan.full.includes(slot.n), now = slot && this.rating(slot.n, t);
       // Always measured against the guide's item for this place, so one change never opens the door to an item this match says nothing about
-      const other = slot && this.best(this.pool.filter((n) => !this.slots.some((s) => s.n === n) && (n === slot.home || this.shift(n) - this.shift(slot.home) >= TUNE.switchGain)), t);
+      const other = slot && this.best(this.choices().filter((n) => !this.slots.some((s) => s.n === n) && (n === slot.home || this.shift(n) - this.shift(slot.home) >= TUNE.switchGain)), t);
       if (other && other[1] - now >= (inGuide ? 0 : TUNE.switchGain)) { this.say(t, `${other[0]} instead of ${slot.n}: a better fit right now`); this.advised.add(other[0]); this.put(slot, other[0]); }
     }
     const next = this.next(), junk = this.spare();
@@ -139,16 +154,16 @@ export class Advisor {
       if (held.length >= SLOTS && !usesHeld && junk) this.swap = { out: junk, in: buy, cost: this.bag.cost(buy) - Math.floor(items.get(junk).cost_total / 2) };
     } else if (held.filter(isFinal).length >= SLOTS) {
       let top = null;
-      for (const out of held) for (const n of this.pool) {
-        if (held.includes(n) || this.plan.worth(out, t) == null) continue;
+      for (const out of held) for (const n of this.choices()) {
+        if (held.includes(n) || this.chosen.has(out) || this.plan.worth(out, t) == null) continue;
         const gain = this.value(n, t, out) - this.value(out, t, out);
-        if (this.advised.has(out) && this.shift(n, out) - this.shift(out, out) < TUNE.sellShift) continue; // something he bought off-plan has no such protection
+        if (this.advised.has(out) && this.shift(n, out) - this.shift(out, out) < TUNE.sellShift) continue;
         if (gain >= TUNE.sellGain && gain > (top?.gain ?? 0)) top = { out, in: n, gain, cost: items.get(n).cost_total - Math.floor(items.get(out).cost_total / 2) };
       }
       this.swap = top;
     }
     if (this.swap) this.swap.ready = vim >= this.swap.cost;
-    return { slots: this.slots.map((s) => ({ n: s.n, core: s.core, own: this.owns(s.n) ? 1 : 0 })), next, why: t - this.whyAt < TUNE.whySeconds ? this.why : "", swap: this.swap };
+    return { slots: row(), next, why: t - this.whyAt < TUNE.whySeconds ? this.why : "", swap: this.swap };
   }
   // The item he is already building comes first, then the order of the row.
   next() {

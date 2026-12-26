@@ -1,9 +1,75 @@
 {
-  "_about": "Shapers the Live Coach plans a kill build for, instead of the guide site's build (Muzzy, 2026-12-25). swaps = the only other items it may put in: damage items from the best builds of the kill search, so it never drifts to a defensive build. He stays on it when behind on Vim (his pick 2a).",
+  "_about": "Shapers whose Live Coach build differs from the guide site's (Muzzy, 2026-12-25 and 26). full = in buying order. swaps = the only other items the coach may put in, so a build never drifts away from its style. keep = items he chose himself: the coach never swaps them out. He stays on it when behind on Vim (his pick 2a).",
   "viridian": {
-    "full": ["Destruction", "Conquest", "Judgement", "Decay", "Potency", "Dominance"],
-    "core": ["Destruction", "Conquest", "Judgement"],
-    "swaps": ["Rage", "Pain", "Divinity", "Wisdom", "Hostility"],
-    "from": "tools/viridian_kill_search.py, tools/viridian_kill_compare.py"
+    "full": [
+      "Destruction",
+      "Conquest",
+      "Judgement",
+      "Potency",
+      "Dominance",
+      "Passion"
+    ],
+    "core": [
+      "Destruction",
+      "Conquest",
+      "Judgement"
+    ],
+    "swaps": [
+      "Rage",
+      "Pain",
+      "Divinity",
+      "Wisdom",
+      "Hostility"
+    ],
+    "from": "tools/specialty_search.py, tools/viridian_passion.py; Muzzy 2026-12-26: no Decay (its burn takes 3 s, he wants the damage up front), Passion in",
+    "keep": [
+      "Passion"
+    ]
+  },
+  "freia": {
+    "full": [
+      "Ambition",
+      "Strife",
+      "Ruin",
+      "Hope",
+      "Voracity",
+      "Finesse"
+    ],
+    "core": [
+      "Ambition",
+      "Strife",
+      "Ruin"
+    ],
+    "swaps": [
+      "Creation",
+      "Betrayal",
+      "Vengeance",
+      "Resonance"
+    ],
+    "from": "tools/specialty_search.py (onhit), tools/specialty_long_fights.py; attack speed, on-hit and sustain"
+  },
+  "salous": {
+    "full": [
+      "Destruction",
+      "Decay",
+      "Conquest",
+      "Judgement",
+      "Assimilation",
+      "Pain"
+    ],
+    "core": [
+      "Destruction",
+      "Decay",
+      "Conquest"
+    ],
+    "swaps": [
+      "Wisdom",
+      "Supremacy",
+      "Rage",
+      "Divinity",
+      "Potency",
+      "Dominance"
+    ],
+    "from": "tools/specialty_search.py (kill)"
   }
 }

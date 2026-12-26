@@ -5,6 +5,7 @@ import { Advisor } from "./advisor.mjs";
 import { Bag, guide, items, planFor } from "./build.mjs";
 
 const start = (sk = "salous", foes = [], plan = planFor(sk)) => { const bag = new Bag(), a = new Advisor(sk, plan, foes, bag, "Resilience"); return { a, bag, plan, row: () => a.slots.map((s) => s.n), buy: (n, t) => { bag.buy(n); a.bought(n, t); }, sell: (n, t) => { bag.drop(n); a.sold(n, t); } }; };
+const onGuide = (foes = []) => start("salous", foes, planFor("salous", null)); // the rules below are tested on a guide build
 const foe = (name, kills = 0) => ({ name, kills });
 
 test("a normal match played by the guide keeps the guide's build, for every shaper", () => {
@@ -17,40 +18,40 @@ test("a normal match played by the guide keeps the guide's build, for every shap
   }
 });
 test("legendaries bought out of order count, and the next one is the first still missing", () => {
-  const s = start();
+  const s = onGuide();
   s.buy("Conquest", 400);
   const v = s.a.look(401, 0);
   assert.deepEqual(v.slots.map((x) => x.own), [0, 0, 1, 0, 0, 0]);
   assert.equal(v.next, "Judgement");
 });
 test("a part for a later item makes that item the next one; the starting item doesn't", () => {
-  const s = start();
+  const s = onGuide();
   s.buy("Resilience", 10);
   assert.equal(s.a.look(20, 0).next, "Judgement");
   s.buy("Abolition", 300);
   assert.equal(s.a.look(301, 0).next, "Conquest");
 });
 test("an off-plan legendary replaces the open flexible item most like it, never the core or something he owns", () => {
-  const s = start();
+  const s = onGuide();
   s.buy("Ambition", 400); s.buy("Adamance", 600);
   assert.ok(s.row().includes("Adamance") && s.row().includes("Ambition"));
   assert.deepEqual(s.row().slice(0, 3), s.plan.core);
 });
 test("an off-plan advanced item brings in a legendary it builds into", () => {
-  const s = start();
+  const s = onGuide();
   s.buy("Pride", 400);
   const v = s.a.look(401, 0);
   assert.equal(items.get(v.next).builds_from[0], "Pride");
   assert.equal(v.slots.length, 6);
 });
 test("a team that hits hard with magic brings in Magic Resistance; the row never says a word about the enemy", () => {
-  const s = start("salous", [foe("Amarynth", 8), foe("Faris"), foe("Fenmore"), foe("Viyana"), foe("Zeri")]);
+  const s = onGuide([foe("Amarynth", 8), foe("Faris"), foe("Fenmore"), foe("Viyana"), foe("Zeri")]);
   let v; for (let t = 301; t < 900; t += 5) v = s.a.look(t, 0);
   assert.ok(s.row().some((n) => items.get(n).stats["Magic Resistance"]), s.row().join());
   assert.ok(!/enem|their|magic|physical|Amarynth/i.test(s.a.why), s.a.why);
 });
 test("a full bag: sell the starting item first, unless the next item is built from something he holds", () => {
-  const s = start();
+  const s = onGuide();
   for (const n of ["Resilience", ...s.plan.full.slice(0, 5)]) s.buy(n, 1000);
   s.a.slots[5].n = "Justice";
   const v = s.a.look(200, 1300);
@@ -59,7 +60,7 @@ test("a full bag: sell the starting item first, unless the next item is built fr
   assert.equal(s.a.look(202, 1300).swap, null);
 });
 test("Viridian gets the kill build, and only ever swaps to another damage item", () => {
-  const plan = planFor("viridian"), full = ["Destruction", "Conquest", "Judgement", "Decay", "Potency", "Dominance"];
+  const plan = planFor("viridian"), full = ["Destruction", "Conquest", "Judgement", "Potency", "Dominance", "Passion"];
   const tanks = Array.from({ length: 5 }, (_, i) => ({ name: "Unknown " + i, kills: 1, level: 14, held: ["Order", "Adamance", "Equilibrium"] }));
   const magic = [foe("Desecrator", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")];
   assert.deepEqual(plan.full, full);
@@ -68,6 +69,7 @@ test("Viridian gets the kill build, and only ever swaps to another damage item",
     const s = start("viridian", foes);
     for (let t = 301; t < 1500; t += 5) s.a.look(t, 0);
     assert.deepEqual(s.row().slice(0, 3), full.slice(0, 3));
+    assert.ok(s.row().includes("Passion"), s.row().join()); // his own choice stays
     assert.ok(s.row().every((n) => plan.pool.includes(n)), s.row().join());
   }
 });
@@ -79,4 +81,44 @@ test("full build: only a clearly better item for this match is worth a sale, and
   const { out, in: to } = v.swap, place = s.row().indexOf(out);
   s.sell(out, 2001);
   assert.equal(s.row()[place], to);
+});
+test("his own sale at a full build: quiet while he shops, his pick takes that place, and it is never the one to sell", () => {
+  const s = start("viridian", [foe("Nissa", 9), foe("Vex", 3), foe("Renzo", 3), foe("Desecrator", 6), foe("Moya", 3)]);
+  const six = ["Destruction", "Conquest", "Judgement", "Rage", "Potency", "Dominance"];
+  six.forEach((n) => s.buy(n, 1500));
+  s.sell("Rage", 2296);
+  for (let t = 2296; t < 2305; t++) { const v = s.a.look(t, 5188); assert.deepEqual([v.next, v.swap, v.why], [null, null, ""]); } // he is still in the shop
+  s.buy("Passion", 2305);
+  assert.ok(s.row().includes("Passion") && !s.row().includes("Rage"));
+  for (let t = 2305; t < 2333; t++) assert.equal(s.a.look(t, 9999).next, null);
+  s.sell("Dominance", 2333); s.buy("Divinity", 2334);
+  for (let t = 2334; t < 2425; t++) {
+    const v = s.a.look(t, 9999);
+    assert.equal(v.next, null); // not "build Dominance again"
+    assert.ok(!["Passion", "Divinity"].includes(v.swap?.out) && !["Rage", "Dominance"].includes(v.swap?.in), JSON.stringify(v.swap));
+  }
+});
+test("his own sale with nothing bought after it: the coach fills the place later, not with what he sold", () => {
+  const s = start("viridian");
+  s.plan.full.forEach((n) => s.buy(n, 1500));
+  s.sell("Dominance", 2000);
+  assert.equal(s.a.look(2010, 9999).next, null);
+  const v = s.a.look(2030, 9999);
+  assert.ok(v.next && v.next !== "Dominance" && s.plan.swaps.includes(v.next), v.next);
+});
+test("every build of his: six legendaries that go together, all rated, and only its own swaps against any team", () => {
+  for (const sk of ["viridian", "freia", "salous"]) {
+    const plan = planFor(sk);
+    assert.equal(new Set(plan.full).size, 6, sk);
+    assert.ok(plan.pool.every((n) => items.has(n) && plan.worth(n, 900) > 0), sk);
+    const s = start(sk, [foe("Desecrator", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")]);
+    for (let t = 301; t < 1500; t += 5) s.a.look(t, 0);
+    assert.deepEqual(s.row().slice(0, 3), plan.core, sk);
+    assert.ok(s.row().every((n) => plan.pool.includes(n)), s.row().join());
+  }
+});
+test("a part he buys for another item never pushes out an item he chose himself", () => {
+  const s = start("viridian");
+  ["Destruction", "Conquest", "Judgement", "Aggression"].forEach((n, i) => s.buy(n, 1000 + i));
+  assert.ok(s.row().includes("Passion"), s.row().join());
 });
