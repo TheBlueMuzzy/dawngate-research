@@ -1,22 +1,22 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (laptop, 2026-12-26 evening): value engine step 1, the REAL CLOCK, on branch dev/real-clock: searches done, 4 build changes wait for Muzzy's OK
+## ▶ RESUME HERE (laptop, 2026-12-26 evening): value engine step 1, the REAL CLOCK, on branch dev/real-clock: searches done, 4 build changes OK'd: put them in
 - Muzzy asked for the engine audit and said "yes, then clear, then dev it" = step 1 (notes/VALUE-ENGINE-AUDIT.md). Built: env DG_CLOCK=human (tools/knobs.py human_clock, like DG_HASTE). Off = every old number identical (same fingerprint on fights, orders and scores). Tests: tools/tests/test_clock.py.
 - What it changes: Vim at 25:00 10,393 instead of 17,100 (up to 10:00 the sim was already right: 3,300-3,945 against 3,610) · last hits at 25:00 137 instead of 250 (NOT in the audit, found while building: Strife counts last hits, so the growing builds were flattered) · a buy counts for the seconds it is really played over 289 real match lengths · anchors follow · damage mix.
 - Damage mix checked (tools/audit/damage_mix.mjs): 47% magic before his Armor / Magic Resistance (95%: 45-48%), not the audit's 58%; the sim had 40%. NPC damage is 5% magic. Three mixes: 32 / 46 / 62% magic, equal weight.
-- SEARCHES DONE, all 20 settled (results/clock_*.json; `tools/clock_search.py report`; versions closest to his builds: tools/clock_hand.py, 12 min). 14 tie or win as they are (Salous Speedy On Hit and Basko Burst too), 6 were beaten by more than 0.04; Claude recommends 4 changes, WAITING FOR HIS OK (numbers = score now -> new):
+- SEARCHES DONE, all 20 settled (results/clock_*.json; `tools/clock_search.py report`; versions closest to his builds: tools/clock_hand.py, 12 min). 14 tie or win as they are (Salous Speedy On Hit and Basko Burst too), 6 were beaten by more than 0.04; Muzzy OK'd all 4 changes on 2026-12-26 ("all 4"), NOT IN YET = the next action (numbers = score now -> new):
   1. petrus armor-bruiser: Decay > Judgement > Ambition > Adamance > Subjugation > Defiance (-0.02 -> +0.17; Judgement in for Vengeance)
   2. petrus scaling-bruiser: Strife > Judgement > Decay > Subjugation > Rampancy > Faith (-0.04 -> +0.03; same six, new order)
   3. desecrator speedy-cc-tank: Defiance > Rebirth > Order > Creation > Hope > Equilibrium (0.64 -> 0.71; Creation in for Influence)
   4. petrus speedy-cc-tank: Defiance > Hope > Rebirth > Equilibrium > Order > Creation (0.456 -> 0.499; same six, small)
   - Not recommended: petrus burst (his items in a better order only tie, +0.03; the winner drops his Conquest and Rage) · freia speedy-sustain (the winner opens Judgement > Destruction = a burst build, no longer his style; his own order beat every other order of his six).
-  - After his OK: tools/live_coach/playstyles.json (full, core = first three, from, note, swaps without the new items) -> node tools/live_coach/guide_alts.mjs -> tools/guide_data.py -> npm run smoke -> coach tests -> /deliver.
+  - DO NOW: tools/live_coach/playstyles.json (full, core = first three, from, note, swaps without the new items) -> node tools/live_coach/guide_alts.mjs -> tools/guide_data.py -> npm run smoke -> coach tests -> /deliver.
   - The 6th buy counts 2-4%, the 5th 5-9%: last items are nearly free choices on the real clock.
 - Known limits, tell him: levels stop at 18 in the sim (people reach 20 at about 34:00) · matches under 20 minutes are not in the data · people also spend on wards and potions (their 1st legendary 10.8 min, the sim's about 8.5).
 - Tests on the new code, switch off: 463 sim tests + the coach and feed tests, all green (2026-12-26).
 - Is a style done? Its log line reads "<shaper:style>: <n> s" (armor-burst: "<shaper>: <n> s") in results/clock_?.log. After the report: commit results/clock_*.json, not the logs.
 - WAITING too: Muzzy has a kit idea for a new shaper (ROADMAP Ideas, 2026-12-26). He held it back because the chat was 75% full. Ask in a fresh chat: fantasy, abilities (passive, Q, W, E, R), role, which existing shaper's body fits. Collect only, build nothing yet.
-- Steps 2-5 (table per playstyle, group fights, Vim -> win chance, missing enemies) are proposed; ask after step 1. The coach's own worth table (results/coach_worth.json) is still on the old clock: step 2 rebuilds it with DG_CLOCK=human.
+- Step 2 (item values per playstyle for the coach, each style's own judge, on DG_CLOCK=human) APPROVED by Muzzy 2026-12-26: do it after the 4 builds are in. Steps 3-5 (group fights, Vim -> win chance, missing enemies) are proposed; ask after step 2. The coach's own worth table (results/coach_worth.json) is still on the old clock: step 2 rebuilds it with DG_CLOCK=human.
 - Still open from before: his notes from playing the 20 live builds (section below).
 - Working rule for this session: slow commands in parallel parts, check scripts in about a minute, never fewer checks. The game may be open: low priority, few workers.
 
