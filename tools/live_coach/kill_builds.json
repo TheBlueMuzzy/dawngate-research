@@ -46,15 +46,7 @@
       "Resonance",
       "Zeal"
     ],
-    "from": "tools/freia_rhythm.py (in-and-out fights measured from his matches); Muzzy 2026-12-26: do everything fast and heal through it, no Hope, no Strife (no Haste, boring), Creation after 2 Lifedrain items, Finesse 2nd (\"1a\"). All six kept while he tests it against the sim's numbers",
-    "keep": [
-      "Ambition",
-      "Finesse",
-      "Voracity",
-      "Creation",
-      "Ruin",
-      "Passion"
-    ]
+    "from": "tools/freia_rhythm.py (in-and-out fights measured from his matches); Muzzy 2026-12-26: do everything fast and heal through it, no Hope, no Strife (no Haste, boring), Creation after 2 Lifedrain items, Finesse 2nd (\"1a\"). Not locked: the build is where she starts, the match may change it"
   },
   "salous": {
     "full": [

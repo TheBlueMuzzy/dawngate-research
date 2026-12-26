@@ -117,19 +117,22 @@ test("every build of his: six legendaries that go together, all rated, and only 
     assert.ok(s.row().every((n) => plan.pool.includes(n)), s.row().join());
   }
 });
-test("Freia: his six in his order against any team, and never told to sell one of them", () => {
-  const six = ["Ambition", "Finesse", "Voracity", "Creation", "Ruin", "Passion"];
-  const tanks = Array.from({ length: 5 }, (_, i) => ({ name: "Unknown " + i, kills: 1, level: 14, held: ["Order", "Adamance", "Equilibrium"] }));
+test("Freia starts with his fast healing build, then follows the match, but never leaves the style", () => {
+  const six = ["Ambition", "Finesse", "Voracity", "Creation", "Ruin", "Passion"], plan = planFor("freia");
+  assert.deepEqual(start("freia").row(), six);
+  assert.ok(!plan.keep && !plan.pool.includes("Hope") && !plan.pool.includes("Strife"));
   const magic = [foe("Desecrator", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")], physical = [foe("Nissa", 9), foe("Vex", 3), foe("Moya", 3)];
-  for (const foes of [[], tanks, magic, physical]) {
+  for (const foes of [[], magic, physical]) {
     const s = start("freia", foes);
-    for (let i = 0; i < 6; i++) {
-      for (let t = 301 + i * 250; t < 550 + i * 250; t += 5) assert.equal(s.a.look(t, 0).next, six[i]);
-      s.buy(six[i], 550 + i * 250);
-    }
-    for (let t = 1801; t < 2400; t += 5) assert.equal(s.a.look(t, 9999).swap, null);
-    assert.deepEqual(s.row(), six);
+    for (let t = 301; t < 1500; t += 5) s.a.look(t, 0);
+    assert.deepEqual(s.row().slice(0, 3), six.slice(0, 3));
+    assert.ok(s.row().every((n) => plan.pool.includes(n)), s.row().join());
   }
+});
+test("an item he chose himself (keep) is never the one to sell", () => {
+  const s = start("viridian", [foe("Desecrator", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")]);
+  s.plan.full.forEach((n) => s.buy(n, 1500));
+  for (let t = 1800; t < 2400; t += 5) assert.notEqual(s.a.look(t, 9999).swap?.out, "Passion");
 });
 test("a part he buys for another item never pushes out an item he chose himself", () => {
   const s = start("viridian");
