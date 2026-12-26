@@ -2249,9 +2249,13 @@ class ViridianEngine(Engine):
         emp = self.w_emp_until >= t
         if emp and tgt.alive:
             # Surge: the next basic's bonus (part of the basic: no second
-            # round of procs). Where the game adds it is UNSURE.
+            # round of procs). It crits with the basic (his match of 2026-12-25,
+            # tools/viridian_log_check.py): the average crit, like basic_attack.
             self.w_emp_until = -1.0
-            self.hit(tgt, vr.w_bonus(self.ranks["W"], st.power), "phys", "basic", st=st, procs=False)
+            raw = vr.w_bonus(self.ranks["W"], st.power)
+            if KNOBS["viridian_w_crits"]:
+                raw *= 1 + min(1.0, st.mastery / 100.0) * (1.0 + self.fx.get("obliterate", 0))
+            self.hit(tgt, raw, "phys", "basic", st=st, procs=False)
             if self.w_window_until >= t:
                 self.w_recast_ok = True             # that hit unlocks the recast
         landed = tgt.alive

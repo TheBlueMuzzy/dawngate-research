@@ -672,6 +672,9 @@ KNOBS = {
     # GAME FILES: timeToRelease 0.4 (the most a dash takes); in a camp the
     # dash is short, so this is on the slow side (UNSURE).
     "viridian_w_cast_s": 0.4,
+    # Surge's bonus damage crits with the basic it rides on. MEASURED
+    # (2026-12-25, 35 crits in his match). False = the sim before that day.
+    "viridian_w_crits": True,
     # Heartstrike (E): cast it once Rage is at least this much (or when it
     # would kill its target). A play choice, MEASURED (2026-12-22, first
     # clear, his QEWEE Ravager setup): 100 Rage 171.2 s of fights, 80 172.3,
