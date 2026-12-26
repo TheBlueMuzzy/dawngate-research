@@ -54,7 +54,7 @@ server_flags = --gms-options match_record_units=1;damage_log_limit=200000
 - `data/game_ids.json` turns the recorder's hex ids into item and shaper names (every item in `items.json`, 56 shapers; the last 14 items came from the server code's own table)
 
 ## Rules for the coach
-- The recorder sees through the fog of war: the coach reads only `fairView(team)` (Muzzy, 2026-12-25: "yes, hide enemies my team can't see"). Left out for now because the recorder doesn't say who sees them: enemy minions, enemy wards, enemy purchases. The raw hit log has no who-sees-it either: use only hits with our own player in them.
+- The recorder sees through the fog of war: the coach reads only `fairView(team)` (Muzzy, 2026-12-25: "yes, hide enemies my team can't see"). Left out for now because the recorder doesn't say who sees them: enemy minions, enemy wards, enemy purchases. Enemy purchases do reach the coach since 2026-12-25, but only once that enemy is next seen (tools/live_coach/seen.mjs). The raw hit log has no who-sees-it either: use only hits with our own player in them.
 - Recordings, logs and the probe reports (`results/live_feed/`, git-ignored) can hold account numbers and names: never commit them (this repo is public).
 - Main server: its terms ban programs that "give you an advantage" or "read what you shouldn't see". No live coach there without Aisoga's yes. After a match, the public page `https://opendawngate.com/api/site/games/<id>` (list: `/api/site/games?player=TheBlueMuzzy`) has purchases with times, damage by source and Vim by source, no login or token needed.
 

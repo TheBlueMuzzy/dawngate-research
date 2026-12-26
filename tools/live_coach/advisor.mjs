@@ -1,10 +1,12 @@
 // Which items to aim for, right now. It starts from the guide's build and adapts it to what he really buys and to this match.
 // Every legendary gets a rating in Vim, made of five parts:
 //   worth   what it is worth to this shaper at this minute (results/coach_worth.json; items that grow count what they grow to)
-//   match   how much better or worse it does against this enemy team, counting who is getting kills (results/coach_threat.json)
+//   match   how much better or worse it does against this enemy team, counting who is getting kills (results/coach_threat.json),
+//           and what their items change: more Armor or Magic Resistance than usual makes some piercing items better
 //   fit     how well its stats fill what the guide's build still misses, after what he already owns
 //   plan    a head start for the guide's own items: the sim tested those together
 //   price   minus the Vim it still costs
+// Enemy items and levels are only what his team last saw outside the fog (seen.mjs). Their kills are live.
 // The enemy team only moves the ratings. No message ever talks about it (Muzzy, 2026-12-25).
 import { isFinal, items, json } from "./build.mjs";
 
@@ -15,6 +17,8 @@ export const TUNE = {
   whySeconds: 60, // how long the row says what changed
   fit: 500, // from no fit at all to a perfect fit
   match: 0.5, matchMost: 600, // half of what the duel table says, and never more than this
+  pierceMost: 1500, // what enemy items can change for one item, at most
+  gearSoft: 6000, // Vim: enemies with more items count for more, but a lead only matters next to this much. Early on, one item isn't a lead
   switchGain: 400, // an item in the row only changes when this match speaks at least this much more for another one
   sellGain: 600, sellShift: 600, // full build: selling a legendary needs one rated this much higher, and this much of it because of this match
 };
@@ -27,21 +31,58 @@ const alike = (a, b) => { const l = Math.sqrt(sum(a.map((x) => x * x)) * sum(b.m
 export const partOf = (n) => items.get(n)?.builds_from?.[0] ?? null; // a legendary's advanced item, an advanced item's basic
 const SLOTS = 6;
 
+// Getting through Armor and Magic Resistance.
+// What an average shaper has without items, at level 1 and per level more (data/shapers_*.json)
+const BASE = { Armor: [16.6, 3.05], "Magic Resistance": [33, 0.4] };
+// What the item texts say, besides the penetration in their stats. ofItems: ignores this share of what the enemy's items give.
+// cut: lowers all of it by this share (Judgement goes up to 20%, a little less on average). flat: takes off this many points.
+const PIERCE = { Rage: { ofItems: 0.5 }, Destruction: { flat: 30 }, Judgement: { cut: 0.15 } };
+const PIERCE_MAGIC = { Betrayal: { flat: 15 }, Valor: { flat: 15 }, Retribution: { flat: 15 }, Oppression: { flat: 30 } }; // these only lower Magic Resistance
+const MAGIC = new Set(["desecrator"]); // the shapers with a guide who deal mostly magical damage; the others deal physical
+const finals = [...items.values()].filter((i) => isFinal(i.name));
+// Armor or Magic Resistance that one Vim of average legendaries gives (the sim's average enemy buys the same way)
+const usualPerVim = (stat) => sum(finals.map((i) => (i.stats?.[stat] ?? 0) / i.cost_total)) / finals.length;
+// How much more damage he does with item n, as a share, to someone with this much defence from level and from items
+export function pierceGain(n, base, fromItems, magic) {
+  const p = PIERCE[n] ?? (magic ? PIERCE_MAGIC[n] : null) ?? {}, flat = (items.get(n)?.stats?.["Defense Penetration"] ?? 0) + (p.flat ?? 0), all = base + fromItems;
+  const left = Math.max(0, (all - fromItems * (p.ofItems ?? 0)) * (1 - (p.cut ?? 0)) - flat);
+  return (100 + all) / (100 + left) - 1;
+}
+
 export class Advisor {
-  // sk: the shaper's key. plan: planFor(sk). foes: [{ name, kills }], live. startItem: the guide's first buy.
+  // sk: the shaper's key. plan: planFor(sk). foes: [{ name, kills, held, level }], live; held and level as last seen. startItem: the guide's first buy.
   constructor(sk, plan, foes, bag, startItem) {
     Object.assign(this, { plan, foes, bag, startItem, kits: threat[sk]?.vs_kits ?? {}, all: threat[sk]?.groups ?? {}, boughtAt: {}, advised: new Set(plan.full), why: "", whyAt: -1e9, swap: null, pool: plan.pool });
-    this.slots = plan.full.slice(0, SLOTS).map((n) => ({ n, core: plan.core.includes(n) ? 1 : 0 }));
+    this.magic = MAGIC.has(sk); this.stat = this.magic ? "Magic Resistance" : "Armor"; this.usual = usualPerVim(this.stat);
+    // What 1.0 (= 100%) more damage is worth to him: the sim measured Destruction's passive, which is 30 penetration and nothing else,
+    // around 15:00, level 11, against an enemy with 7,000 Vim of items
+    this.damageWorth = plan.passive("Destruction") / ((100 + this.base(11) + 7000 * this.usual) / (70 + this.base(11) + 7000 * this.usual) - 1);
+    this.slots = plan.full.slice(0, SLOTS).map((n) => ({ n, core: plan.core.includes(n) ? 1 : 0, home: n })); // home: the guide's item for this place
   }
   owns(n) { return this.bag.held.includes(n); }
+  base(level) { const [first, more] = BASE[this.stat]; return first + more * (level - 1); }
+  // How much an enemy counts: kills, and how much their items cost compared with their team's average
+  weight(f) {
+    const spent = (x) => sum((x.held ?? []).map((n) => items.get(n).cost_total)), mean = sum(this.foes.map(spent)) / this.foes.length;
+    return (1 + f.kills) * (spent(f) + TUNE.gearSoft) / (mean + TUNE.gearSoft);
+  }
+  // What their items change for item n: piercing this enemy, against piercing one who spent the same Vim the usual way.
+  // So buys still hidden in the fog never make an enemy look softer than they are.
+  pierce(n, f) {
+    if (!f.held?.length) return 0;
+    const has = sum(f.held.map((x) => items.get(x).stats?.[this.stat] ?? 0)), usual = sum(f.held.map((x) => items.get(x).cost_total)) * this.usual, base = this.base(f.level ?? 1);
+    return (pierceGain(n, base, has, this.magic) - pierceGain(n, base, usual, this.magic)) * this.damageWorth;
+  }
   match(n) {
-    let v = 0, w = 0;
+    let v = 0, w = 0, p = 0, all = 0;
     for (const f of this.foes) {
-      const x = this.kits[f.name]?.items?.[n], mean = this.all[n]?.all;
+      const x = this.kits[f.name]?.items?.[n], mean = this.all[n]?.all, much = this.weight(f);
+      p += much * this.pierce(n, f); all += much;
       if (x == null || mean == null) continue;
-      v += (1 + f.kills) * (x - mean); w += 1 + f.kills;
+      v += much * (x - mean); w += much;
     }
-    return w ? Math.max(-TUNE.matchMost, Math.min(TUNE.matchMost, (TUNE.match * v) / w)) : 0;
+    const within = (x, most) => Math.max(-most, Math.min(most, x));
+    return (w ? within((TUNE.match * v) / w, TUNE.matchMost) : 0) + (all ? within(p / all, TUNE.pierceMost) : 0);
   }
   mine(...without) { return this.bag.held.filter((x) => isFinal(x) && !without.includes(x)); }
   fit(n, have) { // the guide's six items, minus the legendaries he has = what is still missing
@@ -86,7 +127,8 @@ export class Advisor {
     if (t > TUNE.adaptFrom) {
       const slot = this.slots.filter((s) => !s.core && !this.owns(s.n) && !held.includes(partOf(s.n))).sort((a, b) => this.rating(a.n, t) - this.rating(b.n, t))[0];
       const inGuide = slot && this.plan.full.includes(slot.n), now = slot && this.rating(slot.n, t);
-      const other = slot && this.best(this.pool.filter((n) => !this.slots.some((s) => s.n === n) && (!inGuide || this.shift(n) - this.shift(slot.n) >= TUNE.switchGain)), t);
+      // Always measured against the guide's item for this place, so one change never opens the door to an item this match says nothing about
+      const other = slot && this.best(this.pool.filter((n) => !this.slots.some((s) => s.n === n) && (n === slot.home || this.shift(n) - this.shift(slot.home) >= TUNE.switchGain)), t);
       if (other && other[1] - now >= (inGuide ? 0 : TUNE.switchGain)) { this.say(t, `${other[0]} instead of ${slot.n}: a better fit right now`); this.advised.add(other[0]); this.put(slot, other[0]); }
     }
     const next = this.next(), junk = this.spare();
@@ -106,7 +148,7 @@ export class Advisor {
       this.swap = top;
     }
     if (this.swap) this.swap.ready = vim >= this.swap.cost;
-    return { slots: this.slots.map((s) => ({ ...s, own: this.owns(s.n) ? 1 : 0 })), next, why: t - this.whyAt < TUNE.whySeconds ? this.why : "", swap: this.swap };
+    return { slots: this.slots.map((s) => ({ n: s.n, core: s.core, own: this.owns(s.n) ? 1 : 0 })), next, why: t - this.whyAt < TUNE.whySeconds ? this.why : "", swap: this.swap };
   }
   // The item he is already building comes first, then the order of the row.
   next() {

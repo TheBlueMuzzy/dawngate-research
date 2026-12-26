@@ -49,17 +49,24 @@ His words: "zero messages about the enemy state going forward ... just guide us 
 - **Coming up -> Do this now:** what happens becomes news, 12 s each, in his order; older than 45 s = dropped. Small camps are only the filler. Money Pigs count as a buff (my call).
 - **Vim to go instead of a time:** five ways to guess the time, backtested on 3 matches, were often more than 15 s off.
 - **Build row = advisor.mjs** (its top explains the rating; TUNE has every number). The guide's six stand unless this match or his own buys speak for something else: a plain rating of single items would have rewritten tested builds in normal matches.
-  - Uses the enemy picks and their kills, silently. It does NOT see enemy items: the fair view leaves enemy purchases out.
+  - Uses the enemy picks, their kills and their items as last seen, silently.
   - Off-plan legendary: takes the place of the open item most like it, flexible first. Off-plan advanced: the best legendary it builds into. Basic: "Also holding".
   - Sell: bag full with a leftover in the way, or a full build with an item that is wasted in this match (600+ better, and 600+ of it because of this match).
 - **Grades:** letters = where he is now, at the end = where he finished. Match Average = the five averaged, S+ only when all five are S+. "Best stretch" is gone.
 - **Objectives** says what he is behind on: bindings (new: usual count per minute, humans.json), first binding, workers.
 - My numbers, not his: 12 s, 45 s, all of TUNE.
-- **Enemy items: DECIDED 2026-12-25, NOT BUILT.** His words: "you can see the most up to date information based on the last time you saw them not in teh fog of war. if they go into the fog of war with 28 farm, then they may come out with more ... same for items. so you should only be able to operate on information from the last time they were visible."
+- **Enemy items: DECIDED and BUILT 2026-12-25.** His words: "you can see the most up to date information based on the last time you saw them not in teh fog of war. if they go into the fog of war with 28 farm, then they may come out with more ... same for items. so you should only be able to operate on information from the last time they were visible."
   - So: per enemy, keep what was true at the last moment his team saw them (items, level, farm). Purchases made in the fog stay unknown until they are seen again. This replaces "enemy purchases are left out".
   - How: E item lines give every enemy buy; hold them back per seat and release them when that seat's S line passes visibleTo(his team). Then advisor.mjs match() can weigh their items too. Kills stay live (I assumed the game announces them; he hasn't confirmed).
   - Still no message about enemies: it only moves the item ratings.
-  - Tests: a buy in the fog changes nothing until the enemy is seen; the row stays the guide's in a normal match.
+  - **Built** (seen.mjs keeps what was last seen; advisor.mjs match() weighs it). Two effects, both my call:
+    - More Armor than usual makes Rage better and flat penetration (Destruction) worse; a soft team the other way round. Only Desecrator looks at their Magic Resistance. "Usual" = what the same Vim buys on average, so buys hidden in the fog never make an enemy look soft.
+    - Enemies with clearly more items count for more, like the ones with kills.
+  - Vim value: from the sim's measured worth of 30 penetration (Destruction's passive), per shaper. At most 1500 for one item.
+  - A dead enemy doesn't count as seen, though the recorder marks them so. Farm isn't used: the ratings have no use for it.
+  - Fixed on the way: after one swap, any high-rated item could follow with no reason from the match. Every change is now measured against the guide's item for that place.
+  - Not weighed yet: enemy Health and healing items (Ruin, Decay, Pain, Corruption).
+  - On the 3 recordings the build row is the same as before. An all-tank team is only tested as a made-up team. His team learns of a buy about 20-25 s later, at worst 7 minutes.
 
 ## Version 1: DEFINED 2026-12-25
 Muzzy: "you can just move forward ... we're not changing anything". So this is the short define: no pillars or pitch, the approved screen (mock-up 6) already settles them. The scope calls below are Claude's.

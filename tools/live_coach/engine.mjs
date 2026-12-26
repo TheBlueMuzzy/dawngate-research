@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { parseRecord } from "../live_feed/feed.mjs";
 import { Advisor, partOf } from "./advisor.mjs";
 import { Bag, GRADES, at, guide, isFinal, isItem, itemCount, items, json, kdaScore, lineOf, planFor } from "./build.mjs";
+import { LastSeen } from "./seen.mjs";
 import { expected, lead, objectiveLead, quant, score, usualBindings, usualFirst, usualWorkers } from "./score.mjs";
 
 const RULES = {
@@ -48,6 +49,7 @@ const EVOLVES = [900, 1500]; // Parasite evolves at 15:00 and 25:00
 const campsSay = (c) => (c === "pig" ? "Money Pigs" : COLOUR[c] + " camps");
 
 // A camp as the team's minimap shows it: a camp the enemy stole stays up until his team finds out.
+// Enemy items and levels go through seen.mjs: only as his team last saw them.
 // Everything else the engine reads is public (kills, wells, bindings, the Parasite callout) or his own team's.
 export const campAsSeen = (k, team) => (k.icons & (1 << team) ? "A" : k.state === "A" ? "D" : k.state);
 
@@ -75,6 +77,7 @@ function start(seats, his) {
   // No guide, or no tested starting item (run tools/starting_items.py, then add picked_start to data/suggested_builds.json)
   if (!plan || !G || !start) return { add() {}, view: () => ({ shaper, noGuide: true, known: Object.keys(guide.shapers).filter((k) => guide.builds.shapers[k]?.picked_start && planFor(k)).map((k) => k[0].toUpperCase() + k.slice(1)) }) };
   const foes = seats.filter((s) => s.team !== me.team).map((s) => ({ seat: s.seat, team: s.team, name: nameOf(ids.shapers[s.noun]) ?? "An enemy", kills: 0 }));
+  const seen = new LastSeen(me.team, foes);
   const bag = new Bag(), taken = [0, 0, 0], wells = {}, bind = {}, camps = {}, ranks = [], c = { k: 0, d: 0, a: 0, cs: 0 };
   let para = { state: "U", since: 0 }, now = null, order = null, cand = null, candSince = 0, wellLocks = {}, next5 = 0, lastSec = -1, lastBuy = "", sc = {}, orderAt = 0, showing = null, bindings = 0, lastColour = null, clearDone = null, workers = {}, won = null, firstBinding = null, theirFirst = false;
   const cleared = new Set();
@@ -159,6 +162,9 @@ function start(seats, his) {
       const n = nameOf(ids.items[r.item]);
       if (SPELL_NAMES.includes(n) && r.action === "purchase") spells.push([Math.round(t), n]);
       if (isItem(n)) { if (r.action === "purchase") { bag.buy(n); advisor.bought(n, t); } else if (r.action === "sell") { bag.drop(n); advisor.sold(n, t); } }
+    } else if (r.type === "E" && r.kind === "item" && r.result === "done" && foes.some((f) => f.seat === r.seat)) {
+      const n = nameOf(ids.items[r.item]);
+      if (isItem(n)) seen.item(r.seat, r.ms, r.action, n);
     } else if (r.type === "K") {
       const was = camps[r.camp]?.state, mine = (r.x + r.y) * side < 20;
       camps[r.camp] = r;
@@ -192,7 +198,8 @@ function start(seats, his) {
     } else if (r.type === "U") {
       if (r.ms !== workers.ms) workers = { ms: r.ms, n: 0, last: workers.n ?? 0 };
       if (r.kind === "W" && r.team === me.team) workers.n++;
-    } else if (r.type === "S" && r.seat === me.seat) {
+    } else if (r.type === "S" && r.seat !== me.seat) seen.look(r);
+    else if (r.type === "S") {
       now = r;
       const sec = Math.floor(t);
       if (sec === lastSec || Object.keys(camps).length < 20) return; // the camp list comes a moment after the first snapshot

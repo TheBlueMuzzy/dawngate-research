@@ -46,7 +46,8 @@ export function planFor(shaper) {
     const e = table[n]?.goals?.[goal];
     return e?.by_anchor ? items.get(n).cost_total * Math.max(line(e.by_anchor, now), e.to_end ? line(e.to_end, t) : 0) : null;
   };
-  return { ...g, worth, pool: Object.keys(table).filter((n) => table[n].in_basic_pool) };
+  const passive = (n) => table[n].goals[goal].passive_worth; // what its passive alone is worth to him, in Vim
+  return { ...g, worth, passive, pool: Object.keys(table).filter((n) => table[n].in_basic_pool) };
 }
 
 // The five grades (Muzzy, 2026-12-25), one number each:
