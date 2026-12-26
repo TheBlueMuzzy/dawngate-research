@@ -1,12 +1,15 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (laptop, 2026-12-26 evening): build step 1 of the value engine audit, the REAL CLOCK, on branch dev/real-clock
-- Muzzy asked for an audit of the whole engine, got it, and said: "yes, then clear, then dev it" = /develop step 1 now. Read notes/VALUE-ENGINE-AUDIT.md first: gaps, numbers, the order, how to run the checks.
-- Step 1, nothing built yet: (a) income curve from data/human_clock.json instead of 17,100 Vim at 25:00 (knobs sim2_vim_after_10, and the curve before 10:00 if it is off too) · (b) the same for sim2_anchors · (c) weigh each buy by how long it is really held over real match lengths (search2.checkpoints), not to 30:00 · (d) check the damage mix (about 58% magic is an estimate) before changing it · (e) behind a knob, old numbers identical with it off, with tests · (f) search all 20 playstyles again, ties within 0.04 stay as they are.
-- PROMISED him: he sees any build that changes before it goes in playstyles.json or on the site.
-- Steps 2-5 (table per playstyle, group fights, Vim -> win chance, missing enemies) are proposed; ask after step 1.
+## ▶ RESUME HERE (laptop, 2026-12-26 evening): value engine step 1, the REAL CLOCK, on branch dev/real-clock: built, the 20 searches are running
+- Muzzy asked for the engine audit and said "yes, then clear, then dev it" = step 1 (notes/VALUE-ENGINE-AUDIT.md). Built: env DG_CLOCK=human (tools/knobs.py human_clock, like DG_HASTE). Off = every old number identical (same fingerprint on fights, orders and scores). Tests: tools/tests/test_clock.py.
+- What it changes: Vim at 25:00 10,393 instead of 17,100 (up to 10:00 the sim was already right: 3,300-3,945 against 3,610) · last hits at 25:00 137 instead of 250 (NOT in the audit, found while building: Strife counts last hits, so the growing builds were flattered) · a buy counts for the seconds it is really played over 289 real match lengths · anchors follow · damage mix.
+- Damage mix checked (tools/audit/damage_mix.mjs): 47% magic before his Armor / Magic Resistance (95%: 45-48%), not the audit's 58%; the sim had 40%. NPC damage is 5% magic. Three mixes: 32 / 46 / 62% magic, equal weight.
+- RUNNING: tools/clock_search.py, 3 lanes, results/clock_a|b|c.log, one results/clock_<shaper>_<style>.json per style (armor-burst: clock_line_<shaper>.json). Cut off? `<python> tools/clock_search.py <missing styles> 5` (Python line below). Then `tools/clock_search.py report`: the coach's build against the best; under 0.04 = tie, the build stays.
+- Then: a table for him of the styles where something is better, and WHY. PROMISED: he sees any build that changes before it goes in playstyles.json or on the site. He called Salous Speedy On Hit "looks solid" and Basko Burst "looks pretty good!": say so if one of those loses.
+- Known limits, tell him: levels stop at 18 in the sim (people reach 20 at about 34:00) · matches under 20 minutes are not in the data · people also spend on wards and potions (their 1st legendary 10.8 min, the sim's about 8.5).
+- Steps 2-5 (table per playstyle, group fights, Vim -> win chance, missing enemies) are proposed; ask after step 1. The coach's own worth table (results/coach_worth.json) is still on the old clock: step 2 rebuilds it with DG_CLOCK=human.
 - Still open from before: his notes from playing the 20 live builds (section below).
-- Working rule for this session: slow commands in parallel parts, check scripts in about a minute, never fewer checks.
+- Working rule for this session: slow commands in parallel parts, check scripts in about a minute, never fewer checks. The game may be open: low priority, few workers.
 
 ## (earlier) (laptop, 2026-12-26 ~15:15): all 20 playstyles are in the coach AND live on the guide site; next = Muzzy plays them on the live versions and gives notes
 - ▶▶ 2026-12-26 ~15:15, DELIVERED (Muzzy: "onto the guide site and then continue to deliver. I’ll test them using the live versions"): one tab per playstyle under Sim’s pick, https://thebluemuzzy.github.io/dawngate-research/ . Next: his notes from playing (ask about Armor Burst: tank that can still blow someone up? and Freia Speedy CC Tank), then ROADMAP Next #2.
