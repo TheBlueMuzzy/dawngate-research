@@ -118,7 +118,7 @@ test("every build of his: six legendaries that go together, all rated, and only 
   }
 });
 test("Freia: his six in his order against any team, and never told to sell one of them", () => {
-  const six = ["Ambition", "Voracity", "Creation", "Passion", "Ruin", "Finesse"];
+  const six = ["Ambition", "Finesse", "Voracity", "Creation", "Ruin", "Passion"];
   const tanks = Array.from({ length: 5 }, (_, i) => ({ name: "Unknown " + i, kills: 1, level: 14, held: ["Order", "Adamance", "Equilibrium"] }));
   const magic = [foe("Desecrator", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")], physical = [foe("Nissa", 9), foe("Vex", 3), foe("Moya", 3)];
   for (const foes of [[], tanks, magic, physical]) {

@@ -29,16 +29,16 @@
   "freia": {
     "full": [
       "Ambition",
+      "Finesse",
       "Voracity",
       "Creation",
-      "Passion",
       "Ruin",
-      "Finesse"
+      "Passion"
     ],
     "core": [
       "Ambition",
-      "Voracity",
-      "Creation"
+      "Finesse",
+      "Voracity"
     ],
     "swaps": [
       "Assimilation",
@@ -46,14 +46,14 @@
       "Resonance",
       "Zeal"
     ],
-    "from": "tools/freia_fast.py; Muzzy 2026-12-26: do everything fast and heal through it, no Hope, no Strife (no Haste, boring), Creation after 1 or 2 Lifedrain items. All six kept while he tests it against the sim's numbers",
+    "from": "tools/freia_rhythm.py (in-and-out fights measured from his matches); Muzzy 2026-12-26: do everything fast and heal through it, no Hope, no Strife (no Haste, boring), Creation after 2 Lifedrain items, Finesse 2nd (\"1a\"). All six kept while he tests it against the sim's numbers",
     "keep": [
       "Ambition",
+      "Finesse",
       "Voracity",
       "Creation",
-      "Passion",
       "Ruin",
-      "Finesse"
+      "Passion"
     ]
   },
   "salous": {
