@@ -5,6 +5,7 @@ Each knob has a plain-English note: what it means, why this default, and
 how much the answer cares about it (see results/basko_hunter.md for the
 sensitivity runs). Change a value here and re-run `python tools/run_all.py`.
 """
+import json
 import os
 
 KNOBS = {
@@ -730,6 +731,10 @@ KNOBS = {
     # Power over time: the build is judged after each legendary buy and each
     # state weighs as long as it is held; the last one until this time.
     "sim2_horizon_s": 1800,
+    # Real match lengths in minutes (the human clock, end of this file). When
+    # set, a state weighs as many seconds as it is really played, averaged
+    # over these matches, instead of until sim2_horizon_s. None = off.
+    "sim2_match_minutes": None,
     # Stage 2 (full sim) judges this many of stage 1's best, plus a sample of
     # the rest to check stage 1 (rank correlation). 150, not 50: stage 1's rank
     # correlation with the full sim is only 0.3-0.7 (Armor's winner was
@@ -885,6 +890,40 @@ ENGINE_HASTE = {"haste_model": "ratio", "haste_cut_cap": None, "attack_speed_sum
 OLD_HASTE = {"haste_model": "flat_pct", "haste_cut_cap": 0.4, "attack_speed_sum": False}
 if os.environ.get("DG_HASTE") == "old":
     KNOBS.update(OLD_HASTE)
+
+
+# ---------------------------------------------------------------- the clock: the sim's old one vs real matches
+# Value engine step 1 (2026-12-26, notes/VALUE-ENGINE-AUDIT.md). The knobs
+# above give a jungler 17,100 Vim by 25:00; real ones have earned about
+# 10,400 (after the start) and the median match ends before the 5th
+# legendary. Run any tool with env DG_CLOCK=human for the measured clock;
+# without it every old number comes out as before.
+HUMAN_CLOCK_FILE = "data/human_clock.json"        # tools/audit/human_clock.mjs
+HUMAN_MIX_FILE = "data/damage_mix_human.json"     # tools/audit/damage_mix.mjs
+
+
+def human_clock():
+    """The knobs of the measured clock. Only what comes after 10:00 is
+    replaced: up to there the sim's own first clears already earn what
+    people earn (3,300-3,950 Vim at 10:00 against 3,610)."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(root, HUMAN_CLOCK_FILE), encoding="utf-8") as f:
+        data = json.load(f)
+    at = {c["min"]: c for c in data["clock"]}
+    vim = lambda m: at[m]["vim"] - data["start_vim"]             # what he can put into items after the start
+    later = [m for m in range(15, 41, 5) if m in at]
+    anchor = lambda t: {"t": t, "level": min(18, at[t // 60]["level"]), "kills": at[t // 60]["last_hits"],
+                        "other_vim": max(0, vim(t // 60) - 2850)}        # one legendary is the item being measured
+    return {"sim2_vim_after_10": [[m * 60, vim(m)] for m in later],
+            "sim2_level_after_10": [[m * 60, min(18, at[m]["level"])] for m in later],
+            "sim2_kills_after_10": [[m * 60, at[m]["last_hits"]] for m in later],
+            "sim2_anchors": [anchor(a["t"]) for a in KNOBS["sim2_anchors"]],
+            "sim2_match_minutes": list(data["match_minutes"]),
+            "sim2_damage_mix_file": HUMAN_MIX_FILE}
+
+
+if os.environ.get("DG_CLOCK") == "human":
+    KNOBS.update(human_clock())
 
 
 def haste_name():

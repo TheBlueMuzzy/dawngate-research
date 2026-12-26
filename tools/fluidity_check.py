@@ -150,7 +150,7 @@ def timeline(order, curves, timing=1.0, sell=None):
         events.append(("buy", nxt[1], None, t_buy))
         t_prev = t_buy
     inv, bought, out = [], {}, []
-    horizon = KNOBS["sim2_horizon_s"]
+    weights = s2.hold_weights([e[3] for e in events])
     for k, (what, a, b, t) in enumerate(events):
         if what == "buy":
             inv.append(a)
@@ -161,14 +161,13 @@ def timeline(order, curves, timing=1.0, sell=None):
             inv[inv.index(a)] = b
             bought.pop(a)
             bought[b] = t
-        nxt_t = events[k + 1][3] if k + 1 < len(events) else max(horizon, t + 60.0)
         held = list(inv)
         extra = {"bought_at": {m: bought[m] for m in held}, "soul_kills0": s2.interp(curves["kills"], curves["fb_t"])}
         if "Strife" in held:
             extra["soul_master_kills0"] = s2.interp(curves["kills"], bought["Strife"])
         out.append({"k": k + 1, "t": t, "level": s2.level_at(curves, t), "kills": s2.interp(curves["kills"], t),
                     "items": held, "cost": sum(itm.full_cost(m) for m in held), "v_std": s2.interp(curves["vim"], t),
-                    "weight": max(1.0, nxt_t - t), "extra": extra, "event": what})
+                    "weight": float(weights[k]), "extra": extra, "event": what})
     return out
 
 
