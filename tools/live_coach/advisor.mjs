@@ -135,7 +135,7 @@ export class Advisor {
     const slot = this.slots.find((s) => s.n === n);
     if (!slot || !isFinal(n)) return;
     this.soldOff.add(n); this.chosen.delete(n);
-    if (this.swap?.out === n) { if (this.danger(t)) this.saved = this.swap.in; this.say(t, `${this.swap.in} takes the place of ${n}`); this.put(slot, this.swap.in); } // the coach's own advice
+    if (this.swap?.out === n) { if (this.danger(t)) { this.saved = this.swap.in; this.savedAt = t; } this.say(t, `${this.swap.in} takes the place of ${n}`); this.put(slot, this.swap.in); } // the coach's own advice
     else { slot.sold = n; this.soldAt = t; this.why = ""; } // his own idea: wait and see what he buys
   }
   // Items it may bring in: never one he sold
@@ -175,7 +175,7 @@ export class Advisor {
     const free = this.slots.filter((s) => !this.owns(s.n) && !this.bag.held.includes(partOf(s.n)));
     const slot = free.find((s) => s.n === n) ?? this.open().filter((s) => free.includes(s) && !this.plan.keep?.includes(s.n)).sort((a, b) => this.rating(a.n, t) - this.rating(b.n, t))[0];
     if (!slot) return;
-    const old = slot.n; this.saved = n; this.advised.add(n);
+    const old = slot.n; this.saved = n; this.savedAt = t; this.advised.add(n);
     if (old !== n) this.put(slot, n);
     slot.home = n; slot.safe = true;
     this.slots.splice(this.slots.indexOf(slot), 1);
@@ -188,7 +188,7 @@ export class Advisor {
     if (t - this.soldAt < TUNE.sellQuiet && this.slots.some((s) => s.sold)) { this.swap = null; return { slots: row(), next: null, why: "", swap: null }; }
     this.refill(t);
     this.survive(t);
-    if (t > TUNE.adaptFrom) {
+    if (t > TUNE.adaptFrom && !(this.saved && t - this.savedAt < TUNE.whySeconds)) { // one change at a time: he gets to read the survive swap first
       const slot = this.slots.filter((s) => !s.core && !s.safe && !this.plan.keep?.includes(s.n) && !this.owns(s.n) && !held.includes(partOf(s.n))).sort((a, b) => this.rating(a.n, t) - this.rating(b.n, t))[0];
       const inGuide = slot && this.plan.full.includes(slot.n), now = slot && this.rating(slot.n, t);
       // Always measured against the guide's item for this place, so one change never opens the door to an item this match says nothing about

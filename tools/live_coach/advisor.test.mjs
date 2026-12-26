@@ -150,6 +150,7 @@ test("one enemy far ahead: every playstyle gets protection against that enemy's 
     if (!s.a.saved) { assert.ok(stat(plan.full[0], need) >= 45, `${who}: nothing changed`); continue; }
     assert.ok(stat(v.next, need) >= 20, `${who}: ${v.next}`);
     assert.equal(s.row().length, 6); assert.equal(new Set(s.row()).size, 6, who);
+    assert.match(s.a.why, /keeps you alive$/, who);
     assert.ok(!/enem|their|magic|physical/i.test(s.a.why), s.a.why);
     for (let t = 710; t < 1500; t += 10) s.a.look(t, 0);
     assert.ok(s.row().includes(s.a.saved), `${who}: dropped again`);
