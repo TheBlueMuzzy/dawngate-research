@@ -34,7 +34,12 @@ Muzzy, 2026-12-26: "yes, then clear, then dev it" = save this, he clears, then b
 **Weighed:** the group fight is the bigger realism gap, but the clock is a small fix that touches every build, so doing it first avoids searching twice.
 **Limits:** small player group; a Vim lead goes with winning, which doesn't prove it causes it. Raw item win rates mislead (people finish expensive items in games they are already winning), so never rank items by them.
 
+## Step 1 built (2026-12-26): env DG_CLOCK=human
+- Up to 10:00 the sim was already right. After it: Vim, levels, anchors, match lengths, and last hits (137 at 25:00 against the sim's 250; not in the gaps above).
+- Damage mix: 47% magic before defences, not the 58% of gap 6 (that was after his Armor). Results per style: STATE.md.
+
 ## Run it again (from the repo root)
+- `node tools/audit/damage_mix.mjs` -> data/damage_mix_human.json · `python tools/clock_search.py <shaper:style,...|report>` · `python tools/clock_hand.py`
 - `node tools/audit/fetch_pages.mjs` more matches (into results/live_feed/pages, git-ignored, holds player names) · `node tools/audit/human_clock.mjs` -> data/human_clock.json
 - `node tools/audit/human_check.mjs [folder]` engine against real matches (item lines only make sense on matches with purchase lists) · `node tools/audit/win_check.mjs` Vim and winning
 - `python tools/audit/clock_rescore.py <shaper:style,...>` finalists on both clocks (needs PYLIBS, see STATE.md; about 15 s a style, run 3 lanes at once)

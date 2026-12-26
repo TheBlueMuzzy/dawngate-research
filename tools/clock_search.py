@@ -80,7 +80,7 @@ def report():
         path = os.path.join(ROOT, "results", f"clock_line_{sh}.json" if line else f"clock_{sh}_{name}.json")
         if not os.path.exists(path): print(f"{which}: not run yet"); continue
         d = json.load(open(path, encoding="utf8"))
-        rows = d["builds"] if line else list(d["finalists"].values())
+        rows = d["builds"] if line else [v for n, v in d["finalists"].items() if n != "Destr. 1st"]      # that one only shows what his no-Destruction rule costs
         if line: rows = [r for r in rows if r["name"] not in ("TANK", "BURST")]
         now = next(r for r in rows if list(r["order"]) == COACH[which]["full"]); best = max(rows, key=mean)
         tie = 4.0 if line else pr.s2.TIE              # the armor line counts in percent
