@@ -1,0 +1,137 @@
+{
+ "basko": {
+  "burst": {
+   "AR": {
+    "sell": "Ambition",
+    "item": "Passion"
+   },
+   "MR": {
+    "sell": "Potency",
+    "item": "Valor"
+   }
+  },
+  "dot-tank": {},
+  "armor-burst": {},
+  "scaling-bruiser": {
+   "AR": {
+    "sell": "Subjugation",
+    "item": "Equilibrium"
+   },
+   "MR": {
+    "sell": "Subjugation",
+    "item": "Faith"
+   }
+  }
+ },
+ "petrus": {
+  "burst": {
+   "AR": {
+    "sell": "Potency",
+    "item": "Ambition"
+   },
+   "MR": {
+    "sell": "Potency",
+    "item": "Betrayal"
+   }
+  },
+  "armor-bruiser": {
+   "MR": {
+    "sell": "Adamance",
+    "item": "Faith"
+   }
+  },
+  "scaling-bruiser": {
+   "AR": {
+    "sell": "Faith",
+    "item": "Equilibrium"
+   },
+   "MR": {
+    "sell": "Decay",
+    "item": "Hope"
+   }
+  },
+  "speedy-cc-tank": {
+   "MR": {
+    "sell": "Order",
+    "item": "Subjugation"
+   }
+  },
+  "armor-burst": {
+   "MR": {
+    "sell": "Hope",
+    "item": "Faith"
+   }
+  }
+ },
+ "salous": {
+  "burst": {
+   "AR": {
+    "sell": "Wisdom",
+    "item": "Adamance"
+   },
+   "MR": {
+    "sell": "Wisdom",
+    "item": "Betrayal"
+   }
+  },
+  "dot-tank": {},
+  "speedy-on-hit": {
+   "MR": {
+    "sell": "Zeal",
+    "item": "Betrayal"
+   }
+  },
+  "speedy-cc-tank": {},
+  "armor-burst": {
+   "MR": {
+    "sell": "Equilibrium",
+    "item": "Faith"
+   }
+  }
+ },
+ "freia": {
+  "speedy-sustain": {
+   "MR": {
+    "sell": "Ruin",
+    "item": "Betrayal"
+   }
+  },
+  "burst": {
+   "AR": {
+    "sell": "Conquest",
+    "item": "Passion"
+   },
+   "MR": {
+    "sell": "Ambition",
+    "item": "Betrayal"
+   }
+  },
+  "speedy-cc-tank": {}
+ },
+ "desecrator": {
+  "speedy-cc-tank": {
+   "MR": {
+    "sell": "Equilibrium",
+    "item": "Faith"
+   }
+  },
+  "dot": {
+   "MR": {
+    "sell": "Equilibrium",
+    "item": "Faith"
+   }
+  }
+ },
+ "viridian": {
+  "burst": {
+   "AR": {
+    "sell": "Potency",
+    "item": "Passion"
+   },
+   "MR": {
+    "sell": "Potency",
+    "item": "Betrayal"
+   }
+  }
+ }
+}

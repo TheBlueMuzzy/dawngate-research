@@ -10,6 +10,7 @@ So every step below is judged by one question: **does it give the coach a table 
 - Basko — the sim's pick = his cooldown-engager build
 - Freia — guide page
 - Petrus — 3 build tabs (Armor Bruiser / Scaling / Burst) on Sim 2.0
+- ✅ released 2026-12-26: 20 playstyles, one tab each, the same builds as the Live Coach; tested starting items
 - ✅ released 2026-12-24: Salous, Desecrator, Viridian on their basic builds; Basko/Petrus/Freia refreshed with the sim's picks on the game's cooldown formula; "What the sim can't see" notes
 
 ## ✅ Done — on the work branch `dev/sim2-c` (not on the site yet)

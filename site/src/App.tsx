@@ -335,7 +335,7 @@ function Items({ sh }: { sh: ShaperId }) {
   useEffect(() => localStorage.setItem('itemView', view), [view])
   const [pick, setPick] = useState<'game' | 'sim'>(() => (localStorage.getItem('itemPick') as 'sim') || 'game')
   useEffect(() => localStorage.setItem('itemPick', pick), [pick])
-  // Build tabs (Petrus, Muzzy 2026-12-21: "Armor Bruiser, Scaling, and Burst"): one Sim's pick per tab
+  // Build tabs: one per playstyle, the same builds as the Live Coach (tools/guide_data.py). key={sh} below: each shaper remembers its own tab
   const [tabId, setTabId] = useState<string>(() => localStorage.getItem('buildTab-' + sh) || '')
   useEffect(() => { if (tabId) localStorage.setItem('buildTab-' + sh, tabId) }, [tabId, sh])
   const b = D.builds.shapers[sh], s0 = D.builds_sim?.[sh]
@@ -377,7 +377,7 @@ function Items({ sh }: { sh: ShaperId }) {
         ))}
         {/* Alt final (only if needed): sell one full-build item, buy this one instead; the sim says which to sell.
             No lineage here: it's just item A for item B (Muzzy 2026-12-21). */}
-        {pick === 'sim' && s?.defence && (
+        {pick === 'sim' && s?.defence?.length ? (
           <div className="step">
             <b>Alt final <small className="if">only if needed</small></b>
             <div className="swaps">
@@ -391,7 +391,7 @@ function Items({ sh }: { sh: ShaperId }) {
               ))}
             </div>
           </div>
-        )}
+        ) : null}
       </div>
       {/* the build's text and its notes come from tools/guide_data.py (each with its source) */}
       <p className="note">{pick === 'sim' && s
@@ -418,7 +418,7 @@ export default function App() {
           <div className="side"><Levels sh={sh} /><Loadout sh={sh} /></div>
         </div></section>
         <section className="band alt"><div className="wrap">
-          <Items sh={sh} />
+          <Items key={sh} sh={sh} />
         </div></section>
       </main>
       <footer className="band"><div className="wrap">

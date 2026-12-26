@@ -280,6 +280,60 @@ def _parts(n):
     return o
 
 
+# One tab per playstyle, straight from the Live Coach's own file, so the site and the coach always show the same
+# builds (Muzzy 2026-12-26: "new builds should go live"). The builds above stay as the shaper's top-level fields
+# (the coach's "Guide Build" and older tools read them); the page shows the tabs.
+# First back: the builds were tested with all Vim going into the first item, so: the biggest part of the first item
+# he can pay for at the first shop, then the biggest affordable part of the next ones. By rule, not searched.
+# Alt final = what the coach itself would sell and buy (tools/live_coach/guide_alts.mjs -> results/guide_alts.json).
+# Petrus's three older tabs keep their own first back, note and alts (_tabs above).
+_FIRST_SHOP = {"basko": 1838, "petrus": 1605, "salous": 1697, "freia": 1726, "desecrator": 1714, "viridian": 1765}   # basic_builds.tree_curves: Vim at the first shop
+_PLAY = json.load(open(os.path.join(ROOT, "tools", "live_coach", "playstyles.json"), encoding="utf-8"))
+_COACH_ALTS = _R("guide_alts.json")
+_OLD_TABS = {"armor-bruiser": "armor", "scaling-bruiser": "scaling", "burst": "burst"}
+_NEED = {"AR": ("If you need AR (Armor)", "heavy physical damage"), "MR": ("If you need MR (Magic Resist)", "heavy magic damage")}
+_STAT = (("Magic Resistance", "Magic Resist"), ("Armor", "Armor"), ("Health", "Health"), ("Power", "Power"), ("Haste", "Haste"))
+NEW_BLIND = "New on 26 December 2026: picked in the sim. Real matches have not proven it yet."
+
+
+def _first_shop(sh, full):
+    start = S["shapers"][sh]["picked_start"]["item"]
+    vim, used, buys = _FIRST_SHOP[sh], False, []
+    for n in full[:3]:
+        opts = []
+        for p in _parts(n) - {start}:
+            uses = not used and start in _parts(p)
+            cost = db[p]["cost_total"] - (db[start]["cost_total"] if uses else 0)
+            # Might twice is a waste at the first shop: both would grow at the same time (Soul Collector is unique)
+            if cost <= vim and p not in buys: opts.append((db[p]["cost_total"], p, cost, uses))
+        if opts:
+            _, p, cost, uses = max(opts)
+            buys.append(p); vim -= cost; used = used or uses
+    return buys
+
+
+def _coach_alt(rows):
+    return [{"item": r["item"], "sell": r["sell"], "need": _NEED[k][0],
+             "when": _NEED[k][1] + ": " + ", ".join(f"{label} {db[r['item']]['stats'][st]:g}" for st, label in _STAT if db[r["item"]]["stats"].get(st))}
+            for k, r in sorted(rows.items(), reverse=True)]
+
+
+for sh in list(sim_builds):
+    tabs = []
+    for st in _PLAY[sh]:
+        old = next((t for t in _tabs if sh == "petrus" and t["id"] == _OLD_TABS.get(st["id"])), None)
+        if old:
+            assert old["full"] == st["full"], f"petrus {st['id']}: the coach and guide_data.py disagree"
+            tabs.append(dict(old, id=st["id"], name=st["name"]))
+        else:
+            tabs.append({"id": st["id"], "name": st["name"], "first_back": _first_shop(sh, st["full"]), "core": st["full"][:3], "full": st["full"],
+                         "defence": _coach_alt(_COACH_ALTS[sh][st["id"]]), "note": st["note"], "blind": [NEW_BLIND, CC_BLIND]})
+    sim_builds[sh] = dict(sim_builds[sh], tabs=tabs)
+    for t in tabs:
+        names |= set(t["first_back"]) | set(t["full"]) | {x for d in t["defence"] for x in (d["item"], d["sell"])}
+        print(sh, t["id"], t["first_back"], [(d["sell"], d["item"]) for d in t["defence"]])
+
+
 # Guard: refuse to write the site if a Sim's-pick first-back item builds into nothing in that build.
 for sh, b0 in sim_builds.items():
     for b in [b0] + b0.get("tabs", []):

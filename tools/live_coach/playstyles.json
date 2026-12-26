@@ -1,5 +1,5 @@
 {
-  "_about": "The playstyles he picks from before the match, per shaper, in the order the screen shows them (names and builds: Muzzy left them to Claude, 2026-12-26). No full = no build found yet: the screen says 'Coming soon'. full = the six items in buying order. swaps = the only other items the coach may bring in, so a build never leaves its style. keep = items he chose himself: the coach never swaps them out. The first one with a build is used when nobody picked (old matches). A shaper with no build at all gets the guide's as 'Guide Build', with guide_line.",
+  "_about": "The playstyles he picks from before the match, per shaper, in the order the screen shows them (names and builds: Muzzy left them to Claude, 2026-12-26). No full = no build found yet: the screen says 'Coming soon'. full = the six items in buying order. swaps = the only other items the coach may bring in, so a build never leaves its style. keep = items he chose himself: the coach never swaps them out. The first one with a build is used when nobody picked (old matches). A shaper with no build at all gets the guide's as 'Guide Build', with guide_line. note = the guide site's text under the build; tools/guide_data.py turns every playstyle into a tab on the site, so a change here needs a rebuild of the site's data too.",
   "freia": [
     {
       "id": "speedy-sustain",
@@ -24,7 +24,8 @@
         "Resonance",
         "Zeal"
       ],
-      "from": "tools/freia_rhythm.py (in-and-out fights measured from his matches); Muzzy 2026-12-26: do everything fast and heal through it, no Hope, no Strife (no Haste, boring), Creation after 2 Lifedrain items, Finesse 2nd (\"1a\"). Not locked: the build is where she starts, the match may change it"
+      "from": "tools/freia_rhythm.py (in-and-out fights measured from his matches); Muzzy 2026-12-26: do everything fast and heal through it, no Hope, no Strife (no Haste, boring), Creation after 2 Lifedrain items, Finesse 2nd (\"1a\"). Not locked: the build is where she starts, the match may change it",
+      "note": "Attack fast and heal from every hit. Voracity and Ambition heal you as you fight, Creation makes all healing on you 30% stronger, and Ruin and Finesse add damage to every basic attack. Best in long fights."
     },
     {
       "id": "burst",
@@ -53,7 +54,8 @@
       "from": "tools/playstyle_rework.py: no Pain, no Assimilation, bursts of sure damage; Muzzy OK'd 2026-12-26",
       "keep": [
         "Potency"
-      ]
+      ],
+      "note": "Judgement cuts their defences as you hit, Strife grows with everything you kill, and Destruction cuts through 30 more. Conquest makes the basic attack after an ability hit hard, and Potency adds lightning, so land a basic attack between abilities. Ambition last gives Haste and healing to get back out."
     },
     {
       "id": "speedy-cc-tank",
@@ -79,7 +81,8 @@
         "Zeal",
         "Empathy"
       ],
-      "from": "tools/playstyle_rework.py: an experiment (Muzzy: \"gonna be weird\"); Haste cuts her cooldowns a third as much as the others'; Muzzy OK'd 2026-12-26"
+      "from": "tools/playstyle_rework.py: an experiment (Muzzy: \"gonna be weird\"); Haste cuts her cooldowns a third as much as the others'; Muzzy OK'd 2026-12-26",
+      "note": "A tank who is there to disrupt, not to kill. Defiance first: 900 Health, and below 25% Health your abilities come back at once. Faith and Hope cover magic damage, Equilibrium and Subjugation weaken whoever you hit, and Rebirth heals 30% of your Health when you drop low. An experiment: Haste shortens Freia's cooldowns only about a third as much as other shapers'."
     }
   ],
   "viridian": [
@@ -111,7 +114,8 @@
       "keep": [
         "Dominance",
         "Ambition"
-      ]
+      ],
+      "note": "Jump in, kill, heal from the damage and get out. Destruction, Conquest and Judgement cut through defences and make the basic attack after an ability hit hard. Then Dominance (critical strikes deal 50% more), Potency (lightning) and Ambition (healing and Haste, more of both the lower your Health is)."
     }
   ],
   "salous": [
@@ -139,7 +143,8 @@
         "Potency",
         "Dominance"
       ],
-      "from": "tools/specialty_search.py (kill 5, 0.381 against 0.401 with Decay = tie); Muzzy 2026-12-26: no Decay, a slow burn is for bruisers and tanks"
+      "from": "tools/specialty_search.py (kill 5, 0.381 against 0.401 with Decay = tie); Muzzy 2026-12-26: no Decay, a slow burn is for bruisers and tanks",
+      "note": "Destruction and Judgement cut through their defences, then Divinity (abilities overload for 7.5% more damage). Conquest makes the basic attack after an ability hit hard, Wisdom adds 20% to all your Power, and Assimilation heals you on every kill or assist."
     },
     {
       "id": "dot-tank",
@@ -170,7 +175,8 @@
         "Glory",
         "Decay",
         "Vengeance"
-      ]
+      ],
+      "note": "Three items burn whoever is near you or gets hit: Glory (everyone close by), Decay (your abilities) and Vengeance (your basic attacks). Faith and Hope keep you standing while they burn, and Equilibrium adds Armor and Haste and slows their attacks."
     },
     {
       "id": "speedy-on-hit",
@@ -196,7 +202,8 @@
         "Finesse",
         "Creation"
       ],
-      "from": "tools/playstyle_search.py, results/playstyle_salous_speedy-on-hit.json; Claude's pick 2026-12-26: order from tools/salous_on_hit_orders.py: a tie with the strongest order, but on-hit and Haste from the first buy. Going all on-hit in the first three buys got the kill alive in only 11-27% of moments, this order in 55-64%"
+      "from": "tools/playstyle_search.py, results/playstyle_salous_speedy-on-hit.json; Claude's pick 2026-12-26: order from tools/salous_on_hit_orders.py: a tie with the strongest order, but on-hit and Haste from the first buy. Going all on-hit in the first three buys got the kill alive in only 11-27% of moments, this order in 55-64%",
+      "note": "Conquest first for Haste and extra damage on every basic attack, then Destruction and Judgement so those hits cut through defences. Vengeance sets whoever you hit on fire, Ambition heals, and Zeal brings your abilities back sooner with every basic attack."
     },
     {
       "id": "speedy-cc-tank",
@@ -222,7 +229,8 @@
         "Influence",
         "Order"
       ],
-      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26"
+      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26",
+      "note": "A tank who is there to disrupt, not to kill. Defiance first: 900 Health, and below 25% Health your abilities come back at once. Faith and Hope cover magic damage, Equilibrium and Subjugation weaken whoever you hit, and Rebirth heals 30% of your Health when you drop low."
     },
     {
       "id": "armor-burst",
@@ -252,7 +260,8 @@
       "keep": [
         "Preservation",
         "Potency"
-      ]
+      ],
+      "note": "Get tough first, then hit hard. Made for a loadout with the Hoplite spiritstone (Power equal to 10% of your Armor). Preservation adds 10% of your Armor to every ability. Strife grows with everything you kill. Hope, Subjugation and Equilibrium stack Armor and Haste and weaken whoever you hit. Potency last: lightning, plus Haste."
     }
   ],
   "petrus": [
@@ -359,7 +368,8 @@
         "Influence",
         "Vibrance"
       ],
-      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26"
+      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26",
+      "note": "A tank who is there to disrupt, not to kill. Defiance first: 900 Health, and below 25% Health your abilities come back at once. Equilibrium and Order stack Armor, Hope and Creation keep you healthy, and Rebirth heals 30% of your Health when you drop low."
     },
     {
       "id": "armor-burst",
@@ -389,7 +399,8 @@
       "keep": [
         "Preservation",
         "Potency"
-      ]
+      ],
+      "note": "Get tough first, then hit hard. Made for a loadout with the Hoplite spiritstone (Power equal to 10% of your Armor). Preservation adds 10% of your Armor to every ability. Judgement cuts their defences as you hit. Equilibrium, Hope and Subjugation stack Armor and Haste and weaken whoever you hit. Potency last: lightning, plus Haste."
     }
   ],
   "basko": [
@@ -417,7 +428,8 @@
         "Assimilation",
         "Rage"
       ],
-      "from": "tools/playstyle_search.py, results/playstyle_basko_burst.json; Claude's pick 2026-12-26: best at all three enemy Armor levels"
+      "from": "tools/playstyle_search.py, results/playstyle_basko_burst.json; Claude's pick 2026-12-26: best at all three enemy Armor levels",
+      "note": "Destruction and Judgement cut through their defences, and Conquest makes the basic attack after an ability hit hard. Ambition gives Haste and healing, Supremacy is pure Power (90), and Potency adds lightning and Haste."
     },
     {
       "id": "dot-tank",
@@ -448,7 +460,8 @@
         "Glory",
         "Decay",
         "Vengeance"
-      ]
+      ],
+      "note": "Three items burn whoever is near you or gets hit: Glory (everyone close by), Decay (your abilities) and Vengeance (your basic attacks). Faith and Hope keep you standing while they burn, and Equilibrium adds Armor and Haste and slows their attacks."
     },
     {
       "id": "armor-burst",
@@ -478,7 +491,8 @@
       "keep": [
         "Preservation",
         "Potency"
-      ]
+      ],
+      "note": "Get tough first, then hit hard. Made for a loadout with the Hoplite spiritstone (Power equal to 10% of your Armor). Preservation adds 10% of your Armor to every ability. Strife grows with everything you kill, Hope and Subjugation add Armor and Magic Resist, and Conquest makes the basic attack after an ability hit hard. Potency last: lightning, plus Haste."
     },
     {
       "id": "scaling-bruiser",
@@ -509,7 +523,8 @@
         "Strife",
         "Decay",
         "Rampancy"
-      ]
+      ],
+      "note": "The more you farm, the stronger you get. Strife and Decay grow with every kill, Glory burns everyone near you for a share of your Health, and Rampancy turns Health into Power. Rebirth and Subjugation keep you in the fight. When Strife is done, buy a new Might for Decay straight away, so it starts growing again."
     }
   ],
   "desecrator": [
@@ -537,7 +552,8 @@
         "Faith",
         "Harmony"
       ],
-      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26"
+      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26",
+      "note": "A tank who is there to disrupt, not to kill. Defiance first: 900 Health, and below 25% Health your abilities come back at once. Hope, Order and Equilibrium stack Armor, Rebirth heals 30% of your Health when you drop low, and Influence adds Haste and makes slows on you weaker."
     },
     {
       "id": "dot",
@@ -568,7 +584,8 @@
         "Glory",
         "Decay",
         "Vengeance"
-      ]
+      ],
+      "note": "Three items burn whoever is near you or gets hit: Glory (everyone close by), Decay (your abilities) and Vengeance (your basic attacks). Defiance comes second so you live long enough for the burns to matter, then Hope and Equilibrium add Armor, Magic Resist and Haste."
     }
   ],
   "guide_line": {
