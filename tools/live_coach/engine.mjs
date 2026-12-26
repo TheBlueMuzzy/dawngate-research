@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import { parseRecord } from "../live_feed/feed.mjs";
 import { Advisor, partOf } from "./advisor.mjs";
-import { Bag, GRADES, at, guide, isFinal, isItem, itemCount, items, json, kdaScore, lineOf, planFor } from "./build.mjs";
+import { Bag, GRADES, at, guide, isFinal, isItem, itemCount, items, json, kdaScore, lineOf, planFor, secondMinute } from "./build.mjs";
 import { LastSeen } from "./seen.mjs";
 import { expected, lead, objectiveLead, quant, score, usualBindings, usualFirst, usualWorkers } from "./score.mjs";
 
@@ -35,7 +35,7 @@ export const viewLine = (v) => Array.from({ length: Math.floor(v.seconds / 60) }
 });
 export function usual(lines) {
   return (t) => GRADES.map((_, k) => {
-    const v = lines.filter((l) => l.length * 60 >= t).map((l) => at([[0, k === 1 ? 500 : 0], ...l.map((r, i) => [(i + 1) * 60, r[k]])], t));
+    const v = lines.filter((l) => l.length * 60 >= t).map((l) => (l.length > 1 ? secondMinute(GRADES[k], l[0][k], l[1][k], t) : null) ?? at([[0, k === 1 ? 500 : 0], ...l.map((r, i) => [(i + 1) * 60, r[k]])], t));
     return v.length ? v.reduce((a, b) => a + b) / v.length : null;
   });
 }

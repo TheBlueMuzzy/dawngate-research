@@ -11,6 +11,15 @@ export const at = (pts, x) => {
   }
   return pts.at(-1)[1];
 };
+// The averages are known once a minute. Between 1:00 and 2:00 a straight line would be wrong: camps open at 1:30 and the first one
+// pays at about 1:50. Until then nobody can farm, and Vim only drips in, the same for everyone (measured: 504 at 1:00, 600 at 1:50).
+const FIRST_PAY = 110, DRIP = 96 / 50;
+// one, two: the value at 1:00 and at 2:00. Returns the value at second t, or null when a straight line is fine.
+export function secondMinute(what, one, two, t) {
+  if (t <= 60 || t >= 120 || !["vim", "farm"].includes(what)) return null;
+  const drip = (s) => (what === "vim" ? Math.min(two, one + (s - 60) * DRIP) : one);
+  return t <= FIRST_PAY ? drip(t) : drip(FIRST_PAY) + ((two - drip(FIRST_PAY)) * (t - FIRST_PAY)) / (120 - FIRST_PAY);
+}
 const file = json("data/items.json");
 export const items = new Map((Array.isArray(file) ? file : Object.values(file).find(Array.isArray)).map((i) => [i.name, i]));
 export const guide = json("site/src/data/guide.json");

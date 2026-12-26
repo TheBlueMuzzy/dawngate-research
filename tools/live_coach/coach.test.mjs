@@ -27,6 +27,12 @@ test("Your Average only counts matches that lasted that long", () => {
   assert.deepEqual(usual([])(60), Array(5).fill(null));
 });
 
+test("Your Average doesn't expect camp Vim before a camp has paid", () => {
+  const his = usual([[[0.1, 504, 0, 0, 0], [0.1, 750, 0, 4, 0]]]);
+  assert.ok(Math.abs(his(91)[1] - 563) < 2);
+  assert.equal(his(91)[3], 0);
+  assert.equal(his(120)[1], 750);
+});
 test("a shaper without a guide is said plainly, not a crash", () => {
   const c = coach(usual([]));
   c.add("P\t0\t1\thuman\t1\t0000ABCD\tx.Noun\t3\t-");

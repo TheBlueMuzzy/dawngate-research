@@ -26,6 +26,7 @@
 - PLAYED 2026-12-25 (Salous, 30:55, won): prices, Vim, level, farm, kills, objectives all matched the game; the messages didn't always. His notes are BUILT the same evening (DESIGN.md, "After the first real match"; new file tools/live_coach/advisor.mjs). 25 tests pass, checked on 3 recordings played back.
 - NOT tried yet: a live match with the new version, and the "sell a legendary" advice in a real full build (only tested on made-up teams).
 - BUILT 2026-12-25: enemy items in the item ratings, only as last seen outside the fog (new file tools/live_coach/seen.mjs; DESIGN.md, "Enemy items"). 33 tests pass, the build row is unchanged on the 3 recordings. Not tried in a live match.
+- FIXED 2026-12-25 (his catch, live match 4, Viridian): Vim fell to B before any camp had spawned. The averages are per minute and a straight line from 1:00 to 2:00 expected camp Vim too early; now only the Vim everyone gets counts until 1:50 (build.mjs secondMinute). Items aren't graded before 1:00. 35 tests pass.
 - NEXT: Muzzy closes and reopens the Live Coach (and its black window), plays one match -> his notes -> /deliver.
 - PC status unknown (he lost remote access 2026-12-25): its last push was 5667521, 2026-12-24 21:31.
 - He should copy B:\\Dawngate\\logs\\hosts (4 Petrus matches) on the PC before about 2027-01-20.
