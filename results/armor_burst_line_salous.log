@@ -1,0 +1,94 @@
+salous round 1: 269, 28 s
+salous round 2: 384, 34 s
+salous round 3: 589, 43 s
+salous round 4: 725, 49 s
+salous round 5: 858, 55 s
+salous round 6: 988, 58 s
+## salous enemy Armor x0.0 settled True: score | whole match burst% tough% | six items burst% tough% | seconds, burst per buy
+  pick 1         51 |   52   57 |   50   66 | 4.4 4.2 5.2 5.3 5.5 4.6 | 0.37 0.37 0.33 0.33 0.32 0.38 | Health2300 Armor309 Haste85 Power176 | Preservation > Strife > Hope > Subjugation > Equilibrium > Potency
+  shown-Conqu    51 |   56   50 |   56   52 | 4.4 4.2 4.9 5.2 4.5 3.8 | 0.37 0.37 0.34 0.35 0.35 0.41 | Health2330 Armor301 Haste55 Power256 | Preservation > Strife > Equilibrium > Subjugation > Passion > Divinity
+  shown-Conqu    51 |   55   49 |   54   52 | 4.4 4.2 4.9 5.2 4.5 3.8 | 0.37 0.37 0.34 0.35 0.35 0.40 | Health2300 Armor299 Haste55 Power312 | Preservation > Strife > Equilibrium > Subjugation > Passion > Wisdom
+  shown-Conqu    50 |   56   49 |   55   52 | 4.4 4.2 4.9 5.2 4.5 3.8 | 0.37 0.37 0.34 0.35 0.35 0.41 | Health2300 Armor299 Haste85 Power210 | Preservation > Strife > Equilibrium > Subjugation > Passion > Potency
+  pick 2         50 |   52   58 |   48   66 | 4.4 4.2 5.2 5.5 5.5 4.6 | 0.37 0.37 0.33 0.34 0.32 0.36 | Health2295 Armor309 Haste80 Power196 | Preservation > Strife > Hope > Equilibrium > Subjugation > Conquest
+  shown him      48 |   59   44 |   53   52 | 4.4 4.2 4.9 4.5 4.0 3.8 | 0.37 0.37 0.34 0.44 0.39 0.39 | Health2295 Armor299 Haste80 Power230 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Passion
+  pick 3         48 |   48   55 |   48   58 | 4.4 4.5 5.3 5.4 5.0 4.2 | 0.37 0.34 0.30 0.32 0.31 0.36 | Health1644 Armor281 Haste85 Power157 | Preservation > Valor > Hope > Equilibrium > Ambition > Potency
+  pick 5         48 |   47   58 |   49   60 | 4.4 4.6 6.0 5.6 4.7 4.2 | 0.37 0.33 0.28 0.29 0.33 0.37 | Health1969 Armor311 Haste85 Power140 | Preservation > Equilibrium > Faith > Subjugation > Potency > Adamance
+  pick 4         46 |   46   57 |   47   66 | 4.3 4.3 4.9 5.3 5.5 4.6 | 0.33 0.34 0.31 0.32 0.30 0.35 | Health2323 Armor331 Haste85 Power153 | Adamance > Strife > Equilibrium > Hope > Subjugation > Potency
+  pick 6         46 |   48   54 |   44   60 | 4.4 4.6 6.0 5.1 4.0 4.3 | 0.37 0.33 0.28 0.31 0.36 0.34 | Health1969 Armor301 Haste85 Power139 | Preservation > Equilibrium > Faith > Passion > Potency > Subjugation
+  pick 7         46 |   47   58 |   44   65 | 4.4 4.5 5.0 5.4 5.4 4.6 | 0.37 0.34 0.32 0.32 0.29 0.34 | Health1644 Armor311 Haste85 Power135 | Preservation > Valor > Equilibrium > Hope > Subjugation > Potency
+  pick 8         45 |   46   59 |   44   64 | 4.4 4.6 5.0 5.5 5.4 4.5 | 0.37 0.34 0.31 0.31 0.29 0.34 | Health2169 Armor309 Haste85 Power138 | Preservation > Rampancy > Equilibrium > Hope > Subjugation > Potency
+  pick 9         45 |   46   54 |   43   62 | 4.4 4.3 4.8 5.0 5.1 4.4 | 0.37 0.33 0.31 0.31 0.29 0.34 | Health2144 Armor311 Haste85 Power135 | Preservation > Inevitability > Equilibrium > Hope > Subjugation > Potency
+  shown-Passi    45 |   62   42 |   61   47 | 4.4 4.2 4.9 4.5 4.0 3.5 | 0.37 0.37 0.34 0.44 0.39 0.45 | Health2295 Armor249 Haste80 Power300 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Wisdom
+  shown-Passi    45 |   62   42 |   60   47 | 4.4 4.2 4.9 4.5 4.0 3.5 | 0.37 0.37 0.34 0.44 0.39 0.44 | Health2295 Armor249 Haste110 Power200 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Potency
+  shown-Passi    44 |   62   42 |   62   46 | 4.4 4.2 4.9 4.5 4.0 3.5 | 0.37 0.37 0.34 0.44 0.39 0.46 | Health2300 Armor249 Haste80 Power245 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Divinity
+  pick 10        44 |   45   51 |   44   62 | 4.4 4.2 4.7 4.6 5.1 4.4 | 0.37 0.34 0.29 0.30 0.28 0.34 | Health1844 Armor311 Haste85 Power130 | Preservation > Oppression > Hope > Subjugation > Equilibrium > Potency
+  shown-Equil    40 |   66   38 |   65   42 | 4.4 4.2 4.0 4.2 3.9 3.3 | 0.37 0.37 0.41 0.43 0.42 0.48 | Health2330 Armor221 Haste50 Power278 | Preservation > Strife > Conquest > Subjugation > Passion > Divinity
+  shown-Equil    40 |   66   38 |   65   43 | 4.4 4.2 4.0 4.2 3.9 3.4 | 0.37 0.37 0.41 0.43 0.42 0.48 | Health2300 Armor219 Haste50 Power339 | Preservation > Strife > Conquest > Subjugation > Passion > Wisdom
+  shown-Equil    40 |   66   38 |   64   43 | 4.4 4.2 4.0 4.2 3.9 3.4 | 0.37 0.37 0.41 0.43 0.42 0.47 | Health2300 Armor219 Haste80 Power232 | Preservation > Strife > Conquest > Subjugation > Passion > Potency
+  shown-Subju    38 |   65   38 |   66   38 | 4.4 4.2 4.9 4.5 3.6 3.1 | 0.37 0.37 0.34 0.44 0.42 0.50 | Health2300 Armor244 Haste55 Power280 | Preservation > Strife > Equilibrium > Conquest > Passion > Divinity
+  shown-Subju    38 |   65   37 |   66   38 | 4.4 4.2 4.9 4.5 3.6 3.1 | 0.37 0.37 0.34 0.44 0.42 0.49 | Health2295 Armor244 Haste55 Power341 | Preservation > Strife > Equilibrium > Conquest > Passion > Wisdom
+  shown-Subju    38 |   65   37 |   65   38 | 4.4 4.2 4.9 4.5 3.6 3.1 | 0.37 0.37 0.34 0.44 0.42 0.48 | Health2295 Armor244 Haste85 Power234 | Preservation > Strife > Equilibrium > Conquest > Passion > Potency
+  shown-Strif    35 |   58   33 |   56   37 | 4.4 4.6 3.9 3.9 3.5 3.1 | 0.37 0.33 0.41 0.37 0.36 0.42 | Health1644 Armor301 Haste80 Power263 | Preservation > Equilibrium > Conquest > Subjugation > Passion > Wisdom
+  shown-Strif    35 |   58   33 |   55   37 | 4.4 4.6 3.9 3.9 3.5 3.1 | 0.37 0.33 0.41 0.37 0.36 0.41 | Health1644 Armor301 Haste110 Power169 | Preservation > Equilibrium > Conquest > Subjugation > Passion > Potency
+  shown-Strif    35 |   58   33 |   57   37 | 4.4 4.6 3.9 3.9 3.5 3.1 | 0.37 0.33 0.41 0.37 0.36 0.42 | Health1644 Armor301 Haste80 Power214 | Preservation > Equilibrium > Conquest > Subjugation > Passion > Divinity
+  TANK            0 |    0  100 |    0  100 | 6.2 6.7 7.5 7.7 7.9 7.6 | 0.24 0.20 0.18 0.19 0.17 0.16 | Health3295 Armor272 Haste90 Power32 | Defiance > Faith > Hope > Equilibrium > Rebirth > Subjugation
+  BURST           0 |  100    0 |  100    0 | 3.9 3.9 3.1 2.5 2.2 1.9 | 0.43 0.46 0.56 0.71 0.83 0.87 | Health1920 Armor77 Haste25 Power368 | Destruction > Judgement > Divinity > Conquest > Wisdom > Assimilation
+## salous enemy Armor x0.4 settled True: score | whole match burst% tough% | six items burst% tough% | seconds, burst per buy
+  pick 1         53 |   53   56 |   52   62 | 4.6 4.5 5.5 6.0 6.6 5.6 | 0.36 0.35 0.30 0.30 0.28 0.33 | Health2300 Armor309 Haste85 Power176 | Preservation > Strife > Hope > Subjugation > Equilibrium > Potency
+  pick 2         51 |   52   56 |   49   65 | 4.6 4.5 5.5 5.7 6.6 5.9 | 0.36 0.35 0.30 0.30 0.28 0.31 | Health2295 Armor309 Haste80 Power196 | Preservation > Strife > Hope > Equilibrium > Subjugation > Conquest
+  pick 5         49 |   48   54 |   51   55 | 4.6 4.9 6.3 6.4 5.4 5.1 | 0.36 0.31 0.26 0.26 0.29 0.32 | Health1969 Armor311 Haste85 Power140 | Preservation > Equilibrium > Faith > Subjugation > Potency > Adamance
+  pick 3         49 |   49   52 |   50   56 | 4.6 4.8 5.5 6.1 5.7 5.2 | 0.36 0.32 0.27 0.28 0.27 0.31 | Health1644 Armor281 Haste85 Power157 | Preservation > Valor > Hope > Equilibrium > Ambition > Potency
+  pick 4         47 |   46   57 |   49   65 | 4.4 4.7 5.2 6.0 6.7 5.9 | 0.32 0.32 0.29 0.28 0.26 0.31 | Health2323 Armor331 Haste85 Power153 | Adamance > Strife > Equilibrium > Hope > Subjugation > Potency
+  pick 6         47 |   48   51 |   46   56 | 4.6 4.9 6.3 5.6 4.9 5.2 | 0.36 0.31 0.26 0.28 0.32 0.30 | Health1969 Armor301 Haste85 Power139 | Preservation > Equilibrium > Faith > Passion > Potency > Subjugation
+  shown-Conqu    47 |   56   45 |   57   49 | 4.6 4.5 5.2 5.3 5.1 4.6 | 0.36 0.35 0.31 0.32 0.31 0.35 | Health2330 Armor301 Haste55 Power256 | Preservation > Strife > Equilibrium > Subjugation > Passion > Divinity
+  shown-Conqu    47 |   56   45 |   57   49 | 4.6 4.5 5.2 5.3 5.1 4.6 | 0.36 0.35 0.31 0.32 0.31 0.36 | Health2300 Armor299 Haste85 Power210 | Preservation > Strife > Equilibrium > Subjugation > Passion > Potency
+  pick 7         47 |   47   56 |   46   61 | 4.6 4.8 5.3 6.1 6.5 5.5 | 0.36 0.32 0.29 0.28 0.25 0.30 | Health1644 Armor311 Haste85 Power135 | Preservation > Valor > Equilibrium > Hope > Subjugation > Potency
+  shown-Conqu    47 |   56   45 |   55   49 | 4.6 4.5 5.2 5.3 5.1 4.6 | 0.36 0.35 0.31 0.32 0.31 0.34 | Health2300 Armor299 Haste55 Power312 | Preservation > Strife > Equilibrium > Subjugation > Passion > Wisdom
+  pick 8         47 |   47   55 |   47   58 | 4.6 5.1 5.3 5.7 6.3 5.3 | 0.36 0.32 0.28 0.28 0.25 0.30 | Health2169 Armor309 Haste85 Power138 | Preservation > Rampancy > Equilibrium > Hope > Subjugation > Potency
+  shown him      46 |   60   42 |   54   50 | 4.6 4.5 5.2 4.7 4.9 4.7 | 0.36 0.35 0.31 0.39 0.34 0.34 | Health2295 Armor299 Haste80 Power230 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Passion
+  pick 9         46 |   47   49 |   45   55 | 4.6 4.6 5.0 5.5 5.9 5.0 | 0.36 0.31 0.29 0.28 0.25 0.29 | Health2144 Armor311 Haste85 Power135 | Preservation > Inevitability > Equilibrium > Hope > Subjugation > Potency
+  pick 10        46 |   46   47 |   46   56 | 4.6 4.4 4.9 5.3 5.8 5.1 | 0.36 0.32 0.27 0.27 0.25 0.30 | Health1844 Armor311 Haste85 Power130 | Preservation > Oppression > Hope > Subjugation > Equilibrium > Potency
+  shown-Passi    45 |   63   42 |   62   48 | 4.6 4.5 5.2 4.7 4.9 4.6 | 0.36 0.35 0.31 0.39 0.34 0.39 | Health2295 Armor249 Haste80 Power300 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Wisdom
+  shown-Passi    45 |   62   42 |   62   48 | 4.6 4.5 5.2 4.7 4.9 4.6 | 0.36 0.35 0.31 0.39 0.34 0.39 | Health2295 Armor249 Haste110 Power200 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Potency
+  shown-Passi    44 |   63   41 |   63   46 | 4.6 4.5 5.2 4.7 4.9 4.4 | 0.36 0.35 0.31 0.39 0.34 0.39 | Health2300 Armor249 Haste80 Power245 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Divinity
+  shown-Subju    38 |   65   37 |   67   39 | 4.6 4.5 5.2 4.7 4.3 4.0 | 0.36 0.35 0.31 0.39 0.37 0.42 | Health2295 Armor244 Haste55 Power341 | Preservation > Strife > Equilibrium > Conquest > Passion > Wisdom
+  shown-Subju    38 |   65   36 |   67   39 | 4.6 4.5 5.2 4.7 4.3 4.0 | 0.36 0.35 0.31 0.39 0.37 0.42 | Health2295 Armor244 Haste85 Power234 | Preservation > Strife > Equilibrium > Conquest > Passion > Potency
+  shown-Subju    36 |   65   36 |   68   36 | 4.6 4.5 5.2 4.7 4.3 3.8 | 0.36 0.35 0.31 0.39 0.37 0.42 | Health2300 Armor244 Haste55 Power280 | Preservation > Strife > Equilibrium > Conquest > Passion > Divinity
+  shown-Equil    35 |   67   32 |   66   38 | 4.6 4.5 4.1 4.4 4.3 3.9 | 0.36 0.35 0.38 0.38 0.36 0.41 | Health2330 Armor221 Haste50 Power278 | Preservation > Strife > Conquest > Subjugation > Passion > Divinity
+  shown-Equil    34 |   67   31 |   66   37 | 4.6 4.5 4.1 4.4 4.3 3.9 | 0.36 0.35 0.38 0.38 0.36 0.41 | Health2300 Armor219 Haste80 Power232 | Preservation > Strife > Conquest > Subjugation > Passion > Potency
+  shown-Equil    34 |   67   31 |   66   37 | 4.6 4.5 4.1 4.4 4.3 3.9 | 0.36 0.35 0.38 0.38 0.36 0.41 | Health2300 Armor219 Haste50 Power339 | Preservation > Strife > Conquest > Subjugation > Passion > Wisdom
+  shown-Strif    32 |   58   31 |   57   34 | 4.6 4.9 4.1 4.4 4.1 3.7 | 0.36 0.31 0.37 0.33 0.32 0.36 | Health1644 Armor301 Haste80 Power263 | Preservation > Equilibrium > Conquest > Subjugation > Passion > Wisdom
+  shown-Strif    32 |   58   31 |   57   34 | 4.6 4.9 4.1 4.4 4.1 3.7 | 0.36 0.31 0.37 0.33 0.32 0.36 | Health1644 Armor301 Haste110 Power169 | Preservation > Equilibrium > Conquest > Subjugation > Passion > Potency
+  shown-Strif    30 |   59   30 |   58   30 | 4.6 4.9 4.1 4.4 4.1 3.5 | 0.36 0.31 0.37 0.33 0.32 0.36 | Health1644 Armor301 Haste80 Power214 | Preservation > Equilibrium > Conquest > Subjugation > Passion > Divinity
+  TANK            0 |    0  100 |    0  100 | 6.8 7.1 7.8 8.8 9.7 9.9 | 0.23 0.19 0.17 0.17 0.15 0.14 | Health3295 Armor272 Haste90 Power32 | Defiance > Faith > Hope > Equilibrium > Rebirth > Subjugation
+  BURST           0 |  100    0 |  100    0 | 4.1 4.0 3.3 2.8 2.6 2.3 | 0.41 0.45 0.52 0.63 0.70 0.73 | Health1920 Armor77 Haste25 Power368 | Destruction > Judgement > Divinity > Conquest > Wisdom > Assimilation
+## salous enemy Armor x1.0 settled True: score | whole match burst% tough% | six items burst% tough% | seconds, burst per buy
+  pick 1         56 |   55   56 |   56   61 | 4.7 4.9 5.9 6.7 7.6 6.8 | 0.34 0.32 0.27 0.26 0.24 0.28 | Health2300 Armor309 Haste85 Power176 | Preservation > Strife > Hope > Subjugation > Equilibrium > Potency
+  pick 2         53 |   54   57 |   51   64 | 4.7 4.9 5.9 6.7 7.6 7.0 | 0.34 0.32 0.27 0.26 0.24 0.26 | Health2295 Armor309 Haste80 Power196 | Preservation > Strife > Hope > Equilibrium > Subjugation > Conquest
+  pick 3         52 |   50   53 |   53   53 | 4.7 5.1 6.2 7.4 6.6 6.0 | 0.34 0.29 0.24 0.24 0.22 0.27 | Health1644 Armor281 Haste85 Power157 | Preservation > Valor > Hope > Equilibrium > Ambition > Potency
+  pick 5         51 |   50   55 |   55   52 | 4.7 5.0 6.9 7.3 6.4 5.9 | 0.34 0.29 0.23 0.22 0.25 0.27 | Health1969 Armor311 Haste85 Power140 | Preservation > Equilibrium > Faith > Subjugation > Potency > Adamance
+  pick 4         50 |   48   57 |   52   63 | 4.5 5.1 5.5 6.9 7.8 6.9 | 0.30 0.29 0.26 0.24 0.22 0.26 | Health2323 Armor331 Haste85 Power153 | Adamance > Strife > Equilibrium > Hope > Subjugation > Potency
+  pick 6         50 |   51   50 |   50   53 | 4.7 5.0 6.9 6.3 5.3 6.0 | 0.34 0.29 0.23 0.24 0.28 0.25 | Health1969 Armor301 Haste85 Power139 | Preservation > Equilibrium > Faith > Passion > Potency > Subjugation
+  pick 8         50 |   49   55 |   50   58 | 4.7 5.3 5.5 6.7 7.3 6.4 | 0.34 0.30 0.25 0.24 0.21 0.25 | Health2169 Armor309 Haste85 Power138 | Preservation > Rampancy > Equilibrium > Hope > Subjugation > Potency
+  pick 7         50 |   49   57 |   50   59 | 4.7 5.1 6.0 7.4 7.4 6.6 | 0.34 0.29 0.26 0.24 0.21 0.25 | Health1644 Armor311 Haste85 Power135 | Preservation > Valor > Equilibrium > Hope > Subjugation > Potency
+  pick 10        49 |   48   50 |   50   53 | 4.7 4.7 5.7 6.4 6.9 6.0 | 0.34 0.29 0.24 0.23 0.21 0.25 | Health1844 Armor311 Haste85 Power130 | Preservation > Oppression > Hope > Subjugation > Equilibrium > Potency
+  pick 9         48 |   48   51 |   48   54 | 4.7 4.9 5.5 6.7 7.0 6.1 | 0.34 0.29 0.26 0.24 0.21 0.25 | Health2144 Armor311 Haste85 Power135 | Preservation > Inevitability > Equilibrium > Hope > Subjugation > Potency
+  shown-Conqu    44 |   59   44 |   61   44 | 4.7 4.9 5.3 6.1 5.8 5.2 | 0.34 0.32 0.28 0.28 0.26 0.30 | Health2300 Armor299 Haste85 Power210 | Preservation > Strife > Equilibrium > Subjugation > Passion > Potency
+  shown-Conqu    43 |   57   43 |   57   43 | 4.7 4.9 5.3 6.1 5.8 5.1 | 0.34 0.32 0.28 0.28 0.26 0.28 | Health2300 Armor299 Haste55 Power312 | Preservation > Strife > Equilibrium > Subjugation > Passion > Wisdom
+  shown-Conqu    43 |   58   43 |   59   43 | 4.7 4.9 5.3 6.1 5.8 5.1 | 0.34 0.32 0.28 0.28 0.26 0.29 | Health2330 Armor301 Haste55 Power256 | Preservation > Strife > Equilibrium > Subjugation > Passion > Divinity
+  shown him      43 |   62   40 |   56   46 | 4.7 4.9 5.3 5.0 5.4 5.3 | 0.34 0.32 0.28 0.34 0.29 0.28 | Health2295 Armor299 Haste80 Power230 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Passion
+  shown-Passi    40 |   65   38 |   66   41 | 4.7 4.9 5.3 5.0 5.4 5.0 | 0.34 0.32 0.28 0.34 0.29 0.33 | Health2295 Armor249 Haste110 Power200 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Potency
+  shown-Passi    40 |   64   38 |   65   41 | 4.7 4.9 5.3 5.0 5.4 4.9 | 0.34 0.32 0.28 0.34 0.29 0.32 | Health2295 Armor249 Haste80 Power300 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Wisdom
+  shown-Passi    39 |   65   38 |   66   40 | 4.7 4.9 5.3 5.0 5.4 4.8 | 0.34 0.32 0.28 0.34 0.29 0.32 | Health2300 Armor249 Haste80 Power245 | Preservation > Strife > Equilibrium > Conquest > Subjugation > Divinity
+  shown-Subju    34 |   67   34 |   70   35 | 4.7 4.9 5.3 5.0 4.7 4.5 | 0.34 0.32 0.28 0.34 0.32 0.35 | Health2295 Armor244 Haste55 Power341 | Preservation > Strife > Equilibrium > Conquest > Passion > Wisdom
+  shown-Subju    34 |   68   34 |   71   35 | 4.7 4.9 5.3 5.0 4.7 4.5 | 0.34 0.32 0.28 0.34 0.32 0.35 | Health2295 Armor244 Haste85 Power234 | Preservation > Strife > Equilibrium > Conquest > Passion > Potency
+  shown-Subju    33 |   67   34 |   70   33 | 4.7 4.9 5.3 5.0 4.7 4.4 | 0.34 0.32 0.28 0.34 0.32 0.35 | Health2300 Armor244 Haste55 Power280 | Preservation > Strife > Equilibrium > Conquest > Passion > Divinity
+  shown-Equil    32 |   69   31 |   69   33 | 4.7 4.9 4.2 5.0 4.8 4.4 | 0.34 0.32 0.34 0.33 0.31 0.34 | Health2300 Armor219 Haste50 Power339 | Preservation > Strife > Conquest > Subjugation > Passion > Wisdom
+  shown-Equil    32 |   69   31 |   70   33 | 4.7 4.9 4.2 5.0 4.8 4.4 | 0.34 0.32 0.34 0.33 0.31 0.35 | Health2300 Armor219 Haste80 Power232 | Preservation > Strife > Conquest > Subjugation > Passion > Potency
+  shown-Equil    32 |   68   31 |   69   33 | 4.7 4.9 4.2 5.0 4.8 4.4 | 0.34 0.32 0.34 0.33 0.31 0.34 | Health2330 Armor221 Haste50 Power278 | Preservation > Strife > Conquest > Subjugation > Passion > Divinity
+  shown-Strif    30 |   60   30 |   59   31 | 4.7 5.0 4.5 4.8 4.6 4.2 | 0.34 0.29 0.33 0.28 0.27 0.29 | Health1644 Armor301 Haste80 Power263 | Preservation > Equilibrium > Conquest > Subjugation > Passion > Wisdom
+  shown-Strif    30 |   61   30 |   61   30 | 4.7 5.0 4.5 4.8 4.6 4.2 | 0.34 0.29 0.33 0.28 0.27 0.30 | Health1644 Armor301 Haste110 Power169 | Preservation > Equilibrium > Conquest > Subjugation > Passion > Potency
+  shown-Strif    30 |   60   30 |   60   29 | 4.7 5.0 4.5 4.8 4.6 4.1 | 0.34 0.29 0.33 0.28 0.27 0.30 | Health1644 Armor301 Haste80 Power214 | Preservation > Equilibrium > Conquest > Subjugation > Passion > Divinity
+  TANK            0 |    0  100 |    0  100 | 6.8 7.4 8.9 10.9 11.6 12.3 | 0.22 0.17 0.15 0.15 0.13 0.11 | Health3295 Armor272 Haste90 Power32 | Defiance > Faith > Hope > Equilibrium > Rebirth > Subjugation
+  BURST           0 |  100    0 |  100    0 | 4.1 4.1 3.6 3.3 2.8 2.6 | 0.38 0.42 0.44 0.52 0.57 0.56 | Health1920 Armor77 Haste25 Power368 | Destruction > Judgement > Divinity > Conquest > Wisdom > Assimilation
+salous: 563 s

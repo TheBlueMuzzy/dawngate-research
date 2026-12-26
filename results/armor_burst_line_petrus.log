@@ -1,0 +1,92 @@
+petrus round 1: 269, 23 s
+petrus round 2: 409, 27 s
+petrus round 3: 546, 33 s
+petrus round 4: 635, 37 s
+petrus round 5: 770, 41 s
+petrus round 6: 906, 47 s
+petrus round 7: 976, 49 s
+## petrus enemy Armor x0.0 settled True: score | whole match burst% tough% | six items burst% tough% | seconds, burst per buy
+  shown-Equil    55 |   54   55 |   55   57 | 2.5 2.5 3.0 3.1 3.1 2.8 | 0.40 0.46 0.44 0.41 0.40 0.46 | Health2320 Armor232 Haste60 Power183 | Preservation > Judgement > Hope > Rebirth > Subjugation > Divinity
+  shown-Equil    53 |   54   55 |   53   58 | 2.5 2.5 3.0 3.1 3.1 2.8 | 0.40 0.46 0.44 0.41 0.40 0.45 | Health2320 Armor232 Haste90 Power138 | Preservation > Judgement > Hope > Rebirth > Subjugation > Potency
+  pick 2         53 |   55   53 |   59   52 | 2.5 3.1 3.3 2.4 3.3 2.5 | 0.40 0.42 0.40 0.45 0.42 0.48 | Health2308 Armor309 Haste85 Power212 | Preservation > Strife > Equilibrium > Adamance > Subjugation > Potency
+  pick 3         52 |   52   50 |   55   54 | 2.7 2.7 2.6 2.6 2.8 2.6 | 0.38 0.44 0.43 0.42 0.40 0.46 | Health1894 Armor331 Haste85 Power122 | Adamance > Judgement > Equilibrium > Hope > Subjugation > Potency
+  shown-Rebir    51 |   57   48 |   58   54 | 2.5 2.5 2.5 2.6 2.8 2.5 | 0.40 0.46 0.44 0.44 0.41 0.47 | Health1894 Armor311 Haste85 Power145 | Preservation > Judgement > Equilibrium > Hope > Subjugation > Potency
+  shown-Subju    51 |   56   48 |   57   54 | 2.5 2.5 2.5 2.6 2.8 2.5 | 0.40 0.46 0.44 0.44 0.40 0.46 | Health2320 Armor257 Haste65 Power185 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Divinity
+  shown-Rebir    51 |   57   48 |   60   54 | 2.5 2.5 2.5 2.6 2.8 2.5 | 0.40 0.46 0.44 0.44 0.41 0.48 | Health1894 Armor311 Haste55 Power190 | Preservation > Judgement > Equilibrium > Hope > Subjugation > Divinity
+  shown-Subju    50 |   56   47 |   56   53 | 2.5 2.5 2.5 2.6 2.8 2.5 | 0.40 0.46 0.44 0.44 0.40 0.46 | Health2294 Armor256 Haste95 Power140 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Potency
+  pick 6         50 |   53   48 |   52   53 | 2.5 3.1 2.8 2.8 2.1 2.5 | 0.40 0.42 0.40 0.40 0.46 0.44 | Health2304 Armor309 Haste85 Power202 | Preservation > Strife > Ambition > Equilibrium > Potency > Empathy
+  pick 9         50 |   52   49 |   51   55 | 2.5 3.1 2.8 2.8 2.1 2.6 | 0.40 0.42 0.40 0.40 0.46 0.44 | Health2304 Armor279 Haste85 Power199 | Preservation > Strife > Ambition > Equilibrium > Potency > Hope
+  shown-Rebir    50 |   55   48 |   51   54 | 2.5 2.5 2.5 2.6 2.8 2.5 | 0.40 0.46 0.44 0.44 0.41 0.44 | Health1894 Armor311 Haste55 Power235 | Preservation > Judgement > Equilibrium > Hope > Subjugation > Wisdom
+  pick 10        49 |   52   48 |   51   53 | 2.5 3.1 2.8 2.8 2.1 2.5 | 0.40 0.42 0.40 0.40 0.46 0.44 | Health2304 Armor274 Haste110 Power198 | Preservation > Strife > Ambition > Equilibrium > Potency > Subjugation
+  shown-Equil    49 |   52   55 |   46   58 | 2.5 2.5 3.0 3.1 3.1 2.8 | 0.40 0.46 0.44 0.41 0.40 0.41 | Health2320 Armor232 Haste60 Power225 | Preservation > Judgement > Hope > Rebirth > Subjugation > Wisdom
+  pick 5         49 |   50   50 |   57   48 | 2.5 2.8 3.3 2.5 2.5 2.3 | 0.40 0.39 0.37 0.44 0.42 0.46 | Health1670 Armor312 Haste85 Power161 | Preservation > Equilibrium > Hope > Divinity > Subjugation > Potency
+  pick 7         49 |   51   45 |   52   53 | 2.5 2.4 2.4 2.5 2.7 2.5 | 0.40 0.44 0.43 0.41 0.39 0.44 | Health1854 Armor311 Haste85 Power150 | Preservation > Hostility > Equilibrium > Hope > Subjugation > Potency
+  pick 8         49 |   53   46 |   54   51 | 2.5 2.3 3.0 2.3 2.6 2.4 | 0.40 0.44 0.42 0.43 0.40 0.45 | Health1644 Armor371 Haste85 Power146 | Preservation > Adamance > Hope > Equilibrium > Subjugation > Potency
+  pick 4         48 |   58   46 |   59   51 | 2.5 2.5 2.5 2.5 2.6 2.4 | 0.40 0.46 0.44 0.44 0.42 0.48 | Health1894 Armor341 Haste85 Power148 | Preservation > Judgement > Equilibrium > Empathy > Subjugation > Potency
+  shown-Subju    48 |   54   47 |   49   53 | 2.5 2.5 2.5 2.6 2.8 2.5 | 0.40 0.46 0.44 0.44 0.40 0.43 | Health2294 Armor256 Haste65 Power228 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Wisdom
+  shown-Hope     47 |   55   45 |   56   50 | 2.5 2.5 2.5 2.3 2.6 2.4 | 0.40 0.46 0.44 0.42 0.40 0.46 | Health2320 Armor252 Haste90 Power185 | Preservation > Judgement > Equilibrium > Rebirth > Subjugation > Divinity
+  shown-Hope     47 |   55   44 |   55   50 | 2.5 2.5 2.5 2.3 2.6 2.4 | 0.40 0.46 0.44 0.42 0.40 0.46 | Health2294 Armor251 Haste120 Power139 | Preservation > Judgement > Equilibrium > Rebirth > Subjugation > Potency
+  shown-Hope     46 |   53   44 |   48   50 | 2.5 2.5 2.5 2.3 2.6 2.4 | 0.40 0.46 0.44 0.42 0.40 0.43 | Health2294 Armor251 Haste90 Power227 | Preservation > Judgement > Equilibrium > Rebirth > Subjugation > Wisdom
+  shown him      45 |   52   54 |   39   73 | 2.5 2.5 2.5 2.6 2.8 3.6 | 0.40 0.46 0.44 0.44 0.40 0.39 | Health2294 Armor311 Haste90 Power135 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Subjugation
+  shown-Judge    38 |   36   63 |   39   64 | 2.5 2.8 3.3 3.7 3.5 3.1 | 0.40 0.39 0.37 0.35 0.34 0.39 | Health2070 Armor312 Haste90 Power151 | Preservation > Equilibrium > Hope > Rebirth > Subjugation > Divinity
+  shown-Judge    37 |   36   63 |   38   65 | 2.5 2.8 3.3 3.7 3.5 3.1 | 0.40 0.39 0.37 0.35 0.34 0.38 | Health2070 Armor312 Haste120 Power106 | Preservation > Equilibrium > Hope > Rebirth > Subjugation > Potency
+  shown-Judge    32 |   34   63 |   30   65 | 2.5 2.8 3.3 3.7 3.5 3.1 | 0.40 0.39 0.37 0.35 0.34 0.35 | Health2070 Armor312 Haste90 Power187 | Preservation > Equilibrium > Hope > Rebirth > Subjugation > Wisdom
+  TANK            0 |    0  100 |    0  100 | 4.0 4.8 5.4 4.1 4.4 5.8 | 0.30 0.30 0.29 0.28 0.27 0.26 | Health3219 Armor304 Haste95 Power35 | Defiance > Equilibrium > Hope > Creation > Order > Rebirth
+  BURST           0 |  100    0 |  100    0 | 2.3 2.2 1.8 1.1 1.0 1.0 | 0.48 0.53 0.54 0.67 0.74 0.72 | Health1894 Armor76 Haste55 Power247 | Destruction > Judgement > Rage > Divinity > Potency > Conquest
+## petrus enemy Armor x0.4 settled True: score | whole match burst% tough% | six items burst% tough% | seconds, burst per buy
+  shown-Rebir    54 |   54   54 |   55   54 | 3.6 2.8 3.6 3.7 4.7 4.8 | 0.39 0.44 0.41 0.39 0.36 0.41 | Health1894 Armor311 Haste85 Power145 | Preservation > Judgement > Equilibrium > Hope > Subjugation > Potency
+  shown-Rebir    53 |   54   53 |   55   53 | 3.6 2.8 3.6 3.7 4.7 4.7 | 0.39 0.44 0.41 0.39 0.36 0.41 | Health1894 Armor311 Haste55 Power190 | Preservation > Judgement > Equilibrium > Hope > Subjugation > Divinity
+  shown-Subju    53 |   53   56 |   53   58 | 3.6 2.8 3.6 3.7 5.4 5.1 | 0.39 0.44 0.41 0.39 0.35 0.40 | Health2294 Armor256 Haste95 Power140 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Potency
+  shown-Subju    52 |   52   56 |   52   56 | 3.6 2.8 3.6 3.7 5.4 5.0 | 0.39 0.44 0.41 0.39 0.35 0.39 | Health2320 Armor257 Haste65 Power185 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Divinity
+  pick 2         51 |   52   52 |   57   50 | 3.6 3.0 4.2 3.3 4.1 4.5 | 0.39 0.39 0.37 0.40 0.37 0.41 | Health2308 Armor309 Haste85 Power212 | Preservation > Strife > Equilibrium > Adamance > Subjugation > Potency
+  pick 3         51 |   49   53 |   52   55 | 3.3 3.0 3.6 3.7 4.8 4.8 | 0.36 0.41 0.39 0.37 0.35 0.39 | Health1894 Armor331 Haste85 Power122 | Adamance > Judgement > Equilibrium > Hope > Subjugation > Potency
+  shown-Equil    50 |   51   58 |   50   57 | 3.6 2.8 4.0 3.8 5.6 5.0 | 0.39 0.44 0.40 0.36 0.34 0.38 | Health2320 Armor232 Haste90 Power138 | Preservation > Judgement > Hope > Rebirth > Subjugation > Potency
+  shown-Equil    50 |   51   58 |   50   56 | 3.6 2.8 4.0 3.8 5.6 5.0 | 0.39 0.44 0.40 0.36 0.34 0.39 | Health2320 Armor232 Haste60 Power183 | Preservation > Judgement > Hope > Rebirth > Subjugation > Divinity
+  shown-Hope     50 |   52   50 |   52   50 | 3.6 2.8 3.6 3.4 4.6 4.4 | 0.39 0.44 0.41 0.37 0.35 0.39 | Health2294 Armor251 Haste120 Power139 | Preservation > Judgement > Equilibrium > Rebirth > Subjugation > Potency
+  shown-Rebir    50 |   52   53 |   47   53 | 3.6 2.8 3.6 3.7 4.7 4.6 | 0.39 0.44 0.41 0.39 0.36 0.37 | Health1894 Armor311 Haste55 Power235 | Preservation > Judgement > Equilibrium > Hope > Subjugation > Wisdom
+  pick 4         49 |   55   50 |   56   49 | 3.6 2.8 3.6 3.4 4.3 4.4 | 0.39 0.44 0.41 0.40 0.36 0.41 | Health1894 Armor341 Haste85 Power148 | Preservation > Judgement > Equilibrium > Empathy > Subjugation > Potency
+  pick 8         49 |   51   48 |   51   50 | 3.6 2.6 3.7 3.3 4.3 4.5 | 0.39 0.41 0.39 0.38 0.35 0.39 | Health1644 Armor371 Haste85 Power146 | Preservation > Adamance > Hope > Equilibrium > Subjugation > Potency
+  pick 7         49 |   49   50 |   50   53 | 3.6 2.6 3.4 3.5 4.5 4.7 | 0.39 0.41 0.39 0.37 0.34 0.38 | Health1854 Armor311 Haste85 Power150 | Preservation > Hostility > Equilibrium > Hope > Subjugation > Potency
+  pick 9         49 |   50   48 |   49   59 | 3.6 3.0 3.5 3.4 2.8 5.2 | 0.39 0.39 0.37 0.36 0.41 0.38 | Health2304 Armor279 Haste85 Power199 | Preservation > Strife > Ambition > Equilibrium > Potency > Hope
+  shown-Hope     48 |   52   50 |   52   47 | 3.6 2.8 3.6 3.4 4.6 4.2 | 0.39 0.44 0.41 0.37 0.35 0.39 | Health2320 Armor252 Haste90 Power185 | Preservation > Judgement > Equilibrium > Rebirth > Subjugation > Divinity
+  pick 6         48 |   51   46 |   50   53 | 3.6 3.0 3.5 3.4 2.8 4.7 | 0.39 0.39 0.37 0.36 0.41 0.38 | Health2304 Armor309 Haste85 Power202 | Preservation > Strife > Ambition > Equilibrium > Potency > Empathy
+  shown-Subju    48 |   51   57 |   44   58 | 3.6 2.8 3.6 3.7 5.4 5.2 | 0.39 0.44 0.41 0.39 0.35 0.36 | Health2294 Armor256 Haste65 Power228 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Wisdom
+  pick 10        47 |   50   46 |   49   52 | 3.6 3.0 3.5 3.4 2.8 4.6 | 0.39 0.39 0.37 0.36 0.41 0.38 | Health2304 Armor274 Haste110 Power198 | Preservation > Strife > Ambition > Equilibrium > Potency > Subjugation
+  shown-Hope     47 |   50   50 |   44   50 | 3.6 2.8 3.6 3.4 4.6 4.4 | 0.39 0.44 0.41 0.37 0.35 0.36 | Health2294 Armor251 Haste90 Power227 | Preservation > Judgement > Equilibrium > Rebirth > Subjugation > Wisdom
+  pick 5         47 |   48   50 |   54   46 | 3.6 3.0 4.3 3.1 4.0 4.2 | 0.39 0.37 0.34 0.39 0.37 0.40 | Health1670 Armor312 Haste85 Power161 | Preservation > Equilibrium > Hope > Divinity > Subjugation > Potency
+  shown-Equil    45 |   49   58 |   42   57 | 3.6 2.8 4.0 3.8 5.6 5.0 | 0.39 0.44 0.40 0.36 0.34 0.35 | Health2320 Armor232 Haste60 Power225 | Preservation > Judgement > Hope > Rebirth > Subjugation > Wisdom
+  shown him      42 |   49   61 |   35   73 | 3.6 2.8 3.6 3.7 5.4 6.8 | 0.39 0.44 0.41 0.39 0.35 0.33 | Health2294 Armor311 Haste90 Power135 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Subjugation
+  shown-Judge    35 |   35   67 |   36   66 | 3.6 3.0 4.3 5.0 6.2 6.0 | 0.39 0.37 0.34 0.31 0.29 0.33 | Health2070 Armor312 Haste120 Power106 | Preservation > Equilibrium > Hope > Rebirth > Subjugation > Potency
+  shown-Judge    35 |   34   67 |   36   65 | 3.6 3.0 4.3 5.0 6.2 5.8 | 0.39 0.37 0.34 0.31 0.29 0.33 | Health2070 Armor312 Haste90 Power151 | Preservation > Equilibrium > Hope > Rebirth > Subjugation > Divinity
+  shown-Judge    30 |   33   67 |   27   66 | 3.6 3.0 4.3 5.0 6.2 6.0 | 0.39 0.37 0.34 0.31 0.29 0.30 | Health2070 Armor312 Haste90 Power187 | Preservation > Equilibrium > Hope > Rebirth > Subjugation > Wisdom
+  TANK            0 |    0  100 |    0  100 | 4.7 5.0 6.9 6.1 6.5 11.2 | 0.29 0.28 0.26 0.25 0.24 0.22 | Health3219 Armor304 Haste95 Power35 | Defiance > Equilibrium > Hope > Creation > Order > Rebirth
+  BURST           0 |  100    0 |  100    0 | 2.6 2.3 2.3 1.7 1.7 1.8 | 0.46 0.52 0.53 0.64 0.69 0.66 | Health1894 Armor76 Haste55 Power247 | Destruction > Judgement > Rage > Divinity > Potency > Conquest
+## petrus enemy Armor x1.0 settled True: score | whole match burst% tough% | six items burst% tough% | seconds, burst per buy
+  shown-Rebir    52 |   52   51 |   53   54 | 3.6 3.4 3.7 4.3 5.2 5.0 | 0.37 0.40 0.36 0.33 0.30 0.34 | Health1894 Armor311 Haste85 Power145 | Preservation > Judgement > Equilibrium > Hope > Subjugation > Potency
+  shown-Subju    50 |   51   54 |   50   59 | 3.6 3.4 3.7 4.3 6.1 5.4 | 0.37 0.40 0.36 0.33 0.29 0.33 | Health2294 Armor256 Haste95 Power140 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Potency
+  shown-Rebir    50 |   51   50 |   51   52 | 3.6 3.4 3.7 4.3 5.2 4.8 | 0.37 0.40 0.36 0.33 0.30 0.33 | Health1894 Armor311 Haste55 Power190 | Preservation > Judgement > Equilibrium > Hope > Subjugation > Divinity
+  pick 2         50 |   51   49 |   55   50 | 3.6 3.5 4.3 3.9 4.6 4.6 | 0.37 0.36 0.33 0.35 0.31 0.35 | Health2308 Armor309 Haste85 Power212 | Preservation > Strife > Equilibrium > Adamance > Subjugation > Potency
+  shown-Hope     49 |   50   49 |   50   50 | 3.6 3.4 3.7 4.3 5.0 4.6 | 0.37 0.40 0.36 0.32 0.29 0.33 | Health2294 Armor251 Haste120 Power139 | Preservation > Judgement > Equilibrium > Rebirth > Subjugation > Potency
+  shown-Subju    48 |   50   55 |   47   58 | 3.6 3.4 3.7 4.3 6.1 5.4 | 0.37 0.40 0.36 0.33 0.29 0.32 | Health2320 Armor257 Haste65 Power185 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Divinity
+  pick 4         48 |   53   47 |   53   49 | 3.6 3.4 3.7 4.1 4.5 4.6 | 0.37 0.40 0.36 0.34 0.30 0.34 | Health1894 Armor341 Haste85 Power148 | Preservation > Judgement > Equilibrium > Empathy > Subjugation > Potency
+  shown-Equil    48 |   49   57 |   48   60 | 3.6 3.4 4.2 4.5 6.3 5.5 | 0.37 0.40 0.36 0.31 0.29 0.32 | Health2320 Armor232 Haste90 Power138 | Preservation > Judgement > Hope > Rebirth > Subjugation > Potency
+  pick 3         48 |   47   52 |   50   55 | 3.6 3.5 3.8 4.3 5.3 5.1 | 0.35 0.38 0.35 0.32 0.29 0.33 | Health1894 Armor331 Haste85 Power122 | Adamance > Judgement > Equilibrium > Hope > Subjugation > Potency
+  pick 8         48 |   49   47 |   49   50 | 3.6 3.3 3.8 4.0 4.7 4.6 | 0.37 0.38 0.34 0.33 0.29 0.33 | Health1644 Armor371 Haste85 Power146 | Preservation > Adamance > Hope > Equilibrium > Subjugation > Potency
+  shown-Hope     48 |   49   49 |   47   50 | 3.6 3.4 3.7 4.3 5.0 4.6 | 0.37 0.40 0.36 0.32 0.29 0.32 | Health2320 Armor252 Haste90 Power185 | Preservation > Judgement > Equilibrium > Rebirth > Subjugation > Divinity
+  pick 9         48 |   49   48 |   48   58 | 3.6 3.5 3.6 4.0 3.9 5.3 | 0.37 0.36 0.33 0.32 0.35 0.32 | Health2304 Armor279 Haste85 Power199 | Preservation > Strife > Ambition > Equilibrium > Potency > Hope
+  pick 7         47 |   47   48 |   47   53 | 3.6 3.4 3.5 4.2 5.0 4.9 | 0.37 0.38 0.35 0.32 0.28 0.32 | Health1854 Armor311 Haste85 Power150 | Preservation > Hostility > Equilibrium > Hope > Subjugation > Potency
+  pick 6         47 |   49   46 |   49   51 | 3.6 3.5 3.6 4.0 3.9 4.8 | 0.37 0.36 0.33 0.32 0.35 0.32 | Health2304 Armor309 Haste85 Power202 | Preservation > Strife > Ambition > Equilibrium > Potency > Empathy
+  shown-Equil    47 |   48   57 |   45   59 | 3.6 3.4 4.2 4.5 6.3 5.5 | 0.37 0.40 0.36 0.31 0.29 0.31 | Health2320 Armor232 Haste60 Power183 | Preservation > Judgement > Hope > Rebirth > Subjugation > Divinity
+  pick 5         47 |   46   48 |   51   48 | 3.6 3.8 4.3 3.8 4.4 4.4 | 0.37 0.34 0.30 0.34 0.31 0.33 | Health1670 Armor312 Haste85 Power161 | Preservation > Equilibrium > Hope > Divinity > Subjugation > Potency
+  pick 10        47 |   49   46 |   48   51 | 3.6 3.5 3.6 4.0 3.9 4.7 | 0.37 0.36 0.33 0.32 0.35 0.32 | Health2304 Armor274 Haste110 Power198 | Preservation > Strife > Ambition > Equilibrium > Potency > Subjugation
+  shown-Rebir    46 |   50   51 |   43   53 | 3.6 3.4 3.7 4.3 5.2 4.9 | 0.37 0.40 0.36 0.33 0.30 0.30 | Health1894 Armor311 Haste55 Power235 | Preservation > Judgement > Equilibrium > Hope > Subjugation > Wisdom
+  shown-Subju    44 |   48   55 |   40   59 | 3.6 3.4 3.7 4.3 6.1 5.5 | 0.37 0.40 0.36 0.33 0.29 0.29 | Health2294 Armor256 Haste65 Power228 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Wisdom
+  shown-Hope     44 |   48   49 |   40   50 | 3.6 3.4 3.7 4.3 5.0 4.6 | 0.37 0.40 0.36 0.32 0.29 0.29 | Health2294 Armor251 Haste90 Power227 | Preservation > Judgement > Equilibrium > Rebirth > Subjugation > Wisdom
+  shown-Equil    42 |   46   57 |   38   60 | 3.6 3.4 4.2 4.5 6.3 5.5 | 0.37 0.40 0.36 0.31 0.29 0.29 | Health2320 Armor232 Haste60 Power225 | Preservation > Judgement > Hope > Rebirth > Subjugation > Wisdom
+  shown him      39 |   46   59 |   32   74 | 3.6 3.4 3.7 4.3 6.1 7.1 | 0.37 0.40 0.36 0.33 0.29 0.27 | Health2294 Armor311 Haste90 Power135 | Preservation > Judgement > Equilibrium > Hope > Rebirth > Subjugation
+  shown-Judge    34 |   34   66 |   35   67 | 3.6 3.8 4.3 6.1 6.9 6.4 | 0.37 0.34 0.30 0.27 0.24 0.28 | Health2070 Armor312 Haste120 Power106 | Preservation > Equilibrium > Hope > Rebirth > Subjugation > Potency
+  shown-Judge    33 |   33   66 |   32   67 | 3.6 3.8 4.3 6.1 6.9 6.3 | 0.37 0.34 0.30 0.27 0.24 0.27 | Health2070 Armor312 Haste90 Power151 | Preservation > Equilibrium > Hope > Rebirth > Subjugation > Divinity
+  shown-Judge    28 |   31   66 |   24   67 | 3.6 3.8 4.3 6.1 6.9 6.4 | 0.37 0.34 0.30 0.27 0.24 0.24 | Health2070 Armor312 Haste90 Power187 | Preservation > Equilibrium > Hope > Rebirth > Subjugation > Wisdom
+  TANK            0 |    0  100 |    0  100 | 4.9 6.1 7.1 7.5 8.2 11.6 | 0.28 0.25 0.23 0.22 0.20 0.18 | Health3219 Armor304 Haste95 Power35 | Defiance > Equilibrium > Hope > Creation > Order > Rebirth
+  BURST           0 |  100    0 |  100    0 | 2.8 2.9 2.4 2.1 2.0 1.8 | 0.43 0.47 0.50 0.58 0.62 0.59 | Health1894 Armor76 Haste55 Power247 | Destruction > Judgement > Rage > Divinity > Potency > Conquest
+petrus: 392 s

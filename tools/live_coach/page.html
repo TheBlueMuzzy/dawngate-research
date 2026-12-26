@@ -103,7 +103,7 @@ h2{margin:0;font-size:1.6rem}
 .style .serif{display:block;font-size:3rem}.style .line{display:block;margin-top:.6rem;font-size:1.6rem;font-weight:600;color:var(--dim);text-wrap:balance}
 .six{display:grid;grid-template-columns:repeat(6,5.6rem);gap:.8rem}.six span{text-align:center;font-size:1.1rem;font-weight:600;color:var(--dim)}.six img{width:5.6rem;height:5.6rem;border-radius:.6rem;margin-bottom:.4rem}
 .style.none{cursor:default;background:none;border-style:dashed;border-color:#3a3b42;padding-block:1.4rem}.style.none .serif,.style .later{color:#8d8c86}.style .later{font-size:1.5rem;font-weight:700}
-#styles.many{gap:.9rem}#styles.many .style{padding-block:1.1rem}#styles.many .none{padding-block:.9rem}
+#styles.many{gap:.9rem}#styles.many .style{padding-block:1.1rem}#styles.many .none{padding-block:.9rem}#styles.five{gap:.7rem}#styles.five .style{padding-block:.6rem}#styles.five .serif{font-size:2.5rem}#styles.five .line{margin-top:.3rem}
 /* nothing to show yet */
 #wait{height:calc(100vh - 60px);display:grid;place-content:center;justify-items:center;gap:1.2rem;text-align:center;padding:2rem}
 #wait h1{margin:0;font-size:4.2rem;text-wrap:balance}#wait p{margin:0;font-size:1.8rem;font-weight:600;color:var(--dim);max-width:46rem}
@@ -206,7 +206,7 @@ function screen(x){$('wait').hidden=x!=='wait';$('pick').hidden=x!=='pick';$('hu
 function wait(h,p){m=null;$('wait-h').textContent=h;$('wait-p').textContent=p;screen('wait');buttons()}
 /* he has to pick before the coach starts. One click is final */
 let asked='';
-function pick(p){m=null;if(asked!==now.id){asked=now.id;$('styles').className=p.styles.length>3?'many':'';
+function pick(p){m=null;if(asked!==now.id){asked=now.id;$('styles').className=p.styles.length>4?'many five':p.styles.length>3?'many':'';
  $('pick-who').innerHTML=`<img src="${IMG}portraits/${p.key}.png" alt=""><h1 class="serif">${p.shaper}</h1><p id="pick-say">Pick your playstyle</p>`;
  $('styles').innerHTML=p.styles.map(s=>`<button class="style ${s.full?'':'none'}" data-style="${s.id}" ${s.full?'':'disabled'}><span><span class="serif">${s.name}</span><span class="line">${s.line}</span></span>${s.full?`<span class="six">${s.full.map(x=>`<span><img src="${item(x)}" alt="">${x}</span>`).join('')}</span>`:'<span class="later">Coming soon</span>'}</button>`).join('')}
  screen('pick');buttons()}

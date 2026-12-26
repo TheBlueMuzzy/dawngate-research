@@ -60,7 +60,7 @@ test("a full bag: sell the starting item first, unless the next item is built fr
   assert.equal(s.a.look(202, 1300).swap, null);
 });
 test("Viridian gets the kill build, and only ever swaps to another damage item", () => {
-  const plan = planFor("viridian"), full = ["Destruction", "Conquest", "Judgement", "Passion", "Potency", "Dominance"];
+  const plan = planFor("viridian"), full = ["Destruction", "Conquest", "Judgement", "Dominance", "Potency", "Ambition"];
   const tanks = Array.from({ length: 5 }, (_, i) => ({ name: "Unknown " + i, kills: 1, level: 14, held: ["Order", "Adamance", "Equilibrium"] }));
   const magic = [foe("Desecrator", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")];
   assert.deepEqual(plan.full, full);
@@ -69,7 +69,7 @@ test("Viridian gets the kill build, and only ever swaps to another damage item",
     const s = start("viridian", foes);
     for (let t = 301; t < 1500; t += 5) s.a.look(t, 0);
     assert.deepEqual(s.row().slice(0, 3), full.slice(0, 3));
-    assert.ok(s.row().includes("Passion"), s.row().join()); // his own choice stays
+    assert.ok(s.row().includes("Ambition"), s.row().join()); // his Lifedrain stays
     assert.ok(s.row().every((n) => plan.pool.includes(n)), s.row().join());
   }
 });
@@ -132,12 +132,12 @@ test("Freia starts with his fast healing build, then follows the match, but neve
 test("an item he chose himself (keep) is never the one to sell", () => {
   const s = start("viridian", [foe("Desecrator", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")]);
   s.plan.full.forEach((n) => s.buy(n, 1500));
-  for (let t = 1800; t < 2400; t += 5) assert.notEqual(s.a.look(t, 9999).swap?.out, "Passion");
+  for (let t = 1800; t < 2400; t += 5) assert.ok(!["Ambition", "Dominance"].includes(s.a.look(t, 9999).swap?.out));
 });
 test("a part he buys for another item never pushes out an item he chose himself", () => {
   const s = start("viridian");
   ["Destruction", "Conquest", "Judgement", "Aggression"].forEach((n, i) => s.buy(n, 1000 + i));
-  assert.ok(s.row().includes("Passion"), s.row().join());
+  assert.ok(s.row().includes("Ambition") && s.row().includes("Dominance"), s.row().join());
 });
 // The survive swap, on made-up teams: bots never get far ahead, so a real match can't show it
 const LOTS = ["Destruction", "Conquest", "Judgement", "Dominance"], stat = (n, s) => items.get(n).stats[s] ?? 0;
@@ -177,9 +177,9 @@ test("an enemy who keeps killing him counts, also without many items; and a full
   const full = start("salous", fed("Viridian", { kills: 9, onMe: 4 }), plan); plan.full.forEach((n) => full.buy(n, 1500));
   const v = full.a.look(1800, 9999); assert.ok(stat(v.swap.in, "Armor") >= 25, JSON.stringify(v.swap)); assert.ok(!plan.core.includes(v.swap.out));
 });
-test("the playstyle screen: 16 styles with a build, 0 coming soon, and always one to click", () => {
+test("the playstyle screen: 20 styles with a build, 0 coming soon, and always one to click", () => {
   const all = ["freia", "viridian", "salous", "petrus", "basko", "desecrator"].map(stylesFor), own = all.flat().filter((s) => s.id !== "guide");
-  assert.deepEqual([own.filter((s) => s.full).length, own.filter((s) => !s.full).length], [16, 0]);
+  assert.deepEqual([own.filter((s) => s.full).length, own.filter((s) => !s.full).length], [20, 0]);
   for (const list of all) { assert.ok(list.some((s) => s.full)); assert.ok(list.every((s) => /^[a-z-]+$/.test(s.id) && s.name && s.line)); }
   assert.deepEqual(stylesFor("petrus").map((s) => planFor("petrus", s.id).full), stylesFor("petrus").map((s) => s.full));
   assert.equal(planFor("basko", "guide").style, "Guide Build");

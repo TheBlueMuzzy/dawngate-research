@@ -32,39 +32,68 @@
       "line": "Jump in and kill before they can answer.",
       "full": [
         "Judgement",
+        "Strife",
         "Destruction",
         "Conquest",
-        "Passion",
-        "Pain",
-        "Assimilation"
+        "Potency",
+        "Ambition"
       ],
       "core": [
         "Judgement",
-        "Destruction",
-        "Conquest"
+        "Strife",
+        "Destruction"
       ],
       "swaps": [
-        "Ambition",
+        "Faith",
+        "Rampancy",
         "Wisdom",
         "Rage",
-        "Potency",
-        "Rampancy"
+        "Passion"
       ],
-      "from": "tools/playstyle_search.py, results/playstyle_freia_burst.json; Claude's pick 2026-12-26: no Decay (no slow burns in burst); a tie with Ambition > Wisdom > Rampancy at the end, this one is all damage"
+      "from": "tools/playstyle_rework.py: no Pain, no Assimilation, bursts of sure damage; Muzzy OK'd 2026-12-26",
+      "keep": [
+        "Potency"
+      ]
+    },
+    {
+      "id": "speedy-cc-tank",
+      "name": "Speedy CC Tank",
+      "line": "Stun and slow them again and again, and don't die.",
+      "full": [
+        "Defiance",
+        "Faith",
+        "Equilibrium",
+        "Hope",
+        "Rebirth",
+        "Subjugation"
+      ],
+      "core": [
+        "Defiance",
+        "Faith",
+        "Equilibrium"
+      ],
+      "swaps": [
+        "Creation",
+        "Stability",
+        "Vibrance",
+        "Zeal",
+        "Empathy"
+      ],
+      "from": "tools/playstyle_rework.py: an experiment (Muzzy: \"gonna be weird\"); Haste cuts her cooldowns a third as much as the others'; Muzzy OK'd 2026-12-26"
     }
   ],
   "viridian": [
     {
       "id": "burst",
       "name": "Burst",
-      "line": "Jump in and kill before they can answer.",
+      "line": "Jump in, kill, heal from the damage, and get out.",
       "full": [
         "Destruction",
         "Conquest",
         "Judgement",
-        "Passion",
+        "Dominance",
         "Potency",
-        "Dominance"
+        "Ambition"
       ],
       "core": [
         "Destruction",
@@ -72,42 +101,17 @@
         "Judgement"
       ],
       "swaps": [
-        "Rage",
+        "Passion",
         "Pain",
         "Divinity",
-        "Wisdom",
+        "Rage",
         "Hostility"
       ],
-      "from": "tools/specialty_search.py, tools/viridian_passion.py; Muzzy 2026-12-26: no Decay (its burn takes 3 s, he wants the damage up front), Passion in, 4th so he heals up by farming sooner (tools/viridian_early_drain.py)",
+      "from": "tools/playstyle_hand_check.py: ties the old build, more Haste; Ambition = the Lifedrain he asked for; Muzzy OK'd 2026-12-26",
       "keep": [
-        "Passion"
+        "Dominance",
+        "Ambition"
       ]
-    },
-    {
-      "id": "speedy-bruiser",
-      "name": "Speedy Bruiser",
-      "line": "Fast abilities, and tough enough to stay in the fight.",
-      "full": [
-        "Conquest",
-        "Ambition",
-        "Creation",
-        "Subjugation",
-        "Betrayal",
-        "Equilibrium"
-      ],
-      "core": [
-        "Conquest",
-        "Ambition",
-        "Creation"
-      ],
-      "swaps": [
-        "Rebirth",
-        "Justice",
-        "Momentum",
-        "Passion",
-        "Vibrance"
-      ],
-      "from": "site/src/data/guide.json; swaps picked by Claude 2026-12-26 to stay inside the style, not tested in the sim"
     }
   ],
   "salous": [
@@ -142,28 +146,30 @@
       "name": "DoT Tank",
       "line": "Stay close and let the burns do the work.",
       "full": [
-        "Destruction",
-        "Decay",
         "Glory",
+        "Decay",
         "Faith",
-        "Equilibrium",
-        "Rampancy"
+        "Hope",
+        "Vengeance",
+        "Equilibrium"
       ],
       "core": [
-        "Destruction",
+        "Glory",
         "Decay",
-        "Glory"
+        "Faith"
       ],
       "swaps": [
         "Rebirth",
-        "Creation",
-        "Vibrance",
-        "Subjugation",
-        "Oppression"
+        "Rampancy",
+        "Defiance",
+        "Oppression",
+        "Subjugation"
       ],
-      "from": "tools/playstyle_search.py, results/playstyle_salous_dot-tank.json; Claude's pick 2026-12-26: best on average over three enemy Armor levels, last item a tie; Destruction first so the burns hurt",
+      "from": "tools/playstyle_hand_check.py: his pick over Defiance / Oppression without Haste; Muzzy OK'd 2026-12-26",
       "keep": [
-        "Glory"
+        "Glory",
+        "Decay",
+        "Vengeance"
       ]
     },
     {
@@ -191,6 +197,62 @@
         "Creation"
       ],
       "from": "tools/playstyle_search.py, results/playstyle_salous_speedy-on-hit.json; Claude's pick 2026-12-26: order from tools/salous_on_hit_orders.py: a tie with the strongest order, but on-hit and Haste from the first buy. Going all on-hit in the first three buys got the kill alive in only 11-27% of moments, this order in 55-64%"
+    },
+    {
+      "id": "speedy-cc-tank",
+      "name": "Speedy CC Tank",
+      "line": "Stun and slow them again and again, and don't die.",
+      "full": [
+        "Defiance",
+        "Faith",
+        "Hope",
+        "Equilibrium",
+        "Rebirth",
+        "Subjugation"
+      ],
+      "core": [
+        "Defiance",
+        "Faith",
+        "Hope"
+      ],
+      "swaps": [
+        "Creation",
+        "Stability",
+        "Vibrance",
+        "Influence",
+        "Order"
+      ],
+      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26"
+    },
+    {
+      "id": "armor-burst",
+      "name": "Armor Burst",
+      "line": "Tough first, then your Armor turns into damage.",
+      "full": [
+        "Preservation",
+        "Strife",
+        "Hope",
+        "Subjugation",
+        "Equilibrium",
+        "Potency"
+      ],
+      "core": [
+        "Preservation",
+        "Strife",
+        "Hope"
+      ],
+      "swaps": [
+        "Faith",
+        "Conquest",
+        "Passion",
+        "Adamance",
+        "Divinity"
+      ],
+      "from": "tools/armor_burst_line.py: half tank, half burst; Potency over Conquest; kept to try; Muzzy OK'd 2026-12-26",
+      "keep": [
+        "Preservation",
+        "Potency"
+      ]
     }
   ],
   "petrus": [
@@ -272,6 +334,62 @@
         "Betrayal"
       ],
       "from": "site/src/data/guide.json; swaps picked by Claude 2026-12-26 to stay inside the style, not tested in the sim"
+    },
+    {
+      "id": "speedy-cc-tank",
+      "name": "Speedy CC Tank",
+      "line": "Stun and slow them again and again, and don't die.",
+      "full": [
+        "Defiance",
+        "Equilibrium",
+        "Hope",
+        "Creation",
+        "Order",
+        "Rebirth"
+      ],
+      "core": [
+        "Defiance",
+        "Equilibrium",
+        "Hope"
+      ],
+      "swaps": [
+        "Subjugation",
+        "Faith",
+        "Stability",
+        "Influence",
+        "Vibrance"
+      ],
+      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26"
+    },
+    {
+      "id": "armor-burst",
+      "name": "Armor Burst",
+      "line": "Tough first, then your Armor turns into damage.",
+      "full": [
+        "Preservation",
+        "Judgement",
+        "Equilibrium",
+        "Hope",
+        "Subjugation",
+        "Potency"
+      ],
+      "core": [
+        "Preservation",
+        "Judgement",
+        "Equilibrium"
+      ],
+      "swaps": [
+        "Faith",
+        "Rebirth",
+        "Adamance",
+        "Passion",
+        "Divinity"
+      ],
+      "from": "tools/armor_burst_line.py: half tank, half burst; a real burst item last; Muzzy OK'd 2026-12-26",
+      "keep": [
+        "Preservation",
+        "Potency"
+      ]
     }
   ],
   "basko": [
@@ -306,56 +424,60 @@
       "name": "DoT Tank",
       "line": "Stay close and let the burns do the work.",
       "full": [
-        "Destruction",
-        "Decay",
-        "Passion",
-        "Valor",
         "Glory",
-        "Rampancy"
+        "Decay",
+        "Faith",
+        "Hope",
+        "Vengeance",
+        "Equilibrium"
       ],
       "core": [
-        "Destruction",
+        "Glory",
         "Decay",
-        "Passion"
+        "Faith"
       ],
       "swaps": [
-        "Vengeance",
         "Rebirth",
-        "Creation",
-        "Adamance",
-        "Hope"
+        "Rampancy",
+        "Defiance",
+        "Oppression",
+        "Subjugation"
       ],
-      "from": "tools/playstyle_search.py, results/playstyle_basko_dot-tank.json; Claude's pick 2026-12-26: a tie with Vengeance > Rebirth at the end; Glory burns whoever stands next to him",
+      "from": "tools/playstyle_rework.py, tools/playstyle_hand_check.py: Faith and Equilibrium are his; Muzzy OK'd 2026-12-26",
       "keep": [
-        "Glory"
+        "Glory",
+        "Decay",
+        "Vengeance"
       ]
     },
     {
       "id": "armor-burst",
       "name": "Armor Burst",
-      "line": "Tough, with one big hit.",
+      "line": "Tough first, then your Armor turns into damage.",
       "full": [
-        "Destruction",
-        "Conquest",
-        "Judgement",
-        "Passion",
         "Preservation",
-        "Hope"
+        "Strife",
+        "Hope",
+        "Conquest",
+        "Subjugation",
+        "Potency"
       ],
       "core": [
-        "Destruction",
-        "Conquest",
-        "Judgement"
+        "Preservation",
+        "Strife",
+        "Hope"
       ],
       "swaps": [
-        "Order",
         "Equilibrium",
-        "Empathy",
-        "Adamance"
+        "Faith",
+        "Rebirth",
+        "Passion",
+        "Divinity"
       ],
-      "from": "tools/playstyle_search.py, results/playstyle_basko_armor-burst.json; Claude's pick 2026-12-26: best at all three enemy Armor levels; Preservation adds damage from his Armor to every ability, last item a tie",
+      "from": "tools/armor_burst_line.py: half tank, half burst; a real burst item last; Muzzy OK'd 2026-12-26",
       "keep": [
-        "Preservation"
+        "Preservation",
+        "Potency"
       ]
     },
     {
@@ -363,27 +485,29 @@
       "name": "Scaling Bruiser",
       "line": "The more you farm, the bigger your Health and Power get.",
       "full": [
-        "Destruction",
         "Strife",
-        "Conquest",
-        "Judgement",
         "Decay",
-        "Rampancy"
+        "Glory",
+        "Rampancy",
+        "Rebirth",
+        "Subjugation"
       ],
       "core": [
-        "Destruction",
         "Strife",
-        "Conquest"
+        "Decay",
+        "Glory"
       ],
       "swaps": [
-        "Valor",
         "Equilibrium",
-        "Hope",
+        "Betrayal",
+        "Creation",
         "Faith",
-        "Passion"
+        "Hope"
       ],
-      "from": "tools/playstyle_search.py, results/playstyle_basko_scaling-bruiser.json; Claude's pick 2026-12-26: a tie with Valor for Decay; Decay grows with farming too, so it fits the name better",
+      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26",
       "keep": [
+        "Strife",
+        "Decay",
         "Rampancy"
       ]
     }
@@ -394,54 +518,56 @@
       "name": "Speedy CC Tank",
       "line": "Stun and slow them again and again, and don't die.",
       "full": [
-        "Destruction",
         "Defiance",
+        "Hope",
+        "Order",
         "Rebirth",
-        "Creation",
-        "Subjugation",
-        "Vibrance"
+        "Equilibrium",
+        "Influence"
       ],
       "core": [
-        "Destruction",
         "Defiance",
-        "Rebirth"
+        "Hope",
+        "Order"
       ],
       "swaps": [
-        "Equilibrium",
-        "Influence",
-        "Betrayal",
+        "Subjugation",
+        "Creation",
         "Stability",
-        "Faith"
+        "Faith",
+        "Harmony"
       ],
-      "from": "tools/playstyle_search.py, results/playstyle_desecrator_speedy-cc-tank.json; Claude's pick 2026-12-26: a tie at the top; this one has the most Health and Haste, and Defiance resets his abilities below 25% Health = more stuns. The sim can't see what his stuns are worth, so it scores below the guide's build"
+      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26"
     },
     {
       "id": "dot",
       "name": "DoT",
-      "line": "Burn them down bit by bit.",
+      "line": "Burn them down bit by bit, and live long enough to see it.",
       "full": [
-        "Destruction",
+        "Glory",
+        "Defiance",
         "Decay",
-        "Judgement",
-        "Conquest",
-        "Rage",
-        "Glory"
+        "Hope",
+        "Vengeance",
+        "Equilibrium"
       ],
       "core": [
-        "Destruction",
-        "Decay",
-        "Judgement"
+        "Glory",
+        "Defiance",
+        "Decay"
       ],
       "swaps": [
-        "Divinity",
-        "Wisdom",
-        "Pestilence",
-        "Dominance",
-        "Pain"
+        "Oppression",
+        "Faith",
+        "Rampancy",
+        "Subjugation",
+        "Judgement"
       ],
-      "from": "tools/playstyle_search.py, results/playstyle_desecrator_dot.json; Claude's pick 2026-12-26: best at all three enemy Armor levels with two burn items",
+      "from": "tools/playstyle_rework.py; Muzzy OK'd 2026-12-26",
       "keep": [
-        "Glory"
+        "Glory",
+        "Decay",
+        "Vengeance"
       ]
     }
   ],
