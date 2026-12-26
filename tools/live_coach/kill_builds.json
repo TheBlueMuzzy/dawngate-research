@@ -59,25 +59,24 @@
   "salous": {
     "full": [
       "Destruction",
-      "Decay",
-      "Conquest",
       "Judgement",
-      "Assimilation",
-      "Pain"
+      "Divinity",
+      "Conquest",
+      "Wisdom",
+      "Assimilation"
     ],
     "core": [
       "Destruction",
-      "Decay",
-      "Conquest"
+      "Judgement",
+      "Divinity"
     ],
     "swaps": [
-      "Wisdom",
+      "Pain",
       "Supremacy",
       "Rage",
-      "Divinity",
       "Potency",
       "Dominance"
     ],
-    "from": "tools/specialty_search.py (kill)"
+    "from": "tools/specialty_search.py (kill 5, 0.381 against 0.401 with Decay = tie); Muzzy 2026-12-26: no Decay, a slow burn is for bruisers and tanks"
   }
 }
