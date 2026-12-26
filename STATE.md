@@ -1,13 +1,16 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (laptop, 2026-12-26 night): value engine on branch dev/real-clock: steps 1 + 2 DONE, tested, NOT LIVE: waiting for his OK, then /deliver dawngate
+## ▶ RESUME HERE (laptop, 2026-12-26 night): value engine steps 1 + 2 DELIVERED (merged to main, guide site updated; Muzzy: "1. yes"). NEXT: his kit idea for a new shaper
+- FIRST THING in the fresh chat (Muzzy: "after clear"): ask for his new-shaper kit idea, one question at a time: fantasy, abilities (passive, Q, W, E, R), role, which existing shaper's body fits. Collect only, build nothing (ROADMAP Ideas).
+- Then: his notes from playing the builds and the restarted coach. Then steps 3-5 of notes/VALUE-ENGINE-AUDIT.md (group fights, Vim -> win chance, missing enemies): proposed, ask first. New work = a new dev/ branch from main.
+- Review of step 2: Claude read its own diff, no separate review run.
 - STEP 2, how: tools/style_worth.py rates all legendaries for each of the 20 playstyles with that style's own judge on the real clock (its header explains it) -> results/style_worth/<shaper>_<style>.json, then `tools/style_worth.py table` -> results/style_worth.json, which tools/live_coach/build.mjs reads. results/coach_worth.json stays on the old clock ON PURPOSE: old tools read it, and the coach only uses it for "Guide Build", which no shaper shows any more.
   - A changed build in playstyles.json = run that style again + table (table refuses a stale one).
   - All 20 rated. The ratings are scaled so a style's own six average 1 (else a specialist's items all read 1.3-1.7 and drown what the enemy team changes). Checked: Petrus Burst on 3x the situations gives the same order (0.99).
   - Coach before / after: his 7 recordings x every style of that shaper, and 100 made-up teams a style: about as many item changes (693 / 678) and sales (153 / 148) as before.
   - Found on the way, fixed (advisor.mjs price()): a part he held for a core item also counted as a discount on other items built from it (Aggression for Judgement made Rage look cheap), so the row could flip. One Rage-and-back is left in his Viridian match (9:10 and 13:40).
   - The site's "only if needed" swaps come from the coach's rule, so many changed too (results/guide_alts.json).
-  - Not tried in a live match. Tests: tools/tests/test_style_worth.py + tools/live_coach. Next after the deliver: his notes from playing, his new-shaper idea, then steps 3-5 (ask first).
+  - Not tried in a live match. Tests: tools/tests/test_style_worth.py + tools/live_coach. 
 - Muzzy asked for the engine audit and said "yes, then clear, then dev it" = step 1 (notes/VALUE-ENGINE-AUDIT.md). Built: env DG_CLOCK=human (tools/knobs.py human_clock, like DG_HASTE). Off = every old number identical (same fingerprint on fights, orders and scores). Tests: tools/tests/test_clock.py.
 - What it changes: Vim at 25:00 10,393 instead of 17,100 (up to 10:00 the sim was already right: 3,300-3,945 against 3,610) · last hits at 25:00 137 instead of 250 (NOT in the audit, found while building: Strife counts last hits, so the growing builds were flattered) · a buy counts for the seconds it is really played over 289 real match lengths · anchors follow · damage mix.
 - Damage mix checked (tools/audit/damage_mix.mjs): 47% magic before his Armor / Magic Resistance (95%: 45-48%), not the audit's 58%; the sim had 40%. NPC damage is 5% magic. Three mixes: 32 / 46 / 62% magic, equal weight.
@@ -21,8 +24,7 @@
 - Known limits, tell him: levels stop at 18 in the sim (people reach 20 at about 34:00) · matches under 20 minutes are not in the data · people also spend on wards and potions (their 1st legendary 10.8 min, the sim's about 8.5).
 - Tests on the new code, switch off: 463 sim tests + the coach and feed tests, all green (2026-12-26).
 - Is a style done? Its log line reads "<shaper:style>: <n> s" (armor-burst: "<shaper>: <n> s") in results/clock_?.log. After the report: commit results/clock_*.json, not the logs.
-- WAITING too: Muzzy has a kit idea for a new shaper (ROADMAP Ideas, 2026-12-26). He held it back because the chat was 75% full. Ask in a fresh chat: fantasy, abilities (passive, Q, W, E, R), role, which existing shaper's body fits. Collect only, build nothing yet.
-- Step 2 (item values per playstyle for the coach, each style's own judge, on DG_CLOCK=human) APPROVED by Muzzy 2026-12-26: do it after the 4 builds are in. Steps 3-5 (group fights, Vim -> win chance, missing enemies) are proposed; ask after step 2. The coach's own worth table (results/coach_worth.json) is still on the old clock: step 2 rebuilds it with DG_CLOCK=human.
+- Step 2 (item values per playstyle for the coach, each style's own judge, on DG_CLOCK=human) approved by Muzzy and done 2026-12-26.
 - Still open from before: his notes from playing the 20 live builds (section below).
 - Working rule for this session: slow commands in parallel parts, check scripts in about a minute, never fewer checks. The game may be open: low priority, few workers.
 
