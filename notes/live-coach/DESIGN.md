@@ -55,6 +55,11 @@ His words: "zero messages about the enemy state going forward ... just guide us 
 - **Grades:** letters = where he is now, at the end = where he finished. Match Average = the five averaged, S+ only when all five are S+. "Best stretch" is gone.
 - **Objectives** says what he is behind on: bindings (new: usual count per minute, humans.json), first binding, workers.
 - My numbers, not his: 12 s, 45 s, all of TUNE.
+- **Enemy items: DECIDED 2026-12-25, NOT BUILT.** His words: "you can see the most up to date information based on the last time you saw them not in teh fog of war. if they go into the fog of war with 28 farm, then they may come out with more ... same for items. so you should only be able to operate on information from the last time they were visible."
+  - So: per enemy, keep what was true at the last moment his team saw them (items, level, farm). Purchases made in the fog stay unknown until they are seen again. This replaces "enemy purchases are left out".
+  - How: E item lines give every enemy buy; hold them back per seat and release them when that seat's S line passes visibleTo(his team). Then advisor.mjs match() can weigh their items too. Kills stay live (I assumed the game announces them; he hasn't confirmed).
+  - Still no message about enemies: it only moves the item ratings.
+  - Tests: a buy in the fog changes nothing until the enemy is seen; the row stays the guide's in a normal match.
 
 ## Version 1: DEFINED 2026-12-25
 Muzzy: "you can just move forward ... we're not changing anything". So this is the short define: no pillars or pitch, the approved screen (mock-up 6) already settles them. The scope calls below are Claude's.
