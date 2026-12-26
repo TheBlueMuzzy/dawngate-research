@@ -155,7 +155,7 @@ export class Advisor {
     } else if (held.filter(isFinal).length >= SLOTS) {
       let top = null;
       for (const out of held) for (const n of this.choices()) {
-        if (held.includes(n) || this.chosen.has(out) || this.plan.worth(out, t) == null) continue;
+        if (held.includes(n) || this.chosen.has(out) || this.plan.keep?.includes(out) || this.plan.worth(out, t) == null) continue;
         const gain = this.value(n, t, out) - this.value(out, t, out);
         if (this.advised.has(out) && this.shift(n, out) - this.shift(out, out) < TUNE.sellShift) continue;
         if (gain >= TUNE.sellGain && gain > (top?.gain ?? 0)) top = { out, in: n, gain, cost: items.get(n).cost_total - Math.floor(items.get(out).cost_total / 2) };

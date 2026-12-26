@@ -29,24 +29,32 @@
   "freia": {
     "full": [
       "Ambition",
-      "Strife",
-      "Ruin",
-      "Hope",
       "Voracity",
+      "Creation",
+      "Passion",
+      "Ruin",
       "Finesse"
     ],
     "core": [
       "Ambition",
-      "Strife",
-      "Ruin"
+      "Voracity",
+      "Creation"
     ],
     "swaps": [
-      "Creation",
+      "Assimilation",
       "Betrayal",
-      "Vengeance",
-      "Resonance"
+      "Resonance",
+      "Zeal"
     ],
-    "from": "tools/specialty_search.py (onhit), tools/specialty_long_fights.py; attack speed, on-hit and sustain"
+    "from": "tools/freia_fast.py; Muzzy 2026-12-26: do everything fast and heal through it, no Hope, no Strife (no Haste, boring), Creation after 1 or 2 Lifedrain items. All six kept while he tests it against the sim's numbers",
+    "keep": [
+      "Ambition",
+      "Voracity",
+      "Creation",
+      "Passion",
+      "Ruin",
+      "Finesse"
+    ]
   },
   "salous": {
     "full": [
