@@ -1,6 +1,6 @@
 // Which items to aim for, right now. It starts from the guide's build and adapts it to what he really buys and to this match.
 // Every legendary gets a rating in Vim, made of five parts:
-//   worth   what it is worth to this shaper at this minute (results/coach_worth.json; items that grow count what they grow to)
+//   worth   what it is worth to this shaper at this minute for the playstyle he picked (results/style_worth.json; items that grow count what they grow to)
 //   match   how much better or worse it does against this enemy team, counting who is getting kills (results/coach_threat.json),
 //           and what their items change: more Armor or Magic Resistance than usual makes some piercing items better
 //   fit     how well its stats fill what the guide's build still misses, after what he already owns
@@ -8,7 +8,7 @@
 //   price   minus the Vim it still costs
 // Enemy items and levels are only what his team last saw outside the fog (seen.mjs). Their kills are live.
 // The enemy team only moves the ratings. No message ever talks about it (Muzzy, 2026-12-25).
-import { isFinal, items, json } from "./build.mjs";
+import { Bag, isFinal, items, json } from "./build.mjs";
 
 export const TUNE = {
   adaptFrom: 300, // seconds: before this the guide's build stands
@@ -69,8 +69,9 @@ export class Advisor {
     this.tough = plan.full.filter(isTough).length >= 3;
     this.magic = MAGIC.has(sk); this.stat = this.magic ? "Magic Resistance" : "Armor"; this.usual = usualPerVim(this.stat);
     // What 1.0 (= 100%) more damage is worth to him: the sim measured Destruction's passive, which is 30 penetration and nothing else,
-    // around 15:00, level 11, against an enemy with 7,000 Vim of items
-    this.damageWorth = plan.passive("Destruction") / ((100 + this.base(11) + 7000 * this.usual) / (70 + this.base(11) + 7000 * this.usual) - 1);
+    // around 15:00, level 11, against an enemy with this much Vim of items
+    const armor = this.base(11) + plan.enemyItems * this.usual;
+    this.damageWorth = plan.passive("Destruction") / ((100 + armor) / (70 + armor) - 1);
     this.slots = plan.full.slice(0, SLOTS).map((n) => ({ n, core: plan.core.includes(n) ? 1 : 0, home: n })); // home: the guide's item for this place
   }
   owns(n) { return this.bag.held.includes(n); }
@@ -108,7 +109,14 @@ export class Advisor {
   // How much this match and his own buys speak for an item, compared with a normal match played by the guide.
   // The guide's six were tested together, so a rating alone never changes them: something has to be different this time.
   shift(n, without) { const have = this.mine(n, without), script = this.plan.full.filter((x) => x !== n && x !== without).slice(0, have.length); return this.match(n) + this.fit(n, have) - this.fit(n, script); }
-  rating(n, t) { return this.value(n, t) + (this.plan.core.includes(n) ? TUNE.core : this.plan.full.includes(n) ? TUNE.flex : 0) - this.bag.cost(n) * (1 - TUNE.priceFades * this.mine().length); }
+  // What n still costs. A part he holds for a core item isn't a discount on another item that builds from the same part
+  // (Aggression for Judgement made Rage look 1,500 Vim cheaper, so the row flipped to Rage and back).
+  price(n) {
+    const left = new Bag(); left.held = [...this.bag.held];
+    for (const s of this.slots) if (s.core && s.n !== n && !this.owns(s.n)) left.useParts(s.n);
+    return left.cost(n);
+  }
+  rating(n, t) { return this.value(n, t) + (this.plan.core.includes(n) ? TUNE.core : this.plan.full.includes(n) ? TUNE.flex : 0) - this.price(n) * (1 - TUNE.priceFades * this.mine().length); }
   best(names, t) { return names.map((n) => [n, this.rating(n, t)]).sort((a, b) => b[1] - a[1])[0] ?? null; }
   // The places in the row that may still change: flexible ones first, the core only when nothing else is left
   open() { const free = this.slots.filter((s) => !this.owns(s.n)), flex = free.filter((s) => !s.core); return flex.length ? flex : free; }

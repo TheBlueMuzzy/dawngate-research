@@ -1,50 +1,50 @@
 {
  "petrus_armor": {
-  "base": 0.0913,
+  "base": 0.3212,
   "Faith": {
-   "sell": "Defiance",
+   "sell": "Adamance",
    "vs_base": {
-    "Subjugation": -0.0354,
-    "Adamance": -0.0481,
-    "Defiance": 0.0181
+    "Adamance": 0.0116,
+    "Subjugation": 0.0103,
+    "Defiance": 0.0026
    }
   },
   "Stability": {
-   "sell": "Defiance",
+   "sell": "Subjugation",
    "vs_base": {
-    "Subjugation": -0.0141,
-    "Adamance": -0.0736,
-    "Defiance": 0.0051
+    "Adamance": -0.0048,
+    "Subjugation": 0.0012,
+    "Defiance": -0.0003
    }
   }
  },
  "petrus_scaling": {
-  "base": 0.0966,
+  "base": 0.1957,
   "Stability": {
-   "sell": "Rampancy",
+   "sell": "Faith",
    "vs_base": {
-    "Decay": -0.0534,
-    "Faith": -0.0267,
-    "Rampancy": -0.0078
+    "Subjugation": -0.0319,
+    "Rampancy": -0.0026,
+    "Faith": -0.0016
    }
   }
  },
  "petrus_burst": {
-  "base": 1.0917,
+  "base": 0.5437,
   "Faith": {
    "sell": "Conquest",
    "vs_base": {
-    "Divinity": -0.6722,
-    "Potency": -0.5245,
-    "Conquest": -0.3638
+    "Divinity": -0.0899,
+    "Potency": -0.0795,
+    "Conquest": -0.0459
    }
   },
   "Stability": {
    "sell": "Conquest",
    "vs_base": {
-    "Divinity": -0.6482,
-    "Potency": -0.5435,
-    "Conquest": -0.3726
+    "Divinity": -0.0863,
+    "Potency": -0.0653,
+    "Conquest": -0.0351
    }
   }
  }

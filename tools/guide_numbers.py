@@ -24,8 +24,8 @@ from knobs import haste_text  # noqa: E402
 
 # = tools/guide_data.py _tabs (full builds in buy order)
 TABS = {
-    "armor": ["Decay", "Vengeance", "Ambition", "Subjugation", "Adamance", "Defiance"],
-    "scaling": ["Strife", "Subjugation", "Judgement", "Decay", "Faith", "Rampancy"],
+    "armor": ["Decay", "Judgement", "Ambition", "Adamance", "Subjugation", "Defiance"],
+    "scaling": ["Strife", "Judgement", "Decay", "Subjugation", "Rampancy", "Faith"],
     "burst": ["Destruction", "Judgement", "Rage", "Divinity", "Potency", "Conquest"],
 }
 

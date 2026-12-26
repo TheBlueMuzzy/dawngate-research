@@ -13,8 +13,8 @@ from knobs import KNOBS  # noqa: E402
 # = tools/guide_data.py _tabs (2026-12-24 guide update, Muzzy's yes: Armor first back Hunger + Might,
 # Burst first back Aggression and Divinity 4th; results/ENGINE_RERUN.md)
 TABS = {
-    "petrus_armor": (["Decay", "Vengeance", "Ambition", "Subjugation", "Adamance", "Defiance"], ["Hunger", "Might"]),
-    "petrus_scaling": (["Strife", "Subjugation", "Judgement", "Decay", "Faith", "Rampancy"], ["Might", "Life"]),
+    "petrus_armor": (["Decay", "Judgement", "Ambition", "Adamance", "Subjugation", "Defiance"], ["Hunger", "Might"]),
+    "petrus_scaling": (["Strife", "Judgement", "Decay", "Subjugation", "Rampancy", "Faith"], ["Might", "Life"]),
     "petrus_burst": (["Destruction", "Judgement", "Rage", "Divinity", "Potency", "Conquest"], ["Power", "Aggression"]),
 }
 

@@ -22,7 +22,9 @@ Coach foundation: a sim that plays the early game like a real match.
 - (f) Muzzy's answers applied; build picks start from each jungler's best opening
 - (g) basic build for all 6 on the game's real cooldown formula (approved 2026-12-24); coach lookup tables (worth, threat, item types) + tools/coach_lookup.py; Petrus Fluidity checks
 
-## 🔨 Now — nothing in hand; next = Matchup builds (Next #2)
+## 🔨 Now — value engine (notes/VALUE-ENGINE-AUDIT.md)
+- ✅ step 1 searched 2026-12-26, 4 build changes OK'd (STATE.md) · ✅ step 2, item values per playstyle in the coach (2026-12-26) · ✅ both released 2026-12-26
+- Steps 3-5 proposed 2026-12-26, not approved yet: group fights · Vim into win chance (covers Next #3 and #4) · missing enemy kits (feeds Next #2)
 
 ## ⏭ Next — more foundation (order = my pick, Muzzy can reorder)
 1. ✅ (2026-12-24) `/deliver` — Salous, Desecrator, Viridian on the guide; refresh the other 3
@@ -45,6 +47,7 @@ Coach foundation: a sim that plays the early game like a real match.
 - 🎛️ version 1 built 2026-12-25 (tools/live_coach/), waiting for his first real match with it
 
 ## Ideas
+- 2026-12-26 — A new shaper (Muzzy: "i have an idea for a general kit already"; kit not written down yet). Claude's suggested route: an existing shaper's body with changed abilities + a custom skin; Muzzy designs the kit, Claude balances it in the sim against the 6 junglers, bots on This PC to test. From the fan server's v1.4 files, nothing tried: skins are supported (skins/README.txt), changed ability scripts per match look supported (host/lua/dgsim_mods.lua), a truly new shaper (own slot, model, animations) = no support found. Main server only with Aisoga's OK. The sim can't judge feel, skillshots or 5v5 (audit steps 3 and 5 help).
 - 2026-12-23 — Live Coach features (Muzzy): expected Vim now vs actual → ping to farm more / money pigs / spirit well caps; expected farm now vs actual; Parasite evolution timers; buff camp spawn pings; spirit well unlock + cap pings; next item to buy, updating live; "whatever is possibly useful and helpful for the player based on all the data". Data we already have for it: expected Vim curves per jungler + opening (first-clear tree, step f), camp/Parasite timings (notes/sim2/map_vim.md), next buy + swaps (coach_lookup, step g). Missing: spirit well timings as a table, a 'behind by X → do Y' table, live match data.
 
 ## 🙋 Open on Muzzy's side

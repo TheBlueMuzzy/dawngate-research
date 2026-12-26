@@ -260,6 +260,24 @@ def level_at(curves, t):
     return int(min(18, max(1, math.floor(interp(curves["level"], t) + 1e-6))))
 
 
+def hold_weights(times):
+    """Seconds each state counts for: times = when each buy lands (the last
+    axis), state k is held until buy k + 1. Old clock: the last one until
+    sim2_horizon_s, at least 60 s. With sim2_match_minutes: the seconds
+    really played, averaged over real match lengths (a match that is over
+    counts 0, so late buys weigh little)."""
+    t = np.asarray(times, dtype=float)
+    ends = KNOBS.get("sim2_match_minutes")
+    if not ends:
+        last = np.maximum(KNOBS["sim2_horizon_s"], t[..., -1:] + 60.0)
+        return np.maximum(1.0, np.concatenate([t[..., 1:], last], axis=-1) - t)
+    e = np.sort(np.asarray(ends, dtype=float)) * 60.0
+    done = np.concatenate([[0.0], np.cumsum(e)])
+    q = np.searchsorted(e, t)                                    # matches already over at t
+    played = (done[q] + t * (len(e) - q)) / len(e)               # mean of min(match end, t)
+    return np.concatenate([played[..., 1:], np.full(t[..., -1:].shape, e.mean())], axis=-1) - played
+
+
 def checkpoints(order, curves, timing=1.0):
     """The build after each legendary buy: when (vim curve x timing), at what
     level / kills, what it owns, how long that state is held (weight), and
@@ -270,10 +288,9 @@ def checkpoints(order, curves, timing=1.0):
         times.append(inv_interp(curves["vim"], cum / timing))
     bought = dict(zip(order, times))
     out = []
-    horizon = KNOBS["sim2_horizon_s"]
+    weights = hold_weights(times)
     for k, n in enumerate(order):
         t = times[k]
-        nxt = times[k + 1] if k + 1 < len(order) else max(horizon, t + 60.0)
         inv = list(order[:k + 1])
         extra = {"bought_at": {m: bought[m] for m in inv},
                  "soul_kills0": interp(curves["kills"], curves["fb_t"])}
@@ -281,7 +298,7 @@ def checkpoints(order, curves, timing=1.0):
             extra["soul_master_kills0"] = interp(curves["kills"], bought["Strife"])
         out.append({"k": k + 1, "t": t, "level": level_at(curves, t), "kills": interp(curves["kills"], t),
                     "items": inv, "cost": sum(itm.full_cost(m) for m in inv),
-                    "v_std": interp(curves["vim"], t), "weight": max(1.0, nxt - t), "extra": extra})
+                    "v_std": interp(curves["vim"], t), "weight": float(weights[k]), "extra": extra})
     return out
 
 
@@ -708,7 +725,6 @@ def stage1(goal, vv, curves, log=print, orders=None, mode="slope", pairs=True):
         fj = un - j0
         return (1 - fj) * IT[pi, j0] + fj * IT[pi, j1]
 
-    horizon = KNOBS["sim2_horizon_s"]
     out = []
     batch = []
 
@@ -719,8 +735,7 @@ def stage1(goal, vv, curves, log=print, orders=None, mode="slope", pairs=True):
         cum = np.cumsum(cost[O], axis=1)
         t = t_of(cum.ravel()).reshape(cum.shape)
         u = u_of(t)
-        nxt = np.concatenate([t[:, 1:], np.maximum(horizon, t[:, -1:] + 60.0)], axis=1)
-        w = np.maximum(1.0, nxt - t)
+        w = hold_weights(t)
         score = np.zeros(len(O))
         for k in range(6):
             P = np.zeros(len(O))

@@ -1,0 +1,22 @@
+{
+ "what": "Share of enemy SHAPER damage to a hunter that is physical, before his defences, in human matches. Made by tools/audit/damage_mix.mjs.",
+ "hunters": 305,
+ "npc_damage_magic": 0.052,
+ "mixes": [
+  {
+   "physical_share": 0.68,
+   "weight": 1,
+   "label": "physical-heavy third"
+  },
+  {
+   "physical_share": 0.54,
+   "weight": 1,
+   "label": "middle third"
+  },
+  {
+   "physical_share": 0.38,
+   "weight": 1,
+   "label": "magic-heavy third"
+  }
+ ]
+}

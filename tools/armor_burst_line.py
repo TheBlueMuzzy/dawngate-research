@@ -18,6 +18,7 @@ TANK = {"salous": ("Defiance", "Faith", "Hope", "Equilibrium", "Rebirth", "Subju
 SHOWN = {"salous": ("Preservation", "Strife", "Equilibrium", "Conquest", "Subjugation", "Passion"),
          "petrus": ("Preservation", "Judgement", "Equilibrium", "Hope", "Rebirth", "Subjugation"),
          "basko": ("Preservation", "Strife", "Hope", "Conquest", "Equilibrium", "Subjugation")}
+OUT = "armor_burst_line"                                                                         # results/<OUT>_<shaper>.json
 SEEDS = [("Preservation", "Equilibrium", "Subjugation", "Passion", "Divinity", "Potency"), ("Preservation", "Strife", "Equilibrium", "Hope", "Subjugation", "Potency"),
          ("Ambition", "Equilibrium", "Preservation", "Hope", "Wisdom", "Potency")]
 
@@ -96,7 +97,7 @@ def main(sh):
             b[f"armor_{a:g}"] = q; sheet = {k: mean(lambda x: x[5][0]["sheet"][k]) for k in ("Health", "Armor", "Haste", "Power")}
             print(f"  {b['name']:12s} {q['score']:4.0f} | {q['whole'][0]:4.0f} {q['whole'][1]:4.0f} | {q['full'][0]:4.0f} {q['full'][1]:4.0f} | " + " ".join(f"{x:.1f}" for x in q["s"]) + " | " + " ".join(f"{x:.2f}" for x in q["big"])
                   + " | " + " ".join(f"{k}{v:.0f}" for k, v in sheet.items()) + " | " + " > ".join(o), flush=True)
-    json.dump(out, open(os.path.join(pr.gamedata.ROOT, "results", f"armor_burst_line_{sh}.json"), "w", encoding="utf8", newline="\n"), indent=1)
+    json.dump(out, open(os.path.join(pr.gamedata.ROOT, "results", f"{OUT}_{sh}.json"), "w", encoding="utf8", newline="\n"), indent=1)
     print(f"{sh}: {time.time() - t0:.0f} s", flush=True)
 
 

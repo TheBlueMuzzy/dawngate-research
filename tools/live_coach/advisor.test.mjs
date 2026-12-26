@@ -184,3 +184,17 @@ test("the playstyle screen: 20 styles with a build, 0 coming soon, and always on
   assert.deepEqual(stylesFor("petrus").map((s) => planFor("petrus", s.id).full), stylesFor("petrus").map((s) => s.full));
   assert.equal(planFor("basko", "guide").style, "Guide Build");
 });
+test("every playstyle rates items by what that style is for, not all of a shaper's styles alike", () => {
+  const worth = (sk, id, n) => planFor(sk, id).worth(n, 900) / items.get(n).cost_total;
+  for (const sk of ["desecrator", "petrus", "salous", "freia"]) assert.ok(worth(sk, "speedy-cc-tank", "Defiance") > worth(sk, "speedy-cc-tank", "Destruction") + 0.5, sk);
+  assert.ok(worth("petrus", "burst", "Destruction") > worth("petrus", "burst", "Defiance") + 0.5);
+  for (const sk of Object.keys(guide.builds_sim)) for (const st of stylesFor(sk)) assert.ok(planFor(sk, st.id).passive("Destruction") >= 0);
+});
+test("a part he holds for a core item is no discount on another item built from it", () => {
+  const s = start("viridian"), full = items.get("Rage").cost_total;
+  s.buy("Destruction", 500); s.buy("Conquest", 900); s.buy("Aggression", 1000); // for Judgement
+  assert.equal(s.a.price("Rage"), full);
+  assert.equal(s.a.price("Judgement"), items.get("Judgement").cost_total - items.get("Aggression").cost_total);
+  s.buy("Judgement", 1100); s.buy("Aggression", 1200); // Judgement is done: now it is free for Rage
+  assert.equal(s.a.price("Rage"), full - items.get("Aggression").cost_total);
+});

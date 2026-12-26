@@ -1,0 +1,494 @@
+{
+ "desecrator:speedy-cc-tank": [
+  {
+   "order": [
+    "Defiance",
+    "Hope",
+    "Order",
+    "Rebirth",
+    "Equilibrium",
+    "Influence"
+   ],
+   "score": 0.6412299849916762,
+   "by_armor": [
+    0.6498118438789322,
+    0.6354178195015432,
+    0.638460291594553
+   ]
+  },
+  {
+   "order": [
+    "Defiance",
+    "Rebirth",
+    "Order",
+    "Hope",
+    "Equilibrium",
+    "Influence"
+   ],
+   "score": 0.6889142003367844,
+   "by_armor": [
+    0.683168868691725,
+    0.6828318677910185,
+    0.7007418645276097
+   ]
+  },
+  {
+   "order": [
+    "Defiance",
+    "Rebirth",
+    "Order",
+    "Equilibrium",
+    "Hope",
+    "Influence"
+   ],
+   "score": 0.6695475686183904,
+   "by_armor": [
+    0.6679373989575493,
+    0.6651525720709479,
+    0.675552734826674
+   ]
+  },
+  {
+   "order": [
+    "Defiance",
+    "Rebirth",
+    "Order",
+    "Creation",
+    "Hope",
+    "Equilibrium"
+   ],
+   "score": 0.705522705876377,
+   "by_armor": [
+    0.6973891852152663,
+    0.7030827396267,
+    0.7160961927871646
+   ]
+  },
+  {
+   "order": [
+    "Defiance",
+    "Rebirth",
+    "Hope",
+    "Order",
+    "Equilibrium",
+    "Influence"
+   ],
+   "score": 0.6959073192456439,
+   "by_armor": [
+    0.6823324778638797,
+    0.6951583265547179,
+    0.7102311533183339
+   ]
+  }
+ ],
+ "petrus:speedy-cc-tank": [
+  {
+   "order": [
+    "Defiance",
+    "Equilibrium",
+    "Hope",
+    "Creation",
+    "Order",
+    "Rebirth"
+   ],
+   "score": 0.45648642122429006,
+   "by_armor": [
+    0.470900113108744,
+    0.4632443882717354,
+    0.4353147622923907
+   ]
+  },
+  {
+   "order": [
+    "Defiance",
+    "Hope",
+    "Rebirth",
+    "Order",
+    "Equilibrium",
+    "Creation"
+   ],
+   "score": 0.49687216296429365,
+   "by_armor": [
+    0.48916656682916704,
+    0.5103587566149231,
+    0.4910911654487907
+   ]
+  },
+  {
+   "order": [
+    "Defiance",
+    "Hope",
+    "Rebirth",
+    "Equilibrium",
+    "Order",
+    "Creation"
+   ],
+   "score": 0.49891128420494996,
+   "by_armor": [
+    0.4994260820222989,
+    0.5102919932399609,
+    0.48701577735259005
+   ]
+  }
+ ],
+ "petrus:scaling-bruiser": [
+  {
+   "order": [
+    "Strife",
+    "Subjugation",
+    "Judgement",
+    "Decay",
+    "Faith",
+    "Rampancy"
+   ],
+   "score": -0.037798906925881774,
+   "by_armor": [
+    -0.02810291123528342,
+    -0.011970666416858157,
+    -0.07332314312550375
+   ]
+  },
+  {
+   "order": [
+    "Strife",
+    "Judgement",
+    "Rampancy",
+    "Faith",
+    "Decay",
+    "Subjugation"
+   ],
+   "score": 0.024328425550121786,
+   "by_armor": [
+    0.03051654605713607,
+    0.06356000643955247,
+    -0.02109127584632317
+   ]
+  },
+  {
+   "order": [
+    "Strife",
+    "Judgement",
+    "Decay",
+    "Rampancy",
+    "Faith",
+    "Subjugation"
+   ],
+   "score": 0.027921705919389528,
+   "by_armor": [
+    0.005204186300261335,
+    0.06386798464257164,
+    0.014692946815335617
+   ]
+  },
+  {
+   "order": [
+    "Strife",
+    "Judgement",
+    "Rampancy",
+    "Decay",
+    "Faith",
+    "Subjugation"
+   ],
+   "score": 0.024961090795322466,
+   "by_armor": [
+    0.011818479489569385,
+    0.06874716985067485,
+    -0.005682376954276839
+   ]
+  },
+  {
+   "order": [
+    "Strife",
+    "Judgement",
+    "Decay",
+    "Subjugation",
+    "Rampancy",
+    "Faith"
+   ],
+   "score": 0.032183777533143616,
+   "by_armor": [
+    0.01803260436136528,
+    0.07088255122272118,
+    0.007636177015344397
+   ]
+  }
+ ],
+ "petrus:armor-bruiser": [
+  {
+   "order": [
+    "Decay",
+    "Vengeance",
+    "Ambition",
+    "Subjugation",
+    "Adamance",
+    "Defiance"
+   ],
+   "score": -0.02089269748703998,
+   "by_armor": [
+    -0.01886780127177435,
+    -0.011201570235923742,
+    -0.03260872095342185
+   ]
+  },
+  {
+   "order": [
+    "Decay",
+    "Judgement",
+    "Ambition",
+    "Adamance",
+    "Defiance",
+    "Equilibrium"
+   ],
+   "score": 0.16473666975812354,
+   "by_armor": [
+    0.12408017128905491,
+    0.19424360022995202,
+    0.17588623775536374
+   ]
+  },
+  {
+   "order": [
+    "Decay",
+    "Judgement",
+    "Ambition",
+    "Adamance",
+    "Defiance",
+    "Vengeance"
+   ],
+   "score": 0.1641348103222967,
+   "by_armor": [
+    0.12337527409789052,
+    0.19344894311299043,
+    0.17558021375600918
+   ]
+  },
+  {
+   "order": [
+    "Decay",
+    "Judgement",
+    "Ambition",
+    "Adamance",
+    "Subjugation",
+    "Defiance"
+   ],
+   "score": 0.16903913192885175,
+   "by_armor": [
+    0.12887290129143314,
+    0.1986060746058254,
+    0.17963841988929666
+   ]
+  },
+  {
+   "order": [
+    "Decay",
+    "Ambition",
+    "Adamance",
+    "Vengeance",
+    "Defiance",
+    "Subjugation"
+   ],
+   "score": 0.017084209837091437,
+   "by_armor": [
+    0.02429961196821022,
+    0.03619101839929036,
+    -0.009238000856226277
+   ]
+  },
+  {
+   "order": [
+    "Decay",
+    "Ambition",
+    "Adamance",
+    "Defiance",
+    "Vengeance",
+    "Subjugation"
+   ],
+   "score": 0.006833885309995278,
+   "by_armor": [
+    0.011171728652580981,
+    0.026937592429840545,
+    -0.017607665152435694
+   ]
+  },
+  {
+   "order": [
+    "Decay",
+    "Judgement",
+    "Adamance",
+    "Defiance",
+    "Vengeance",
+    "Ambition"
+   ],
+   "score": 0.1121211501035994,
+   "by_armor": [
+    0.07535116670698792,
+    0.138124941207709,
+    0.12288734239610125
+   ]
+  }
+ ],
+ "petrus:burst": [
+  {
+   "order": [
+    "Destruction",
+    "Judgement",
+    "Rage",
+    "Divinity",
+    "Potency",
+    "Conquest"
+   ],
+   "score": 0.31244241897656927,
+   "by_armor": [
+    0.2624415775105785,
+    0.33206549808779007,
+    0.34282018133133924
+   ]
+  },
+  {
+   "order": [
+    "Destruction",
+    "Judgement",
+    "Potency",
+    "Divinity",
+    "Conquest",
+    "Rage"
+   ],
+   "score": 0.34333603361307413,
+   "by_armor": [
+    0.33214935008487967,
+    0.3531421376304878,
+    0.3447166131238547
+   ]
+  },
+  {
+   "order": [
+    "Destruction",
+    "Judgement",
+    "Potency",
+    "Conquest",
+    "Divinity",
+    "Rage"
+   ],
+   "score": 0.3339231205905216,
+   "by_armor": [
+    0.31098901725875006,
+    0.3401601215629967,
+    0.35062022294981815
+   ]
+  },
+  {
+   "order": [
+    "Destruction",
+    "Judgement",
+    "Conquest",
+    "Potency",
+    "Divinity",
+    "Rage"
+   ],
+   "score": 0.32268773591998584,
+   "by_armor": [
+    0.2865890601004548,
+    0.3322425084888893,
+    0.34923163917061334
+   ]
+  },
+  {
+   "order": [
+    "Destruction",
+    "Judgement",
+    "Divinity",
+    "Potency",
+    "Conquest",
+    "Rage"
+   ],
+   "score": 0.3383058318610383,
+   "by_armor": [
+    0.32986894818015366,
+    0.35399735254513726,
+    0.3310511948578239
+   ]
+  },
+  {
+   "order": [
+    "Destruction",
+    "Judgement",
+    "Potency",
+    "Divinity",
+    "Justice",
+    "Conquest"
+   ],
+   "score": 0.35044830477887445,
+   "by_armor": [
+    0.3441184821789383,
+    0.36055958901886165,
+    0.3466668431388233
+   ]
+  }
+ ],
+ "freia:speedy-sustain": [
+  {
+   "order": [
+    "Ambition",
+    "Finesse",
+    "Voracity",
+    "Creation",
+    "Ruin",
+    "Passion"
+   ],
+   "score": -0.06296600009753102,
+   "by_armor": [
+    -0.07705050682102794,
+    -0.05976113844088197,
+    -0.05208635503068315
+   ]
+  },
+  {
+   "order": [
+    "Ruin",
+    "Ambition",
+    "Voracity",
+    "Finesse",
+    "Passion",
+    "Creation"
+   ],
+   "score": -0.0950174144541988,
+   "by_armor": [
+    -0.1097134176261288,
+    -0.09443328250559804,
+    -0.08090554323086951
+   ]
+  },
+  {
+   "order": [
+    "Ruin",
+    "Ambition",
+    "Voracity",
+    "Finesse",
+    "Creation",
+    "Passion"
+   ],
+   "score": -0.09716624874437269,
+   "by_armor": [
+    -0.11101768988240342,
+    -0.09588284395749143,
+    -0.08459821239322321
+   ]
+  },
+  {
+   "order": [
+    "Finesse",
+    "Ambition",
+    "Voracity",
+    "Ruin",
+    "Passion",
+    "Creation"
+   ],
+   "score": -0.08080648671565811,
+   "by_armor": [
+    -0.10555291921599484,
+    -0.07661105941236801,
+    -0.06025548151861149
+   ]
+  }
+ ]
+}

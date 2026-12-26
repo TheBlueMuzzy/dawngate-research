@@ -1,6 +1,34 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (laptop, 2026-12-26 ~15:15): all 20 playstyles are in the coach AND live on the guide site; next = Muzzy plays them on the live versions and gives notes
+## ▶ RESUME HERE (laptop, 2026-12-26 night): value engine steps 1 + 2 DELIVERED (merged to main, guide site updated; Muzzy: "1. yes"). NEXT: his kit idea for a new shaper
+- FIRST THING in the fresh chat (Muzzy: "after clear"): ask for his new-shaper kit idea, one question at a time: fantasy, abilities (passive, Q, W, E, R), role, which existing shaper's body fits. Collect only, build nothing (ROADMAP Ideas).
+- Then: his notes from playing the builds and the restarted coach. Then steps 3-5 of notes/VALUE-ENGINE-AUDIT.md (group fights, Vim -> win chance, missing enemies): proposed, ask first. New work = a new dev/ branch from main.
+- Review of step 2: Claude read its own diff, no separate review run.
+- STEP 2, how: tools/style_worth.py rates all legendaries for each of the 20 playstyles with that style's own judge on the real clock (its header explains it) -> results/style_worth/<shaper>_<style>.json, then `tools/style_worth.py table` -> results/style_worth.json, which tools/live_coach/build.mjs reads. results/coach_worth.json stays on the old clock ON PURPOSE: old tools read it, and the coach only uses it for "Guide Build", which no shaper shows any more.
+  - A changed build in playstyles.json = run that style again + table (table refuses a stale one).
+  - All 20 rated. The ratings are scaled so a style's own six average 1 (else a specialist's items all read 1.3-1.7 and drown what the enemy team changes). Checked: Petrus Burst on 3x the situations gives the same order (0.99).
+  - Coach before / after: his 7 recordings x every style of that shaper, and 100 made-up teams a style: about as many item changes (693 / 678) and sales (153 / 148) as before.
+  - Found on the way, fixed (advisor.mjs price()): a part he held for a core item also counted as a discount on other items built from it (Aggression for Judgement made Rage look cheap), so the row could flip. One Rage-and-back is left in his Viridian match (9:10 and 13:40).
+  - The site's "only if needed" swaps come from the coach's rule, so many changed too (results/guide_alts.json).
+  - Not tried in a live match. Tests: tools/tests/test_style_worth.py + tools/live_coach. 
+- Muzzy asked for the engine audit and said "yes, then clear, then dev it" = step 1 (notes/VALUE-ENGINE-AUDIT.md). Built: env DG_CLOCK=human (tools/knobs.py human_clock, like DG_HASTE). Off = every old number identical (same fingerprint on fights, orders and scores). Tests: tools/tests/test_clock.py.
+- What it changes: Vim at 25:00 10,393 instead of 17,100 (up to 10:00 the sim was already right: 3,300-3,945 against 3,610) · last hits at 25:00 137 instead of 250 (NOT in the audit, found while building: Strife counts last hits, so the growing builds were flattered) · a buy counts for the seconds it is really played over 289 real match lengths · anchors follow · damage mix.
+- Damage mix checked (tools/audit/damage_mix.mjs): 47% magic before his Armor / Magic Resistance (95%: 45-48%), not the audit's 58%; the sim had 40%. NPC damage is 5% magic. Three mixes: 32 / 46 / 62% magic, equal weight.
+- SEARCHES DONE, all 20 settled (results/clock_*.json; `tools/clock_search.py report`; versions closest to his builds: tools/clock_hand.py, 12 min). 14 tie or win as they are (Salous Speedy On Hit and Basko Burst too), 6 were beaten by more than 0.04; Muzzy OK'd all 4 changes on 2026-12-26 ("all 4"), IN since that night: coach, site data, notes and swap rows re-tested, smoke + 463 sim tests + coach tests green (numbers = score old -> new):
+  1. petrus armor-bruiser: Decay > Judgement > Ambition > Adamance > Subjugation > Defiance (-0.02 -> +0.17; Judgement in for Vengeance)
+  2. petrus scaling-bruiser: Strife > Judgement > Decay > Subjugation > Rampancy > Faith (-0.04 -> +0.03; same six, new order)
+  3. desecrator speedy-cc-tank: Defiance > Rebirth > Order > Creation > Hope > Equilibrium (0.64 -> 0.71; Creation in for Influence)
+  4. petrus speedy-cc-tank: Defiance > Hope > Rebirth > Equilibrium > Order > Creation (0.456 -> 0.499; same six, small)
+  - Not recommended: petrus burst (his items in a better order only tie, +0.03; the winner drops his Conquest and Rage) · freia speedy-sustain (the winner opens Judgement > Destruction = a burst build, no longer his style; his own order beat every other order of his six).
+  - The 6th buy counts 2-4%, the 5th 5-9%: last items are nearly free choices on the real clock.
+- Known limits, tell him: levels stop at 18 in the sim (people reach 20 at about 34:00) · matches under 20 minutes are not in the data · people also spend on wards and potions (their 1st legendary 10.8 min, the sim's about 8.5).
+- Tests on the new code, switch off: 463 sim tests + the coach and feed tests, all green (2026-12-26).
+- Is a style done? Its log line reads "<shaper:style>: <n> s" (armor-burst: "<shaper>: <n> s") in results/clock_?.log. After the report: commit results/clock_*.json, not the logs.
+- Step 2 (item values per playstyle for the coach, each style's own judge, on DG_CLOCK=human) approved by Muzzy and done 2026-12-26.
+- Still open from before: his notes from playing the 20 live builds (section below).
+- Working rule for this session: slow commands in parallel parts, check scripts in about a minute, never fewer checks. The game may be open: low priority, few workers.
+
+## (earlier) (laptop, 2026-12-26 ~15:15): all 20 playstyles are in the coach AND live on the guide site; next = Muzzy plays them on the live versions and gives notes
 - ▶▶ 2026-12-26 ~15:15, DELIVERED (Muzzy: "onto the guide site and then continue to deliver. I’ll test them using the live versions"): one tab per playstyle under Sim’s pick, https://thebluemuzzy.github.io/dawngate-research/ . Next: his notes from playing (ask about Armor Burst: tank that can still blow someone up? and Freia Speedy CC Tank), then ROADMAP Next #2.
   - HOW: tools/guide_data.py turns tools/live_coach/playstyles.json into the tabs (one source for coach + site). Change a build there -> run node tools/live_coach/guide_alts.mjs, then guide_data.py (Python line below), then npm run smoke (checks every tab against the coach). First backs = by rule (all Vim into the first item), not searched. Alt final = the coach’s own survive swaps. Petrus Burst / Armor Bruiser / Scaling Bruiser keep their older first backs, notes, alts.
   - Review: Claude read the whole site diff itself (about 30 lines of site code + the data script); no separate review run.

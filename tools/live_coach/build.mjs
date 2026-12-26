@@ -23,7 +23,8 @@ export function secondMinute(what, one, two, t) {
 const file = json("data/items.json");
 export const items = new Map((Array.isArray(file) ? file : Object.values(file).find(Array.isArray)).map((i) => [i.name, i]));
 export const guide = json("site/src/data/guide.json");
-const worths = json("results/coach_worth.json").shapers;
+const worths = json("results/coach_worth.json").shapers; // per shaper, one duel judge: only for the guide's own build
+const styleWorths = json("results/style_worth.json").styles; // per playstyle, judged by what that style is for (tools/style_worth.py)
 export const isItem = (n) => items.has(n) && items.get(n).tier_generic !== "consumable";
 export const isFinal = (n) => items.get(n)?.tier_generic === "final";
 
@@ -53,14 +54,16 @@ export function planFor(shaper, style) {
   const ready = (styles[shaper] ?? []).filter((s) => s.full), picked = style === "guide" ? null : ready.find((s) => s.id === style) ?? ready[0];
   const g = picked ? { ...guide.builds_sim[shaper], ...picked } : guide.builds_sim[shaper], goal = `${shaper}_basic`;
   if (!g?.full || !worths[shaper]) return null;
-  const anchors = worths[shaper].anchors.map((a) => a.t), table = worths[shaper].items;
+  const mine = picked && styleWorths[`${shaper}:${picked.id}`];
+  const anchors = mine ? mine.anchors : worths[shaper].anchors.map((a) => a.t), table = worths[shaper].items;
   const line = (ys, x) => at(anchors.map((a, i) => [a, ys[i]]), x);
   const worth = (n, t, now = t) => {
-    const e = table[n]?.goals?.[goal];
+    const e = mine ? mine.items[n] : table[n]?.goals?.[goal];
     return e?.by_anchor ? items.get(n).cost_total * Math.max(line(e.by_anchor, now), e.to_end ? line(e.to_end, t) : 0) : null;
   };
-  const passive = (n) => table[n].goals[goal].passive_worth; // what its passive alone is worth to him, in Vim
-  return { ...g, worth, passive, style: picked?.name ?? "Guide Build", pool: picked ? [...picked.full, ...picked.swaps] : Object.keys(table).filter((n) => table[n].in_basic_pool) };
+  const passive = (n) => (mine ? Math.max(0, mine.items[n].passive) : table[n].goals[goal].passive_worth); // what its passive alone is worth to him, in Vim
+  // The enemy the table was measured against: how much Vim of the usual items (Armor and Magic Resistance) he had
+  return { ...g, worth, passive, enemyItems: mine ? mine.enemy_items : 7000, style: picked?.name ?? "Guide Build", pool: picked ? [...picked.full, ...picked.swaps] : Object.keys(table).filter((n) => table[n].in_basic_pool) };
 }
 
 // What the playstyle screen shows for one shaper: [{ id, name, line, full }], full = null when there is no build yet.

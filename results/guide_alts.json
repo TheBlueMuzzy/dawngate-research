@@ -2,23 +2,33 @@
  "basko": {
   "burst": {
    "AR": {
-    "sell": "Ambition",
-    "item": "Passion"
+    "sell": "Supremacy",
+    "item": "Preservation"
    },
    "MR": {
-    "sell": "Potency",
+    "sell": "Supremacy",
     "item": "Valor"
    }
   },
-  "dot-tank": {},
-  "armor-burst": {},
+  "dot-tank": {
+   "MR": {
+    "sell": "Equilibrium",
+    "item": "Subjugation"
+   }
+  },
+  "armor-burst": {
+   "MR": {
+    "sell": "Conquest",
+    "item": "Faith"
+   }
+  },
   "scaling-bruiser": {
    "AR": {
-    "sell": "Subjugation",
-    "item": "Equilibrium"
+    "sell": "Rebirth",
+    "item": "Hope"
    },
    "MR": {
-    "sell": "Subjugation",
+    "sell": "Rebirth",
     "item": "Faith"
    }
   }
@@ -26,12 +36,12 @@
  "petrus": {
   "burst": {
    "AR": {
-    "sell": "Potency",
-    "item": "Ambition"
+    "sell": "Conquest",
+    "item": "Adamance"
    },
    "MR": {
-    "sell": "Potency",
-    "item": "Betrayal"
+    "sell": "Conquest",
+    "item": "Valor"
    }
   },
   "armor-bruiser": {
@@ -46,14 +56,14 @@
     "item": "Equilibrium"
    },
    "MR": {
-    "sell": "Decay",
+    "sell": "Rampancy",
     "item": "Hope"
    }
   },
   "speedy-cc-tank": {
    "MR": {
-    "sell": "Order",
-    "item": "Subjugation"
+    "sell": "Equilibrium",
+    "item": "Faith"
    }
   },
   "armor-burst": {
@@ -67,14 +77,19 @@
   "burst": {
    "AR": {
     "sell": "Wisdom",
-    "item": "Adamance"
+    "item": "Preservation"
    },
    "MR": {
     "sell": "Wisdom",
     "item": "Betrayal"
    }
   },
-  "dot-tank": {},
+  "dot-tank": {
+   "MR": {
+    "sell": "Equilibrium",
+    "item": "Subjugation"
+   }
+  },
   "speedy-on-hit": {
    "MR": {
     "sell": "Zeal",
@@ -98,20 +113,25 @@
   },
   "burst": {
    "AR": {
-    "sell": "Conquest",
-    "item": "Passion"
+    "sell": "Ambition",
+    "item": "Preservation"
    },
    "MR": {
     "sell": "Ambition",
-    "item": "Betrayal"
+    "item": "Valor"
    }
   },
-  "speedy-cc-tank": {}
+  "speedy-cc-tank": {
+   "MR": {
+    "sell": "Equilibrium",
+    "item": "Empathy"
+   }
+  }
  },
  "desecrator": {
   "speedy-cc-tank": {
    "MR": {
-    "sell": "Equilibrium",
+    "sell": "Creation",
     "item": "Faith"
    }
   },

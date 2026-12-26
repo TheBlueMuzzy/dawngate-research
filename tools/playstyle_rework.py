@@ -22,6 +22,7 @@ from knobs import KNOBS, enemy_damage_split
 stat, count, burst = ps.stat, ps.count, ps.burst
 total = lambda o, s: sum(stat(n, s) for n in o)
 STAND_S, EXIT = 60.0, 600.0
+OUT = "rework"                                       # results/<OUT>_<shaper>_<style>.json (tools/clock_search.py writes "clock")
 SPEEDY = {"cc": 1.0, "live": 1.0, "casts": 0.5}
 DOT = {"burn": 1.0, "live": 0.5}                     # burn already grows with how long he lives
 BURST = {"burst": 1.0, "dive": 1.0, "gank": 0.5, "reach": 0.25}
@@ -174,7 +175,7 @@ def search(which):
     if old: names[tuple(old)] = "OLD"
     for n, o in EXTRA.get(which, {}).items(): names.setdefault(o, n)
     for i, o in enumerate(picks): names.setdefault(o, f"pick {i + 1}")
-    if judge is not BURST: names.setdefault(("Destruction",) + picks[0][:5], "Destr. 1st")      # what his rule costs or saves
+    if judge is not BURST and "Destruction" not in picks[0]: names.setdefault(("Destruction",) + picks[0][:5], "Destr. 1st")      # what his rule costs or saves
     scen = s2.scenarios_grid(); w = np.array(s2.scen_weights(scen))
     out = {"style": which, "judge": judge, "page": page, "settled": all(f in ends for f in fronts.values()), "climbs": [[list(f), seen[f]] for f in fronts.values()], "finalists": {n: {"order": list(o)} for o, n in names.items()}}
     for a in sp.ARMOR:
@@ -191,7 +192,7 @@ def search(which):
             out["finalists"][names[o]][f"armor_{a:g}"] = row
             print(f"  {names[o]:10s} {row['score']:+.3f} | " + " ".join(f"{v:+.2f}" for v in parts.values()) + " | " + " | ".join(" ".join(f"{x:.1f}" if k in ("s", "n_casts", "cc_s", "ttk") else f"{x:.2f}" for x in v) for k, v in per.items())
                   + (" | " + " ".join(f"{k}{v:.0f}" for k, v in row["sheet"].items()) if standing else "") + f" | {' > '.join(o)}", flush=True)
-    json.dump(out, open(os.path.join(gamedata.ROOT, "results", f"rework_{sh}_{style}.json"), "w", encoding="utf8", newline="\n"), indent=1)
+    json.dump(out, open(os.path.join(gamedata.ROOT, "results", f"{OUT}_{sh}_{style}.json"), "w", encoding="utf8", newline="\n"), indent=1)
     print(f"{which}: {time.time() - t0:.0f} s", flush=True)
 
 
