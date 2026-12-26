@@ -58,3 +58,15 @@ def test_the_straight_line_between_the_two_starts_is_close():
 
 def test_after_18_minutes_he_does_not_farm_between_fights():
     assert set(sp.refill(freia("Ambition"), {"level": 14, "t": 1200}, 0.05)) == {0}
+
+
+def test_fight_rhythm_off_changes_nothing_and_on_makes_the_kill_take_longer():
+    f = freia("Ambition", "Voracity", "Creation")
+    off = lg.run_duel(f, CHECK, "opener")
+    KNOBS["fight_rhythm"] = {"in_s": 1.9, "out_s": 0.0, "out_damage": 0.65}
+    never_out = lg.run_duel(f, CHECK, "opener")
+    KNOBS["fight_rhythm"] = {"in_s": 1.9, "out_s": 1.5, "out_damage": 0.65}
+    on = lg.run_duel(f, CHECK, "opener")
+    assert never_out["ttk"] == pytest.approx(off["ttk"]) and never_out["margin"] == pytest.approx(off["margin"])
+    assert off["ttk"] > 1.9 and off["ttk"] < on["ttk"] < off["ttk"] * 2.5
+    assert on["taken"] > off["taken"]          # a longer fight against the same enemy hurts more

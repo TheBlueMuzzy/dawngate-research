@@ -130,9 +130,15 @@ def run_duel(setup, check, r_policy=None, enemy=None):
     tgt.power *= phys_k
     dt = KNOBS["dt"]
     hp_at_3 = None
+    rhythm, full = KNOBS.get("fight_rhythm"), (tgt.attack, tgt.power)
     while tgt.alive and eng.t < start + KNOBS["duel_max_s"]:
+        hurts = 1.0
+        if rhythm and rhythm["out_s"] > 0:         # in, out, in: while he is out he does nothing and takes less
+            eng.backed_off = (eng.t - start) % (rhythm["in_s"] + rhythm["out_s"]) >= rhythm["in_s"] - 1e-9
+            hurts = rhythm["out_damage"] if eng.backed_off else 1.0
+            tgt.attack, tgt.power = full[0] * hurts, full[1] * hurts
         eng.step(dt, r_policy=r_policy)
-        eng.take_magic(magic_dps * dt, eng.stats())
+        eng.take_magic(magic_dps * hurts * dt, eng.stats())
         lowest = min(lowest, eng.hp)
         if hp_at_3 is None and eng.t - start >= 3.0:
             hp_at_3 = tgt.hp      # bookkeeping: burst = Health taken in the first 3 s

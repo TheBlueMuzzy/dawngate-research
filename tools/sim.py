@@ -987,7 +987,8 @@ class Engine:
     def step(self, dt, r_policy=None, window_end=None):
         st = self.stats()
         self._last_max_hp = st.max_hp
-        self.choose_and_act(st, r_policy, window_end)
+        if not getattr(self, "backed_off", False):            # out of the fight for a moment (knob fight_rhythm): no hits, no casts
+            self.choose_and_act(st, r_policy, window_end)
         if self.w_until >= self.t >= self.w_next_tick - 1e-9:
             self.w_tick(self.stats())
             self.w_next_tick += 1.0
