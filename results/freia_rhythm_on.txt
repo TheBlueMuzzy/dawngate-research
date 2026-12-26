@@ -1,0 +1,15 @@
+Ruin bought 2: -0.049 Ambition > Ruin > Voracity > Passion > Creation > Finesse
+Ruin bought 3: -0.049 Ambition > Finesse > Ruin > Passion > Creation > Voracity
+Ruin bought 4: -0.041 Ambition > Finesse > Voracity > Ruin > Creation > Passion
+Ruin bought 5: -0.043 Ambition > Finesse > Voracity > Creation > Ruin > Passion
+Ruin bought 6: -0.037 Ambition > Finesse > Voracity > Passion > Creation > Ruin
+coach now -0.069
+
+rhythm on, 27 situations: score | kill, first fight, two fights, gank | kill alive | seconds to kill after buys 2-6 | survived after buys 2-6
+  Ruin 5     -0.040 | +0.09 +0.02 -0.23 -0.02 |  28% | 5.5 5.4 5.9 5.0 5.3 | 1.04 0.95 0.88 0.78 0.87 | Ambition > Finesse > Voracity > Creation > Ruin > Passion
+  Ruin 4     -0.043 | +0.12 +0.01 -0.25 -0.02 |  27% | 5.5 5.4 4.7 5.0 5.3 | 1.04 0.95 0.79 0.78 0.87 | Ambition > Finesse > Voracity > Ruin > Creation > Passion
+  Ruin 3     -0.054 | +0.11 -0.00 -0.28 -0.03 |  26% | 5.5 4.9 4.9 5.5 5.3 | 1.04 0.85 0.84 0.82 0.87 | Ambition > Finesse > Ruin > Passion > Creation > Voracity
+  Ruin 6     -0.060 | +0.05 -0.00 -0.24 -0.03 |  29% | 5.5 5.4 6.3 6.0 5.3 | 1.04 0.95 0.77 0.79 0.87 | Ambition > Finesse > Voracity > Passion > Creation > Ruin
+  old build  -0.065 | -0.02 +0.12 -0.26 -0.06 |  44% | 6.9 5.7 7.1 7.1 5.0 | 1.03 1.15 1.15 0.91 1.26 | Ambition > Strife > Ruin > Hope > Voracity > Finesse
+  coach now  -0.068 | -0.03 -0.00 -0.20 -0.02 |  15% | 6.6 7.1 7.2 5.9 5.3 | 0.89 0.95 0.92 0.81 0.87 | Ambition > Voracity > Creation > Passion > Ruin > Finesse
+  Ruin 2     -0.077 | +0.02 -0.03 -0.27 -0.03 |  25% | 6.0 6.0 6.5 5.9 5.3 | 0.96 0.89 0.73 0.81 0.87 | Ambition > Ruin > Voracity > Passion > Creation > Finesse

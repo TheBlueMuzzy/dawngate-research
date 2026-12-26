@@ -1,0 +1,27 @@
+enemy Armor x0.0: score | gets the kill alive | seconds to kill per buy
+  +0.035 |  57% | 7.1 4.7 3.7 3.9 4.0 3.8 | Destruction > Judgement > Conquest > Vengeance > Ambition > Zeal
+  +0.036 |  56% | 7.1 4.5 3.7 3.9 4.0 3.8 | Destruction > Conquest > Judgement > Vengeance > Ambition > Zeal
+  +0.017 |  55% | 7.1 4.5 4.9 3.9 4.0 3.8 | Destruction > Conquest > Vengeance > Judgement > Ambition > Zeal
+  +0.001 |  52% | 7.1 4.5 4.9 5.2 4.0 3.8 | Destruction > Conquest > Vengeance > Ambition > Judgement > Zeal
+  +0.025 |  50% | 7.1 4.5 5.2 3.7 4.0 3.8 | Destruction > Conquest > Ambition > Judgement > Vengeance > Zeal
+  +0.032 |  55% | 8.1 4.5 3.7 3.9 4.0 3.8 | Conquest > Destruction > Judgement > Vengeance > Ambition > Zeal
+  -0.023 |  47% | 7.1 4.5 4.9 4.7 4.5 3.8 | Destruction > Conquest > Vengeance > Zeal > Ambition > Judgement
+  -0.044 |  33% | 7.1 4.5 4.9 4.7 4.5 4.1 | Destruction > Conquest > Vengeance > Zeal > Ambition > Justice
+enemy Armor x0.4: score | gets the kill alive | seconds to kill per buy
+  +0.054 |  70% | 7.3 5.0 4.1 4.5 4.8 4.2 | Destruction > Judgement > Conquest > Vengeance > Ambition > Zeal
+  +0.045 |  70% | 7.3 5.2 4.1 4.5 4.8 4.2 | Destruction > Conquest > Judgement > Vengeance > Ambition > Zeal
+  +0.016 |  66% | 7.3 5.2 6.0 4.5 4.8 4.2 | Destruction > Conquest > Vengeance > Judgement > Ambition > Zeal
+  -0.007 |  59% | 7.3 5.2 6.0 6.7 4.8 4.2 | Destruction > Conquest > Vengeance > Ambition > Judgement > Zeal
+  +0.020 |  61% | 7.3 5.2 6.5 4.6 4.8 4.2 | Destruction > Conquest > Ambition > Judgement > Vengeance > Zeal
+  +0.041 |  64% | 8.3 5.2 4.1 4.5 4.8 4.2 | Conquest > Destruction > Judgement > Vengeance > Ambition > Zeal
+  -0.023 |  57% | 7.3 5.2 6.0 5.1 5.4 4.2 | Destruction > Conquest > Vengeance > Zeal > Ambition > Judgement
+  -0.035 |  55% | 7.3 5.2 6.0 5.1 5.4 4.6 | Destruction > Conquest > Vengeance > Zeal > Ambition > Justice
+enemy Armor x1.0: score | gets the kill alive | seconds to kill per buy
+  +0.022 |  62% | 7.8 6.4 5.6 6.0 6.3 5.5 | Destruction > Judgement > Conquest > Vengeance > Ambition > Zeal
+  +0.018 |  61% | 7.8 6.2 5.6 6.0 6.3 5.5 | Destruction > Conquest > Judgement > Vengeance > Ambition > Zeal
+  -0.004 |  53% | 7.8 6.2 7.1 6.0 6.3 5.5 | Destruction > Conquest > Vengeance > Judgement > Ambition > Zeal
+  -0.022 |  45% | 7.8 6.2 7.1 7.7 6.3 5.5 | Destruction > Conquest > Vengeance > Ambition > Judgement > Zeal
+  -0.000 |  52% | 7.8 6.2 7.6 6.2 6.3 5.5 | Destruction > Conquest > Ambition > Judgement > Vengeance > Zeal
+  +0.021 |  60% | 8.4 6.2 5.6 6.0 6.3 5.5 | Conquest > Destruction > Judgement > Vengeance > Ambition > Zeal
+  -0.038 |  48% | 7.8 6.2 7.1 6.4 7.0 5.5 | Destruction > Conquest > Vengeance > Zeal > Ambition > Judgement
+  -0.055 |  41% | 7.8 6.2 7.1 6.4 7.0 5.9 | Destruction > Conquest > Vengeance > Zeal > Ambition > Justice

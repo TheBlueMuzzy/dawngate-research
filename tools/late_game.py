@@ -118,6 +118,9 @@ def run_duel(setup, check, r_policy=None, enemy=None):
     eng.grass_share = 0.0
     eng.enemy_shapers_near = 1
     eng.tick(0.0, eng.stats())
+    if "start_hp" in check:                    # he comes from another fight: the Health share he walks in with
+        eng.hp = check["start_hp"] * eng.stats().max_hp
+    lowest = eng.hp
     eng.start_fight([tgt])
     start = eng.t
     tgt.next_swing = start
@@ -127,9 +130,16 @@ def run_duel(setup, check, r_policy=None, enemy=None):
     tgt.power *= phys_k
     dt = KNOBS["dt"]
     hp_at_3 = None
+    rhythm, full = KNOBS.get("fight_rhythm"), (tgt.attack, tgt.power)
     while tgt.alive and eng.t < start + KNOBS["duel_max_s"]:
+        hurts = 1.0
+        if rhythm and rhythm["out_s"] > 0:         # in, out, in: while he is out he does nothing and takes less
+            eng.backed_off = (eng.t - start) % (rhythm["in_s"] + rhythm["out_s"]) >= rhythm["in_s"] - 1e-9
+            hurts = rhythm["out_damage"] if eng.backed_off else 1.0
+            tgt.attack, tgt.power = full[0] * hurts, full[1] * hurts
         eng.step(dt, r_policy=r_policy)
-        eng.take_magic(magic_dps * dt, eng.stats())
+        eng.take_magic(magic_dps * hurts * dt, eng.stats())
+        lowest = min(lowest, eng.hp)
         if hp_at_3 is None and eng.t - start >= 3.0:
             hp_at_3 = tgt.hp      # bookkeeping: burst = Health taken in the first 3 s
     if hp_at_3 is None:
@@ -142,6 +152,7 @@ def run_duel(setup, check, r_policy=None, enemy=None):
             "burst3": 1 - max(0.0, hp_at_3) / tgt.max_hp,
             "dealt": eng.dmg_dealt, "dealt_by": dict(eng.dealt_by), "glory": getattr(eng, "glory_dealt", 0.0),
             "dealt_src": {f"{t}:{s}": v for (t, s), v in getattr(eng, "dealt_src", {}).items()},
+            "lowest": lowest / mx,       # at or below 0 = he died on the way, whatever Lifedrain gave back after
             "hp_end": eng.hp / mx, "healed": getattr(eng, "ld_healed", 0.0), "taken": getattr(eng, "dmg_taken", 0.0)}
 
 

@@ -22,7 +22,7 @@ const D = data as unknown as {
   camps: { id: string; x: number; y: number; name: string }[]
   shapers: Record<ShaperId, ShaperData>
   items: Record<string, Item>
-  builds: { start: { items: string[] }; shapers: Record<ShaperId, { core: string[]; offensive: string[]; defensive: string[] }> }
+  builds: { shapers: Record<ShaperId, { picked_start: { item: string; potions: number }; core: string[]; offensive: string[]; defensive: string[] }> }
   passive_text?: Record<string, string>
   builds_sim: Partial<Record<ShaperId, SimBuild & { tabs?: (SimBuild & { id: string; name: string; note: string })[] }>>
 }
@@ -335,14 +335,14 @@ function Items({ sh }: { sh: ShaperId }) {
   useEffect(() => localStorage.setItem('itemView', view), [view])
   const [pick, setPick] = useState<'game' | 'sim'>(() => (localStorage.getItem('itemPick') as 'sim') || 'game')
   useEffect(() => localStorage.setItem('itemPick', pick), [pick])
-  // Build tabs (Petrus, Muzzy 2026-12-21: "Armor Bruiser, Scaling, and Burst"): one Sim's pick per tab
+  // Build tabs: one per playstyle, the same builds as the Live Coach (tools/guide_data.py). key={sh} below: each shaper remembers its own tab
   const [tabId, setTabId] = useState<string>(() => localStorage.getItem('buildTab-' + sh) || '')
   useEffect(() => { if (tabId) localStorage.setItem('buildTab-' + sh, tabId) }, [tabId, sh])
   const b = D.builds.shapers[sh], s0 = D.builds_sim?.[sh]
   const tabs = s0?.tabs
   const tab = tabs ? (tabs.find(t => t.id === tabId) ?? tabs[0]) : undefined
   const s = tab ?? s0
-  const start: [string, number?][] = [...D.builds.start.items.map(n => [n] as [string]), ['Vitality Potion', 3]]
+  const start: [string, number?][] = [[b.picked_start.item], ['Vitality Potion', b.picked_start.potions]]
   const one = (l: string[]) => l.map(n => [n] as [string])
   const rows: [string, [string, number?][]][] = pick === 'sim' && s
     ? [['Start', start], ['First back', one(s.first_back)], ['Core', one(s.core)], ['Full build', one(s.full.filter(n => !s.core.includes(n)))]]   // only what's added after the core (Muzzy 2026-12-21)
@@ -377,7 +377,7 @@ function Items({ sh }: { sh: ShaperId }) {
         ))}
         {/* Alt final (only if needed): sell one full-build item, buy this one instead; the sim says which to sell.
             No lineage here: it's just item A for item B (Muzzy 2026-12-21). */}
-        {pick === 'sim' && s?.defence && (
+        {pick === 'sim' && s?.defence?.length ? (
           <div className="step">
             <b>Alt final <small className="if">only if needed</small></b>
             <div className="swaps">
@@ -391,7 +391,7 @@ function Items({ sh }: { sh: ShaperId }) {
               ))}
             </div>
           </div>
-        )}
+        ) : null}
       </div>
       {/* the build's text and its notes come from tools/guide_data.py (each with its source) */}
       <p className="note">{pick === 'sim' && s
@@ -418,7 +418,7 @@ export default function App() {
           <div className="side"><Levels sh={sh} /><Loadout sh={sh} /></div>
         </div></section>
         <section className="band alt"><div className="wrap">
-          <Items sh={sh} />
+          <Items key={sh} sh={sh} />
         </div></section>
       </main>
       <footer className="band"><div className="wrap">

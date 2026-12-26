@@ -278,6 +278,18 @@ def test_viridian_w_recast_after_basic_and_cooldown_from_recast():
     assert eng.ready["W"] == pytest.approx(t_w2 + 13)  # rank 1 cooldown 13 from the recast
 
 
+def test_viridian_w_bonus_crits_with_the_basic():
+    # his match of 2026-12-25 (35 crits): a crit doubles basic + Surge bonus together.
+    # The sim plays the average: 20 Mastery = 20% crits = x1.2 on both parts.
+    eng = sim.make_engine(setup("viridian", "WQEWW", page={"Mastery": 20}))
+    c = creature()
+    eng.enemies = [c]
+    only(eng, "W")
+    eng.step(0.05)                                    # W1
+    run(eng, 0.5)                                     # the empowered basic
+    assert lost(c) == pytest.approx((59 + 40) * 1.2 * H)
+
+
 def test_viridian_rage_drain_heals_out_of_combat():
     # -4 Rage/s out of combat; each point heals 0.72 + 0.12 x (level - 1) + 1% Power
     eng = sim.make_engine(setup("viridian", "QEWEE"))

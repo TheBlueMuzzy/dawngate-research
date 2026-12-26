@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 results/_quick/
 results/_cache/
+results/live_feed/
+results/live_coach/

@@ -10,6 +10,7 @@ So every step below is judged by one question: **does it give the coach a table 
 - Basko — the sim's pick = his cooldown-engager build
 - Freia — guide page
 - Petrus — 3 build tabs (Armor Bruiser / Scaling / Burst) on Sim 2.0
+- ✅ released 2026-12-26: 20 playstyles, one tab each, the same builds as the Live Coach; tested starting items
 - ✅ released 2026-12-24: Salous, Desecrator, Viridian on their basic builds; Basko/Petrus/Freia refreshed with the sim's picks on the game's cooldown formula; "What the sim can't see" notes
 
 ## ✅ Done — on the work branch `dev/sim2-c` (not on the site yet)
@@ -31,10 +32,17 @@ Coach foundation: a sim that plays the early game like a real match.
 3. Back-timing table — when a back pays (Vim carried, minute, Health) → the coach's "back now?"
 4. Milestone table — when Parasite / spirit wells pay, solo or with a laner → the coach's "go now?"
 5. Playstyle builds — only for playstyles Muzzy names (e.g. on-hit Salous)
+6. ✅ (2026-12-25) Starting items: Muzzy picked Resilience + 3 potions for everyone, Power + 3 for Viridian (tools/starting_items.py → results/starting_items.txt; data: picked_start). In the Live Coach mock-up; on the guide site at the next /deliver.
+   - **Every new shaper gets this test before its start is shown** (Muzzy). tools/tests/test_starting_items.py fails and the coach refuses the shaper without it.
+   - Hunger + 1 is the close second for some, not picked: "I don't mind hunger if it's actually a healthy clear, but it doesn't really look like it". Viridian ends near full Health with any start.
+   - Time + 2 on Salous (Muzzy's idea: Time brings W back sooner, W gives Haste): the fastest clear (266 s vs 280 s) but he dies in it. W's Haste doesn't compound with Time: Time saves 11.4 s of fighting with W's Haste on, 12.4 s with it off.
+   - Life + 3 for Desecrator (the wiki's start) loses to Resilience: same clear time, 335 vs 610 Health left.
+   - Not checked against a real clear on Salous, Desecrator or Viridian.
 
-## 🚀 Later — the Live Coach (separate project step)
-- First hurdle: getting live data out of the game (self-hosted match logs: dgsim.log + matchrec_*.txt; the main server's API needs a token)
-- Then: read the match state → look up the tables → suggest. Design it in /ideate → /define when we get there.
+## 🚀 Live Coach — version 1 defined 2026-12-25 (notes/live-coach/DESIGN.md, "Version 1"), next: build it on `dev/live-feed`
+- First hurdle: getting live data out of the game (self-hosted match logs: dgsim.log + matchrec_*.txt; finished main-server matches are public, see notes/live-coach/FEED.md)
+- ✅ live data proven, screen approved, version 1 scope set
+- 🎛️ version 1 built 2026-12-25 (tools/live_coach/), waiting for his first real match with it
 
 ## Ideas
 - 2026-12-23 — Live Coach features (Muzzy): expected Vim now vs actual → ping to farm more / money pigs / spirit well caps; expected farm now vs actual; Parasite evolution timers; buff camp spawn pings; spirit well unlock + cap pings; next item to buy, updating live; "whatever is possibly useful and helpful for the player based on all the data". Data we already have for it: expected Vim curves per jungler + opening (first-clear tree, step f), camp/Parasite timings (notes/sim2/map_vim.md), next buy + swaps (coach_lookup, step g). Missing: spirit well timings as a table, a 'behind by X → do Y' table, live match data.

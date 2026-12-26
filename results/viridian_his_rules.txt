@@ -1,0 +1,44 @@
+his six in 720 orders: today's order +0.499 is number 40
+  best with Passion as buy 1: +0.345 Passion > Destruction > Judgement > Conquest > Potency > Dominance
+  best with Passion as buy 2: +0.461 Destruction > Passion > Judgement > Conquest > Potency > Dominance
+  best with Passion as buy 3: +0.491 Destruction > Judgement > Passion > Conquest > Potency > Dominance
+  best with Passion as buy 4: +0.499 Destruction > Conquest > Judgement > Passion > Potency > Dominance
+  best with Passion as buy 5: +0.524 Destruction > Conquest > Judgement > Dominance > Passion > Potency
+  best with Passion as buy 6: +0.565 Destruction > Conquest > Judgement > Dominance > Potency > Passion
+any items under his rules, settled True: +0.591 Destruction > Conquest > Judgement > Assimilation > Potency > Passion
+
+enemy Armor x0.0: score | kill, first fight, two fights | seconds to kill after buys 2-6 | damage multiple survived after buys 2-6
+  no rules       +0.687 | +1.34 +0.43 -0.00 | 3.2 2.1 1.7 1.3 0.9 | 1.49 2.70 2.75 2.41 3.95 | Destruction > Conquest > Judgement > Decay > Potency > Dominance
+  free 4         +0.639 | +1.27 +0.32 -0.01 | 3.2 2.1 1.8 1.2 1.3 | 1.49 2.70 2.34 2.20 2.18 | Destruction > Conquest > Judgement > Assimilation > Wisdom > Passion
+  free 1         +0.631 | +1.25 +0.31 -0.03 | 3.2 2.1 1.8 1.3 1.3 | 1.49 2.70 2.34 2.09 2.15 | Destruction > Conquest > Judgement > Assimilation > Potency > Passion
+  Passion 6th    +0.630 | +1.27 +0.29 -0.10 | 3.2 2.1 1.6 1.2 1.3 | 1.49 2.70 2.34 1.96 1.95 | Destruction > Conquest > Judgement > Potency > Dominance > Passion
+  free 3         +0.618 | +1.24 +0.31 -0.09 | 3.2 2.1 1.6 1.4 1.4 | 1.49 2.70 2.43 2.05 2.00 | Destruction > Conquest > Judgement > Pain > Potency > Passion
+  his six, P 5   +0.618 | +1.23 +0.32 -0.04 | 3.2 2.1 1.6 1.6 1.3 | 1.49 2.70 2.19 2.16 1.95 | Destruction > Conquest > Judgement > Dominance > Passion > Potency
+  free 2         +0.617 | +1.23 +0.33 -0.08 | 3.2 2.1 1.7 1.4 1.4 | 1.49 2.70 2.58 2.14 2.15 | Destruction > Conquest > Judgement > Hostility > Potency > Passion
+  coach now      +0.596 | +1.18 +0.31 -0.03 | 3.2 2.1 2.1 1.7 1.3 | 1.49 2.70 2.34 2.08 1.95 | Destruction > Conquest > Judgement > Passion > Potency > Dominance
+  his six, P 3   +0.549 | +1.09 +0.27 -0.04 | 3.4 3.3 2.1 1.7 1.3 | 1.50 1.52 2.34 2.08 1.95 | Destruction > Judgement > Passion > Conquest > Potency > Dominance
+  his six, P 2   +0.533 | +1.05 +0.27 -0.01 | 4.7 3.3 2.1 1.7 1.3 | 1.37 1.52 2.34 2.08 1.95 | Destruction > Passion > Judgement > Conquest > Potency > Dominance
+
+enemy Armor x0.4: score | kill, first fight, two fights | seconds to kill after buys 2-6 | damage multiple survived after buys 2-6
+  no rules       +0.588 | +1.18 +0.33 -0.11 | 3.6 2.8 2.1 1.8 1.4 | 1.44 1.94 2.48 2.25 2.17 | Destruction > Conquest > Judgement > Decay > Potency > Dominance
+  free 4         +0.544 | +1.10 +0.24 -0.10 | 3.6 2.8 2.3 1.9 2.0 | 1.44 1.94 2.11 1.97 1.95 | Destruction > Conquest > Judgement > Assimilation > Wisdom > Passion
+  free 1         +0.537 | +1.08 +0.22 -0.11 | 3.6 2.8 2.3 1.9 2.1 | 1.44 1.94 2.11 1.89 1.79 | Destruction > Conquest > Judgement > Assimilation > Potency > Passion
+  Passion 6th    +0.530 | +1.10 +0.20 -0.19 | 3.6 2.8 2.4 1.7 1.9 | 1.44 1.94 1.81 1.91 1.79 | Destruction > Conquest > Judgement > Potency > Dominance > Passion
+  free 3         +0.529 | +1.09 +0.20 -0.18 | 3.6 2.8 2.3 2.0 2.0 | 1.44 1.94 1.98 1.80 1.87 | Destruction > Conquest > Judgement > Pain > Potency > Passion
+  free 2         +0.527 | +1.08 +0.23 -0.17 | 3.6 2.8 2.3 2.0 2.1 | 1.44 1.94 2.25 1.92 1.89 | Destruction > Conquest > Judgement > Hostility > Potency > Passion
+  his six, P 5   +0.506 | +1.04 +0.20 -0.16 | 3.6 2.8 2.3 2.4 1.9 | 1.44 1.94 1.95 1.65 1.79 | Destruction > Conquest > Judgement > Dominance > Passion > Potency
+  coach now      +0.497 | +1.00 +0.21 -0.13 | 3.6 2.8 3.0 2.4 1.9 | 1.44 1.94 1.70 1.71 1.79 | Destruction > Conquest > Judgement > Passion > Potency > Dominance
+  his six, P 3   +0.469 | +0.95 +0.21 -0.10 | 3.6 3.9 3.0 2.4 1.9 | 1.58 1.55 1.70 1.71 1.79 | Destruction > Judgement > Passion > Conquest > Potency > Dominance
+  his six, P 2   +0.436 | +0.87 +0.19 -0.10 | 5.9 3.9 3.0 2.4 1.9 | 1.22 1.55 1.70 1.71 1.79 | Destruction > Passion > Judgement > Conquest > Potency > Dominance
+
+enemy Armor x1.0: score | kill, first fight, two fights | seconds to kill after buys 2-6 | damage multiple survived after buys 2-6
+  no rules       +0.437 | +0.93 +0.13 -0.30 | 4.4 3.5 3.0 2.8 2.4 | 1.27 1.37 1.67 1.50 1.60 | Destruction > Conquest > Judgement > Decay > Potency > Dominance
+  Passion 6th    +0.395 | +0.87 +0.04 -0.34 | 4.4 3.5 3.3 2.7 3.1 | 1.27 1.37 1.27 1.21 1.29 | Destruction > Conquest > Judgement > Potency > Dominance > Passion
+  free 3         +0.389 | +0.85 +0.04 -0.33 | 4.4 3.5 3.1 2.9 3.3 | 1.27 1.37 1.40 1.29 1.19 | Destruction > Conquest > Judgement > Pain > Potency > Passion
+  free 2         +0.384 | +0.83 +0.07 -0.32 | 4.4 3.5 3.3 3.0 3.4 | 1.27 1.37 1.32 1.37 1.26 | Destruction > Conquest > Judgement > Hostility > Potency > Passion
+  free 1         +0.384 | +0.82 +0.06 -0.26 | 4.4 3.5 3.3 3.1 3.6 | 1.27 1.37 1.24 1.28 1.15 | Destruction > Conquest > Judgement > Assimilation > Potency > Passion
+  his six, P 5   +0.378 | +0.83 +0.05 -0.30 | 4.4 3.5 3.1 3.7 3.1 | 1.27 1.37 1.30 1.10 1.29 | Destruction > Conquest > Judgement > Dominance > Passion > Potency
+  free 4         +0.378 | +0.81 +0.05 -0.26 | 4.4 3.5 3.3 3.3 3.8 | 1.27 1.37 1.24 1.22 1.19 | Destruction > Conquest > Judgement > Assimilation > Wisdom > Passion
+  coach now      +0.367 | +0.77 +0.08 -0.25 | 4.4 3.5 3.9 3.9 3.1 | 1.27 1.37 1.28 1.19 1.29 | Destruction > Conquest > Judgement > Passion > Potency > Dominance
+  his six, P 3   +0.330 | +0.70 +0.08 -0.24 | 4.3 5.8 3.9 3.9 3.1 | 1.43 1.18 1.28 1.19 1.29 | Destruction > Judgement > Passion > Conquest > Potency > Dominance
+  his six, P 2   +0.289 | +0.61 +0.05 -0.24 | 7.6 5.8 3.9 3.9 3.1 | 0.93 1.18 1.28 1.19 1.29 | Destruction > Passion > Judgement > Conquest > Potency > Dominance

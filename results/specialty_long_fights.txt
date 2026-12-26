@@ -1,0 +1,72 @@
+
+freia armor x0.4: damage multiple survived with enemy Health x1 x2 x3 x4 | seconds
+  onhit 1      1.00 1.31 1.64 1.86 |  3.7  6.3  9.7 13.6 Ambition>Strife>Ruin>Hope>Voracity>Finesse
+  basic        0.96 1.33 1.55 1.69 |  3.9  6.5 11.1 16.5 Ambition>Strife>Equilibrium>Voracity>Judgement>Valor
+  onhit 5      0.99 1.30 1.55 1.77 |  3.7  6.3  9.9 13.9 Ambition>Strife>Ruin>Hope>Voracity>Resonance
+  onhit 4      1.02 1.32 1.50 1.54 |  3.7  6.4 10.1 15.0 Ambition>Strife>Finesse>Hope>Betrayal>Voracity
+  onhit 2      1.00 1.25 1.47 1.75 |  3.6  6.2  9.7 13.3 Ambition>Strife>Ruin>Hope>Finesse>Vengeance
+  onhit 3      1.04 1.37 1.44 1.51 |  4.0  7.0 12.5 18.2 Ambition>Strife>Creation>Hope>Voracity>Finesse
+  on-hit seed  0.73 1.11 1.39 1.72 |  3.5  5.7  8.6 12.0 Ambition>Finesse>Voracity>Ruin>Betrayal>Zeal
+  Amb J C Vor  0.77 1.05 1.35 1.67 |  3.3  5.7  8.6 12.2 Ambition>Judgement>Conquest>Voracity>Ruin>Finesse
+  Amb C Vor J  0.82 1.10 1.35 1.60 |  3.3  5.6  8.7 12.5 Ambition>Conquest>Voracity>Judgement>Finesse>Justice
+  D C Amb Vor  1.05 1.00 1.29 1.46 |  2.8  5.2  7.2 10.4 Destruction>Conquest>Ambition>Voracity>Judgement>Valor
+  kill 1       1.14 0.97 1.17 1.34 |  2.4  4.9  6.9  9.4 Destruction>Conquest>Judgement>Ambition>Decay>Rampancy
+  live guide   0.77 1.04 1.16 1.37 |  3.8  6.9 11.5 16.7 Voracity>Ambition>Creation>Justice>Zeal>Rebirth
+  kill 5       1.09 0.99 1.14 1.31 |  2.4  4.7  6.8  9.2 Destruction>Conquest>Judgement>Ambition>Decay>Rage
+  kill 3       1.11 0.98 1.14 1.32 |  2.4  4.8  6.8  9.3 Destruction>Conquest>Judgement>Ambition>Decay>Justice
+  kill 4       1.09 0.98 1.12 1.30 |  2.4  4.8  6.8  9.3 Destruction>Conquest>Judgement>Ambition>Decay>Resonance
+  kill 2       1.09 0.98 1.12 1.28 |  2.4  4.8  6.8  9.3 Destruction>Conquest>Judgement>Ambition>Decay>Chaos
+  kill seed    0.97 0.85 0.92 0.98 |  2.4  4.7  6.5  8.9 Destruction>Conquest>Judgement>Decay>Potency>Dominance
+
+freia armor x1.0: damage multiple survived with enemy Health x1 x2 x3 x4 | seconds
+  onhit 1      1.09 1.32 1.65 1.81 |  4.0  6.9 11.1 15.8 Ambition>Strife>Ruin>Hope>Voracity>Finesse
+  onhit 5      1.04 1.31 1.62 1.75 |  4.1  6.9 11.3 16.1 Ambition>Strife>Ruin>Hope>Voracity>Resonance
+  basic        1.13 1.35 1.62 1.71 |  4.2  7.2 12.9 19.0 Ambition>Strife>Equilibrium>Voracity>Judgement>Valor
+  on-hit seed  0.85 1.08 1.58 1.79 |  3.9  6.2  9.6 13.6 Ambition>Finesse>Voracity>Ruin>Betrayal>Zeal
+  onhit 2      1.13 1.26 1.57 1.74 |  3.9  6.8 10.9 15.3 Ambition>Strife>Ruin>Hope>Finesse>Vengeance
+  onhit 4      1.15 1.32 1.56 1.59 |  4.0  7.0 11.5 17.1 Ambition>Strife>Finesse>Hope>Betrayal>Voracity
+  Amb C Vor J  0.89 1.11 1.55 1.70 |  3.6  6.1  9.7 14.1 Ambition>Conquest>Voracity>Judgement>Finesse>Justice
+  Amb J C Vor  0.92 1.14 1.52 1.72 |  3.5  6.0  9.5 13.8 Ambition>Judgement>Conquest>Voracity>Ruin>Finesse
+  onhit 3      1.13 1.32 1.45 1.53 |  4.5  8.0 14.4 20.7 Ambition>Strife>Creation>Hope>Voracity>Finesse
+  D C Amb Vor  0.89 0.99 1.39 1.46 |  3.2  5.9  8.5 12.6 Destruction>Conquest>Ambition>Voracity>Judgement>Valor
+  kill 5       1.06 0.96 1.27 1.31 |  2.9  5.3  7.7 10.9 Destruction>Conquest>Judgement>Ambition>Decay>Rage
+  kill 1       1.12 0.98 1.26 1.29 |  2.9  5.5  8.0 11.5 Destruction>Conquest>Judgement>Ambition>Decay>Rampancy
+  kill 3       1.09 0.95 1.22 1.32 |  2.9  5.4  7.9 11.1 Destruction>Conquest>Judgement>Ambition>Decay>Justice
+  live guide   0.86 1.05 1.21 1.42 |  4.3  7.6 13.5 19.2 Voracity>Ambition>Creation>Justice>Zeal>Rebirth
+  kill 4       1.07 0.93 1.21 1.31 |  2.9  5.4  7.8 11.1 Destruction>Conquest>Judgement>Ambition>Decay>Resonance
+  kill 2       1.07 0.94 1.20 1.28 |  2.9  5.4  7.9 11.2 Destruction>Conquest>Judgement>Ambition>Decay>Chaos
+  kill seed    1.00 0.81 1.00 1.02 |  2.8  5.2  7.6 10.5 Destruction>Conquest>Judgement>Decay>Potency>Dominance
+
+salous armor x0.4: damage multiple survived with enemy Health x1 x2 x3 x4 | seconds
+  guide        1.35 1.25 1.21 1.23 |  4.7  9.7 14.8 20.3 Judgement>Strife>Conquest>Ambition>Rampancy>Justice
+  on-hit seed  0.81 1.05 1.18 1.34 |  5.7 10.9 16.2 21.1 Ambition>Conquest>Vengeance>Voracity>Ruin>Finesse
+  onhit 3      1.31 1.20 1.17 1.19 |  3.4  7.7 12.3 16.9 Destruction>Judgement>Conquest>Ambition>Betrayal>Voracity
+  onhit 4      1.29 1.15 1.16 1.19 |  3.3  7.6 12.1 16.3 Destruction>Judgement>Conquest>Ambition>Betrayal>Ruin
+  onhit 5      1.29 1.16 1.16 1.15 |  3.3  7.6 12.1 16.5 Destruction>Judgement>Conquest>Ambition>Betrayal>Finesse
+  onhit 2      1.31 1.16 1.15 1.24 |  3.3  7.6 11.9 15.8 Destruction>Judgement>Conquest>Ambition>Ruin>Creation
+  C J Amb Veng 1.03 1.06 1.13 1.24 |  5.2  9.9 14.9 19.4 Conquest>Judgement>Ambition>Vengeance>Voracity>Ruin
+  onhit 1      1.35 1.20 1.13 1.15 |  3.4  7.7 12.4 16.9 Destruction>Judgement>Conquest>Ambition>Betrayal>Vengeance
+  kill 2       1.70 1.14 1.11 1.12 |  2.7  7.3 11.2 14.9 Destruction>Decay>Conquest>Judgement>Assimilation>Pain
+  kill 4       1.72 1.14 1.11 1.10 |  2.7  7.4 11.3 14.9 Destruction>Decay>Conquest>Judgement>Assimilation>Wisdom
+  suggested    0.93 1.02 1.09 1.17 |  6.6 13.5 19.9 26.9 Vengeance>Passion>Betrayal>Ambition>Adamance>Conquest
+  kill 3       1.69 1.14 1.09 1.09 |  2.7  7.4 11.3 14.9 Destruction>Decay>Conquest>Judgement>Assimilation>Supremacy
+  kill seed    1.58 1.13 1.04 1.03 |  2.8  7.2 10.9 14.6 Destruction>Conquest>Judgement>Decay>Potency>Dominance
+  kill 1       1.66 1.04 0.98 0.93 |  2.6  7.4 11.4 15.7 Destruction>Judgement>Divinity>Conquest>Wisdom>Decay
+  kill 5       1.64 1.02 0.94 0.90 |  2.6  7.5 11.6 15.9 Destruction>Judgement>Divinity>Conquest>Wisdom>Preservation
+
+salous armor x1.0: damage multiple survived with enemy Health x1 x2 x3 x4 | seconds
+  on-hit seed  0.84 1.05 1.22 1.36 |  6.3 12.2 17.9 23.5 Ambition>Conquest>Vengeance>Voracity>Ruin>Finesse
+  guide        1.17 1.16 1.21 1.23 |  5.8 11.6 17.2 22.9 Judgement>Strife>Conquest>Ambition>Rampancy>Justice
+  C J Amb Veng 0.98 1.06 1.13 1.23 |  5.7 11.0 16.6 21.9 Conquest>Judgement>Ambition>Vengeance>Voracity>Ruin
+  onhit 3      1.05 1.18 1.12 1.14 |  4.5  9.0 14.5 19.5 Destruction>Judgement>Conquest>Ambition>Betrayal>Voracity
+  onhit 2      0.99 1.08 1.12 1.18 |  4.5  8.8 13.8 18.2 Destruction>Judgement>Conquest>Ambition>Ruin>Creation
+  suggested    0.91 1.04 1.12 1.19 |  7.4 14.8 22.2 29.8 Vengeance>Passion>Betrayal>Ambition>Adamance>Conquest
+  onhit 4      1.05 1.13 1.12 1.15 |  4.5  8.9 14.1 18.6 Destruction>Judgement>Conquest>Ambition>Betrayal>Ruin
+  onhit 5      1.06 1.15 1.12 1.12 |  4.5  8.8 14.1 18.9 Destruction>Judgement>Conquest>Ambition>Betrayal>Finesse
+  onhit 1      1.08 1.15 1.10 1.12 |  4.5  9.2 14.6 19.5 Destruction>Judgement>Conquest>Ambition>Betrayal>Vengeance
+  kill 4       1.26 1.08 1.08 1.09 |  3.7  8.4 13.1 17.0 Destruction>Decay>Conquest>Judgement>Assimilation>Wisdom
+  kill 2       1.25 1.07 1.07 1.10 |  3.7  8.4 13.1 16.8 Destruction>Decay>Conquest>Judgement>Assimilation>Pain
+  kill 3       1.25 1.07 1.06 1.07 |  3.7  8.4 13.1 17.0 Destruction>Decay>Conquest>Judgement>Assimilation>Supremacy
+  kill seed    1.17 1.08 1.05 1.04 |  3.7  7.9 12.2 16.3 Destruction>Conquest>Judgement>Decay>Potency>Dominance
+  kill 1       1.16 1.04 0.92 0.91 |  3.6  8.2 13.6 18.0 Destruction>Judgement>Divinity>Conquest>Wisdom>Decay
+  kill 5       1.15 0.99 0.90 0.87 |  3.6  8.4 13.8 18.5 Destruction>Judgement>Divinity>Conquest>Wisdom>Preservation

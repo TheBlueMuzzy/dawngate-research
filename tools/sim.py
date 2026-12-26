@@ -454,8 +454,13 @@ class Engine:
             self.reaper_until = t + 10
         return dmg
 
+    def relentless(self, t):
+        return 50.0 if getattr(self, "relentless_until", -1.0) > t else 0.0
+
     def on_damage(self, tgt, dmg, kind, tag, st):
         t, fx = self.t, self.fx
+        if fx.get("relentless"):          # Pursuit: he runs 50 faster, the enemy 50 slower, for 2 s (gank chase and escape)
+            self.relentless_until = t + 2.0
         # Hope (Avatar), game files: each non-item hit we deal adds 1 s, up to 3 times
         if self.avatar_until > t and self.avatar_ext < 3:
             self.avatar_until += 1.0
@@ -982,7 +987,8 @@ class Engine:
     def step(self, dt, r_policy=None, window_end=None):
         st = self.stats()
         self._last_max_hp = st.max_hp
-        self.choose_and_act(st, r_policy, window_end)
+        if not getattr(self, "backed_off", False):            # out of the fight for a moment (knob fight_rhythm): no hits, no casts
+            self.choose_and_act(st, r_policy, window_end)
         if self.w_until >= self.t >= self.w_next_tick - 1e-9:
             self.w_tick(self.stats())
             self.w_next_tick += 1.0
@@ -2249,9 +2255,13 @@ class ViridianEngine(Engine):
         emp = self.w_emp_until >= t
         if emp and tgt.alive:
             # Surge: the next basic's bonus (part of the basic: no second
-            # round of procs). Where the game adds it is UNSURE.
+            # round of procs). It crits with the basic (his match of 2026-12-25,
+            # tools/viridian_log_check.py): the average crit, like basic_attack.
             self.w_emp_until = -1.0
-            self.hit(tgt, vr.w_bonus(self.ranks["W"], st.power), "phys", "basic", st=st, procs=False)
+            raw = vr.w_bonus(self.ranks["W"], st.power)
+            if KNOBS["viridian_w_crits"]:
+                raw *= 1 + min(1.0, st.mastery / 100.0) * (1.0 + self.fx.get("obliterate", 0))
+            self.hit(tgt, raw, "phys", "basic", st=st, procs=False)
             if self.w_window_until >= t:
                 self.w_recast_ok = True             # that hit unlocks the recast
         landed = tgt.alive
@@ -2782,10 +2792,11 @@ def run_gank_classic(setup, level, target_move, r_policy=None):
             speed = tgt.move * (1 - (bk.W_SLOW if chained else 0.0))
             if tgt.slow_until > t:         # another slow (Salous's R)
                 speed *= 1 - tgt.slow_pct
+            speed = max(0.0, speed - eng.relentless(t))
             eng.gap += speed * dt
         # Basko walks after it when he is not casting
         if eng.gap > bk.ATTACK_RANGE and t >= eng.cast_lock:
-            eng.gap = max(bk.ATTACK_RANGE, eng.gap - st.move * dt)
+            eng.gap = max(bk.ATTACK_RANGE, eng.gap - (st.move + eng.relentless(t)) * dt)
         if eng.gap > bk.W_BREAK and eng.w_links:
             eng.w_links = []       # the chain breaks
         if contact is None and eng.gap <= bk.ATTACK_RANGE:
@@ -2977,12 +2988,13 @@ def run_gank(setup, level, target_move, r_policy=None, approach=None, enemy=None
             speed = tgt.move * (1 - (bk.W_SLOW if chained else 0.0))
             if tgt.slow_until > t:         # another slow (Salous's R)
                 speed *= 1 - tgt.slow_pct
+            speed = max(0.0, speed - eng.relentless(t))
             eng.gap += speed * dt
             run += speed * dt
         # he runs after it when he is not casting (his speed: Outrider,
         # Salous's passive, Petrus's spin, Scavenger all count here)
         if eng.gap > bk.ATTACK_RANGE and t >= eng.cast_lock:
-            eng.gap = max(bk.ATTACK_RANGE, eng.gap - st.move * dt)
+            eng.gap = max(bk.ATTACK_RANGE, eng.gap - (st.move + eng.relentless(t)) * dt)
         if eng.gap > bk.W_BREAK and eng.w_links:
             eng.w_links = []       # the chain breaks
         if contact is None and eng.gap <= bk.ATTACK_RANGE:
@@ -3052,7 +3064,7 @@ def escape(eng, distance, partner, p_int, magic_dps, partners):
         st = eng.stats()
         eng._last_max_hp = st.max_hp
         eng.tick(dt, st)
-        moved = st.move * dt if t >= eng.cast_lock else 0.0
+        moved = (st.move + eng.relentless(t)) * dt if t >= eng.cast_lock else 0.0
         left -= moved
         # the partner keeps up if it is as fast (except while it swings);
         # it never gets ahead of him

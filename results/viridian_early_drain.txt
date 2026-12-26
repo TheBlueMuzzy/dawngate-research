@@ -1,0 +1,45 @@
+2 items, 12.6 min, now (Passion 6th)  Health after each camp from 35%: [48, 88, 85, 88, 94, 94, 94, 89] | seconds [37, 49, 63, 79, 93, 101, 113, 129] | lowest 31% | Destruction + Conquest
+2 items, 12.6 min, Passion 4th        Health after each camp from 35%: [48, 88, 85, 88, 94, 94, 94, 89] | seconds [37, 49, 63, 79, 93, 101, 113, 129] | lowest 31% | Destruction + Conquest
+2 items, 12.6 min, Passion 3rd        Health after each camp from 35%: [48, 88, 85, 88, 94, 94, 94, 89] | seconds [37, 49, 63, 79, 93, 101, 113, 129] | lowest 31% | Destruction + Conquest
+2 items, 12.9 min, Passion 2nd        Health after each camp from 35%: [88, 88, 88, 88, 94, 94, 94, 94] | seconds [40, 57, 73, 92, 106, 121, 136, 154] | lowest 31% | Destruction + Passion
+2 items, 12.6 min, Ambition 2nd       Health after each camp from 35%: [88, 88, 88, 88, 94, 94, 94, 94] | seconds [40, 53, 68, 85, 102, 112, 124, 140] | lowest 31% | Destruction + Ambition
+2 items, 12.6 min, Ambition 3rd       Health after each camp from 35%: [48, 88, 85, 88, 94, 94, 94, 89] | seconds [37, 49, 63, 79, 93, 101, 113, 129] | lowest 31% | Destruction + Conquest
+2 items, 12.6 min, Conquest, Passion  Health after each camp from 35%: [88, 88, 88, 88, 94, 94, 94, 94] | seconds [38, 52, 66, 82, 99, 109, 121, 137] | lowest 31% | Conquest + Passion
+3 items, 15.5 min, now (Passion 6th)  Health after each camp from 35%: [62, 79, 90, 91, 96, 96, 96, 94] | seconds [37, 47, 63, 79, 93, 100, 111, 126] | lowest 32% | Destruction + Conquest + Judgement
+3 items, 15.5 min, Passion 4th        Health after each camp from 35%: [62, 79, 90, 91, 96, 96, 96, 94] | seconds [37, 47, 63, 79, 93, 100, 111, 126] | lowest 32% | Destruction + Conquest + Judgement
+3 items, 15.9 min, Passion 3rd        Health after each camp from 35%: [90, 90, 90, 90, 95, 95, 95, 95] | seconds [37, 47, 63, 79, 93, 103, 114, 129] | lowest 31% | Destruction + Conquest + Passion
+3 items, 15.9 min, Passion 2nd        Health after each camp from 35%: [90, 90, 90, 90, 95, 95, 95, 95] | seconds [37, 47, 63, 79, 93, 103, 114, 129] | lowest 31% | Destruction + Passion + Conquest
+3 items, 15.5 min, Ambition 2nd       Health after each camp from 35%: [90, 90, 90, 90, 95, 95, 95, 95] | seconds [35, 47, 60, 75, 88, 99, 110, 124] | lowest 31% | Destruction + Ambition + Conquest
+3 items, 15.5 min, Ambition 3rd       Health after each camp from 35%: [90, 90, 90, 90, 95, 95, 95, 95] | seconds [35, 47, 60, 75, 88, 99, 110, 124] | lowest 31% | Destruction + Conquest + Ambition
+3 items, 15.9 min, Conquest, Passion  Health after each camp from 35%: [90, 90, 90, 90, 95, 95, 95, 95] | seconds [37, 47, 63, 79, 93, 103, 114, 129] | lowest 31% | Conquest + Passion + Destruction
+4 items, 18.8 min, now (Passion 6th)  Health after each camp from 35%: [63, 78, 90, 91, 96, 96, 96, 96] | seconds [35, 46, 59, 74, 86, 94, 105, 118] | lowest 32% | Destruction + Conquest + Judgement + Potency
+4 items, 18.8 min, Passion 4th        Health after each camp from 35%: [91, 91, 91, 91, 96, 96, 96, 96] | seconds [37, 47, 61, 77, 92, 101, 113, 126] | lowest 32% | Destruction + Conquest + Judgement + Passion
+4 items, 18.8 min, Passion 3rd        Health after each camp from 35%: [91, 91, 91, 91, 96, 96, 96, 96] | seconds [37, 47, 61, 77, 92, 101, 113, 126] | lowest 32% | Destruction + Conquest + Passion + Judgement
+4 items, 18.8 min, Passion 2nd        Health after each camp from 35%: [91, 91, 91, 91, 96, 96, 96, 96] | seconds [37, 47, 61, 77, 92, 101, 113, 126] | lowest 32% | Destruction + Passion + Conquest + Judgement
+4 items, 18.5 min, Ambition 2nd       Health after each camp from 35%: [91, 91, 91, 91, 96, 96, 96, 96] | seconds [35, 46, 60, 75, 87, 96, 106, 119] | lowest 32% | Destruction + Ambition + Conquest + Judgement
+4 items, 18.5 min, Ambition 3rd       Health after each camp from 35%: [91, 91, 91, 91, 96, 96, 96, 96] | seconds [35, 46, 60, 75, 87, 96, 106, 119] | lowest 32% | Destruction + Conquest + Ambition + Judgement
+4 items, 18.8 min, Conquest, Passion  Health after each camp from 35%: [91, 91, 91, 91, 96, 96, 96, 96] | seconds [37, 47, 61, 77, 92, 101, 113, 126] | lowest 32% | Conquest + Passion + Destruction + Judgement
+enemy Armor x0: score, kill, race | seconds to kill after buys 2-6 | damage multiple survived after buys 2-6
+  now (Passion 6th)  +0.691 +1.27 +0.34 | 3.2 2.1 1.6 1.2 1.3 | 1.59 2.85 2.46 2.01 2.08
+  Passion 4th        +0.654 +1.18 +0.38 | 3.2 2.1 2.1 1.7 1.3 | 1.59 2.85 2.63 2.33 2.08
+  Passion 3rd        +0.618 +1.11 +0.35 | 3.2 3.2 2.1 1.7 1.3 | 1.59 1.69 2.63 2.33 2.08
+  Passion 2nd        +0.593 +1.05 +0.36 | 4.7 3.2 2.1 1.7 1.3 | 1.53 1.69 2.63 2.33 2.08
+  Ambition 2nd       +0.607 +1.08 +0.36 | 4.5 3.2 2.2 1.6 1.3 | 1.45 1.71 2.49 2.29 2.14
+  Ambition 3rd       +0.630 +1.12 +0.36 | 3.2 3.2 2.2 1.6 1.3 | 1.59 1.71 2.49 2.29 2.14
+  Conquest, Passion  +0.528 +0.97 +0.32 | 5.5 3.2 2.1 1.7 1.3 | 1.31 1.69 2.63 2.33 2.08
+enemy Armor x0.4: score, kill, race | seconds to kill after buys 2-6 | damage multiple survived after buys 2-6
+  now (Passion 6th)  +0.591 +1.10 +0.25 | 3.6 2.8 2.4 1.7 1.9 | 1.51 2.06 1.92 1.99 1.94
+  Passion 4th        +0.556 +1.00 +0.28 | 3.6 2.8 3.0 2.4 1.9 | 1.51 2.06 1.95 1.91 1.94
+  Passion 3rd        +0.530 +0.95 +0.27 | 3.6 3.9 3.0 2.4 1.9 | 1.51 1.46 1.95 1.91 1.94
+  Passion 2nd        +0.492 +0.87 +0.26 | 5.9 3.9 3.0 2.4 1.9 | 1.23 1.46 1.95 1.91 1.94
+  Ambition 2nd       +0.502 +0.88 +0.27 | 5.9 4.2 2.8 2.4 1.9 | 1.24 1.37 1.94 1.79 1.97
+  Ambition 3rd       +0.540 +0.96 +0.29 | 3.6 4.2 2.8 2.4 1.9 | 1.51 1.37 1.94 1.79 1.97
+  Conquest, Passion  +0.436 +0.81 +0.23 | 6.6 3.9 3.0 2.4 1.9 | 1.16 1.46 1.95 1.91 1.94
+enemy Armor x1: score, kill, race | seconds to kill after buys 2-6 | damage multiple survived after buys 2-6
+  now (Passion 6th)  +0.455 +0.87 +0.10 | 4.4 3.5 3.3 2.7 3.1 | 1.29 1.43 1.34 1.28 1.45
+  Passion 4th        +0.423 +0.77 +0.14 | 4.4 3.5 3.9 3.9 3.1 | 1.29 1.43 1.36 1.32 1.45
+  Passion 3rd        +0.390 +0.71 +0.13 | 4.4 5.4 3.9 3.9 3.1 | 1.29 1.16 1.36 1.32 1.45
+  Passion 2nd        +0.345 +0.62 +0.10 | 7.6 5.4 3.9 3.9 3.1 | 0.93 1.16 1.36 1.32 1.45
+  Ambition 2nd       +0.355 +0.64 +0.11 | 7.5 5.5 4.3 3.7 2.9 | 0.98 1.06 1.43 1.31 1.48
+  Ambition 3rd       +0.397 +0.72 +0.13 | 4.4 5.5 4.3 3.7 2.9 | 1.29 1.06 1.43 1.31 1.48
+  Conquest, Passion  +0.309 +0.59 +0.10 | 7.7 5.4 3.9 3.9 3.1 | 0.93 1.16 1.36 1.32 1.45

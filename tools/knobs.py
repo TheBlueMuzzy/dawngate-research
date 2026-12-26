@@ -494,6 +494,10 @@ KNOBS = {
     ],
     "duel_late_levels": [11, 16],     # the levels that make up the "late" score
     "duel_max_s": 40.0,
+    # The rhythm of a real fight (Muzzy, 2026-12-26): he goes in, backs off or chases, goes back in. None = he never stops hitting.
+    # Measured over 178 fights in his 7 recorded matches (tools/live_feed/momentum.mjs): in 1.9 s, out 1.5 s, and while out he still
+    # takes about 0.65 of the damage a second = {"in_s": 1.9, "out_s": 1.5, "out_damage": 0.65}
+    "fight_rhythm": None,
     # "Early + late" score used to re-rank pages (tools/late_game.py; the main
     # pipeline still optimises the early score only):
     #   early = the balanced score (levels 1-6 clear + ganks)
@@ -672,6 +676,9 @@ KNOBS = {
     # GAME FILES: timeToRelease 0.4 (the most a dash takes); in a camp the
     # dash is short, so this is on the slow side (UNSURE).
     "viridian_w_cast_s": 0.4,
+    # Surge's bonus damage crits with the basic it rides on. MEASURED
+    # (2026-12-25, 35 crits in his match). False = the sim before that day.
+    "viridian_w_crits": True,
     # Heartstrike (E): cast it once Rage is at least this much (or when it
     # would kill its target). A play choice, MEASURED (2026-12-22, first
     # clear, his QEWEE Ravager setup): 100 Rage 171.2 s of fights, 80 172.3,
