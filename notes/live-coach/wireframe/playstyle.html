@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playstyle screen (picture)</title>
+<!-- A picture of the playstyle screen for Muzzy to approve. Not wired to the game. Colours, fonts and sizes = tools/live_coach/page.html. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#111214;--panel:#1b1c20;--tile:#2a2b31;--ink:#f3f1ea;--dim:#b9b7ae;--gold:#e6c263}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(11px,min(1vw,1.76vh),32px);background:var(--bg)}
+body{margin:0;color:var(--ink);font:1.15rem/1.3 "Source Sans 3",system-ui,sans-serif}
+img{display:block}
+.serif{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+#pick{height:calc(100vh - 60px);padding:2.5rem 3rem;display:grid;grid-template-columns:24rem minmax(0,1fr);gap:3.5rem;align-items:center}
+#who{text-align:center}
+#who img{width:24rem;height:24rem;border-radius:1rem}
+#who h1{font-size:4.6rem;margin-top:1.6rem}
+#who p{margin:.7rem 0 0;font-size:1.9rem;font-weight:600;color:var(--gold)}
+#styles{display:grid;gap:1.2rem}
+.style{width:100%;padding:1.8rem 2.2rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.4rem;align-items:center;text-align:left;font:inherit;color:inherit;background:var(--panel);border:.25rem solid #4a4b53;border-radius:1rem;cursor:pointer;transition:background .12s,border-color .12s}
+.style:hover,.style:focus-visible{background:var(--tile);border-color:var(--gold);outline:none}
+.style .serif{display:block;font-size:3rem}
+.style .line{display:block;margin-top:.6rem;font-size:1.6rem;font-weight:600;color:var(--dim);text-wrap:balance}
+.six{display:grid;grid-template-columns:repeat(6,5.6rem);gap:.8rem}
+.six span{text-align:center;font-size:1.1rem;font-weight:600;color:var(--dim)}
+.six img{width:5.6rem;height:5.6rem;border-radius:.6rem;margin-bottom:.4rem}
+.style:disabled{cursor:default;background:none;border-style:dashed;border-color:#3a3b42;padding-block:1.4rem}
+.style:disabled:hover{background:none}
+.style:disabled .serif{color:#8d8c86}
+.soon{font-size:1.5rem;font-weight:700;color:#8d8c86}
+/* four or more buttons */
+.many .style{padding-block:1.1rem}.many #styles,#styles.many{gap:.9rem}.many .style:disabled{padding-block:.9rem}
+#done{height:calc(100vh - 60px);display:grid;place-content:center;justify-items:center;gap:1.4rem;text-align:center;padding:2rem}
+#done h1{font-size:4.2rem}#done p{margin:0;font-size:1.8rem;font-weight:600;color:var(--dim)}
+#ctl{height:60px;display:flex;gap:10px;align-items:center;padding:0 16px;background:#000;font-size:15px;color:var(--dim);font-weight:600}
+#ctl button,#done button{font:600 15px "Source Sans 3",system-ui;height:44px;padding:0 14px;border:1px solid #55565e;border-radius:6px;background:var(--panel);color:#fff;cursor:pointer}
+#ctl button[aria-pressed=true]{background:var(--ink);color:#111}
+[hidden]{display:none!important}
+@media(max-width:900px){#pick{height:auto;grid-template-columns:minmax(0,1fr);padding:1.5rem}#who img{width:14rem;height:14rem;margin:auto}.style{grid-template-columns:minmax(0,1fr)}.six{grid-template-columns:repeat(6,minmax(0,1fr))}.six img{width:100%;height:auto}#ctl{height:auto;flex-wrap:wrap;padding:10px}}
+</style></head><body>
+<main id="pick"><section id="who"><img id="face" alt=""><h1 class="serif" id="name"></h1><p>Pick your playstyle</p></section><section id="styles"></section></main>
+<main id="done" hidden><h1 class="serif" id="chosen"></h1><p>Here the usual coach screen opens, with your starting items first.</p><button id="back">Back to the picture</button></main>
+<div id="ctl"><span>Only in this picture, see another shaper:</span><span id="who-else" style="display:flex;gap:10px"></span></div>
+<script>{
+const IMG='../../../site/public/img/',$=i=>document.getElementById(i);
+// name, one short line, six items in buying order (none = coming soon)
+const STYLES={
+ Freia:[['Speedy Sustain','Attack fast and heal from every hit. Best in long fights.','Ambition Finesse Voracity Creation Ruin Passion'],['Burst','Jump in and kill before they can answer.']],
+ Viridian:[['Burst','Jump in and kill before they can answer.','Destruction Conquest Judgement Passion Potency Dominance'],['Speedy Bruiser','Fast abilities, and tough enough to stay in the fight.','Conquest Ambition Creation Subjugation Betrayal Equilibrium']],
+ Petrus:[['Burst','Cut their Armor, then land everything at once.','Destruction Judgement Rage Divinity Potency Conquest'],['Armor Bruiser','Stack Armor and burn whoever you hit.','Decay Vengeance Ambition Subjugation Adamance Defiance'],['Scaling Bruiser','Slow start. Your Health and Power keep growing.','Strife Subjugation Judgement Decay Faith Rampancy']],
+ Basko:[['Guide Build','Fast abilities, and tough enough to stay in the fight.','Justice Ambition Subjugation Rebirth Conquest Betrayal'],['Burst','Jump in and kill before they can answer.'],['DoT Tank','Stay close and let the burns do the work.'],['Armor Burst','Tough, with one big hit.'],['Scaling Bruiser','Slow start. Your Health and Power keep growing.']]};
+const show=who=>{
+ $('pick').hidden=false;$('done').hidden=true;
+ $('face').src=IMG+'portraits/'+who.toLowerCase()+'.png';$('name').textContent=who;
+ $('styles').className=STYLES[who].length>3?'many':'';
+ $('styles').innerHTML=STYLES[who].map(([name,line,six])=>`<button class="style" ${six?'':'disabled'}><span><span class="serif">${name}</span><span class="line">${line}</span></span>${six?`<span class="six">${six.split(' ').map(i=>`<span><img src="${IMG}items/${i.toLowerCase()}.png" alt="">${i}</span>`).join('')}</span>`:'<span class="soon">Coming soon</span>'}</button>`).join('');
+ for(const b of $('styles').querySelectorAll('.style:enabled'))b.onclick=()=>{$('chosen').textContent=who+': '+b.querySelector('.serif').textContent;$('pick').hidden=true;$('done').hidden=false;};
+ for(const b of $('who-else').children)b.setAttribute('aria-pressed',b.textContent===who);
+};
+$('who-else').innerHTML=Object.keys(STYLES).map(w=>`<button>${w}</button>`).join('');
+for(const b of $('who-else').children)b.onclick=()=>show(b.textContent);
+$('back').onclick=()=>show('Freia');
+show('Freia');
+}</script></body></html>
