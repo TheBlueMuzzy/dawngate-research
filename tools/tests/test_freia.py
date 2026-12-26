@@ -319,3 +319,16 @@ def test_impulse_dash_closes_the_gap_before_w():
     plain.enemies, plain.in_combat, plain.gap = [shaper()], True, 400.0
     plain.choose_and_act(plain.stats())
     assert plain.ready["W"] > plain.t
+
+
+def test_pursuit_speeds_her_up_and_slows_the_target_for_two_seconds():
+    eng = sim.make_engine(setup(items=("Pursuit",)), level=11)
+    target = shaper()
+    eng.enemies = [target]
+    assert eng.relentless(eng.t) == 0
+    eng.on_damage(target, 50.0, "phys", "basic", eng.stats())
+    assert eng.relentless(eng.t + 1.9) == 50 and eng.relentless(eng.t + 2.1) == 0
+    plain = sim.make_engine(setup(), level=11)
+    plain.enemies = [target]
+    plain.on_damage(target, 50.0, "phys", "basic", plain.stats())
+    assert plain.relentless(plain.t) == 0

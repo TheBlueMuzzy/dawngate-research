@@ -71,12 +71,13 @@ FX = {
     "Power Lock": ("power_lock", True),
     "Lockdown": ("lockdown", True),
     "Furious Assault": ("furious_assault", True),
+    "Relentless": ("relentless", True),
 }
 
 IGNORED = [
     "Transfusion", "Devotion Aura", "Symbiosis", "Plague Host", "Commanding Presence",
     "Zephyr Aura", "Brilliance", "Tenacity", "Swift Recovery", "Unshakable",
-    "Frost I", "Frost II", "Relentless", "Mortal Strike", "Spirit Walk",
+    "Frost I", "Frost II", "Mortal Strike", "Spirit Walk",
     "Zealous Charge", "Eagle Eye", "Netherbind", "Life Link",
     "Undying Storm", "Fervor", "Mage Slayer", "Unstoppable",
 ]
