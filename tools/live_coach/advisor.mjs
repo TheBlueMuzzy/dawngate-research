@@ -21,6 +21,7 @@ export const TUNE = {
   gearSoft: 6000, // Vim: enemies with more items count for more, but a lead only matters next to this much. Early on, one item isn't a lead
   switchGain: 400, // an item in the row only changes when this match speaks at least this much more for another one
   sellGain: 600, sellShift: 600, // full build: selling a legendary needs one rated this much higher, and this much of it because of this match
+  survive: { kills: 5, vim: 2000, onMe: 3, fromSeconds: 480, enough: 45, enoughTough: 100 }, // see danger() and surviveItem()
   sellQuiet: 20, // seconds after he sells a legendary himself: he is still shopping, so no advice
 };
 const threat = json("results/coach_threat.json").shapers;
@@ -31,6 +32,17 @@ const vector = (n) => STATS.map((s) => (items.get(n)?.stats?.[s] ?? 0) * RATE[s]
 const alike = (a, b) => { const l = Math.sqrt(sum(a.map((x) => x * x)) * sum(b.map((x) => x * x))); return l ? sum(a.map((x, i) => x * b[i])) / l : 0; };
 export const partOf = (n) => items.get(n)?.builds_from?.[0] ?? null; // a legendary's advanced item, an advanced item's basic
 const SLOTS = 6;
+
+// The survive swap (Muzzy, 2026-12-26: "a defensive item, or at least an offensive item with resistances based on how well the enemy team is doing").
+// Players stay in their role: a burst build gets a damage item that also protects, a tough build a real tank item.
+const SURVIVE = {
+  Armor: { burst: ["Passion", "Adamance", "Preservation", "Ambition"], tough: ["Equilibrium", "Order", "Subjugation", "Hope"] },
+  "Magic Resistance": { burst: ["Valor", "Betrayal", "Momentum", "Retribution"], tough: ["Faith", "Stability", "Subjugation", "Hope"] },
+};
+const DAMAGE = new Map(["A-K", "L-Z"].flatMap((f) => { const d = json(`data/shapers_${f}.json`); return (Array.isArray(d) ? d : d.shapers).map((x) => [x.name, /magic/i.test(`${x.damage_type ?? ""} ${x.roles ?? ""}`) ? "Magic Resistance" : "Armor"]); }));
+const gives = (n, stat) => items.get(n)?.stats?.[stat] ?? 0;
+const uniques = (n) => (items.get(n)?.passives ?? []).filter((p) => p.type === "unique").map((p) => p.name);
+const isTough = (n) => gives(n, "Health") >= 300 || gives(n, "Armor") >= 50 || gives(n, "Magic Resistance") >= 40;
 
 // Getting through Armor and Magic Resistance.
 // What an average shaper has without items, at level 1 and per level more (data/shapers_*.json)
@@ -53,7 +65,8 @@ export function pierceGain(n, base, fromItems, magic) {
 export class Advisor {
   // sk: the shaper's key. plan: planFor(sk). foes: [{ name, kills, held, level }], live; held and level as last seen. startItem: the guide's first buy.
   constructor(sk, plan, foes, bag, startItem) {
-    Object.assign(this, { plan, foes, bag, startItem, kits: threat[sk]?.vs_kits ?? {}, all: threat[sk]?.groups ?? {}, boughtAt: {}, advised: new Set(plan.full), why: "", whyAt: -1e9, swap: null, pool: plan.pool, chosen: new Set(), soldOff: new Set(), soldAt: -1e9 });
+    Object.assign(this, { plan, foes, bag, startItem, kits: threat[sk]?.vs_kits ?? {}, all: threat[sk]?.groups ?? {}, boughtAt: {}, advised: new Set(plan.full), why: "", whyAt: -1e9, swap: null, pool: plan.pool, chosen: new Set(), soldOff: new Set(), soldAt: -1e9, me: { kills: 0 }, saved: null });
+    this.tough = plan.full.filter(isTough).length >= 3;
     this.magic = MAGIC.has(sk); this.stat = this.magic ? "Magic Resistance" : "Armor"; this.usual = usualPerVim(this.stat);
     // What 1.0 (= 100%) more damage is worth to him: the sim measured Destruction's passive, which is 30 penetration and nothing else,
     // around 15:00, level 11, against an enemy with 7,000 Vim of items
@@ -122,7 +135,7 @@ export class Advisor {
     const slot = this.slots.find((s) => s.n === n);
     if (!slot || !isFinal(n)) return;
     this.soldOff.add(n); this.chosen.delete(n);
-    if (this.swap?.out === n) { this.say(t, `${this.swap.in} takes the place of ${n}`); this.put(slot, this.swap.in); } // the coach's own advice
+    if (this.swap?.out === n) { if (this.danger(t)) this.saved = this.swap.in; this.say(t, `${this.swap.in} takes the place of ${n}`); this.put(slot, this.swap.in); } // the coach's own advice
     else { slot.sold = n; this.soldAt = t; this.why = ""; } // his own idea: wait and see what he buys
   }
   // Items it may bring in: never one he sold
@@ -134,13 +147,49 @@ export class Advisor {
       if (to) { this.advised.add(to); this.put(slot, to); this.say(t, `${to} takes the place of ${sold}`); }
     }
   }
+  // Is one enemy far ahead of him? Far ahead = clearly more kills AND clearly more items than he has, or that enemy keeps killing him.
+  // Returns what protects against the worst of them: "Armor", "Magic Resistance", or null.
+  danger(t) {
+    const T = TUNE.survive; if (t < T.fromSeconds) return null;
+    const spent = (held) => sum((held ?? []).map((n) => items.get(n)?.cost_total ?? 0)), mine = spent(this.bag.held), need = { Armor: 0, "Magic Resistance": 0 };
+    for (const f of this.foes) {
+      const lead = f.kills - this.me.kills, ahead = lead >= T.kills && spent(f.held) - mine >= T.vim, hunts = (f.onMe ?? 0) >= T.onMe && lead > 0;
+      if (ahead || hunts) need[DAMAGE.get(f.name) ?? "Armor"] += this.weight(f);
+    }
+    const [stat, much] = Object.entries(need).sort((a, b) => b[1] - a[1])[0];
+    return much ? stat : null;
+  }
+  // The one item to get for it. Null when he already has enough of that protection.
+  surviveItem(stat, t) {
+    const T = TUNE.survive, held = this.mine();
+    if (sum(held.map((n) => gives(n, stat))) >= (this.tough ? T.enoughTough : T.enough)) return null;
+    const taken = new Set(held.flatMap(uniques));
+    return SURVIVE[stat][this.tough ? "tough" : "burst"].filter((n) => !this.owns(n) && !this.soldOff.has(n) && this.plan.worth(n, t) != null && !uniques(n).some((p) => taken.has(p)))
+      .map((n) => [n, this.value(n, t)]).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  }
+  // Once per match: that item comes next. It takes the weakest flexible place; the rest of the build only moves back one.
+  survive(t) {
+    if (this.saved) return;
+    const stat = this.danger(t), n = stat && this.surviveItem(stat, t);
+    if (!n) return;
+    const free = this.slots.filter((s) => !this.owns(s.n) && !this.bag.held.includes(partOf(s.n)));
+    const slot = free.find((s) => s.n === n) ?? this.open().filter((s) => free.includes(s) && !this.plan.keep?.includes(s.n)).sort((a, b) => this.rating(a.n, t) - this.rating(b.n, t))[0];
+    if (!slot) return;
+    const old = slot.n; this.saved = n; this.advised.add(n);
+    if (old !== n) this.put(slot, n);
+    slot.home = n; slot.safe = true;
+    this.slots.splice(this.slots.indexOf(slot), 1);
+    const at = this.slots.findIndex((s) => !this.owns(s.n)); this.slots.splice(at < 0 ? this.slots.length : at, 0, slot);
+    this.say(t, old === n ? `${n} sooner: it keeps you alive` : `${n} instead of ${old}: it keeps you alive`);
+  }
   // Once a second: does the match ask for something else? Then what to buy next, and what is in the way.
   look(t, vim) {
     const held = this.bag.held, row = () => this.slots.map((s) => ({ n: s.n, core: s.core, own: this.owns(s.n) ? 1 : 0 }));
     if (t - this.soldAt < TUNE.sellQuiet && this.slots.some((s) => s.sold)) { this.swap = null; return { slots: row(), next: null, why: "", swap: null }; }
     this.refill(t);
+    this.survive(t);
     if (t > TUNE.adaptFrom) {
-      const slot = this.slots.filter((s) => !s.core && !this.plan.keep?.includes(s.n) && !this.owns(s.n) && !held.includes(partOf(s.n))).sort((a, b) => this.rating(a.n, t) - this.rating(b.n, t))[0];
+      const slot = this.slots.filter((s) => !s.core && !s.safe && !this.plan.keep?.includes(s.n) && !this.owns(s.n) && !held.includes(partOf(s.n))).sort((a, b) => this.rating(a.n, t) - this.rating(b.n, t))[0];
       const inGuide = slot && this.plan.full.includes(slot.n), now = slot && this.rating(slot.n, t);
       // Always measured against the guide's item for this place, so one change never opens the door to an item this match says nothing about
       const other = slot && this.best(this.choices().filter((n) => !this.slots.some((s) => s.n === n) && (n === slot.home || this.shift(n) - this.shift(slot.home) >= TUNE.switchGain)), t);
@@ -159,6 +208,12 @@ export class Advisor {
         const gain = this.value(n, t, out) - this.value(out, t, out);
         if (this.advised.has(out) && this.shift(n, out) - this.shift(out, out) < TUNE.sellShift) continue;
         if (gain >= TUNE.sellGain && gain > (top?.gain ?? 0)) top = { out, in: n, gain, cost: items.get(n).cost_total - Math.floor(items.get(out).cost_total / 2) };
+      }
+      // All six bought: the survive item may still take the weakest place, never one he chose himself
+      const stat = this.saved ? null : this.danger(t), save = stat && this.surviveItem(stat, t);
+      if (save) {
+        const out = held.filter((n) => !this.chosen.has(n) && !this.plan.keep?.includes(n) && !this.plan.core.includes(n)).sort((a, b) => this.value(a, t, a) - this.value(b, t, b))[0];
+        if (out) top = { out, in: save, gain: 0, cost: items.get(save).cost_total - Math.floor(items.get(out).cost_total / 2) };
       }
       this.swap = top;
     }

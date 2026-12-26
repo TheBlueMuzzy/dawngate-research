@@ -156,10 +156,10 @@ function start(seats, his, style) {
     const t = r.ms / 1000;
     if (r.type === "E" && r.kind === "end") won = Number(r.fields[0]) === me.team;
     if (r.type === "E" && r.kind === "kill") {
-      if (r.killer === me.seat) c.k++;
+      if (r.killer === me.seat) advisor.me.kills = ++c.k;
       if (r.victim === me.seat) c.d++;
       if (r.assists.includes(me.seat)) c.a++;
-      const f = foes.find((x) => x.seat === r.killer); if (f) f.kills++;
+      const f = foes.find((x) => x.seat === r.killer); if (f) { f.kills++; if (r.victim === me.seat) f.onMe = (f.onMe ?? 0) + 1; }
     } else if (r.type === "E" && r.kind === "death") {
       if (r.fields[0] === "Objectives" && r.fields[1] === "8") taken[seats.find((p) => p.seat === Number(r.fields[3]))?.team ?? 0]++; // 8 = Parasite; the Vim agrees
       if (Number(r.fields[3]) === me.seat && ["Jungle", "Minions"].includes(r.fields[0]) && ["0", "1", "3"].includes(r.fields[1])) c.cs++;

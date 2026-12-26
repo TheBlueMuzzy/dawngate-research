@@ -139,6 +139,43 @@ test("a part he buys for another item never pushes out an item he chose himself"
   ["Destruction", "Conquest", "Judgement", "Aggression"].forEach((n, i) => s.buy(n, 1000 + i));
   assert.ok(s.row().includes("Passion"), s.row().join());
 });
+// The survive swap, on made-up teams: bots never get far ahead, so a real match can't show it
+const LOTS = ["Destruction", "Conquest", "Judgement", "Dominance"], stat = (n, s) => items.get(n).stats[s] ?? 0;
+const fed = (name, more = {}) => [{ name, kills: 12, held: LOTS, level: 15, ...more }, ...["Nissa", "Renzo", "Mina", "Tess"].map((n) => ({ name: n, kills: 0, held: [], level: 9 }))];
+test("one enemy far ahead: every playstyle gets protection against that enemy's damage next, and keeps all but one item", () => {
+  for (const sk of ["freia", "viridian", "salous", "petrus", "basko", "desecrator"]) for (const st of stylesFor(sk)) for (const [name, need] of [["Viridian", "Armor"], ["Amarynth", "Magic Resistance"]]) {
+    const plan = planFor(sk, st.id), s = start(sk, fed(name), plan), who = `${sk} ${st.id} against ${name}`;
+    s.buy(plan.full[0], 600);
+    const v = s.a.look(700, 0);
+    if (!s.a.saved) { assert.ok(stat(plan.full[0], need) >= 45, `${who}: nothing changed`); continue; }
+    assert.ok(stat(v.next, need) >= 20, `${who}: ${v.next}`);
+    assert.equal(s.row().length, 6); assert.equal(new Set(s.row()).size, 6, who);
+    assert.ok(!/enem|their|magic|physical/i.test(s.a.why), s.a.why);
+    for (let t = 710; t < 1500; t += 10) s.a.look(t, 0);
+    assert.ok(s.row().includes(s.a.saved), `${who}: dropped again`);
+    assert.ok(plan.full.filter((n) => !s.row().includes(n)).length <= 2, `${who}: ${s.row()}`);
+  }
+});
+test("a burst build gets a damage item that protects, not a pure tank item", () => {
+  for (const [name, need] of [["Viridian", "Armor"], ["Amarynth", "Magic Resistance"]]) {
+    const s = start("viridian", fed(name), planFor("viridian", "burst")); s.buy("Destruction", 600);
+    const n = s.a.look(700, 0).next; assert.ok(stat(n, "Power") > 0 && stat(n, need) >= 25, n);
+  }
+});
+test("no survive swap when he is ahead too, when only kills or only items lead, or early on", () => {
+  const plan = planFor("salous", "burst"), saved = (foes, t = 700, me = 0, own = [plan.full[0]]) => { const s = start("salous", foes, plan); own.forEach((n) => s.buy(n, 500)); s.a.me.kills = me; s.a.look(t, 0); return s.a.saved; };
+  assert.ok(saved(fed("Viridian")));
+  assert.equal(saved(fed("Viridian"), 700, 10), null);
+  assert.equal(saved(fed("Viridian", { held: [] })), null);
+  assert.equal(saved(fed("Viridian", { kills: 2 })), null);
+  assert.equal(saved(fed("Viridian"), 400), null);
+});
+test("an enemy who keeps killing him counts, also without many items; and a full build sells one flexible item for it", () => {
+  const plan = planFor("salous", "burst"), hunted = start("salous", fed("Viridian", { kills: 4, onMe: 3, held: [] }), plan);
+  hunted.buy(plan.full[0], 500); hunted.a.look(700, 0); assert.ok(hunted.a.saved);
+  const full = start("salous", fed("Viridian", { kills: 9, onMe: 4 }), plan); plan.full.forEach((n) => full.buy(n, 1500));
+  const v = full.a.look(1800, 9999); assert.ok(stat(v.swap.in, "Armor") >= 25, JSON.stringify(v.swap)); assert.ok(!plan.core.includes(v.swap.out));
+});
 test("the playstyle screen: 16 styles with a build, 0 coming soon, and always one to click", () => {
   const all = ["freia", "viridian", "salous", "petrus", "basko", "desecrator"].map(stylesFor), own = all.flat().filter((s) => s.id !== "guide");
   assert.deepEqual([own.filter((s) => s.full).length, own.filter((s) => !s.full).length], [16, 0]);
