@@ -1,6 +1,14 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (laptop, 2026-12-26 ~15:15): all 20 playstyles are in the coach AND live on the guide site; next = Muzzy plays them on the live versions and gives notes
+## ▶ RESUME HERE (laptop, 2026-12-26 evening): build step 1 of the value engine audit, the REAL CLOCK, on branch dev/real-clock
+- Muzzy asked for an audit of the whole engine, got it, and said: "yes, then clear, then dev it" = /develop step 1 now. Read notes/VALUE-ENGINE-AUDIT.md first: gaps, numbers, the order, how to run the checks.
+- Step 1, nothing built yet: (a) income curve from data/human_clock.json instead of 17,100 Vim at 25:00 (knobs sim2_vim_after_10, and the curve before 10:00 if it is off too) · (b) the same for sim2_anchors · (c) weigh each buy by how long it is really held over real match lengths (search2.checkpoints), not to 30:00 · (d) check the damage mix (about 58% magic is an estimate) before changing it · (e) behind a knob, old numbers identical with it off, with tests · (f) search all 20 playstyles again, ties within 0.04 stay as they are.
+- PROMISED him: he sees any build that changes before it goes in playstyles.json or on the site.
+- Steps 2-5 (table per playstyle, group fights, Vim -> win chance, missing enemies) are proposed; ask after step 1.
+- Still open from before: his notes from playing the 20 live builds (section below).
+- Working rule for this session: slow commands in parallel parts, check scripts in about a minute, never fewer checks.
+
+## (earlier) (laptop, 2026-12-26 ~15:15): all 20 playstyles are in the coach AND live on the guide site; next = Muzzy plays them on the live versions and gives notes
 - ▶▶ 2026-12-26 ~15:15, DELIVERED (Muzzy: "onto the guide site and then continue to deliver. I’ll test them using the live versions"): one tab per playstyle under Sim’s pick, https://thebluemuzzy.github.io/dawngate-research/ . Next: his notes from playing (ask about Armor Burst: tank that can still blow someone up? and Freia Speedy CC Tank), then ROADMAP Next #2.
   - HOW: tools/guide_data.py turns tools/live_coach/playstyles.json into the tabs (one source for coach + site). Change a build there -> run node tools/live_coach/guide_alts.mjs, then guide_data.py (Python line below), then npm run smoke (checks every tab against the coach). First backs = by rule (all Vim into the first item), not searched. Alt final = the coach’s own survive swaps. Petrus Burst / Armor Bruiser / Scaling Bruiser keep their older first backs, notes, alts.
   - Review: Claude read the whole site diff itself (about 30 lines of site code + the data script); no separate review run.
