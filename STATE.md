@@ -7,6 +7,9 @@
 - RUNNING: tools/clock_search.py, 3 lanes, results/clock_a|b|c.log, one results/clock_<shaper>_<style>.json per style (armor-burst: clock_line_<shaper>.json). Cut off? `<python> tools/clock_search.py <missing styles> 5` (Python line below). Then `tools/clock_search.py report`: the coach's build against the best; under 0.04 = tie, the build stays.
 - Then: a table for him of the styles where something is better, and WHY. PROMISED: he sees any build that changes before it goes in playstyles.json or on the site. He called Salous Speedy On Hit "looks solid" and Basko Burst "looks pretty good!": say so if one of those loses.
 - Known limits, tell him: levels stop at 18 in the sim (people reach 20 at about 34:00) · matches under 20 minutes are not in the data · people also spend on wards and potions (their 1st legendary 10.8 min, the sim's about 8.5).
+- Tests on the new code, switch off: 463 sim tests + the coach and feed tests, all green (2026-12-26).
+- Is a style done? Its log line reads "<shaper:style>: <n> s" (armor-burst: "<shaper>: <n> s") in results/clock_?.log. After the report: commit results/clock_*.json, not the logs.
+- WAITING, after the table: Muzzy has a kit idea for a new shaper (ROADMAP Ideas, 2026-12-26). He held it back because the chat was 75% full. Ask in a fresh chat: fantasy, abilities (passive, Q, W, E, R), role, which existing shaper's body fits. Collect only, build nothing yet.
 - Steps 2-5 (table per playstyle, group fights, Vim -> win chance, missing enemies) are proposed; ask after step 1. The coach's own worth table (results/coach_worth.json) is still on the old clock: step 2 rebuilds it with DG_CLOCK=human.
 - Still open from before: his notes from playing the 20 live builds (section below).
 - Working rule for this session: slow commands in parallel parts, check scripts in about a minute, never fewer checks. The game may be open: low priority, few workers.
