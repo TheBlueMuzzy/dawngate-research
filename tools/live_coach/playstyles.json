@@ -29,7 +29,28 @@
     {
       "id": "burst",
       "name": "Burst",
-      "line": "Jump in and kill before they can answer."
+      "line": "Jump in and kill before they can answer.",
+      "full": [
+        "Judgement",
+        "Destruction",
+        "Conquest",
+        "Passion",
+        "Pain",
+        "Assimilation"
+      ],
+      "core": [
+        "Judgement",
+        "Destruction",
+        "Conquest"
+      ],
+      "swaps": [
+        "Ambition",
+        "Wisdom",
+        "Rage",
+        "Potency",
+        "Rampancy"
+      ],
+      "from": "tools/playstyle_search.py, results/playstyle_freia_burst.json; Claude's pick 2026-12-26: no Decay (no slow burns in burst); a tie with Ambition > Wisdom > Rampancy at the end, this one is all damage"
     }
   ],
   "viridian": [
@@ -119,7 +140,31 @@
     {
       "id": "dot-tank",
       "name": "DoT Tank",
-      "line": "Stay close and let the burns do the work."
+      "line": "Stay close and let the burns do the work.",
+      "full": [
+        "Destruction",
+        "Decay",
+        "Glory",
+        "Faith",
+        "Equilibrium",
+        "Rampancy"
+      ],
+      "core": [
+        "Destruction",
+        "Decay",
+        "Glory"
+      ],
+      "swaps": [
+        "Rebirth",
+        "Creation",
+        "Vibrance",
+        "Subjugation",
+        "Oppression"
+      ],
+      "from": "tools/playstyle_search.py, results/playstyle_salous_dot-tank.json; Claude's pick 2026-12-26: best on average over three enemy Armor levels, last item a tie; Destruction first so the burns hurt",
+      "keep": [
+        "Glory"
+      ]
     },
     {
       "id": "speedy-on-hit",
@@ -212,12 +257,57 @@
     {
       "id": "burst",
       "name": "Burst",
-      "line": "Jump in and kill before they can answer."
+      "line": "Jump in and kill before they can answer.",
+      "full": [
+        "Destruction",
+        "Conquest",
+        "Judgement",
+        "Ambition",
+        "Supremacy",
+        "Potency"
+      ],
+      "core": [
+        "Destruction",
+        "Conquest",
+        "Judgement"
+      ],
+      "swaps": [
+        "Passion",
+        "Dominance",
+        "Justice",
+        "Assimilation",
+        "Rage"
+      ],
+      "from": "tools/playstyle_search.py, results/playstyle_basko_burst.json; Claude's pick 2026-12-26: best at all three enemy Armor levels"
     },
     {
       "id": "dot-tank",
       "name": "DoT Tank",
-      "line": "Stay close and let the burns do the work."
+      "line": "Stay close and let the burns do the work.",
+      "full": [
+        "Destruction",
+        "Decay",
+        "Passion",
+        "Valor",
+        "Glory",
+        "Rampancy"
+      ],
+      "core": [
+        "Destruction",
+        "Decay",
+        "Passion"
+      ],
+      "swaps": [
+        "Vengeance",
+        "Rebirth",
+        "Creation",
+        "Adamance",
+        "Hope"
+      ],
+      "from": "tools/playstyle_search.py, results/playstyle_basko_dot-tank.json; Claude's pick 2026-12-26: a tie with Vengeance > Rebirth at the end; Glory burns whoever stands next to him",
+      "keep": [
+        "Glory"
+      ]
     },
     {
       "id": "armor-burst",
