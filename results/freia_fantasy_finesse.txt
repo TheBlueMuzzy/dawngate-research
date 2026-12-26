@@ -1,0 +1,98 @@
+best of a few orders, every pair:
+  Hope + Passion             -0.038
+  Hope + Rebirth             -0.040
+  Strife + Hope              -0.041
+  Hope + Assimilation        -0.043
+  Strife + Passion           -0.043
+  Hope + Betrayal            -0.047
+  Passion + Assimilation     -0.047
+  Hope + Vengeance           -0.048
+  Ruin + Hope                -0.049
+  Hope + Resonance           -0.054
+  Betrayal + Assimilation    -0.054
+  Strife + Vengeance         -0.054
+  Strife + Assimilation      -0.055
+  Ruin + Assimilation        -0.058
+  Ruin + Strife              -0.060
+  Hope + Fate                -0.062
+  Strife + Betrayal          -0.063
+  Vengeance + Assimilation   -0.064
+  Resonance + Assimilation   -0.068
+  Strife + Rebirth           -0.069
+  Rebirth + Assimilation     -0.070
+  Betrayal + Resonance       -0.071
+  Passion + Betrayal         -0.072
+  Strife + Resonance         -0.072
+  Strife + Fate              -0.073
+  Ruin + Betrayal            -0.074
+  Betrayal + Rebirth         -0.076
+  Hope + Zeal                -0.076
+  Passion + Rebirth          -0.076
+  Passion + Vengeance        -0.079
+  Strife + Zeal              -0.080
+  Fate + Assimilation        -0.080
+  Ruin + Passion             -0.081
+  Vengeance + Rebirth        -0.082
+  Betrayal + Vengeance       -0.082
+  Passion + Resonance        -0.082
+  Ruin + Resonance           -0.085
+  Ruin + Rebirth             -0.085
+  Zeal + Betrayal            -0.086
+  Resonance + Rebirth        -0.086
+  Passion + Fate             -0.090
+  Ruin + Vengeance           -0.092
+  Ruin + Fate                -0.093
+  Fate + Betrayal            -0.093
+  Resonance + Vengeance      -0.094
+  Passion + Zeal             -0.094
+  Ruin + Zeal                -0.095
+  Fate + Rebirth             -0.095
+  Zeal + Resonance           -0.095
+  Fate + Resonance           -0.096
+  Zeal + Rebirth             -0.096
+  Zeal + Assimilation        -0.098
+  Fate + Vengeance           -0.101
+  Zeal + Vengeance           -0.111
+  Zeal + Fate                -0.129
+
+every order of the best five pairs; best order with Creation after 1, 2 or 3 Lifedrain items:
+  Hope + Passion             after 1: -0.031 Ambition > Creation > Voracity > Hope > Passion > Finesse
+  Hope + Passion             after 2: -0.027 Ambition > Voracity > Creation > Hope > Passion > Finesse
+  Hope + Passion             after 3: -0.039 Ambition > Voracity > Hope > Passion > Creation > Finesse
+  Hope + Rebirth             after 1: -0.037 Ambition > Creation > Voracity > Hope > Finesse > Rebirth
+  Hope + Rebirth             after 2: -0.033 Ambition > Voracity > Creation > Hope > Finesse > Rebirth
+  Strife + Hope              after 1: -0.023 Ambition > Strife > Creation > Hope > Voracity > Finesse
+  Strife + Hope              after 2: -0.034 Ambition > Strife > Voracity > Creation > Hope > Finesse
+  Hope + Assimilation        after 1: -0.038 Ambition > Creation > Voracity > Hope > Assimilation > Finesse
+  Hope + Assimilation        after 2: -0.035 Ambition > Voracity > Creation > Hope > Assimilation > Finesse
+  Hope + Assimilation        after 3: -0.052 Ambition > Voracity > Assimilation > Creation > Hope > Finesse
+  Strife + Passion           after 1: -0.033 Ambition > Strife > Creation > Voracity > Finesse > Passion
+  Strife + Passion           after 2: -0.043 Ambition > Strife > Voracity > Creation > Finesse > Passion
+  Strife + Passion           after 3: -0.060 Ambition > Strife > Voracity > Finesse > Passion > Creation
+
+enemy Armor x0.0: score | kill, first fight, two fights, gank | kill alive | seconds to kill after buys 2-6 | survived after buys 2-6 | long fights x1 x2 x3 x4 | full build long even fight: healed / taken a second, damage a second, Health
+  Strife+Hope     -0.045 | -0.09 +0.14 -0.16 -0.04 |  52% | 3.8 3.8 4.0 3.7 3.3 | 0.98 1.03 1.18 1.17 1.13 | 1.07 1.29 1.46 1.55 | 448 / 998 (45%), 923 dmg, 2639 Health | Ambition > Strife > Creation > Hope > Voracity > Finesse
+  Hope+Passio     -0.063 | -0.12 +0.06 -0.13 -0.04 |  28% | 3.7 3.8 4.0 4.1 3.5 | 0.78 0.87 0.96 1.01 1.03 | 0.93 1.21 1.44 1.63 | 563 / 1044 (54%), 846 dmg, 2040 Health | Ambition > Voracity > Creation > Hope > Passion > Finesse
+  Hope+Assimi     -0.063 | -0.10 +0.04 -0.14 -0.04 |  24% | 3.7 3.8 4.0 3.8 3.3 | 0.78 0.87 0.96 0.99 0.94 | 0.92 1.20 1.45 1.68 | 622 / 1071 (58%), 989 dmg, 2040 Health | Ambition > Voracity > Creation > Hope > Assimilation > Finesse
+  Hope+Rebirt     -0.065 | -0.10 +0.04 -0.16 -0.03 |  27% | 3.7 3.8 4.0 3.5 3.6 | 0.78 0.87 0.96 0.98 1.01 | 0.93 1.18 1.45 1.60 | 434 / 1200 (36%), 787 dmg, 2440 Health | Ambition > Voracity > Creation > Hope > Finesse > Rebirth
+  Strife+Passio   -0.071 | -0.01 +0.04 -0.25 -0.03 |  28% | 3.8 3.8 3.4 3.1 3.1 | 0.98 1.03 0.97 0.88 0.94 | 0.95 1.19 1.41 1.66 | 741 / 1398 (53%), 1060 dmg, 2639 Health | Ambition > Strife > Creation > Voracity > Finesse > Passion
+  coach now       -0.082 | -0.01 +0.07 -0.29 -0.06 |  39% | 3.8 3.3 3.5 3.3 3.0 | 0.98 0.88 1.08 1.06 0.98 | 0.98 1.20 1.53 1.90 | 519 / 961 (54%), 1471 dmg, 2428 Health | Ambition > Strife > Ruin > Hope > Voracity > Finesse
+  pure fantasy    -0.103 | +0.00 -0.09 -0.30 -0.03 |   2% | 3.7 3.8 3.2 3.0 2.9 | 0.78 0.87 0.75 0.74 0.73 | 0.80 1.05 1.37 1.73 | 869 / 1511 (58%), 1197 dmg, 2040 Health | Ambition > Voracity > Creation > Finesse > Assimilation > Betrayal
+
+enemy Armor x0.4: score | kill, first fight, two fights, gank | kill alive | seconds to kill after buys 2-6 | survived after buys 2-6 | long fights x1 x2 x3 x4 | full build long even fight: healed / taken a second, damage a second, Health
+  Strife+Hope     -0.049 | -0.08 +0.13 -0.17 -0.04 |  51% | 4.1 4.0 4.3 4.2 3.6 | 1.09 0.97 1.10 1.08 1.14 | 1.02 1.31 1.39 1.49 | 392 / 988 (40%), 779 dmg, 2639 Health | Ambition > Strife > Creation > Hope > Voracity > Finesse
+  Hope+Assimi     -0.062 | -0.08 +0.04 -0.16 -0.04 |  24% | 3.9 4.0 4.4 4.2 3.6 | 0.90 0.82 0.93 0.92 0.95 | 0.90 1.24 1.44 1.63 | 536 / 1110 (48%), 805 dmg, 2040 Health | Ambition > Voracity > Creation > Hope > Assimilation > Finesse
+  Hope+Passio     -0.063 | -0.10 +0.06 -0.14 -0.04 |  29% | 3.9 4.0 4.4 4.6 3.9 | 0.90 0.82 0.93 0.96 1.01 | 0.91 1.27 1.40 1.65 | 517 / 1022 (51%), 730 dmg, 2040 Health | Ambition > Voracity > Creation > Hope > Passion > Finesse
+  Hope+Rebirt     -0.064 | -0.09 +0.04 -0.16 -0.03 |  25% | 3.9 4.0 4.4 3.9 4.0 | 0.90 0.82 0.93 0.94 0.95 | 0.91 1.24 1.38 1.58 | 380 / 1168 (33%), 636 dmg, 2440 Health | Ambition > Voracity > Creation > Hope > Finesse > Rebirth
+  Strife+Passio   -0.067 | -0.01 +0.04 -0.25 -0.03 |  32% | 4.1 4.0 3.7 3.4 3.4 | 1.09 0.97 0.91 0.89 0.95 | 0.93 1.19 1.39 1.60 | 607 / 1325 (46%), 849 dmg, 2639 Health | Ambition > Strife > Creation > Voracity > Finesse > Passion
+  coach now       -0.074 | -0.00 +0.08 -0.28 -0.06 |  39% | 4.1 3.4 3.8 3.7 3.3 | 1.09 0.90 1.04 1.01 1.01 | 0.97 1.24 1.55 1.81 | 451 / 1004 (45%), 1248 dmg, 2428 Health | Ambition > Strife > Ruin > Hope > Voracity > Finesse
+  pure fantasy    -0.093 | +0.02 -0.08 -0.29 -0.03 |   9% | 3.9 4.0 3.4 3.4 3.2 | 0.90 0.82 0.76 0.74 0.75 | 0.80 1.08 1.39 1.69 | 733 / 1399 (52%), 1000 dmg, 2040 Health | Ambition > Voracity > Creation > Finesse > Assimilation > Betrayal
+
+enemy Armor x1.0: score | kill, first fight, two fights, gank | kill alive | seconds to kill after buys 2-6 | survived after buys 2-6 | long fights x1 x2 x3 x4 | full build long even fight: healed / taken a second, damage a second, Health
+  Strife+Hope     -0.034 | -0.07 +0.17 -0.15 -0.04 |  59% | 4.3 4.4 5.0 4.8 4.1 | 1.02 1.10 1.22 1.28 1.31 | 1.11 1.27 1.45 1.50 | 324 / 830 (39%), 646 dmg, 2639 Health | Ambition > Strife > Creation > Hope > Voracity > Finesse
+  Strife+Passio   -0.044 | +0.01 +0.09 -0.21 -0.03 |  46% | 4.3 4.4 4.2 3.8 3.9 | 1.02 1.10 1.01 1.06 1.08 | 0.97 1.19 1.52 1.63 | 506 / 1053 (48%), 727 dmg, 2639 Health | Ambition > Strife > Creation > Voracity > Finesse > Passion
+  Hope+Rebirt     -0.044 | -0.08 +0.09 -0.13 -0.03 |  36% | 4.3 4.4 5.0 4.4 4.7 | 0.85 0.94 1.04 1.10 1.12 | 0.98 1.24 1.47 1.60 | 313 / 912 (34%), 537 dmg, 2440 Health | Ambition > Voracity > Creation > Hope > Finesse > Rebirth
+  Hope+Assimi     -0.049 | -0.07 +0.08 -0.13 -0.04 |  36% | 4.3 4.4 5.0 4.8 4.2 | 0.85 0.94 1.04 1.07 1.09 | 0.97 1.23 1.50 1.64 | 429 / 865 (50%), 639 dmg, 2040 Health | Ambition > Voracity > Creation > Hope > Assimilation > Finesse
+  Hope+Passio     -0.049 | -0.10 +0.09 -0.11 -0.04 |  35% | 4.3 4.4 5.0 5.3 4.5 | 0.85 0.94 1.04 1.12 1.15 | 0.98 1.23 1.49 1.68 | 414 / 818 (51%), 578 dmg, 2040 Health | Ambition > Voracity > Creation > Hope > Passion > Finesse
+  coach now       -0.051 | +0.01 +0.14 -0.24 -0.06 |  54% | 4.3 3.9 4.3 4.2 3.8 | 1.02 1.06 1.12 1.17 1.21 | 1.07 1.26 1.63 1.78 | 349 / 782 (45%), 988 dmg, 2428 Health | Ambition > Strife > Ruin > Hope > Voracity > Finesse
+  pure fantasy    -0.065 | +0.03 -0.02 -0.23 -0.03 |  18% | 4.3 4.4 3.9 3.8 3.7 | 0.85 0.94 0.87 0.88 0.87 | 0.89 1.11 1.54 1.71 | 589 / 1165 (51%), 810 dmg, 2040 Health | Ambition > Voracity > Creation > Finesse > Assimilation > Betrayal
