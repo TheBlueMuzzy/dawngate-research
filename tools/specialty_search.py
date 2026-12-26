@@ -6,6 +6,8 @@
 #   kill = how much sooner the enemy dies than with plain stats for the same Vim (as a log: twice as fast = +0.69)
 #   race = how many times the even enemy's damage he can take and still finish the kill (as a log: 2x = +0.69, dead first = below 0)
 #          mean of a normal enemy and one with twice the Health
+# Since 2026-12-26 race plays the whole loop, not one fight (Muzzy asked for it): 43% the first fight alone ("fresh"), 57% fight, walk
+# or farm, then fight again at the Health he has left ("again"). The shares are measured from his matches, see HURT below.
 # Search as in viridian_kill_search.py: climb from several builds, then the finalists play 27 situations at three enemy Armor levels.
 import os, sys, json, time, ctypes, math
 from concurrent.futures import ProcessPoolExecutor
@@ -24,14 +26,17 @@ GOALS = {
 ONHIT = {"Ruin", "Finesse", "Fate", "Zeal", "Furor", "Insight", "Resonance", "Betrayal", "Ambition", "Voracity", "Creation", "Vengeance", "Conquest"}
 DRAIN = {"Ambition", "Voracity", "Passion", "Assimilation"}
 BUILDS = {
-    "viridian": {"kill plan": ("Destruction", "Conquest", "Judgement", "Decay", "Potency", "Dominance"),
+    "viridian": {"coach now": ("Destruction", "Conquest", "Judgement", "Passion", "Potency", "Dominance"),
+                 "kill plan": ("Destruction", "Conquest", "Judgement", "Decay", "Potency", "Dominance"),
                  "his 2014": ("Conquest", "Ambition", "Divinity", "Passion", "Dominance", "Potency"),
                  "guide": ("Conquest", "Ambition", "Creation", "Subjugation", "Betrayal", "Equilibrium")},
-    "freia": {"live guide": ("Voracity", "Ambition", "Creation", "Justice", "Zeal", "Rebirth"),
+    "freia": {"coach now": ("Ambition", "Strife", "Ruin", "Hope", "Voracity", "Finesse"),
+              "live guide": ("Voracity", "Ambition", "Creation", "Justice", "Zeal", "Rebirth"),
               "basic": ("Ambition", "Strife", "Equilibrium", "Voracity", "Judgement", "Valor"),
               "on-hit seed": ("Ambition", "Finesse", "Voracity", "Ruin", "Betrayal", "Zeal"),
               "kill seed": ("Destruction", "Conquest", "Judgement", "Decay", "Potency", "Dominance")},
-    "salous": {"guide": ("Judgement", "Strife", "Conquest", "Ambition", "Rampancy", "Justice"),
+    "salous": {"coach now": ("Destruction", "Decay", "Conquest", "Judgement", "Assimilation", "Pain"),
+               "guide": ("Judgement", "Strife", "Conquest", "Ambition", "Rampancy", "Justice"),
                "suggested": ("Vengeance", "Passion", "Betrayal", "Ambition", "Adamance", "Conquest"),
                "on-hit seed": ("Ambition", "Conquest", "Vengeance", "Voracity", "Ruin", "Finesse"),
                "kill seed": ("Destruction", "Conquest", "Judgement", "Decay", "Potency", "Dominance")},
@@ -55,28 +60,91 @@ def quiet(workers):
     parallel.pool = pool
 
 
-def race(setup, check, dt):
-    """The enemy damage multiple at which he ends at 0 Health just as the enemy dies."""
-    k = check["dmg_mult"]
-    run = lambda m, p: lg.run_duel(setup, dict(check, dmg_mult=k * m), p)["margin"]
-    KNOBS["dt"] = dt
-    pol = max(("finisher", "opener") if check["level"] >= 6 else (None,), key=lambda p: run(1.0, p))
-    # Health left falls steadily with enemy damage, but not in a straight line: close in on the zero from both sides
-    lo = hi = (1.0, run(1.0, pol))
+def margin(r):
+    """Health left at the end; below 0 once he touched 0 on the way (Lifedrain can't bring him back from the dead)."""
+    return r["margin"] if r["lowest"] > 0 else min(r["margin"], r["lowest"], -0.001)
+
+
+def solve(run):
+    """The enemy damage multiple where run(multiple) crosses 0. It falls steadily with enemy damage, but not in a
+    straight line: close in on the zero from both sides."""
+    lo = hi = (1.0, run(1.0))
     while lo[1] < 0 and lo[0] > 0.15:
-        hi, lo = lo, (lo[0] / 1.7, run(lo[0] / 1.7, pol))
+        hi, lo = lo, (lo[0] / 1.7, run(lo[0] / 1.7))
     while hi[1] > 0 and hi[0] < 8:
-        lo, hi = hi, (hi[0] * 1.7, run(hi[0] * 1.7, pol))
+        lo, hi = hi, (hi[0] * 1.7, run(hi[0] * 1.7))
     if lo[1] < 0 or hi[1] > 0:                                # off the scale
         return lo[0] if lo[1] < 0 else hi[0]
     for i in range(6):
         share = lo[1] / max(1e-9, lo[1] - hi[1]) if i % 2 == 0 else 0.5
         m = lo[0] + (hi[0] - lo[0]) * share
-        x = (m, run(m, pol))
+        x = (m, run(m))
         if abs(x[1]) < 0.02:
             return m
         lo, hi = (x, hi) if x[1] > 0 else (lo, x)
     return (lo[0] + hi[0]) / 2
+
+
+def fighter(setup, check, dt):
+    """fight(damage multiple, start Health) -> Health left, with the R timing that is better in an even fight."""
+    KNOBS["dt"] = dt
+    k = check["dmg_mult"]
+    run = lambda m, hp, p: margin(lg.run_duel(setup, dict(check, dmg_mult=k * m, start_hp=hp), p))
+    pol = max(("finisher", "opener") if check["level"] >= 6 else (None,), key=lambda p: run(1.0, 1.0, p))
+    return lambda m, hp=1.0: run(m, hp, pol)
+
+
+def race(setup, check, dt):
+    """The enemy damage multiple at which he ends at 0 Health just as the enemy dies."""
+    return solve(fighter(setup, check, dt))
+
+
+# Between two fights (tools/fight_gaps.py: 111 gaps in his 5 recorded matches) he recalls or dies 43% of the time, so the next
+# fight starts full. Else he fights again about 28 s later. Camps on the way: before 18 min none 50%, one 25%, about three 25%; later none.
+HURT, WALK_S, LATE_S = 0.57, 28.0, 1080
+EARLY_GAPS, LATE_GAPS = {0: 0.5, 1: 0.25, 3: 0.25}, {0: 1.0}
+STARTS = (0.15, 0.55)
+
+
+def refill(cand, ctx, dt):
+    """{camps on the way: function(Health share after a fight) -> Health share at the next one}."""
+    KNOBS["dt"] = dt
+    eng = sim.make_engine(cand, level=ctx["level"], t=ctx["t"])
+    eng.in_combat, eng.out_of_combat_since, eng.hp = False, eng.t, 1.0
+    eng.wait(WALK_S)
+    rest = eng.hp / eng.stats().max_hp                        # what walking alone gives back
+    out = {0: lambda h: min(1.0, h + rest)}
+    most = max(gaps_at(ctx["t"]))
+    if not most:
+        return out
+    make, camps, pigs, runs = sim.make_engine, sim.camps_for, KNOBS["pigs_after_clear"], []
+    for h in STARTS:
+        def hurt(*a, **k):
+            e = make(*a, **k); e.hp = h * e.stats().max_hp
+            return e
+        sim.make_engine, sim.camps_for, KNOBS["pigs_after_clear"] = hurt, lambda s: camps(s)[:most], False
+        try:
+            r = sim.run_clear(dict(cand, tactic="all_in"), start_level=ctx["level"], start_time=ctx["t"])
+        finally:
+            sim.make_engine, sim.camps_for, KNOBS["pigs_after_clear"] = make, camps, pigs
+        runs.append([x["hp"] / r["max_hp"] for x in r["log"]])
+    for n in gaps_at(ctx["t"]):
+        if n:                                                 # a straight line through the two starts; never worse than walking past the camp
+            a, b = runs[0][n - 1], runs[1][n - 1]
+            out[n] = lambda h, a=a, b=b: min(1.0, max(h + rest, a + (b - a) * (h - STARTS[0]) / (STARTS[1] - STARTS[0])))
+    return out
+
+
+def gaps_at(t):
+    return LATE_GAPS if t >= LATE_S else EARLY_GAPS
+
+
+def loop(fight, fill):
+    """The enemy damage multiple at which he survives a fight, the gap, and the next fight at the Health he has left."""
+    def two(m):
+        left = fight(m)
+        return left if left <= 0 else fight(m, fill(left))
+    return solve(two)
 
 
 def job(cand, ref, ctx, need, dt, mix):
@@ -87,10 +155,15 @@ def job(cand, ref, ctx, need, dt, mix):
         _YARD[key] = (checks, raw)
     checks, raw = _YARD[key]
     c = s2._raw(cand, ctx, checks, ("kill", "gank", "reach"))
-    races = [race(cand, x, dt) for x in checks]
-    return {"kill": math.log(raw["ttk"] / max(1e-6, c["ttk"])), "race": float(np.mean([math.log(r) for r in races])),
+    fights, fill, gaps = [fighter(cand, x, dt) for x in checks], refill(cand, ctx, dt), gaps_at(ctx["t"])
+    races = [solve(f) for f in fights]
+    loops = {n: [loop(f, fill[n]) for f in fights] for n in gaps}
+    fresh = float(np.mean([math.log(r) for r in races]))
+    again = sum(w * float(np.mean([math.log(r) for r in loops[n]])) for n, w in gaps.items())
+    return {"kill": math.log(raw["ttk"] / max(1e-6, c["ttk"])), "race": (1 - HURT) * fresh + HURT * again, "fresh": fresh, "again": again,
             "gank": ev.gank_part(c["gank"], raw["gank_ref"]), "reach": raw["walk_s"] / max(1e-6, c["walk_s"]) - 1.0,
-            "ttk": c["ttk"], "race_x": races[0]}
+            "ttk": c["ttk"], "race_x": races[0], "loop_x": {str(n): v[0] for n, v in loops.items()},
+            "heal": {str(n): f(0.35) for n, f in fill.items()}}         # Health at the next fight after ending one at 35%
 
 
 def play(cache, setup, curves, orders, scen, steps):
