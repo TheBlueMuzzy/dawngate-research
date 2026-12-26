@@ -60,7 +60,7 @@ test("a full bag: sell the starting item first, unless the next item is built fr
   assert.equal(s.a.look(202, 1300).swap, null);
 });
 test("Viridian gets the kill build, and only ever swaps to another damage item", () => {
-  const plan = planFor("viridian"), full = ["Destruction", "Conquest", "Judgement", "Potency", "Dominance", "Passion"];
+  const plan = planFor("viridian"), full = ["Destruction", "Conquest", "Judgement", "Passion", "Potency", "Dominance"];
   const tanks = Array.from({ length: 5 }, (_, i) => ({ name: "Unknown " + i, kills: 1, level: 14, held: ["Order", "Adamance", "Equilibrium"] }));
   const magic = [foe("Desecrator", 9), foe("Cerulean", 6), foe("Mikella", 5), foe("Varion"), foe("Renzo")];
   assert.deepEqual(plan.full, full);

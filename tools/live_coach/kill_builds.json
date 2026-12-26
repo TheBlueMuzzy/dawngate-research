@@ -5,9 +5,9 @@
       "Destruction",
       "Conquest",
       "Judgement",
+      "Passion",
       "Potency",
-      "Dominance",
-      "Passion"
+      "Dominance"
     ],
     "core": [
       "Destruction",
@@ -21,7 +21,7 @@
       "Wisdom",
       "Hostility"
     ],
-    "from": "tools/specialty_search.py, tools/viridian_passion.py; Muzzy 2026-12-26: no Decay (its burn takes 3 s, he wants the damage up front), Passion in",
+    "from": "tools/specialty_search.py, tools/viridian_passion.py; Muzzy 2026-12-26: no Decay (its burn takes 3 s, he wants the damage up front), Passion in, 4th so he heals up by farming sooner (tools/viridian_early_drain.py)",
     "keep": [
       "Passion"
     ]
