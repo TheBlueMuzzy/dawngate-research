@@ -1,7 +1,7 @@
 # STATE — Dawngate research
 
 ## ▶ RESUME HERE (laptop, 2026-12-26 night): value engine steps 1 + 2 DELIVERED (merged to main, guide site updated; Muzzy: "1. yes"). NEXT: his kit idea for a new shaper
-- Muzilius (his new shaper): full kit incl. small rules in notes/new-shaper/MUZILIUS.md (branch dev/muzilius). He's reviewing it laid out as Passive/Q/W/E/R. Open: held pillars stay 2 or grow to 3; then test by playable sketch (my pick) or the sim. Build nothing before that.
+- Muzilius (his new shaper): version 2 of the full kit in notes/new-shaper/MUZILIUS.md (branch dev/muzilius): held pillars grow to 4, E has no cooldown, pillars can't be attacked, slow doesn't scale, auras + W trimmed. Open: pillars last 60 s or 30 s (my pick 30); then /sketch, a playable page. Build nothing before his go.
 - Then: his notes from playing the builds and the restarted coach. Then steps 3-5 of notes/VALUE-ENGINE-AUDIT.md (group fights, Vim -> win chance, missing enemies): proposed, ask first. New work = a new dev/ branch from main.
 - Review of step 2: Claude read its own diff, no separate review run.
 - STEP 2, how: tools/style_worth.py rates all legendaries for each of the 20 playstyles with that style's own judge on the real clock (its header explains it) -> results/style_worth/<shaper>_<style>.json, then `tools/style_worth.py table` -> results/style_worth.json, which tools/live_coach/build.mjs reads. results/coach_worth.json stays on the old clock ON PURPOSE: old tools read it, and the coach only uses it for "Guide Build", which no shaper shows any more.
