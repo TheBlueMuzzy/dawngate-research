@@ -1,33 +1,56 @@
--- Muzilius, real-game test 4: Sakari's ice block (W) as a 2.5 m wall (Muzzy: 2.7 m "was the closest, but still needs to be slightly smaller").
--- Test 1: her own 3.8 m stood 30 s and blocked. Test 2: 1.3 m = no wall. Test 3: the game took 2.7 m, refused 2.1 m.
--- The crystal is drawn as wide as the wall should be. Several sizes in WALL_RADII = each W is the next one, then over again.
--- Runs inside a This PC match, every 5 s from 5 s after entering, so an edit here should reach a running match (unproven).
+-- Muzilius, real-game test 4: Sakari's ice block (W) as a 2.25 m pillar that checks its own wall.
+-- Test 1: her own 3.8 m stood 30 s and blocked. Test 2: 1.3 m = no wall. Test 3: 2.7 m = a wall, 2.1 m = no wall.
+-- Why small walls vanish (read in the game's code): it takes a body size off the wall's radius and drops the wall
+-- if 1 m or less is left. That body size is between 1.1 and 1.7 m, so whether 2.25 m gets a wall is not known yet.
+-- So: after each pillar lands the script asks the game "can you stand in the middle of it?". If yes, there is no wall:
+-- that pillar gets the next wall size in WALL_RADII, and so do all later ones. The crystal always stays CRYSTAL_SHOWN wide.
+-- Runs inside a This PC match, every 2 s from 5 s after entering, so an edit here should reach a running match (unproven).
 -- So it must be safe to run many times: what has to survive between runs is kept in muzilius_state.
--- Turned on by test_lua=5-7200/5:<this file> in the server's Start-Server.ini (server_flags).
+-- Turned on by test_lua=5-7200/2:<this file> in the server's Start-Server.ini (server_flags).
 -- Nothing in the game's files changes: all of this is gone when the match ends.
--- The result is in Dawngate-Data/logs/hosts/<match>/dgsim.log: search "muzilius" and "very small dynamic".
--- That warning is written only 3 times per match, so only the FIRST round of sizes can be read from the log.
+-- The result is in Dawngate-Data/logs/hosts/<match>/dgsim.log: search "muzilius".
 -- Distances are metres; the sketch's units = metres x 34.
 
 -- ===== values to play with =====
 local PILLAR_SECONDS = 30
-local WALL_RADII = { 2.5 }    -- the game refuses walls that are too small: somewhere between 2.1 and 2.5-2.7
+local CRYSTAL_SHOWN = 2.25                    -- how wide the pillar looks (radius)
+local WALL_RADII = { 2.25, 2.4, 2.55, 2.7 }   -- first choice, then what to fall back on; the last one is known to work
 local PUSH_RADIUS = 4        -- who gets shoved aside when it lands; Sakari's own, so nobody ends up inside a wall
 -- ===============================
 local OWN_WALL_RADIUS = 3.8  -- Sakari's wall at scale 1
 local CRYSTAL_RADIUS = 0.85  -- the crystal model at scale 1, about
+local CHECK_AFTER = 1        -- seconds a wall gets to settle before it is checked
 
 local w, h = ability_SnowQueen_W_Forcefield, modifier_SnowQueen_W_Handler
 if type(w) ~= 'table' or type(h) ~= 'table' then return 'muzilius: FAILED, no Sakari W script in this match' end
--- kept between runs: the game's own functions (never our wrapped ones), the standing crystals, the count, loaded pictures
+
+-- kept between runs: the game's own functions (never our wrapped ones), the standing pillars, loaded pictures
 muzilius_state = muzilius_state or {
   create = nObjectManager.CreateObject, remove = nObjectManager.RemoveObjectById,
-  crystalOf = {}, casts = 0, assets = {},
+  pillars = {}, assets = {}, notes = {}, made = 0,
 }
 local M = muzilius_state
+-- other sizes than last run = start the search for a working wall again
+local sizes = table.concat(WALL_RADII, ' > ')
+if M.sizes ~= sizes then M.sizes, M.try, M.checkWorks = sizes, 1, true end
+
 local function asset(name)
   if M.assets[name] == nil then M.assets[name] = nUtil.GetAsset(name) end
   return M.assets[name]
+end
+local function note(text) M.notes[#M.notes + 1] = text end
+local function now() return nGameSimulator.GetMatchTime() end
+
+-- can a shaper stand here? true / false, or nil when the game can't say
+local function walkable(pos)
+  local ok, answer = pcall(function()
+    local found, near = nLocomotion.GetClosestPosition(nPlayer.GetPlayerControlledObjectID(0), nVector.create(pos.x, pos.y, 0))
+    if not found or near == nil then return nil end
+    local dx, dy = near.x - pos.x, near.y - pos.y
+    return dx * dx + dy * dy < 0.09
+  end)
+  if ok then return answer end
+  return nil
 end
 
 w.lifespan = PILLAR_SECONDS
@@ -35,21 +58,60 @@ w.radius = { PUSH_RADIUS }
 -- her big ice picture and its mist would hide how small the wall is: a small puff instead
 h.forcefieldEffect = asset('SnowQueen_passive_crystal_respawn_effect.ServerEventDef')
 
--- when her script creates the wall: give it the next size and stand a crystal in it; when it removes the wall, the crystal goes too
 local wall, crystal = h.object, asset('snowQueen_crystala.Noun')
-local create, remove, crystalOf = M.create, M.remove, M.crystalOf
+
+-- look at every pillar whose newest wall hasn't been checked yet
+local function checkWalls()
+  for _, p in pairs(M.pillars) do
+    if M.checkWorks and not p.done and now() - p.since >= CHECK_AFTER then
+      local open = walkable(p.pos)
+      local size = WALL_RADII[p.try]
+      if not p.wasOpen or open == nil then
+        p.done = true
+        note('pillar ' .. p.number .. ': ' .. size .. ' m, could not be checked here')
+      elseif not open then
+        p.done = true
+        note('pillar ' .. p.number .. ': ' .. size .. ' m, WALL OK')
+      elseif WALL_RADII[p.try + 1] then
+        note('pillar ' .. p.number .. ': ' .. size .. ' m, NO WALL, trying ' .. WALL_RADII[p.try + 1] .. ' m')
+        p.try, p.since = p.try + 1, now()
+        M.try = math.max(M.try, p.try)
+        local ok, extra = pcall(M.create, wall, p.team, p.pos, p.turn, WALL_RADII[p.try] / OWN_WALL_RADIUS)
+        if ok then p.extras[#p.extras + 1] = extra end
+      else
+        -- even the size that is known to block looks open: then it's the check that is wrong, not the walls
+        M.checkWorks, M.try = false, 1
+        note('the check says NO WALL even at ' .. size .. ' m: the check can not be trusted, turned off')
+      end
+    end
+  end
+end
+
+-- when her script creates the wall: make it our size and stand a crystal in it; when it removes the wall, the rest goes too
 nObjectManager.CreateObject = function(what, team, pos, turn, scale, ...)
-  if what ~= wall then return create(what, team, pos, turn, scale, ...) end
-  local size = WALL_RADII[M.casts % #WALL_RADII + 1]
-  M.casts = M.casts + 1
-  local id = create(what, team, pos, turn, size / OWN_WALL_RADIUS, ...)
-  local ok, c = pcall(create, crystal, team, pos, turn, size / CRYSTAL_RADIUS)
-  if ok then crystalOf[tostring(id)] = c end
+  if what ~= wall then return M.create(what, team, pos, turn, scale, ...) end
+  pcall(checkWalls)
+  local wasOpen = walkable(pos)
+  local id = M.create(what, team, pos, turn, WALL_RADII[M.try] / OWN_WALL_RADIUS, ...)
+  M.made = M.made + 1
+  local p = { number = M.made, team = team, pos = pos, turn = turn, try = M.try, wasOpen = wasOpen, since = now(), extras = {} }
+  local ok, c = pcall(M.create, crystal, team, pos, turn, CRYSTAL_SHOWN / CRYSTAL_RADIUS)
+  if ok then p.extras[1] = c end
+  M.pillars[tostring(id)] = p
   return id
 end
 nObjectManager.RemoveObjectById = function(id, ...)
-  local c = crystalOf[tostring(id)]
-  if c ~= nil then crystalOf[tostring(id)] = nil; pcall(remove, c) end
-  return remove(id, ...)
+  local p = M.pillars[tostring(id)]
+  if p then
+    M.pillars[tostring(id)] = nil
+    for _, extra in ipairs(p.extras) do pcall(M.remove, extra) end
+  end
+  return M.remove(id, ...)
 end
-return 'muzilius: test 4 on, wall radius ' .. table.concat(WALL_RADII, ' > ') .. ' m, ' .. PILLAR_SECONDS .. ' s each'
+
+local ok, err = pcall(checkWalls)
+if not ok then note('check ERROR ' .. tostring(err)) end
+local report = 'muzilius: test 4 on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
+for _, text in ipairs(M.notes) do report = report .. '\nmuzilius: ' .. text end
+M.notes = {}
+return report
