@@ -22,16 +22,13 @@ local ALLY_SPEED = 0.15        -- allies (him too): +15% movement per pillar
 local ENEMY_SLOW = 0.20        -- enemies: -20% movement per pillar
 local SLOW_LIMIT = 0.60        -- all pillars together never slow more than this
 local AURA_STAYS = 1.5         -- seconds it lasts after leaving the circle
--- circles borrowed from other shapers, each W shows the next one so Muzzy can pick (names: tools/muzilius/fx_names.js)
-local CIRCLES = {
-  'desecrator_chilling_presence_effect',      -- 1: Desecrator's W
-  'druid_W_aura',                             -- 2: the druid's W
-  'savage_w_teleportRing_persistent_blue',    -- 3: the savage's W ring
-  'bloodmage_W_circle_effect',                -- 4: the blood mage's W
-  'artist_butterfly_ring',                    -- 5: the artist's ring
-  'foresight_aura_effect_blue',               -- 6: the Foresight aura
-}
-local EDGE_CRYSTALS = 12       -- little crystals that show the circle's edge; 0 = none
+-- the circle on the ground, borrowed from another shaper (all names: tools/muzilius/fx_names.js). Every pillar shows this one.
+-- Muzzy: "Let's star twith Desecrators W to see if that effect works. if not. we'll go through that list."
+-- 1 desecrator_default_chilling_presence_effect  2 druid_W_aura  3 savage_w_teleportRing_persistent_blue
+-- 4 bloodmage_W_circle_effect  5 artist_butterfly_ring  6 foresight_aura_effect_blue
+local CIRCLE = 'desecrator_default_chilling_presence_effect'
+local CIRCLE_SCALE = 1         -- size of the unseen object that carries the circle (may or may not resize it)
+local EDGE_CRYSTALS = 0        -- little crystals on the real edge, for measuring only (Muzzy: no dots)
 local EDGE_CRYSTAL_SCALE = 0.25
 -- ===============================
 local OWN_WALL_RADIUS = 3.8  -- Sakari's wall at scale 1
@@ -205,15 +202,14 @@ nObjectManager.CreateObject = function(what, team, pos, turn, scale, ...)
   local p = { number = M.made, team = team, pos = pos, turn = turn, try = M.try, wasOpen = wasOpen, since = now(), extras = {} }
   local ok, c = pcall(M.create, crystal, team, pos, turn, CRYSTAL_SHOWN / CRYSTAL_RADIUS)
   if ok then p.extras[1] = c end
-  if ok and #CIRCLES > 0 then
-    M.circle = (M.circle or 0) % #CIRCLES + 1
-    local name = CIRCLES[M.circle]
-    local drawn, e = pcall(function()
-      return nEffect.CreateEffect(true, asset(name .. '.ServerEventDef'), c, kZeroVector, kZeroVector, c, team, 0, kObjIDNone, kZeroVector, 0)
-    end)
-    if drawn then p.circle, p.circleOn = e, c end
-    note('pillar ' .. p.number .. ': circle ' .. M.circle .. ' ' .. name .. ', drawn ' .. tostring(drawn) .. ' ' .. tostring(e))
-  end
+  local drawn, e = pcall(function()
+    local carrier = M.create(asset('LuaJobObjectWithGraphics.Noun'), team, pos, turn, CIRCLE_SCALE)
+    p.extras[#p.extras + 1] = carrier
+    p.circleOn = carrier
+    p.circle = nEffect.CreateEffect(true, asset(CIRCLE .. '.ServerEventDef'), carrier, kZeroVector, kZeroVector, carrier, team, 0, kObjIDNone, kZeroVector, 0)
+    return p.circle
+  end)
+  note('pillar ' .. p.number .. ': circle ' .. CIRCLE .. ', drawn ' .. tostring(drawn) .. ' ' .. tostring(e))
   for i = 1, EDGE_CRYSTALS do
     local a = i * 2 * math.pi / EDGE_CRYSTALS
     local spot = nVector.create(pos.x + AURA_RADIUS * math.cos(a), pos.y + AURA_RADIUS * math.sin(a), pos.z)
@@ -236,7 +232,7 @@ end
 auraSafe()
 local ok, err = pcall(checkWalls)
 if not ok then note('check ERROR ' .. tostring(err)) end
-local report = 'muzilius: test 7 (speed aura, circles) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
+local report = 'muzilius: test 8 (speed aura, Desecrator circle) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
 for _, text in ipairs(M.notes) do report = report .. '\nmuzilius: ' .. text end
 M.notes = {}
 return report
