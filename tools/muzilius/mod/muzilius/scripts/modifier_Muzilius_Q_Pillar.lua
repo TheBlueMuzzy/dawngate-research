@@ -11,6 +11,7 @@ P.crystalOwnRadius = 0.85  -- the crystal model at size 1
 P.aimMod = nUtil.SPID( "modifier_Muzilius_Q_Aim" )
 P.landEffect = nUtil.GetAsset( "SnowQueen_passive_crystal_respawn_effect.ServerEventDef" )
 P.breakSeconds = 2
+P.dropNoun = nUtil.GetAsset( "Ability_Fireball.Noun" )  -- the unseen thing the crystal rides down on
 -- the effects named muzilius_ are our own copies (mod.json, effects): silent, coloured, and drawn with a radius of 5 to 14 m
 local function own( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
 local function sized( name ) return own( name .. "_" .. ability_Muzilius_Q_Pillar.auraRadius .. "m" ) end
@@ -60,22 +61,24 @@ local function crumble( p, most )
   end
 end
 
--- the crystal comes down faster and faster while the ring warns everyone; its spot counts for the aiming from now on
+-- the crystal comes down while the ring warns everyone; its spot counts for the aiming from now on. It hangs on a drop
+-- projectile, like the shell of Desecrator's ultimate: every player's game flies that itself, so the fall is seen.
+-- (Moving it with SetPosition isn't sent to the players as a movement.)
 local function fall( p )
   local q, m = ability_Muzilius_Q_Pillar, modifier_Muzilius_Q_Pillar
   local to = p.pillarPosition
-  local function up( share ) return nVector.create( to.x, to.y, to.z + q.fallHeight * ( 1 - share * share ) ) end
   p.warning = ground( sized( "muzilius_warning" ), p )  -- the ring of Desecrator's E
-  p.fallingID = nObjectManager.CreateObject( m.crystal, p.myTeam, up( 0 ), p.turn, q.crystalRadius / m.crystalOwnRadius )
+  p.fallingID = nObjectManager.CreateObject( m.crystal, p.myTeam, nVector.create( to.x, to.y, to.z + q.fallHeight ), p.turn,
+    q.crystalRadius / m.crystalOwnRadius )
   p.aimKey = p.fallingID
   tellAim( p, "forcefield_add" )
-  local from = nGameSimulator.GetGameTime()
-  while true do
-    coroutine.yield()
-    local share = ( nGameSimulator.GetGameTime() - from ) / q.fallTime
-    if share >= 1 then break end
-    nGameObject.SetPosition( p.fallingID, up( share ) )
+  p.drop = nProjectile.SpawnDropProjectile( m, p, p.snapshot, m.dropNoun, p.myObjectID, to, q.fallHeight, 0, 0,
+    kNullAsset, kNullAsset, kNullAsset, q.fallHeight / q.fallTime, 0, 0, 0, 0, 0, nil, p.rank, kNullAsset, 1, 0 )
+  p.dropID = nProjectile.GetProjectileObject( p.drop )
+  if p.dropID ~= nil and p.dropID ~= kObjIDNone then
+    nLocomotion.AttachObject( p.fallingID, p.dropID, kZeroVector, false, false, 0, false )
   end
+  nThread.WaitForXSeconds( q.fallTime, kObjIDNone )
   modifier_Muzilius_Q_Pillar.Landed( p )
 end
 

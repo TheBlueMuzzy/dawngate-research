@@ -270,3 +270,9 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - [M] ring: "ring is good - blue = speed. good" = DECIDED full strength (100). Name: "All good".
 - [M] "missing the 'heal' particle effect from the pillar now. we said we'd turn that heal effect blue to indicate speed" = DECIDED: the heal effect stays on the rock in the aura's colour (Q.glow = true). "The rock is good enough" was only about the GROUND effect.
 - So a standing pillar = crystal + ring + heal effect, both in the aura's colour. NEXT: his OK on this, then W = the switch.
+
+### Q drop + damage (2026-12-27 ~01:45)
+- [M] "looks great" = ring + blue heal effect OK. Then: "i dont' think it's doing dmg though when it hits. it also doesn't 'drop from teh sky' it just appears".
+- DROP, fixed: the crystal hangs (nLocomotion.AttachObject) on an unseen nProjectile.SpawnDropProjectile (Ability_Fireball.Noun), the way Desecrator's R falls. Before, SetPosition moved it, which players' games weren't shown. Q.fallHeight 14 (was 25), speed = height / fallTime. Host test: 14 m to 0 in 0.25 s, hit on landing. On his screen NOT confirmed yet.
+- DAMAGE works, it is just small: his match log has 66 hits of Q, 45-62 before armor (rank 2-3), 47 dealt to Merchant Princess at 830 health. OPEN, his call: more damage, or a clearer hit (sound / flash on whoever is hit).
+- The game's scripts, readable: run lua_dump.js, then lua_read.js per file.

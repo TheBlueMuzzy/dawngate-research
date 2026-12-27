@@ -31,12 +31,12 @@ S[1]=function()
   T.fx={} local c,d=nEffect.CreateEffect,nEffect.DestroyEffect
   nEffect.CreateEffect=function(stays,a,...) local e=c(stays,a,...) if stays and e then T.fx[tostring(e)]=names[tostring(a)] or 'other' end return e end
   nEffect.DestroyEffect=function(o,x,e) T.fx[tostring(e)]=nil return d(o,x,e) end
-  local sp=nGameObject.SetPosition T.moves=0
-  nGameObject.SetPosition=function(o,v) T.moves=T.moves+1 T.low=v.z T.fall=o return sp(o,v) end
+  local at0=nLocomotion.AttachObject T.moves=0
+  nLocomotion.AttachObject=function(o,...) T.moves=T.moves+1 T.fall=o return at0(o,...) end
   put(T.m,at(-6,0)) put(T.e,at(4.5,0)) T.hp=nGameObject.GetHitPoints(T.e) cast(at(0,0)) T.c0=now T.n=0 return 0.01 end
 S[2]=function() T.n=T.n+1
   local z='-' if T.fall and nGameObject.Exists(T.fall) then z=string.format('%.1f',nGameObject.GetPosition(T.fall).z-T.c.z) end
-  p('%.2f s: E at %.2f m, crystal up %s moves %d | pillars %d wall gap %.2f E lost %.0f E speed %.0f | %s',now-T.c0,dist(nGameObject.GetPosition(T.e),T.c),z,T.moves,#muzilius_pillars,gap(at(0,0)),T.hp-nGameObject.GetHitPoints(T.e),speed(T.e),fx())
+  p('%.2f s: E at %.2f m, crystal up %s hung on %d | pillars %d wall gap %.2f E lost %.0f E speed %.0f | %s',now-T.c0,dist(nGameObject.GetPosition(T.e),T.c),z,T.moves,#muzilius_pillars,gap(at(0,0)),T.hp-nGameObject.GetHitPoints(T.e),speed(T.e),fx())
   if now-T.c0<1.6 then T.step=1 end return 0.01 end
 S[3]=function() put(T.e,at(7.6,0)) return 2.2 end
 S[4]=function() p('E at 7.6 m: speed %.0f (must be normal)',speed(T.e)) put(T.e,at(6.6,0)) return .6 end
