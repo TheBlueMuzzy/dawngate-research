@@ -278,3 +278,8 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - The game's scripts, readable: run lua_dump.js, then lua_read.js per file.
 - [M] drop: "looks better." · damage area: "1. a" = DECIDED: the full 7 m ring, same damage everywhere, once, on landing (host test: hit at 6.6 m).
 - [M] asked "flash, more damage, or both?": "idk what this is asking" (my wording was unclear). So SHOWN instead of asked: Q.hitFlash = true, the stone burst + hit sound of Renzo's E on every enemy hit (sculptor_earthShock_impact_effect). LIVE in his match, his verdict open. Damage numbers unchanged (30-90 + 15% Power).
+
+### Q slam + time per rank (2026-12-27 ~01:55), LIVE in his match, his verdict open
+- [M] "Q is lacking the impact vfx that makes it look like it hits the ground hard." -> added the landing slam of Enforcer's E (enforcer_default_e_aoe_ground_impact_effect, made for 7.36 m, own sound; P.slamEffect). If it isn't it, try next: golem_default_ult_projectile_impact_effect, raider_default_Q_aoe_impact, HuTank_Q_HutanThrow_aoeEffect (has a voice line). The scripts show no camera shake to borrow.
+- [M] "It's also staying for too long. I think 10 seconds is better earlier, and 30 seconds is better later." = DECIDED 10 s at rank 1, 30 s at rank 5; the steps between (15, 20, 25) are Claude's.
+- Shown to him: the rank table. One pillar per refill / its time = pillars he can keep standing without Haste: 1, 1.7, 2.5, 3.6, 5.

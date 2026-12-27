@@ -5,7 +5,7 @@ local Q = ability_Muzilius_Q_Pillar
 
 -- ===== values to play with =====
 Q.range = { 20.6 }            -- how far away he can drop one
-Q.radius = { 7 }           -- landing: enemies this close are hit. Keep it the same as auraRadius: one circle says it all
+Q.radius = { 7 }              -- landing: enemies this close are hit. Keep it the same as auraRadius: one circle says it all
 Q.damage = { 30, 45, 60, 75, 90 }
 Q.hitFlash = true             -- the stone burst and hit sound on every enemy the landing hits
 Q.damageCoefficient = 0.15    -- + this much of his Power
@@ -16,7 +16,7 @@ Q.cooldown = { 0.5 }          -- between two drops
 Q.castTime = 0.25
 Q.fallTime = 0.25             -- the warning: the ring shows and the pillar falls this long, then it hits
 Q.fallHeight = 14             -- it starts this high up; higher is above the screen and only makes it faster
-Q.lifespan = 30
+Q.lifespan = { 10, 15, 20, 25, 30 } -- seconds a pillar stands (DECIDED: 10 early, 30 late)
 Q.crystalRadius = 2.25        -- how wide it looks (DECIDED)
 Q.wallRadius = 2.7            -- the wall: 2.55 and less is no wall for the game (DECIDED)
 Q.pushRadius = 2.7            -- who gets moved out of the wall when it lands: only those standing in it
@@ -60,7 +60,7 @@ Q[ nAbilityFns.TranslateToken ] = function( p )
     local cdr = nAttribute.GetDerivedAttributeValue( p.myObjectID, nDerivedAttributeType.CooldownReductionPercent ) / 100
     p.translatedToken = nAbility.GetRankedValue( q.refill, p.rank ) * ( 1 - cdr )
   elseif p.token == "lifespan" then
-    p.translatedToken = q.lifespan
+    p.translatedToken = nAbility.GetRankedValue( q.lifespan, p.rank )
   elseif p.token == "speed" then
     p.translatedToken = q.allySpeed * 100
   elseif p.token == "slow" then
