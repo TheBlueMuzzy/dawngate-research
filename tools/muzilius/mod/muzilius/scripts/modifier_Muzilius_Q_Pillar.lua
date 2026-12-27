@@ -121,6 +121,11 @@ P[ nAbilityFns.Tick ] = function( p )
   p.crystalID = nObjectManager.CreateObject( m.crystal, p.myTeam, p.pillarPosition, p.turn, q.crystalRadius / m.crystalOwnRadius )
   nEffect.CreateEffect( false, m.landEffect, kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   nEffect.CreateEffect( false, m.slamEffect, kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+  for i = 1, q.rockBursts do
+    local turn, at = 2 * math.pi * i / q.rockBursts, p.pillarPosition
+    nEffect.CreateEffect( false, m.hitEffect, kObjIDNone, nVector.create( at.x + q.rockBurstRadius * math.cos( turn ), at.y + q.rockBurstRadius * math.sin( turn ), at.z ),
+      kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+  end
   p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = q.firstAura }
   p.looks = m.Looks( q.firstAura )
   muzilius_pillars[ #muzilius_pillars + 1 ] = p.entry
