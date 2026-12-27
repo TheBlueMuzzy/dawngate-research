@@ -142,7 +142,11 @@ P[ nAbilityFns.Tick ] = function( p )
   local circle, stronger = m.Circle( p.myObjectID )
   p.stance = p.stance or 1
   local aura = ability_Muzilius_W_Aura.order[ p.stance ]
-  p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = aura, stance = p.stance, snapshot = p.snapshot, circle = circle,
+  if p.key == nil then  -- a number of its own; his R hands the old one on, so a moved pillar counts once for the passive
+    muzilius_keys = ( muzilius_keys or 0 ) + 1
+    p.key = muzilius_keys
+  end
+  p.entry = { key = p.key, caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = aura, stance = p.stance, snapshot = p.snapshot, circle = circle,
     strength = stronger or 1 }  -- a bigger ring is a stronger aura, also for pillars dropped during R (DECIDED)
   p.looks = m.Looks( aura, circle )
   muzilius_pillars[ #muzilius_pillars + 1 ] = p.entry

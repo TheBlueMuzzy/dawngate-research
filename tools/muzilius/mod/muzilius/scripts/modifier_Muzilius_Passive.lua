@@ -1,13 +1,14 @@
--- Muzilius's passive: Armor and Magic Resistance for every other shaper, friend or enemy, inside one of his rings.
+-- Muzilius's passive: Armor and Magic Resistance for every other shaper, friend or enemy, in each of his rings
+-- (DECIDED: one shaper in two rings counts twice, and it may add up to something big).
 -- It is also his engine room: it refills his pillars and gives everyone near a pillar its aura, five times a second.
 require( "Abilities!ability_Muzilius_Q_Pillar.lua" )
 require( "Modifiers!modifier_Muzilius_Q_Pillar.lua" )
 modifier_Muzilius_Passive = nAbility.create()
 local M = modifier_Muzilius_Passive
 -- ===== values to play with =====
-M.resistFirst = 3     -- Armor and Magic Resistance per shaper at level 1
+M.resistFirst = 3     -- Armor and Magic Resistance per shaper per pillar at level 1
 M.resistLast = 6      -- and at level 20, in even steps
--- a shaper still counts q.auraStays seconds after leaving the ring
+M.resistStays = 2     -- seconds each of them still counts after the shaper left that ring, or the pillar is gone (DECIDED)
 -- ===============================
 M.duration = { 0 }
 M.icon = "Heroes/Sculptor/shared/ui/textures/sculptor_p_active_full.dds"
@@ -35,6 +36,7 @@ end
 M[ nAbilityFns.TranslateToken ] = function( p )
   p.translatedToken = 0
   if p.token == "resist" then p.translatedToken = modifier_Muzilius_Passive.Resist( p.myObjectID ) end
+  if p.token == "stays" then p.translatedToken = modifier_Muzilius_Passive.resistStays end
   return p.translatedToken
 end
 
@@ -109,13 +111,13 @@ local function keep( s, name, amount, t )
   return had.amount
 end
 
+muzilius_touched = muzilius_touched or {}  -- per Muzilius: "pillar/player" = until when it counts
 local function auras( t )
   local all, q, w = muzilius_auras, ability_Muzilius_Q_Pillar, ability_Muzilius_W_Aura
   if t < all.next then return end
   all.next = t + modifier_Muzilius_Passive.every * 0.9
   local pulse = t >= ( all.pulse or 0 )  -- healing and shred go once a second
   if pulse then all.pulse = math.max( ( all.pulse or t ) + 1, t + 0.5 ) end  -- keeps exact time
-  local touched = {}  -- per Muzilius: how many other shapers stand in his rings
   for player = 0, 9 do
     local id = nPlayer.GetPlayerControlledObjectID( player )
     if id ~= nil and id ~= kObjIDNone then
@@ -129,16 +131,15 @@ local function auras( t )
       local alive = nGameObject.IsAlive( id )
       if alive then
         local at, team = nGameObject.GetPosition( id ), nGameObject.GetTeam( id )
-        local counted = {}
         for _, pillar in ipairs( muzilius_pillars ) do
           local dx, dy = at.x - pillar.pos.x, at.y - pillar.pos.y
           local circle, much, aura = pillar.circle or q.auraRadius, pillar.strength or 1, pillar.aura
           if dx * dx + dy * dy <= circle * circle then
             local ally, rank = pillar.team == team, w.Rank( pillar.caster )
             local his = tostring( pillar.caster )
-            if not counted[ his ] and his ~= tostring( id ) then
-              counted[ his ] = true
-              touched[ his ] = ( touched[ his ] or 0 ) + 1
+            if his ~= tostring( id ) then  -- the passive: this shaper in this ring, each with a clock of its own
+              muzilius_touched[ his ] = muzilius_touched[ his ] or {}
+              muzilius_touched[ his ][ tostring( pillar.key ) .. "/" .. player ] = t + modifier_Muzilius_Passive.resistStays
             end
             local function of( list ) return nAbility.GetRankedValue( list, rank ) * much end
             if aura == "heal" then
@@ -182,7 +183,10 @@ local function auras( t )
   end
   for _, s in pairs( all.shapers ) do  -- the passive
     if nGameObject.IsAlive( s.id ) then
-      local much = keep( s, "resist", touched[ tostring( s.id ) ] or 0, t )
+      local much, mine = 0, muzilius_touched[ tostring( s.id ) ] or {}
+      for pair, till in pairs( mine ) do
+        if t < till then much = much + 1 else mine[ pair ] = nil end
+      end
       much = much > 0 and much * modifier_Muzilius_Passive.Resist( s.id ) or 0
       setStat( s, "PhysicalDamageReduction", much )
       setStat( s, "MagicalDamageReduction", much )

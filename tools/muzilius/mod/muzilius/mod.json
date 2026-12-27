@@ -176,17 +176,17 @@
       "0x4d5a0006": "Next pillar",
       "0x4d5a0007": "Muzilius is readying another pillar.",
       "0x4d5a0008": "Bedrock",
-      "0x4d5a0009": "Muzilius gains <font color=\"#FFFF99\">~precision1.resist~</font> Armor and Magic Resistance for every other shaper, ally or enemy, affected by his pillars.",
+      "0x4d5a0009": "Muzilius gains <font color=\"#FFFF99\">~precision1.resist~</font> Armor and Magic Resistance for every other shaper, ally or enemy, in each of his pillars' auras. Two auras on one shaper count twice.<br><br>Each lasts ~stays~ seconds after the shaper leaves the aura or the pillar is gone.",
       "0x4d5a000a": "Shatter",
       "0x4d5a000b": "Blows up the pillar nearest the cursor, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical damage to every enemy inside its ring. Stuns them for ~stun~ seconds, except minions. The pillar and its aura are gone.<br><br>No cooldown.<br><br>A pillar whose ring blinks is about to crumble on its own.",
       "0x4d5a000c": "Blow up a pillar, briefly stunning enemies around it.",
-      "0x4d5a000d": "Upheaval",
+      "0x4d5a000d": "Henge",
       "0x4d5a000e": "Tears all of Muzilius's standing pillars out of the ground and slams them down in an even ring around the target point, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical damage once to every enemy hit.<br><br>For ~time~ seconds all his pillars have a bigger ring and a ~stronger~% stronger aura. They can still be shattered.<br><br>Needs at least one standing pillar.",
       "0x4d5a000f": "Pick up all standing pillars and slam them down in a circle around a point. Their auras grow in size and strength.",
       "0x4d5a0010": "Attune",
       "0x4d5a0011": "Changes the aura of the pillars Muzilius drops from now on: Speed, then Heal, then Attack. Standing pillars keep theirs. The same auras add up.<br><br><font color=\"#66AAFF\">Speed</font>: allies move ~allySpeed~% faster, enemies ~enemySlow~% slower.<br><font color=\"#55FF55\">Heal</font>: allies gain ~heal~ (<font color=\"#55FF55\">+~addHeal~</font>) Health per second, enemies lose ~shred~% Armor and Magic Resistance per second, up to ~shredMost~%.<br><font color=\"#BB77FF\">Attack</font>: allies attack ~allyAttack~% faster, enemies ~enemyAttack~% slower.<br><br>No cooldown.",
       "0x4d5a0012": "Change the aura of the next pillars: Speed, Heal or Attack Speed. Auras help allies and hurt enemies.",
-      "0x4d5a0013": "Gain Armor and Magic Resistance for every other shaper affected by your pillars."
+      "0x4d5a0013": "Gain Armor and Magic Resistance for every other shaper in each of your pillars' auras."
     }
   }
 }

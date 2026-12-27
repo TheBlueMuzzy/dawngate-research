@@ -91,6 +91,7 @@ R[ nAbilityFns.Tick ] = function( p )
     nTable.SetTableValue( params, "pillarPosition", spot )
     nTable.SetTableValue( params, "air", r.air )
     nTable.SetTableValue( params, "stance", mine[ i ].stance or 1 )  -- they keep their auras
+    nTable.SetTableValue( params, "key", mine[ i ].key )
     nModifier.RequestModifier( me, me, ability_Muzilius_Q_Pillar.pillarMod, p.snapshot, qRank, kZeroVector, params )
   end
   nThread.WaitForXSeconds( r.air, kObjIDNone )
