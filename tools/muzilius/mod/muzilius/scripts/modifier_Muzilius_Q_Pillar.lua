@@ -1,4 +1,4 @@
--- One standing pillar: wall + crystal, the landing hit, its circle and looks, and the blast when it goes.
+-- One pillar: the warning ring while it falls, the landing hit, wall + crystal, its circle and looks, the blast when it goes.
 -- Lives on Muzilius (one per pillar) and outlasts his death. Numbers: ability_Muzilius_Q_Pillar.
 require( "Abilities!ability_Muzilius_Q_Pillar.lua" )
 modifier_Muzilius_Q_Pillar = nAbility.create()
@@ -10,25 +10,33 @@ P.crystal = nUtil.GetAsset( "snowQueen_crystala.Noun" )
 P.crystalOwnRadius = 0.85  -- the crystal model at size 1
 P.aimMod = nUtil.SPID( "modifier_Muzilius_Q_Aim" )
 P.landEffect = nUtil.GetAsset( "SnowQueen_passive_crystal_respawn_effect.ServerEventDef" )
-P.breakEffect = nUtil.GetAsset( "loremaster_E_AOE_blast_effect.ServerEventDef" )
-P.breakWide = 3.5
+-- the effects named muzilius_ are our own copies (mod.json, effects): silent, coloured, and as wide as Q.auraRadius
+P.warningEffect = nUtil.GetAsset( "muzilius_warning.ServerEventDef" )  -- the ring of Desecrator's E
+P.breakEffect = nUtil.GetAsset( "muzilius_break.ServerEventDef" )
 P.breakSeconds = 2
--- on the ground, silent copies (mod.json, silentEffects). wide = the radius the picture was made for; every = seconds
--- between replays (they are short); under = seconds the last one stays below the new one
+-- what a standing pillar shows, by its aura: the ground of Desecrator's ultimate and the healing glow on the crystal.
+-- every = seconds between replays (they are short); under = seconds the last one stays below the new one
+local function looks( ground, glow )
+  return {
+    { effect = nUtil.GetAsset( ground .. ".ServerEventDef" ), every = 7.5, under = 0.5 },
+    { effect = nUtil.GetAsset( glow .. ".ServerEventDef" ), every = 2, under = 2, scale = 4.67 },
+  }
+end
 P.looks = {
-  { effect = nUtil.GetAsset( "muzilius_circle.ServerEventDef" ), wide = 7, every = 7.5, under = 0.5 },
-  { effect = nUtil.GetAsset( "muzilius_speed.ServerEventDef" ), wide = 3.53, every = 1, under = 1 },
-  { effect = nUtil.GetAsset( "muzilius_slow.ServerEventDef" ), wide = 10.53, every = 1.75, under = 1.75 },
+  speed = looks( "muzilius_ground_speed", "muzilius_glow_speed" ),      -- blue
+  heal = looks( "muzilius_ground_heal", "heal_sustained_status_effect" ),  -- green
+  attack = looks( "muzilius_ground_attack", "muzilius_glow_attack" ),   -- purple
 }
+P.firstAura = "speed"  -- until W exists every pillar has this one (DECIDED: Speed is what he starts with)
 nAbility.RegisterAbility( "modifier_Muzilius_Q_Pillar" )
 
--- every standing pillar of the match, oldest first: { caster, team, pos, over }. The passive reads it for the auras
+-- every standing pillar of the match, oldest first: { caster, team, pos, aura, over }. The passive reads it for the auras
 muzilius_pillars = muzilius_pillars or {}
 
-local function ground( effect, p, wide, radius )
+local function ground( effect, p, scale )
   local e = nEffect.CreateEffect( true, effect, kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0,
     kObjIDNone, kZeroVector, 0 )
-  if e ~= nil then nGameObject.SetScale( e, radius / wide ) end
+  if e ~= nil and scale ~= nil then nGameObject.SetScale( e, scale ) end
   return e
 end
 local function wipe( e ) if e ~= nil then nEffect.DestroyEffect( kObjIDNone, false, e ) end end
@@ -37,7 +45,7 @@ local function wipe( e ) if e ~= nil then nEffect.DestroyEffect( kObjIDNone, fal
 local function tellAim( p, what )
   local aim = nModifier.GetFirstModifierByGUID( p.myObjectID, modifier_Muzilius_Q_Pillar.aimMod )
   if aim ~= nil and aim ~= kObjIDNone then
-    nAbility.SendMessageToClientAbility( aim, { eventID = what, forcefieldObject = p.wallID, forcefieldLocation = p.pillarPosition } )
+    nAbility.SendMessageToClientAbility( aim, { eventID = what, forcefieldObject = p.aimKey, forcefieldLocation = p.pillarPosition } )
   end
 end
 
@@ -53,6 +61,25 @@ local function crumble( p, most )
   end
 end
 
+-- the crystal comes down faster and faster while the ring warns everyone; its spot counts for the aiming from now on
+local function fall( p )
+  local q, m = ability_Muzilius_Q_Pillar, modifier_Muzilius_Q_Pillar
+  local to = p.pillarPosition
+  local function up( share ) return nVector.create( to.x, to.y, to.z + q.fallHeight * ( 1 - share * share ) ) end
+  p.warning = ground( m.warningEffect, p )
+  p.fallingID = nObjectManager.CreateObject( m.crystal, p.myTeam, up( 0 ), p.turn, q.crystalRadius / m.crystalOwnRadius )
+  p.aimKey = p.fallingID
+  tellAim( p, "forcefield_add" )
+  local from = nGameSimulator.GetGameTime()
+  while true do
+    coroutine.yield()
+    local share = ( nGameSimulator.GetGameTime() - from ) / q.fallTime
+    if share >= 1 then break end
+    nGameObject.SetPosition( p.fallingID, up( share ) )
+  end
+  modifier_Muzilius_Q_Pillar.Landed( p )
+end
+
 local function land( p )
   local q, m = ability_Muzilius_Q_Pillar, modifier_Muzilius_Q_Pillar
   -- everybody inside the wall is moved to the nearest free spot (Sakari's way)
@@ -60,8 +87,10 @@ local function land( p )
   for _, who in ipairs( nObjectManager.GetObjectsInRadius( p.pillarPosition, q.pushRadius, nGetObjectsSortType.FurthestDistance,
       all, p.myTeam, kObjIDNone, p.myObjectID, 0, 0 ) ) do
     local at = nGameObject.GetPosition( who )
+    local dx, dy = at.x - p.pillarPosition.x, at.y - p.pillarPosition.y
+    local inside = dx * dx + dy * dy < q.pushRadius * q.pushRadius  -- the search also finds whoever only touches the wall
     local found, free = nLocomotion.GetClosestPosition( who, at )
-    if found and free ~= nil then
+    if inside and found and free ~= nil then
       local far = nVector.distance( at, free )
       nLocomotion.JumpToPoint( who, free, far * 0.075, nGameObject.GetFacing( who ), 0, 0.5, far / 2, false, true, 0, nJumpPriority.Low )
     end
@@ -74,54 +103,62 @@ local function land( p )
 end
 
 P[ nAbilityFns.Activate ] = function( p )
-  nModifier.SetDuration( kObjIDNone, ability_Muzilius_Q_Pillar.lifespan + modifier_Muzilius_Q_Pillar.breakSeconds + 1 )
+  nModifier.SetDuration( kObjIDNone, ability_Muzilius_Q_Pillar.fallTime + ability_Muzilius_Q_Pillar.lifespan + modifier_Muzilius_Q_Pillar.breakSeconds + 1 )
 end
 
 P[ nAbilityFns.Tick ] = function( p )
   local q, m = ability_Muzilius_Q_Pillar, modifier_Muzilius_Q_Pillar
   p.turn = nMathUtil.GetQuaternionFromFacingAndPosition( nGameObject.GetFacing( p.myObjectID ), nGameObject.GetPosition( p.myObjectID ) )
+  fall( p )
   p.wallID = nObjectManager.CreateObject( m.wall, p.myTeam, p.pillarPosition, p.turn, q.wallRadius / m.wallOwnRadius )
   p.crystalID = nObjectManager.CreateObject( m.crystal, p.myTeam, p.pillarPosition, p.turn, q.crystalRadius / m.crystalOwnRadius )
   nEffect.CreateEffect( false, m.landEffect, kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
-  p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition }
+  p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = m.firstAura }
   muzilius_pillars[ #muzilius_pillars + 1 ] = p.entry
   crumble( p, nAbility.GetRankedValue( q.standing, p.rank ) )
-  tellAim( p, "forcefield_add" )
   land( p )
 
   p.shown = {}  -- per look: { now, old, next = when to play it again, drop = when the old one goes }
   p.ends = nGameSimulator.GetGameTime() + q.lifespan
   while nGameSimulator.GetGameTime() < p.ends and not p.entry.over do
     local t = nGameSimulator.GetGameTime()
-    for i, look in ipairs( m.looks ) do
+    for i, look in ipairs( m.looks[ p.entry.aura ] ) do
       local s = p.shown[ i ] or { next = t }
       p.shown[ i ] = s
       if s.old ~= nil and t >= s.drop then wipe( s.old ) s.old = nil end
       if t >= s.next then
         wipe( s.old )
         s.old, s.drop = s.now, t + look.under
-        s.now, s.next = ground( look.effect, p, look.wide, q.auraRadius ), t + look.every
+        s.now, s.next = ground( look.effect, p, look.scale ), t + look.every
       end
     end
     nThread.WaitForXSeconds( 0.25, kObjIDNone )
   end
 
-  p.boom = ground( m.breakEffect, p, m.breakWide, q.auraRadius )
+  p.boom = ground( m.breakEffect, p )
   modifier_Muzilius_Q_Pillar.Clear( p )
   nThread.WaitForXSeconds( m.breakSeconds, kObjIDNone )
   wipe( p.boom )
   p.boom = nil
 end
 
+-- takes the ring and the falling crystal away; safe to call twice
+P.Landed = function( p )
+  wipe( p.warning )
+  p.warning = nil
+  if p.fallingID ~= nil then nObjectManager.RemoveObjectById( p.fallingID ) p.fallingID = nil end
+end
+
 -- takes the pillar away; safe to call twice
 P.Clear = function( p )
+  modifier_Muzilius_Q_Pillar.Landed( p )
   for i = #muzilius_pillars, 1, -1 do
     if muzilius_pillars[ i ] == p.entry then table.remove( muzilius_pillars, i ) end
   end
   for _, s in pairs( p.shown or {} ) do wipe( s.now ) wipe( s.old ) end
   p.shown = {}
+  if p.aimKey ~= nil then tellAim( p, "forcefield_remove" ) p.aimKey = nil end
   if p.wallID ~= nil then
-    tellAim( p, "forcefield_remove" )
     nObjectManager.RemoveObjectById( p.wallID )
     p.wallID = nil
   end

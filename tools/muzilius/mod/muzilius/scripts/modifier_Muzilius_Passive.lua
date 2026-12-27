@@ -94,7 +94,7 @@ local function auras( t )
         local at, team = nGameObject.GetPosition( id ), nGameObject.GetTeam( id )
         for _, pillar in ipairs( muzilius_pillars ) do
           local dx, dy = at.x - pillar.pos.x, at.y - pillar.pos.y
-          if dx * dx + dy * dy <= q.auraRadius * q.auraRadius then
+          if pillar.aura == "speed" and dx * dx + dy * dy <= q.auraRadius * q.auraRadius then
             if pillar.team == team then good = good + 1 else bad = bad + 1 end
           end
         end

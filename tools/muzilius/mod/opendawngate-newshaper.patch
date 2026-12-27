@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..0783601
+index 0000000..f700815
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,112 @@
+@@ -0,0 +1,134 @@
 +package content
 +
 +import (
@@ -28,10 +28,23 @@ index 0000000..0783601
 +	Abilities map[string]string `json:"abilities,omitempty"`
 +	// SilentEffects are new effects by name: copies of a shipped effect without its sounds.
 +	SilentEffects map[string]string `json:"silentEffects,omitempty"`
++	// Effects are new effects by name: silent copies of a shipped one in another colour, strength or size.
++	Effects map[string]NewEffect `json:"effects,omitempty"`
 +	// Texts are lines of its string table by id ("0x4d5a0001"), which its scripts name with nUtil.ToGUID.
 +	Texts map[string]string `json:"texts,omitempty"`
 +	// Scripts are the mod's scripts/<name>.lua by name (modc.NewShapersIn reads them).
 +	Scripts map[string][]byte `json:"-"`
++}
++
++// NewEffect is a silent copy of a shipped effect. The client gets its pictures from an added effect package.
++type NewEffect struct {
++	From string `json:"from"`
++	// Hue (degrees: 120 green, 210 blue, 280 purple) replaces the hue of every colour in it, and gives its range circle
++	// that colour for everyone. Without it the colours stay and the circle keeps the game's own colour per viewer.
++	Hue *float64 `json:"hue,omitempty"`
++	// Alpha is how strong it draws, 0.5 half see-through; Scale its size, 1 as shipped. 0: as shipped.
++	Alpha float64 `json:"alpha,omitempty"`
++	Scale float64 `json:"scale,omitempty"`
 +}
 +
 +var newShaperKey = regexp.MustCompile(`^[a-z][a-z0-9]{1,23}$`)
@@ -64,6 +77,15 @@ index 0000000..0783601
 +	for k, v := range n.SilentEffects {
 +		if !newShaperEffect.MatchString(k) || !newShaperEffect.MatchString(v) {
 +			return fmt.Sprintf("silentEffects.%s: names of letters, digits and _", k)
++		}
++	}
++	for k, v := range n.Effects {
++		_, twice := n.SilentEffects[k]
++		switch {
++		case !newShaperEffect.MatchString(k) || !newShaperEffect.MatchString(v.From) || twice:
++			return fmt.Sprintf("effects.%s: a name of its own and from, of letters, digits and _", k)
++		case v.Hue != nil && (*v.Hue < 0 || *v.Hue >= 360), v.Alpha < 0 || v.Alpha > 1, v.Scale < 0 || v.Scale > 10:
++			return fmt.Sprintf("effects.%s: hue 0 to 359, alpha 0 to 1, scale 0 to 10", k)
 +		}
 +	}
 +	for k, v := range n.Texts {
@@ -209,7 +231,7 @@ index dad64f7..a1715c5 100644
  	return p, nil
  }
 diff --git a/server/internal/setup/customskins.go b/server/internal/setup/customskins.go
-index 496d2f4..c3d0bb1 100644
+index 496d2f4..5a02c72 100644
 --- a/server/internal/setup/customskins.go
 +++ b/server/internal/setup/customskins.go
 @@ -347,6 +347,7 @@ func (s *Setup) stepSkinsFallback(where, copy string) bool {
@@ -220,11 +242,30 @@ index 496d2f4..c3d0bb1 100644
  	s.stepSkinsLocale(where+" skins' names", copy)    // SKIN1: with skin packages written, else removed
  	s.stepSkinsEffects(where+" skins' effects", copy) // SKIN2b/SKIN2c: the same for the skins' effects
  	s.stepSkinsPortraits(where+" skins' cards", copy) // COLLSKIN: the client's baked Collection pictures anew
+@@ -401,6 +402,10 @@ func (s *Setup) stepSkinsEffects(step, copy string) bool {
+ 		}
+ 		want, n = sb.built.Effects, sb.built.EffectCount
+ 	}
++	var err error
++	if want, n, err = s.newShapersEffects(copy, want, n); err != nil { // Muzilius-Dev: in the same package, only one is read
++		return s.report(Failed, step, err.Error())
++	}
+ 	h := sha256.Sum256(want)
+ 	line := fmt.Sprintf("%s: %d custom skin effect(s) (%s)", s.show(added), n, hex.EncodeToString(h[:])[:16])
+ 	return s.addedFile(step, added, want, line, "no custom skin effects")
 diff --git a/server/internal/setup/modc/check.go b/server/internal/setup/modc/check.go
-index ab4a621..651092f 100644
+index ab4a621..dae5330 100644
 --- a/server/internal/setup/modc/check.go
 +++ b/server/internal/setup/modc/check.go
-@@ -259,6 +259,7 @@ func Check(dir string) (*Report, *Mod) {
+@@ -108,6 +108,7 @@ var Rules = []Rule{
+ 	{RuleText, "title 1-24 characters, description at most 200, no control characters"},
+ 	{RuleInterface, fmt.Sprintf("interface, when given, is 1 to %d (this modc's)", Interface)},
+ 	{RuleFiles, "the folder holds only mod.json, card.png, maps/<Name>/ (with map.json) and skins/<name>/"},
++	{RuleNewShaper, "a newShaper block (Muzilius-Dev): its names, numbers, effects, texts and scripts"},
+ 	{RuleCard, "card.png is a PNG of at most 512 KB, 64-1024 pixels a side"},
+ 	{RuleSkins, "every bundled skin passes skinc's own checks (skinc.Load)"},
+ 	{RuleLimit, fmt.Sprintf("at most %d bundled maps, %d bundled skins, %d files and %d MB in the folder, %d exceptions, "+
+@@ -259,6 +260,7 @@ func Check(dir string) (*Report, *Mod) {
  			c.rules()
  			c.levelling()
  			c.shapers()
@@ -232,7 +273,7 @@ index ab4a621..651092f 100644
  			c.abilities()
  			c.needsInterface()
  			c.economy()
-@@ -297,6 +298,7 @@ func (c *checker) files() {
+@@ -297,6 +299,7 @@ func (c *checker) files() {
  		case n == FileName && e.Type().IsRegular():
  		case n == CardName && e.Type().IsRegular():
  			c.card(filepath.Join(c.dir, n))
@@ -375,10 +416,10 @@ index e3179ba..8417a28 100644
  	if b.err != nil {
 diff --git a/server/internal/setup/newshapers.go b/server/internal/setup/newshapers.go
 new file mode 100644
-index 0000000..9be01be
+index 0000000..aecba1d
 --- /dev/null
 +++ b/server/internal/setup/newshapers.go
-@@ -0,0 +1,42 @@
+@@ -0,0 +1,63 @@
 +package setup
 +
 +import (
@@ -421,12 +462,505 @@ index 0000000..9be01be
 +func copyArchive(copy string) func(string) ([]byte, error) {
 +	return func(name string) ([]byte, error) { return os.ReadFile(filepath.Join(copy, "game", "Data", name)) }
 +}
++
++// newShapersEffects adds the new shapers' own effects to the custom skins' effect package (have; nil: none, then to the
++// copy's shipped one) and to its count. The game reads one effect directory, so they share the package.
++func (s *Setup) newShapersEffects(copy string, have []byte, n int) ([]byte, int, error) {
++	count := 0
++	list := s.newShapers()
++	for _, x := range list {
++		count += len(x.Effects)
++	}
++	if count == 0 {
++		return have, n, nil
++	}
++	if have == nil {
++		var err error
++		if have, err = os.ReadFile(filepath.Join(copy, filepath.FromSlash(skins.EffectsSource))); err != nil {
++			return nil, 0, err
++		}
++	}
++	out, err := skins.NewShapersEffects(have, list, copyArchive(copy))
++	return out, n + count, err
++}
+diff --git a/server/internal/setup/skins/fire.go b/server/internal/setup/skins/fire.go
+index f03f3b1..c967e1e 100644
+--- a/server/internal/setup/skins/fire.go
++++ b/server/internal/setup/skins/fire.go
+@@ -586,6 +586,7 @@ const (
+ 	typeNested  = 0
+ 	typeParts   = 1
+ 	typeSpawner = 2
++	typeDecal   = 3 // a picture on the ground (Muzilius-Dev: neweffects.go)
+ 	typeRibbon  = 14
+ 	typeModel   = 49
+ 	// modelPathSize is a model component's path field (+0x24, 0x80 bytes, NUL-padded).
+@@ -603,6 +604,8 @@ type compRec struct {
+ 	effect     int   // a spawner's u32 component index (+0x10C; -1 none)
+ 	etype      int   // a spawner's u32 component type (+0x110, version 2; -1 not stored): 0 names an effect
+ 	model      int   // a model component's path
++	alpha      int   // a particle's or decal's transparency curve (0 none; Muzilius-Dev)
++	flags      int   // a decal's flags (0 none; Muzilius-Dev)
+ }
+ 
+ // compSection is a component section: the offsets of its size and count fields, its end, its records.
+@@ -790,7 +793,7 @@ func readFull(d []byte) (*fullLayout, error) {
+ 				l.counts[t] = int(binary.BigEndian.Uint32(d[start:])) // every component section opens with its count
+ 			}
+ 			switch {
+-			case section == 0 && (t == typeParts || t == typeSpawner || t == typeRibbon || t == typeModel):
++			case section == 0 && (t == typeParts || t == typeSpawner || t == typeRibbon || t == typeModel || t == typeDecal && v == 1):
+ 				if t == typeParts && v != 2 {
+ 					return nil, fmt.Errorf("skins: particle section version %d (not 2)", v)
+ 				}
+@@ -801,12 +804,14 @@ func readFull(d []byte) (*fullLayout, error) {
+ 					switch t {
+ 					case typeParts:
+ 						col := r.particle()
+-						c = compRec{colors: []int{col}, effect: -1, model: -1, rate: r.rate, speed: r.speed, sizeCurve: r.sizeCurve}
++						c = compRec{colors: []int{col}, effect: -1, model: -1, rate: r.rate, speed: r.speed, sizeCurve: r.sizeCurve, alpha: r.alpha}
+ 						if r.err == nil { // the texture key follows the curve and 12 bytes
+ 							c.texture = col + 4 + 12*int(binary.BigEndian.Uint32(d[col:])) + 12
+ 						}
+ 					case typeSpawner:
+ 						c = r.spawner(v)
++					case typeDecal:
++						c = r.decal()
+ 					case typeRibbon:
+ 						c = r.ribbon(v)
+ 					default:
+@@ -963,6 +968,7 @@ type fireCopier struct {
+ 	// key, when set, recolours a curve key instead of the fire colours (ownTrees: a LookOwn effect's spawners and
+ 	// ribbons take its EffectRecolor); smoke says the key's component draws dark
+ 	key func(c [3]float64, smoke bool) [3]float64
++	own *newLook // Muzilius-Dev (neweffects.go): decals are copied too, dimmed and coloured; nil: they stay shared
+ }
+ 
+ // colour is a curve key's colour in the copy: key's when set, else the fire colour in the dark style, or a map
+@@ -1036,6 +1042,11 @@ func (c *fireCopier) effect(variant, i int) (int, error) {
+ 			ni, err = c.effect(style, old)
+ 		case typeParts, typeSpawner, typeRibbon, typeModel:
+ 			ni, err = c.component(style, typ, old)
++		case typeDecal:
++			if c.own == nil {
++				continue
++			}
++			ni, err = c.component(style, typ, old)
+ 		default:
+ 			continue // another component type: shared with the shipped effect
+ 		}
+@@ -1228,6 +1239,9 @@ func (c *fireCopier) component(variant, typ, i int) (int, error) {
+ 			}
+ 		}
+ 	}
++	if c.own != nil {
++		c.own.apply(b, r)
++	}
+ 	var sprite string
+ 	if c.wardFire != 0 && typ == typeParts && style < nStyles && r.texture >= 0 {
+ 		sprite = flameSprite(c.particleImage(r))
+@@ -1435,8 +1449,11 @@ func (c *fireCopier) write(out, exps []byte, n int) ([]byte, error) {
+ 		}
+ 		ins = append(ins, insert{end, data})
+ 	}
+-	for _, t := range []int{typeParts, typeSpawner, typeRibbon, typeModel} {
++	for _, t := range []int{typeParts, typeSpawner, typeDecal, typeRibbon, typeModel} {
+ 		sec := l.sections[t]
++		if sec == nil {
++			continue
++		}
+ 		grow(sec.sizeAt, sec.countAt, sec.end, c.recs[t])
+ 	}
+ 	grow(l.matSizeAt, l.matCountAt, l.matEnd, c.mats)
+diff --git a/server/internal/setup/skins/fxown.go b/server/internal/setup/skins/fxown.go
+index 57aafe3..e70a92e 100644
+--- a/server/internal/setup/skins/fxown.go
++++ b/server/internal/setup/skins/fxown.go
+@@ -91,6 +91,8 @@ type reader struct {
+ 	err error
+ 	// rate is the offset of the last particle()'s rate curve (+0x68), speed that of its rate by speed (+0x80)
+ 	rate, speed, sizeCurve int
++	// alpha is the offset of the last particle()'s transparency curve (+0xF4; Muzilius-Dev)
++	alpha int
+ }
+ 
+ func (r *reader) skip(n int) {
+@@ -147,8 +149,9 @@ func (r *reader) particle() (color int) {
+ 	r.vec(4)   // +0xAC
+ 	r.skip(12) // +0xBC, +0xD0, +0xD4
+ 	r.vec(4)   // +0xC0
+-	r.vec(4)   // +0xF4
+-	r.skip(4)  // +0x104
++	r.alpha = r.p
++	r.vec(4)  // +0xF4
++	r.skip(4) // +0x104
+ 	color = r.p
+ 	r.vec(12)                 // +0xD8, the colour curve
+ 	r.skip(12)                // +0xE8
+diff --git a/server/internal/setup/skins/neweffects.go b/server/internal/setup/skins/neweffects.go
+new file mode 100644
+index 0000000..6696011
+--- /dev/null
++++ b/server/internal/setup/skins/neweffects.go
+@@ -0,0 +1,212 @@
++package skins
++
++// The new shapers' own effects (content.NewEffect; Muzilius-Dev, not in OpenDawngate): a silent copy of a shipped
++// effect with its whole tree (fireCopier's walk) in one hue, dimmed and resized. Unlike a skin's copies these include
++// the decals, the pictures on the ground: Desecrator's blue range circle is one.
++//
++// A decal (component type 3, version 1; all 194 of build 854 read to the section's last byte): flags, a u16, the
++// texture slot, its life, the curves of rotation, size, transparency, colour and aspect, 32 bytes. With flag 8 the
++// client paints it in a colour it picks per viewer (0x0058BBC0, 0x0058BC30) instead of the curve's: the range circles.
++
++import (
++	"encoding/binary"
++	"fmt"
++	"math"
++	"sort"
++	"strings"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/assetdata"
++	"dawngate/server/internal/setup/bmdl"
++	"dawngate/server/internal/setup/dbpf"
++)
++
++const (
++	decalViewerColor = 8 // the decal flag above
++	circleSat        = 0.8
++	blockScaled      = 1 // the bit of a block's u16 at +5 that says its size (+7, a float) counts
++)
++
++func (r *reader) decal() compRec {
++	c := compRec{effect: -1, model: -1, rate: -1, flags: r.p}
++	r.skip(4 + 2)
++	c.texture = r.p
++	r.skip(8 + 4 + 2 + 4 + 8)
++	r.skip(4) // its life
++	r.vec(4)  // rotation
++	r.vec(4)  // size
++	c.alpha = r.p
++	r.vec(4)
++	c.colors = []int{r.p}
++	r.vec(12)
++	r.vec(4) // aspect
++	r.skip(32)
++	return c
++}
++
++// newLook is what a NewEffect changes besides the colour keys (fireCopier.key).
++type newLook struct{ content.NewEffect }
++
++// key is a colour in the look's hue; greys, white and black stay.
++func (n *newLook) key(c [3]float64, _ bool) [3]float64 {
++	_, s, v := hsv(c)
++	if n.Hue == nil || s < 0.05 {
++		return c
++	}
++	return rgb(*n.Hue, s, v)
++}
++
++// apply dims a copied component b (r: its offsets) and gives a range circle the look's colour for every viewer.
++func (n *newLook) apply(b []byte, r compRec) {
++	be, le := binary.BigEndian, binary.LittleEndian
++	if n.Alpha > 0 && r.alpha > 0 {
++		at := r.alpha - r.start
++		for k, cnt := 0, int(be.Uint32(b[at:])); k < cnt; k++ {
++			o := at + 4 + 4*k
++			be.PutUint32(b[o:], math.Float32bits(math.Float32frombits(be.Uint32(b[o:]))*float32(n.Alpha)))
++		}
++	}
++	if n.Hue == nil || r.flags <= 0 {
++		return
++	}
++	f := be.Uint32(b[r.flags-r.start:])
++	if f&decalViewerColor == 0 {
++		return
++	}
++	be.PutUint32(b[r.flags-r.start:], f&^decalViewerColor)
++	at, col := r.colors[0]-r.start, rgb(*n.Hue, circleSat, 1)
++	for k, cnt := 0, int(be.Uint32(b[at:])); k < cnt; k++ {
++		for j := range col {
++			le.PutUint32(b[at+4+12*k+4*j:], math.Float32bits(float32(col[j])))
++		}
++	}
++}
++
++// newEffectNames are a shaper's own effects' names, sorted.
++func newEffectNames(n content.NewShaper) []string {
++	var out []string
++	for k := range n.Effects {
++		out = append(out, k)
++	}
++	sort.Strings(out)
++	return out
++}
++
++// shippedPicture is the one effect an event shows, by its name in the effect directory.
++func (g *game) shippedPicture(event string) (t *assetdata.Type, ev *assetdata.Object, like []byte, pic *assetdata.Object, name string, err error) {
++	if t, ev, like, err = g.parse("ServerEventDef", event+".ServerEventDef"); err != nil {
++		return
++	}
++	v, _ := ev.Get("effects")
++	list, _ := v.([]any)
++	if len(list) == 1 {
++		pic, _ = list[0].(*assetdata.Object)
++	}
++	if pic != nil {
++		k, _ := pic.Get("name")
++		name, _ = k.(string)
++	}
++	if name == "" {
++		err = fmt.Errorf("%s doesn't show exactly one named effect", event)
++	}
++	return
++}
++
++// newEffectDefs writes the events: the shipped one without sounds, showing the copy.
++func (g *game) newEffectDefs(n content.NewShaper, put func(string, *assetdata.Type, *assetdata.Object, []byte, ...string) error) error {
++	for _, k := range newEffectNames(n) {
++		t, ev, like, pic, _, err := g.shippedPicture(n.Effects[k].From)
++		if err != nil {
++			return fmt.Errorf("effects.%s: %w", k, err)
++		}
++		ev.Set("audio", []any{})
++		pic.Set("name", k)
++		if err := put(k+".ServerEventDef", t, ev, like); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++// NewShapersEffects is the effect package have (the shipped one or the custom skins') with the new shapers' effects
++// added to every quality group's directory.
++func NewShapersEffects(have []byte, list []content.NewShaper, archive func(string) ([]byte, error)) ([]byte, error) {
++	ad, err := archive("AssetData.snap")
++	if err != nil {
++		return nil, err
++	}
++	g, err := openGame(ad)
++	if err != nil {
++		return nil, err
++	}
++	pkg, err := dbpf.Parse(have)
++	if err != nil {
++		return nil, fmt.Errorf("new shapers' effects: %w", err)
++	}
++	var entries []dbpf.NewEntry
++	for _, e := range pkg.Entries {
++		if e.Type != effdirType || e.Instance != effdirInstance {
++			continue
++		}
++		d, err := pkg.Read(e)
++		if err != nil {
++			return nil, err
++		}
++		for _, n := range list {
++			for _, k := range newEffectNames(n) {
++				_, _, _, _, from, err := g.shippedPicture(n.Effects[k].From)
++				if err == nil {
++					d, err = newEffect(d, k, from, n.Effects[k])
++				}
++				if err != nil {
++					return nil, fmt.Errorf("effects.%s: %w", k, err)
++				}
++			}
++		}
++		entries = append(entries, dbpf.NewEntry{Type: e.Type, Group: e.Group, Instance: e.Instance, Data: d})
++	}
++	if len(entries) != 4 {
++		return nil, fmt.Errorf("new shapers' effects: %d effect directories, not 4", len(entries))
++	}
++	out := dbpf.WritePackage(entries)
++	return out, dbpf.CheckRoundTrip(out, entries)
++}
++
++// newEffect is the directory d with the copy name of the effect from.
++func newEffect(d []byte, name, from string, look content.NewEffect) ([]byte, error) {
++	l, err := readFull(d)
++	if err != nil {
++		return nil, err
++	}
++	src := -1
++	for _, x := range l.exports {
++		switch x[1] {
++		case uint64(bmdl.FNV1(name)):
++			return nil, fmt.Errorf("the game has an effect %s", name)
++		case uint64(bmdl.FNV1(from)):
++			src = int(x[0])
++		}
++	}
++	if src < 0 {
++		return nil, fmt.Errorf("the game has no effect %s", strings.TrimSpace(from))
++	}
++	own := &newLook{look}
++	c := &fireCopier{d: d, l: l, memo: map[[3]int]int{}, recs: map[int][][]byte{}, matNew: map[[2]uint64]uint64{},
++		used: map[uint64]bool{}, key: own.key, own: own, tex: make([]map[uint64]uint64, nStyles),
++		models: make([]map[string]string, nStyles)}
++	i, err := c.effect(styleCharcoal, src)
++	if err != nil {
++		return nil, err
++	}
++	be := binary.BigEndian
++	if look.Scale > 0 { // on the outermost blocks: what they hold follows
++		b, e := c.effs[i-len(l.effects)], l.effects[src]
++		for _, blk := range e.blocks {
++			at := blk[1] - e.start
++			be.PutUint16(b[at+5:], be.Uint16(b[at+5:])|blockScaled)
++			be.PutUint32(b[at+7:], math.Float32bits(math.Float32frombits(be.Uint32(b[at+7:]))*float32(look.Scale)))
++		}
++	}
++	exp := be.AppendUint64(be.AppendUint32(nil, uint32(i)), uint64(bmdl.FNV1(name)))
++	return c.write(append([]byte(nil), d...), exp, 1)
++}
+diff --git a/server/internal/setup/skins/neweffects_test.go b/server/internal/setup/skins/neweffects_test.go
+new file mode 100644
+index 0000000..06dd9a3
+--- /dev/null
++++ b/server/internal/setup/skins/neweffects_test.go
+@@ -0,0 +1,134 @@
++package skins
++
++import (
++	"bytes"
++	"encoding/binary"
++	"math"
++	"os"
++	"path/filepath"
++	"testing"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/bmdl"
++)
++
++// TestNewEffects makes coloured copies from a real copy's files (MUZILIUS_COPY = its Dawngate folder): Desecrator's
++// ground in blue, half strength, smaller; and his warning ring only resized.
++func TestNewEffects(t *testing.T) {
++	copy := os.Getenv("MUZILIUS_COPY")
++	if copy == "" {
++		t.Skip("MUZILIUS_COPY not set")
++	}
++	read := func(n string) ([]byte, error) { return os.ReadFile(filepath.Join(copy, "game", "Data", n)) }
++	shipped, err := read("Effects.package")
++	if err != nil {
++		t.Fatal(err)
++	}
++	hue := 212.0
++	list := []content.NewShaper{{Key: "muzilius", Effects: map[string]content.NewEffect{
++		"t_ground": {From: "desecrator_default_ult_zombie_AOE_effect", Hue: &hue, Alpha: 0.5, Scale: 0.714},
++		"t_glow":   {From: "heal_sustained_status_effect", Hue: &hue},
++		"t_ring":   {From: "desecrator_default_DG_effect", Scale: 0.667},
++	}}}
++	out, err := NewShapersEffects(shipped, list, read)
++	if err != nil {
++		t.Fatal(err)
++	}
++	was, _, err := effdirs(shipped)
++	if err != nil {
++		t.Fatal(err)
++	}
++	now, groups, err := effdirs(out)
++	if err != nil || len(groups) != 4 {
++		t.Fatal(groups, err)
++	}
++	be, le := binary.BigEndian, binary.LittleEndian
++	for _, grp := range groups {
++		d0, d := was[grp], now[grp]
++		l0, _ := readFull(d0)
++		l, err := readFull(d)
++		if err != nil {
++			t.Fatal(err)
++		}
++		for typ, sec := range l0.sections { // nothing shipped moved or changed
++			for i, r := range sec.recs {
++				n := l.sections[typ].recs[i]
++				if !bytes.Equal(d0[r.start:r.end], d[n.start:n.end]) {
++					t.Fatalf("%08x: shipped component %d of type %d changed", grp, i, typ)
++				}
++			}
++		}
++		find := func(l *fullLayout, name string) int {
++			for _, x := range l.exports {
++				if x[1] == uint64(bmdl.FNV1(name)) {
++					return int(x[0])
++				}
++			}
++			t.Fatalf("no effect %s", name)
++			return 0
++		}
++		f32 := func(at int) float64 { return float64(math.Float32frombits(be.Uint32(d[at:]))) }
++		var hues func(l *fullLayout, i int)
++		circles, keys := 0, 0
++		hues = func(l *fullLayout, i int) {
++			for _, b := range l.effects[i].blocks {
++				idx := int(be.Uint32(d[b[2]:]))
++				if b[0] == typeNested {
++					hues(l, idx)
++				}
++				if b[0] != typeParts && b[0] != typeDecal && b[0] != typeSpawner {
++					continue
++				}
++				r := l.sections[b[0]].recs[idx]
++				if b[0] == typeSpawner {
++					if be.Uint32(d[r.etype:]) == typeNested {
++						hues(l, int(be.Uint32(d[r.effect:])))
++					}
++					continue
++				}
++				if b[0] == typeDecal && be.Uint32(d[r.flags:])&decalViewerColor != 0 {
++					circles++
++				}
++				for k := 0; k < int(be.Uint32(d[r.colors[0]:])); k++ {
++					var c [3]float64
++					for j := range c {
++						c[j] = float64(math.Float32frombits(le.Uint32(d[r.colors[0]+4+12*k+4*j:])))
++					}
++					if h, s, _ := hsv(c); s >= 0.05 {
++						if keys++; math.Abs(h-hue) > 1 {
++							t.Errorf("%08x: component %d of type %d has a colour of hue %.0f", grp, idx, b[0], h)
++						}
++					}
++				}
++				if a := r.alpha; b[0] == typeDecal && f32(a+4) != 0.5 && f32(a+4) != 0 {
++					t.Errorf("decal %d is not half strength: %v", idx, f32(a+4))
++				}
++			}
++		}
++		hues(l, find(l, "t_ground"))
++		if circles != 0 || keys < 10 {
++			t.Errorf("%08x: %d circles keep the viewer's colour, %d colours seen", grp, circles, keys)
++		}
++		for name, want := range map[string]float64{"t_ground": 0.714, "t_ring": 0.667, "t_glow": 1} {
++			for _, b := range l.effects[find(l, name)].blocks {
++				if got := f32(b[1] + 7); math.Abs(got-want) > 0.001 || want != 1 && be.Uint16(d[b[1]+5:])&blockScaled == 0 {
++					t.Errorf("%s: a block of size %v, want %v", name, got, want)
++				}
++			}
++		}
++		hues(l, func() int { circles = 0; hue = 212; return find(l, "t_glow") }())
++		for _, b := range l.effects[find(l, "t_ring")].blocks {
++			if b[0] == typeDecal && be.Uint32(d[l.sections[typeDecal].recs[be.Uint32(d[b[2]:])].flags:])&decalViewerColor == 0 {
++				t.Error("the warning ring lost the viewer's colour")
++			}
++		}
++		// every transparency curve found is a transparency: 0 to a few times 1, never a stray number
++		for _, r := range l0.sections[typeParts].recs {
++			for k := 0; k < int(be.Uint32(d0[r.alpha:])); k++ {
++				if v := math.Float32frombits(be.Uint32(d0[r.alpha+4+4*k:])); v < 0 || v > 20 || v != v {
++					t.Fatalf("a particle's transparency is %v", v)
++				}
++			}
++		}
++	}
++}
 diff --git a/server/internal/setup/skins/newshaper.go b/server/internal/setup/skins/newshaper.go
 new file mode 100644
-index 0000000..6219758
+index 0000000..0840f07
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper.go
-@@ -0,0 +1,324 @@
+@@ -0,0 +1,327 @@
 +package skins
 +
 +// The new shapers (content.NewShaper, a mod's newShaper block; Muzilius-Dev, not in OpenDawngate): new records beside
@@ -649,6 +1183,9 @@ index 0000000..6219758
 +			return err
 +		}
 +	}
++	if err := g.newEffectDefs(n, put); err != nil {
++		return err
++	}
 +	// the ghost, byte for byte
 +	ghost, err := g.read(n.From + "_DollGhost.Noun")
 +	if err != nil {
@@ -819,6 +1356,19 @@ index 0000000..400db41
 +	if !white {
 +		t.Error("the colour texture isn't white")
 +	}
++}
+diff --git a/server/testdata/mods/bad/newshaper/tm_bad/mod.json b/server/testdata/mods/bad/newshaper/tm_bad/mod.json
+new file mode 100644
+index 0000000..ea51aff
+--- /dev/null
++++ b/server/testdata/mods/bad/newshaper/tm_bad/mod.json
+@@ -0,0 +1,7 @@
++{
++  "format": 1,
++  "id": "tm_bad",
++  "title": "Bad",
++  "description": "A new shaper whose effect has no such hue.",
++  "newShaper": { "key": "tmbad", "name": "Bad", "from": "sculptor", "effects": { "tm_blue": { "from": "heal_sustained_status_effect", "hue": 400 } } }
 +}
 diff --git a/server/tools/showasset/main.go b/server/tools/showasset/main.go
 new file mode 100644
