@@ -310,3 +310,10 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - [M] "shatter is a good name" = DECIDED.
 - [M] asked: all 5 explosions on one enemy within 5 s, no items? hosttest/combo.lua, rank 5, 0 Power: 120 + 4 x 60 = 360 before Armor (the 50% rule), 600 without that rule. Level 18, no items: about 214 to a 1,589 Health / 68 Armor carry = 13%, 208 to Desecrator (1,856 / 73) = 11%. All 5 landings hitting too (450 before Armor) = 482 to the carry, 30%. All 5 rings only share a spot if the pillars stand in a near-perfect pentagon (7.4 m apart, 7 m rings). ASK: keep the 50% rule or drop it?
 - [M] on the 50% rule: he first read it as each blast halving the one before; "AH. the next 4 do half of the first explsion ... that's very different". So 120, 60, 60, 60, 60. Tooltip reworded (next restart).
+
+## Aim marker fix + damage next to other shapers (2026-12-27)
+- Bug [M]: Sakari's marker followed the cursor and blinked. Cause in our script: standing pillars were listed by object, so one that was gone could stay on the list. Now listed by place. `hosttest/aim.lua`: 3 / 2 / 0 on the list, as it must be. How it looks: only he can confirm.
+- `node notes/new-shaper/damage_peers.js`: 5 tanks, 3 supports, 3 bruisers, 2 mages. Paper: one target, all hits land, no R, no Haste, before Armor.
+- Level 18, 40 Power, abilities only, 5 s / 10 s / per second over 60 s: tanks 641 / 1114 / 88, Muzilius 548 / 1031 / 47.
+- PROPOSED, not his decision yet: E 50/75/100/125/150 + 35% Power (now 40/60/80/100/120 + 25%), Q and the half rule unchanged. Gives 616 / 1150 / 54. Long fights stay lower on purpose: he brings auras.
+- CORRECTION: five blasts on one enemy do NOT need a pentagon. A blown-up pillar frees its spot, so he can drop and blow up on the same spot again and again.

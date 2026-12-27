@@ -35,7 +35,7 @@ A[ nAbilityFns.ClientTick ] = function( p )
   while true do
     local cursor = nClient.GetMouseoverShootingPosition()
     local near, nearFar = nil, a.snapsWithin
-    for _, spot in pairs( p.forcefields ) do
+    for _, spot in ipairs( p.forcefields ) do
       local far = nVector.distance( cursor, spot )
       if far < nearFar then near, nearFar = spot, far end
     end
@@ -61,11 +61,13 @@ A[ nAbilityFns.ClientTick ] = function( p )
   end
 end
 A[ nAbilityFns.ClientEvent ] = function( p )
-  if p.eventID == "forcefield_add" then
-    p.forcefields[ p.forcefieldObject ] = p.forcefieldLocation
-  else
-    p.forcefields[ p.forcefieldObject ] = nil
+  -- by place, not by object: pillars never stand within 7 m of each other, and an object that is gone can't be named
+  local at = p.forcefieldLocation
+  for i = #p.forcefields, 1, -1 do
+    local dx, dy = p.forcefields[ i ].x - at.x, p.forcefields[ i ].y - at.y
+    if dx * dx + dy * dy < 1 then table.remove( p.forcefields, i ) end
   end
+  if p.eventID == "forcefield_add" then p.forcefields[ #p.forcefields + 1 ] = nVector.create( at.x, at.y, at.z ) end
 end
 A[ nAbilityFns.ClientOnAbilityRequest ] = function( p )
   if p.abilityRequestAbilityGUID == modifier_Muzilius_Q_Aim.qAbility and p.castPosition ~= kZeroVector then
