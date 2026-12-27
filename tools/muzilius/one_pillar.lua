@@ -1,4 +1,4 @@
--- Muzilius, real-game test 4: Sakari's ice block (W) as a 2.25 m pillar that checks its own wall.
+-- Muzilius in the real game: Sakari's ice block (W) as his pillar, crystal 2.25 m (DECIDED), 2.7 m wall, with the Speed aura (test 6).
 -- Test 1: her own 3.8 m stood 30 s and blocked. Test 2: 1.3 m = no wall. Test 3: 2.7 m = a wall, 2.1 m = no wall.
 -- Why small walls vanish (read in the game's code): it takes a body size off the wall's radius and drops the wall
 -- if 1 m or less is left. Test 4 (2026-12-26): 2.25, 2.4 and 2.55 m = no wall, 2.7 m = a wall.
@@ -16,6 +16,23 @@ local PILLAR_SECONDS = 30
 local CRYSTAL_SHOWN = 2.25                    -- how wide the pillar looks (radius)
 local WALL_RADII = { 2.7 }                    -- 2.55 and less = no wall (test 4). Several = first choice, then fall-backs
 local PUSH_RADIUS = 4        -- who gets shoved aside when it lands; Sakari's own, so nobody ends up inside a wall
+-- the Speed aura (W's B), numbers of rank 5; every pillar you stand near adds its own
+local AURA_RADIUS = 7.35       -- 250 units
+local ALLY_SPEED = 0.15        -- allies (him too): +15% movement per pillar
+local ENEMY_SLOW = 0.20        -- enemies: -20% movement per pillar
+local SLOW_LIMIT = 0.60        -- all pillars together never slow more than this
+local AURA_STAYS = 1.5         -- seconds it lasts after leaving the circle
+-- circles borrowed from other shapers, each W shows the next one so Muzzy can pick (names: tools/muzilius/fx_names.js)
+local CIRCLES = {
+  'desecrator_chilling_presence_effect',      -- 1: Desecrator's W
+  'druid_W_aura',                             -- 2: the druid's W
+  'savage_w_teleportRing_persistent_blue',    -- 3: the savage's W ring
+  'bloodmage_W_circle_effect',                -- 4: the blood mage's W
+  'artist_butterfly_ring',                    -- 5: the artist's ring
+  'foresight_aura_effect_blue',               -- 6: the Foresight aura
+}
+local EDGE_CRYSTALS = 12       -- little crystals that show the circle's edge; 0 = none
+local EDGE_CRYSTAL_SCALE = 0.25
 -- ===============================
 local OWN_WALL_RADIUS = 3.8  -- Sakari's wall at scale 1
 local CRYSTAL_RADIUS = 0.85  -- the crystal model at scale 1, about
@@ -59,6 +76,96 @@ w.radius = { PUSH_RADIUS }
 -- her big ice picture and its mist would hide how small the wall is: a small puff instead
 h.forcefieldEffect = asset('SnowQueen_passive_crystal_respawn_effect.ServerEventDef')
 
+-- ---- the aura ----
+M.shapers = M.shapers or {}    -- per player: the aura he has now
+M.auraNext = M.auraNext or 0
+
+-- how many pillars reach this spot: his own team's, the other team's
+local function pillarsAt(pos, team)
+  local own, other = 0, 0
+  for _, p in pairs(M.pillars) do
+    local dx, dy = pos.x - p.pos.x, pos.y - p.pos.y
+    if dx * dx + dy * dy <= AURA_RADIUS * AURA_RADIUS then
+      if p.team == team then own = own + 1 else other = other + 1 end
+    end
+  end
+  return own, other
+end
+
+-- more pillars count at once; fewer only after AURA_STAYS seconds
+local function keep(held, count, t)
+  if count >= held.count then held.count, held.till = count, t + AURA_STAYS
+  elseif t >= held.till then held.count = count end
+  return held.count
+end
+
+-- give the shaper this much of a stat from us, instead of what he had from us before
+local function setStat(s, stat, amount)
+  local had = s.stats[stat]
+  if had and had.amount == amount then return false end
+  if had then pcall(nAttribute.RemoveAttributeModifier, s.id, had.token); s.stats[stat] = nil end
+  if amount > 0 then
+    s.stats[stat] = { amount = amount, token = nAttribute.AddAttributeModifier(s.id, nAttributeType[stat], amount, nAttributeOp.kAdd) }
+  end
+  return had ~= nil or amount > 0
+end
+
+local function auraTick()
+  local t = now()
+  if t < M.auraNext then return end
+  M.auraNext = t + 0.2
+  for player = 0, 9 do
+    local id = nPlayer.GetPlayerControlledObjectID(player)
+    if id ~= nil and id ~= kObjIDNone then
+      local s = M.shapers[player]
+      if not s or s.id ~= id then
+        s = { id = id, stats = {}, own = { count = 0, till = 0 }, other = { count = 0, till = 0 } }
+        M.shapers[player] = s
+      end
+      local own, other = 0, 0
+      if nGameObject.IsAlive(id) then
+        own, other = pillarsAt(nGameObject.GetPosition(id), nGameObject.GetTeam(id))
+        own, other = keep(s.own, own, t), keep(s.other, other, t)
+      else
+        s.own.count, s.other.count = 0, 0
+      end
+      local faster = setStat(s, 'MovementSpeedPercentIncrease', own * ALLY_SPEED)
+      local slower = setStat(s, 'MovementSpeedPercentDecrease', math.min(other * ENEMY_SLOW, SLOW_LIMIT))
+      if (faster or slower) and #M.notes < 30 then
+        note(string.format('aura at %.1f s: player %d, own pillars %d, enemy pillars %d, movement now %.2f', t, player, own, other,
+          nAttribute.GetDerivedAttributeValue(id, nDerivedAttributeType.Movespeed) or -1))
+      end
+      -- the game's own "hasted" picture on whoever is sped up
+      if own > 0 and not s.picture then
+        local ok, e = pcall(nEffect.CreateEffect, true, asset('status_hasted.ServerEventDef'), id, kZeroVector, kZeroVector, id,
+          nGameObject.GetTeam(id), 0, kObjIDNone, kZeroVector, 0)
+        s.picture = ok and e or nil
+      elseif own == 0 and s.picture then
+        pcall(nEffect.DestroyEffect, id, false, s.picture)
+        s.picture = nil
+      end
+    end
+  end
+end
+local function auraSafe()
+  local ok, err = pcall(auraTick)
+  if not ok and M.auraError ~= tostring(err) then M.auraError = tostring(err); note('aura ERROR ' .. M.auraError) end
+end
+
+-- the aura has to look around many times a second, this file only runs every few seconds: so it rides on the waiting
+-- of the game's own scripts, and the pillar's long wait is cut into short ones
+M.wait = M.wait or nThread.WaitForXSeconds
+nThread.WaitForXSeconds = function(seconds, ...)
+  auraSafe()
+  if type(seconds) ~= 'number' or math.abs(seconds - PILLAR_SECONDS) > 0.01 then return M.wait(seconds, ...) end
+  local till = now() + seconds
+  while till - now() > 0.3 do
+    M.wait(0.25, ...)
+    auraSafe()
+  end
+  return M.wait(math.max(till - now(), 0.03), ...)
+end
+
 local wall, crystal = h.object, asset('snowQueen_crystala.Noun')
 
 -- look at every pillar whose newest wall hasn't been checked yet
@@ -98,6 +205,21 @@ nObjectManager.CreateObject = function(what, team, pos, turn, scale, ...)
   local p = { number = M.made, team = team, pos = pos, turn = turn, try = M.try, wasOpen = wasOpen, since = now(), extras = {} }
   local ok, c = pcall(M.create, crystal, team, pos, turn, CRYSTAL_SHOWN / CRYSTAL_RADIUS)
   if ok then p.extras[1] = c end
+  if ok and #CIRCLES > 0 then
+    M.circle = (M.circle or 0) % #CIRCLES + 1
+    local name = CIRCLES[M.circle]
+    local drawn, e = pcall(function()
+      return nEffect.CreateEffect(true, asset(name .. '.ServerEventDef'), c, kZeroVector, kZeroVector, c, team, 0, kObjIDNone, kZeroVector, 0)
+    end)
+    if drawn then p.circle, p.circleOn = e, c end
+    note('pillar ' .. p.number .. ': circle ' .. M.circle .. ' ' .. name .. ', drawn ' .. tostring(drawn) .. ' ' .. tostring(e))
+  end
+  for i = 1, EDGE_CRYSTALS do
+    local a = i * 2 * math.pi / EDGE_CRYSTALS
+    local spot = nVector.create(pos.x + AURA_RADIUS * math.cos(a), pos.y + AURA_RADIUS * math.sin(a), pos.z)
+    local made, e = pcall(M.create, crystal, team, spot, turn, EDGE_CRYSTAL_SCALE)
+    if made then p.extras[#p.extras + 1] = e end
+  end
   M.pillars[tostring(id)] = p
   return id
 end
@@ -105,14 +227,16 @@ nObjectManager.RemoveObjectById = function(id, ...)
   local p = M.pillars[tostring(id)]
   if p then
     M.pillars[tostring(id)] = nil
+    if p.circle then pcall(nEffect.DestroyEffect, p.circleOn, false, p.circle) end
     for _, extra in ipairs(p.extras) do pcall(M.remove, extra) end
   end
   return M.remove(id, ...)
 end
 
+auraSafe()
 local ok, err = pcall(checkWalls)
 if not ok then note('check ERROR ' .. tostring(err)) end
-local report = 'muzilius: test 5 on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
+local report = 'muzilius: test 7 (speed aura, circles) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
 for _, text in ipairs(M.notes) do report = report .. '\nmuzilius: ' .. text end
 M.notes = {}
 return report
