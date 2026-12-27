@@ -130,3 +130,16 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - THE CIRCLE HE WANTS (screenshots, 2026-12-26): "this blue circle and vfx that appears after Descrator uses his E, or better yet, his ultimate vfx and blue circle to indicate range". = desecrator_default_ult_zombie_AOE_effect (R, radius 7 m) or desecrator_default_DG_effect (E, radius 6 m).
 - Why earlier rings failed: ground circles are placed on a spot (CreateEffect with kObjIDNone + the position), not hung on an object. So the older list was never tested fairly.
 - Test 11, LIVE since 22:44, not seen yet: the ultimate's circle under each pillar, played again every 7.5 s. Speed aura set from 7.35 to 7 m so circle = reach. If he likes it: the kit's circle becomes 7 m (238 units; the sketch still has 250).
+- Test 11 WORKS (Muzzy, 22:46): "the blue circle DOES show. great work. it stays, yes." Circle = the game's own range circle that comes with a ground effect; the picture inside it is separate (the "vfx"). He wants the blue circle; the look inside is OPEN.
+
+## NEXT CHAT: test 12, cycle area effects (Muzzy, 2026-12-26)
+"i think we should expllore other vfx now that you know the diff between vfx and the UI effects (blue circle). how about we save, clear and try a bunch of AoE DoT ability vfx cycling through like you did before."
+- How: put the names in RINGS in one_pillar.lua (works already: several names = each pillar shows them in turn by itself, placed on the ground), RING_SECONDS 5 = six per 30 s pillar. Give him a table "seconds after landing -> number" and ask for numbers or screenshots. No buttons: he only has Sakari's W.
+- Batch 1: dreamer_nightmare_AOE_effect · bloodmage_default_W_AOE_effect · druid_default_E_ground_effect · SnowQueen_R_SlowZone · loremaster_E_AOE_effect · desecrator_default_DG_effect
+- Batch 2: salous_default_spirit_orb_aoe_effect · planeswalker_default_E_aoe_effect · raider_default_Q_aoe_effect · dancer_E_storm_effect · weaver_default_Q_aoe_effect · titan_slowzone_effect
+- Batch 3: parasite_aoe_effect · dreamer_ult_aoe_friendly_effect · kom_default_ult_cage_AOE2_effect · dancer_R_AOE_effect · creature_default_R_aoe_effect · druid_default_W_aura
+- None tried yet; some are one-time bursts or hits, not lasting. Which ones bring the blue circle, and how wide, is unknown: ask him to look. More names: tools/muzilius/fx_all.js.
+- Name rule: use the version with the skin in it when the list has one (X_default_...). A plain name on a ground spot may not show.
+- After the pick: one look per aura (Attack, Speed, Heal) so they can be told apart, then the Attack aura.
+- Each edit: write a copy, tools/muzilius/dry_run.js on it, then copy it over one_pillar.lua (live in his match within 5 s). Log = newest Dawngate-Data/logs/hosts/<match>/dgsim.log, search "muzilius:".
+- Setup is on the LAPTOP only: C:/Games/Dawngate/OpenDawngate-opendawngate.com/v1.4/Start-Server.ini, test_lua=5-7200/2:<one_pillar.lua>. New match: This PC, Sakari, level W. No launcher restart needed.
