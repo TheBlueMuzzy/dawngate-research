@@ -6,7 +6,7 @@
   "newShaper": {
     "key": "beryl",
     "name": "Beryl",
-    "about": "Beryl was cutting crystal in the workshops of Luccona before Tess was old enough to steal her first boat. The merchant princes wanted jewels that sparkled; she wired hers to copper and clockwork, and made them sing. The Spirit of Harmony heard, and joined in. Now she wades into battle with crystal on her fists and a bandolier humming at her chest, raising pillars that shelter her friends and shatter her foes.",
+    "about": "Beryl was cutting crystal in the workshops of Luccona before Tess was old enough to steal her first boat. The merchant princes wanted jewels that sparkled; she wired hers to copper and clockwork, and made them sing. The Spirit of Harmony heard, and joined in. Now she wades into battle with crystal fists and a humming bandolier, raising pillars that shelter her friends and shatter her foes.",
     "from": "sculptor",
     "white": true,
     "stats": {
@@ -167,7 +167,7 @@
     "texts": {
       "0x1114957a": "Beryl",
       "0x612acf79": "Beryl",
-      "0x0e5354e1": "<font size=\"20\"><b>Beryl</b><br></font><font size=\"14\"><b>Place of Birth:</b> Mercantile City-State of Luccona<br><b>Vitality:</b> Harmony<br><br>Beryl was cutting crystal in the workshops of Luccona before Tess was old enough to steal her first boat. The merchant princes wanted jewels that sparkled; she wired hers to copper and clockwork, and made them sing. The Spirit of Harmony heard, and joined in. Now she wades into battle with crystal on her fists and a bandolier humming at her chest, raising pillars that shelter her friends and shatter her foes.</font>",
+      "0x0e5354e1": "<font size=\"20\"><b>Beryl</b><br></font><font size=\"14\"><b>Place of Birth:</b> Mercantile City-State of Luccona<br><b>Vitality:</b> Harmony<br><br>Beryl was cutting crystal in the workshops of Luccona before Tess was old enough to steal her first boat. The merchant princes wanted jewels that sparkled; she wired hers to copper and clockwork, and made them sing. The Spirit of Harmony heard, and joined in. Now she wades into battle with crystal fists and a humming bandolier, raising pillars that shelter her friends and shatter her foes.</font>",
       "0x4d5a0001": "Pillar",
       "0x4d5a0002": "Beryl calls down a pillar. A ring shows where; moments later it slams into the ground, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical damage to enemies where it lands. The pillar blocks the way for everyone and stands for ~lifespan~ seconds.<br><br>Its aura is the one chosen with Attune, Speed until then: allies in the ring move ~speed~% faster, enemies ~slow~% slower. Auras add up.<br><br>She holds up to <font color=\"#FFFF99\">~held~</font> pillars, one more every ~precision1.refill~ seconds. At most <font color=\"#FFFF99\">~standing~</font> stand at once: the oldest crumbles first.",
       "0x4d5a0003": "Slam down a pillar whose aura speeds up allies and slows enemies. The pillar itself blocks the way.",

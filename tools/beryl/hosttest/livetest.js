@@ -1,7 +1,7 @@
 // makes hostrun/livetest.lua: a Q, then edited scripts pushed mid-match by live.js, a Q, then a broken push, a Q
 const fs=require('fs'),path=require('path'),cp=require('child_process'),run=path.join(__dirname,'hostrun'),src=path.join(__dirname,'../mod/beryl/scripts');
 fs.mkdirSync(run,{recursive:true});
-const push=(name,edits,only)=>{const d=path.join(run,name);fs.mkdirSync(d,{recursive:true});
+const push=(name,edits,only)=>{const d=path.join(run,name);fs.mkdirSync(d,{recursive:true});for(const f of fs.readdirSync(d))fs.unlinkSync(path.join(d,f));  // no scripts of an older name
  for(const f of fs.readdirSync(src))if(!only||f===only)fs.writeFileSync(path.join(d,f),fs.readFileSync(path.join(src,f),'utf8'));
  for(const[f,a,b]of edits){const p=path.join(d,f+'.lua'),s=fs.readFileSync(p,'utf8');if(s.split(a).length!==2)throw Error(name+': '+a);fs.writeFileSync(p,s.replace(a,()=>b))}
  cp.execFileSync(process.execPath,[path.join(__dirname,'../live.js'),d,path.join(run,name+'.lua')]);return '(function()\n'+fs.readFileSync(path.join(run,name+'.lua'),'utf8').split('\n').map(l=>l.replace(/\s+-- [^"']*$/,'').trim()).filter(l=>l&&!l.startsWith('--')).join('\n')+'\nend)'};

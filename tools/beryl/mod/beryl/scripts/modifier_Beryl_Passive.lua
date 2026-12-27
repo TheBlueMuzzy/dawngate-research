@@ -221,7 +221,7 @@ local function auras( t )
   end
 end
 
--- dark icons (Muzzy's wish): Q with no pillar ready counts down to the next one. (E with none standing: a cooldown shows a number, he said no.)
+-- dark icons (Muzzy asked): Q with no pillar ready counts down to the next one. (E with none standing: a cooldown shows a number, he said no.)
 -- A cooldown is the only thing that darkens an icon; the game does the same for Viridian's knives
 local function darken( p, t )
   local m, q, me = modifier_Beryl_Passive, ability_Beryl_Q_Pillar, p.myObjectID
