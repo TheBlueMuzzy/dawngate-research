@@ -176,3 +176,18 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - NOT known, find out first: where the list of shapers comes from (game file, launcher or the local server) and if it takes one more; if an icon can change during a match (look for shapers with a second version of an ability: EnableAlternateAbility / DisableAlternateAbility in nPlayer); if new names (not replacing old ones) are accepted.
 - If a new entry turns out impossible: a custom skin of Sakari named Muzilius (skins/README.txt in v1.4, "an empty folder is a skin too") with the script turning on for that skin only. Tell him before switching to that.
 - Before anything goes into the Dawngate folder: only new files, never overwrite one; list each here with how to undo it. Now there: client game/Data/zz_Muzilius.snap.
+
+## FOUND 2026-12-26: OpenDawngate's mod system and a new shaper (read in its source, v1.4 = commit 4b13cf31c4, github.com/Aisoga/OpenDawngateServer; nothing built or tried)
+- [M] "we should absolutely be using the MOD setup from OpenDawngate". And: the new shaper is for This Server matches only.
+- A mod = a folder in v1.4/mods with a mod.json (docs/development/mod-packages.md). It CAN: set any shaper's stats, existing ability numbers and tables, rank counts, items, match rules. The normal game stays untouched (copies named <name>_mod_<id>).
+- It CAN'T: add a shaper, a new ability, an aura, an icon or a script ("What a mod can't change: anything else"). An unknown member in mod.json is an error. Skins inside a mod are not built yet in v1.4.
+- Where the shaper list comes from: CollectionItem (type shaper) + Noun + PlayerClass + ClassAttributes in AssetData.snap; the setup makes Dawngate-Data/data/content.json from them (server/internal/content/build.go) and rebuilds it when it differs, so hand edits to it don't last.
+- New names are accepted: custom skins and mod copies are new records under new names, added through zz_BotProfiles.snap (records + the catalog that lists them) with their own text package.
+- The mod compiler already copies a whole shaper (setup/modc/nouns.go: shaperRecords, nounVariant), but hides the copy from the Collection. A new shaper = the same copy, shown.
+- NOT known: does the client's shaper select show a 43rd entry, and in last place; can the W icon change during a match.
+- The client copy is shared by all servers: "This Server only" is safest as a separate copy of the v1.4 folder.
+- Go isn't installed on the laptop (needed to build their tools).
+- [M] DECIDED 2026-12-26: "definitely extend their mod system. adding a new shaper is something I really want to do. Yes. do what you need to do to make this work." = OK for: install Go, a second Dawngate folder, our own copy of their mod builder with a "new shaper" part.
+- [M] DECIDED: base = Renzo, NOT Sakari (replaces "copy of Sakari" above): "we should be able to start with ANYONE and go from there. We only started with Sakari because her ability was similar. Let's just start with Renzo or something. and then borrow/rewrite/write while abilities so this works cleanly."
+- [M] DECIDED: "If we can take the texture off of renzo so that it's just a white model, that would be far less confusing I think."
+- Order: 1. the list entry alone (white Renzo, his stats) in the second folder, 2. Q pillar as an ability of his own, 3. W switch + icon colors, 4. auras.
