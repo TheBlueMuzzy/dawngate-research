@@ -18,13 +18,20 @@ P.dropNoun = nUtil.GetAsset( "Ability_Fireball.Noun" )  -- the unseen thing the 
 -- the effects named muzilius_ are our own copies (mod.json, effects): silent, coloured, and drawn with a radius of 5 to 14 m
 local function own( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
 local function percent( name, size ) return own( name .. "_" .. size ) end
-local function sized( name ) return own( name .. "_" .. ability_Muzilius_Q_Pillar.auraRadius .. "m" ) end
+local function sized( name, circle ) return own( name .. "_" .. circle .. "m" ) end
+-- his R makes the rings bigger for a while: { circle, stronger, till } per caster
+muzilius_big = muzilius_big or {}
+P.Circle = function( caster )
+  local big = muzilius_big[ tostring( caster ) ]
+  if big ~= nil and nGameSimulator.GetGameTime() < big.till then return big.circle, big.stronger end
+  return ability_Muzilius_Q_Pillar.auraRadius, 1
+end
 -- what a standing pillar shows, by its aura: the ring of Desecrator's ultimate and, if Q.glow, the healing glow on the crystal.
 -- every = seconds between replays (they are short); under = seconds the last one stays below the new one
 P.glows = { speed = "muzilius_glow_speed", heal = "heal_sustained_status_effect", attack = "muzilius_glow_attack" }
-P.Looks = function( aura )
+P.Looks = function( aura, circle )
   local looks = {
-    { effect = own( "muzilius_ring_" .. aura .. "_" .. ability_Muzilius_Q_Pillar.auraRadius .. "m_" .. ability_Muzilius_Q_Pillar.ringStrength ),
+    { effect = own( "muzilius_ring_" .. aura .. "_" .. circle .. "m_" .. ability_Muzilius_Q_Pillar.ringStrength ),
       every = 7.5, under = 0.5 },
   }
   if ability_Muzilius_Q_Pillar.glow then
@@ -70,21 +77,21 @@ end
 -- (Moving it with SetPosition isn't sent to the players as a movement.)
 local function fall( p )
   local q, m = ability_Muzilius_Q_Pillar, modifier_Muzilius_Q_Pillar
-  local to = p.pillarPosition
+  local to, fallTime = p.pillarPosition, p.air or q.fallTime  -- air: seconds, from his R
   p.spot = { caster = p.myObjectID, pos = to }
   muzilius_spots[ #muzilius_spots + 1 ] = p.spot  -- keeps the next one away
-  p.warning = ground( sized( "muzilius_warning" ), p )  -- the ring of Desecrator's E
+  p.warning = ground( sized( "muzilius_warning", ( m.Circle( p.myObjectID ) ) ), p )  -- the ring of Desecrator's E
   p.fallingID = nObjectManager.CreateObject( m.crystal, p.myTeam, nVector.create( to.x, to.y, to.z + q.fallHeight ), p.turn,
     q.crystalRadius / m.crystalOwnRadius )
   p.aimKey = p.fallingID
   tellAim( p, "forcefield_add" )
   p.drop = nProjectile.SpawnDropProjectile( m, p, p.snapshot, m.dropNoun, p.myObjectID, to, q.fallHeight, 0, 0,
-    kNullAsset, kNullAsset, kNullAsset, q.fallHeight / q.fallTime, 0, 0, 0, 0, 0, nil, p.rank, kNullAsset, 1, 0 )
+    kNullAsset, kNullAsset, kNullAsset, q.fallHeight / fallTime, 0, 0, 0, 0, 0, nil, p.rank, kNullAsset, 1, 0 )
   p.dropID = nProjectile.GetProjectileObject( p.drop )
   if p.dropID ~= nil and p.dropID ~= kObjIDNone then
     nLocomotion.AttachObject( p.fallingID, p.dropID, kZeroVector, false, false, 0, false )
   end
-  nThread.WaitForXSeconds( q.fallTime, kObjIDNone )
+  nThread.WaitForXSeconds( fallTime, kObjIDNone )
   modifier_Muzilius_Q_Pillar.Landed( p )
 end
 
@@ -103,6 +110,7 @@ local function land( p )
       nLocomotion.JumpToPoint( who, free, far * 0.075, nGameObject.GetFacing( who ), 0, 0.5, far / 2, false, true, 0, nJumpPriority.Low )
     end
   end
+  if p.air ~= nil then return end  -- his R deals its own damage
   local foes = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs )
   for i, who in ipairs( nObjectManager.GetObjectsInRadius( p.pillarPosition, nAbility.GetRankedValue( q.radius, p.rank ),
       nGetObjectsSortType.Distance, foes, p.myTeam, kObjIDNone, p.myObjectID, q.descriptors, 0 ) ) do
@@ -114,7 +122,7 @@ local function land( p )
 end
 
 P[ nAbilityFns.Activate ] = function( p )
-  nModifier.SetDuration( kObjIDNone, ability_Muzilius_Q_Pillar.fallTime + ability_Muzilius_Q_Pillar.lifespan[ #ability_Muzilius_Q_Pillar.lifespan ] + modifier_Muzilius_Q_Pillar.breakSeconds + 1 )
+  nModifier.SetDuration( kObjIDNone, ( p.air or ability_Muzilius_Q_Pillar.fallTime ) + ability_Muzilius_Q_Pillar.lifespan[ #ability_Muzilius_Q_Pillar.lifespan ] + modifier_Muzilius_Q_Pillar.breakSeconds + 1 )
 end
 
 P[ nAbilityFns.Tick ] = function( p )
@@ -124,15 +132,17 @@ P[ nAbilityFns.Tick ] = function( p )
   p.wallID = nObjectManager.CreateObject( m.wall, p.myTeam, p.pillarPosition, p.turn, q.wallRadius / m.wallOwnRadius )
   p.crystalID = nObjectManager.CreateObject( m.crystal, p.myTeam, p.pillarPosition, p.turn, q.crystalRadius / m.crystalOwnRadius )
   nEffect.CreateEffect( false, m.landEffect, kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
-  nEffect.CreateEffect( false, own( q.landSound == 4 and "sculptor_basic_impact_effect" or "muzilius_thud_" .. q.landSound ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
-  nEffect.CreateEffect( false, percent( "muzilius_slam", q.slamSize ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+  if p.air == nil then nEffect.CreateEffect( false, own( q.landSound == 4 and "sculptor_basic_impact_effect" or "muzilius_thud_" .. q.landSound ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 ) end
+  nEffect.CreateEffect( false, percent( "muzilius_slam", p.air ~= nil and ability_Muzilius_R_Slam.slamSize or q.slamSize ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   for i = 1, q.rockBursts do
     local turn, at = 2 * math.pi * i / q.rockBursts, p.pillarPosition
     nEffect.CreateEffect( false, percent( "muzilius_rocks", q.rockSize ), kObjIDNone, nVector.create( at.x + q.rockBurstRadius * math.cos( turn ), at.y + q.rockBurstRadius * math.sin( turn ), at.z ),
       kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   end
-  p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = q.firstAura }
-  p.looks = m.Looks( q.firstAura )
+  local circle, stronger = m.Circle( p.myObjectID )
+  p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = q.firstAura, circle = circle,
+    strength = p.air ~= nil and stronger or 1 }
+  p.looks = m.Looks( q.firstAura, circle )
   muzilius_pillars[ #muzilius_pillars + 1 ] = p.entry
   crumble( p, nAbility.GetRankedValue( q.standing, p.rank ) )
   land( p )
@@ -142,6 +152,14 @@ P[ nAbilityFns.Tick ] = function( p )
   while nGameSimulator.GetGameTime() < p.ends and not p.entry.over do
     local t = nGameSimulator.GetGameTime()
     local left = p.ends - t
+    local now, much = m.Circle( p.myObjectID )
+    p.entry.strength = p.air ~= nil and much or 1
+    if now ~= p.entry.circle then  -- his R began or ended: another ring
+      p.entry.circle = now
+      p.looks = m.Looks( q.firstAura, now )
+      local s = p.shown[ 1 ]
+      if s ~= nil then wipe( s.now ) wipe( s.old ) s.now, s.old, s.next = nil, nil, t end
+    end
     if left <= q.warnTime then
       -- about to go: the ring blinks, the flame shrinks away
       local on, s = math.floor( left * q.warnBlinks * 2 ) % 2 == 1, p.shown[ 1 ]

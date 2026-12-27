@@ -107,8 +107,9 @@ local function auras( t )
         local at, team = nGameObject.GetPosition( id ), nGameObject.GetTeam( id )
         for _, pillar in ipairs( muzilius_pillars ) do
           local dx, dy = at.x - pillar.pos.x, at.y - pillar.pos.y
-          if pillar.aura == "speed" and dx * dx + dy * dy <= q.auraRadius * q.auraRadius then
-            if pillar.team == team then good = good + 1 else bad = bad + 1 end
+          local circle, much = pillar.circle or q.auraRadius, pillar.strength or 1
+          if pillar.aura == "speed" and dx * dx + dy * dy <= circle * circle then
+            if pillar.team == team then good = good + much else bad = bad + much end
           end
         end
         good, bad = keep( s.good, good, t ), keep( s.bad, bad, t )
@@ -128,10 +129,8 @@ local function auras( t )
   end
 end
 
--- dark icons (his wish): Q with no pillar ready counts down to the next one, E with none standing stays dark.
+-- dark icons (his wish): Q with no pillar ready counts down to the next one. (E with none standing: a cooldown shows a number, he said no.)
 -- A cooldown is the only thing that darkens an icon; the game does the same for Viridian's knives
-M.eAbility = nUtil.SPID( "ability_Muzilius_E_Explode" )
-M.eDark = 1  -- seconds, set again and again while nothing stands
 local function darken( p, t )
   local m, q, me = modifier_Muzilius_Passive, ability_Muzilius_Q_Pillar, p.myObjectID
   if p.qRank ~= nil then
@@ -141,21 +140,6 @@ local function darken( p, t )
       local ready = ( muzilius_cast[ tostring( me ) ] or -99 ) + q.Hasted( me, q.cooldown[ 1 ] )  -- the wait after a cast still counts
       nAbility.SetCooldownRemaining( me, math.max( 0, ( empty or 0 ) - t, ready - t ), m.q )
     end
-  end
-  local rank = nAbility.GetAbilityRank( me, m.eAbility )
-  if rank == nil or rank < 1 then return end
-  local stands = false
-  for _, pillar in ipairs( muzilius_pillars ) do
-    if pillar.caster == me and not pillar.over then stands = true end
-  end
-  if stands then
-    if p.eDarkUntil ~= nil then
-      p.eDarkUntil = nil
-      nAbility.SetCooldownRemaining( me, 0, m.eAbility )
-    end
-  elseif p.eDarkUntil == nil or t > p.eDarkUntil - m.eDark / 2 then
-    p.eDarkUntil = t + m.eDark
-    nAbility.SetCooldownRemaining( me, m.eDark, m.eAbility )
   end
 end
 

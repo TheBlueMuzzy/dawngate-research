@@ -33,6 +33,7 @@ A[ nAbilityFns.ClientTick ] = function( p )
   nGameObject.SetIsVisible( p.feedbackObject, false )
   local lastWay = kForwardVector
   while true do
+    muzilius_mine = #p.forcefields  -- E and R show a dark icon at 0
     local cursor = nClient.GetMouseoverShootingPosition()
     local near, nearFar = nil, a.snapsWithin
     for _, spot in ipairs( p.forcefields ) do

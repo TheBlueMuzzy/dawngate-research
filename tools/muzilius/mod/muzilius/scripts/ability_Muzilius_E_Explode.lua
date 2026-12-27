@@ -8,7 +8,7 @@ local E = ability_Muzilius_E_Explode
 E.range = { 18 }               -- how far away the pillar may be: shorter than Q.range (DECIDED: he should be in the action)
 E.damage = { 40, 55, 75, 90, 110 }  -- every blast does all of it, also on the same enemy (DECIDED: no half rule)
 E.damageCoefficient = 0.2      -- + this much of his Power
-E.stun = 0.4                   -- seconds: a stutter (the game's own shortest stun is 0.5). Everyone but minions. 0 = none
+E.stun = 0.5                   -- seconds: a stutter, as short as the game's own shortest (DECIDED). Everyone but minions. 0 = none
 E.reach = 3                    -- the cursor counts as ON a pillar this close to its middle (the crystal is 2.25 wide)
 E.rockBursts = 5               -- the stones that fly out
 E.rockBurstRadius = 3.2
@@ -28,6 +28,7 @@ E.requiresAgent = false
 E.allowsMovement = true
 E.faceTargetOnCreate = false
 E.icon = "Heroes/Sculptor/shared/ui/textures/sculptor_e_active_full.dds"
+E.darkIcon = "Heroes/Sculptor/muzilius/icons/muzilius_e_dark.dds"  -- mod.json, darkIcons
 E.localizedGroup = nUtil.SPID( "muzilius" )
 E.localizedName = nUtil.ToGUID( "0x4d5a000a" )
 E.localizedDescription = nUtil.ToGUID( "0x4d5a000b" )
@@ -50,6 +51,12 @@ E[ nAbilityFns.TranslateToken ] = function( p )
     p.translatedToken = e.stun
   end
   return p.translatedToken
+end
+
+-- dark while none of his pillars stand (muzilius_mine: modifier_Muzilius_Q_Aim, on his own screen)
+E[ nAbilityFns.GetIcon ] = function( p )
+  local e = ability_Muzilius_E_Explode
+  return muzilius_mine == 0 and e.darkIcon or e.icon
 end
 
 E.IsMinion = function( who )
@@ -87,7 +94,7 @@ E[ nAbilityFns.Tick ] = function( p )
     play( e.rockEffect, nVector.create( at.x + e.rockBurstRadius * math.cos( turn ), at.y + e.rockBurstRadius * math.sin( turn ), at.z ) )
   end
   local foes = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs )
-  for _, who in ipairs( nObjectManager.GetObjectsInRadius( at, q.auraRadius, nGetObjectsSortType.Distance, foes, p.myTeam,
+  for _, who in ipairs( nObjectManager.GetObjectsInRadius( at, pillar.circle or q.auraRadius, nGetObjectsSortType.Distance, foes, p.myTeam,
       kObjIDNone, p.myObjectID, e.descriptors, 0 ) ) do
     nGameObject.TakeDamage( p.snapshot, who, nAbility.GetRankedValue( e.damage, p.rank ), e.damageCoefficient, e.descriptors, kZeroVector )
     if e.stun > 0 and not e.IsMinion( who ) then
