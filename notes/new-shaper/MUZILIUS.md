@@ -31,7 +31,7 @@ Desecrator, Flin, Kahgen, Kel and Raina all share it (the game gives stats per c
 - [M] Damages and displaces shapers and minions alike. A wall: can be dashed over, not walked through (him too). Doesn't block projectiles.
 - [M] The pillar gets the aura W shows when Q is pressed, and keeps it.
 - [M] From version 2: held grows with rank, lasts 30 s, can't be attacked, only R moves it. Over the limit = the oldest crumbles.
-- [C] Range 700, hits within 200, pushes 75. 0.5 s between drops, 0.25 s cast, falls 0.5 s. Body 60 radius. Allies are nudged aside, no damage. Pillars stay when he dies.
+- [C] Range 700, hits within 200, pushes 75. 0.5 s between drops, 0.25 s cast, falls 0.5 s. Body 44 radius (1.3 m; was 60). Allies are nudged aside, no damage. Pillars stay when he dies.
 - [C] The shockwave slow on a direct hit is GONE: not in his new Q, and the speed aura does that job.
 
 ## W: the stance, picks the next pillar's aura
@@ -85,6 +85,7 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 | Enemy carry's damage (during R) | -11% (14) | -21% (28) | -32% (42) | -43% (43, the 60% limit) |
 
 ## Watch
+- [M] OPEN, after feeling the real wall (2026-12-26): "the pillar needs to be pretty small, and MAY need to be attackable. we'll see. I don't think dropping Qs and blocking paths fully for 30s is good." First try = small. If that isn't enough: attackable, or the wall part ends early while the aura stays.
 - [M] DECIDED 2026-12-26: strong stacks are fine, values stay: "it's allowed to be stronger than other shaper's single ability because it relies on so much setup" (his example: +60% attack speed inside 3 = exactly 3 x 20%). The price: "the enemy knows exactly where your adc needs to stand ... they can pile on or just run away", and it doesn't move with them like Zeri's R.
 - 5 Attack pillars under one ally carry (+71%, R +92%) = the likeliest thing to be too strong. First knob: atkUp.
 - Whole-stock burst is still above every tank; the defence is aiming. First knob: E.
@@ -99,5 +100,6 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Sakari (internal name SnowQueen) W = nearly Q: `ability_SnowQueen_W_Forcefield` + `modifier_SnowQueen_W_Handler / _Ammo`, stored charges 2/3/4/5/5, an impassable block for 4 s ("lifespan"). Scripts are Lua 5.1 bytecode in ServerData.package.
 - Way in: the match host's `test_lua=<seconds>:<file>.lua` option runs a Lua file inside a match; options go through `server_flags = --gms-options` in Start-Server.ini (the recorder uses it already).
 - Unproven: replacing her abilities that way, E finding the pillar under the cursor. First test = one block that lasts 30 s, This PC only. Main server only with Aisoga's OK.
-- STARTED 2026-12-26 (Muzzy: "yes start it"), Sakari's body. Test 1 = tools/muzilius/one_pillar.lua: her W reads `ability_SnowQueen_W_Forcefield.lifespan` (4) when cast, the script sets it to 30. On through test_lua in v1.4/Start-Server.ini (This PC only, laptop only). WORKS (his This PC match, 2026-12-26 22:07, log): first block stood 52.89 -> 82.95 = 30.06 s, a second one stood beside it. Still to hear from him: does the ice stay visible.
+- STARTED 2026-12-26 (Muzzy: "yes start it"), Sakari's body. Test 1 = tools/muzilius/one_pillar.lua: her W reads `ability_SnowQueen_W_Forcefield.lifespan` (4) when cast, the script sets it to 30. On through test_lua in v1.4/Start-Server.ini (This PC only, laptop only). WORKS (his This PC match, 2026-12-26 22:07, log): first block stood 52.89 -> 82.95 = 30.06 s, a second one stood beside it. He saw: the ice goes away early, only mist stays, and the wall still blocks at 25 s. Why: her wall has no model, the ice is only an effect; the wall is 3.8 m (129 units) in radius.
+- Test 2 = the same file, READY, NOT PLAYED: wall 1.3 m, Sakari's small crystal model stands in it, push 2.5 m. The game's CreateObject takes a size; unproven that it also shrinks the wall. New match is enough, no launcher restart.
 - Look for: does the block stand 30 s, does it stay visible (the ice effect may be made for 4 s), do 5 fit at once. Result line: "muzilius" in the match's dgsim.log.

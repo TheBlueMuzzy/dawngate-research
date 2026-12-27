@@ -90,6 +90,7 @@ const GOO = {
   refill: 6,       // s per new pillar
   held: 4,         // ready to drop
   standing: 5,     // most standing at once
+  body: 44,        // how wide the pillar is (radius); Sakari's ice wall is 129
   push: 75,        // how far a landing pillar shoves enemies
   aimHelp: 0,      // extra units around a pillar that still count as hovering it
   auraSize: 250,   // aura circle, also the explosion
@@ -109,13 +110,13 @@ const GOO = {
 };
 const FIX = { speed: 385, qRange: 700, qCast: 0.25, qGap: 0.5, qFall: 0.5, qHit: 200,
   qDmg: 96, eDmg: 130, eRange: 1000, repeat: 0.5, repeatS: 3, rDmg: 378, rRange: 900, rCast: 0.25,
-  rCd: 110, fastCd: 10, body: 60, unit: 35, tall: 170, shredS: 4, enemyCap: 0.6, // slows and slower attacks stop at 60%
+  rCd: 110, fastCd: 10, unit: 35, tall: 170, shredS: 4, enemyCap: 0.6, // slows and slower attacks stop at 60%
   hp: 1829, ad: 295.4, base: 1 / 1.4, aps: 1.0057, reach: 550 };       // the dummies: a plain ranged carry, level 18, 200 Power
 const AURAS = [ // W cycles through these
   { name: 'Attack', sign: '⚔', rgb: '250,204,21', hex: '#facc15' },
   { name: 'Speed', sign: '»', rgb: '56,189,248', hex: '#38bdf8' },
   { name: 'Heal', sign: '+', rgb: '74,222,128', hex: '#4ade80' }];
-const KNOBS = [['Pillars (Q)'], ['lifetime', 5, 90, 1], ['refill', 1, 15, 0.5], ['held', 1, 8, 1], ['standing', 1, 10, 1], ['push', 0, 300, 5],
+const KNOBS = [['Pillars (Q)'], ['lifetime', 5, 90, 1], ['refill', 1, 15, 0.5], ['held', 1, 8, 1], ['standing', 1, 10, 1], ['body', 20, 130, 2], ['push', 0, 300, 5],
   ['Exploding (E)'], ['aimHelp', 0, 120, 5],
   ['Auras (W)'], ['auraSize', 100, 500, 10], ['linger', 0, 4, 0.1], ['atkUp', 0, 100, 5], ['atkDown', 0, 80, 5], ['moveUp', 0, 100, 5], ['slow', 0, 80, 5], ['heal', 0, 60, 1], ['shred', 0, 15, 0.5], ['shredMax', 5, 60, 1],
   ['Ring (R)'], ['ringSize', 150, 500, 10], ['hangTime', 0.3, 2, 0.05], ['rTime', 2, 15, 0.5], ['rSize', 1, 3, 0.1], ['rPower', 0, 100, 5]];
@@ -124,6 +125,7 @@ const KNOB_HELP = {
   refill: 'Seconds until you get another pillar to drop. Rank 1 is 10.',
   held: 'Pillars in your pocket. Rank 1 is 2.',
   standing: 'Most pillars up at once; one more crumbles the oldest. Rank 1 is 2.',
+  body: 'How wide a pillar is. A shaper is 35, Sakari\'s real ice wall is 129. Smaller = easier to walk around, harder to hover.',
   push: 'How far a landing pillar shoves enemies away from it.',
   aimHelp: 'Forgiveness for E. 0 = the cursor must be on the pillar.',
   auraSize: 'Size of the circle. The explosion is as big as the circle you see.',
@@ -192,7 +194,7 @@ function pressQ(at) { if (ammo > 0 || refillT > GOO.refill - 0.3) queued = { x: 
 function dropQ(at) {
   const d = dist(at, me), k = d > FIX.qRange ? FIX.qRange / d : 1; let p = { x: me.x + (at.x - me.x) * k, y: me.y + (at.y - me.y) * k };
   for (let i = 0; i < 8; i++) for (const o of pillars) if (o.state !== 'air') { // bodies can't overlap: slide next to the other one
-    const g = dist(p, o); if (g < FIX.body * 2 + 6) { const a = g > 1 ? Math.atan2(p.y - o.y, p.x - o.x) : Math.random() * 6.28; p.x = o.x + Math.cos(a) * (FIX.body * 2 + 7); p.y = o.y + Math.sin(a) * (FIX.body * 2 + 7); } }
+    const g = dist(p, o); if (g < GOO.body * 2 + 6) { const a = g > 1 ? Math.atan2(p.y - o.y, p.x - o.x) : Math.random() * 6.28; p.x = o.x + Math.cos(a) * (GOO.body * 2 + 7); p.y = o.y + Math.sin(a) * (GOO.body * 2 + 7); } }
   clampA(p); pillars.push({ x: p.x, y: p.y, kind: at.kind, state: 'fall', t: 0, life: GOO.lifetime, id: ++seq }); ammo--; gapT = FIX.qGap; castT = FIX.qCast;
 }
 function landQ(p) {
@@ -203,7 +205,7 @@ function landQ(p) {
 function crumble(p) { p.state = 'gone'; fx.push({ k: 'crumble', x: p.x, y: p.y, r: 70, t: 0, len: 0.5 }); }
 function pressW() { next = (next + 1) % AURAS.length; thud(380 + next * 130, 0.12, 0.1); }
 function hovered(sx, sy) { // on the drawn pillar: its foot or its column, plus aimHelp
-  let best = null, bd = 1e9; const r = (FIX.body + GOO.aimHelp) * zoom, h = FIX.tall * zoom * 0.8;
+  let best = null, bd = 1e9; const r = (GOO.body + GOO.aimHelp) * zoom, h = FIX.tall * zoom * 0.8;
   for (const p of pillars) if (p.state === 'up') {
     const [x, y] = px(p.x, p.y), dx = Math.abs(sx - x), top = y - h;
     const cy = Math.max(top, Math.min(y, sy)), inside = (dx / r) ** 2 + ((sy - cy) / (r * TILT)) ** 2 <= 1;
@@ -240,13 +242,13 @@ let shake = 0;
 function walk(u, vx, vy, dt) {
   for (const p of pillars) if (p.state === 'up') {
     const nx = u.x - p.x, ny = u.y - p.y, d = Math.hypot(nx, ny) || 1, into = (vx * nx + vy * ny) / d;
-    if (d < FIX.body + FIX.unit + 4 && into < 0) { // slide around it
+    if (d < GOO.body + FIX.unit + 4 && into < 0) { // slide around it
       const sp = Math.hypot(vx, vy), tx = -ny / d, ty = nx / d, s = vx * tx + vy * ty >= 0 ? 1 : -1; vx = tx * s * sp; vy = ty * s * sp; }
   }
   u.x += vx * dt; u.y += vy * dt;
 }
 function unstick(u) {
-  for (let i = 0; i < 3; i++) for (const p of pillars) if (p.state === 'up') { const d = dist(u, p), m = FIX.body + FIX.unit; if (d < m) { const a = d > 1 ? Math.atan2(u.y - p.y, u.x - p.x) : 0; u.x = p.x + Math.cos(a) * m; u.y = p.y + Math.sin(a) * m; } }
+  for (let i = 0; i < 3; i++) for (const p of pillars) if (p.state === 'up') { const d = dist(u, p), m = GOO.body + FIX.unit; if (d < m) { const a = d > 1 ? Math.atan2(u.y - p.y, u.x - p.x) : 0; u.x = p.x + Math.cos(a) * m; u.y = p.y + Math.sin(a) * m; } }
   clampA(u);
 }
 // --- auras: what the circles do to one unit. The same aura from several pillars adds up.
@@ -303,7 +305,7 @@ function body(u, color, name, hpShare, extra) {
   if (extra) { ctx.font = '700 13px system-ui'; ctx.fillStyle = extra.c; ctx.fillText(extra.s, x, y - h - 32); }
 }
 function pillarAt(p, z, hot, alpha) {
-  const [x, y] = px(p.x, p.y, z), r = FIX.body * zoom, h = FIX.tall * zoom * 0.8, ry = r * TILT; ctx.globalAlpha = alpha;
+  const [x, y] = px(p.x, p.y, z), r = GOO.body * zoom, h = FIX.tall * zoom * 0.8, ry = r * TILT; ctx.globalAlpha = alpha;
   const g = ctx.createLinearGradient(x - r, 0, x + r, 0); g.addColorStop(0, hot ? '#fde68a' : '#8b93a7'); g.addColorStop(0.45, hot ? '#fff7d6' : '#c3cad9'); g.addColorStop(1, hot ? '#d97706' : '#434a5e');
   ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, r, ry, 0, 0, Math.PI); ctx.lineTo(x - r, y - h); ctx.ellipse(x, y - h, r, ry, 0, Math.PI, 0, true); ctx.closePath(); ctx.fill();
   ctx.fillStyle = hot ? '#fffbeb' : '#dbe1ee'; ctx.beginPath(); ctx.ellipse(x, y - h, r, ry, 0, 0, 6.2832); ctx.fill();
@@ -322,8 +324,8 @@ function draw() {
   for (const p of ups) { const c = AURAS[p.kind].rgb, st = p.strong && T < rEnd; disc(p.x, p.y, auraR, `rgba(${c},${big ? 0.08 : 0.13})`, `rgba(${c},${st ? 0.9 : 0.55})`, st ? 4 : 1.5); }
   if (armed) disc(me.x, me.y, armed === 'r' ? FIX.rRange : FIX.qRange, null, '#ffffff40', 2);
   if (me.goal) disc(me.goal.x, me.goal.y, 14, null, '#4ade80aa', 2);
-  for (const p of pillars) if (p.state === 'fall') { disc(p.x, p.y, FIX.qHit, '#fcd34d18', '#fcd34d88', 1.5); disc(p.x, p.y, FIX.body * p.t / FIX.qFall, '#fcd34d44'); }
-  if (ring && ring.t > 0) for (const p of ring.list) { const c = p.to; disc(c.x, c.y, FIX.qHit, '#f8717118', '#f87171aa', 2); disc(c.x, c.y, FIX.body * ring.t / GOO.hangTime, '#f8717155'); }
+  for (const p of pillars) if (p.state === 'fall') { disc(p.x, p.y, FIX.qHit, '#fcd34d18', '#fcd34d88', 1.5); disc(p.x, p.y, GOO.body * p.t / FIX.qFall, '#fcd34d44'); }
+  if (ring && ring.t > 0) for (const p of ring.list) { const c = p.to; disc(c.x, c.y, FIX.qHit, '#f8717118', '#f87171aa', 2); disc(c.x, c.y, GOO.body * ring.t / GOO.hangTime, '#f8717155'); }
   for (const e of fx) { const k = e.t / e.len, a = 1 - k;
     if (e.k === 'boom') { disc(e.x, e.y, e.r * (0.35 + 0.65 * Math.min(1, k * 2.5)), `rgba(251,146,60,${0.55 * a})`, `rgba(255,237,213,${a})`, 4); }
     if (e.k === 'dust') disc(e.x, e.y, e.r * (0.4 + 0.6 * k), `rgba(253,230,138,${0.3 * a})`, `rgba(253,230,138,${a})`, 3);
