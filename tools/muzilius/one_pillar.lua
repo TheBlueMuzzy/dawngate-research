@@ -22,26 +22,29 @@ local ALLY_SPEED = 0.15        -- allies (him too): +15% movement per pillar
 local ENEMY_SLOW = 0.20        -- enemies: -20% movement per pillar
 local SLOW_LIMIT = 0.60        -- all pillars together never slow more than this
 local AURA_STAYS = 1.5         -- seconds it lasts after leaving the circle
--- the circle on the ground, borrowed from another shaper (all names: tools/muzilius/fx_all.js).
--- The one that works (test 11): desecrator_default_ult_zombie_AOE_effect, his ultimate, mist + blue range circle. Its RING_SECONDS was 7.5. His E = desecrator_default_DG_effect
--- (radius 6 m). Ground circles are placed on a SPOT, not hung on an object: hung on one they don't show.
--- Played again every RING_SECONDS (his ultimate's own mist lasts about 8). Several names = shown one after the other.
--- Test 12: area effects of other shapers, six per pillar, 5 s each from landing. Change BATCH to see the next six.
-local BATCH = 1
-local BATCHES = {
-  { 'dreamer_nightmare_AOE_effect', 'bloodmage_default_W_AOE_effect', 'druid_default_E_ground_effect',
-    'SnowQueen_R_SlowZone', 'loremaster_E_AOE_effect', 'desecrator_default_DG_effect' },
-  { 'salous_default_spirit_orb_aoe_effect', 'planeswalker_default_E_aoe_effect', 'raider_default_Q_aoe_effect',
-    'dancer_E_storm_effect', 'weaver_default_Q_aoe_effect', 'titan_slowzone_effect' },
-  { 'parasite_aoe_effect', 'dreamer_ult_aoe_friendly_effect', 'kom_default_ult_cage_AOE2_effect',
-    'dancer_R_AOE_effect', 'creature_default_R_aoe_effect', 'druid_default_W_aura' },
+-- the looks on the ground, borrowed from other shapers (all names: tools/muzilius/fx_all.js), picked by Muzzy 2026-12-26.
+-- wide = the radius in metres the picture was made for (read in that shaper's own script); it is scaled to the aura's radius.
+-- every = seconds between replays: the pictures are short, so the next one starts before the last one is gone.
+local LOOKS = {
+  speed = { name = 'dreamer_nightmare_AOE_effect', wide = 3.53, every = 1 },
+  slow  = { name = 'SnowQueen_R_SlowZone', wide = 10.53, every = 1.75 },
+  heal  = { name = 'loremaster_E_AOE_effect', wide = 3.5, every = 1 },
 }
-local RINGS = BATCHES[BATCH]
-local RING_SECONDS = 5
--- Muzzy's list to go through if this isn't it: dancer_targeting_ring (_small / _large), savage_w_teleportRing_persistent_blue,
--- HuTank_Q_PetReturn_rangeRing, HuTank_Ult_targeting_ring, destroyer_targeting_ring (_large), deepone_target_ring_effect,
--- druid_W_aura, bloodmage_W_circle_effect, artist_butterfly_ring, foresight_aura_effect_blue, SnowQueen_R_SlowZone,
--- titan_slowzone_effect. Tried: only golem_ult_targeting_range_indicator showed, briefly, and it isn't what he wants
+local BOOMS = {   -- when a pillar goes; look only, no damage yet
+  speed = { name = 'dreamer_nightmare_explosion_effect', wide = 2 },
+  slow  = { name = 'SnowQueen_R_Explosion', wide = 10.53 },
+  heal  = { name = 'loremaster_E_AOE_blast_effect', wide = 3.5, sound = 'loremaster_E_AOE_blast_audio' },
+}
+-- speed's 2 is a guess: the game shows that one on a single shaper, not on an area
+local BOOM_SECONDS = 2        -- how long the explosion's picture is kept
+-- what each next pillar is, over and over (test 13). bigFrom, bigTo = seconds after landing it has R's size
+local KINDS = {
+  { aura = 'speed', looks = { 'speed', 'slow' }, boom = 'speed', bigFrom = 12, bigTo = 18 },
+  { aura = 'heal',  looks = { 'heal' },          boom = 'heal',  bigFrom = 12, bigTo = 18 },
+  { aura = 'speed', looks = { 'speed', 'slow' }, boom = 'slow',  bigFrom = 24, bigTo = 99 },
+}
+local R_SIZE = 2              -- circles during R: this many times wider
+-- the blue range circle: desecrator_default_ult_zombie_AOE_effect (7 m, replay every 7.5 s; test 11)
 local EDGE_CRYSTALS = 0        -- little crystals on the real edge, for measuring only (Muzzy: no dots)
 local EDGE_CRYSTAL_SCALE = 0.25
 -- ===============================
@@ -96,7 +99,8 @@ local function pillarsAt(pos, team)
   local own, other = 0, 0
   for _, p in pairs(M.pillars) do
     local dx, dy = pos.x - p.pos.x, pos.y - p.pos.y
-    if dx * dx + dy * dy <= AURA_RADIUS * AURA_RADIUS then
+    local reach = p.reach or AURA_RADIUS
+    if (not p.kind or p.kind.aura == 'speed') and dx * dx + dy * dy <= reach * reach then
       if p.team == team then own = own + 1 else other = other + 1 end
     end
   end
@@ -121,33 +125,67 @@ local function setStat(s, stat, amount)
   return had ~= nil or amount > 0
 end
 
--- the ring this pillar should show now. Names must be exactly as in fx_all.js (often with _default_ in them)
-local function showRing(p, t)
-  if not p.caster then return end  -- a pillar from before this version
-  p.born = p.born or t
-  local step = math.floor((t - p.born) / RING_SECONDS)
-  local turn = step % #RINGS + 1
-  local name = RINGS[turn]
-  if p.ringName == name and p.ringStep == step then return end
-  p.ringStep = step
-  local before = p.rings or {}
-  p.ringName, p.rings = name, {}
-  for _, full in ipairs({ name }) do
-    local ok, e = pcall(function()
-      return nEffect.CreateEffect(true, asset(full .. '.ServerEventDef'), kObjIDNone, p.pos, kZeroVector, p.caster, p.team, 0, kObjIDNone, kZeroVector, 0)
-    end)
-    if ok and e then p.rings[#p.rings + 1] = e end
-    if #M.notes < 30 then note(string.format('ring at %.1f s: pillar %d shows %d %s, %s', t, p.number, turn, full, tostring(e))) end
+-- put a picture on the ground, as wide as the radius asked for. A ground picture is an object of its own, so it has a size
+local function picture(look, p, radius)
+  local ok, e = pcall(nEffect.CreateEffect, true, asset(look.name .. '.ServerEventDef'), kObjIDNone, p.pos, kZeroVector,
+    p.caster, p.team, 0, kObjIDNone, kZeroVector, 0)
+  if not ok or not e then note('picture FAILED ' .. look.name .. ' ' .. tostring(e)) return nil end
+  local sized, err = pcall(nGameObject.SetScale, e, radius / look.wide)
+  if not sized then note('size FAILED ' .. look.name .. ' ' .. tostring(err)) end
+  return e
+end
+local function wipe(e) pcall(nEffect.DestroyEffect, kObjIDNone, false, e) end
+
+-- pictures that may fade out a little longer: { e, till }
+M.fading = M.fading or {}
+local function wipeFaded(t)
+  for i = #M.fading, 1, -1 do
+    if t >= M.fading[i].till then wipe(M.fading[i].e) table.remove(M.fading, i) end
   end
-  -- the old one goes after the new one is there, so it doesn't blink
-  for _, e in ipairs(before) do pcall(nEffect.DestroyEffect, kObjIDNone, false, e) end
+end
+
+-- keep this pillar's looks going, at the size its aura has now
+local function showLooks(p, t)
+  if not p.kind then return end  -- a pillar from before this version
+  p.born = p.born or t
+  p.shown = p.shown or {}
+  local age = t - p.born
+  local reach = AURA_RADIUS
+  if age >= p.kind.bigFrom and age < p.kind.bigTo then reach = AURA_RADIUS * R_SIZE end
+  local resized = p.reach ~= reach
+  if resized then note(string.format('pillar %d (%s) at %.1f s: circle %.1f m', p.number, p.kind.aura, age, reach)) end
+  p.reach = reach
+  for _, which in ipairs(p.kind.looks) do
+    local look, had = LOOKS[which], p.shown[which]
+    if not had or resized or t >= had.next then
+      if had then M.fading[#M.fading + 1] = { e = had.e, till = resized and t or t + look.every } end
+      local e = picture(look, p, reach)
+      p.shown[which] = e and { e = e, next = t + look.every } or nil
+    end
+  end
+end
+
+-- the pillar goes: its pictures end, the explosion shows as wide as its aura was
+local function goodbye(p)
+  local t = now()
+  for _, s in pairs(p.shown or {}) do wipe(s.e) end
+  p.shown = {}
+  if not p.kind then return end
+  local boom = BOOMS[p.kind.boom]
+  local e = picture(boom, p, p.reach or AURA_RADIUS)
+  if e then M.fading[#M.fading + 1] = { e = e, till = t + BOOM_SECONDS } end
+  if boom.sound then
+    pcall(nEffect.CreateEffect, false, asset(boom.sound .. '.ServerEventDef'), kObjIDNone, p.pos, kZeroVector, p.caster, p.team, 0, kObjIDNone, kZeroVector, 0)
+  end
+  note(string.format('pillar %d explodes: %s, %.1f m', p.number, boom.name, p.reach or AURA_RADIUS))
 end
 
 local function auraTick()
   local t = now()
   if t < M.auraNext then return end
   M.auraNext = t + 0.2
-  for _, p in pairs(M.pillars) do showRing(p, t) end
+  wipeFaded(t)
+  for _, p in pairs(M.pillars) do showLooks(p, t) end
   for player = 0, 9 do
     local id = nPlayer.GetPlayerControlledObjectID(player)
     if id ~= nil and id ~= kObjIDNone then
@@ -240,6 +278,8 @@ nObjectManager.CreateObject = function(what, team, pos, turn, scale, ...)
   local ok, c = pcall(M.create, crystal, team, pos, turn, CRYSTAL_SHOWN / CRYSTAL_RADIUS)
   if ok then p.extras[1] = c end
   p.caster = nPlayer.GetPlayerControlledObjectID(0)
+  M.turn = (M.turn or 0) % #KINDS + 1
+  p.kind = KINDS[M.turn]
   for i = 1, EDGE_CRYSTALS do
     local a = i * 2 * math.pi / EDGE_CRYSTALS
     local spot = nVector.create(pos.x + AURA_RADIUS * math.cos(a), pos.y + AURA_RADIUS * math.sin(a), pos.z)
@@ -253,6 +293,8 @@ nObjectManager.RemoveObjectById = function(id, ...)
   local p = M.pillars[tostring(id)]
   if p then
     M.pillars[tostring(id)] = nil
+    local fine, err = pcall(goodbye, p)
+    if not fine then note('explosion ERROR ' .. tostring(err)) end
     if p.circle then pcall(nEffect.DestroyEffect, p.circleOn, false, p.circle) end
     if p.rings then for _, e in ipairs(p.rings) do pcall(nEffect.DestroyEffect, p.carrier or kObjIDNone, false, e) end end
     for _, extra in ipairs(p.extras) do pcall(M.remove, extra) end
@@ -263,7 +305,7 @@ end
 auraSafe()
 local ok, err = pcall(checkWalls)
 if not ok then note('check ERROR ' .. tostring(err)) end
-local report = 'muzilius: test 12 (speed aura, area effects batch ' .. BATCH .. ') on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
+local report = 'muzilius: test 13 (looks that last, sized, explosion) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
 for _, text in ipairs(M.notes) do report = report .. '\nmuzilius: ' .. text end
 M.notes = {}
 return report

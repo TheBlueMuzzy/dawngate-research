@@ -1,7 +1,7 @@
 # STATE — Dawngate research
 
 ## ▶ RESUME HERE (laptop, 2026-12-26 ~22:50): MUZILIUS, his new shaper, in the real game. Branch dev/muzilius
-- **NOW: test 12, batch 1 is LIVE, waiting for his numbers** (then BATCH = 2, 3 in one_pillar.lua): cycle area / damage-over-time effects of other shapers on the pillar, no buttons. Batches, steps and his words: end of notes/new-shaper/MUZILIUS.md, "NEXT CHAT". Read that file first.
+- **NOW: test 13 is LIVE, waiting for his look**: his picked looks (speed, slow, heal) last the full 30 s, are sized to the circle (7 m, R 14 m) and explode at the end. What to check and the fall-back if sizes don't change: end of notes/new-shaper/MUZILIUS.md, "Test 13". Read that file first.
 - Works in his real matches: Sakari's W = a pillar for 30 s, 2.25 m crystal + 2.7 m wall (DECIDED), Sakari's spacing stays (DECIDED), Speed aura +15% / -20% per pillar adds up, 7 m reach, blue circle of Desecrator's ultimate shows and stays. Script: tools/muzilius/one_pillar.lua, edits go live in seconds: dry-run a copy first.
 - After that: a look per aura, Attack and Heal auras, W to switch, E explode, R slam. Kit version 3 on paper + sketch: notes/new-shaper/ (he has not given notes on the version 3 sketch yet).
 - Before this: value engine steps 1 + 2 DELIVERED (merged to main, guide site updated).

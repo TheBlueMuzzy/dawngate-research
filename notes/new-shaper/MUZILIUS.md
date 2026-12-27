@@ -138,7 +138,13 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Batch 1: dreamer_nightmare_AOE_effect · bloodmage_default_W_AOE_effect · druid_default_E_ground_effect · SnowQueen_R_SlowZone · loremaster_E_AOE_effect · desecrator_default_DG_effect
 - Batch 2: salous_default_spirit_orb_aoe_effect · planeswalker_default_E_aoe_effect · raider_default_Q_aoe_effect · dancer_E_storm_effect · weaver_default_Q_aoe_effect · titan_slowzone_effect
 - Batch 3: parasite_aoe_effect · dreamer_ult_aoe_friendly_effect · kom_default_ult_cage_AOE2_effect · dancer_R_AOE_effect · creature_default_R_aoe_effect · druid_default_W_aura
-- BATCH 1 LIVE since 22:51 (2026-12-26), not seen by him yet. All three batches are in one_pillar.lua: set BATCH to 2 or 3 for the next six. All 18 names are in the game's list. HIS PICKS: open.
+- BATCH 1 PLAYED. [M] PICKS (2026-12-26): "the spinning particles of 1 is great for speed. sakari R is great for slow. Lore master E is great for healing." = dreamer_nightmare_AOE_effect, SnowQueen_R_SlowZone, loremaster_E_AOE_effect. Batches 2 and 3 not shown (the names below stay for the Attack look, still open).
+- [M] Asked for: "they are all short. can you extend their animation times so that they last the full 30? Then we need an explosion for when they explode. Also. they'll need to be scaled to whateve the radius of the effect is wither non R or R radiused"
+- Test 13, LIVE since 23:00, not seen by him yet. New pillars go 1, 2, 3, 1, 2, 3 (KINDS in one_pillar.lua): 1 = speed + slow looks together, Dreamer explosion; 2 = heal look (no healing yet, no speed), Loremaster explosion; 3 = speed + slow, Sakari's R explosion. Circle 7 m, R's 14 m at 12-18 s (pillar 3: from 24 s to the end, so its explosion is R-sized). Speed aura reaches as far as the circle.
+  - Length: the pictures can't be made longer, so each is played again before the last one is gone (LOOKS.every: 1 / 1.75 / 1 s). UNPROVEN that it looks smooth.
+  - Size: a ground picture is a game object, so nGameObject.SetScale on it, right after CreateEffect. UNPROVEN that the screen follows it. If not: the game's own way (Destroyer Q script) = hang the picture on an unseen object that is scaled.
+  - Made for (read in the scripts): Dreamer Q 3.53 m, Loremaster E 3.5 m, Sakari R slow zone + explosion 10.53 m. Dreamer's explosion: 2 m is a guess (shown on one shaper in the game).
+  - Explosions are looks only (no damage) and play when the 30 s are over; E to explode is not built.
 - Some are one-time bursts or hits, not lasting. Which ones bring the blue circle, and how wide, is unknown: ask him to look. More names: tools/muzilius/fx_all.js.
 - Name rule: use the version with the skin in it when the list has one (X_default_...). A plain name on a ground spot may not show.
 - After the pick: one look per aura (Attack, Speed, Heal) so they can be told apart, then the Attack aura.
