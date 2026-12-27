@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "muzilius",
+  "title": "Muzilius",
+  "description": "Adds Muzilius, a new shaper. Changes nothing else.",
+  "newShaper": {
+    "key": "muzilius",
+    "name": "Muzilius",
+    "about": "Drops pillars that carry an aura.",
+    "from": "sculptor",
+    "white": true,
+    "stats": {
+      "baseHealth": 530,
+      "healthPerLevel": 78,
+      "baseHealthRegen": 8,
+      "healthRegenPerLevel": 0.75,
+      "basePhysicalDamageReduction": 20,
+      "physicalDamageReductionPerLevel": 3.1,
+      "baseMagicalDamageReduction": 33,
+      "magicalDamageReductionPerLevel": 1,
+      "basicAttackDamagePerLevel": 2.85,
+      "attackSpeedPercentPerLevel": 0.024
+    }
+  }
+}
