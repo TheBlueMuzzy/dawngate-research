@@ -1,3 +1,4 @@
+// Levels 10 and 20 give no ability rank (STATE.md): 10 ranks at level 11, 17 at 18, all 18 at 19.
 const fs=require("fs");
 // ---- 1. full combo on one target, everything landing, before Armor. [ranks],ratio ; hp% uses target 
 const K={
@@ -9,7 +10,7 @@ const K={
  Cerulean:{Q:[[81,135,189,243,297],.74],E:[[70,115,160,205,250],.6],R:[[240,360,480],.8]},
  Petrus_noHpPct:{Q:[[75,100,125,150,175],.6],W:[[55,80,105,130,155],.45],E:[[240,330,420,510,600],1.8],R:[[200,375,550],.9]},
 };
-const cfg=[["L6 (0 Power)",{hi:3,mid:1,lo:1,r:1},0],["L11 (20 Power)",{hi:5,mid:3,lo:1,r:2},20],["L18 (40 Power)",{hi:5,mid:5,lo:5,r:3},40],["L18 dmg build (200)",{hi:5,mid:5,lo:5,r:3},200]];
+const cfg=[["L6 (0 Power)",{hi:3,mid:1,lo:1,r:1},0],["L11 (20 Power)",{hi:5,mid:2,lo:1,r:2},20],["L18 (40 Power)",{hi:5,mid:5,lo:4,r:3},40],["L18 dmg build (200)",{hi:5,mid:5,lo:4,r:3},200]];
 const Q=[40,60,80,100,120],Qr=.25,E=[55,90,125,160,195],Er=.4,R=[150,250,350],Rr=.7,st=[2,3,3,4,5];
 for(const [n,rk,p] of cfg){const o={};
  for(const [k,v] of Object.entries(K)){let t=0;const sl=Object.keys(v).filter(x=>"QWE".includes(x));sl.forEach((s,i)=>{const r=[rk.hi,rk.mid,rk.lo][i];t+=v[s][0][r-1]+v[s][1]*p});if(v.R)t+=v.R[0][rk.r-1]+v.R[1]*p;if(v.amp)t*=v.amp[0];o[k]=Math.round(t)}

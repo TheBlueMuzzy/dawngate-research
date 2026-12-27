@@ -87,10 +87,19 @@ Why these thresholds: about one legendary each. First aura with the 1st legendar
 | | Muzilius (R + all standing + 2 stored) | Tanks (Kel / Flin / Raina) |
 |---|---|---|
 | Level 6, 0 Power | 420 | 475 / 395 / 352 |
-| Level 11, 20 Power | 913 | 771 / 667 / 611 |
-| Level 18, 40 Power | 1,271 | 1,147 / 1,009 / 797 |
+| Level 11, 20 Power | 808 | 736 / 632 / 574 |
+| Level 18, 40 Power | 1271 | 1107 / 969 / 797 |
 | Rank 5 steady damage per s, 40 Power, no Haste | 43 | 94 / 102 / 71 |
 The highest tank burst, paid for with setup (about 40 s to refill 5 pillars) and about half the steady damage.
+
+## Small rules (all [C], filled in 2026-12-26 when Muzzy asked "do we have everything figured out?")
+- Ranks: Q, W, E go to 5, R to 3 (levels 6 / 11 / 16). Levels 10 and 20 give no rank, so all is maxed at 19. Order: Q, then E, then W.
+- Auras: exactly 50% Health = over. Reach shapers on both sides; the enemy side also reaches jungle creatures; never minions or towers. No bonus stat over its line = pillars have no aura.
+- Q: holds 2 at every rank (what grows is how many STAND), starts the match with 2. Refills one at a time, also while the most are standing. 0.25 s cast. Allies under a landing are nudged aside, no damage, no slow. The 1 s between drops and E's 0.5 s don't shrink with Haste; the refill does.
+- Pillars: seen by both teams, give no sight. Minions, creatures and towers ignore them. All crumble when he dies (his Health picks the aura side).
+- W: instant, usable while moving. Widens every pillar on the map, also ones that land during it.
+- E: instant, usable while moving. Uses the pillar nearest the cursor. A falling or flying pillar can't be exploded.
+- R: 0.25 s cast, then he can move while they're up. Doesn't use his 2 held pillars. The free ones may go over the standing limit. Landing restarts each pillar's 60 s and its hits.
 
 ## Watch
 - CC is now one aimed slow (the shockwave). Still no stun or root; if that's not enough, first knob = the slow's length.
@@ -101,4 +110,4 @@ The highest tank burst, paid for with setup (about 40 s to refill 5 pillars) and
 - Teammates and minions can get stuck on pillars.
 
 ## Open questions for Muzzy
-Kit questions: none, all answered 2026-12-26. Asked: how to test him first (playable sketch or the sim).
+Holds 2 at every rank, or growing to 3? (Claude's pick: 2). Then how to test him first: playable sketch (Claude's pick) or the sim.
