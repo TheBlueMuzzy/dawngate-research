@@ -98,6 +98,15 @@ Steady, rank 5, 40 Power, no Haste: 41 per s (Kel 94, Flin 102, Raina 71). Refil
 - Not attackable + blocks everyone: enemies can only dash, walk around or wait. First knob = how long they last.
 - Aura play too strong: per-pillar amounts, then W's time. Still no stun or root.
 
-## Open for Muzzy: the sketch (notes/new-shaper/sketch/index.html, built 2026-12-26)
-Question: is hovering 5 pillars after R fun or fiddly? Max ranks, level 18, damage before Armor, W + R back in 8 s for testing. It counts explosions, time and misses.
-When he answers: save his copied values here, make them the sketch's defaults, then ask about the sim.
+## Muzzy's notes after playing the sketch (2026-12-26) - NOT built yet, more ideas are coming in his next message
+- "this feels pretty good. hard to tell exactly, but it's not bad at all. i like the flow of it for sure." No copied values given; hovering not called fiddly.
+- WANTS: the 50% Health switch gone. "i think it just is on for both ally and enemy" = allies buffed AND enemies weakened, always, at any Health.
+- WHY: "once I drop a pillar, the enemy just doesn't go near it. so half of the buff/debuff is just useless."
+- "that may tweak the values a bit" / "I have to tweak it a little. just take that in and let me send another message with other ideas."
+- He asked "are you certain you like the balance?" Claude: no, it's paper math, one target, no Armor; the sim hasn't seen him.
+### For whoever continues
+1. Wait for his next message, then change kit + sketch in one go (sketch/index.html is the source, edit it directly).
+2. Balance to redo: today's numbers assume ONE side at a time. Both at once with 5 pillars + W = your carry +51% AND their carry -41% together, so the per-pillar amounts likely come down.
+3. Gone with the switch: the 2 s hold rule, H button in the sketch, "all crumble when he dies" loses its reason (keep or drop: ask only if it matters).
+4. His reason also says enemies avoid standing pillars, so the enemy side lands mostly through direct drops, R's ring and W's 500 reach. Judge his new ideas against that.
+5. Sketch: http link was blocked (session can't attach project files); it opens from the file. After the kit settles, ask about the sim.
