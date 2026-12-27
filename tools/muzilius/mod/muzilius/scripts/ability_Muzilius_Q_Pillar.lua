@@ -7,6 +7,7 @@ local Q = ability_Muzilius_Q_Pillar
 Q.range = { 20.6 }            -- how far away he can drop one
 Q.radius = { 7 }           -- landing: enemies this close are hit. Keep it the same as auraRadius: one circle says it all
 Q.damage = { 30, 45, 60, 75, 90 }
+Q.hitFlash = true             -- the stone burst and hit sound on every enemy the landing hits
 Q.damageCoefficient = 0.15    -- + this much of his Power
 Q.refill = { 10, 9, 8, 7, 6 } -- seconds per pillar, one at a time, Haste shortens it
 Q.held = { 2, 2, 3, 3, 4 }    -- ready to drop

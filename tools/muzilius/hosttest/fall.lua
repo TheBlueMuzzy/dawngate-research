@@ -29,16 +29,16 @@ S[1]=function()
   local names={} for _,n in ipairs{'warning_7m','ring_speed_7m_100','glow_speed','glow_attack','break_7m'} do local a=nUtil.GetAsset('muzilius_'..n..'.ServerEventDef') names[tostring(a)]=n p('effect %s = %s',n,tostring(a)) end
   ability_Muzilius_Q_Pillar.lifespan=8 -- short, so the test ends within a minute
   T.fx={} local c,d=nEffect.CreateEffect,nEffect.DestroyEffect
-  nEffect.CreateEffect=function(stays,a,...) local e=c(stays,a,...) if stays and e then T.fx[tostring(e)]=names[tostring(a)] or 'other' end return e end
+  T.hits=0 nEffect.CreateEffect=function(stays,a,...) if a==modifier_Muzilius_Q_Pillar.hitEffect then T.hits=T.hits+1 end local e=c(stays,a,...) if stays and e then T.fx[tostring(e)]=names[tostring(a)] or 'other' end return e end
   nEffect.DestroyEffect=function(o,x,e) T.fx[tostring(e)]=nil return d(o,x,e) end
   local at0=nLocomotion.AttachObject T.moves=0
   nLocomotion.AttachObject=function(o,...) T.moves=T.moves+1 T.fall=o return at0(o,...) end
-  put(T.m,at(-6,0)) put(T.e,at(4.5,0)) T.hp=nGameObject.GetHitPoints(T.e) cast(at(0,0)) T.c0=now T.n=0 return 0.01 end
+  put(T.m,at(-6,0)) put(T.e,at(6.6,0)) T.hp=nGameObject.GetHitPoints(T.e) cast(at(0,0)) T.c0=now T.n=0 return 0.01 end
 S[2]=function() T.n=T.n+1
   local z='-' if T.fall and nGameObject.Exists(T.fall) then z=string.format('%.1f',nGameObject.GetPosition(T.fall).z-T.c.z) end
   p('%.2f s: E at %.2f m, crystal up %s hung on %d | pillars %d wall gap %.2f E lost %.0f E speed %.0f | %s',now-T.c0,dist(nGameObject.GetPosition(T.e),T.c),z,T.moves,#muzilius_pillars,gap(at(0,0)),T.hp-nGameObject.GetHitPoints(T.e),speed(T.e),fx())
   if now-T.c0<1.6 then T.step=1 end return 0.01 end
-S[3]=function() put(T.e,at(7.6,0)) return 2.2 end
+S[3]=function() p('hit at 6.6 m: lost %.0f, bursts %d (must be 1)',T.hp-nGameObject.GetHitPoints(T.e),T.hits) put(T.e,at(7.6,0)) return 2.2 end
 S[4]=function() p('E at 7.6 m: speed %.0f (must be normal)',speed(T.e)) put(T.e,at(6.6,0)) return .6 end
 S[5]=function() p('E at 6.6 m: speed %.0f (must be slowed)',speed(T.e)) put(T.e,at(1,14)) cast(at(0,14)) return .35 end
 S[6]=function() p('2nd in the air: %s',fx()) nGameObject.TakeDamage(kObjIDNone,T.m,99999,0,nDescriptors.IsTrueDamage,kZeroVector) return 1.5 end

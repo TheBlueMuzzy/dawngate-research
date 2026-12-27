@@ -10,6 +10,7 @@ P.crystal = nUtil.GetAsset( "snowQueen_crystala.Noun" )
 P.crystalOwnRadius = 0.85  -- the crystal model at size 1
 P.aimMod = nUtil.SPID( "modifier_Muzilius_Q_Aim" )
 P.landEffect = nUtil.GetAsset( "SnowQueen_passive_crystal_respawn_effect.ServerEventDef" )
+P.hitEffect = nUtil.GetAsset( "sculptor_earthShock_impact_effect.ServerEventDef" )  -- the stone of Renzo's E
 P.breakSeconds = 2
 P.dropNoun = nUtil.GetAsset( "Ability_Fireball.Noun" )  -- the unseen thing the crystal rides down on
 -- the effects named muzilius_ are our own copies (mod.json, effects): silent, coloured, and drawn with a radius of 5 to 14 m
@@ -100,6 +101,9 @@ local function land( p )
   local foes = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs )
   for _, who in ipairs( nObjectManager.GetObjectsInRadius( p.pillarPosition, nAbility.GetRankedValue( q.radius, p.rank ),
       nGetObjectsSortType.Distance, foes, p.myTeam, kObjIDNone, p.myObjectID, q.descriptors, 0 ) ) do
+    if q.hitFlash then
+      nEffect.CreateEffect( false, m.hitEffect, who, kZeroVector, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+    end
     nGameObject.TakeDamage( p.snapshot, who, nAbility.GetRankedValue( q.damage, p.rank ), q.damageCoefficient, q.descriptors, kZeroVector )
   end
 end
