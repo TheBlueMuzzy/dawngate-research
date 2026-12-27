@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..b9938a6
+index 0000000..0783601
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,112 @@
 +package content
 +
 +import (
@@ -22,9 +22,27 @@ index 0000000..b9938a6
 +	From  string             `json:"from"`            // the shipped shaper it starts from, by internal name: "sculptor" is Renzo
 +	White bool               `json:"white,omitempty"` // its model without its colours, plain white
 +	Stats map[string]float64 `json:"stats,omitempty"` // ClassAttributes numbers that differ from From's
++
++	// Abilities are its own scripts by PlayerClass member ("specialAbility1" is Q, "passiveAbility"): names of files in
++	// the mod's scripts folder. A member left out stays From's.
++	Abilities map[string]string `json:"abilities,omitempty"`
++	// SilentEffects are new effects by name: copies of a shipped effect without its sounds.
++	SilentEffects map[string]string `json:"silentEffects,omitempty"`
++	// Texts are lines of its string table by id ("0x4d5a0001"), which its scripts name with nUtil.ToGUID.
++	Texts map[string]string `json:"texts,omitempty"`
++	// Scripts are the mod's scripts/<name>.lua by name (modc.NewShapersIn reads them).
++	Scripts map[string][]byte `json:"-"`
 +}
 +
 +var newShaperKey = regexp.MustCompile(`^[a-z][a-z0-9]{1,23}$`)
++
++// ScriptName is a new shaper's script: its folder in the game (abilities, modifiers) goes by the first word.
++var ScriptName = regexp.MustCompile(`^(ability|modifier)_[A-Za-z0-9_]{1,80}$`)
++
++var (
++	newShaperText   = regexp.MustCompile(`^0x[0-9a-f]{8}$`)
++	newShaperEffect = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_]{1,80}$`)
++)
 +
 +// Check says what is wrong with the block ("" = nothing).
 +func (n NewShaper) Check() string {
@@ -37,6 +55,21 @@ index 0000000..b9938a6
 +		return "about: at most 400 characters on one line"
 +	case !newShaperKey.MatchString(n.From) || n.From == n.Key:
 +		return "from: a shipped shaper's internal name"
++	}
++	for k, v := range n.Abilities {
++		if !ScriptName.MatchString(v) {
++			return fmt.Sprintf("abilities.%s: %q is no ability_ or modifier_ name", k, v)
++		}
++	}
++	for k, v := range n.SilentEffects {
++		if !newShaperEffect.MatchString(k) || !newShaperEffect.MatchString(v) {
++			return fmt.Sprintf("silentEffects.%s: names of letters, digits and _", k)
++		}
++	}
++	for k, v := range n.Texts {
++		if !newShaperText.MatchString(k) || v == "" || strings.ContainsAny(v, "\r\n") {
++			return fmt.Sprintf("texts.%s: an id like 0x4d5a0001 and one line of text", k)
++		}
 +	}
 +	return ""
 +}
@@ -188,7 +221,7 @@ index 496d2f4..c3d0bb1 100644
  	s.stepSkinsEffects(where+" skins' effects", copy) // SKIN2b/SKIN2c: the same for the skins' effects
  	s.stepSkinsPortraits(where+" skins' cards", copy) // COLLSKIN: the client's baked Collection pictures anew
 diff --git a/server/internal/setup/modc/check.go b/server/internal/setup/modc/check.go
-index ab4a621..f449f7f 100644
+index ab4a621..651092f 100644
 --- a/server/internal/setup/modc/check.go
 +++ b/server/internal/setup/modc/check.go
 @@ -259,6 +259,7 @@ func Check(dir string) (*Report, *Mod) {
@@ -199,6 +232,14 @@ index ab4a621..f449f7f 100644
  			c.abilities()
  			c.needsInterface()
  			c.economy()
+@@ -297,6 +298,7 @@ func (c *checker) files() {
+ 		case n == FileName && e.Type().IsRegular():
+ 		case n == CardName && e.Type().IsRegular():
+ 			c.card(filepath.Join(c.dir, n))
++		case n == ScriptsDir && e.IsDir(): // Muzilius-Dev: a new shaper's own scripts (newShaper checks them)
+ 		case (n == MapsDir || n == SkinsDir) && e.IsDir():
+ 			subs, err := os.ReadDir(filepath.Join(c.dir, n))
+ 			if err != nil {
 diff --git a/server/internal/setup/modc/format.go b/server/internal/setup/modc/format.go
 index a08f000..daf2b57 100644
 --- a/server/internal/setup/modc/format.go
@@ -222,24 +263,86 @@ index a08f000..daf2b57 100644
  	Bundled Bundled `json:"-"`
 diff --git a/server/internal/setup/modc/newshaper.go b/server/internal/setup/modc/newshaper.go
 new file mode 100644
-index 0000000..ca05b64
+index 0000000..b33564d
 --- /dev/null
 +++ b/server/internal/setup/modc/newshaper.go
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,94 @@
 +package modc
 +
-+import "dawngate/server/internal/content"
++import (
++	"fmt"
++	"os"
++	"path/filepath"
++	"strings"
++
++	"dawngate/server/internal/content"
++)
++
++// ScriptsDir holds a new shaper's scripts, one <name>.lua each, as source text.
++const ScriptsDir = "scripts"
 +
 +// RuleNewShaper: a newShaper block's members.
 +const RuleNewShaper = "newshaper"
 +
 +func (c *checker) newShaper() {
 +	if c.m.NewShaper == nil {
++		if _, err := os.Lstat(filepath.Join(c.dir, ScriptsDir)); err == nil {
++			c.errorf(RuleFiles, ScriptsDir, "only a mod with a newShaper block holds scripts")
++		}
 +		return
 +	}
 +	if why := c.m.NewShaper.Check(); why != "" {
 +		c.errorf(RuleNewShaper, "newShaper", "%s", why)
++		return
 +	}
++	scripts, err := newShaperScripts(c.dir)
++	if err != nil {
++		c.errorf(RuleNewShaper, ScriptsDir, "%v", err)
++		return
++	}
++	for slot, name := range c.m.NewShaper.Abilities {
++		if _, ok := scripts[name]; !ok {
++			c.errorf(RuleNewShaper, "newShaper.abilities."+slot, "no %s/%s.lua", ScriptsDir, name)
++		}
++		known := false
++		for _, k := range AbilityMembers {
++			known = known || k == slot
++		}
++		if !known {
++			c.errorf(RuleNewShaper, "newShaper.abilities."+slot, "not a PlayerClass ability member")
++		}
++	}
++}
++
++// newShaperScripts reads a mod folder's scripts (none: an empty map). Printable ASCII only, as the game's own reader
++// takes the text byte by byte.
++func newShaperScripts(dir string) (map[string][]byte, error) {
++	out := map[string][]byte{}
++	ents, err := os.ReadDir(filepath.Join(dir, ScriptsDir))
++	if os.IsNotExist(err) {
++		return out, nil
++	}
++	if err != nil {
++		return nil, err
++	}
++	for _, e := range ents {
++		name, ok := strings.CutSuffix(e.Name(), ".lua")
++		if !ok || !e.Type().IsRegular() || !content.ScriptName.MatchString(name) {
++			return nil, fmt.Errorf("%s: a script is ability_<name>.lua or modifier_<name>.lua", e.Name())
++		}
++		b, err := os.ReadFile(filepath.Join(dir, ScriptsDir, e.Name()))
++		if err != nil {
++			return nil, err
++		}
++		text := strings.ReplaceAll(string(b), "\r\n", "\n")
++		for i := 0; i < len(text); i++ {
++			if ch := text[i]; ch >= 0x7f || (ch < 0x20 && ch != '\n' && ch != '\t') {
++				return nil, fmt.Errorf("%s: byte 0x%02X on line %d: plain ASCII only", e.Name(), ch, 1+strings.Count(text[:i], "\n"))
++			}
++		}
++		out[name] = []byte(text)
++	}
++	return out, nil
 +}
 +
 +// NewShapersIn are the newShaper blocks of a mods folder's packages that pass their check, in the folder's order.
@@ -251,17 +354,31 @@ index 0000000..ca05b64
 +	var out []content.NewShaper
 +	for _, p := range pkgs {
 +		if p.Mod.NewShaper != nil {
-+			out = append(out, *p.Mod.NewShaper)
++			n := *p.Mod.NewShaper
++			n.Scripts, _ = newShaperScripts(p.Dir) // read well by the check just now
++			out = append(out, n)
 +		}
 +	}
 +	return out
 +}
+diff --git a/server/internal/setup/mods.go b/server/internal/setup/mods.go
+index e3179ba..8417a28 100644
+--- a/server/internal/setup/mods.go
++++ b/server/internal/setup/mods.go
+@@ -407,6 +407,7 @@ func (s *Setup) stepModsSet(where, copy string) bool {
+ // of the copy's manifest before this setup that no built mod carries any more (a mod that left the folder): only
+ // paths under a mod's own prefix are ever written or removed.
+ func (s *Setup) stepModsFiles(where, copy string) bool {
++	s.stepNewShapersScripts(where+" new shapers' scripts", copy) // Muzilius-Dev
+ 	step := where + " mods' files"
+ 	b := s.customMods(copy)
+ 	if b.err != nil {
 diff --git a/server/internal/setup/newshapers.go b/server/internal/setup/newshapers.go
 new file mode 100644
-index 0000000..f23dbb8
+index 0000000..9be01be
 --- /dev/null
 +++ b/server/internal/setup/newshapers.go
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,42 @@
 +package setup
 +
 +import (
@@ -289,15 +406,27 @@ index 0000000..f23dbb8
 +	return s.addedFile(step, added, want, fmt.Sprintf("%s: the names of %d new shaper(s)", s.show(added), len(list)), "no new shapers")
 +}
 +
++// stepNewShapersScripts installs a copy's script package of the new shapers, or takes it out again.
++func (s *Setup) stepNewShapersScripts(step, copy string) bool {
++	list := s.newShapers()
++	added := filepath.Join(copy, filepath.FromSlash(skins.NewShapersScriptsRel))
++	n := 0
++	for _, x := range list {
++		n += len(x.Scripts)
++	}
++	return s.addedFile(step, added, skins.NewShapersScripts(list), fmt.Sprintf("%s: %d script(s) of the new shapers", s.show(added), n),
++		"no new shapers' scripts")
++}
++
 +func copyArchive(copy string) func(string) ([]byte, error) {
 +	return func(name string) ([]byte, error) { return os.ReadFile(filepath.Join(copy, "game", "Data", name)) }
 +}
 diff --git a/server/internal/setup/skins/newshaper.go b/server/internal/setup/skins/newshaper.go
 new file mode 100644
-index 0000000..e3b7586
+index 0000000..6219758
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper.go
-@@ -0,0 +1,262 @@
+@@ -0,0 +1,324 @@
 +package skins
 +
 +// The new shapers (content.NewShaper, a mod's newShaper block; Muzilius-Dev, not in OpenDawngate): new records beside
@@ -330,6 +459,8 @@ index 0000000..e3b7586
 +const (
 +	NewShapersSource    = "new shapers"
 +	NewShapersLocaleRel = "game/Data/Locale/en-us/DG_NewShapers.package"
++	// NewShapersScriptsRel is the added package with their scripts, in the players' and the hosts' copies.
++	NewShapersScriptsRel = "game/Data/DG_NewShapersScripts.package"
 +)
 +
 +// the text ids of a shipped shaper's table that its item and class name
@@ -465,6 +596,12 @@ index 0000000..e3b7586
 +		return err
 +	}
 +	pc.Set("nameLocaleKey", fmt.Sprintf("%s!0x%08x", n.Key, shaperTitleID))
++	for slot, name := range n.Abilities {
++		if _, ok := pc.Get(slot); !ok {
++			return fmt.Errorf("abilities: no member %q", slot)
++		}
++		pc.Set(slot, name)
++	}
 +	if err := put(class+".PlayerClass", ct, pc, pcLike); err != nil {
 +		return err
 +	}
@@ -495,6 +632,22 @@ index 0000000..e3b7586
 +		"shortName", key(shaperShortID), "descriptionString", key(shaperAboutID))
 +	if err := put(n.Key+".CollectionItem", it, item, itemLike); err != nil {
 +		return err
++	}
++	// its silent effects
++	names := make([]string, 0, len(n.SilentEffects))
++	for k := range n.SilentEffects {
++		names = append(names, k)
++	}
++	sort.Strings(names)
++	for _, k := range names {
++		et, ev, evLike, err := g.parse("ServerEventDef", n.SilentEffects[k]+".ServerEventDef")
++		if err != nil {
++			return fmt.Errorf("silentEffects.%s: %w", k, err)
++		}
++		ev.Set("audio", []any{})
++		if err := put(k+".ServerEventDef", et, ev, evLike); err != nil {
++			return err
++		}
 +	}
 +	// the ghost, byte for byte
 +	ghost, err := g.read(n.From + "_DollGhost.Noun")
@@ -555,8 +708,46 @@ index 0000000..e3b7586
 +		}
 +		text := fmt.Sprintf("# Localization for %s (a new shaper)\r\n0x%08x %s\r\n0x%08x %s\r\n0x%08x %s\r\n", n.Key,
 +			shaperTitleID, n.Name, shaperShortID, n.Name, shaperAboutID, about)
++		ids := make([]string, 0, len(n.Texts))
++		for id := range n.Texts {
++			ids = append(ids, id)
++		}
++		sort.Strings(ids)
++		for _, id := range ids {
++			text += id + " " + n.Texts[id] + "\r\n"
++		}
 +		entries = append(entries, dbpf.NewEntry{Type: tableType, Group: tableGroup,
 +			Instance: uint64(content.AssetID(n.Key)), Data: []byte(text)})
++	}
++	return dbpf.WritePackage(entries)
++}
++
++// the game's key of a script: type "lua", the folder it is in, its name (modc's ScriptType and ScriptKey say the same)
++const (
++	luaType        = 0x3681D755
++	abilitiesGroup = 0x7153BBB1
++	modifiersGroup = 0xFC0FF8F5
++)
++
++// NewShapersScripts is the added script package (nil: no scripts). A script goes in as source text.
++func NewShapersScripts(list []content.NewShaper) []byte {
++	var entries []dbpf.NewEntry
++	for _, n := range list {
++		names := make([]string, 0, len(n.Scripts))
++		for k := range n.Scripts {
++			names = append(names, k)
++		}
++		sort.Strings(names)
++		for _, k := range names {
++			group := uint32(modifiersGroup)
++			if strings.HasPrefix(k, "ability_") {
++				group = abilitiesGroup
++			}
++			entries = append(entries, dbpf.NewEntry{Type: luaType, Group: group, Instance: uint64(content.AssetID(k)), Data: n.Scripts[k]})
++		}
++	}
++	if len(entries) == 0 {
++		return nil
 +	}
 +	return dbpf.WritePackage(entries)
 +}

@@ -1,0 +1,81 @@
+-- Muzilius Q: slam a pillar. This file holds the numbers to play with; the pillar itself is modifier_Muzilius_Q_Pillar.
+-- Distances are metres (the sketch's units / 34). Tables are per rank. From notes/new-shaper/MUZILIUS.md, 2026-12-26.
+ability_Muzilius_Q_Pillar = nAbility.create()
+local Q = ability_Muzilius_Q_Pillar
+
+-- ===== values to play with =====
+Q.range = { 20.6 }            -- how far away he can drop one
+Q.radius = { 5.9 }            -- landing: enemies this close are hit
+Q.damage = { 30, 45, 60, 75, 90 }
+Q.damageCoefficient = 0.15    -- + this much of his Power
+Q.refill = { 10, 9, 8, 7, 6 } -- seconds per pillar, one at a time, Haste shortens it
+Q.held = { 2, 2, 3, 3, 4 }    -- ready to drop
+Q.standing = { 2, 3, 3, 4, 5 } -- most at once: over it, the oldest goes
+Q.cooldown = { 0.5 }          -- between two drops
+Q.castTime = 0.25
+Q.lifespan = 30
+Q.crystalRadius = 2.25        -- how wide it looks (DECIDED)
+Q.wallRadius = 2.7            -- the wall: 2.55 and less is no wall for the game (DECIDED)
+Q.pushRadius = 4              -- who gets moved out of the wall when it lands
+Q.auraRadius = 7              -- the blue circle
+Q.allySpeed = 0.15            -- per pillar. The Speed aura of rank 5, on every pillar until W exists
+Q.enemySlow = 0.20
+Q.slowLimit = 0.60            -- all pillars together
+Q.auraStays = 1.5             -- seconds after leaving the circle
+-- ===============================
+
+Q.interfaceType = nAbilityInterfaceType.TerrainPoint
+Q.castType = nAbilityCastType.Circle
+Q.cooldownType = nCooldownType.Manual
+Q.revealType = nAbilityRevealType.Always
+Q.descriptors = nBit.Or( nDescriptors.IsAoE, nDescriptors.IsPhysicalDamage )
+Q.hasteCoefficient = 0.6
+Q.shouldPursue = true
+Q.requiresAgent = true
+Q.icon = "Heroes/SnowQueen/shared/ui/textures/SnowQueen_w_active_full.dds"
+Q.localizedGroup = nUtil.SPID( "muzilius" )
+Q.localizedName = nUtil.ToGUID( "0x4d5a0001" )
+Q.localizedDescription = nUtil.ToGUID( "0x4d5a0002" )
+Q.localizedShortDescription = nUtil.ToGUID( "0x4d5a0003" )
+Q.animationState = nUtil.SPID( "sculptor_q_attack" )
+Q.pillarMod = nUtil.SPID( "modifier_Muzilius_Q_Pillar" )
+Q.heldMod = nUtil.SPID( "modifier_Muzilius_Q_Held" )
+nAbility.RegisterAbility( "ability_Muzilius_Q_Pillar" )
+
+-- the numbers in the tooltip
+Q[ nAbilityFns.TranslateToken ] = function( p )
+  local q = ability_Muzilius_Q_Pillar
+  p.translatedToken = 0
+  if p.token == "damage" or p.token == "held" or p.token == "standing" then
+    p.translatedToken = nAbility.GetRankedValue( q[ p.token ], p.rank )
+  elseif p.token == "addDamage" then
+    p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * q.damageCoefficient
+  elseif p.token == "refill" then
+    local cdr = nAttribute.GetDerivedAttributeValue( p.myObjectID, nDerivedAttributeType.CooldownReductionPercent ) / 100
+    p.translatedToken = nAbility.GetRankedValue( q.refill, p.rank ) * ( 1 - cdr )
+  elseif p.token == "lifespan" then
+    p.translatedToken = q.lifespan
+  elseif p.token == "speed" then
+    p.translatedToken = q.allySpeed * 100
+  elseif p.token == "slow" then
+    p.translatedToken = q.enemySlow * 100
+  end
+  return p.translatedToken
+end
+
+Q[ nAbilityFns.CanUse ] = function( p )
+  p.heldID = nModifier.GetFirstModifierByGUID( p.myObjectID, ability_Muzilius_Q_Pillar.heldMod )
+  return p.heldID ~= nil and p.heldID ~= kObjIDNone and nModifier.GetStackCount( p.heldID ) > 0
+end
+
+Q[ nAbilityFns.Tick ] = function( p )
+  local q = ability_Muzilius_Q_Pillar
+  nGameObject.SetAnimationState( p.myObjectID, q.animationState )
+  nThread.WaitForXSeconds( q.castTime, p.snapshot )
+  if not nAbility.PayCooldownAndMana( false, true ) then return false end
+  p.heldID = nModifier.GetFirstModifierByGUID( p.myObjectID, q.heldMod )
+  if p.heldID ~= nil and p.heldID ~= kObjIDNone then nModifier.DecrementStackCount( p.heldID ) end
+  p.modParams = nTable.CreateTable()
+  nTable.SetTableValue( p.modParams, "pillarPosition", p.targetPosition )
+  nModifier.RequestModifier( p.myObjectID, p.myObjectID, q.pillarMod, p.snapshot, p.rank, kZeroVector, p.modParams )
+end

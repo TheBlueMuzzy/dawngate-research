@@ -20,6 +20,26 @@
       "magicalDamageReductionPerLevel": 1,
       "basicAttackDamagePerLevel": 2.85,
       "attackSpeedPercentPerLevel": 0.024
+    },
+    "abilities": {
+      "passiveAbility": "modifier_Muzilius_Passive",
+      "specialAbility1": "ability_Muzilius_Q_Pillar"
+    },
+    "silentEffects": {
+      "muzilius_circle": "desecrator_default_ult_zombie_AOE_effect",
+      "muzilius_speed": "dreamer_nightmare_AOE_effect",
+      "muzilius_slow": "SnowQueen_R_SlowZone"
+    },
+    "texts": {
+      "0x4d5a0001": "Pillar",
+      "0x4d5a0002": "Muzilius slams a pillar into the ground, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical damage to enemies where it lands. The pillar blocks the way for everyone and stands for ~lifespan~ seconds.<br><br>Allies near a pillar move ~speed~% faster, enemies ~slow~% slower. Pillars add up.<br><br>He holds up to <font color=\"#FFFF99\">~held~</font> pillars, one more every ~precision1.refill~ seconds. At most <font color=\"#FFFF99\">~standing~</font> stand at once: the oldest crumbles first.",
+      "0x4d5a0003": "Slam down a pillar that blocks the way, speeds up allies and slows enemies around it.",
+      "0x4d5a0004": "Pillars",
+      "0x4d5a0005": "Pillars ready to drop.",
+      "0x4d5a0006": "Next pillar",
+      "0x4d5a0007": "Muzilius is readying another pillar.",
+      "0x4d5a0008": "No passive",
+      "0x4d5a0009": "Muzilius has no passive."
     }
   }
 }
