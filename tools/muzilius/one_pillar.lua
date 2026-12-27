@@ -1,7 +1,6 @@
--- Muzilius, real-game test 3: how SMALL can Sakari's ice block (W) get and still be a wall?
--- Test 1: her own size (3.8 m) stood 30 s and blocked. Test 2: 1.3 m stood 30 s with a crystal, but he walked through it
--- (the game refuses a very small wall: "very small dynamic obstacle" in the log).
--- Now each W is the next size in WALL_SCALES, then it starts over. The crystal is drawn as wide as the wall should be.
+-- Muzilius, real-game test 4: Sakari's ice block (W) as a 2.5 m wall (Muzzy: 2.7 m "was the closest, but still needs to be slightly smaller").
+-- Test 1: her own 3.8 m stood 30 s and blocked. Test 2: 1.3 m = no wall. Test 3: the game took 2.7 m, refused 2.1 m.
+-- The crystal is drawn as wide as the wall should be. Several sizes in WALL_RADII = each W is the next one, then over again.
 -- Runs inside a This PC match, every 5 s from 5 s after entering, so an edit here should reach a running match (unproven).
 -- So it must be safe to run many times: what has to survive between runs is kept in muzilius_state.
 -- Turned on by test_lua=5-7200/5:<this file> in the server's Start-Server.ini (server_flags).
@@ -12,7 +11,7 @@
 
 -- ===== values to play with =====
 local PILLAR_SECONDS = 30
-local WALL_SCALES = { 1.0, 0.7, 0.55, 0.42 }  -- x 3.8 m = 3.8, 2.7, 2.1, 1.6 m in radius
+local WALL_RADII = { 2.5 }    -- the game refuses walls that are too small: somewhere between 2.1 and 2.5-2.7
 local PUSH_RADIUS = 4        -- who gets shoved aside when it lands; Sakari's own, so nobody ends up inside a wall
 -- ===============================
 local OWN_WALL_RADIUS = 3.8  -- Sakari's wall at scale 1
@@ -41,10 +40,10 @@ local wall, crystal = h.object, asset('snowQueen_crystala.Noun')
 local create, remove, crystalOf = M.create, M.remove, M.crystalOf
 nObjectManager.CreateObject = function(what, team, pos, turn, scale, ...)
   if what ~= wall then return create(what, team, pos, turn, scale, ...) end
-  local size = WALL_SCALES[M.casts % #WALL_SCALES + 1]
+  local size = WALL_RADII[M.casts % #WALL_RADII + 1]
   M.casts = M.casts + 1
-  local id = create(what, team, pos, turn, size, ...)
-  local ok, c = pcall(create, crystal, team, pos, turn, size * OWN_WALL_RADIUS / CRYSTAL_RADIUS)
+  local id = create(what, team, pos, turn, size / OWN_WALL_RADIUS, ...)
+  local ok, c = pcall(create, crystal, team, pos, turn, size / CRYSTAL_RADIUS)
   if ok then crystalOf[tostring(id)] = c end
   return id
 end
@@ -53,4 +52,4 @@ nObjectManager.RemoveObjectById = function(id, ...)
   if c ~= nil then crystalOf[tostring(id)] = nil; pcall(remove, c) end
   return remove(id, ...)
 end
-return 'muzilius: test 3 on, wall scales ' .. table.concat(WALL_SCALES, ' > ') .. ', one per W, ' .. PILLAR_SECONDS .. ' s each'
+return 'muzilius: test 4 on, wall radius ' .. table.concat(WALL_RADII, ' > ') .. ' m, ' .. PILLAR_SECONDS .. ' s each'
