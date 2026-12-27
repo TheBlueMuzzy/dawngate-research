@@ -24,6 +24,7 @@
     },
     "abilities": {
       "passiveAbility": "modifier_Muzilius_Passive",
+      "basicAbility": "ability_Muzilius_Basic",
       "specialAbility1": "ability_Muzilius_Q_Pillar",
       "specialAbility3": "ability_Muzilius_E_Explode",
       "specialAbility4": "ability_Muzilius_R_Slam"

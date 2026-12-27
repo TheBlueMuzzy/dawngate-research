@@ -45,7 +45,7 @@ Q.castType = nAbilityCastType.Circle
 Q.cooldownType = nCooldownType.Manual
 Q.revealType = nAbilityRevealType.Always
 Q.descriptors = nBit.Or( nDescriptors.IsAoE, nDescriptors.IsPhysicalDamage )
-Q.hasteCoefficient = 0.6
+Q.hasteCoefficient = 0.5  -- the tanks' number
 -- the game's own Haste rule for cooldowns. Asking the game for the finished percent gave 0 in his scripts (hosttest/haste.lua)
 Q.Hasted = function( who, seconds )
   return seconds / ( 1 + ability_Muzilius_Q_Pillar.hasteCoefficient * nAttribute.GetAttributeValue( who, nAttributeType.Haste ) / 100 )
