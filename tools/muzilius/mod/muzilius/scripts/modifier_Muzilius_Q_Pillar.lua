@@ -124,7 +124,7 @@ P[ nAbilityFns.Tick ] = function( p )
   p.wallID = nObjectManager.CreateObject( m.wall, p.myTeam, p.pillarPosition, p.turn, q.wallRadius / m.wallOwnRadius )
   p.crystalID = nObjectManager.CreateObject( m.crystal, p.myTeam, p.pillarPosition, p.turn, q.crystalRadius / m.crystalOwnRadius )
   nEffect.CreateEffect( false, m.landEffect, kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
-  nEffect.CreateEffect( false, own( "muzilius_thud_" .. q.landSound ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+  nEffect.CreateEffect( false, own( q.landSound == 4 and "sculptor_basic_impact_effect" or "muzilius_thud_" .. q.landSound ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   nEffect.CreateEffect( false, percent( "muzilius_slam", q.slamSize ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   for i = 1, q.rockBursts do
     local turn, at = 2 * math.pi * i / q.rockBursts, p.pillarPosition

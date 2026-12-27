@@ -10,6 +10,7 @@
     "from": "sculptor",
     "white": true,
     "stats": {
+      "resourceChunks": 1,
       "baseHealth": 530,
       "healthPerLevel": 78,
       "baseHealthRegen": 8,
