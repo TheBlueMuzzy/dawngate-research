@@ -1,6 +1,6 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..ced4257
+index 0000000..b9938a6
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
 @@ -0,0 +1,79 @@
@@ -73,7 +73,7 @@ index 0000000..ced4257
 +		s.Name, s.CatalogID, s.Title = n.Class(), n.CatalogID(), n.Name
 +		oldItems, oldShapers := c.Items, c.Shapers
 +		c.Items = append(append([]Item(nil), oldItems...), Item{CatalogID: n.CatalogID(), Name: n.Key, Type: "shaper",
-+			ItemType: ItemShaper, Status: StatusNone, Asset: n.Noun(), Title: n.Name, MaxOwnable: 1, Shaper: n.Class()})
++			ItemType: ItemShaper, Status: StatusAlwaysOwned, Asset: n.Noun(), Title: n.Name, MaxOwnable: 1, Shaper: n.Class()})
 +		c.Shapers = append(append([]Shaper(nil), oldShapers...), s)
 +		if err := c.index(); err != nil {
 +			c.Items, c.Shapers = oldItems, oldShapers
@@ -108,10 +108,10 @@ index 007d02f..988ecea 100644
  		info += fmt.Sprintf(", %d custom skin(s)", len(custom))
 diff --git a/server/internal/dgserver/newshaper_test.go b/server/internal/dgserver/newshaper_test.go
 new file mode 100644
-index 0000000..078bfe4
+index 0000000..9aa375d
 --- /dev/null
 +++ b/server/internal/dgserver/newshaper_test.go
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,38 @@
 +package dgserver
 +
 +import (
@@ -119,7 +119,9 @@ index 0000000..078bfe4
 +	"path/filepath"
 +	"testing"
 +
++	"dawngate/server/internal/blaze"
 +	"dawngate/server/internal/content"
++	"dawngate/server/internal/gmshost"
 +	"dawngate/server/internal/setup/modc"
 +)
 +
@@ -140,6 +142,11 @@ index 0000000..078bfe4
 +	last := c.Items[len(c.Items)-1]
 +	if len(c.Shapers) != n+1 || last.ItemType != content.ItemShaper || last.Title != "Muzilius" || !c.Listed()(last) {
 +		t.Fatalf("%d shapers (was %d), last item %+v, listed %v", len(c.Shapers), n, last, c.Listed()(last))
++	}
++	var e gmshost.RosterEntry // an old account, made before he existed
++	blaze.ShaperContent(c, nil, blaze.Owner{}, nil, &e)
++	if got := e.Shapers[len(e.Shapers)-1]; got.Noun != "muzilius.Noun" || got.Flags&gmshost.ShaperOwned == 0 {
++		t.Fatalf("shaper select gets %+v last, want muzilius.Noun owned", got)
 +	}
 +	t.Logf("%d shapers, last: %+v", len(c.Shapers), last)
 +}
