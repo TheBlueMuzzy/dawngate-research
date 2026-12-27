@@ -393,5 +393,5 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 
 ### Self-aura checked (2026-12-27)
 - Measured in the match engine: slows out to 8.9 m, nothing at 9.1 m (W.ownRadius 9), standing and while she moves. No fault, nothing changed.
-- hosttest/own.lua read 0.00 at "8.5 m" because its enemy really stood at 10.2 m. Fixed: it waits for the enemy's swing to end and prints the real distance.
+- hosttest/own.lua read 0.00 at "8.5 m" because Beryl had moved 1.7 m, so the enemy was 10.2 m from her. Fixed: it puts both in place and prints the real distance.
 - tools/muzilius/launcher holds only a pointer: Muzzy doesn't want to send the mod system's creator another link ("keeping that one would be best"). Keep both folders' places.
