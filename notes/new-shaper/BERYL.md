@@ -390,3 +390,8 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 ### Launcher changes shared (2026-12-27)
 - [M] the mod system's creator asks for the difference in the launcher "so that he can replicate it"; "do it so that I can share a git link and he can do what he wants with it". → tools/beryl/launcher (README, patch against OpenDawngateServer 4b13cf3, AGPL). Checked on a clean copy: same tree as ours, builds, tests pass. The mod folder itself keeps the repo's licence.
 - After a change to the launcher source: make the patch again (git diff --binary --full-index 4b13cf3 HEAD in C:/Games/Beryl-Dev/source).
+
+### Self-aura checked (2026-12-27)
+- Measured in the match engine: slows out to 8.9 m, nothing at 9.1 m (W.ownRadius 9), standing and while she moves. No fault, nothing changed.
+- hosttest/own.lua read 0.00 at "8.5 m" because its enemy really stood at 10.2 m. Fixed: it waits for the enemy's swing to end and prints the real distance.
+- tools/muzilius/launcher holds only a pointer: Muzzy doesn't want to send the mod system's creator another link ("keeping that one would be best"). Keep both folders' places.

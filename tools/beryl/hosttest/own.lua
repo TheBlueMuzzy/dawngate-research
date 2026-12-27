@@ -50,8 +50,8 @@ S[1]=function() local names={} for _,k in ipairs{"speed","heal","attack"} do for
   nEffect.CreateEffect=function(stays,x,...) local e=c(stays,x,...) if stays and e and names[tostring(x)] then T.fx[tostring(e)]=names[tostring(x)] end return e end
   nEffect.DestroyEffect=function(o,x,e) T.fx[tostring(e)]=nil return d(o,x,e) end
   put(T.m,at(0,0)) put(T.e,at(2,0)) T.full=hp(T.m) T.hurt=true beryl_auras.next=0 return 7 end
-S[2]=function() T.hurt=nil p("Speed on him %.2f (0.15), enemy at 2 m slowed %.2f (0.20) | drawn: %s",at1(T.m,"MovementSpeedPercentIncrease"),at1(T.e,"MovementSpeedPercentDecrease"),rings()) put(T.e,at(8.5,0)) return .5 end
-S[3]=function() p("enemy at 8.5 m: %.2f (0.20)",at1(T.e,"MovementSpeedPercentDecrease")) put(T.e,at(9.6,0)) return .5 end
+S[2]=function() if T.hurt then T.hurt=nil T.step=1 return 1 end p("Speed on him %.2f (0.15), enemy at 2 m slowed %.2f (0.20) | drawn: %s",at1(T.m,"MovementSpeedPercentIncrease"),at1(T.e,"MovementSpeedPercentDecrease"),rings()) put(T.e,at(8.5,0)) return .5 end
+S[3]=function() p("enemy at %.1f m (8.5): %.2f (0.20)",dist(nGameObject.GetPosition(T.e),nGameObject.GetPosition(T.m)),at1(T.e,"MovementSpeedPercentDecrease")) put(T.e,at(9.6,0)) return .5 end
 S[4]=function() p("enemy at 9.6 m: %.2f (0, at once)",at1(T.e,"MovementSpeedPercentDecrease")) T.r0=at1(T.m,"HealthRegen") press() return .4 end
 S[5]=function() p("0.4 s after W: speed %.2f (0), regen +%.0f per 5 s (80) | drawn: %s",at1(T.m,"MovementSpeedPercentIncrease"),at1(T.m,"HealthRegen")-T.r0,rings()) T.h=hp(T.m) return 6 end
 S[6]=function() p("Health %.0f to %.0f: %.1f per second (16 + his own 1.6)",T.h,hp(T.m),(hp(T.m)-T.h)/6) cast(at(4,0)) return 1.7 end
