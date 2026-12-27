@@ -5,8 +5,8 @@ ability_Muzilius_E_Explode = nAbility.create()
 local E = ability_Muzilius_E_Explode
 
 -- ===== values to play with =====
-E.range = { 29.4 }             -- how far away the pillar may be
-E.damage = { 35, 50, 65, 80, 95 }  -- every blast does all of it, also on the same enemy (DECIDED: no half rule)
+E.range = { 16 }               -- how far away the pillar may be: shorter than Q.range (DECIDED: he should be in the action)
+E.damage = { 40, 55, 75, 90, 110 }  -- every blast does all of it, also on the same enemy (DECIDED: no half rule)
 E.damageCoefficient = 0.2      -- + this much of his Power
 E.reach = 3                    -- the cursor counts as ON a pillar this close to its middle (the crystal is 2.25 wide)
 E.rockBursts = 5               -- the stones that fly out
@@ -61,6 +61,10 @@ E[ nAbilityFns.Tick ] = function( p )
   local e, q = ability_Muzilius_E_Explode, ability_Muzilius_Q_Pillar
   local pillar = e.PillarAt( p.myObjectID, p.targetPosition )
   if pillar == nil then return false end
+  -- the game reads E.range once per match; this check follows a live edit of it too
+  local me = nGameObject.GetPosition( p.myObjectID )
+  local dx, dy = p.targetPosition.x - me.x, p.targetPosition.y - me.y
+  if math.sqrt( dx * dx + dy * dy ) > e.range[ 1 ] + 0.5 then return false end
   if not nAbility.PayCooldownAndMana( false, true ) then return false end
   pillar.over = true  -- the pillar clears itself away (modifier_Muzilius_Q_Pillar)
   local at = pillar.pos

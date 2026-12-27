@@ -32,7 +32,7 @@ local function lost() return T.hp-nGameObject.GetHitPoints(T.e) end
 -- five pillars in a ring of 6.7 m around one enemy, all blown up within 5 s
 local function spot(n) return at(6.7*math.cos(n*2*math.pi/5),6.7*math.sin(n*2*math.pi/5)) end
 S[1]=function() T.n=(T.n or 0)+1 if T.n==1 then put(T.m,at(0,0)) put(T.e,at(0,20)) end cast(spot(T.n)) if T.n<5 then T.step=0 end return 1.65 end
-S[2]=function() put(T.e,at(0,0)) put(T.m,at(0,12)) T.k=0 T.all=0 T.b=now p('standing %d of 5',#muzilius_pillars) return .2 end
+S[2]=function() put(T.e,at(0,0)) put(T.m,at(0,8.5)) T.k=0 T.all=0 T.b=now p('standing %d of 5',#muzilius_pillars) return .2 end
 S[3]=function() T.k=T.k+1 boom(spot(T.k)) return .15 end
 S[4]=function() T.all=T.all+lost() p('explosion %d at %.1f s: %.0f after armor, together %.0f',T.k,now-T.b,lost(),T.all) if T.k<5 then T.step=2 end return .8 end
 S[5]=function() p('pillars left %d (must be 0)',#muzilius_pillars) p('ALLDONE') return 99 end

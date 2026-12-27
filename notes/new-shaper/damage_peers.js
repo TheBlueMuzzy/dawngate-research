@@ -34,7 +34,7 @@ const fight = (k, L, R, P, T) => { let d = 0
   if (k.passive) { const [b, r, c] = k.passive(L); d += (Math.floor((T - .01) / c) + 1) * (b + r * P) }
   return d }
 // him: drop, blow it up as soon as it lands, next one; the same spot is free again
-const MUZ = { q: [30,45,60,75,90], qr: .15, e: [35,50,65,80,95], er: .2, refill: [10,9,8,7,6], held: [2,2,3,4,5], wait: 1.5, land: .56, again: 3, share: 1 }
+const MUZ = { q: [30,45,60,75,90], qr: .15, e: [40,55,75,90,110], er: .2, refill: [10,9,8,7,6], held: [2,2,3,4,5], wait: 1.5, land: .56, again: 3, share: 1 }
 const muz = (R, P, T, o = {}) => { const m = { ...MUZ, ...o }; let have = at(m.held, R.hi), next = null, last = -9, d = 0, free = 0, n = 0; const boom = []
   for (let t = 0; t < T; t = +(t + .02).toFixed(2)) {
     if (have < at(m.held, R.hi) && next === null) next = t + at(m.refill, R.hi)

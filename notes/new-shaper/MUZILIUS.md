@@ -329,3 +329,8 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Fits (read in the item scripts, Decay + Subjugation also seen working on Shatter in the match engine): Decay burns on every pillar / Shatter hit and re-hits refresh it, Subjugation's Power Lock hits everyone in the ring, Glory reaches 9 m around HIM. His Power ratios are low (15% / 20%), so Health items beat Power items. Potency needs single-target abilities: nothing on him.
 - Paper, 10 s, full build: carry 1589 Health: pillars + Shatter 871, Decay 318, Glory 771 (needs him within 9 m all the time).
 - BUG fixed: Haste did NOT shorten the pillar recharge (cooldown percent read 0 in his scripts). Now Q.Hasted, the engine formula. Match engine: 6.20 s at 0, 5.48 at 25, 4.09 at 100 Haste (`hosttest/haste.lua`). About 35 Haste for a 3rd recharge before the first pillar times out, not 23 as said before.
+
+### Shatter: shorter range, more damage (2026-12-27 ~03:50), LIVE in his match
+- [M] after playing it: "shatter's range is too large. it should be slightly shorter range than Pillar i think. you want muz to be in the action when he uses it. this means you coudl add a little dmage to them maybe since it's mroe risky"
+- Range 29.4 -> 16 m [C] (Pillar 20.6), measured from him to the cursor. Too far = nothing happens, the pillar stays, he doesn't walk over. Damage 40/55/75/90/110 + 20% Power (was 35/50/65/80/95).
+- Level 18, 40 Power, 10 s: 1284 (four tanks 1202); 7 Shatters in 15 s + R: 1876 (tanks 1890). Knobs: E.range, E.damage.
