@@ -20,17 +20,18 @@ Desecrator, Flin, Kahgen, Kel and Raina all share it (the game gives stats per c
 ## Passive: pillar auras
 - [M] Over 50% Health = buff for allies (him included). Under 50% = debuff on enemies. (His message said "below" twice; read from his later "over 50, under 50" list.)
 - [M] Each pillar whose circle you stand in adds the full amount again. No cap: 5 pillars is the most there can be, x2 with W = 10 times.
-- [C] Counts stats from ITEMS only: Health grows from 530 to 1,856 by level 18 on its own, which would light it for free.
+- [M] Counts BONUS stats, never base or level-up growth (Muzzy 2026-12-26: "Let's use Bonus hp instead of Max ... like Kaisa from LoL, where building a stat improves an ability"). Without that, Health grows 530 to 1,856 by level 18 and lights it for free.
+- Bonus = items + loadout page + permanent stacks (Strife, Prosperity). [C] Not potions, flasks or short buffs. Sell the item, lose the aura (Kai'Sa's rule too, LoL wiki). The first draft counted items only, so what changed is the page: up to +108 Health on the starter page.
 - [C] After a switch it holds at least 2 s, so it can't flicker around 50%.
 
-| Lights at (items) | Allies, per pillar | Enemies, per pillar | Most (5 pillars + W) |
+| Lights at (bonus) | Allies, per pillar | Enemies, per pillar | Most (5 pillars + W) |
 |---|---|---|---|
-| 400 Health | +5 (+0.75 per level) regen / 5 s | -6% healing received | 185 regen (level 18) / -60% |
+| 400 bonus Health | +5 (+0.75 per level) regen / 5 s | -6% healing received | 185 regen (level 18) / -60% |
 | 35 Haste | +5% attack speed | -5% attack speed | 50% |
 | 35 Power | +2 (+0.25 per level) physical on-hit | -2 (-0.25 per level) Power | 65 (level 18) |
 | 60 Armor + Magic Resistance together | attackers take 3 (+0.4 per level) magic per basic attack | being hit = -3% Armor and MR for 3 s, refreshes, doesn't add up per hit | 102 (level 18) / -30% |
 
-Why these thresholds: about one legendary each. First aura with the 1st legendary (real median 10.8 min), usually a second with the 2nd (17 min), three by the 3rd or 4th, all four only with a mixed build at the 4th or 5th. A pure Power build only ever gets one.
+Why these thresholds: about one legendary each. First aura with the 1st legendary (real median 10.8 min); earliest case = Vigor (350, 900 Vim) + a page with 50+ Health, around the first trips back, usually a second with the 2nd (17 min), three by the 3rd or 4th, all four only with a mixed build at the 4th or 5th. A pure Power build only ever gets one.
 
 ## Q: drop a pillar
 | Rank | 1 | 2 | 3 | 4 | 5 |
@@ -43,6 +44,16 @@ Why these thresholds: about one legendary each. First aura with the 1st legendar
 - [C] Holds 2 unused pillars. Each stands 60 s. One over the limit = the oldest crumbles, no damage.
 - Body = a round wall, 60 radius; dashes cross it. [C] Blocks enemies only, or he walls in his own team.
 - Only shaper basic attacks hurt it. Destroyed = no explosion.
+
+- [M] Shockwave: a DIRECT hit sends a wave out around the pillar that slows, severe near the middle, moderate at the edge.
+| Rank | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Slow at the middle | 50% | 55% | 60% | 65% | 70% |
+| Slow at the edge | 20% | 25% | 30% | 35% | 40% |
+  - [C] Direct = lands within 90 of a shaper or jungle creature (not lane minions, or any wave sets it off). Wave radius 350, slow 1.5 s, a second wave refreshes it, never adds up. No extra damage.
+  - [C] 1 s between drops, so 2 stored pillars = at most about 2.5 s of slow.
+  - Only Q makes the wave, not R's landings. W doesn't widen it.
+  - Same shape as Kahgen's Quicksand (60-79% middle, 25-45% edge, 4 s) and Salous' R (80-40%, 2 s); shorter because Q comes back faster.
 
 ## W: widen
 | Rank | 1 | 2 | 3 | 4 | 5 |
@@ -78,8 +89,9 @@ Why these thresholds: about one legendary each. First aura with the 1st legendar
 The highest tank burst, paid for with setup (about 40 s to refill 5 pillars) and about half the steady damage.
 
 ## Watch
-- No stun, root or slow: every other tank has one. Walls + the ring must do that job.
-- Weak before the first aura (about 10 min).
+- CC is now one aimed slow (the shockwave). Still no stun or root; if that's not enough, first knob = the slow's length.
+- The slow makes the full combo easier to land while his burst is already the highest of the tanks: if too strong, lower E first.
+- Weak before the first aura (about 10 min, earlier with a Health start).
 - Steady damage may be too low to clear or lane.
 - 5 pillars + W: the biggest swing in the kit, first knob = the per-pillar amounts.
 
