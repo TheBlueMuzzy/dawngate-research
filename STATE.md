@@ -1,6 +1,7 @@
 # STATE — Dawngate research
 
 ## ▶ RESUME HERE (laptop, 2026-12-26 ~23:30): MUZILIUS, his new shaper, in the real game. Branch dev/muzilius
+- **IN HAND (2026-12-26, his OK): extend OpenDawngate's mod system so it can add a shaper; Muzilius = a copy of RENZO (PC_Sculptor) as a plain white model (not Sakari any more), in a SECOND Dawngate folder, C:/Games/Muzilius-Dev, for This Server only.** Decisions + findings: the last section of notes/new-shaper/MUZILIUS.md. The older line below is replaced where it says Sakari.
 - **DO NEXT (he asked for it, then cleared): make Muzilius his own shaper**, last in the shaper list, Sakari's model, tank stats, Q = the pillar, W = switch aura with a green / blue / purple icon. No E or R yet. His words, steps, knowns and unknowns: end of notes/new-shaper/MUZILIUS.md, "NEXT CHAT: Muzilius as his own shaper". Read that file first. The silent file WORKS (he restarted, 2026-12-26: "1.a woo!"), so added zz_ files load in the client.
 - A file of ours sits in the laptop's Dawngate folder: client game/Data/zz_Muzilius.snap. Remove it before he plays on the main server.
 - Works in his real matches: Sakari's W = a pillar for 30 s, 2.25 m crystal + 2.7 m wall (DECIDED), Sakari's spacing stays (DECIDED), Speed aura +15% / -20% per pillar adds up, 7 m reach, blue circle of Desecrator's ultimate shows and stays. Script: tools/muzilius/one_pillar.lua, edits go live in seconds: dry-run a copy first.
