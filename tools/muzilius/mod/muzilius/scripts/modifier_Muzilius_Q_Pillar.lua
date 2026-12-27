@@ -143,7 +143,7 @@ P[ nAbilityFns.Tick ] = function( p )
   p.stance = p.stance or 1
   local aura = ability_Muzilius_W_Aura.order[ p.stance ]
   p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = aura, stance = p.stance, snapshot = p.snapshot, circle = circle,
-    strength = p.air ~= nil and stronger or 1 }
+    strength = stronger or 1 }  -- a bigger ring is a stronger aura, also for pillars dropped during R (DECIDED)
   p.looks = m.Looks( aura, circle )
   muzilius_pillars[ #muzilius_pillars + 1 ] = p.entry
   crumble( p, nAbility.GetRankedValue( q.standing, p.rank ) )
@@ -155,7 +155,7 @@ P[ nAbilityFns.Tick ] = function( p )
     local t = nGameSimulator.GetGameTime()
     local left = p.ends - t
     local now, much = m.Circle( p.myObjectID )
-    p.entry.strength = p.air ~= nil and much or 1
+    p.entry.strength = much or 1
     if now ~= p.entry.circle then  -- his R began or ended: another ring
       p.entry.circle = now
       p.looks = m.Looks( aura, now )

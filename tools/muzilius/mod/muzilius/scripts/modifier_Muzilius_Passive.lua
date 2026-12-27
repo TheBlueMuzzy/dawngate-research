@@ -1,15 +1,20 @@
--- Muzilius has no passive ability (DECIDED: "none now"). This is his engine room: it refills his pillars and gives
--- everyone near a pillar its aura, five times a second. Numbers: ability_Muzilius_Q_Pillar.
+-- Muzilius's passive: Armor and Magic Resistance for every other shaper, friend or enemy, inside one of his rings.
+-- It is also his engine room: it refills his pillars and gives everyone near a pillar its aura, five times a second.
 require( "Abilities!ability_Muzilius_Q_Pillar.lua" )
 require( "Modifiers!modifier_Muzilius_Q_Pillar.lua" )
 modifier_Muzilius_Passive = nAbility.create()
 local M = modifier_Muzilius_Passive
+-- ===== values to play with =====
+M.resistFirst = 3     -- Armor and Magic Resistance per shaper at level 1
+M.resistLast = 6      -- and at level 20, in even steps
+-- a shaper still counts q.auraStays seconds after leaving the ring
+-- ===============================
 M.duration = { 0 }
 M.icon = "Heroes/Sculptor/shared/ui/textures/sculptor_p_active_full.dds"
 M.localizedGroup = nUtil.SPID( "muzilius" )
 M.localizedName = nUtil.ToGUID( "0x4d5a0008" )
 M.localizedDescription = nUtil.ToGUID( "0x4d5a0009" )
-M.localizedShortDescription = nUtil.ToGUID( "0x4d5a0009" )
+M.localizedShortDescription = nUtil.ToGUID( "0x4d5a0013" )
 M.deactivationType = nDeactivationType.OnAgentDestroyed
 M.activationType = nActivationType.Unique
 M.descriptors = nDescriptors.IsPassive
@@ -20,6 +25,18 @@ M.refillMod = nUtil.SPID( "modifier_Muzilius_Q_Refill" )
 M.aimMod = nUtil.SPID( "modifier_Muzilius_Q_Aim" )
 M.hasteEffect = nUtil.GetAsset( "status_hasted.ServerEventDef" )
 nAbility.RegisterAbility( "modifier_Muzilius_Passive" )
+
+M.Resist = function( who )
+  local m = modifier_Muzilius_Passive
+  local level = 1
+  if who ~= nil and who ~= kObjIDNone then level = nGameObject.GetPlayerLevel( who ) or 1 end
+  return m.resistFirst + ( m.resistLast - m.resistFirst ) * math.max( 0, math.min( 19, level - 1 ) ) / 19
+end
+M[ nAbilityFns.TranslateToken ] = function( p )
+  p.translatedToken = 0
+  if p.token == "resist" then p.translatedToken = modifier_Muzilius_Passive.Resist( p.myObjectID ) end
+  return p.translatedToken
+end
 
 local function heldNow( p )
   local id = nModifier.GetFirstModifierByGUID( p.myObjectID, modifier_Muzilius_Passive.heldMod )
@@ -98,6 +115,7 @@ local function auras( t )
   all.next = t + modifier_Muzilius_Passive.every * 0.9
   local pulse = t >= ( all.pulse or 0 )  -- healing and shred go once a second
   if pulse then all.pulse = math.max( ( all.pulse or t ) + 1, t + 0.5 ) end  -- keeps exact time
+  local touched = {}  -- per Muzilius: how many other shapers stand in his rings
   for player = 0, 9 do
     local id = nPlayer.GetPlayerControlledObjectID( player )
     if id ~= nil and id ~= kObjIDNone then
@@ -111,11 +129,17 @@ local function auras( t )
       local alive = nGameObject.IsAlive( id )
       if alive then
         local at, team = nGameObject.GetPosition( id ), nGameObject.GetTeam( id )
+        local counted = {}
         for _, pillar in ipairs( muzilius_pillars ) do
           local dx, dy = at.x - pillar.pos.x, at.y - pillar.pos.y
           local circle, much, aura = pillar.circle or q.auraRadius, pillar.strength or 1, pillar.aura
           if dx * dx + dy * dy <= circle * circle then
             local ally, rank = pillar.team == team, w.Rank( pillar.caster )
+            local his = tostring( pillar.caster )
+            if not counted[ his ] and his ~= tostring( id ) then
+              counted[ his ] = true
+              touched[ his ] = ( touched[ his ] or 0 ) + 1
+            end
             local function of( list ) return nAbility.GetRankedValue( list, rank ) * much end
             if aura == "heal" then
               if ally then
@@ -154,6 +178,14 @@ local function auras( t )
         nEffect.DestroyEffect( id, false, s.picture )
         s.picture = nil
       end
+    end
+  end
+  for _, s in pairs( all.shapers ) do  -- the passive
+    if nGameObject.IsAlive( s.id ) then
+      local much = keep( s, "resist", touched[ tostring( s.id ) ] or 0, t )
+      much = much > 0 and much * modifier_Muzilius_Passive.Resist( s.id ) or 0
+      setStat( s, "PhysicalDamageReduction", much )
+      setStat( s, "MagicalDamageReduction", much )
     end
   end
 end

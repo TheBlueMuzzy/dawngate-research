@@ -14,7 +14,7 @@ R.ring = 8.8                   -- the pillars land this far from the cursor; a s
 R.air = 0.75                   -- seconds from the warning rings to the slam
 R.circle = 10                  -- every pillar's ring for a while: whole metres, 5 to 14. The slam hits everyone inside one
 R.time = 6                     -- for this many seconds after the slam
-R.stronger = 1.3               -- the moved pillars' aura in that time, 1 = as always
+R.stronger = 1.3               -- every pillar's aura in that time, 1 = as always
 R.slamSize = 100               -- the landing's dust, in %: 40, 60, 80 or 100
 -- ===============================
 
