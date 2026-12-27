@@ -85,6 +85,7 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 | Enemy carry's damage (during R) | -11% (14) | -21% (28) | -32% (42) | -43% (43, the 60% limit) |
 
 ## Watch
+- [M] DECIDED 2026-12-26: strong stacks are fine, values stay: "it's allowed to be stronger than other shaper's single ability because it relies on so much setup" (his example: +60% attack speed inside 3 = exactly 3 x 20%). The price: "the enemy knows exactly where your adc needs to stand ... they can pile on or just run away", and it doesn't move with them like Zeri's R.
 - 5 Attack pillars under one ally carry (+71%, R +92%) = the likeliest thing to be too strong. First knob: atkUp.
 - Whole-stock burst is still above every tank; the defence is aiming. First knob: E.
 - Q's push can shove an enemy OUT of an overlap (seen in the sketch: a second slow pillar pushed the Carry out of the first). Knob: push.
@@ -98,4 +99,5 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Sakari (internal name SnowQueen) W = nearly Q: `ability_SnowQueen_W_Forcefield` + `modifier_SnowQueen_W_Handler / _Ammo`, stored charges 2/3/4/5/5, an impassable block for 4 s ("lifespan"). Scripts are Lua 5.1 bytecode in ServerData.package.
 - Way in: the match host's `test_lua=<seconds>:<file>.lua` option runs a Lua file inside a match; options go through `server_flags = --gms-options` in Start-Server.ini (the recorder uses it already).
 - Unproven: replacing her abilities that way, E finding the pillar under the cursor. First test = one block that lasts 30 s, This PC only. Main server only with Aisoga's OK.
-- ASKED, not answered: Sakari's body for testing? start the one-pillar test?
+- STARTED 2026-12-26 (Muzzy: "yes start it"), Sakari's body. Test 1 = tools/muzilius/one_pillar.lua: her W reads `ability_SnowQueen_W_Forcefield.lifespan` (4) when cast, the script sets it to 30. On through test_lua in v1.4/Start-Server.ini (This PC only, laptop only). NOT PLAYED YET.
+- Look for: does the block stand 30 s, does it stay visible (the ice effect may be made for 4 s), do 5 fit at once. Result line: "muzilius" in the match's dgsim.log.
