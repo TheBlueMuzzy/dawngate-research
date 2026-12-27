@@ -23,19 +23,14 @@ local ENEMY_SLOW = 0.20        -- enemies: -20% movement per pillar
 local SLOW_LIMIT = 0.60        -- all pillars together never slow more than this
 local AURA_STAYS = 1.5         -- seconds it lasts after leaving the circle
 -- the circle on the ground, borrowed from another shaper (all names: tools/muzilius/fx_names.js).
--- Desecrator's own circle is drawn by the game's interface, it is not a picture we can borrow; his mist is his passive.
--- To choose: every pillar shows these one after the other by itself, RING_SECONDS each. One name in the list = always that one.
-local RINGS = {
-  'dancer_targeting_ring',                   -- 1
-  'savage_w_teleportRing_persistent_blue',   -- 2
-  'golem_ult_targeting_range_indicator',     -- 3
-  'HuTank_Q_PetReturn_rangeRing',            -- 4
-  'destroyer_targeting_ring',                -- 5
-  'deepone_target_ring_effect',              -- 6
-}
--- not tried yet: dancer_targeting_ring_small / _large, destroyer_targeting_ring_large, druid_W_aura, bloodmage_W_circle_effect,
--- artist_butterfly_ring, foresight_aura_effect_blue
-local RING_SECONDS = 5
+-- Now: the picture that goes with Desecrator's W animation (it is not in his ability script). It is a short burst,
+-- so it is played again every RING_SECONDS. Several names here = shown one after the other.
+local RINGS = { 'desecrator_default_arm_thrust_chill_effect' }
+local RING_SECONDS = 2
+-- Muzzy's list to go through if this isn't it: dancer_targeting_ring (_small / _large), savage_w_teleportRing_persistent_blue,
+-- HuTank_Q_PetReturn_rangeRing, HuTank_Ult_targeting_ring, destroyer_targeting_ring (_large), deepone_target_ring_effect,
+-- druid_W_aura, bloodmage_W_circle_effect, artist_butterfly_ring, foresight_aura_effect_blue, SnowQueen_R_SlowZone,
+-- titan_slowzone_effect. Tried: only golem_ult_targeting_range_indicator showed, briefly, and it isn't what he wants
 local CIRCLE_SCALE = 1         -- size of the unseen object that carries the circle (may or may not resize it)
 local EDGE_CRYSTALS = 0        -- little crystals on the real edge, for measuring only (Muzzy: no dots)
 local EDGE_CRYSTAL_SCALE = 0.25
@@ -121,12 +116,14 @@ end
 local function showRing(p, t)
   if not p.carrier then return end
   p.born = p.born or t
-  local turn = math.floor((t - p.born) / RING_SECONDS) % #RINGS + 1
+  local step = math.floor((t - p.born) / RING_SECONDS)
+  local turn = step % #RINGS + 1
   local name = RINGS[turn]
-  if p.ringName == name then return end
+  if p.ringName == name and p.ringStep == step then return end
+  p.ringStep = step
   for _, e in ipairs(p.rings or {}) do pcall(nEffect.DestroyEffect, p.carrier, false, e) end
   p.ringName, p.rings = name, {}
-  for _, full in ipairs({ name, (name:gsub('_', '_default_', 1)) }) do
+  for _, full in ipairs(name:find('_default_') and { name } or { name, (name:gsub('_', '_default_', 1)) }) do
     local ok, e = pcall(function()
       return nEffect.CreateEffect(true, asset(full .. '.ServerEventDef'), p.carrier, kZeroVector, kZeroVector, p.carrier, p.team, 0, kObjIDNone, kZeroVector, 0)
     end)
@@ -256,7 +253,7 @@ end
 auraSafe()
 local ok, err = pcall(checkWalls)
 if not ok then note('check ERROR ' .. tostring(err)) end
-local report = 'muzilius: test 9 (speed aura, six rings) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
+local report = 'muzilius: test 10 (speed aura, Desecrator W burst) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
 for _, text in ipairs(M.notes) do report = report .. '\nmuzilius: ' .. text end
 M.notes = {}
 return report
