@@ -39,11 +39,11 @@ S[7]=function() p('on it: pillars %d (must be 1) lost %.0f, he walked on %.1f m'
 S[8]=function() boom(at(9,0)) return .3 end
 S[9]=function() p('second within 3 s: pillars %d (must be 0) lost %.0f = %.2f of the first (must be 1.00)',#muzilius_pillars,lost(),lost()/T.first)
   local f,n=nLocomotion.GetClosestPosition(T.m,at(0,0)) p('wall gone: %.2f m (must be 0), spots kept %d (must be 0)',dist(n,at(0,0)),#muzilius_spots) boom(at(0,0)) return .3 end
-S[10]=function() p('nothing there: lost %.0f (must be 0)',lost()) put(T.m,at(-9,-9)) cast(at(0,0)) return 1.7 end
-S[11]=function() put(T.m,at(0,-18)) return .3 end
-S[12]=function() T.p0=nGameObject.GetPosition(T.m) T.d=dist(T.p0,at(0,0)) boom(at(0,0)) return .5 end
-S[13]=function() p('from %.1f m, too far: pillars %d (must be 1), he moved %.1f m',T.d,#muzilius_pillars,dist(nGameObject.GetPosition(T.m),T.p0)) put(T.m,at(0,-14.5)) return .3 end
-S[14]=function() T.d=dist(nGameObject.GetPosition(T.m),at(0,0)) boom(at(0,0)) return .5 end
+S[10]=function() p('nothing there: lost %.0f (must be 0)',lost()) put(T.m,at(-9,-9)) cast(at(9,0)) return 1.7 end
+S[11]=function() put(T.m,at(-9,-9)) return .3 end
+S[12]=function() T.p0=nGameObject.GetPosition(T.m) T.d=dist(T.p0,at(9,0)) boom(at(9,0)) return .5 end
+S[13]=function() p('from %.1f m, too far: pillars %d (must be 1), he moved %.1f m',T.d,#muzilius_pillars,dist(nGameObject.GetPosition(T.m),T.p0)) put(T.m,at(-6,-9)) return .3 end
+S[14]=function() T.d=dist(nGameObject.GetPosition(T.m),at(9,0)) boom(at(9,0)) return .5 end
 S[15]=function() p('from %.1f m: pillars %d (must be 0)',T.d,#muzilius_pillars) p('ALLDONE') return 99 end
 if now>=T.at and S[T.step] then
   if T.step==0 and T.said then else T.said=T.step==0 end

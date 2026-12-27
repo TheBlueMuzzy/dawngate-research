@@ -334,3 +334,8 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - [M] after playing it: "shatter's range is too large. it should be slightly shorter range than Pillar i think. you want muz to be in the action when he uses it. this means you coudl add a little dmage to them maybe since it's mroe risky"
 - Range 29.4 -> 16 m [C] (Pillar 20.6), measured from him to the cursor. Too far = nothing happens, the pillar stays, he doesn't walk over. Damage 40/55/75/90/110 + 20% Power (was 35/50/65/80/95).
 - Level 18, 40 Power, 10 s: 1284 (four tanks 1202); 7 Shatters in 15 s + R: 1876 (tanks 1890). Knobs: E.range, E.damage.
+
+### Shatter: 18 m + stutter stun; greyed icons (2026-12-27 ~04:05)
+- [M] "18 feels better i think." -> E.range 18 DECIDED. [M] "it's fun poke. i tried maxing it and it was okay, but as a support.. not really. I think the explosion needs some sort of effect. like a very quick stun ... it'll be like a stutter stun on explosion to all enemies in it. not minions though"
+- Built: E.stun 0.4 s [C] (shortest stun in the game: 0.5), Kahgen's modifier_Raider_E_Stun with our own length, everyone but minions. Match engine: 0.39-0.40 s, minion none. No limit on repeats yet: 7 Shatters = up to 2.8 s in 15 s. Text in the tooltip needs a restart.
+- [M] ASKED: "Q should be greyed out if I dont' have any ammo for it. and E should be greyed out if i dont' have any pillars out." Q.CanUse already says no at 0 and the icon still isn't grey, so CanUse alone doesn't grey an icon. The game's own way for charges: Viridian's Q = nAbility.SetCooldownRemaining (modifier_DeepOne_Q_KnifeGenerator).

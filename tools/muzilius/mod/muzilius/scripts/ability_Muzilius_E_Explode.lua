@@ -5,9 +5,10 @@ ability_Muzilius_E_Explode = nAbility.create()
 local E = ability_Muzilius_E_Explode
 
 -- ===== values to play with =====
-E.range = { 16 }               -- how far away the pillar may be: shorter than Q.range (DECIDED: he should be in the action)
+E.range = { 18 }               -- how far away the pillar may be: shorter than Q.range (DECIDED: he should be in the action)
 E.damage = { 40, 55, 75, 90, 110 }  -- every blast does all of it, also on the same enemy (DECIDED: no half rule)
 E.damageCoefficient = 0.2      -- + this much of his Power
+E.stun = 0.4                   -- seconds: a stutter (the game's own shortest stun is 0.5). Everyone but minions. 0 = none
 E.reach = 3                    -- the cursor counts as ON a pillar this close to its middle (the crystal is 2.25 wide)
 E.rockBursts = 5               -- the stones that fly out
 E.rockBurstRadius = 3.2
@@ -32,6 +33,8 @@ E.localizedName = nUtil.ToGUID( "0x4d5a000a" )
 E.localizedDescription = nUtil.ToGUID( "0x4d5a000b" )
 E.localizedShortDescription = nUtil.ToGUID( "0x4d5a000c" )
 -- the big landing he liked and kept for this: Enforcer's leap (7.36 m) and Renzo's stones, both with their sound
+-- Kahgen's stun: it takes its length from outside and respects stun resistance
+E.stunMod = nUtil.SPID( "modifier_Raider_E_Stun" )
 E.blastEffect = nUtil.GetAsset( "enforcer_default_e_aoe_ground_impact_effect.ServerEventDef" )
 E.rockEffect = nUtil.GetAsset( "sculptor_earthShock_impact_effect.ServerEventDef" )
 nAbility.RegisterAbility( "ability_Muzilius_E_Explode" )
@@ -43,8 +46,15 @@ E[ nAbilityFns.TranslateToken ] = function( p )
     p.translatedToken = nAbility.GetRankedValue( e.damage, p.rank )
   elseif p.token == "addDamage" then
     p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * e.damageCoefficient
+  elseif p.token == "stun" then
+    p.translatedToken = e.stun
   end
   return p.translatedToken
+end
+
+E.IsMinion = function( who )
+  local kind = nGameObject.GetNPCType( who )
+  return kind == nNPCType.MeleeMinion or kind == nNPCType.RangedMinion or kind == nNPCType.SuperMinion or kind == nNPCType.Follower
 end
 
 E.PillarAt = function( caster, spot )
@@ -80,5 +90,10 @@ E[ nAbilityFns.Tick ] = function( p )
   for _, who in ipairs( nObjectManager.GetObjectsInRadius( at, q.auraRadius, nGetObjectsSortType.Distance, foes, p.myTeam,
       kObjIDNone, p.myObjectID, e.descriptors, 0 ) ) do
     nGameObject.TakeDamage( p.snapshot, who, nAbility.GetRankedValue( e.damage, p.rank ), e.damageCoefficient, e.descriptors, kZeroVector )
+    if e.stun > 0 and not e.IsMinion( who ) then
+      local params = nTable.CreateTable()
+      nTable.SetTableValue( params, "duration", e.stun )
+      nModifier.RequestModifier( who, p.myObjectID, e.stunMod, p.snapshot, p.rank, kZeroVector, params )
+    end
   end
 end
