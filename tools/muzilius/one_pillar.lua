@@ -29,19 +29,25 @@ local LOOKS = {
   speed = { name = 'dreamer_nightmare_AOE_effect', wide = 3.53, every = 1 },
   slow  = { name = 'SnowQueen_R_SlowZone', wide = 10.53, every = 1.75 },
   heal  = { name = 'loremaster_E_AOE_effect', wide = 3.5, every = 1 },
+  -- test 14, for heal instead: Viyana's red spikes (her W), the mist of the Drain spell, the game's own "being healed" (no sound)
+  spikes = { name = 'bloodmage_default_W_AOE_effect', wide = 6, every = 1.5 },
+  mist   = { name = 'drain_burn_effect', wide = 1.5, every = 2 },               -- wide is a guess: made for one shaper
+  healed = { name = 'heal_sustained_status_effect', wide = 1.5, every = 2 },    -- wide is a guess
 }
 local BOOMS = {   -- when a pillar goes; look only, no damage yet
   speed = { name = 'dreamer_nightmare_explosion_effect', wide = 2 },
   slow  = { name = 'SnowQueen_R_Explosion', wide = 10.53 },
-  heal  = { name = 'loremaster_E_AOE_blast_effect', wide = 3.5, sound = 'loremaster_E_AOE_blast_audio' },
+  heal  = { name = 'loremaster_E_AOE_blast_effect', wide = 3.5 },   -- its sound is separate: loremaster_E_AOE_blast_audio
+  missile = { name = 'golem_default_ult_projectile_impact_effect', wide = 3.5 },   -- Faris's R; wide is a guess, has a sound
+  cage    = { name = 'kom_default_ult_cage_explode_effect', wide = 8 },            -- the King of Masks' R, no sound
 }
 -- speed's 2 is a guess: the game shows that one on a single shaper, not on an area
 local BOOM_SECONDS = 2        -- how long the explosion's picture is kept
--- what each next pillar is, over and over (test 13). bigFrom, bigTo = seconds after landing it has R's size
+-- what each next pillar is, over and over (test 14: three heal looks, three explosions; the speed and slow looks are off, their sound is built in). bigFrom, bigTo = seconds after landing it has R's size
 local KINDS = {
-  { aura = 'speed', looks = { 'speed', 'slow' }, boom = 'speed', bigFrom = 12, bigTo = 18 },
-  { aura = 'heal',  looks = { 'heal' },          boom = 'heal',  bigFrom = 12, bigTo = 18 },
-  { aura = 'speed', looks = { 'speed', 'slow' }, boom = 'slow',  bigFrom = 24, bigTo = 99 },
+  { aura = 'heal', looks = { 'spikes' }, boom = 'missile', bigFrom = 12, bigTo = 18 },
+  { aura = 'heal', looks = { 'mist' },   boom = 'cage',    bigFrom = 12, bigTo = 18 },
+  { aura = 'heal', looks = { 'healed' }, boom = 'heal',    bigFrom = 12, bigTo = 18 },
 }
 local R_SIZE = 2              -- circles during R: this many times wider
 -- the blue range circle: desecrator_default_ult_zombie_AOE_effect (7 m, replay every 7.5 s; test 11)
@@ -278,7 +284,8 @@ nObjectManager.CreateObject = function(what, team, pos, turn, scale, ...)
   local ok, c = pcall(M.create, crystal, team, pos, turn, CRYSTAL_SHOWN / CRYSTAL_RADIUS)
   if ok then p.extras[1] = c end
   p.caster = nPlayer.GetPlayerControlledObjectID(0)
-  M.turn = (M.turn or 0) % #KINDS + 1
+  if M.turnTest ~= 14 then M.turnTest, M.turn = 14, 0 end
+  M.turn = M.turn % #KINDS + 1
   p.kind = KINDS[M.turn]
   for i = 1, EDGE_CRYSTALS do
     local a = i * 2 * math.pi / EDGE_CRYSTALS
@@ -305,7 +312,7 @@ end
 auraSafe()
 local ok, err = pcall(checkWalls)
 if not ok then note('check ERROR ' .. tostring(err)) end
-local report = 'muzilius: test 13 (looks that last, sized, explosion) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
+local report = 'muzilius: test 14 (heal looks, explosions) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
 for _, text in ipairs(M.notes) do report = report .. '\nmuzilius: ' .. text end
 M.notes = {}
 return report
