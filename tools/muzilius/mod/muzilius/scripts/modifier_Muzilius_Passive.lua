@@ -43,8 +43,7 @@ local function refill( p, t )
   end
   if heldNow( p ) >= most then p.refillAt = nil return end
   if p.refillAt == nil then
-    local cdr = nAttribute.GetDerivedAttributeValue( p.myObjectID, nDerivedAttributeType.CooldownReductionPercent ) / 100
-    local wait = nAbility.GetRankedValue( q.refill, rank ) * ( 1 - cdr )
+    local wait = q.Hasted( p.myObjectID, nAbility.GetRankedValue( q.refill, rank ) )
     p.refillAt = t + wait
     p.modParams = nTable.CreateTable()
     nTable.SetTableValue( p.modParams, "givenDuration", wait )

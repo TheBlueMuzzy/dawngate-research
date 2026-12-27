@@ -323,3 +323,9 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Rule REMOVED. E = 35/50/65/80/95 + 20% Power [C], no cooldown. Tooltip shorter. `node notes/new-shaper/shatter_no_half.js`
 - Level 18, 40 Power, 5 / 10 / 15 s: Muzilius 597 / 1194 / 1393, four tanks 633 / 1202 / 1553. 15 s + R: 1771 (R on paper: 350 + 70%) against 1890. Five Shatters at once: 515.
 - Match engine, 5 blasts on one enemy: 79 each, 396 after Armor (475 before). Needs Restart Muzilius.
+
+### His build + Haste fix (2026-12-27)
+- [M] "look at my build though. this could be a good build for Muzilius". From the match record (match 2, 02:31 start), order bought: Glory (7:04), Rampancy (12:11), Decay (19:08), Oppression (29:23), Faith (46:32), Subjugation (49:05). Bought and sold again: Duress, Stability, Potency, Passion. 3807 max Health at 49 min. 16,200 vim.
+- Fits (read in the item scripts, Decay + Subjugation also seen working on Shatter in the match engine): Decay burns on every pillar / Shatter hit and re-hits refresh it, Subjugation's Power Lock hits everyone in the ring, Glory reaches 9 m around HIM. His Power ratios are low (15% / 20%), so Health items beat Power items. Potency needs single-target abilities: nothing on him.
+- Paper, 10 s, full build: carry 1589 Health: pillars + Shatter 871, Decay 318, Glory 771 (needs him within 9 m all the time).
+- BUG fixed: Haste did NOT shorten the pillar recharge (cooldown percent read 0 in his scripts). Now Q.Hasted, the engine formula. Match engine: 6.20 s at 0, 5.48 at 25, 4.09 at 100 Haste (`hosttest/haste.lua`). About 35 Haste for a 3rd recharge before the first pillar times out, not 23 as said before.

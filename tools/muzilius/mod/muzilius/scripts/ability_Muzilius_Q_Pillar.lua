@@ -46,6 +46,10 @@ Q.cooldownType = nCooldownType.Manual
 Q.revealType = nAbilityRevealType.Always
 Q.descriptors = nBit.Or( nDescriptors.IsAoE, nDescriptors.IsPhysicalDamage )
 Q.hasteCoefficient = 0.6
+-- the game's own Haste rule for cooldowns. Asking the game for the finished percent gave 0 in his scripts (hosttest/haste.lua)
+Q.Hasted = function( who, seconds )
+  return seconds / ( 1 + ability_Muzilius_Q_Pillar.hasteCoefficient * nAttribute.GetAttributeValue( who, nAttributeType.Haste ) / 100 )
+end
 Q.shouldPursue = true
 -- he keeps walking while he casts (like placing a ward). Read once when a match loads: not live
 Q.requiresAgent = false
@@ -70,8 +74,7 @@ Q[ nAbilityFns.TranslateToken ] = function( p )
   elseif p.token == "addDamage" then
     p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * q.damageCoefficient
   elseif p.token == "refill" then
-    local cdr = nAttribute.GetDerivedAttributeValue( p.myObjectID, nDerivedAttributeType.CooldownReductionPercent ) / 100
-    p.translatedToken = nAbility.GetRankedValue( q.refill, p.rank ) * ( 1 - cdr )
+    p.translatedToken = q.Hasted( p.myObjectID, nAbility.GetRankedValue( q.refill, p.rank ) )
   elseif p.token == "lifespan" then
     p.translatedToken = nAbility.GetRankedValue( q.lifespan, p.rank )
   elseif p.token == "speed" then
@@ -124,8 +127,7 @@ muzilius_cast = muzilius_cast or {}
 Q[ nAbilityFns.CanUse ] = function( p )
   local last = muzilius_cast[ tostring( p.myObjectID ) ]
   if last ~= nil then
-    local cdr = nAttribute.GetDerivedAttributeValue( p.myObjectID, nDerivedAttributeType.CooldownReductionPercent ) / 100
-    if nGameSimulator.GetGameTime() - last < ability_Muzilius_Q_Pillar.cooldown[ 1 ] * ( 1 - cdr ) - 0.03 then return false end
+    if nGameSimulator.GetGameTime() - last < ability_Muzilius_Q_Pillar.Hasted( p.myObjectID, ability_Muzilius_Q_Pillar.cooldown[ 1 ] ) - 0.03 then return false end
   end
   p.heldID = nModifier.GetFirstModifierByGUID( p.myObjectID, ability_Muzilius_Q_Pillar.heldMod )
   return p.heldID ~= nil and p.heldID ~= kObjIDNone and nModifier.GetStackCount( p.heldID ) > 0
