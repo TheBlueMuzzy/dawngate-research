@@ -395,3 +395,8 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Measured in the match engine: slows out to 8.9 m, nothing at 9.1 m (W.ownRadius 9), standing and while she moves. No fault, nothing changed.
 - hosttest/own.lua read 0.00 at "8.5 m" because Beryl had moved 1.7 m, so the enemy was 10.2 m from her. Fixed: it places them one after the other (bodies push each other) and prints the real distance: 0.20 at 8.5 m.
 - tools/muzilius/launcher holds only a pointer: Muzzy doesn't want to send the mod system's creator another link ("keeping that one would be best"). Keep both folders' places.
+
+### Her look (2026-12-27)
+- Muzzy's concept picture ("This is what I was thinking of"): C:/Games/Beryl-Dev/art/beryl-concept.png (laptop only, not in this public repo). Big, muscular woman, red braid, goggles with green lenses, scars, brown sleeveless coat with green fleece, big bronze gauntlets with teal-green crystal fists and mossy crystals, wired crystals hanging from belt and straps, plated boots; her pillars = mossy grey rock with teal crystal.
+- Looked at the game's real models (skinc export <shaper> <out.glb>, drawn with three.js). Renzo: right bulk, bare arms and hands, wrong head, bare chest. Raina: woman, long red hair, bronze forearms and boots, but slim, with hammer and shield. Freia: belts, slim. Basko: his build fits, boots too. bodies-compared.png in the same folder.
+- Routes, neither tried: A = Renzo's body + Raina's head and hair, a coat over the chest (needs work in our launcher code: the skin tools only add a maker's own pieces). B = Raina, arms made bulkier (the skin tools have "swell"), hammer and shield hidden. Both get our own gauntlets and hanging crystals.
