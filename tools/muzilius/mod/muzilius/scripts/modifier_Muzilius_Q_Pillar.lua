@@ -141,7 +141,22 @@ P[ nAbilityFns.Tick ] = function( p )
   p.ends = nGameSimulator.GetGameTime() + nAbility.GetRankedValue( q.lifespan, p.rank )
   while nGameSimulator.GetGameTime() < p.ends and not p.entry.over do
     local t = nGameSimulator.GetGameTime()
-    for i, look in ipairs( p.looks ) do
+    local left = p.ends - t
+    if left <= q.warnTime then
+      -- about to go: only the ring is left, blinking
+      if not p.warned then
+        p.warned = true
+        for i = 2, #p.looks do local s = p.shown[ i ] if s ~= nil then wipe( s.now ) wipe( s.old ) s.now, s.old = nil, nil end end
+      end
+      local pace = left <= q.warnFast and q.warnBlink / 2 or q.warnBlink
+      local on, s = math.floor( left / pace ) % 2 == 1, p.shown[ 1 ]
+      if s ~= nil and not on and s.now ~= nil then
+        wipe( s.now ) wipe( s.old )
+        s.now, s.old = nil, nil
+      elseif s ~= nil and on and s.now == nil then
+        s.now = ground( p.looks[ 1 ].effect, p )
+      end
+    else for i, look in ipairs( p.looks ) do
       local s = p.shown[ i ] or { next = t }
       p.shown[ i ] = s
       if s.old ~= nil and t >= s.drop then wipe( s.old ) s.old = nil end
@@ -150,11 +165,11 @@ P[ nAbilityFns.Tick ] = function( p )
         s.old, s.drop = s.now, t + look.under
         s.now, s.next = ground( look.effect, p, look.scale ), t + look.every
       end
-    end
-    nThread.WaitForXSeconds( 0.25, kObjIDNone )
+    end end
+    nThread.WaitForXSeconds( 0.1, kObjIDNone )
   end
 
-  p.boom = ground( sized( "muzilius_break" ), p )
+  -- time ran out or over the limit: it only crumbles. The blast belongs to E
   modifier_Muzilius_Q_Pillar.Clear( p )
   nThread.WaitForXSeconds( m.breakSeconds, kObjIDNone )
   wipe( p.boom )
