@@ -264,3 +264,9 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - WHY his ground vanished at 01:14: he reopened only the GAME. That puts the new pictures in his game, but the running launcher keeps the old match scripts. Both must restart.
 - The build is C:/Games/Muzilius-Dev/build/start-client.exe; do not install the mod by hand under an old launcher ("ring" is unknown to it: the red mod error).
 - NEXT: he checks name + ring after the restart; is 10 m right as a TRUE 10 m ring? Then W.
+
+### Q look 4 (2026-12-27 ~01:32), his answers after seeing the true ring in the game. LIVE in his match, not confirmed yet
+- [M] size: "no. 7 is better. live edit it" = DECIDED 7 m (circle, aura reach, landing hit). The 10 m was picked while a stale match drew it wrong.
+- [M] ring: "ring is good - blue = speed. good" = DECIDED full strength (100). Name: "All good".
+- [M] "missing the 'heal' particle effect from the pillar now. we said we'd turn that heal effect blue to indicate speed" = DECIDED: the heal effect stays on the rock in the aura's colour (Q.glow = true). "The rock is good enough" was only about the GROUND effect.
+- So a standing pillar = crystal + ring + heal effect, both in the aura's colour. NEXT: his OK on this, then W = the switch.

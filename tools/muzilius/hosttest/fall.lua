@@ -26,7 +26,7 @@ S[0]=function()
   local r=nModifier.RequestModifier(T.m,T.m,nUtil.SPID('modifier_Muzilius_Passive'),kObjIDNone,1,kZeroVector,nil) p('passive -> %s',tostring(r)) return 1 end
 local function fx() local l={} for _,n in pairs(T.fx) do l[#l+1]=n end table.sort(l) return table.concat(l,' ') end
 S[1]=function()
-  local names={} for _,n in ipairs{'warning_10m','ring_speed_10m_100','glow_speed','glow_attack','break_10m'} do local a=nUtil.GetAsset('muzilius_'..n..'.ServerEventDef') names[tostring(a)]=n p('effect %s = %s',n,tostring(a)) end
+  local names={} for _,n in ipairs{'warning_7m','ring_speed_7m_100','glow_speed','glow_attack','break_7m'} do local a=nUtil.GetAsset('muzilius_'..n..'.ServerEventDef') names[tostring(a)]=n p('effect %s = %s',n,tostring(a)) end
   ability_Muzilius_Q_Pillar.lifespan=8 -- short, so the test ends within a minute
   T.fx={} local c,d=nEffect.CreateEffect,nEffect.DestroyEffect
   nEffect.CreateEffect=function(stays,a,...) local e=c(stays,a,...) if stays and e then T.fx[tostring(e)]=names[tostring(a)] or 'other' end return e end
@@ -38,9 +38,9 @@ S[2]=function() T.n=T.n+1
   local z='-' if T.fall and nGameObject.Exists(T.fall) then z=string.format('%.1f',nGameObject.GetPosition(T.fall).z-T.c.z) end
   p('%.2f s: E at %.2f m, crystal up %s moves %d | pillars %d wall gap %.2f E lost %.0f E speed %.0f | %s',now-T.c0,dist(nGameObject.GetPosition(T.e),T.c),z,T.moves,#muzilius_pillars,gap(at(0,0)),T.hp-nGameObject.GetHitPoints(T.e),speed(T.e),fx())
   if now-T.c0<1.6 then T.step=1 end return 0.01 end
-S[3]=function() put(T.e,at(10.6,0)) return 2.2 end
-S[4]=function() p('E at 10.6 m: speed %.0f (must be normal)',speed(T.e)) put(T.e,at(9.6,0)) return .6 end
-S[5]=function() p('E at 9.6 m: speed %.0f (must be slowed)',speed(T.e)) put(T.e,at(1,14)) cast(at(0,14)) return .35 end
+S[3]=function() put(T.e,at(7.6,0)) return 2.2 end
+S[4]=function() p('E at 7.6 m: speed %.0f (must be normal)',speed(T.e)) put(T.e,at(6.6,0)) return .6 end
+S[5]=function() p('E at 6.6 m: speed %.0f (must be slowed)',speed(T.e)) put(T.e,at(1,14)) cast(at(0,14)) return .35 end
 S[6]=function() p('2nd in the air: %s',fx()) nGameObject.TakeDamage(kObjIDNone,T.m,99999,0,nDescriptors.IsTrueDamage,kZeroVector) return 1.5 end
 S[7]=function() p('he died while it fell: pillars %d, E was 1 m from its middle, now %.2f m, speed %.0f | %s',#muzilius_pillars,dist(nGameObject.GetPosition(T.e),at(0,14)),speed(T.e),fx()) return 11 end
 S[8]=function() p('all over: pillars %d, pictures left: [%s]',#muzilius_pillars,fx()) p('ALLDONE') return 99 end

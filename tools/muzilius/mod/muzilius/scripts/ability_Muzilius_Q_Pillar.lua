@@ -5,7 +5,7 @@ local Q = ability_Muzilius_Q_Pillar
 
 -- ===== values to play with =====
 Q.range = { 20.6 }            -- how far away he can drop one
-Q.radius = { 10 }             -- landing: enemies this close are hit. Keep it the same as auraRadius: one circle says it all
+Q.radius = { 7 }           -- landing: enemies this close are hit. Keep it the same as auraRadius: one circle says it all
 Q.damage = { 30, 45, 60, 75, 90 }
 Q.damageCoefficient = 0.15    -- + this much of his Power
 Q.refill = { 10, 9, 8, 7, 6 } -- seconds per pillar, one at a time, Haste shortens it
@@ -19,9 +19,9 @@ Q.lifespan = 30
 Q.crystalRadius = 2.25        -- how wide it looks (DECIDED)
 Q.wallRadius = 2.7            -- the wall: 2.55 and less is no wall for the game (DECIDED)
 Q.pushRadius = 2.7            -- who gets moved out of the wall when it lands: only those standing in it
-Q.auraRadius = 10             -- the circle (5 and 7 were too small for Muzzy): 5 to 14, whole metres (the drawn sizes, mod.json effects)
+Q.auraRadius = 7              -- the circle (DECIDED: 7, seen as a true ring in the game): 5 to 14, whole metres (the drawn sizes, mod.json effects)
 Q.ringStrength = 100          -- how strong the ring draws, in %: 50, 75 or 100 (mod.json effects)
-Q.glow = false                -- the healing glow on the crystal (DECIDED: only the ring, "the rock is good enough")
+Q.glow = true                 -- the healing effect on the crystal, in the aura's colour (DECIDED: on, blue = speed)
 Q.firstAura = "speed"         -- "speed" blue, "heal" green, "attack" purple. Until W exists every pillar has it (DECIDED: speed)
 Q.allySpeed = 0.15            -- per pillar. The Speed aura of rank 5, on every pillar until W exists
 Q.enemySlow = 0.20
