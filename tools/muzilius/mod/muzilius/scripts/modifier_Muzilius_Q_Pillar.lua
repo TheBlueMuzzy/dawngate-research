@@ -23,7 +23,7 @@ local function sized( name, circle ) return own( name .. "_" .. circle .. "m" ) 
 muzilius_big = muzilius_big or {}
 P.Circle = function( caster )
   local big = muzilius_big[ tostring( caster ) ]
-  if big ~= nil and nGameSimulator.GetGameTime() < big.till then return big.circle, big.stronger, big.blast end
+  if big ~= nil and nGameSimulator.GetGameTime() < big.till then return big.circle, big.stronger, big.blast or ability_Muzilius_R_Slam.blast end
   return ability_Muzilius_Q_Pillar.auraRadius, 1, ability_Muzilius_Q_Pillar.blastRadius
 end
 -- what a standing pillar shows, by its aura: the ring of Desecrator's ultimate, a small blue one for the blast and,
