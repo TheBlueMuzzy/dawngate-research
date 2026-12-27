@@ -34,7 +34,7 @@ const fight = (k, L, R, P, T) => { let d = 0
   if (k.passive) { const [b, r, c] = k.passive(L); d += (Math.floor((T - .01) / c) + 1) * (b + r * P) }
   return d }
 // him: drop, blow it up as soon as it lands, next one; the same spot is free again
-const MUZ = { q: [30,45,60,75,90], qr: .15, e: [40,60,80,100,120], er: .25, refill: [10,9,8,7,6], held: [2,2,3,4,5], wait: 1.5, land: .56, again: 3, share: .5 }
+const MUZ = { q: [30,45,60,75,90], qr: .15, e: [35,50,65,80,95], er: .2, refill: [10,9,8,7,6], held: [2,2,3,4,5], wait: 1.5, land: .56, again: 3, share: 1 }
 const muz = (R, P, T, o = {}) => { const m = { ...MUZ, ...o }; let have = at(m.held, R.hi), next = null, last = -9, d = 0, free = 0, n = 0; const boom = []
   for (let t = 0; t < T; t = +(t + .02).toFixed(2)) {
     if (have < at(m.held, R.hi) && next === null) next = t + at(m.refill, R.hi)
@@ -49,6 +49,5 @@ if (require.main === module) for (const [name, L, R, P] of cases) {
     for (const a of all) console.log('  ' + g.padEnd(8), a[0].padEnd(12), ...a.slice(1).map(x => x.toFixed(0).padStart(6)))
     console.log('  ' + g.padEnd(8), 'AVERAGE'.padEnd(12), ...[1, 2, 3, 4].map(i => (all.reduce((s, a) => s + a[i], 0) / all.length).toFixed(0).padStart(6))) }
   const row = o => [5, 10].map(T => muz(R, P, T, o).d).concat(muz(R, P, 60, o).d / 60)
-  console.log('  Muzilius as now         ', ...row({}).map(x => x.toFixed(0).padStart(6)), basics(AA.Tank, L, P).toFixed(0).padStart(6))
-  console.log('  Muzilius no half rule   ', ...row({ share: 1 }).map(x => x.toFixed(0).padStart(6)))
+  console.log('  Muzilius                ', ...row({}).map(x => x.toFixed(0).padStart(6)), basics(AA.Tank, L, P).toFixed(0).padStart(6))
 }

@@ -317,3 +317,9 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Level 18, 40 Power, abilities only, 5 s / 10 s / per second over 60 s: tanks 641 / 1114 / 88, Muzilius 548 / 1031 / 47.
 - PROPOSED, not his decision yet: E 50/75/100/125/150 + 35% Power (now 40/60/80/100/120 + 25%), Q and the half rule unchanged. Gives 616 / 1150 / 54. Long fights stay lower on purpose: he brings auras.
 - CORRECTION: five blasts on one enemy do NOT need a pentagon. A blown-up pillar frees its spot, so he can drop and blow up on the same spot again and again.
+
+### Shatter without the half rule (2026-12-27), replaces the E proposal above
+- [M] "7 is a skille dplayer's goal for their R + exploding them all. so you likely don't need the half rule if you just scale the damage properly". 5 held + 2 recharged before the first times out (Q rank 5, no Haste).
+- Rule REMOVED. E = 35/50/65/80/95 + 20% Power [C], no cooldown. Tooltip shorter. `node notes/new-shaper/shatter_no_half.js`
+- Level 18, 40 Power, 5 / 10 / 15 s: Muzilius 597 / 1194 / 1393, four tanks 633 / 1202 / 1553. 15 s + R: 1771 (R on paper: 350 + 70%) against 1890. Five Shatters at once: 515.
+- Match engine, 5 blasts on one enemy: 79 each, 396 after Armor (475 before). Needs Restart Muzilius.

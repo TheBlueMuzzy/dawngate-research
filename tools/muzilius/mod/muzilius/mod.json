@@ -166,7 +166,7 @@
       "0x4d5a0008": "No passive",
       "0x4d5a0009": "Muzilius has no passive.",
       "0x4d5a000a": "Shatter",
-      "0x4d5a000b": "Blows up the pillar under the cursor, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical damage to every enemy inside its ring. The pillar and its aura are gone.<br><br>No cooldown. The first blast on an enemy does full damage. Any more within 3 seconds of the last one do ~again~% of it each.<br><br>A pillar whose ring blinks is about to crumble on its own.",
+      "0x4d5a000b": "Blows up the pillar under the cursor, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical damage to every enemy inside its ring. The pillar and its aura are gone.<br><br>No cooldown.<br><br>A pillar whose ring blinks is about to crumble on its own.",
       "0x4d5a000c": "Blow up the pillar under the cursor."
     }
   }
