@@ -22,9 +22,10 @@ Q.castTime = 0.25
 Q.fallTime = 0.25             -- the warning: the ring shows and the pillar falls this long, then it hits
 Q.fallHeight = 14             -- it starts this high up; higher is above the screen and only makes it faster
 Q.lifespan = { 5, 8, 10, 12, 15 } -- seconds a pillar stands (DECIDED)
-Q.warnTime = 3                -- its last seconds: the glow goes out and the ring blinks (0 = no warning)
-Q.warnBlink = 0.5             -- seconds on, then off
-Q.warnFast = 1                -- the very last seconds blink at double speed
+Q.warnTime = 3                -- its last seconds: the flame shrinks away and the ring blinks (0 = no warning)
+Q.warnBlinks = 3              -- blinks per second, one steady pace (DECIDED). Over 3 is risky for people with photosensitive epilepsy
+Q.flameStep = 0.4             -- the flame gets one size smaller this often
+Q.flameEnd = 0.15             -- its size at the very end, 1 = as always
 Q.crystalRadius = 2.25        -- how wide it looks (DECIDED)
 Q.wallRadius = 2.7            -- the wall: 2.55 and less is no wall for the game (DECIDED)
 Q.pushRadius = 2.7            -- who gets moved out of the wall when it lands: only those standing in it

@@ -143,13 +143,15 @@ P[ nAbilityFns.Tick ] = function( p )
     local t = nGameSimulator.GetGameTime()
     local left = p.ends - t
     if left <= q.warnTime then
-      -- about to go: only the ring is left, blinking
-      if not p.warned then
-        p.warned = true
-        for i = 2, #p.looks do local s = p.shown[ i ] if s ~= nil then wipe( s.now ) wipe( s.old ) s.now, s.old = nil, nil end end
+      -- about to go: the ring blinks, the flame shrinks away
+      local on, s = math.floor( left * q.warnBlinks * 2 ) % 2 == 1, p.shown[ 1 ]
+      local flame, look = p.shown[ 2 ], p.looks[ 2 ]
+      if flame ~= nil and t >= ( p.flameAt or 0 ) then
+        p.flameAt = t + q.flameStep
+        wipe( flame.old )
+        flame.old = flame.now
+        flame.now = ground( look.effect, p, look.scale * ( q.flameEnd + ( 1 - q.flameEnd ) * left / q.warnTime ) )
       end
-      local pace = left <= q.warnFast and q.warnBlink / 2 or q.warnBlink
-      local on, s = math.floor( left / pace ) % 2 == 1, p.shown[ 1 ]
       if s ~= nil and not on and s.now ~= nil then
         wipe( s.now ) wipe( s.old )
         s.now, s.old = nil, nil
@@ -166,7 +168,7 @@ P[ nAbilityFns.Tick ] = function( p )
         s.now, s.next = ground( look.effect, p, look.scale ), t + look.every
       end
     end end
-    nThread.WaitForXSeconds( 0.1, kObjIDNone )
+    nThread.WaitForXSeconds( left <= q.warnTime and 0.03 or 0.1, kObjIDNone )
   end
 
   -- time ran out or over the limit: it only crumbles. The blast belongs to E

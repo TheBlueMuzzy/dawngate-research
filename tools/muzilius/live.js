@@ -11,7 +11,7 @@ const version = require('crypto').createHash('sha1').update(texts.join('\0')).di
 const out = `-- MADE BY tools/muzilius/live.js, don't edit: Muzilius's scripts for a running match
 if muzilius_live == "${version}" then return "" end
 for _, name in ipairs{ ${names.map(n => `"${n}"`).join(', ')} } do
-  if type( _G[ name ] ) ~= "table" then return "" end  -- no Muzilius in this match (yet)
+  if type( _G[ name ] ) ~= "table" and name == "modifier_Muzilius_Passive" then return "" end  -- no Muzilius in this match (yet)
 end
 local realRequire, realCreate, realRegister = require, nAbility.create, nAbility.RegisterAbility
 local current
@@ -19,7 +19,7 @@ require = function() end
 nAbility.create = function() return _G[ current ] end  -- the same table again, with new contents
 nAbility.RegisterAbility = function() end
 local fine, err = pcall( function()
-${names.map((n, i) => `current = "${n}"\n;( function()\n${texts[i]}\nend )()`).join('\n')}
+${names.map((n, i) => `current = "${n}"\nif type( _G[ current ] ) == "table" then ( function()\n${texts[i]}\nend )() end  -- a script added since the match began waits for the restart`).join('\n')}
 end )
 require, nAbility.create, nAbility.RegisterAbility = realRequire, realCreate, realRegister
 muzilius_live = "${version}"
