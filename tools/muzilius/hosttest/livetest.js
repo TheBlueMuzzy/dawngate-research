@@ -4,7 +4,7 @@ fs.mkdirSync(run,{recursive:true});
 const push=(name,edits)=>{const d=path.join(run,name);fs.mkdirSync(d,{recursive:true});
  for(const f of fs.readdirSync(src))fs.writeFileSync(path.join(d,f),fs.readFileSync(path.join(src,f),'utf8'));
  for(const[f,a,b]of edits){const p=path.join(d,f+'.lua'),s=fs.readFileSync(p,'utf8');if(s.split(a).length!==2)throw Error(name+': '+a);fs.writeFileSync(p,s.replace(a,()=>b))}
- cp.execFileSync(process.execPath,[path.join(__dirname,'../live.js'),d,path.join(run,name+'.lua')]);return '(function()\n'+fs.readFileSync(path.join(run,name+'.lua'),'utf8')+'\nend)'};
+ cp.execFileSync(process.execPath,[path.join(__dirname,'../live.js'),d,path.join(run,name+'.lua')]);return '(function()\n'+fs.readFileSync(path.join(run,name+'.lua'),'utf8').split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('--')).join('\n')+'\nend)'};
 const Q='ability_Muzilius_Q_Pillar';
 const good=push('push_good',[[Q,'Q.auraRadius = 7 ','Q.auraRadius = 8 '],[Q,'Q.ringStrength = 100 ','Q.ringStrength = 50 '],[Q,'Q.firstAura = "speed"','Q.firstAura = "attack"'],[Q,'Q.fallTime = 0.25','Q.fallTime = 1.5'],['modifier_Muzilius_Passive','M.Step = function( p, t )','M.Step = function( p, t )\n  muzilius_steps = ( muzilius_steps or 0 ) + 1']]);
 const bad=push('push_bad',[[Q,'Q.auraRadius = 7 ','Q.auraRadius = nothing.here ']]);
@@ -29,3 +29,4 @@ S[5]=function() p('after, 2.5 s: pillars %d | %s | running engine room uses the 
   p('BAD PUSH: %s',bad()) p('require back %s',tostring(T.req==require)) cast(at(0,-14)) return 2.5 end
 S[6]=function() p('after the bad push: pillars %d | %s',#muzilius_pillars,fx()) p('ALLDONE') return 99 end
 `+f.slice(j));
+if(fs.statSync(path.join(run,'livetest.lua')).size>65000)throw Error('livetest.lua is too long: the test host reads 64 KB');

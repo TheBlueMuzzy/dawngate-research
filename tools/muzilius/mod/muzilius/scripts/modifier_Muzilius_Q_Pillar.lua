@@ -11,11 +11,13 @@ P.crystalOwnRadius = 0.85  -- the crystal model at size 1
 P.aimMod = nUtil.SPID( "modifier_Muzilius_Q_Aim" )
 P.landEffect = nUtil.GetAsset( "SnowQueen_passive_crystal_respawn_effect.ServerEventDef" )
 P.hitEffect = nUtil.GetAsset( "sculptor_earthShock_impact_effect.ServerEventDef" )  -- the stone of Renzo's E
-P.slamEffect = nUtil.GetAsset( "enforcer_default_e_aoe_ground_impact_effect.ServerEventDef" )  -- Enforcer's leap landing, made for 7.36 m
+-- the full-size, loud landing (Enforcer's leap, made for 7.36 m) is KEPT FOR HIS E, the explosion:
+-- enforcer_default_e_aoe_ground_impact_effect.ServerEventDef
 P.breakSeconds = 2
 P.dropNoun = nUtil.GetAsset( "Ability_Fireball.Noun" )  -- the unseen thing the crystal rides down on
 -- the effects named muzilius_ are our own copies (mod.json, effects): silent, coloured, and drawn with a radius of 5 to 14 m
 local function own( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
+local function percent( name, size ) return own( name .. "_" .. size ) end
 local function sized( name ) return own( name .. "_" .. ability_Muzilius_Q_Pillar.auraRadius .. "m" ) end
 -- what a standing pillar shows, by its aura: the ring of Desecrator's ultimate and, if Q.glow, the healing glow on the crystal.
 -- every = seconds between replays (they are short); under = seconds the last one stays below the new one
@@ -102,10 +104,10 @@ local function land( p )
     end
   end
   local foes = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs )
-  for _, who in ipairs( nObjectManager.GetObjectsInRadius( p.pillarPosition, nAbility.GetRankedValue( q.radius, p.rank ),
+  for i, who in ipairs( nObjectManager.GetObjectsInRadius( p.pillarPosition, nAbility.GetRankedValue( q.radius, p.rank ),
       nGetObjectsSortType.Distance, foes, p.myTeam, kObjIDNone, p.myObjectID, q.descriptors, 0 ) ) do
     if q.hitFlash then
-      nEffect.CreateEffect( false, m.hitEffect, who, kZeroVector, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+      nEffect.CreateEffect( false, i == 1 and m.hitEffect or own( "muzilius_rocks_100" ), who, kZeroVector, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
     end
     nGameObject.TakeDamage( p.snapshot, who, nAbility.GetRankedValue( q.damage, p.rank ), q.damageCoefficient, q.descriptors, kZeroVector )
   end
@@ -122,10 +124,11 @@ P[ nAbilityFns.Tick ] = function( p )
   p.wallID = nObjectManager.CreateObject( m.wall, p.myTeam, p.pillarPosition, p.turn, q.wallRadius / m.wallOwnRadius )
   p.crystalID = nObjectManager.CreateObject( m.crystal, p.myTeam, p.pillarPosition, p.turn, q.crystalRadius / m.crystalOwnRadius )
   nEffect.CreateEffect( false, m.landEffect, kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
-  nEffect.CreateEffect( false, m.slamEffect, kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+  nEffect.CreateEffect( false, own( "muzilius_thud_" .. q.landSound ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+  nEffect.CreateEffect( false, percent( "muzilius_slam", q.slamSize ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   for i = 1, q.rockBursts do
     local turn, at = 2 * math.pi * i / q.rockBursts, p.pillarPosition
-    nEffect.CreateEffect( false, m.hitEffect, kObjIDNone, nVector.create( at.x + q.rockBurstRadius * math.cos( turn ), at.y + q.rockBurstRadius * math.sin( turn ), at.z ),
+    nEffect.CreateEffect( false, percent( "muzilius_rocks", q.rockSize ), kObjIDNone, nVector.create( at.x + q.rockBurstRadius * math.cos( turn ), at.y + q.rockBurstRadius * math.sin( turn ), at.z ),
       kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   end
   p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = q.firstAura }

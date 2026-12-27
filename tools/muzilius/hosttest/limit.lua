@@ -36,14 +36,14 @@ S[1]=function() for _,n in ipairs{'muzilius_circle','muzilius_speed','muzilius_s
 S[2]=function() cast(at(8,8)) return 1 end
 S[3]=function() cast(at(-8,8)) return 1 end
 S[4]=function() cast(at(-12,-4)) return 1 end
-S[5]=function() state('4 down') return 6 end
+S[5]=function() state('4 down') return 1 end
 S[6]=function() cast(at(12,-4)) return 1 end
-S[7]=function() state('5 down') p('first spot gap %.2f',gap2(at(0,12))) return 6 end
+S[7]=function() state('5 down') p('first spot gap %.2f',gap2(at(0,12))) return 3 end
 S[8]=function() cast(at(0,-12)) return 1.5 end
 S[9]=function() state('6th: (0,12) must be gone') p('first spot gap %.2f, last spot gap %.2f',gap2(at(0,12)),gap2(at(0,-12)))
   nGameObject.TakeDamage(kObjIDNone,T.m,99999,0,nDescriptors.IsTrueDamage,kZeroVector) return .5 end
-S[10]=function() state('just died: pillars must stay') return 13 end
-S[11]=function() state('30 s after the 2nd') return 19 end
+S[10]=function() state('just died: pillars must stay') return 15 end
+S[11]=function() state('15 s after the last') return 3 end
 S[12]=function() local n=0 for _ in pairs(T.fx) do n=n+1 end state('all over') p('pictures left %d, last spot gap %.2f',n,gap2(at(0,-12))) p('ALLDONE') return 99 end
 if now>=T.at and S[T.step] then
   if T.step==0 and T.said then else T.said=T.step==0 end

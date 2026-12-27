@@ -7,18 +7,21 @@ local Q = ability_Muzilius_Q_Pillar
 Q.range = { 20.6 }            -- how far away he can drop one
 Q.radius = { 7 }              -- landing: enemies this close are hit. Keep it the same as auraRadius: one circle says it all
 Q.damage = { 30, 45, 60, 75, 90 }
-Q.hitFlash = true             -- the stone burst and hit sound on every enemy the landing hits
+Q.hitFlash = true             -- the stone burst on every enemy the landing hits (the hit sound once per landing)
+Q.slamSize = 60               -- the landing's dust, in % of Enforcer's: 40, 60, 80 or 100 (mod.json effects)
+Q.rockSize = 60               -- the stone bursts, in %: 40, 60, 80 or 100
+Q.landSound = 1               -- 1 stone crack (Renzo's E), 2 Sakari's block growing, 3 a soft heavy thump (King of Masks' pod)
 Q.rockBursts = 5              -- the same stone bursts around the pillar on every landing, hit or not: how many
 Q.rockBurstRadius = 3.2       -- and how far from its middle
 Q.damageCoefficient = 0.15    -- + this much of his Power
 Q.refill = { 10, 9, 8, 7, 6 } -- seconds per pillar, one at a time, Haste shortens it
-Q.held = { 2, 2, 3, 3, 4 }    -- ready to drop
-Q.standing = { 2, 3, 3, 4, 5 } -- most at once: over it, the oldest goes
-Q.cooldown = { 0.5 }          -- between two drops
+Q.held = { 2, 2, 3, 4, 5 }    -- ready to drop: the bar under his health
+Q.standing = { 2, 2, 3, 4, 5 } -- the same as held (DECIDED). Most at once: over it, the oldest goes
+Q.cooldown = { 0.5 }          -- between two casts (DECIDED), from one press to the next
 Q.castTime = 0.25
 Q.fallTime = 0.25             -- the warning: the ring shows and the pillar falls this long, then it hits
 Q.fallHeight = 14             -- it starts this high up; higher is above the screen and only makes it faster
-Q.lifespan = { 10, 15, 20, 25, 30 } -- seconds a pillar stands (DECIDED: 10 early, 30 late)
+Q.lifespan = { 5, 8, 10, 12, 15 } -- seconds a pillar stands (DECIDED)
 Q.crystalRadius = 2.25        -- how wide it looks (DECIDED)
 Q.wallRadius = 2.7            -- the wall: 2.55 and less is no wall for the game (DECIDED)
 Q.pushRadius = 2.7            -- who gets moved out of the wall when it lands: only those standing in it
@@ -119,10 +122,11 @@ end
 Q[ nAbilityFns.Tick ] = function( p )
   local q = ability_Muzilius_Q_Pillar
   nGameObject.SetAnimationState( p.myObjectID, q.animationState )
-  nThread.WaitForXSeconds( q.castTime, p.snapshot )
+  -- paid first: he walks while he casts, so the game would let the next cast start during this one
   if not nAbility.PayCooldownAndMana( false, true ) then return false end
   p.heldID = nModifier.GetFirstModifierByGUID( p.myObjectID, q.heldMod )
   if p.heldID ~= nil and p.heldID ~= kObjIDNone then nModifier.DecrementStackCount( p.heldID ) end
+  nThread.WaitForXSeconds( q.castTime, p.snapshot )
   p.modParams = nTable.CreateTable()
   nTable.SetTableValue( p.modParams, "pillarPosition", q.FreeSpot( p.myObjectID, p.targetPosition, nGameObject.GetFacing( p.myObjectID ) ) )
   nModifier.RequestModifier( p.myObjectID, p.myObjectID, q.pillarMod, p.snapshot, p.rank, kZeroVector, p.modParams )

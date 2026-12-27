@@ -26,6 +26,17 @@
       "specialAbility1": "ability_Muzilius_Q_Pillar"
     },
     "effects": {
+      "muzilius_slam_40": {"from": "enforcer_default_e_aoe_ground_impact_effect", "scale": 0.4},
+      "muzilius_rocks_40": {"from": "sculptor_earthShock_impact_effect", "scale": 0.4},
+      "muzilius_slam_60": {"from": "enforcer_default_e_aoe_ground_impact_effect", "scale": 0.6},
+      "muzilius_rocks_60": {"from": "sculptor_earthShock_impact_effect", "scale": 0.6},
+      "muzilius_slam_80": {"from": "enforcer_default_e_aoe_ground_impact_effect", "scale": 0.8},
+      "muzilius_rocks_80": {"from": "sculptor_earthShock_impact_effect", "scale": 0.8},
+      "muzilius_slam_100": {"from": "enforcer_default_e_aoe_ground_impact_effect", "scale": 1},
+      "muzilius_rocks_100": {"from": "sculptor_earthShock_impact_effect", "scale": 1},
+      "muzilius_thud_1": {"from": "sculptor_earthShock_impact_effect", "scale": 0.6, "sound": "Play_Sculptor_E_hit"},
+      "muzilius_thud_2": {"from": "sculptor_earthShock_impact_effect", "scale": 0.6, "sound": "Play_SnowQueen_W_sprout"},
+      "muzilius_thud_3": {"from": "sculptor_earthShock_impact_effect", "scale": 0.6, "sound": "Play_KOM_E_big_pod_land"},
       "muzilius_warning_5m": { "from": "desecrator_default_DG_effect", "ring": true, "scale": 0.667 },
       "muzilius_break_5m": { "from": "loremaster_E_AOE_blast_effect", "scale": 1.429 },
       "muzilius_warning_6m": { "from": "desecrator_default_DG_effect", "ring": true, "scale": 0.8 },

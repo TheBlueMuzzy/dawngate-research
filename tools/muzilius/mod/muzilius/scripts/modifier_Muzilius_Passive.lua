@@ -55,6 +55,20 @@ local function refill( p, t )
   end
 end
 
+-- the bar under his health (Renzo's Inspiration): pillars ready / the most he can hold at this rank
+local function bar( p )
+  local m, q, me = modifier_Muzilius_Passive, ability_Muzilius_Q_Pillar, p.myObjectID
+  local rank = math.max( nAbility.GetAbilityRank( me, m.q ) or 1, 1 )
+  local off = nAbility.GetRankedValue( q.held, rank ) - nGameObject.GetMaxResourcePoints( me )
+  if off ~= 0 then
+    if p.barToken ~= nil then nAttribute.RemoveAttributeModifier( me, p.barToken ) end
+    p.barAdds = ( p.barAdds or 0 ) + off
+    p.barToken = nAttribute.AddAttributeModifier( me, nAttributeType.MaxResourcePoints, p.barAdds, nAttributeOp.kAdd )
+  end
+  local ready = heldNow( p )
+  if nGameObject.GetResourcePoints( me ) ~= ready then nGameObject.SetResourcePoints( me, ready ) end
+end
+
 -- ---- the auras: one table for the whole match, so two Muzilius never count a pillar twice ----
 muzilius_auras = muzilius_auras or { next = 0, shapers = {} }
 
@@ -116,11 +130,12 @@ local function auras( t )
 end
 
 M[ nAbilityFns.Activate ] = function( p )
-  nGameObject.SetResourcePoints( p.myObjectID, 0 )  -- Renzo's Inspiration bar stays empty
+  nGameObject.SetResourcePoints( p.myObjectID, 0 )  -- none until Q is learned
 end
 -- by name, so an edit pushed into a running match counts at once (tools/muzilius/live.js)
 M.Step = function( p, t )
   refill( p, t )
+  bar( p )
   auras( t )
 end
 M[ nAbilityFns.Tick ] = function( p )
