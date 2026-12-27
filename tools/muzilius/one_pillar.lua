@@ -23,11 +23,21 @@ local ENEMY_SLOW = 0.20        -- enemies: -20% movement per pillar
 local SLOW_LIMIT = 0.60        -- all pillars together never slow more than this
 local AURA_STAYS = 1.5         -- seconds it lasts after leaving the circle
 -- the circle on the ground, borrowed from another shaper (all names: tools/muzilius/fx_all.js).
--- Now: Desecrator's ultimate, mist + blue range circle (Muzzy's screenshot, 2026-12-26). His E = desecrator_default_DG_effect
+-- The one that works (test 11): desecrator_default_ult_zombie_AOE_effect, his ultimate, mist + blue range circle. Its RING_SECONDS was 7.5. His E = desecrator_default_DG_effect
 -- (radius 6 m). Ground circles are placed on a SPOT, not hung on an object: hung on one they don't show.
 -- Played again every RING_SECONDS (his ultimate's own mist lasts about 8). Several names = shown one after the other.
-local RINGS = { 'desecrator_default_ult_zombie_AOE_effect' }
-local RING_SECONDS = 7.5
+-- Test 12: area effects of other shapers, six per pillar, 5 s each from landing. Change BATCH to see the next six.
+local BATCH = 1
+local BATCHES = {
+  { 'dreamer_nightmare_AOE_effect', 'bloodmage_default_W_AOE_effect', 'druid_default_E_ground_effect',
+    'SnowQueen_R_SlowZone', 'loremaster_E_AOE_effect', 'desecrator_default_DG_effect' },
+  { 'salous_default_spirit_orb_aoe_effect', 'planeswalker_default_E_aoe_effect', 'raider_default_Q_aoe_effect',
+    'dancer_E_storm_effect', 'weaver_default_Q_aoe_effect', 'titan_slowzone_effect' },
+  { 'parasite_aoe_effect', 'dreamer_ult_aoe_friendly_effect', 'kom_default_ult_cage_AOE2_effect',
+    'dancer_R_AOE_effect', 'creature_default_R_aoe_effect', 'druid_default_W_aura' },
+}
+local RINGS = BATCHES[BATCH]
+local RING_SECONDS = 5
 -- Muzzy's list to go through if this isn't it: dancer_targeting_ring (_small / _large), savage_w_teleportRing_persistent_blue,
 -- HuTank_Q_PetReturn_rangeRing, HuTank_Ult_targeting_ring, destroyer_targeting_ring (_large), deepone_target_ring_effect,
 -- druid_W_aura, bloodmage_W_circle_effect, artist_butterfly_ring, foresight_aura_effect_blue, SnowQueen_R_SlowZone,
@@ -111,8 +121,7 @@ local function setStat(s, stat, amount)
   return had ~= nil or amount > 0
 end
 
--- the ring this pillar should show now. Some pictures only exist under the name of the shaper's look
--- (desecrator_X = desecrator_default_X), so both names are asked for
+-- the ring this pillar should show now. Names must be exactly as in fx_all.js (often with _default_ in them)
 local function showRing(p, t)
   if not p.caster then return end  -- a pillar from before this version
   p.born = p.born or t
@@ -123,7 +132,7 @@ local function showRing(p, t)
   p.ringStep = step
   local before = p.rings or {}
   p.ringName, p.rings = name, {}
-  for _, full in ipairs(name:find('_default_') and { name } or { name, (name:gsub('_', '_default_', 1)) }) do
+  for _, full in ipairs({ name }) do
     local ok, e = pcall(function()
       return nEffect.CreateEffect(true, asset(full .. '.ServerEventDef'), kObjIDNone, p.pos, kZeroVector, p.caster, p.team, 0, kObjIDNone, kZeroVector, 0)
     end)
@@ -254,7 +263,7 @@ end
 auraSafe()
 local ok, err = pcall(checkWalls)
 if not ok then note('check ERROR ' .. tostring(err)) end
-local report = 'muzilius: test 11 (speed aura, Desecrator ultimate circle) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
+local report = 'muzilius: test 12 (speed aura, area effects batch ' .. BATCH .. ') on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
 for _, text in ipairs(M.notes) do report = report .. '\nmuzilius: ' .. text end
 M.notes = {}
 return report
