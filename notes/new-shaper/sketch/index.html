@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- /sketch starter (BMUZ). The planner's Sketches tab uses the title as the tab name and the description as its blurb. -->
+<title>Muzilius: pillar feel test</title>
+<meta name="description" content="Play Muzilius' kit against dummies: drop, widen, explode and ring pillars. Look for: is hovering five pillars after R fun or fiddly?">
+<meta name="claude:search" content="A playable top-down test arena for a MOBA character called Muzilius who drops stone pillars. Walk with right-click, drop pillars with Q, widen their auras with W, explode them with E and slam them in a ring with R, against moving dummies. Sliders tune the feel. Also called: ability sandbox, pillar feel test.">
+<style>
+  :root { --bg: #05070d; --panel: #0b1224f0; --line: #1e293b; --ink: #e2e8f0; --dim: #64748b; --accent: #a855f7; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: #cbd5e1;
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif; user-select: none; -webkit-user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .bar { position: fixed; left: 0; right: 0; margin: 0 auto; max-width: 560px; box-sizing: border-box;
+    display: flex; gap: 8px; align-items: center; padding: 10px 16px; z-index: 2; }
+  #top { top: 0; padding-top: max(10px, env(safe-area-inset-top)); }
+  #bottom { bottom: 0; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  button { flex: 1; min-height: 40px; padding: 0 6px; border-radius: 12px; border: 1px solid var(--line);
+    background: #0b1224d9; color: var(--ink); font: 600 14px system-ui, sans-serif; touch-action: manipulation; cursor: pointer; }
+  button:active { background: var(--line); }
+  button.on { border-color: var(--accent); color: #e9d5ff; }
+  #bottom button { min-height: 56px; font-size: 20px; }
+  #fps { flex: 0 0 64px; font: 700 13px ui-monospace, monospace; color: #4ade80; }
+  /* Knobs: beside the view on a wide screen (Muzzy tunes on the PC), a bottom sheet on a phone. Never over the view. */
+  #panel { position: fixed; z-index: 3; display: none; box-sizing: border-box; background: var(--panel); overflow-y: auto; }
+  #panel.open { display: block; }
+  body.side #panel { top: 0; bottom: 0; right: 0; width: 300px; border-left: 1px solid var(--line); padding: max(16px, env(safe-area-inset-top)) 16px 16px; }
+  body.side .bar { right: 300px; }
+  body.sheet #panel { left: 0; right: 0; bottom: 0; max-height: 40vh; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+  body.sheet #bottom { bottom: var(--sheet, 0px); padding-bottom: 8px; }
+  #panel h4 { margin: 6px 0 2px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  #panel label { display: flex; align-items: center; gap: 10px; font-size: 13px; margin: 6px 0; }
+  #panel label span { flex: 0 0 84px; }
+  #panel input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+  /* the value box: type any number, even past the slider's ends (the slider then sits at its end, the box turns amber) */
+  #panel input.num { flex: 0 0 52px; width: 52px; box-sizing: border-box; padding: 3px 4px; text-align: right; font: 600 12px ui-monospace, monospace;
+    color: #94a3b8; background: #0b1224; border: 1px solid var(--line); border-radius: 6px; -moz-appearance: textfield; }
+  #panel input.num::-webkit-inner-spin-button, #panel input.num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  #panel input.num:focus { outline: none; border-color: var(--accent); color: var(--ink); }
+  #panel input.num.over { color: #fbbf24; border-color: #fbbf2480; }
+  #panel .help { margin: -4px 0 8px; font-size: 11px; line-height: 1.35; color: var(--dim); }
+  #presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+  #presets button, #bCopy { flex: 0 0 auto; min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+  #presets .pw { display: inline-flex; }
+  #presets .pw button { border-radius: 10px 0 0 10px; }
+  #presets .pw i { display: flex; align-items: center; padding: 0 8px; border: 1px solid var(--line); border-left: 0;
+    border-radius: 0 10px 10px 0; color: var(--dim); font-style: normal; cursor: pointer; }
+  #presets .pw i:hover { color: #fca5a5; }
+  #presets .add { border-style: dashed; color: #94a3b8; }
+  #bCopy { display: block; margin-top: 10px; width: 100%; }
+  /* Muzilius */
+  body.side .bar { margin: 0 auto; }
+  #opts { top: 56px; flex-wrap: wrap; padding: 0 16px; max-width: 760px; }
+  #opts button { flex: 1 1 150px; min-height: 32px; font-size: 12px; }
+  #opts button.low { border-color: #f43f5e; color: #fecdd3; }
+  #info { position: fixed; left: 16px; bottom: 100px; z-index: 1; font-size: 13px; line-height: 1.55; color: #94a3b8; pointer-events: none; text-shadow: 0 1px 3px #000; }
+  #info b { color: #f1f5f9; }
+  #auras { position: fixed; left: 16px; bottom: 206px; z-index: 2; display: flex; gap: 6px; align-items: center; font-size: 12px; color: #94a3b8; }
+  #auras button { flex: 0 0 auto; min-height: 26px; padding: 0 8px; font-size: 12px; border-radius: 8px; }
+  #bottom small { display: block; font: 600 11px system-ui, sans-serif; color: #94a3b8; }
+  #bottom button.off { opacity: .45; }
+  #hint { position: fixed; left: 0; top: 104px; z-index: 1; padding: 0 16px; box-sizing: border-box; font-size: 12px; color: #94a3b8; pointer-events: none; text-align: center; width: 100%; }
+  body.side #hint { width: calc(100% - 300px); }
+  @media (max-width: 699px) { #opts button { flex: 1 1 44%; } #hint { top: 142px; } #info { font-size: 12px; } }
+  body.sheet #info, body.sheet #auras { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="bar" id="top">
+  <div id="fps">-- fps</div>
+  <button id="bReset">Reset</button><button id="bKnobs">Knobs</button>
+</div>
+<div class="bar" id="opts">
+  <button id="bMove">Dummies: Walk around</button><button id="bHp">Health 90%: helps allies (H)</button>
+  <button id="bFast">W + R: back in 8 s</button><button id="bCam">Camera: follows (Y)</button>
+</div>
+<div id="hint">Right-click: walk · Q drop at cursor · W widen · E explode the pillar under your cursor · R ring · wheel: zoom<br>Touch: tap to walk, Q then tap to drop, tap a pillar to explode it</div>
+<div id="auras">Auras lit:</div>
+<div id="info"></div>
+<div id="panel"></div>
+<div class="bar" id="bottom">
+  <button id="bQ">Q</button><button id="bW">W</button><button id="bE">E</button><button id="bR">R</button>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+// ===== Tweakable values. Numbers = notes/new-shaper/MUZILIUS.md version 2, everything at max rank, level 18. =====
+const GOO = {
+  lifetime: 30,    // s a pillar stands
+  refill: 6,       // s per new pillar
+  held: 4,         // ready to drop
+  standing: 5,     // most standing at once
+  aimHelp: 0,      // extra units around a pillar that still count as hovering it
+  ringSize: 300,   // R: distance from Muzilius to the ring
+  hangTime: 0.75,  // R: s in the air
+  slowTime: 1,     // shockwave slow, s
+};
+const FIX = { speed: 385, qRange: 700, qCast: 0.25, qGap: 0.5, qFall: 0.5, qHit: 200, push: 75, direct: 90, wave: 350, slowMid: 0.5, slowEdge: 0.2,
+  qDmg: 96, eDmg: 152, eRange: 1000, repeat: 0.5, repeatS: 3, rDmg: 378, rTake: 1500, rCast: 0.25, aura: 250, wTime: 4,
+  wCd: 16, rCd: 110, fastCd: 8, body: 60, unit: 35, tall: 170,
+  regen: 13, as: 0.04, power: 5.1, thorns: 7.4, heal: 5, shred: 2.5,   // per pillar, level 18
+  hp: 1829, ad: 295.4, base: 1 / 1.4, aps: 1.0057, reach: 550 };       // the dummies: a plain ranged carry, level 18, 200 Power
+const KNOBS = [['Pillars'], ['lifetime', 5, 90, 1], ['refill', 1, 15, 0.5], ['held', 1, 8, 1], ['standing', 1, 10, 1],
+  ['Exploding'], ['aimHelp', 0, 120, 5], ['Ring (R)'], ['ringSize', 150, 500, 10], ['hangTime', 0.3, 2, 0.05],
+  ['Shockwave'], ['slowTime', 0, 3, 0.1]];
+const KNOB_HELP = {
+  lifetime: 'Seconds a pillar stands. The bar over it runs down. Low = you must keep dropping to have the most up.',
+  refill: 'Seconds until you get another pillar to drop. Rank 1 is 10.',
+  held: 'Pillars in your pocket. Rank 1 is 2.',
+  standing: 'Most pillars up at once; one more crumbles the oldest. Rank 1 is 2.',
+  aimHelp: 'Forgiveness for E. 0 = the cursor must be on the pillar. Raise it if hovering feels fiddly.',
+  ringSize: 'How far from you the ring lands. Past 500, even W no longer reaches the middle.',
+  hangTime: 'Seconds the pillars are gone before they slam. Long = more time to walk the ring onto people.',
+  slowTime: 'How long a direct Q hit slows. Watch the blue dummies: long = they can\'t leave the ring.',
+};
+
+// ===== The sketch =====
+const canvas = $('c'), ctx = canvas.getContext('2d');
+const TILT = 0.75, ARENA = { x: 1500, y: 1000 };
+let dpr = 1, viewW = 0, viewH = 0, zoom = 1, T = 0;
+let me, foes, ally, pillars, shots, fx, pops, ammo, refillT, gapT, castT, queued, wT, wCd, rCd, ring, armed = false, seq = 0;
+let low = false, fast = true, moveMode = 1, camFree = false, cam = { x: 0, y: 0 }, auraR = FIX.aura;
+const lit = { Health: true, Haste: true, Power: true, Armor: true };
+const mouse = { x: 0, y: 0, on: false }; let holdMove = false;
+const chain = { n: 0, t0: 0, t1: -9, miss: 0 }, combo = { t0: 0, t1: -9, by: new Map() }; let lastChain = '-', lastCombo = '-';
+const MODES = ['Still', 'Walk around', 'Run away'];
+
+function mkFoe(x, y, name) { return { x, y, home: { x, y }, name, hp: FIX.hp, slow: 0, slowT: 0, kx: 0, ky: 0, kT: 0, eAt: -99, goal: null, atk: Math.random(), dead: 0, flash: 0 }; }
+function reset() {
+  me = { x: 0, y: 150, goal: null }; ally = { x: -260, y: 330, atk: 0 };
+  foes = [mkFoe(330, -60, 'Carry'), mkFoe(480, 160, 'Mage'), mkFoe(150, -260, 'Bruiser')];
+  pillars = []; shots = []; fx = []; pops = []; ammo = GOO.held; refillT = 0; gapT = 0; castT = 0; queued = null; wT = 0; wCd = 0; rCd = 0; ring = null;
+  cam.x = 0; cam.y = 0; chain.n = 0; chain.miss = 0; chain.t1 = -9; combo.by.clear(); combo.t1 = -9; lastChain = '-'; lastCombo = '-';
+}
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const clampA = p => { p.x = Math.max(-ARENA.x, Math.min(ARENA.x, p.x)); p.y = Math.max(-ARENA.y, Math.min(ARENA.y, p.y)); };
+const px = (x, y, z = 0) => [(x - cam.x) * zoom + viewW / 2, (y - cam.y) * zoom * TILT - z * zoom * 0.8 + viewH / 2];
+const ground = (sx, sy) => ({ x: (sx - viewW / 2) / zoom + cam.x, y: (sy - viewH / 2) / (zoom * TILT) + cam.y });
+const up = () => pillars.filter(p => p.state === 'up');
+
+// --- sound: short made-up thuds
+let ac = null;
+function thud(f, len, vol) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, f * 0.35), t + len);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len);
+  } catch (e) {}
+}
+
+// --- damage, pushes, slows
+function hurt(f, dmg, color) {
+  if (f.dead > 0) return;
+  f.hp -= dmg; f.flash = 0.12; pops.push({ x: f.x + (Math.random() - 0.5) * 50, y: f.y, t: 0, s: Math.round(dmg), c: color });
+  if (T - combo.t1 > 4) { combo.by.clear(); combo.t0 = T; }
+  combo.t1 = T; combo.by.set(f, (combo.by.get(f) || 0) + dmg);
+  const best = Math.max(...combo.by.values()); lastCombo = `${Math.round(best).toLocaleString()} on one target, ${combo.by.size} hit, ${(T - combo.t0).toFixed(1)} s`;
+  if (f.hp <= 0) { f.hp = 0; f.dead = 2; }
+}
+function shove(f, dx, dy) { const d = Math.hypot(dx, dy) || 1; f.kx = dx / d * FIX.push / 0.15; f.ky = dy / d * FIX.push / 0.15; f.kT = 0.15; }
+
+// --- abilities
+function pressQ(at) { if (ammo > 0 || refillT > GOO.refill - 0.3) queued = { x: at.x, y: at.y, t: 0.9 }; else thud(90, 0.08, 0.05); }
+function dropQ(at) {
+  const d = dist(at, me), k = d > FIX.qRange ? FIX.qRange / d : 1; let p = { x: me.x + (at.x - me.x) * k, y: me.y + (at.y - me.y) * k };
+  for (let i = 0; i < 8; i++) for (const o of pillars) if (o.state !== 'air') { // bodies can't overlap: slide next to the other one
+    const g = dist(p, o); if (g < FIX.body * 2 + 6) { const a = g > 1 ? Math.atan2(p.y - o.y, p.x - o.x) : Math.random() * 6.28; p.x = o.x + Math.cos(a) * (FIX.body * 2 + 7); p.y = o.y + Math.sin(a) * (FIX.body * 2 + 7); } }
+  clampA(p); pillars.push({ x: p.x, y: p.y, state: 'fall', t: 0, life: GOO.lifetime, id: ++seq }); ammo--; gapT = FIX.qGap; castT = FIX.qCast;
+}
+function landQ(p) {
+  p.state = 'up'; p.life = GOO.lifetime; thud(130, 0.22, 0.25); fx.push({ k: 'dust', x: p.x, y: p.y, r: FIX.qHit, t: 0, len: 0.35 });
+  let direct = false;
+  for (const f of foes) if (f.dead <= 0) { const d = dist(p, f); if (d < FIX.direct) direct = true; if (d < FIX.qHit) { hurt(f, FIX.qDmg, '#fcd34d'); shove(f, f.x - p.x, f.y - p.y); } }
+  if (direct) {
+    fx.push({ k: 'wave', x: p.x, y: p.y, r: FIX.wave, t: 0, len: 0.4 }); thud(300, 0.3, 0.12);
+    for (const f of foes) { const d = dist(p, f); if (d < FIX.wave && f.dead <= 0) { const s = FIX.slowMid + (FIX.slowEdge - FIX.slowMid) * Math.max(0, d - FIX.direct) / (FIX.wave - FIX.direct); f.slow = Math.max(f.slowT > 0 ? f.slow : 0, s); f.slowT = GOO.slowTime; } }
+  }
+  const all = up().sort((a, b) => a.id - b.id); while (all.length > GOO.standing) crumble(all.shift());
+}
+function crumble(p) { p.state = 'gone'; fx.push({ k: 'crumble', x: p.x, y: p.y, r: 70, t: 0, len: 0.5 }); }
+function pressW() { if (wCd > 0) return; wT = FIX.wTime; wCd = fast ? FIX.fastCd : FIX.wCd; thud(420, 0.35, 0.12); }
+function hovered(sx, sy) { // on the drawn pillar: its foot or its column, plus aimHelp
+  let best = null, bd = 1e9; const r = (FIX.body + GOO.aimHelp) * zoom, h = FIX.tall * zoom * 0.8;
+  for (const p of pillars) if (p.state === 'up') {
+    const [x, y] = px(p.x, p.y), dx = Math.abs(sx - x), top = y - h;
+    const cy = Math.max(top, Math.min(y, sy)), inside = (dx / r) ** 2 + ((sy - cy) / (r * TILT)) ** 2 <= 1;
+    const d = Math.hypot(sx - x, sy - (y - h / 2)); if (inside && d < bd) { bd = d; best = p; }
+  }
+  return best;
+}
+function pressE(sx, sy) {
+  const p = hovered(sx, sy);
+  if (!p || dist(p, me) > FIX.eRange) { chain.miss++; thud(80, 0.06, 0.06); fx.push({ k: 'miss', sx, sy, t: 0, len: 0.3 }); return; }
+  p.state = 'gone'; if (T - chain.t1 > 2) { chain.n = 0; chain.t0 = T; chain.miss = 0; } chain.n++; chain.t1 = T;
+  thud(170 + chain.n * 45, 0.32, 0.3); fx.push({ k: 'boom', x: p.x, y: p.y, r: auraR, t: 0, len: 0.4 });
+  for (const f of foes) if (f.dead <= 0 && dist(p, f) < auraR) { hurt(f, FIX.eDmg * (T - f.eAt < FIX.repeatS ? FIX.repeat : 1), '#fb923c'); f.eAt = T; }
+}
+function pressR() {
+  if (rCd > 0 || ring) return; rCd = fast ? FIX.fastCd : FIX.rCd; castT = FIX.rCast;
+  const take = pillars.filter(p => p.state === 'up' && dist(p, me) < FIX.rTake); while (take.length < 3) { const p = { x: me.x, y: me.y, life: GOO.lifetime, id: ++seq, free: true }; pillars.push(p); take.push(p); }
+  take.sort((a, b) => Math.atan2(a.y - me.y, a.x - me.x) - Math.atan2(b.y - me.y, b.x - me.x));
+  take.forEach((p, i) => { p.state = 'air'; p.ox = p.x; p.oy = p.y; p.a = -Math.PI / 2 + i / take.length * Math.PI * 2; });
+  ring = { t: -FIX.rCast, list: take }; thud(220, 0.4, 0.15);
+}
+function landR() {
+  const hit = new Set();
+  for (const p of ring.list) { p.x = me.x + Math.cos(p.a) * GOO.ringSize; p.y = me.y + Math.sin(p.a) * GOO.ringSize; p.state = 'up'; p.life = GOO.lifetime;
+    fx.push({ k: 'dust', x: p.x, y: p.y, r: FIX.qHit, t: 0, len: 0.45 }); for (const f of foes) if (f.dead <= 0 && dist(f, p) < FIX.qHit) hit.add(f); }
+  for (const f of hit) { hurt(f, FIX.rDmg, '#f87171'); shove(f, me.x - f.x, me.y - f.y); }
+  shake = 10; thud(80, 0.6, 0.5); ring = null;
+}
+let shake = 0;
+
+// --- walking, blocked by pillar bodies
+function walk(u, vx, vy, dt) {
+  for (const p of pillars) if (p.state === 'up') {
+    const nx = u.x - p.x, ny = u.y - p.y, d = Math.hypot(nx, ny) || 1, into = (vx * nx + vy * ny) / d;
+    if (d < FIX.body + FIX.unit + 4 && into < 0) { // slide around it
+      const sp = Math.hypot(vx, vy), tx = -ny / d, ty = nx / d, s = vx * tx + vy * ty >= 0 ? 1 : -1; vx = tx * s * sp; vy = ty * s * sp; }
+  }
+  u.x += vx * dt; u.y += vy * dt;
+}
+function unstick(u) {
+  for (let i = 0; i < 3; i++) for (const p of pillars) if (p.state === 'up') { const d = dist(u, p), m = FIX.body + FIX.unit; if (d < m) { const a = d > 1 ? Math.atan2(u.y - p.y, u.x - p.x) : 0; u.x = p.x + Math.cos(a) * m; u.y = p.y + Math.sin(a) * m; } }
+  clampA(u);
+}
+const units = u => up().filter(p => dist(p, u) < auraR).length * (wT > 0 ? 2 : 1);
+function carry(n, sign) { // damage a second of a plain carry with n aura units on it
+  const as = FIX.aps + sign * (lit.Haste ? FIX.base * FIX.as * n : 0), dmg = FIX.ad + sign * (lit.Power ? FIX.power * n : 0); return { as: Math.max(as, 0.1), dmg: Math.max(dmg, 0) };
+}
+function update(dt) {
+  T += dt; shake = Math.max(0, shake - 40 * dt);
+  ammo = Math.min(ammo, GOO.held); if (ammo < GOO.held) { refillT += dt; if (refillT >= GOO.refill) { ammo++; refillT = 0; } } else refillT = 0;
+  gapT = Math.max(0, gapT - dt); castT = Math.max(0, castT - dt); wT = Math.max(0, wT - dt); wCd = Math.max(0, wCd - dt); rCd = Math.max(0, rCd - dt);
+  auraR += ((wT > 0 ? FIX.aura * 2 : FIX.aura) - auraR) * Math.min(1, dt * 25);
+  if (queued) { queued.t -= dt; if (ammo > 0 && gapT <= 0 && castT <= 0) { dropQ(queued); queued = null; } else if (queued.t <= 0) queued = null; }
+  for (const p of pillars) { if (p.state === 'fall') { p.t += dt; if (p.t >= FIX.qFall) landQ(p); } else if (p.state === 'up') { p.life = Math.min(p.life, GOO.lifetime) - dt; if (p.life <= 0) crumble(p); } }
+  if (ring) { ring.t += dt; if (ring.t >= GOO.hangTime) landR(); }
+  pillars = pillars.filter(p => p.state !== 'gone');
+  if (holdMove) me.goal = ground(mouse.x, mouse.y);
+  if (me.goal && castT <= 0) { const d = dist(me, me.goal); if (d < 6) me.goal = null; else { const s = Math.min(FIX.speed, d / dt); walk(me, (me.goal.x - me.x) / d * s, (me.goal.y - me.y) / d * s, dt); } }
+  unstick(me); unstick(ally);
+  for (const f of foes) {
+    f.flash = Math.max(0, f.flash - dt); f.slowT = Math.max(0, f.slowT - dt);
+    if (f.dead > 0) { f.dead -= dt; if (f.dead <= 0) { Object.assign(f, { x: f.home.x, y: f.home.y, hp: FIX.hp, slowT: 0, eAt: -99, goal: null }); } continue; }
+    const sp = FIX.speed * (f.slowT > 0 ? 1 - f.slow : 1);
+    if (f.kT > 0) { f.kT -= dt; f.x += f.kx * dt; f.y += f.ky * dt; }
+    else if (moveMode === 1) { if (!f.goal || dist(f, f.goal) < 20 || Math.random() < dt * 0.4) f.goal = { x: f.home.x + (Math.random() - 0.5) * 520, y: f.home.y + (Math.random() - 0.5) * 420 }; const d = dist(f, f.goal) || 1; walk(f, (f.goal.x - f.x) / d * sp, (f.goal.y - f.y) / d * sp, dt); }
+    else if (moveMode === 2) { const d = dist(f, me) || 1; if (d < 620) f.run = true; if (d > 800) f.run = false; const s = f.run ? 1 : -0.7; walk(f, (f.x - me.x) / d * sp * s, (f.y - me.y) / d * sp * s, dt); }
+    unstick(f);
+    const c = low ? carry(units(f), -1) : carry(0, 1); f.atk += c.as * dt; if (f.atk >= 1) { f.atk = 0; if (dist(f, ally) < FIX.reach + 100) shots.push({ x: f.x, y: f.y, to: ally, c: '#fda4af' }); }
+  }
+  const ca = low ? carry(0, 1) : carry(units(ally), 1); ally.atk += ca.as * dt;
+  if (ally.atk >= 1) { ally.atk = 0; let n = null; for (const f of foes) if (f.dead <= 0 && dist(f, ally) < FIX.reach + 100 && (!n || dist(f, ally) < dist(n, ally))) n = f; if (n) shots.push({ x: ally.x, y: ally.y, to: n, c: '#93c5fd', show: Math.round(ca.dmg) }); }
+  for (const s of shots) { const d = dist(s, s.to) || 1, m = 1500 * dt; if (d < m + 20) { s.done = true; if (s.show && s.to.dead <= 0) { s.to.flash = 0.06; } } else { s.x += (s.to.x - s.x) / d * m; s.y += (s.to.y - s.y) / d * m; } }
+  shots = shots.filter(s => !s.done); for (const e of fx) e.t += dt; fx = fx.filter(e => e.t < e.len); for (const p of pops) p.t += dt; pops = pops.filter(p => p.t < 0.9);
+  if (chain.n) lastChain = `${chain.n} in ${(chain.t1 - chain.t0).toFixed(2)} s, ${chain.miss} missed`;
+  if (!camFree) { cam.x += (me.x - cam.x) * Math.min(1, dt * 12); cam.y += (me.y - cam.y) * Math.min(1, dt * 12); }
+}
+
+// --- drawing
+function disc(x, y, r, fill, stroke, lw) { const [a, b] = px(x, y); ctx.beginPath(); ctx.ellipse(a, b, r * zoom, r * zoom * TILT, 0, 0, 6.2832); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); } }
+function body(u, color, name, hpShare, extra) {
+  disc(u.x, u.y, FIX.unit + 8, '#0006'); const [x, y] = px(u.x, u.y), w = FIX.unit * zoom, h = 95 * zoom;
+  ctx.fillStyle = u.flash > 0 ? '#fff' : color; ctx.beginPath(); ctx.roundRect(x - w * 0.8, y - h, w * 1.6, h + w * 0.3, w * 0.7); ctx.fill();
+  ctx.textAlign = 'center'; ctx.font = '600 12px system-ui'; ctx.fillStyle = '#e2e8f0'; ctx.fillText(name, x, y - h - 16);
+  ctx.fillStyle = '#000a'; ctx.fillRect(x - 32, y - h - 11, 64, 6); ctx.fillStyle = hpShare < 0.5 ? '#f87171' : '#4ade80'; ctx.fillRect(x - 32, y - h - 11, 64 * hpShare, 6);
+  if (extra) { ctx.font = '700 13px system-ui'; ctx.fillStyle = extra.c; ctx.fillText(extra.s, x, y - h - 32); }
+}
+function pillarAt(p, z, hot, alpha) {
+  const [x, y] = px(p.x, p.y, z), r = FIX.body * zoom, h = FIX.tall * zoom * 0.8, ry = r * TILT; ctx.globalAlpha = alpha;
+  const g = ctx.createLinearGradient(x - r, 0, x + r, 0); g.addColorStop(0, hot ? '#fde68a' : '#8b93a7'); g.addColorStop(0.45, hot ? '#fff7d6' : '#c3cad9'); g.addColorStop(1, hot ? '#d97706' : '#434a5e');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, r, ry, 0, 0, Math.PI); ctx.lineTo(x - r, y - h); ctx.ellipse(x, y - h, r, ry, 0, Math.PI, 0, true); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = hot ? '#fffbeb' : '#dbe1ee'; ctx.beginPath(); ctx.ellipse(x, y - h, r, ry, 0, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = low ? '#f43f5e' : '#facc15'; ctx.beginPath(); ctx.ellipse(x, y - h, r * 0.45, ry * 0.45, 0, 0, 6.2832); ctx.fill();
+  if (hot) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y - h, r, ry, 0, 0, 6.2832); ctx.stroke(); }
+  if (p.state === 'up') { const s = p.life / GOO.lifetime; ctx.fillStyle = '#000a'; ctx.fillRect(x - r, y - h - ry - 10, r * 2, 5); ctx.fillStyle = s < 0.25 ? '#f87171' : '#e2e8f0'; ctx.fillRect(x - r, y - h - ry - 10, r * 2 * s, 5); }
+  ctx.globalAlpha = 1;
+}
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#101820'; ctx.fillRect(0, 0, innerWidth, innerHeight);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, viewW, viewH); ctx.clip(); if (shake > 0) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+  const [ax, ay] = px(-ARENA.x, -ARENA.y), [bx, by] = px(ARENA.x, ARENA.y); ctx.fillStyle = '#1b2a26'; ctx.fillRect(ax, ay, bx - ax, by - ay);
+  ctx.strokeStyle = '#ffffff0a'; ctx.lineWidth = 1; ctx.beginPath(); for (let x = -ARENA.x; x <= ARENA.x; x += 100) { const [a] = px(x, 0); ctx.moveTo(a, ay); ctx.lineTo(a, by); } for (let y = -ARENA.y; y <= ARENA.y; y += 100) { const b = px(0, y)[1]; ctx.moveTo(ax, b); ctx.lineTo(bx, b); } ctx.stroke();
+  const ups = up(), col = low ? '244,63,94' : '250,204,21';
+  for (const p of ups) disc(p.x, p.y, auraR, `rgba(${col},${wT > 0 ? 0.1 : 0.13})`, `rgba(${col},0.55)`, wT > 0 ? 3 : 1.5);
+  if (armed) disc(me.x, me.y, FIX.qRange, null, '#ffffff40', 2);
+  if (me.goal) disc(me.goal.x, me.goal.y, 14, null, '#4ade80aa', 2);
+  for (const p of pillars) if (p.state === 'fall') { disc(p.x, p.y, FIX.qHit, '#fcd34d18', '#fcd34d88', 1.5); disc(p.x, p.y, FIX.direct * p.t / FIX.qFall, '#fcd34d44'); }
+  if (ring && ring.t > 0) for (const p of ring.list) { const c = { x: me.x + Math.cos(p.a) * GOO.ringSize, y: me.y + Math.sin(p.a) * GOO.ringSize }; disc(c.x, c.y, FIX.qHit, '#f8717118', '#f87171aa', 2); disc(c.x, c.y, FIX.body * ring.t / GOO.hangTime, '#f8717155'); }
+  for (const e of fx) { const k = e.t / e.len, a = 1 - k;
+    if (e.k === 'boom') { disc(e.x, e.y, e.r * (0.35 + 0.65 * Math.min(1, k * 2.5)), `rgba(251,146,60,${0.55 * a})`, `rgba(255,237,213,${a})`, 4); }
+    if (e.k === 'dust') disc(e.x, e.y, e.r * (0.4 + 0.6 * k), `rgba(253,230,138,${0.3 * a})`, `rgba(253,230,138,${a})`, 3);
+    if (e.k === 'wave') disc(e.x, e.y, e.r * k, `rgba(96,165,250,${0.2 * a})`, `rgba(147,197,253,${a})`, 6);
+    if (e.k === 'crumble') disc(e.x, e.y, e.r * (1 + k * 0.4), `rgba(148,163,184,${0.4 * a})`); }
+  const hot = mouse.on ? hovered(mouse.x, mouse.y) : null, things = [];
+  for (const p of ups) things.push([p.y, () => pillarAt(p, 0, p === hot && dist(p, me) <= FIX.eRange, dist(p, me) <= FIX.eRange ? 1 : 0.5)]);
+  for (const f of foes) if (f.dead <= 0) things.push([f.y, () => { if (f.slowT > 0) disc(f.x, f.y, 62, '#3b82f655', '#93c5fd', 3); const n = low ? units(f) : 0; body(f, f.slowT > 0 ? '#60a5fa' : '#e11d48', f.name, f.hp / FIX.hp, n ? { s: 'weakened x' + n, c: '#fda4af' } : null); }]);
+  things.push([me.y, () => { const n = low ? 0 : units(me); body(me, '#a78bfa', 'Muzilius', low ? 0.4 : 0.9, n ? { s: 'aura x' + n, c: '#fde047' } : null); }]);
+  things.push([ally.y, () => { const n = low ? 0 : units(ally); body(ally, '#38bdf8', 'Your carry', 1, n ? { s: 'aura x' + n, c: '#fde047' } : null); }]);
+  things.sort((a, b) => a[0] - b[0]); for (const t of things) t[1]();
+  for (const p of pillars) if (p.state === 'fall') { const k = p.t / FIX.qFall; pillarAt(p, 1500 * (1 - k * k), false, Math.min(1, k * 2)); }
+  if (ring) { const t = Math.max(0, ring.t), H = GOO.hangTime, rise = Math.min(0.3, H * 0.4), drop = Math.min(0.2, H * 0.3); for (const p of ring.list) {
+    if (t < rise) { if (!p.free) pillarAt({ x: p.ox, y: p.oy }, 1600 * (t / rise) ** 2, false, 1); } else if (t > H - drop) { const k = 1 - (H - t) / drop; pillarAt({ x: me.x + Math.cos(p.a) * GOO.ringSize, y: me.y + Math.sin(p.a) * GOO.ringSize }, 1500 * (1 - k), false, 1); } } }
+  for (const s of shots) { const [x, y] = px(s.x, s.y, 60); ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(x, y, 5, 0, 6.3); ctx.fill(); }
+  ctx.textAlign = 'center'; for (const p of pops) { const [x, y] = px(p.x, p.y, 150 + p.t * 120); ctx.globalAlpha = Math.min(1, 2 - p.t * 2.2); ctx.font = '800 20px system-ui'; ctx.lineWidth = 4; ctx.strokeStyle = '#000a'; ctx.strokeText(p.s, x, y); ctx.fillStyle = p.c; ctx.fillText(p.s, x, y); } ctx.globalAlpha = 1;
+  for (const e of fx) if (e.k === 'miss') { ctx.strokeStyle = `rgba(248,113,113,${1 - e.t / e.len})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(e.sx - 8, e.sy - 8); ctx.lineTo(e.sx + 8, e.sy + 8); ctx.moveTo(e.sx + 8, e.sy - 8); ctx.lineTo(e.sx - 8, e.sy + 8); ctx.stroke(); }
+  ctx.restore(); hud();
+}
+let hudT = 0;
+function hud() {
+  if (performance.now() - hudT < 80) return; hudT = performance.now();
+  const set = (id, s, on, off) => { $(id).innerHTML = s; $(id).classList.toggle('on', !!on); $(id).classList.toggle('off', !!off); }, cd = v => v > 0 ? (v > 9.95 ? Math.ceil(v) : v.toFixed(1)) : '';
+  set('bQ', `Q <b>${ammo}</b><small>${ammo < GOO.held ? 'next ' + cd(GOO.refill - refillT) : 'drop'}</small>`, armed, ammo < 1); set('bW', `W<small>${wT > 0 ? 'on ' + wT.toFixed(1) : cd(wCd) || 'widen'}</small>`, wT > 0, wCd > 0 && wT <= 0);
+  set('bE', `E<small>${mouse.on && hovered(mouse.x, mouse.y) ? 'ready' : 'hover one'}</small>`, mouse.on && hovered(mouse.x, mouse.y)); set('bR', `R<small>${cd(rCd) || 'ring'}</small>`, ring, rCd > 0);
+  const who = low ? foes[0] : ally, n = units(who), c = carry(low && foes[0].dead > 0 ? 0 : n, low ? -1 : 1), was = FIX.ad * FIX.aps, now = c.as * c.dmg, pc = Math.round((now / was - 1) * 100), m = units(me), L = [];
+  if (lit.Health) L.push(low ? `healing -${n * FIX.heal}%` : `heals ${(m * FIX.regen / 5).toFixed(0)}/s`); if (lit.Haste) L.push(`attack speed ${low ? '-' : '+'}${Math.round((low ? n : m) * FIX.as * 100)}%`);
+  if (lit.Power) L.push(low ? `Power -${(n * FIX.power).toFixed(0)}` : `on-hit +${(m * FIX.power).toFixed(0)}`); if (lit.Armor) L.push(low ? `Armor + MR -${(n * FIX.shred).toFixed(0)}%` : `thorns ${(m * FIX.thorns).toFixed(0)}`);
+  $('info').innerHTML = `<div><b>${up().length}/${GOO.standing}</b> standing</div><div>Last explosions: <b>${lastChain}</b></div><div>Last combo: <b>${lastCombo}</b></div>`
+    + `<div>${low ? 'Enemy Carry' : 'Your carry'}'s damage: <b>${Math.round(now)}/s (${pc >= 0 ? '+' : ''}${pc}%)</b></div><div>${low ? 'On the enemy Carry' : 'On Muzilius'}: ${L.join(' · ') || 'no aura lit'}</div>`;
+}
+
+// --- input: Dawngate's own (right-click walks, Q W E R at the cursor). Touch: tap walks, tap a pillar explodes it, Q then tap drops.
+function layout() {
+  dockKnobs();
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
+  viewW = playW(); viewH = innerHeight; zoom = viewW / (viewW < 700 ? 1050 : 1900) * wheel;
+}
+let wheel = 1;
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = e.pointerType === 'mouse'; });
+canvas.addEventListener('pointerdown', e => {
+  window.focus(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  mouse.x = e.clientX; mouse.y = e.clientY; const g = ground(e.clientX, e.clientY);
+  if (e.button === 2) { armed = false; holdMove = true; me.goal = g; return; }
+  if (armed) { pressQ(g); armed = false; return; }
+  if (e.pointerType !== 'mouse') { if (hovered(e.clientX, e.clientY)) pressE(e.clientX, e.clientY); else me.goal = g; }
+});
+addEventListener('pointerup', () => { holdMove = false; }); addEventListener('blur', () => { holdMove = false; });
+canvas.addEventListener('wheel', e => { e.preventDefault(); wheel = Math.max(0.6, Math.min(2, wheel * (e.deltaY < 0 ? 1.08 : 0.926))); layout(); }, { passive: false });
+addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target.classList && e.target.classList.contains('num'))) return;
+  const k = e.key.toLowerCase(), g = ground(mouse.x, mouse.y);
+  if (k === 'q') pressQ(g); else if (k === 'w') pressW(); else if (k === 'e') pressE(mouse.x, mouse.y); else if (k === 'r') pressR(); else if (k === 's') me.goal = null;
+  else if (k === 'h') $('bHp').click(); else if (k === 'y') $('bCam').click(); else return; e.preventDefault();
+});
+$('bReset').onclick = reset; $('bQ').onclick = () => { armed = !armed; }; $('bW').onclick = pressW; $('bR').onclick = pressR; $('bE').onclick = () => {};
+$('bHp').onclick = () => { low = !low; $('bHp').textContent = low ? 'Health 40%: weakens enemies (H)' : 'Health 90%: helps allies (H)'; $('bHp').classList.toggle('low', low); };
+$('bMove').onclick = () => { moveMode = (moveMode + 1) % 3; $('bMove').textContent = 'Dummies: ' + MODES[moveMode]; };
+$('bFast').onclick = () => { fast = !fast; if (fast) { wCd = Math.min(wCd, FIX.fastCd); rCd = Math.min(rCd, FIX.fastCd); } $('bFast').textContent = fast ? 'W + R: back in 8 s' : 'W + R: real 16 / 110 s'; };
+$('bCam').onclick = () => { camFree = !camFree; $('bCam').textContent = camFree ? 'Camera: stays (Y)' : 'Camera: follows (Y)'; };
+for (const k of Object.keys(lit)) { const b = document.createElement('button'); b.textContent = k; b.className = 'on'; b.title = k + ' aura lit'; b.onclick = () => { lit[k] = !lit[k]; b.classList.toggle('on', lit[k]); }; $('auras').append(b); }
+document.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') e.target.blur(); });
+reset();
+
+// ===== Sketch kit (keep as is): docked knobs, presets, copy values, help lines, fps =====
+const SIDE = 300;
+function dockKnobs() {
+  const p = $('panel'), open = p.classList.contains('open'), wide = innerWidth >= 700;
+  document.body.classList.toggle('side', open && wide);
+  document.body.classList.toggle('sheet', open && !wide);
+  document.body.style.setProperty('--sheet', open && !wide ? p.offsetHeight + 'px' : '0px');
+}
+function playW() { return document.body.classList.contains('side') ? innerWidth - SIDE : innerWidth; }
+$('panel').innerHTML = '<div id="presets"></div>' + KNOBS.map(([k, lo, hi, st]) => lo === undefined ? `<h4>${k}</h4>` :
+  `<label><span>${k}</span><input type="range" id="k_${k}" min="${lo}" max="${hi}" step="${st}" value="${GOO[k]}"><input class="num" type="number" inputmode="decimal" id="v_${k}" step="${st}" value="${GOO[k]}" title="Type any value, even past the slider's ends"></label>`
+  + (KNOB_HELP[k] ? `<div class="help">${KNOB_HELP[k]}</div>` : '')).join('')
+  + '<button id="bCopy">Copy values for Claude</button>';
+// show a value in both the slider (pinned at its end when past it) and the box (amber when past the slider's ends)
+function showKnob(k) {
+  const row = KNOBS.find(r => r[0] === k), v = GOO[k], box = $('v_' + k);
+  $('k_' + k).value = v; if (document.activeElement !== box) box.value = v;
+  box.classList.toggle('over', v < row[1] || v > row[2]);
+}
+// typing in the box updates the sketch live; Enter or leaving the box applies, Escape puts back what was there
+for (const [k, lo] of KNOBS) if (lo !== undefined) {
+  const box = $('v_' + k); let before = GOO[k];
+  $('k_' + k).oninput = e => { GOO[k] = +e.target.value; showKnob(k); };
+  box.onfocus = () => { before = GOO[k]; };
+  box.oninput = () => { const v = parseFloat(box.value); if (Number.isFinite(v)) { GOO[k] = v; showKnob(k); } };
+  box.onkeydown = e => {
+    if (e.key === 'Enter') box.blur();
+    if (e.key === 'Escape') { GOO[k] = before; box.value = before; showKnob(k); box.blur(); }
+  };
+  box.onblur = () => { box.value = GOO[k]; showKnob(k); };
+}
+$('bKnobs').onclick = () => {
+  $('panel').classList.toggle('open'); $('bKnobs').classList.toggle('on'); layout();
+  try { localStorage.setItem('sketch-knobs-open', $('panel').classList.contains('open') ? '1' : '0'); } catch (e) {}
+};
+// Presets: + Preset saves the current knobs (up to 3); tap one to load it; × deletes. Stored in this browser only.
+const PKEY = 'sketch-presets:' + location.pathname.split('/').pop();
+function readKnobs() { const v = {}; for (const [k, lo] of KNOBS) if (lo !== undefined) v[k] = GOO[k]; return v; }
+function setKnobs(v) { for (const [k, lo] of KNOBS) if (lo !== undefined && k in v) { GOO[k] = v[k]; showKnob(k); } }
+const DEFAULTS = readKnobs();
+let presets = [], activePreset = 'd';
+try { presets = JSON.parse(localStorage.getItem(PKEY)) || []; } catch (e) {}
+function savePresets() { try { localStorage.setItem(PKEY, JSON.stringify(presets)); } catch (e) {} }
+function drawPresets() {
+  $('presets').innerHTML = `<button data-i="d" class="${activePreset === 'd' ? 'on' : ''}">Default</button>`
+    + presets.map((p, i) => `<span class="pw"><button data-i="${i}" class="${activePreset === i ? 'on' : ''}">${p.name}</button><i data-x="${i}" title="Delete">&times;</i></span>`).join('')
+    + (presets.length < 3 ? '<button data-i="+" class="add">+ Preset</button>' : '');
+}
+$('presets').onclick = e => {
+  const x = e.target.dataset.x, i = e.target.dataset.i;
+  if (x !== undefined) { presets.splice(+x, 1); activePreset = null; savePresets(); }
+  else if (i === 'd') { setKnobs(DEFAULTS); activePreset = 'd'; }
+  else if (i === '+') {
+    let n = 1; while (presets.some(p => p.name === 'Preset ' + n)) n++;
+    presets.push({ name: 'Preset ' + n, values: readKnobs() }); activePreset = presets.length - 1; savePresets();
+  }
+  else if (i !== undefined) { setKnobs(presets[+i].values); activePreset = +i; }
+  drawPresets();
+};
+drawPresets();
+$('bCopy').onclick = () => {
+  const text = document.title + String.fromCharCode(10) + JSON.stringify({ now: readKnobs(), presets }, null, 1);
+  const done = ok => { $('bCopy').textContent = ok ? 'Copied! Paste it in the chat' : 'Copy blocked: open full screen and try again';
+    setTimeout(() => $('bCopy').textContent = 'Copy values for Claude', 2500); };
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => done(true), () => done(false));
+};
+try { if (innerWidth >= 700 && localStorage.getItem('sketch-knobs-open') !== '0') { $('panel').classList.add('open'); $('bKnobs').classList.add('on'); } } catch (e) {}
+addEventListener('resize', layout);
+layout();
+// fixed-step loop + fps (one-second average)
+let last = performance.now(), acc = 0, frames = 0, fpsT = 0;
+const STEP = 1 / 120;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  acc += dt; while (acc >= STEP) { update(STEP); acc -= STEP; }
+  draw();
+  frames++; fpsT += dt; if (fpsT >= 1) { $('fps').textContent = Math.round(frames / fpsT) + ' fps'; frames = 0; fpsT = 0; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.sketch = { GOO, FIX, readKnobs, setKnobs, px, hovered, pressQ, pressW, pressE, pressR, get s() { return { me, foes, ally, pillars, ammo, T, chain, combo, auraR, zoom }; } }; // for Playwright checks
+</script>
+</body>
+</html>

@@ -43,7 +43,7 @@ Desecrator, Flin, Kahgen, Kel and Raina all share it (the game gives stats per c
 - [M] Shockwave on a DIRECT hit (within 90 of a shaper or jungle creature, not lane minions): slow 50% in the middle to 20% at the edge, reach 350, 1 s, refreshes, never adds up. [M] Does NOT scale with rank. 4 direct hits in a row = about 2.5 s.
 - Body = round wall, 60 radius. [M] Blocks everyone, him too; dashes cross it. [M] Can't be moved, only R repositions them.
 - [M] Can't be attacked ("probably not hittable, but they should die over time"), so no gold for one.
-- Lasts 60 s (Muzzy: "good", said while they could still be attacked; 30 s asked, see the end). Over the limit = the oldest crumbles. [C] All crumble when he dies. Give no sight.
+- [M] Lasts 30 s (picked 2026-12-26 over 60, since they can't be attacked: a refill every 6 s = exactly 5 in 30 s, so the most up takes constant dropping, "tight like Syndra's timing"). Over the limit = the oldest crumbles. [C] All crumble when he dies. Give no sight.
 
 ## W: widen
 | Rank | 1 | 2 | 3 | 4 | 5 |
@@ -98,6 +98,6 @@ Steady, rank 5, 40 Power, no Haste: 41 per s (Kel 94, Flin 102, Raina 71). Refil
 - Not attackable + blocks everyone: enemies can only dash, walk around or wait. First knob = how long they last.
 - Aura play too strong: per-pillar amounts, then W's time. Still no stun or root.
 
-## Open for Muzzy
-1. 60 s or 30 s per pillar, now they can't be attacked? Claude's pick 30: at rank 5 a refill every 6 s = exactly 5 in 30 s, so keeping the most up takes constant dropping, the Syndra feel. (LoL wiki: her spheres last 6 s; Heimerdinger's turrets last until destroyed.)
-2. Then the playable sketch.
+## Open for Muzzy: the sketch (notes/new-shaper/sketch/index.html, built 2026-12-26)
+Question: is hovering 5 pillars after R fun or fiddly? Max ranks, level 18, damage before Armor, W + R back in 8 s for testing. It counts explosions, time and misses.
+When he answers: save his copied values here, make them the sketch's defaults, then ask about the sim.
