@@ -1,0 +1,87 @@
+# Muzilius: kit + first balance pass (2026-12-26)
+
+Kit by Muzzy, numbers by Claude. PAPER numbers: compared with the roster's data (`node notes/new-shaper/muzilius_calc.js` from the repo root), not simulated, not played.
+Support / tank, melee, physical damage (thorns magical), Pure Shaper (no resource).
+Marks: [M] = Muzzy's design · [C] = a rule Claude added to make it work, his to veto.
+
+## Base stats = the tank block, unchanged
+Desecrator, Flin, Kahgen, Kel and Raina all share it (the game gives stats per class).
+| | Base | Per level |
+|---|---|---|
+| Health | 530 | +78 |
+| Health regen / 5 s | 8 | +0.75 |
+| Armor | 20 | +3.1 |
+| Magic Resistance | 33 | +1 |
+| Basic attack damage | 61 (+80% Power) | +2.85 |
+| Attack speed | one per 1.5 s | +2.4% |
+| Attack range / move speed | 130 / 385 | - |
+| Haste | 0.5 attack speed, 0.5 cooldown per point | - |
+
+## Passive: pillar auras
+- [M] Over 50% Health = buff for allies (him included). Under 50% = debuff on enemies. (His message said "below" twice; read from his later "over 50, under 50" list.)
+- [M] Each pillar whose circle you stand in adds the full amount again. No cap: 5 pillars is the most there can be, x2 with W = 10 times.
+- [C] Counts stats from ITEMS only: Health grows from 530 to 1,856 by level 18 on its own, which would light it for free.
+- [C] After a switch it holds at least 2 s, so it can't flicker around 50%.
+
+| Lights at (items) | Allies, per pillar | Enemies, per pillar | Most (5 pillars + W) |
+|---|---|---|---|
+| 400 Health | +5 (+0.75 per level) regen / 5 s | -6% healing received | 185 regen (level 18) / -60% |
+| 35 Haste | +5% attack speed | -5% attack speed | 50% |
+| 35 Power | +2 (+0.25 per level) physical on-hit | -2 (-0.25 per level) Power | 65 (level 18) |
+| 60 Armor + Magic Resistance together | attackers take 3 (+0.4 per level) magic per basic attack | being hit = -3% Armor and MR for 3 s, refreshes, doesn't add up per hit | 102 (level 18) / -30% |
+
+Why these thresholds: about one legendary each. First aura with the 1st legendary (real median 10.8 min), usually a second with the 2nd (17 min), three by the 3rd or 4th, all four only with a mixed build at the 4th or 5th. A pure Power build only ever gets one.
+
+## Q: drop a pillar
+| Rank | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Landing damage (+25% Power) | 40 | 60 | 80 | 100 | 120 |
+| New pillar every (s, Haste shortens) | 12 | 11 | 10 | 9 | 8 |
+| Most standing | 2 | 3 | 3 | 4 | 5 |
+| Basic attacks to destroy | 3 | 3 | 4 | 4 | 5 |
+- Range 700, falls 0.5 s after the cast, hits within 200, pushes 75 (about half a melee range).
+- [C] Holds 2 unused pillars. Each stands 60 s. One over the limit = the oldest crumbles, no damage.
+- Body = a round wall, 60 radius; dashes cross it. [C] Blocks enemies only, or he walls in his own team.
+- Only shaper basic attacks hurt it. Destroyed = no explosion.
+
+## W: widen
+| Rank | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Cooldown (s) | 16 | 15 | 14 | 13 | 12 |
+| Aura + explosion radius (normal 250) | 325 | 345 | 365 | 385 | 400 |
+- Lasts 4 s. Auras count double for everyone in them, allies and enemies.
+
+## E: explode the hovered pillar
+| Rank | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Damage (+40% Power) | 55 | 90 | 125 | 160 | 195 |
+- Range 1,000. 0.5 s between blasts, no other cooldown: pillars are the ammo (as Sakari's Ice Shards).
+- [C] Same target again within 3 s: that blast deals 50% (as Faris' and Mikella's repeat hits).
+
+## R: all pillars up, then down in a ring
+| Rank | 1 | 2 | 3 |
+|---|---|---|---|
+| Damage, once per enemy (+70% Power) | 150 | 250 | 350 |
+| Cooldown (s) | 130 | 120 | 110 |
+- Takes pillars within 1,500; 0.75 s in the air; ring of 300 around him, following him; each lands with 200 reach and pushes 75 inward.
+- [C] Fewer than 3 standing: new ones fall to make 3, so R is never empty.
+- Ring 300 > normal circle 250, but every rank of W reaches past 300: the middle of the ring is safe until W, then all circles cover it.
+- 5 pillars close the ring's landing zone; 3 or 4 leave gaps.
+
+## Against the roster (full combo, one target, everything hits, before Armor)
+| | Muzilius (R + all standing + 2 stored) | Tanks (Kel / Flin / Raina) |
+|---|---|---|
+| Level 6, 0 Power | 420 | 475 / 395 / 352 |
+| Level 11, 20 Power | 913 | 771 / 667 / 611 |
+| Level 18, 40 Power | 1,271 | 1,147 / 1,009 / 797 |
+| Rank 5 steady damage per s, 40 Power, no Haste | 43 | 94 / 102 / 71 |
+The highest tank burst, paid for with setup (about 40 s to refill 5 pillars) and about half the steady damage.
+
+## Watch
+- No stun, root or slow: every other tank has one. Walls + the ring must do that job.
+- Weak before the first aura (about 10 min).
+- Steady damage may be too low to clear or lane.
+- 5 pillars + W: the biggest swing in the kit, first knob = the per-pillar amounts.
+
+## Open questions for Muzzy
+1. Moving pillars: is R the only move? 2. Pillars block enemies only? 3. W's double for everyone, or only for Muzilius?

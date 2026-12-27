@@ -1,7 +1,7 @@
 # STATE — Dawngate research
 
 ## ▶ RESUME HERE (laptop, 2026-12-26 night): value engine steps 1 + 2 DELIVERED (merged to main, guide site updated; Muzzy: "1. yes"). NEXT: his kit idea for a new shaper
-- FIRST THING in the fresh chat (Muzzy: "after clear"): ask for his new-shaper kit idea, one question at a time: fantasy, abilities (passive, Q, W, E, R), role, which existing shaper's body fits. Collect only, build nothing (ROADMAP Ideas).
+- Muzilius (his new shaper): kit + first paper balance in notes/new-shaper/MUZILIUS.md (branch dev/muzilius). Next: his answers to the 3 open questions there, then ask before simulating or building anything.
 - Then: his notes from playing the builds and the restarted coach. Then steps 3-5 of notes/VALUE-ENGINE-AUDIT.md (group fights, Vim -> win chance, missing enemies): proposed, ask first. New work = a new dev/ branch from main.
 - Review of step 2: Claude read its own diff, no separate review run.
 - STEP 2, how: tools/style_worth.py rates all legendaries for each of the 20 playstyles with that style's own judge on the real clock (its header explains it) -> results/style_worth/<shaper>_<style>.json, then `tools/style_worth.py table` -> results/style_worth.json, which tools/live_coach/build.mjs reads. results/coach_worth.json stays on the old clock ON PURPOSE: old tools read it, and the coach only uses it for "Guide Build", which no shaper shows any more.
