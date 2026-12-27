@@ -249,3 +249,9 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - RESTART: mod.json (any other colour, size, strength; texts), icons, the aiming circle and range the player sees, aim snapping.
 - Switched on by test_lua in Muzilius-Dev/game/Start-Server.ini (before: Start-Server.before-live.ini). Tested in the match engine with hosttest/livetest.js (makes hostrun/livetest.lua, then run.ps1); the game's own 2 s reading is the way one_pillar.lua used, not yet seen with live.lua.
 - His screenshot of 00:53 (snowflakes, 7 m) was the OLD build: he had not restarted. He repeated the wish: ONLY Desecrator's ground effect with its circle, and the healing glow on the pillar, both blue for speed.
+
+### Q TUNED LIVE (2026-12-27 ~01:10, he was in a This PC match; live.lua WORKS in his real game, seen in the log)
+- [M] circle: "5 is much too small. go back to 7", then "7 is too small. go 10". Circle, aura reach and landing hit = 10 m. NOT CONFIRMED: he had not answered yet whether the drawn circle grew. In that match it was the 6 m picture stretched with SetScale; if the stretch does nothing, he judged a 6 m drawing. Ask again after a restart.
+- [M] fall: ".75 is far too slow. do .25 maybe?" = Q.fallTime 0.25.
+- INSTALLED for the next launcher start: drawn sizes are now 8 / 10 / 12 (not 4 / 5 / 6), strengths 25 / 50 / 75. Host tests fall, livetest, limit pass. Not seen on screen.
+- live.lua holds the stretched stand-in for that match and skips matches that start with the 10 m version. After his restart just use node tools/muzilius/live.js as normal; before it, the 8 / 10 / 12 pictures are not in his game.

@@ -11,7 +11,7 @@ P.crystalOwnRadius = 0.85  -- the crystal model at size 1
 P.aimMod = nUtil.SPID( "modifier_Muzilius_Q_Aim" )
 P.landEffect = nUtil.GetAsset( "SnowQueen_passive_crystal_respawn_effect.ServerEventDef" )
 P.breakSeconds = 2
--- the effects named muzilius_ are our own copies (mod.json, effects): silent, coloured, and drawn 4, 5 and 6 m wide
+-- the effects named muzilius_ are our own copies (mod.json, effects): silent, coloured, and drawn with a radius of 8, 10 and 12 m
 local function own( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
 local function sized( name ) return own( name .. "_" .. ability_Muzilius_Q_Pillar.auraRadius .. "m" ) end
 -- what a standing pillar shows, by its aura: the ground of Desecrator's ultimate and the healing glow on the crystal.
