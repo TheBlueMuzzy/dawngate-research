@@ -1,5 +1,6 @@
 -- Muzilius Q: slam a pillar. This file holds the numbers to play with; the pillar itself is modifier_Muzilius_Q_Pillar.
 -- Distances are metres (the sketch's units / 34). Tables are per rank. From notes/new-shaper/MUZILIUS.md, 2026-12-26.
+require( "Abilities!ability_Muzilius_W_Aura.lua" )
 ability_Muzilius_Q_Pillar = nAbility.create()
 local Q = ability_Muzilius_Q_Pillar
 
@@ -32,10 +33,7 @@ Q.pushRadius = 2.7            -- who gets moved out of the wall when it lands: o
 Q.auraRadius = 7              -- the circle (DECIDED: 7, seen as a true ring in the game): 5 to 14, whole metres (the drawn sizes, mod.json effects)
 Q.ringStrength = 100          -- how strong the ring draws, in %: 50, 75 or 100 (mod.json effects)
 Q.glow = true                 -- the healing effect on the crystal, in the aura's colour (DECIDED: on, blue = speed)
-Q.firstAura = "speed"         -- "speed" blue, "heal" green, "attack" purple. Until W exists every pillar has it (DECIDED: speed)
-Q.allySpeed = 0.15            -- per pillar. The Speed aura of rank 5, on every pillar until W exists
-Q.enemySlow = 0.20
-Q.slowLimit = 0.60            -- all pillars together
+-- the auras and their numbers: ability_Muzilius_W_Aura
 Q.apart = 7.4                 -- never closer to his other pillars, middle to middle (the aiming: modifier_Muzilius_Q_Aim)
 Q.auraStays = 1.5             -- seconds after leaving the circle
 -- ===============================
@@ -78,9 +76,9 @@ Q[ nAbilityFns.TranslateToken ] = function( p )
   elseif p.token == "lifespan" then
     p.translatedToken = nAbility.GetRankedValue( q.lifespan, p.rank )
   elseif p.token == "speed" then
-    p.translatedToken = q.allySpeed * 100
+    p.translatedToken = nAbility.GetRankedValue( ability_Muzilius_W_Aura.allySpeed, ability_Muzilius_W_Aura.Rank( p.myObjectID ) ) * 100
   elseif p.token == "slow" then
-    p.translatedToken = q.enemySlow * 100
+    p.translatedToken = nAbility.GetRankedValue( ability_Muzilius_W_Aura.enemySlow, ability_Muzilius_W_Aura.Rank( p.myObjectID ) ) * 100
   end
   return p.translatedToken
 end
@@ -141,8 +139,10 @@ Q[ nAbilityFns.Tick ] = function( p )
   muzilius_cast[ tostring( p.myObjectID ) ] = nGameSimulator.GetGameTime()
   p.heldID = nModifier.GetFirstModifierByGUID( p.myObjectID, q.heldMod )
   if p.heldID ~= nil and p.heldID ~= kObjIDNone then nModifier.DecrementStackCount( p.heldID ) end
+  local stance = ability_Muzilius_W_Aura.Stance( p.myObjectID )  -- the aura W shows at the press
   nThread.WaitForXSeconds( q.castTime, p.snapshot )
   p.modParams = nTable.CreateTable()
   nTable.SetTableValue( p.modParams, "pillarPosition", q.FreeSpot( p.myObjectID, p.targetPosition, nGameObject.GetFacing( p.myObjectID ) ) )
+  nTable.SetTableValue( p.modParams, "stance", stance )
   nModifier.RequestModifier( p.myObjectID, p.myObjectID, q.pillarMod, p.snapshot, p.rank, kZeroVector, p.modParams )
 end

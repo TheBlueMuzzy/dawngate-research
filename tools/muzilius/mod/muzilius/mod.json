@@ -26,8 +26,14 @@
       "passiveAbility": "modifier_Muzilius_Passive",
       "basicAbility": "ability_Muzilius_Basic",
       "specialAbility1": "ability_Muzilius_Q_Pillar",
+      "specialAbility2": "ability_Muzilius_W_Aura",
       "specialAbility3": "ability_Muzilius_E_Explode",
       "specialAbility4": "ability_Muzilius_R_Slam"
+    },
+    "tintedIcons": {
+      "muzilius_w_speed": { "from": "Heroes/Sculptor/shared/ui/textures/sculptor_w_active_full.dds", "hue": 212 },
+      "muzilius_w_heal": { "from": "Heroes/Sculptor/shared/ui/textures/sculptor_w_active_full.dds", "hue": 125 },
+      "muzilius_w_attack": { "from": "Heroes/Sculptor/shared/ui/textures/sculptor_w_active_full.dds", "hue": 280 }
     },
     "darkIcons": {
       "muzilius_e_dark": "Heroes/Sculptor/shared/ui/textures/sculptor_e_active_full.dds",
@@ -176,7 +182,10 @@
       "0x4d5a000c": "Blow up the pillar under the cursor.",
       "0x4d5a000d": "Upheaval",
       "0x4d5a000e": "Tears all of Muzilius's standing pillars out of the ground and slams them down in an even ring around the target point, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical damage once to every enemy hit.<br><br>For ~time~ seconds his pillars have a bigger ring, and the moved ones a ~stronger~% stronger aura. They can still be shattered.<br><br>Needs at least one standing pillar.",
-      "0x4d5a000f": "Slam all standing pillars down around the cursor."
+      "0x4d5a000f": "Slam all standing pillars down around the cursor.",
+      "0x4d5a0010": "Attune",
+      "0x4d5a0011": "Changes the aura of the pillars Muzilius drops from now on: Speed, then Heal, then Attack. Standing pillars keep theirs. The same auras add up.<br><br><font color=\"#66AAFF\">Speed</font>: allies move ~allySpeed~% faster, enemies ~enemySlow~% slower.<br><font color=\"#55FF55\">Heal</font>: allies gain ~heal~ (<font color=\"#55FF55\">+~addHeal~</font>) Health per second, enemies lose ~shred~% Armor and Magic Resistance per second, up to ~shredMost~%.<br><font color=\"#BB77FF\">Attack</font>: allies attack ~allyAttack~% faster, enemies ~enemyAttack~% slower.<br><br>No cooldown.",
+      "0x4d5a0012": "Change the aura of the next pillars: Speed, Heal or Attack."
     }
   }
 }

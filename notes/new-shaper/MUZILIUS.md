@@ -352,3 +352,11 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - [M] "let's stay within whatever dawngate standard shaper balances are. so his stat block should match really." DECIDED.
 - Compared in the game files with Desecrator, Flin, Kahgen, Kel, Raina: ClassAttributes already identical (only the bar differs). Fixed: own basic attack (ability_Muzilius_Basic: 61, not Renzo's 58; Haste rate 0.5, not 0.3; no more Renzo passive stones), Haste rate of Q and R 0.5 (was 0.6). hosttest/basic.lua PASS.
 - Recharge at rank 5 = 6 / (1 + 0.005 x Haste): match engine 6.20 / 5.74 / 4.36 s at 0 / 25 / 100. 3rd recharge before the first pillar times out: about 42 Haste. W slot still = Renzo's shield until W is built.
+
+### W = Attune (placeholder name), built 2026-12-27 ~12:10, needs the restart
+- ability_Muzilius_W_Aura: each press Speed > Heal > Attack > Speed, no cooldown, sets off no items. The next pillar takes the aura shown at the press of Q and keeps it, also through R. All aura numbers live at the top of that file, by W's rank (before W: Speed at rank 1 numbers; until now pillars always had rank 5's 15% / 20%).
+- The engine room (modifier_Muzilius_Passive) counts all three, same auras add up. Healing and Armor loss once a second (exact time). The game wants Armor loss as a MINUS (ArmorReductionPercentDecrease).
+- Icon: three one-colour copies of Renzo's W icon (`tintedIcons` in mod.json, our fork's newshaper.go); the client is told by message aura_<name>.
+- Tests in the match engine: auras, auras2, heal, wicon + all old ones PASS. Speed +13.5% where 15% was asked: 437 of 385 m-speed, not looked into (the game may soften high speeds). Two Attack pillars: a swing per 1.12 s (1.5 without). Two Heal: Armor loss stops at 20%.
+- New: hosttest/run.sh <seconds> <test>.
+- E range (12:15): [M] "i'm struggling to get in an make it work... the stun is important enough that I should have the same range of placing one as popping one." DECIDED 20.6 = Pillar's. Sent live to his match on the version he had (31946dd2); the drawn circle follows at the restart. hosttest/explode.lua PASS.

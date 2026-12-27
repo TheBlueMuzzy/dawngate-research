@@ -1,4 +1,4 @@
--- plays Q in a match of bots and prints what happens; ends with ALLDONE
+-- the fall: one Q, printed about every probe: ring, height of the falling crystal, when the wall, the hit and the aura come; ends with ALLDONE
 local out={}
 local function p(f,...) out[#out+1]=select('#',...)>0 and string.format(f,...) or f end
 T=T or {step=0,at=0,log={}}
@@ -24,22 +24,32 @@ S[0]=function()
   nAbility.GetAbilityRank=function(o,g) if same(o,T.m) then return 5 end return ar(o,g) end
   local f,n=nLocomotion.GetClosestPosition(T.m,spot) T.c=f and n or spot T.t0=now p('arena %.1f %.1f %.1f',T.c.x,T.c.y,T.c.z)
   local r=nModifier.RequestModifier(T.m,T.m,nUtil.SPID('modifier_Muzilius_Passive'),kObjIDNone,1,kZeroVector,nil) p('passive -> %s',tostring(r)) return 1 end
-S[1]=function() p('Q rank %s, aim %s, passive on',tostring(nAbility.GetAbilityRank(T.m,Q)),tostring(nModifier.AgentHasModifierMatchingGUID(T.m,nUtil.SPID('modifier_Muzilius_Q_Aim')))) put(T.m,at(-6,0)) put(T.e,at(1,0)) state('before') p('open spot gap %.2f',gap(at(0,0))) T.hp=nGameObject.GetHitPoints(T.e) cast(at(0,0)) return .75 end
-S[2]=function() state('landed 1') p('damage to E %.1f (after its armor), wall gap %.2f',T.hp-nGameObject.GetHitPoints(T.e),gap(at(0,0))) put(T.m,at(-3.5,0)) put(T.e,at(3.5,0)) return .5 end
-S[3]=function() state('both inside 1 circle') cast(at(7.4,0)) return 1 end
-S[4]=function() put(T.m,at(3.7,0)) put(T.e,at(3.7,1)) return .5 end
-S[5]=function() state('both between 2 pillars') put(T.m,at(-16,0)) put(T.e,at(-18,0)) return 1 end
-S[6]=function() state('left 1 s ago') return 1 end
-S[7]=function() state('left 2 s ago') for i=1,2 do T.n=(T.n or 1)+1 end cast(at(-16,8)) return 1 end
-S[8]=function() put(T.m,at(-16,0)) cast(at(-16,-8)) return 1 end
-S[9]=function() state('4 dropped') return 6 end
-S[10]=function() state('refilled') put(T.m,at(-16,0)) cast(at(-24,0)) return 1.5 end
-S[11]=function() state('5th') T.wait=0 return 5 end
-S[12]=function() put(T.m,at(-16,0)) cast(at(-30,8)) return 1.5 end
-S[13]=function() state('6th (limit 5, the first must go)') p('first spot gap %.2f',gap(at(0,0))) nGameObject.TakeDamage(kObjIDNone,T.m,99999,0,nDescriptors.IsTrueDamage,kZeroVector) return 1 end
-S[14]=function() state('he is dead') return 14 end
-S[15]=function() state('30 s after the last ones') return 9 end
-S[16]=function() state('end') p('ALLDONE') return 99 end
+local function fx() local l={} for _,n in pairs(T.fx) do l[#l+1]=n end table.sort(l) return table.concat(l,' ') end
+-- R: three standing pillars move to an even ring, hit each enemy once, bigger rings and stronger aura for a while
+local X,R=nUtil.SPID("ability_Muzilius_E_Explode"),nUtil.SPID("ability_Muzilius_R_Slam")
+local function req(a,slot,pos,rank) local r,w=nAbility.RequestAbility(a,T.m,kObjIDNone,pos,rank,0,slot,kObjIDNone,true,false,nil) if not r then p("refused: %s",tostring(w)) end end
+local function spots() local l={} for _,x in ipairs(muzilius_pillars) do l[#l+1]=string.format("(%.1f,%.1f) ring %d x%.1f",x.pos.x-T.c.x,x.pos.y-T.c.y,x.circle,x.strength) end return #l.." standing: "..table.concat(l," ") end
+local W,Bs=nUtil.SPID("ability_Muzilius_W_Aura"),nUtil.SPID("ability_Muzilius_Basic")
+local function hp(o) return nGameObject.GetHitPoints(o) end
+local function names() local l={} for _,x in ipairs(muzilius_pillars) do l[#l+1]=x.aura end return table.concat(l," ") end
+if T.swing then local h=hp(T.e) if T.sh and h<T.sh-3 then T.hits[#T.hits+1]={now,T.sh-h} end T.sh=h
+  if nAbility.GetCooldownRemaining(T.m,Bs)<=0 then nAbility.RequestAbility(Bs,T.m,T.e,nGameObject.GetPosition(T.e),1,0,nAbilitySlot.Basic,kObjIDNone,true,false,nil) end end
+local function rate() local n=#T.hits if n<2 then return -1,0 end return (T.hits[n][1]-T.hits[1][1])/(n-1),T.hits[n][2] end
+local function far() local l,a={},nGameObject.GetPosition(T.m) for _,x in ipairs(muzilius_pillars) do l[#l+1]=string.format("%s %.1f m",x.aura,dist(a,x.pos)) end return table.concat(l,", ") end
+local function up(o) nGameObject.HealDamage(kObjIDNone,o,5000,0,0,false,false,false,false) end
+local function press() req(W,nAbilitySlot.W,nGameObject.GetPosition(T.m),5) end
+-- W: the order, a pillar keeps its aura, Speed and Heal two sides
+S[1]=function() put(T.m,at(0,0)) put(T.e,at(0,-40)) T.sm=speed(T.m) T.se=speed(T.e) cast(at(4,0)) return 1.7 end
+S[2]=function() p("Speed: him %.2f (1.15), %.0f from %.0f; %s",speed(T.m)/T.sm,speed(T.m),T.sm,far()) put(T.e,at(5,3)) return .5 end
+S[3]=function() p("Speed: enemy %.2f (0.80)",speed(T.e)/T.se) press() return .4 end
+S[4]=function() cast(at(-4,0)) return 1.7 end
+S[5]=function() p("standing: %s (must be speed heal)",names()) put(T.e,at(0,-40)) nAttribute.AddAttributeModifier(T.m,nAttributeType.MaxHealth,1000,nAttributeOp.kAdd) return .3 end
+S[6]=function() T.h=hp(T.m) p("Health %.0f of %.0f; %s",T.h,nAttribute.GetAttributeValue(T.m,nAttributeType.MaxHealth),far()) return 4 end
+S[7]=function() p("Heal: %.1f per second (6 + his own 1.6)",(hp(T.m)-T.h)/4) press() return .4 end
+S[8]=function() cast(at(0,-9)) return 1.7 end
+S[9]=function() p("standing: %s (must be speed heal attack)",names()) press() return .4 end
+S[10]=function() p("next aura: %s (must be speed)",ability_Muzilius_W_Aura.order[ability_Muzilius_W_Aura.Stance(T.m)]) req(R,nAbilitySlot.R,at(0,0),3) return 1.6 end
+S[11]=function() p("after R: %s (must be speed heal attack)",names()) p("ALLDONE") return 99 end
 if now>=T.at and S[T.step] then
   if T.step==0 and T.said then else T.said=T.step==0 end
   local ok,r=pcall(S[T.step]) if not ok then p('STEP %d ERROR %s',T.step,tostring(r)) r=1 end

@@ -86,10 +86,11 @@ R[ nAbilityFns.Tick ] = function( p )
   for _, pillar in ipairs( mine ) do pillar.over = true end  -- they clear themselves away
   muzilius_big[ tostring( me ) ] = { circle = r.circle, stronger = r.stronger, till = nGameSimulator.GetGameTime() + r.air + r.time }
   local qRank = math.max( 1, nAbility.GetAbilityRank( me, r.qAbility ) or 1 )
-  for _, spot in ipairs( spots ) do
+  for i, spot in ipairs( spots ) do
     local params = nTable.CreateTable()
     nTable.SetTableValue( params, "pillarPosition", spot )
     nTable.SetTableValue( params, "air", r.air )
+    nTable.SetTableValue( params, "stance", mine[ i ].stance or 1 )  -- they keep their auras
     nModifier.RequestModifier( me, me, ability_Muzilius_Q_Pillar.pillarMod, p.snapshot, qRank, kZeroVector, params )
   end
   nThread.WaitForXSeconds( r.air, kObjIDNone )

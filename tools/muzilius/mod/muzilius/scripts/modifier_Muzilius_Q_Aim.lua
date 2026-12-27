@@ -63,6 +63,10 @@ A[ nAbilityFns.ClientTick ] = function( p )
 end
 A[ nAbilityFns.ClientEvent ] = function( p )
   -- by place, not by object: pillars never stand within 7 m of each other, and an object that is gone can't be named
+  if string.sub( p.eventID, 1, 5 ) == "aura_" then  -- his W: the icon's colour
+    if p.myObjectID == nClient.GetMyPlayerObjectId() then muzilius_shown = string.sub( p.eventID, 6 ) end
+    return
+  end
   local at = p.forcefieldLocation
   for i = #p.forcefields, 1, -1 do
     local dx, dy = p.forcefields[ i ].x - at.x, p.forcefields[ i ].y - at.y

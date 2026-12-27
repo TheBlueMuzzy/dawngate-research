@@ -72,56 +72,85 @@ end
 muzilius_auras = muzilius_auras or { next = 0, shapers = {} }
 
 -- give a shaper this much of a stat from the pillars, instead of what he had from them
-local function setStat( s, stat, amount )
+local function setStat( s, stat, amount, op )
   local had = s.stats[ stat ]
   if had ~= nil and had.amount == amount then return end
   if had ~= nil then nAttribute.RemoveAttributeModifier( s.id, had.token ) s.stats[ stat ] = nil end
-  if amount > 0 then
-    s.stats[ stat ] = { amount = amount, token = nAttribute.AddAttributeModifier( s.id, nAttributeType[ stat ], amount, nAttributeOp.kAdd ) }
+  if amount ~= 0 then
+    s.stats[ stat ] = { amount = amount, token = nAttribute.AddAttributeModifier( s.id, nAttributeType[ stat ], amount, op or nAttributeOp.kAdd ) }
   end
 end
--- more pillars count at once, fewer only after auraStays seconds
-local function keep( had, count, t )
-  if count >= had.count then
-    had.count, had.till = count, t + ability_Muzilius_Q_Pillar.auraStays
+-- more counts at once, less only after auraStays seconds
+local function keep( s, name, amount, t )
+  local had = s.kept[ name ] or { amount = 0, till = 0 }
+  s.kept[ name ] = had
+  if amount >= had.amount then
+    had.amount, had.till = amount, t + ability_Muzilius_Q_Pillar.auraStays
   elseif t >= had.till then
-    had.count = count
+    had.amount = amount
   end
-  return had.count
+  return had.amount
 end
 
 local function auras( t )
-  local all, q = muzilius_auras, ability_Muzilius_Q_Pillar
+  local all, q, w = muzilius_auras, ability_Muzilius_Q_Pillar, ability_Muzilius_W_Aura
   if t < all.next then return end
   all.next = t + modifier_Muzilius_Passive.every * 0.9
+  local pulse = t >= ( all.pulse or 0 )  -- healing and shred go once a second
+  if pulse then all.pulse = math.max( ( all.pulse or t ) + 1, t + 0.5 ) end  -- keeps exact time
   for player = 0, 9 do
     local id = nPlayer.GetPlayerControlledObjectID( player )
     if id ~= nil and id ~= kObjIDNone then
       local s = all.shapers[ player ]
-      if s == nil or s.id ~= id then
-        s = { id = id, stats = {}, good = { count = 0, till = 0 }, bad = { count = 0, till = 0 } }
+      if s == nil or s.id ~= id or s.kept == nil then
+        s = { id = id, stats = {}, kept = {}, shred = 0, shredTill = 0 }
         all.shapers[ player ] = s
       end
-      local good, bad = 0, 0
-      if nGameObject.IsAlive( id ) then
+      local good, bad = { speed = 0, attack = 0 }, { speed = 0, attack = 0 }
+      local heals, shred, most = {}, 0, 0
+      local alive = nGameObject.IsAlive( id )
+      if alive then
         local at, team = nGameObject.GetPosition( id ), nGameObject.GetTeam( id )
         for _, pillar in ipairs( muzilius_pillars ) do
           local dx, dy = at.x - pillar.pos.x, at.y - pillar.pos.y
-          local circle, much = pillar.circle or q.auraRadius, pillar.strength or 1
-          if pillar.aura == "speed" and dx * dx + dy * dy <= circle * circle then
-            if pillar.team == team then good = good + much else bad = bad + much end
+          local circle, much, aura = pillar.circle or q.auraRadius, pillar.strength or 1, pillar.aura
+          if dx * dx + dy * dy <= circle * circle then
+            local ally, rank = pillar.team == team, w.Rank( pillar.caster )
+            local function of( list ) return nAbility.GetRankedValue( list, rank ) * much end
+            if aura == "heal" then
+              if ally then
+                local h = heals[ tostring( pillar.caster ) ] or { amount = 0, snapshot = pillar.snapshot }
+                heals[ tostring( pillar.caster ) ] = h
+                h.amount = h.amount + of( w.heal ) + nAttribute.GetAttributeValue( pillar.caster, nAttributeType.Power ) * w.healCoefficient * much
+              else
+                shred, most = shred + of( w.shred ), math.max( most, nAbility.GetRankedValue( w.shredMost, rank ) )
+              end
+            elseif ally then
+              good[ aura ] = good[ aura ] + of( aura == "speed" and w.allySpeed or w.allyAttack )
+            else
+              bad[ aura ] = bad[ aura ] + of( aura == "speed" and w.enemySlow or w.enemyAttack )
+            end
           end
         end
-        good, bad = keep( s.good, good, t ), keep( s.bad, bad, t )
+        if pulse then
+          for _, h in pairs( heals ) do nGameObject.HealDamage( h.snapshot, id, h.amount, 0, 0, false, false, false, false ) end
+          if shred > 0 then s.shred, s.shredTill = math.max( s.shred, math.min( most, s.shred + shred ) ), t + w.shredStays end
+        end
       else
-        s.good.count, s.bad.count = 0, 0
+        s.kept, s.shredTill = {}, 0
       end
-      setStat( s, "MovementSpeedPercentIncrease", good * q.allySpeed )
-      setStat( s, "MovementSpeedPercentDecrease", math.min( bad * q.enemySlow, q.slowLimit ) )
-      if good > 0 and s.picture == nil then
+      if t >= s.shredTill then s.shred = 0 end
+      local faster = keep( s, "MovementSpeedPercentIncrease", good.speed, t )
+      setStat( s, "MovementSpeedPercentIncrease", faster )
+      setStat( s, "MovementSpeedPercentDecrease", math.min( keep( s, "MovementSpeedPercentDecrease", bad.speed, t ), w.slowLimit ) )
+      setStat( s, "AttackSpeedIncrease", keep( s, "AttackSpeedIncrease", good.attack, t ) )
+      setStat( s, "AttackSpeedDecrease", math.min( keep( s, "AttackSpeedDecrease", bad.attack, t ), w.slowLimit ), nAttributeOp.kMultiplyAdd )
+      setStat( s, "ArmorReductionPercentDecrease", -s.shred )  -- the game wants a minus here
+      setStat( s, "MagicResistReductionPercentDecrease", -s.shred )
+      if faster > 0 and s.picture == nil then
         s.picture = nEffect.CreateEffect( true, modifier_Muzilius_Passive.hasteEffect, id, kZeroVector, kZeroVector, id,
           nGameObject.GetTeam( id ), 0, kObjIDNone, kZeroVector, 0 )
-      elseif good == 0 and s.picture ~= nil then
+      elseif faster == 0 and s.picture ~= nil then
         nEffect.DestroyEffect( id, false, s.picture )
         s.picture = nil
       end

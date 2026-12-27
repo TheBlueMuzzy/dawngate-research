@@ -5,7 +5,7 @@ ability_Muzilius_E_Explode = nAbility.create()
 local E = ability_Muzilius_E_Explode
 
 -- ===== values to play with =====
-E.range = { 18 }               -- how far away the pillar may be: shorter than Q.range (DECIDED: he should be in the action)
+E.range = { 20.6 }             -- how far away the pillar may be: the same as Q.range (DECIDED)
 E.damage = { 40, 55, 75, 90, 110 }  -- every blast does all of it, also on the same enemy (DECIDED: no half rule)
 E.damageCoefficient = 0.2      -- + this much of his Power
 E.stun = 0.5                   -- seconds: a stutter, as short as the game's own shortest (DECIDED). Everyone but minions. 0 = none

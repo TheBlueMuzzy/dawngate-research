@@ -140,9 +140,11 @@ P[ nAbilityFns.Tick ] = function( p )
       kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   end
   local circle, stronger = m.Circle( p.myObjectID )
-  p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = q.firstAura, circle = circle,
+  p.stance = p.stance or 1
+  local aura = ability_Muzilius_W_Aura.order[ p.stance ]
+  p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = aura, stance = p.stance, snapshot = p.snapshot, circle = circle,
     strength = p.air ~= nil and stronger or 1 }
-  p.looks = m.Looks( q.firstAura, circle )
+  p.looks = m.Looks( aura, circle )
   muzilius_pillars[ #muzilius_pillars + 1 ] = p.entry
   crumble( p, nAbility.GetRankedValue( q.standing, p.rank ) )
   land( p )
@@ -156,7 +158,7 @@ P[ nAbilityFns.Tick ] = function( p )
     p.entry.strength = p.air ~= nil and much or 1
     if now ~= p.entry.circle then  -- his R began or ended: another ring
       p.entry.circle = now
-      p.looks = m.Looks( q.firstAura, now )
+      p.looks = m.Looks( aura, now )
       local s = p.shown[ 1 ]
       if s ~= nil then wipe( s.now ) wipe( s.old ) s.now, s.old, s.next = nil, nil, t end
     end
