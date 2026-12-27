@@ -2,7 +2,7 @@
 
 **Called Muzilius until 2026-12-27.** Muzzy renamed the shaper to Beryl, a woman; the name was changed everywhere, also in the old quotes below. Older lines still say "he" and "him" for her. The body is still Renzo's.
 
-Who she is (lore by Muzzy: a future-crafter like Tess, her pillars are big crystals with tech attached, a bandolier of crystals makes her aura, her weapons are crystal gauntlets). Bio by Claude, in mod.json (`about` and text 0x0e5354e1). Claude's additions, not confirmed: Luccona (Tess's city), the Spirit of Harmony (no shipped shaper has it), older than Tess.
+Who she is (lore by Muzzy: a future-crafter like Tess, her pillars are big crystals with tech attached, a bandolier of crystals makes her aura, her weapons are crystal gauntlets). Bio by Claude, in mod.json (`about` and text 0x0e5354e1). Claude's additions, OK'd by Muzzy 2026-12-27 ("sure"): Luccona (Tess's city), the Spirit of Harmony (no shipped shaper has it), older than Tess.
 > Beryl was cutting crystal in the workshops of Luccona before Tess was old enough to steal her first boat. The merchant princes wanted jewels that sparkled; she wired hers to copper and clockwork, and made them sing. The Spirit of Harmony heard, and joined in. Now she wades into battle with crystal fists and a humming bandolier, raising pillars that shelter her friends and shatter her foes.
 
 (The launcher takes at most 400 characters for `about`, or it leaves the whole mod out.)
