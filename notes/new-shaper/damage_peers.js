@@ -1,4 +1,4 @@
-// Muzilius's damage next to other shapers' (2026-12-27). node notes/new-shaper/damage_peers.js
+// Beryl's damage next to other shapers' (2026-12-27). node notes/new-shaper/damage_peers.js
 // One target, everything hits, no Haste, no items but the stated Power, before Armor / Magic Resistance, no R.
 // Numbers: data/shapers_*.json + the game's scripts. [damage by rank, Power ratio, cooldown by rank, hits]
 const K = {
@@ -49,5 +49,5 @@ if (require.main === module) for (const [name, L, R, P] of cases) {
     for (const a of all) console.log('  ' + g.padEnd(8), a[0].padEnd(12), ...a.slice(1).map(x => x.toFixed(0).padStart(6)))
     console.log('  ' + g.padEnd(8), 'AVERAGE'.padEnd(12), ...[1, 2, 3, 4].map(i => (all.reduce((s, a) => s + a[i], 0) / all.length).toFixed(0).padStart(6))) }
   const row = o => [5, 10].map(T => muz(R, P, T, o).d).concat(muz(R, P, 60, o).d / 60)
-  console.log('  Muzilius                ', ...row({}).map(x => x.toFixed(0).padStart(6)), basics(AA.Tank, L, P).toFixed(0).padStart(6))
+  console.log('  Beryl                ', ...row({}).map(x => x.toFixed(0).padStart(6)), basics(AA.Tank, L, P).toFixed(0).padStart(6))
 }

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- /sketch starter (BMUZ). The planner's Sketches tab uses the title as the tab name and the description as its blurb. -->
-<title>Muzilius: pillar feel test</title>
-<meta name="description" content="Play Muzilius' kit (version 3) against dummies: pick an aura with W, slam it down with Q, explode with E, slam the lot around your cursor with R. Look for: do you choose the aura, or just press Q?">
-<meta name="claude:search" content="A playable top-down test arena for a MOBA character called Muzilius who slams down stone pillars. W cycles the aura the next pillar gets (attack speed, movement, healing and shred), Q drops it, E explodes the pillar under the cursor, R slams all pillars in a circle around the cursor. Sliders tune the feel. Also called: ability sandbox, pillar feel test.">
+<title>Beryl: pillar feel test</title>
+<meta name="description" content="Play Beryl' kit (version 3) against dummies: pick an aura with W, slam it down with Q, explode with E, slam the lot around your cursor with R. Look for: do you choose the aura, or just press Q?">
+<meta name="claude:search" content="A playable top-down test arena for a MOBA character called Beryl who slams down stone pillars. W cycles the aura the next pillar gets (attack speed, movement, healing and shred), Q drops it, E explodes the pillar under the cursor, R slams all pillars in a circle around the cursor. Sliders tune the feel. Also called: ability sandbox, pillar feel test.">
 <style>
   :root { --bg: #05070d; --panel: #0b1224f0; --line: #1e293b; --ink: #e2e8f0; --dim: #64748b; --accent: #a855f7; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: #cbd5e1;
@@ -50,7 +50,7 @@
   #presets .pw i:hover { color: #fca5a5; }
   #presets .add { border-style: dashed; color: #94a3b8; }
   #bCopy { display: block; margin-top: 10px; width: 100%; }
-  /* Muzilius */
+  /* Beryl */
   body.side .bar { margin: 0 auto; }
   #opts { top: 56px; flex-wrap: wrap; padding: 0 16px; max-width: 760px; }
   #opts button { flex: 1 1 150px; min-height: 32px; font-size: 12px; }
@@ -84,7 +84,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 
-// ===== Tweakable values. Numbers = notes/new-shaper/MUZILIUS.md version 3, everything at max rank, level 18, 40 Power. =====
+// ===== Tweakable values. Numbers = notes/new-shaper/BERYL.md version 3, everything at max rank, level 18, 40 Power. =====
 const GOO = {
   lifetime: 30,    // s a pillar stands
   refill: 6,       // s per new pillar
@@ -334,7 +334,7 @@ function draw() {
   for (const p of ups) things.push([p.y, () => pillarAt(p, 0, p === hot && dist(p, me) <= FIX.eRange, dist(p, me) <= FIX.eRange ? 1 : 0.5)]);
   const tag = (u, c) => { const t = tags(u); return t.length ? { s: t.join(' · '), c } : null; };
   for (const f of foes) if (f.dead <= 0) things.push([f.y, () => { if (f.on.mv < 0) disc(f.x, f.y, 62, '#3b82f655', '#93c5fd', 3); body(f, f.on.mv < 0 ? '#60a5fa' : '#e11d48', f.name, f.hp / FIX.hp, tag(f, '#fda4af')); }]);
-  things.push([me.y, () => body(me, '#a78bfa', 'Muzilius', me.hp / FIX.hp, tag(me, '#fde047'))]);
+  things.push([me.y, () => body(me, '#a78bfa', 'Beryl', me.hp / FIX.hp, tag(me, '#fde047'))]);
   things.push([ally.y, () => body(ally, '#38bdf8', 'Your carry', ally.hp / FIX.hp, tag(ally, '#fde047'))]);
   things.sort((a, b) => a[0] - b[0]); for (const t of things) t[1]();
   for (const p of pillars) if (p.state === 'fall') { const k = p.t / FIX.qFall; pillarAt(p, 1500 * (1 - k * k), false, Math.min(1, k * 2)); }

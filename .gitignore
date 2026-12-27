@@ -6,6 +6,6 @@ results/live_feed/
 results/live_coach/
 
 results/clock_?.log
-tools/muzilius/hosttest/hostrun/
+tools/beryl/hosttest/hostrun/
 
-tools/muzilius/live.lua
+tools/beryl/live.lua
