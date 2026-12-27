@@ -1,7 +1,8 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (laptop, 2026-12-26 ~22:50): MUZILIUS, his new shaper, in the real game. Branch dev/muzilius
-- **NOW: test 15 is LIVE, waiting for his look** (heal on Desecrator's circle; speed + slow silent, needs one game restart). A file of ours sits in the laptop's game folder: client game/Data/zz_Muzilius.snap (remove before main-server play). Then: heal on the silent circle, Attack look, real healing. All of it: end of notes/new-shaper/MUZILIUS.md. Read that file first.
+## ▶ RESUME HERE (laptop, 2026-12-26 ~23:30): MUZILIUS, his new shaper, in the real game. Branch dev/muzilius
+- **DO NEXT (he asked for it, then cleared): make Muzilius his own shaper**, last in the shaper list, Sakari's model, tank stats, Q = the pillar, W = switch aura with a green / blue / purple icon. No E or R yet. His words, steps, knowns and unknowns: end of notes/new-shaper/MUZILIUS.md, "NEXT CHAT: Muzilius as his own shaper". Read that file first. Ask first: after his restart, is pillar 2 silent with the speed and slow looks?
+- A file of ours sits in the laptop's Dawngate folder: client game/Data/zz_Muzilius.snap. Remove it before he plays on the main server.
 - Works in his real matches: Sakari's W = a pillar for 30 s, 2.25 m crystal + 2.7 m wall (DECIDED), Sakari's spacing stays (DECIDED), Speed aura +15% / -20% per pillar adds up, 7 m reach, blue circle of Desecrator's ultimate shows and stays. Script: tools/muzilius/one_pillar.lua, edits go live in seconds: dry-run a copy first.
 - After that: a look per aura, Attack and Heal auras, W to switch, E explode, R slam. Kit version 3 on paper + sketch: notes/new-shaper/ (he has not given notes on the version 3 sketch yet).
 - Before this: value engine steps 1 + 2 DELIVERED (merged to main, guide site updated).
