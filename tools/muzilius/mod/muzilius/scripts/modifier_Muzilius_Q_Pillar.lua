@@ -69,6 +69,8 @@ end
 local function fall( p )
   local q, m = ability_Muzilius_Q_Pillar, modifier_Muzilius_Q_Pillar
   local to = p.pillarPosition
+  p.spot = { caster = p.myObjectID, pos = to }
+  muzilius_spots[ #muzilius_spots + 1 ] = p.spot  -- keeps the next one away
   p.warning = ground( sized( "muzilius_warning" ), p )  -- the ring of Desecrator's E
   p.fallingID = nObjectManager.CreateObject( m.crystal, p.myTeam, nVector.create( to.x, to.y, to.z + q.fallHeight ), p.turn,
     q.crystalRadius / m.crystalOwnRadius )
@@ -168,6 +170,9 @@ P.Clear = function( p )
   modifier_Muzilius_Q_Pillar.Landed( p )
   for i = #muzilius_pillars, 1, -1 do
     if muzilius_pillars[ i ] == p.entry then table.remove( muzilius_pillars, i ) end
+  end
+  for i = #muzilius_spots, 1, -1 do
+    if muzilius_spots[ i ] == p.spot then table.remove( muzilius_spots, i ) end
   end
   for _, s in pairs( p.shown or {} ) do wipe( s.now ) wipe( s.old ) end
   p.shown = {}

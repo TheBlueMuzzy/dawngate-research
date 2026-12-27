@@ -29,6 +29,7 @@ Q.firstAura = "speed"         -- "speed" blue, "heal" green, "attack" purple. Un
 Q.allySpeed = 0.15            -- per pillar. The Speed aura of rank 5, on every pillar until W exists
 Q.enemySlow = 0.20
 Q.slowLimit = 0.60            -- all pillars together
+Q.apart = 7.4                 -- never closer to his other pillars, middle to middle (the aiming: modifier_Muzilius_Q_Aim)
 Q.auraStays = 1.5             -- seconds after leaving the circle
 -- ===============================
 
@@ -74,6 +75,42 @@ Q[ nAbilityFns.TranslateToken ] = function( p )
   return p.translatedToken
 end
 
+-- where his pillars are or are coming down: { caster, pos }. The pillar adds itself when it starts to fall
+muzilius_spots = muzilius_spots or {}
+
+-- The match's own check of the gap. The aiming already keeps it, but it knows a pillar only once that one falls, so
+-- two quick casts could land on one spot. Too close = the nearest place around that pillar that is far enough from all.
+Q.FreeSpot = function( caster, want, facing )
+  local q = ability_Muzilius_Q_Pillar
+  local function nearest( at )
+    local spot, far = nil, q.apart - 0.05
+    for _, s in ipairs( muzilius_spots ) do
+      local dx, dy = at.x - s.pos.x, at.y - s.pos.y
+      local this = math.sqrt( dx * dx + dy * dy )
+      if s.caster == caster and this < far then spot, far = s.pos, this end
+    end
+    return spot
+  end
+  local near = nearest( want )
+  if near == nil then return want end
+  local dx, dy = want.x - near.x, want.y - near.y
+  if dx * dx + dy * dy < 0.01 then dx, dy = facing.x, facing.y end
+  local way = math.atan2( dy, dx )
+  local second
+  for step = 0, 12 do
+    for side = 1, -1, -2 do
+      local turn = way + side * step * math.pi / 12
+      local at = nVector.create( near.x + q.apart * math.cos( turn ), near.y + q.apart * math.sin( turn ), want.z )
+      if nearest( at ) == nil then
+        second = second or at
+        local found, free = nLocomotion.GetClosestPosition( caster, at )
+        if found and free ~= nil and nVector.distance( free, at ) < 1 then return at end  -- open ground
+      end
+    end
+  end
+  return second or want
+end
+
 Q[ nAbilityFns.CanUse ] = function( p )
   p.heldID = nModifier.GetFirstModifierByGUID( p.myObjectID, ability_Muzilius_Q_Pillar.heldMod )
   return p.heldID ~= nil and p.heldID ~= kObjIDNone and nModifier.GetStackCount( p.heldID ) > 0
@@ -87,6 +124,6 @@ Q[ nAbilityFns.Tick ] = function( p )
   p.heldID = nModifier.GetFirstModifierByGUID( p.myObjectID, q.heldMod )
   if p.heldID ~= nil and p.heldID ~= kObjIDNone then nModifier.DecrementStackCount( p.heldID ) end
   p.modParams = nTable.CreateTable()
-  nTable.SetTableValue( p.modParams, "pillarPosition", p.targetPosition )
+  nTable.SetTableValue( p.modParams, "pillarPosition", q.FreeSpot( p.myObjectID, p.targetPosition, nGameObject.GetFacing( p.myObjectID ) ) )
   nModifier.RequestModifier( p.myObjectID, p.myObjectID, q.pillarMod, p.snapshot, p.rank, kZeroVector, p.modParams )
 end
