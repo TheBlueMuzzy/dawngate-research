@@ -1,14 +1,12 @@
 -- Aiming, on his own screen: near a standing pillar the next one snaps to a fixed distance, so a gap always stays
--- (DECIDED: "i can't full trap someone"). Sakari's rule and pictures, written again for him.
+-- (DECIDED: "i can't full trap someone"). Sakari's rule, written again for him.
+-- No picture (DECIDED 2026-12-27: Sakari's ring of runes is gone): the warning ring shows where it lands.
 modifier_Muzilius_Q_Aim = nAbility.create()
 local A = modifier_Muzilius_Q_Aim
 A.deactivationType = nDeactivationType.OnAgentDestroyed
 A.activationType = nActivationType.Unique
 A.apart = 7.4        -- middle to middle
 A.snapsWithin = 11   -- the cursor this close to a pillar = it snaps
-A.object = nUtil.GetAsset( "LuaJobObjectWithGraphicsClientOnly.Noun" )
-A.effect = nUtil.GetAsset( "SnowQueen_W_forcefield_feedback_effect.ServerEventDef" )
-A.badSpotEffect = nUtil.GetAsset( "SnowQueen_W_forcefield_feedback_effect_red.ServerEventDef" )
 A.qAbility = nUtil.SPID( "ability_Muzilius_Q_Pillar" )
 A.heldMod = nUtil.SPID( "modifier_Muzilius_Q_Held" )
 nAbility.RegisterAbility( "modifier_Muzilius_Q_Aim" )
@@ -24,13 +22,6 @@ A[ nAbilityFns.ClientTick ] = function( p )
   local a = modifier_Muzilius_Q_Aim
   nThread.WaitForXSeconds( 1, kObjIDNone )
   if p.myObjectID ~= nClient.GetMyPlayerObjectId() then return end
-  local function show( effect )
-    return nEffect.CreateEffect( true, effect, p.feedbackObject, kZeroVector, kZeroVector, p.myCasterID, p.myCasterTeam, 0,
-      kObjIDNone, kZeroVector, 0 )
-  end
-  p.feedbackObject = nObjectManager.CreateObject( a.object, p.myCasterTeam, kZeroVector, kIdentityQuaternion, 1 )
-  p.feedbackEffect, p.red = show( a.effect ), false
-  nGameObject.SetIsVisible( p.feedbackObject, false )
   local lastWay = kForwardVector
   while true do
     muzilius_mine = #p.forcefields  -- E and R show a dark icon at 0
@@ -47,16 +38,8 @@ A[ nAbilityFns.ClientTick ] = function( p )
       if way.x == 0 and way.y == 0 then way = lastWay end
       lastWay = way
       p.castPosition = near + nVector.normalize( way ) * a.apart
-      nGameObject.SetPosition( p.feedbackObject, p.castPosition )
-      local bad = not nClient.IsValidTerrainTargetPosition( p.castPosition )
-      if bad ~= p.red then
-        nEffect.DestroyEffect( p.feedbackObject, true, p.feedbackEffect )
-        p.feedbackEffect, p.red = show( bad and a.badSpotEffect or a.effect ), bad
-      end
-      nGameObject.SetIsVisible( p.feedbackObject, true )
     else
       p.castPosition = kZeroVector
-      nGameObject.SetIsVisible( p.feedbackObject, false )
     end
     coroutine.yield()
   end
@@ -80,6 +63,4 @@ A[ nAbilityFns.ClientOnAbilityRequest ] = function( p )
   end
   return p.abilityRequestTarget, p.abilityRequestTargetPosition
 end
-A[ nAbilityFns.ClientDeactivate ] = function( p )
-  if p.feedbackObject ~= nil then nGameObject.MarkForDelete( p.feedbackObject ) end
-end
+
