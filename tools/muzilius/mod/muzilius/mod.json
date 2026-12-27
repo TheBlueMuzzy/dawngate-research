@@ -24,7 +24,8 @@
     },
     "abilities": {
       "passiveAbility": "modifier_Muzilius_Passive",
-      "specialAbility1": "ability_Muzilius_Q_Pillar"
+      "specialAbility1": "ability_Muzilius_Q_Pillar",
+      "specialAbility3": "ability_Muzilius_E_Explode"
     },
     "effects": {
       "muzilius_slam_40": {"from": "enforcer_default_e_aoe_ground_impact_effect", "scale": 0.4},
@@ -163,7 +164,10 @@
       "0x4d5a0006": "Next pillar",
       "0x4d5a0007": "Muzilius is readying another pillar.",
       "0x4d5a0008": "No passive",
-      "0x4d5a0009": "Muzilius has no passive."
+      "0x4d5a0009": "Muzilius has no passive.",
+      "0x4d5a000a": "Shatter",
+      "0x4d5a000b": "Blows up the pillar under the cursor, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical damage to every enemy inside its ring. The pillar and its aura are gone.<br><br>No cooldown. An enemy hit again within 3 seconds takes ~again~% of the damage.<br><br>A pillar whose ring blinks is about to crumble on its own.",
+      "0x4d5a000c": "Blow up the pillar under the cursor."
     }
   }
 }
