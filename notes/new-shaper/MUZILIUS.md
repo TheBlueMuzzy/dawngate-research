@@ -42,7 +42,8 @@ Why these thresholds: about one legendary each. First aura with the 1st legendar
 | Basic attacks to destroy | 3 | 3 | 4 | 4 | 5 |
 - Range 700, falls 0.5 s after the cast, hits within 200, pushes 75 (about half a melee range).
 - [C] Holds 2 unused pillars. Each stands 60 s. One over the limit = the oldest crumbles, no damage.
-- Body = a round wall, 60 radius; dashes cross it. [C] Blocks enemies only, or he walls in his own team.
+- Body = a round wall, 60 radius; dashes cross it. [M] Blocks EVERYONE, his own team and himself too (2026-12-26: "no, they block everyone. too bad"). His way out: explode the one in the way.
+- [M] A standing pillar can't be moved. Only R repositions them, all that are out.
 - Only shaper basic attacks hurt it. Destroyed = no explosion.
 
 - [M] Shockwave: a DIRECT hit sends a wave out around the pillar that slows, severe near the middle, moderate at the edge.
@@ -59,8 +60,10 @@ Why these thresholds: about one legendary each. First aura with the 1st legendar
 | Rank | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | Cooldown (s) | 16 | 15 | 14 | 13 | 12 |
-| Aura + explosion radius (normal 250) | 325 | 345 | 365 | 385 | 400 |
-- Lasts 4 s. Auras count double for everyone in them, allies and enemies.
+| Lasts (s) | 2 | 2.5 | 3 | 3.5 | 4 |
+- [M] Doubles aura SIZE and IMPACT, for everyone in them, allies and enemies, at every rank (2026-12-26: "yes, it doubles the aura size and impact"; he knows and wants the stacked numbers to get high if played right).
+- Radius 250 -> 500 (4 times the ground), explosions too. [C] Ranks now buy time, since size is fixed.
+- 5 blasts take 2 s, so even rank 1 fits the full combo if R has landed.
 
 ## E: explode the hovered pillar
 | Rank | 1 | 2 | 3 | 4 | 5 |
@@ -76,7 +79,8 @@ Why these thresholds: about one legendary each. First aura with the 1st legendar
 | Cooldown (s) | 130 | 120 | 110 |
 - Takes pillars within 1,500; 0.75 s in the air; ring of 300 around him, following him; each lands with 200 reach and pushes 75 inward.
 - [C] Fewer than 3 standing: new ones fall to make 3, so R is never empty.
-- Ring 300 > normal circle 250, but every rank of W reaches past 300: the middle of the ring is safe until W, then all circles cover it.
+- Ring 300 > normal circle 250, W's 500 reaches past it: the middle of the ring is safe until W, then everyone within 200 of the middle is in all circles.
+- Bodies on a ring of 5 leave gaps of about 230: it slows people down, it doesn't lock them in.
 - 5 pillars close the ring's landing zone; 3 or 4 leave gaps.
 
 ## Against the roster (full combo, one target, everything hits, before Armor)
@@ -93,7 +97,8 @@ The highest tank burst, paid for with setup (about 40 s to refill 5 pillars) and
 - The slow makes the full combo easier to land while his burst is already the highest of the tanks: if too strong, lower E first.
 - Weak before the first aura (about 10 min, earlier with a Health start).
 - Steady damage may be too low to clear or lane.
-- 5 pillars + W: the biggest swing in the kit, first knob = the per-pillar amounts.
+- 5 pillars + W: the biggest swing in the kit, first knob = the per-pillar amounts, then W's time. Size x2 makes full stacks much easier to reach than the first draft (325-400).
+- Teammates and minions can get stuck on pillars.
 
 ## Open questions for Muzzy
-1. Moving pillars: is R the only move? 2. Pillars block enemies only? 3. W's double for everyone, or only for Muzilius?
+Kit questions: none, all answered 2026-12-26. Asked: how to test him first (playable sketch or the sim).
