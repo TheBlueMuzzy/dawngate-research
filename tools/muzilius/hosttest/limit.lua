@@ -33,11 +33,11 @@ S[1]=function() for _,n in ipairs{'muzilius_circle','muzilius_speed','muzilius_s
   nEffect.CreateEffect=function(stays,...) local e=c(stays,...) if stays and e then T.fx[tostring(e)]=true end return e end
   nEffect.DestroyEffect=function(o,x,e) T.fx[tostring(e)]=nil return d(o,x,e) end
   put(T.m,at(0,0)) cast(at(0,12)) return 1 end
-S[2]=function() cast(at(8,8)) return 1 end
-S[3]=function() cast(at(-8,8)) return 1 end
-S[4]=function() cast(at(-12,-4)) return 1 end
-S[5]=function() state('4 down') return 1 end
-S[6]=function() cast(at(12,-4)) return 1 end
+S[2]=function() cast(at(8,8)) return 1.2 end
+S[3]=function() cast(at(-8,8)) return 1.2 end
+S[4]=function() cast(at(-12,-4)) return 1.2 end
+S[5]=function() state('4 down') return 1.2 end
+S[6]=function() cast(at(12,-4)) return 1.2 end
 S[7]=function() state('5 down') p('first spot gap %.2f',gap2(at(0,12))) return 3 end
 S[8]=function() cast(at(0,-12)) return 1.5 end
 S[9]=function() state('6th: (0,12) must be gone') p('first spot gap %.2f, last spot gap %.2f',gap2(at(0,12)),gap2(at(0,-12)))

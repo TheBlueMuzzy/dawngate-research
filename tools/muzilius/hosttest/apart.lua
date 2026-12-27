@@ -28,10 +28,10 @@ local function fx() local l={} for _,n in pairs(T.fx) do l[#l+1]=n end table.sor
 local function show(w) local least,l=99,{}
   for a,x in ipairs(muzilius_spots) do l[a]=string.format('(%.1f,%.1f)',x.pos.x-T.c.x,x.pos.y-T.c.y) for b=1,a-1 do least=math.min(least,dist(x.pos,muzilius_spots[b].pos)) end end
   p('%s: %d spots %s, closest %.2f m (must be 7.35 or more)',w,#muzilius_spots,table.concat(l,' '),least) end
-S[1]=function() ability_Muzilius_Q_Pillar.lifespan={1,1,1,1,6} put(T.m,at(-9,-9)) put(T.e,at(0,18)) cast(at(0,0)) return 1 end
-S[2]=function() show('one') cast(at(0,0)) return 1 end
-S[3]=function() show('same spot twice') cast(at(1,0.5)) return 1 end
-S[4]=function() show('a third on top') cast(at(0,14)) return 1 end
+S[1]=function() ability_Muzilius_Q_Pillar.lifespan={1,1,1,1,6} put(T.m,at(-9,-9)) put(T.e,at(0,18)) cast(at(0,0)) return 1.2 end
+S[2]=function() show('one') cast(at(0,0)) return 1.2 end
+S[3]=function() show('same spot twice') cast(at(1,0.5)) return 1.2 end
+S[4]=function() show('a third on top') cast(at(0,14)) return 1.2 end
 S[5]=function() show('one far away') return 8 end
 S[6]=function() p('all gone: %d spots (must be 0)',#muzilius_spots) p('ALLDONE') return 99 end
 if now>=T.at and S[T.step] then
