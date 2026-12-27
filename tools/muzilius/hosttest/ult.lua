@@ -38,7 +38,7 @@ S[6]=function() p("in the air: lost %.0f (must be 0), standing %d (must be 0)",T
 S[7]=function() p("slammed: lost %.0f (350 before Armor, once), R wait %.1f (110)",T.hp-nGameObject.GetHitPoints(T.e),nAbility.GetCooldownRemaining(T.m,R)) p("%s",spots()) return .5 end
 S[8]=function() p("enemy in 3 bigger rings: speed %.0f of 385 (60%% slow at most)",speed(T.e)) T.hp=nGameObject.GetHitPoints(T.e) local s=muzilius_pillars[1].pos put(T.m,at(0,-7)) req(X,nAbilitySlot.E,s,5) return .4 end
 S[9]=function() p("Shatter on a moved pillar, enemy 8.8 m away: lost %.0f (must be over 0), standing %d (must be 2)",T.hp-nGameObject.GetHitPoints(T.e),#muzilius_pillars) return 3 end
-S[10]=function() p("R over: %s",spots()) p("enemy speed %.0f (must be normal: 8.8 m is outside 7)",speed(T.e)) return .1 end
+S[10]=function() p("R over: %s",spots()) p("enemy speed %.0f (slowed again only by rings it stands in, 10 m)",speed(T.e)) return .1 end
 S[11]=function() p("ALLDONE") return 99 end
 if now>=T.at and S[T.step] then
   if T.step==0 and T.said then else T.said=T.step==0 end

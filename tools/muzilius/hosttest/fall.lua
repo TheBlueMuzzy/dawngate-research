@@ -39,7 +39,7 @@ S[2]=function() T.n=T.n+1
   p('%.2f s: E at %.2f m, crystal up %s hung on %d | pillars %d wall gap %.2f E lost %.0f E speed %.0f | %s',now-T.c0,dist(nGameObject.GetPosition(T.e),T.c),z,T.moves,#muzilius_pillars,gap(at(0,0)),T.hp-nGameObject.GetHitPoints(T.e),speed(T.e),fx())
   if now-T.c0<1.6 then T.step=1 end return 0.01 end
 S[3]=function() p('hit at 6.6 m: lost %.0f, thud %d dust %d rocks %d hit %d (must be 1 1 5 1)',T.hp-nGameObject.GetHitPoints(T.e),T.seen.sculptor_basic_impact_effect or 0,T.seen.muzilius_slam_60 or 0,T.seen.muzilius_rocks_60 or 0,T.seen.sculptor_earthShock_impact_effect or 0) put(T.e,at(7.6,0)) return 2.2 end
-S[4]=function() p('E at 7.6 m: speed %.0f (must be normal)',speed(T.e)) put(T.e,at(6.6,0)) return .6 end
+S[4]=function() p('E at 7.6 m: speed %.0f (slowed: the aura is 10 m now)',speed(T.e)) put(T.e,at(6.6,0)) return .6 end
 S[5]=function() p('E at 6.6 m: speed %.0f (must be slowed)',speed(T.e)) put(T.e,at(1,14)) cast(at(0,14)) return .35 end
 S[6]=function() p('2nd in the air: %s',fx()) nGameObject.TakeDamage(kObjIDNone,T.m,99999,0,nDescriptors.IsTrueDamage,kZeroVector) return 1.5 end
 S[7]=function() p('he died while it fell: pillars %d, E was 1 m from its middle, now %.2f m, speed %.0f | %s',#muzilius_pillars,dist(nGameObject.GetPosition(T.e),at(0,14)),speed(T.e),fx()) return 11 end

@@ -19,23 +19,26 @@ P.dropNoun = nUtil.GetAsset( "Ability_Fireball.Noun" )  -- the unseen thing the 
 local function own( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
 local function percent( name, size ) return own( name .. "_" .. size ) end
 local function sized( name, circle ) return own( name .. "_" .. circle .. "m" ) end
--- his R makes the rings bigger for a while: { circle, stronger, till } per caster
+-- his R makes the rings bigger for a while: { circle, blast, stronger, till } per caster
 muzilius_big = muzilius_big or {}
 P.Circle = function( caster )
   local big = muzilius_big[ tostring( caster ) ]
-  if big ~= nil and nGameSimulator.GetGameTime() < big.till then return big.circle, big.stronger end
-  return ability_Muzilius_Q_Pillar.auraRadius, 1
+  if big ~= nil and nGameSimulator.GetGameTime() < big.till then return big.circle, big.stronger, big.blast end
+  return ability_Muzilius_Q_Pillar.auraRadius, 1, ability_Muzilius_Q_Pillar.blastRadius
 end
--- what a standing pillar shows, by its aura: the ring of Desecrator's ultimate and, if Q.glow, the healing glow on the crystal.
+-- what a standing pillar shows, by its aura: the ring of Desecrator's ultimate, a small blue one for the blast and,
+-- if Q.glow, the healing glow on the crystal. ring = it blinks at the end; the glow shrinks instead.
 -- every = seconds between replays (they are short); under = seconds the last one stays below the new one
 P.glows = { speed = "muzilius_glow_speed", heal = "heal_sustained_status_effect", attack = "muzilius_glow_attack" }
-P.Looks = function( aura, circle )
+P.Looks = function( aura, circle, blast )
   local looks = {
-    { effect = own( "muzilius_ring_" .. aura .. "_" .. circle .. "m_" .. ability_Muzilius_Q_Pillar.ringStrength ),
+    { ring = true, effect = own( "muzilius_ring_" .. aura .. "_" .. circle .. "m_" .. ability_Muzilius_Q_Pillar.ringStrength ),
+      every = 7.5, under = 0.5 },
+    { ring = true, effect = own( "muzilius_ring_speed_" .. blast .. "m_" .. ability_Muzilius_Q_Pillar.blastStrength ),
       every = 7.5, under = 0.5 },
   }
   if ability_Muzilius_Q_Pillar.glow then
-    looks[ 2 ] = { effect = own( modifier_Muzilius_Q_Pillar.glows[ aura ] ), every = 2, under = 2, scale = 4.67 }
+    looks[ 3 ] = { effect = own( modifier_Muzilius_Q_Pillar.glows[ aura ] ), every = 2, under = 2, scale = 4.67 }
   end
   return looks
 end
@@ -80,7 +83,7 @@ local function fall( p )
   local to, fallTime = p.pillarPosition, p.air or q.fallTime  -- air: seconds, from his R
   p.spot = { caster = p.myObjectID, pos = to }
   muzilius_spots[ #muzilius_spots + 1 ] = p.spot  -- keeps the next one away
-  p.warning = ground( sized( "muzilius_warning", ( m.Circle( p.myObjectID ) ) ), p )  -- the ring of Desecrator's E
+  p.warning = ground( sized( "muzilius_warning", p.air ~= nil and ability_Muzilius_R_Slam.blast or q.blastRadius ), p )  -- the ring of Desecrator's E
   p.fallingID = nObjectManager.CreateObject( m.crystal, p.myTeam, nVector.create( to.x, to.y, to.z + q.fallHeight ), p.turn,
     q.crystalRadius / m.crystalOwnRadius )
   p.aimKey = p.fallingID
@@ -111,14 +114,15 @@ local function land( p )
     end
   end
   if p.air ~= nil then return end  -- his R deals its own damage
-  local foes = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs )
-  for i, who in ipairs( nObjectManager.GetObjectsInRadius( p.pillarPosition, nAbility.GetRankedValue( q.radius, p.rank ),
-      nGetObjectsSortType.Distance, foes, p.myTeam, kObjIDNone, p.myObjectID, q.descriptors, 0 ) ) do
+  local foes, first = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs ), true
+  for _, who in ipairs( nObjectManager.GetObjectsInRadius( p.pillarPosition, q.blastRadius,
+      nGetObjectsSortType.Distance, foes, p.myTeam, kObjIDNone, p.myObjectID, q.descriptors, 0 ) ) do if q.Inside( p.pillarPosition, who, q.blastRadius ) then
     if q.hitFlash then
-      nEffect.CreateEffect( false, i == 1 and m.hitEffect or own( "muzilius_rocks_100" ), who, kZeroVector, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+      nEffect.CreateEffect( false, first and m.hitEffect or own( "muzilius_rocks_100" ), who, kZeroVector, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
     end
+    first = false
     nGameObject.TakeDamage( p.snapshot, who, nAbility.GetRankedValue( q.damage, p.rank ), q.damageCoefficient, q.descriptors, kZeroVector )
-  end
+  end end
 end
 
 P[ nAbilityFns.Activate ] = function( p )
@@ -139,16 +143,16 @@ P[ nAbilityFns.Tick ] = function( p )
     nEffect.CreateEffect( false, percent( "muzilius_rocks", q.rockSize ), kObjIDNone, nVector.create( at.x + q.rockBurstRadius * math.cos( turn ), at.y + q.rockBurstRadius * math.sin( turn ), at.z ),
       kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   end
-  local circle, stronger = m.Circle( p.myObjectID )
+  local circle, stronger, blast = m.Circle( p.myObjectID )
   p.stance = p.stance or 1
   local aura = ability_Muzilius_W_Aura.order[ p.stance ]
   if p.key == nil then  -- a number of its own; his R hands the old one on, so a moved pillar counts once for the passive
     muzilius_keys = ( muzilius_keys or 0 ) + 1
     p.key = muzilius_keys
   end
-  p.entry = { key = p.key, caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = aura, stance = p.stance, snapshot = p.snapshot, circle = circle,
+  p.entry = { key = p.key, caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = aura, stance = p.stance, snapshot = p.snapshot, circle = circle, blast = blast,
     strength = stronger or 1 }  -- a bigger ring is a stronger aura, also for pillars dropped during R (DECIDED)
-  p.looks = m.Looks( aura, circle )
+  p.looks = m.Looks( aura, circle, blast )
   muzilius_pillars[ #muzilius_pillars + 1 ] = p.entry
   crumble( p, nAbility.GetRankedValue( q.standing, p.rank ) )
   land( p )
@@ -158,29 +162,34 @@ P[ nAbilityFns.Tick ] = function( p )
   while nGameSimulator.GetGameTime() < p.ends and not p.entry.over do
     local t = nGameSimulator.GetGameTime()
     local left = p.ends - t
-    local now, much = m.Circle( p.myObjectID )
+    local now, much, inner = m.Circle( p.myObjectID )
     p.entry.strength = much or 1
     if now ~= p.entry.circle then  -- his R began or ended: another ring
-      p.entry.circle = now
-      p.looks = m.Looks( aura, now )
-      local s = p.shown[ 1 ]
-      if s ~= nil then wipe( s.now ) wipe( s.old ) s.now, s.old, s.next = nil, nil, t end
+      p.entry.circle, p.entry.blast = now, inner
+      p.looks = m.Looks( aura, now, inner )
+      for i, look in ipairs( p.looks ) do
+        local s = p.shown[ i ]
+        if look.ring and s ~= nil then wipe( s.now ) wipe( s.old ) s.now, s.old, s.next = nil, nil, t end
+      end
     end
     if left <= q.warnTime then
-      -- about to go: the ring blinks, the flame shrinks away
-      local on, s = math.floor( left * q.warnBlinks * 2 ) % 2 == 1, p.shown[ 1 ]
-      local flame, look = p.shown[ 2 ], p.looks[ 2 ]
-      if flame ~= nil and t >= ( p.flameAt or 0 ) then
-        p.flameAt = t + q.flameStep
-        wipe( flame.old )
-        flame.old = flame.now
-        flame.now = ground( look.effect, p, look.scale * ( q.flameEnd + ( 1 - q.flameEnd ) * left / q.warnTime ) )
-      end
-      if s ~= nil and not on and s.now ~= nil then
-        wipe( s.now ) wipe( s.old )
-        s.now, s.old = nil, nil
-      elseif s ~= nil and on and s.now == nil then
-        s.now = ground( p.looks[ 1 ].effect, p )
+      -- about to go: the rings blink, the flame shrinks away
+      local on = math.floor( left * q.warnBlinks * 2 ) % 2 == 1
+      for i, look in ipairs( p.looks ) do
+        local s = p.shown[ i ]
+        if s ~= nil and not look.ring then
+          if t >= ( p.flameAt or 0 ) then
+            p.flameAt = t + q.flameStep
+            wipe( s.old )
+            s.old = s.now
+            s.now = ground( look.effect, p, look.scale * ( q.flameEnd + ( 1 - q.flameEnd ) * left / q.warnTime ) )
+          end
+        elseif s ~= nil and not on and s.now ~= nil then
+          wipe( s.now ) wipe( s.old )
+          s.now, s.old = nil, nil
+        elseif s ~= nil and on and s.now == nil then
+          s.now = ground( look.effect, p )
+        end
       end
     else for i, look in ipairs( p.looks ) do
       local s = p.shown[ i ] or { next = t }

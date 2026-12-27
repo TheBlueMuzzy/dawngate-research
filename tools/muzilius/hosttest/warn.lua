@@ -28,15 +28,15 @@ local function fx() local l={} for _,n in pairs(T.fx) do l[#l+1]=n end table.sor
 -- the last seconds: rank 5 pillar set to 6 s, ring on/off every look
 S[1]=function() ability_Muzilius_Q_Pillar.lifespan={1,1,1,1,6} T.look={} T.w={} T.t1=nil
   local c,d=nEffect.CreateEffect,nEffect.DestroyEffect
-  nEffect.CreateEffect=function(stays,a,...) local e=c(stays,a,...) if stays and e then T.look[tostring(e)]=a==nUtil.GetAsset('muzilius_ring_speed_7m_100.ServerEventDef') and 'ring' or a==nUtil.GetAsset('muzilius_glow_speed.ServerEventDef') and 'glow' or 'other' end return e end
+  nEffect.CreateEffect=function(stays,a,...) local e=c(stays,a,...) if stays and e then T.look[tostring(e)]=a==nUtil.GetAsset('muzilius_ring_speed_9m_100.ServerEventDef') and 'his own' or a==nUtil.GetAsset('muzilius_ring_speed_7m_75.ServerEventDef') and 'small' or a==nUtil.GetAsset('muzilius_ring_speed_10m_100.ServerEventDef') and 'ring' or a==nUtil.GetAsset('muzilius_glow_speed.ServerEventDef') and 'glow' or 'other' end return e end
   nEffect.DestroyEffect=function(o,x,e) T.look[tostring(e)]=nil return d(o,x,e) end
   put(T.m,at(-9,-9)) put(T.e,at(0,18)) cast(at(0,0)) return .3 end
 S[2]=function() if #muzilius_pillars==0 and not T.t1 then return end T.t1=T.t1 or now
-  local r,g=0,0 for _,k in pairs(T.look) do if k=='ring' then r=r+1 elseif k=='glow' then g=g+1 end end
-  T.w[#T.w+1]=string.format('%.1f:%s%s',now-T.t1,r>0 and 'R' or '-',g>0 and 'g' or '-')
+  local r,g,b=0,0,0 for _,k in pairs(T.look) do if k=='small' then b=b+1 elseif k=='ring' then r=r+1 elseif k=='glow' then g=g+1 end end
+  T.w[#T.w+1]=string.format('%.1f:%s%s%s',now-T.t1,r>0 and 'R' or '-',b>0 and 'b' or '-',g>0 and 'g' or '-')
   if #muzilius_pillars>0 then T.step=1 return .05 end
-  p('ring R glow g by second: %s',table.concat(T.w,' ')) return .5 end
-S[3]=function() local n=0 for _ in pairs(T.look) do n=n+1 end p('left behind %d (must be 0)',n) p('ALLDONE') return 99 end
+  p('big ring R small blue b glow g by second: %s',table.concat(T.w,' ')) return .5 end
+S[3]=function() local n=0 for _,k in pairs(T.look) do if k~='his own' then n=n+1 end end p('left behind %d (must be 0)',n) p('ALLDONE') return 99 end
 if now>=T.at and S[T.step] then
   if T.step==0 and T.said then else T.said=T.step==0 end
   local ok,r=pcall(S[T.step]) if not ok then p('STEP %d ERROR %s',T.step,tostring(r)) r=1 end

@@ -1,5 +1,6 @@
 -- Muzilius W: which aura the next pillars get. Each press goes on: Speed (blue), Heal (green), Attack speed (purple).
 -- A pillar keeps the aura it was dropped with. Before W is learned: Speed, with the numbers of rank 1.
+-- Once learned, the aura it shows is also around him (DECIDED), it changes at once and adds up with the pillars'.
 ability_Muzilius_W_Aura = nAbility.create()
 local W = ability_Muzilius_W_Aura
 
@@ -8,8 +9,9 @@ W.allySpeed = { 0.07, 0.09, 0.11, 0.13, 0.15 }
 W.enemySlow = { 0.12, 0.14, 0.16, 0.18, 0.20 }
 W.allyAttack = { 0.08, 0.11, 0.14, 0.17, 0.20 }
 W.enemyAttack = { 0.07, 0.09, 0.11, 0.13, 0.15 }
-W.heal = { 2, 3, 4, 5, 6 }           -- Health per second
-W.healCoefficient = 0.025            -- + this much of his Power
+W.heal = { 2, 4, 7, 11, 16 }         -- Health per second, as health regen (a healing potion is 10)
+W.healCoefficient = 0.05             -- + this much of his Power
+W.ownRadius = 9                      -- the aura around him: as far as the item Glory. Whole metres, 5 to 14
 W.shred = { 0.015, 0.0175, 0.02, 0.0225, 0.025 }  -- Armor and Magic Resistance lost per second
 W.shredMost = { 0.08, 0.11, 0.14, 0.17, 0.20 }    -- never more than this, however many pillars
 W.shredStays = 4                     -- seconds after the last pulse
@@ -33,7 +35,6 @@ W.icons = {
   heal = "Heroes/Sculptor/muzilius/icons/muzilius_w_heal.dds",
   attack = "Heroes/Sculptor/muzilius/icons/muzilius_w_attack.dds",
 }
-W.flashes = { speed = "muzilius_glow_speed", heal = "heal_sustained_status_effect", attack = "muzilius_glow_attack" }
 W.aimMod = nUtil.SPID( "modifier_Muzilius_Q_Aim" )
 W.localizedGroup = nUtil.SPID( "muzilius" )
 W.localizedName = nUtil.ToGUID( "0x4d5a0010" )
@@ -75,6 +76,5 @@ W[ nAbilityFns.Tick ] = function( p )
   if aim ~= nil and aim ~= kObjIDNone then
     nAbility.SendMessageToClientAbility( aim, { eventID = "aura_" .. aura, forcefieldObject = me, forcefieldLocation = nGameObject.GetPosition( me ) } )
   end
-  -- a short flash on him in the new colour
-  nEffect.CreateEffect( false, nUtil.GetAsset( w.flashes[ aura ] .. ".ServerEventDef" ), me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+  -- no flash here: that glow never ends by itself and piled up on him. His ring (modifier_Muzilius_Passive) shows the new colour
 end

@@ -12,7 +12,7 @@ E.stun = 0.75                  -- seconds (DECIDED, was 0.5). Everyone but minio
 E.reach = 5                    -- the cursor this close to a pillar's middle pops it, the nearest one (DECIDED "for now", was 3)
 E.rockBursts = 5               -- the stones that fly out
 E.rockBurstRadius = 3.2
--- the blast hits everyone inside the ring you see: Q.auraRadius
+-- the blast hits everyone inside the small blue ring: Q.blastRadius
 -- ===============================
 
 E.cooldown = { 0 }
@@ -94,13 +94,14 @@ E[ nAbilityFns.Tick ] = function( p )
     play( e.rockEffect, nVector.create( at.x + e.rockBurstRadius * math.cos( turn ), at.y + e.rockBurstRadius * math.sin( turn ), at.z ) )
   end
   local foes = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs )
-  for _, who in ipairs( nObjectManager.GetObjectsInRadius( at, pillar.circle or q.auraRadius, nGetObjectsSortType.Distance, foes, p.myTeam,
-      kObjIDNone, p.myObjectID, e.descriptors, 0 ) ) do
+  local blast = pillar.blast or q.blastRadius
+  for _, who in ipairs( nObjectManager.GetObjectsInRadius( at, blast, nGetObjectsSortType.Distance, foes, p.myTeam,
+      kObjIDNone, p.myObjectID, e.descriptors, 0 ) ) do if q.Inside( at, who, blast ) then
     nGameObject.TakeDamage( p.snapshot, who, nAbility.GetRankedValue( e.damage, p.rank ), e.damageCoefficient, e.descriptors, kZeroVector )
     if e.stun > 0 and not e.IsMinion( who ) then
       local params = nTable.CreateTable()
       nTable.SetTableValue( params, "duration", e.stun )
       nModifier.RequestModifier( who, p.myObjectID, e.stunMod, p.snapshot, p.rank, kZeroVector, params )
     end
-  end
+  end end
 end

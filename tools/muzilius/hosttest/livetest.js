@@ -4,10 +4,10 @@ fs.mkdirSync(run,{recursive:true});
 const push=(name,edits,only)=>{const d=path.join(run,name);fs.mkdirSync(d,{recursive:true});
  for(const f of fs.readdirSync(src))if(!only||f===only)fs.writeFileSync(path.join(d,f),fs.readFileSync(path.join(src,f),'utf8'));
  for(const[f,a,b]of edits){const p=path.join(d,f+'.lua'),s=fs.readFileSync(p,'utf8');if(s.split(a).length!==2)throw Error(name+': '+a);fs.writeFileSync(p,s.replace(a,()=>b))}
- cp.execFileSync(process.execPath,[path.join(__dirname,'../live.js'),d,path.join(run,name+'.lua')]);return '(function()\n'+fs.readFileSync(path.join(run,name+'.lua'),'utf8').split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('--')).join('\n')+'\nend)'};
+ cp.execFileSync(process.execPath,[path.join(__dirname,'../live.js'),d,path.join(run,name+'.lua')]);return '(function()\n'+fs.readFileSync(path.join(run,name+'.lua'),'utf8').split('\n').map(l=>l.replace(/\s+-- [^"']*$/,'').trim()).filter(l=>l&&!l.startsWith('--')).join('\n')+'\nend)'};
 const Q='ability_Muzilius_Q_Pillar';
-const good=push('push_good',[[Q,'Q.auraRadius = 7 ','Q.auraRadius = 8 '],[Q,'Q.ringStrength = 100 ','Q.ringStrength = 50 '],['ability_Muzilius_W_Aura','W.order = { "speed", "heal", "attack" }','W.order = { "attack", "heal", "speed" }'],[Q,'Q.fallTime = 0.25','Q.fallTime = 1.5'],['modifier_Muzilius_Passive','M.Step = function( p, t )','M.Step = function( p, t )\n  muzilius_steps = ( muzilius_steps or 0 ) + 1']]);
-const bad=push('push_bad',[[Q,'Q.auraRadius = 7 ','Q.auraRadius = nothing.here ']],Q+'.lua');
+const good=push('push_good',[[Q,'Q.auraRadius = 10 ','Q.auraRadius = 8 '],[Q,'Q.ringStrength = 100 ','Q.ringStrength = 50 '],['ability_Muzilius_W_Aura','W.order = { "speed", "heal", "attack" }','W.order = { "attack", "heal", "speed" }'],[Q,'Q.fallTime = 0.25','Q.fallTime = 1.5'],['modifier_Muzilius_Passive','M.Step = function( p, t )','M.Step = function( p, t )\n  muzilius_steps = ( muzilius_steps or 0 ) + 1']]);
+const bad=push('push_bad',[[Q,'Q.auraRadius = 10 ','Q.auraRadius = nothing.here ']],Q+'.lua');
 const f=fs.readFileSync(path.join(__dirname,'fall.lua'),'utf8').replace(/\r\n/g,'\n'),i=f.indexOf('S[1]=function()'),j=f.indexOf('if now>=T.at');
 fs.writeFileSync(path.join(run,'livetest.lua'),f.slice(0,i)+`local good,bad=${good},${bad}
 S[1]=function()

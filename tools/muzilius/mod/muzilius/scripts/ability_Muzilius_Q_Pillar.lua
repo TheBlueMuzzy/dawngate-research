@@ -6,7 +6,7 @@ local Q = ability_Muzilius_Q_Pillar
 
 -- ===== values to play with =====
 Q.range = { 20.6 }            -- how far away he can drop one
-Q.radius = { 7 }              -- landing: enemies this close are hit. Keep it the same as auraRadius: one circle says it all
+Q.radius = { 7 }              -- landing: enemies this close are hit. Keep it the same as blastRadius
 Q.damage = { 30, 45, 60, 75, 90 }
 Q.hitFlash = true             -- the stone burst on every enemy the landing hits (the hit sound once per landing)
 Q.slamSize = 60               -- the landing's dust, in % of Enforcer's: 40, 60, 80 or 100 (mod.json effects)
@@ -30,7 +30,9 @@ Q.flameEnd = 0.15             -- its size at the very end, 1 = as always
 Q.crystalRadius = 2.25        -- how wide it looks (DECIDED)
 Q.wallRadius = 2.7            -- the wall: 2.55 and less is no wall for the game (DECIDED)
 Q.pushRadius = 2.7            -- who gets moved out of the wall when it lands: only those standing in it
-Q.auraRadius = 7              -- the circle (DECIDED: 7, seen as a true ring in the game): 5 to 14, whole metres (the drawn sizes, mod.json effects)
+Q.auraRadius = 10             -- the aura, the big ring (DECIDED, was 7): 5 to 14, whole metres (the drawn sizes, mod.json effects)
+Q.blastRadius = 7             -- the small blue ring: where the landing and Shatter hurt and stun (DECIDED). 5 to 14, whole metres
+Q.blastStrength = 75          -- how strong the small ring draws, in %: 50, 75 or 100
 Q.ringStrength = 100          -- how strong the ring draws, in %: 50, 75 or 100 (mod.json effects)
 Q.glow = true                 -- the healing effect on the crystal, in the aura's colour (DECIDED: on, blue = speed)
 -- the auras and their numbers: ability_Muzilius_W_Aura
@@ -45,6 +47,13 @@ Q.revealType = nAbilityRevealType.Always
 Q.descriptors = nBit.Or( nDescriptors.IsAoE, nDescriptors.IsPhysicalDamage )
 Q.hasteCoefficient = 0.5  -- the tanks' number
 -- the game's own Haste rule for cooldowns. Asking the game for the finished percent gave 0 in his scripts (hosttest/haste.lua)
+-- the game's search also finds whoever only touches the circle with their body (up to 1.5 m more).
+-- The small blue ring must be true (DECIDED), so his hits ask this too: who stands with their middle inside it
+Q.Inside = function( spot, who, radius )
+  local at = nGameObject.GetPosition( who )
+  local dx, dy = at.x - spot.x, at.y - spot.y
+  return dx * dx + dy * dy <= radius * radius
+end
 Q.Hasted = function( who, seconds )
   return seconds / ( 1 + ability_Muzilius_Q_Pillar.hasteCoefficient * nAttribute.GetAttributeValue( who, nAttributeType.Haste ) / 100 )
 end

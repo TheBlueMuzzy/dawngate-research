@@ -12,13 +12,14 @@ R.damageCoefficient = 0.7      -- + this much of his Power
 R.cooldown = { 130, 120, 110 }
 R.ring = 8.8                   -- the pillars land this far from the cursor; a single one lands on it
 R.air = 0.75                   -- seconds from the warning rings to the slam
-R.circle = 10                  -- every pillar's ring for a while: whole metres, 5 to 14. The slam hits everyone inside one
+R.circle = 14                  -- every pillar's big ring, the aura, for a while: whole metres, 5 to 14
+R.blast = 10                   -- and the small blue one: the slam hits everyone inside it, a Shatter too
 R.time = 6                     -- for this many seconds after the slam
 R.stronger = 1.3               -- every pillar's aura in that time, 1 = as always
 R.slamSize = 100               -- the landing's dust, in %: 40, 60, 80 or 100
 -- ===============================
 
-R.radius = { R.ring + R.circle }
+R.radius = { R.ring + R.blast }
 R.interfaceType = nAbilityInterfaceType.TerrainPoint
 R.castType = nAbilityCastType.Circle
 R.cooldownType = nCooldownType.Manual
@@ -84,7 +85,7 @@ R[ nAbilityFns.Tick ] = function( p )
   local middle = p.targetPosition
   local spots = r.Spots( middle, nGameObject.GetPosition( me ), #mine )
   for _, pillar in ipairs( mine ) do pillar.over = true end  -- they clear themselves away
-  muzilius_big[ tostring( me ) ] = { circle = r.circle, stronger = r.stronger, till = nGameSimulator.GetGameTime() + r.air + r.time }
+  muzilius_big[ tostring( me ) ] = { circle = r.circle, blast = r.blast, stronger = r.stronger, till = nGameSimulator.GetGameTime() + r.air + r.time }
   local qRank = math.max( 1, nAbility.GetAbilityRank( me, r.qAbility ) or 1 )
   for i, spot in ipairs( spots ) do
     local params = nTable.CreateTable()
@@ -98,9 +99,9 @@ R[ nAbilityFns.Tick ] = function( p )
   nEffect.CreateEffect( false, r.slamEffect, kObjIDNone, middle, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   local foes, hit = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs ), {}
   for _, spot in ipairs( spots ) do
-    for _, who in ipairs( nObjectManager.GetObjectsInRadius( spot, r.circle, nGetObjectsSortType.Distance, foes, p.myTeam,
+    for _, who in ipairs( nObjectManager.GetObjectsInRadius( spot, r.blast, nGetObjectsSortType.Distance, foes, p.myTeam,
         kObjIDNone, me, r.descriptors, 0 ) ) do
-      if not hit[ tostring( who ) ] then
+      if not hit[ tostring( who ) ] and ability_Muzilius_Q_Pillar.Inside( spot, who, r.blast ) then
         hit[ tostring( who ) ] = true
         nGameObject.TakeDamage( p.snapshot, who, nAbility.GetRankedValue( r.damage, p.rank ), r.damageCoefficient, r.descriptors, kZeroVector )
       end

@@ -54,7 +54,7 @@ S[8]=function() up(T.e) say("1.8 s after the first, 0.8 s after the second",3) r
 S[9]=function() say("2.5 s after the first, 1.5 s after the second",2) return .8 end
 S[10]=function() up(T.e) say("2.3 s after the second",0) put(T.f,at(0,18)) cast(at(0,0)) return 1.7 end
 S[11]=function() say("one enemy, one ring",1) req(R,nAbilitySlot.R,nGameObject.GetPosition(T.e),3) return 1.2 end
-S[12]=function() say("the same pillar moved by R",1) for _,x in ipairs(muzilius_pillars) do p("during R: ring %d, aura x%.1f (must be 10 and 1.3)",x.circle,x.strength) end p("ALLDONE") return 99 end
+S[12]=function() local l={} for k in pairs(muzilius_touched[tostring(T.m)]) do l[#l+1]=k end local x=muzilius_pillars[1].pos p("counts (pillar/player): %s; ally %.1f m, enemy %.1f m from it",table.concat(l,", "),dist(nGameObject.GetPosition(T.f),x),dist(nGameObject.GetPosition(T.e),x)) say("the same pillar moved by R, enemy and maybe the ally (14 m)",#l) for _,x in ipairs(muzilius_pillars) do p("during R: ring %d, aura x%.1f (must be 14 and 1.3)",x.circle,x.strength) end p("ALLDONE") return 99 end
 if now>=T.at and S[T.step] then
   if T.step==0 and T.said then else T.said=T.step==0 end
   local ok,r=pcall(S[T.step]) if not ok then p('STEP %d ERROR %s',T.step,tostring(r)) r=1 end
