@@ -22,11 +22,20 @@ local ALLY_SPEED = 0.15        -- allies (him too): +15% movement per pillar
 local ENEMY_SLOW = 0.20        -- enemies: -20% movement per pillar
 local SLOW_LIMIT = 0.60        -- all pillars together never slow more than this
 local AURA_STAYS = 1.5         -- seconds it lasts after leaving the circle
--- the circle on the ground, borrowed from another shaper (all names: tools/muzilius/fx_names.js). Every pillar shows this one.
--- Muzzy: "Let's star twith Desecrators W to see if that effect works. if not. we'll go through that list."
--- 1 desecrator_default_chilling_presence_effect  2 druid_W_aura  3 savage_w_teleportRing_persistent_blue
--- 4 bloodmage_W_circle_effect  5 artist_butterfly_ring  6 foresight_aura_effect_blue
-local CIRCLE = 'desecrator_default_chilling_presence_effect'
+-- the circle on the ground, borrowed from another shaper (all names: tools/muzilius/fx_names.js).
+-- Desecrator's own circle is drawn by the game's interface, it is not a picture we can borrow; his mist is his passive.
+-- To choose: every pillar shows these one after the other by itself, RING_SECONDS each. One name in the list = always that one.
+local RINGS = {
+  'dancer_targeting_ring',                   -- 1
+  'savage_w_teleportRing_persistent_blue',   -- 2
+  'golem_ult_targeting_range_indicator',     -- 3
+  'HuTank_Q_PetReturn_rangeRing',            -- 4
+  'destroyer_targeting_ring',                -- 5
+  'deepone_target_ring_effect',              -- 6
+}
+-- not tried yet: dancer_targeting_ring_small / _large, destroyer_targeting_ring_large, druid_W_aura, bloodmage_W_circle_effect,
+-- artist_butterfly_ring, foresight_aura_effect_blue
+local RING_SECONDS = 5
 local CIRCLE_SCALE = 1         -- size of the unseen object that carries the circle (may or may not resize it)
 local EDGE_CRYSTALS = 0        -- little crystals on the real edge, for measuring only (Muzzy: no dots)
 local EDGE_CRYSTAL_SCALE = 0.25
@@ -107,10 +116,30 @@ local function setStat(s, stat, amount)
   return had ~= nil or amount > 0
 end
 
+-- the ring this pillar should show now. Some pictures only exist under the name of the shaper's look
+-- (desecrator_X = desecrator_default_X), so both names are asked for
+local function showRing(p, t)
+  if not p.carrier then return end
+  p.born = p.born or t
+  local turn = math.floor((t - p.born) / RING_SECONDS) % #RINGS + 1
+  local name = RINGS[turn]
+  if p.ringName == name then return end
+  for _, e in ipairs(p.rings or {}) do pcall(nEffect.DestroyEffect, p.carrier, false, e) end
+  p.ringName, p.rings = name, {}
+  for _, full in ipairs({ name, (name:gsub('_', '_default_', 1)) }) do
+    local ok, e = pcall(function()
+      return nEffect.CreateEffect(true, asset(full .. '.ServerEventDef'), p.carrier, kZeroVector, kZeroVector, p.carrier, p.team, 0, kObjIDNone, kZeroVector, 0)
+    end)
+    if ok and e then p.rings[#p.rings + 1] = e end
+    if #M.notes < 30 then note(string.format('ring at %.1f s: pillar %d shows %d %s, %s', t, p.number, turn, full, tostring(e))) end
+  end
+end
+
 local function auraTick()
   local t = now()
   if t < M.auraNext then return end
   M.auraNext = t + 0.2
+  for _, p in pairs(M.pillars) do showRing(p, t) end
   for player = 0, 9 do
     local id = nPlayer.GetPlayerControlledObjectID(player)
     if id ~= nil and id ~= kObjIDNone then
@@ -202,14 +231,8 @@ nObjectManager.CreateObject = function(what, team, pos, turn, scale, ...)
   local p = { number = M.made, team = team, pos = pos, turn = turn, try = M.try, wasOpen = wasOpen, since = now(), extras = {} }
   local ok, c = pcall(M.create, crystal, team, pos, turn, CRYSTAL_SHOWN / CRYSTAL_RADIUS)
   if ok then p.extras[1] = c end
-  local drawn, e = pcall(function()
-    local carrier = M.create(asset('LuaJobObjectWithGraphics.Noun'), team, pos, turn, CIRCLE_SCALE)
-    p.extras[#p.extras + 1] = carrier
-    p.circleOn = carrier
-    p.circle = nEffect.CreateEffect(true, asset(CIRCLE .. '.ServerEventDef'), carrier, kZeroVector, kZeroVector, carrier, team, 0, kObjIDNone, kZeroVector, 0)
-    return p.circle
-  end)
-  note('pillar ' .. p.number .. ': circle ' .. CIRCLE .. ', drawn ' .. tostring(drawn) .. ' ' .. tostring(e))
+  local made, carrier = pcall(M.create, asset('LuaJobObjectWithGraphics.Noun'), team, pos, turn, CIRCLE_SCALE)
+  if made then p.extras[#p.extras + 1] = carrier; p.carrier = carrier end
   for i = 1, EDGE_CRYSTALS do
     local a = i * 2 * math.pi / EDGE_CRYSTALS
     local spot = nVector.create(pos.x + AURA_RADIUS * math.cos(a), pos.y + AURA_RADIUS * math.sin(a), pos.z)
@@ -224,6 +247,7 @@ nObjectManager.RemoveObjectById = function(id, ...)
   if p then
     M.pillars[tostring(id)] = nil
     if p.circle then pcall(nEffect.DestroyEffect, p.circleOn, false, p.circle) end
+    if p.rings then for _, e in ipairs(p.rings) do pcall(nEffect.DestroyEffect, p.carrier, false, e) end end
     for _, extra in ipairs(p.extras) do pcall(M.remove, extra) end
   end
   return M.remove(id, ...)
@@ -232,7 +256,7 @@ end
 auraSafe()
 local ok, err = pcall(checkWalls)
 if not ok then note('check ERROR ' .. tostring(err)) end
-local report = 'muzilius: test 8 (speed aura, Desecrator circle) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
+local report = 'muzilius: test 9 (speed aura, six rings) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
 for _, text in ipairs(M.notes) do report = report .. '\nmuzilius: ' .. text end
 M.notes = {}
 return report
