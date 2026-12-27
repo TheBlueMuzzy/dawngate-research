@@ -1,7 +1,7 @@
 -- Muzilius, real-game test 4: Sakari's ice block (W) as a 2.25 m pillar that checks its own wall.
 -- Test 1: her own 3.8 m stood 30 s and blocked. Test 2: 1.3 m = no wall. Test 3: 2.7 m = a wall, 2.1 m = no wall.
 -- Why small walls vanish (read in the game's code): it takes a body size off the wall's radius and drops the wall
--- if 1 m or less is left. That body size is between 1.1 and 1.7 m, so whether 2.25 m gets a wall is not known yet.
+-- if 1 m or less is left. Test 4 (2026-12-26): 2.25, 2.4 and 2.55 m = no wall, 2.7 m = a wall.
 -- So: after each pillar lands the script asks the game "can you stand in the middle of it?". If yes, there is no wall:
 -- that pillar gets the next wall size in WALL_RADII, and so do all later ones. The crystal always stays CRYSTAL_SHOWN wide.
 -- Runs inside a This PC match, every 2 s from 5 s after entering, so an edit here should reach a running match (unproven).
@@ -14,7 +14,7 @@
 -- ===== values to play with =====
 local PILLAR_SECONDS = 30
 local CRYSTAL_SHOWN = 2.25                    -- how wide the pillar looks (radius)
-local WALL_RADII = { 2.25, 2.4, 2.55, 2.7 }   -- first choice, then what to fall back on; the last one is known to work
+local WALL_RADII = { 2.7 }                    -- 2.55 and less = no wall (test 4). Several = first choice, then fall-backs
 local PUSH_RADIUS = 4        -- who gets shoved aside when it lands; Sakari's own, so nobody ends up inside a wall
 -- ===============================
 local OWN_WALL_RADIUS = 3.8  -- Sakari's wall at scale 1
@@ -47,7 +47,8 @@ local function walkable(pos)
     local found, near = nLocomotion.GetClosestPosition(nPlayer.GetPlayerControlledObjectID(0), nVector.create(pos.x, pos.y, 0))
     if not found or near == nil then return nil end
     local dx, dy = near.x - pos.x, near.y - pos.y
-    return dx * dx + dy * dy < 0.09
+    M.gap = math.sqrt(dx * dx + dy * dy)
+    return M.gap < 0.3
   end)
   if ok then return answer end
   return nil
@@ -71,7 +72,7 @@ local function checkWalls()
         note('pillar ' .. p.number .. ': ' .. size .. ' m, could not be checked here')
       elseif not open then
         p.done = true
-        note('pillar ' .. p.number .. ': ' .. size .. ' m, WALL OK')
+        note('pillar ' .. p.number .. ': ' .. size .. ' m, WALL OK, nearest you can stand to its middle: ' .. string.format('%.2f', M.gap or -1) .. ' m')
       elseif WALL_RADII[p.try + 1] then
         note('pillar ' .. p.number .. ': ' .. size .. ' m, NO WALL, trying ' .. WALL_RADII[p.try + 1] .. ' m')
         p.try, p.since = p.try + 1, now()
@@ -111,7 +112,7 @@ end
 
 local ok, err = pcall(checkWalls)
 if not ok then note('check ERROR ' .. tostring(err)) end
-local report = 'muzilius: test 4 on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
+local report = 'muzilius: test 5 on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
 for _, text in ipairs(M.notes) do report = report .. '\nmuzilius: ' .. text end
 M.notes = {}
 return report
