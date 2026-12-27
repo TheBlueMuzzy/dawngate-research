@@ -26,7 +26,7 @@ S[0]=function()
   local r=nModifier.RequestModifier(T.m,T.m,nUtil.SPID('modifier_Muzilius_Passive'),kObjIDNone,1,kZeroVector,nil) p('passive -> %s',tostring(r)) return 1 end
 local function fx() local l={} for _,n in pairs(T.fx) do l[#l+1]=n end table.sort(l) return table.concat(l,' ') end
 S[1]=function()
-  local names={} for _,n in ipairs{'warning_10m','ground_speed_10m_50','glow_speed','glow_attack','break_10m'} do local a=nUtil.GetAsset('muzilius_'..n..'.ServerEventDef') names[tostring(a)]=n p('effect %s = %s',n,tostring(a)) end
+  local names={} for _,n in ipairs{'warning_10m','ring_speed_10m_100','glow_speed','glow_attack','break_10m'} do local a=nUtil.GetAsset('muzilius_'..n..'.ServerEventDef') names[tostring(a)]=n p('effect %s = %s',n,tostring(a)) end
   ability_Muzilius_Q_Pillar.lifespan=8 -- short, so the test ends within a minute
   T.fx={} local c,d=nEffect.CreateEffect,nEffect.DestroyEffect
   nEffect.CreateEffect=function(stays,a,...) local e=c(stays,a,...) if stays and e then T.fx[tostring(e)]=names[tostring(a)] or 'other' end return e end

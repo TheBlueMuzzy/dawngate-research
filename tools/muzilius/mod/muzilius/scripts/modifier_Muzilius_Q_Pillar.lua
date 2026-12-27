@@ -11,18 +11,21 @@ P.crystalOwnRadius = 0.85  -- the crystal model at size 1
 P.aimMod = nUtil.SPID( "modifier_Muzilius_Q_Aim" )
 P.landEffect = nUtil.GetAsset( "SnowQueen_passive_crystal_respawn_effect.ServerEventDef" )
 P.breakSeconds = 2
--- the effects named muzilius_ are our own copies (mod.json, effects): silent, coloured, and drawn with a radius of 8, 10 and 12 m
+-- the effects named muzilius_ are our own copies (mod.json, effects): silent, coloured, and drawn with a radius of 5 to 14 m
 local function own( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
 local function sized( name ) return own( name .. "_" .. ability_Muzilius_Q_Pillar.auraRadius .. "m" ) end
--- what a standing pillar shows, by its aura: the ground of Desecrator's ultimate and the healing glow on the crystal.
+-- what a standing pillar shows, by its aura: the ring of Desecrator's ultimate and, if Q.glow, the healing glow on the crystal.
 -- every = seconds between replays (they are short); under = seconds the last one stays below the new one
 P.glows = { speed = "muzilius_glow_speed", heal = "heal_sustained_status_effect", attack = "muzilius_glow_attack" }
 P.Looks = function( aura )
-  return {
-    { effect = own( "muzilius_ground_" .. aura .. "_" .. ability_Muzilius_Q_Pillar.auraRadius .. "m_" .. ability_Muzilius_Q_Pillar.groundStrength ),
+  local looks = {
+    { effect = own( "muzilius_ring_" .. aura .. "_" .. ability_Muzilius_Q_Pillar.auraRadius .. "m_" .. ability_Muzilius_Q_Pillar.ringStrength ),
       every = 7.5, under = 0.5 },
-    { effect = own( modifier_Muzilius_Q_Pillar.glows[ aura ] ), every = 2, under = 2, scale = 4.67 },
   }
+  if ability_Muzilius_Q_Pillar.glow then
+    looks[ 2 ] = { effect = own( modifier_Muzilius_Q_Pillar.glows[ aura ] ), every = 2, under = 2, scale = 4.67 }
+  end
+  return looks
 end
 nAbility.RegisterAbility( "modifier_Muzilius_Q_Pillar" )
 

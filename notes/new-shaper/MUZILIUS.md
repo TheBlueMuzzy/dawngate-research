@@ -255,3 +255,12 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - [M] fall: ".75 is far too slow. do .25 maybe?" = Q.fallTime 0.25.
 - INSTALLED for the next launcher start: drawn sizes are now 8 / 10 / 12 (not 4 / 5 / 6), strengths 25 / 50 / 75. Host tests fall, livetest, limit pass. Not seen on screen.
 - live.lua holds the stretched stand-in for that match and skips matches that start with the 10 m version. After his restart just use node tools/muzilius/live.js as normal; before it, the 8 / 10 / 12 pictures are not in his game.
+
+### Q look 3 + HIS NAME (2026-12-27 ~01:35): BUILT, tests pass, NOT SEEN BY HIM YET (needs one restart)
+- [M] ".25 feels okay." · "I just want teh blue ring anyway. can we just do the blue ring, no ground effect otherwise? the rock is good enough." = DECIDED: a standing pillar = crystal + blue ring only. Ground, the warning's other pictures and the healing glow are off (glow = Q.glow, live). The blast at the end stays.
+- [M] "the shaper's name should be Muzilius (choose Muzilis) the portrait name in game should be Muzilius. etc." Cause: PlayerClass.localeTableID still named Renzo's text table. Now he has a full table: all of Renzo's lines with Muzilius for Renzo, then mod.json texts over them. Still Renzo's until they are replaced: W, E and R tooltips that their own scripts look up in Renzo's table (localizedGroup), voice, minimap icon.
+- [M] on restarts: "that's annoyuing. I want live edits ffs. it's soo much work to restart every time". SO: batch restart-only changes, load options up front, say plainly when a restart is needed. Restart = one double-click, "Restart Muzilius" on the laptop's desktop (tools/muzilius/restart.ps1: closes that copy's game + launcher, installs newest build + mod, starts it).
+- mod.json effects have "ring": true (only the range circle; source: neweffects.go ringOnly). LIVE now: Q.auraRadius with Q.radius 5 to 14 whole metres, Q.ringStrength 50 / 75 / 100, Q.firstAura, Q.glow.
+- WHY his ground vanished at 01:14: he reopened only the GAME. That puts the new pictures in his game, but the running launcher keeps the old match scripts. Both must restart.
+- The build is C:/Games/Muzilius-Dev/build/start-client.exe; do not install the mod by hand under an old launcher ("ring" is unknown to it: the red mod error).
+- NEXT: he checks name + ring after the restart; is 10 m right as a TRUE 10 m ring? Then W.

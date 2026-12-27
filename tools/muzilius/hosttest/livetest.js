@@ -6,13 +6,13 @@ const push=(name,edits)=>{const d=path.join(run,name);fs.mkdirSync(d,{recursive:
  for(const[f,a,b]of edits){const p=path.join(d,f+'.lua'),s=fs.readFileSync(p,'utf8');if(s.split(a).length!==2)throw Error(name+': '+a);fs.writeFileSync(p,s.replace(a,()=>b))}
  cp.execFileSync(process.execPath,[path.join(__dirname,'../live.js'),d,path.join(run,name+'.lua')]);return '(function()\n'+fs.readFileSync(path.join(run,name+'.lua'),'utf8')+'\nend)'};
 const Q='ability_Muzilius_Q_Pillar';
-const good=push('push_good',[[Q,'Q.auraRadius = 10 ','Q.auraRadius = 8 '],[Q,'Q.groundStrength = 50 ','Q.groundStrength = 75 '],[Q,'Q.firstAura = "speed"','Q.firstAura = "attack"'],[Q,'Q.fallTime = 0.25','Q.fallTime = 1.5'],['modifier_Muzilius_Passive','M.Step = function( p, t )','M.Step = function( p, t )\n  muzilius_steps = ( muzilius_steps or 0 ) + 1']]);
+const good=push('push_good',[[Q,'Q.auraRadius = 10 ','Q.auraRadius = 8 '],[Q,'Q.ringStrength = 100 ','Q.ringStrength = 50 '],[Q,'Q.firstAura = "speed"','Q.firstAura = "attack"'],[Q,'Q.fallTime = 0.25','Q.fallTime = 1.5'],['modifier_Muzilius_Passive','M.Step = function( p, t )','M.Step = function( p, t )\n  muzilius_steps = ( muzilius_steps or 0 ) + 1']]);
 const bad=push('push_bad',[[Q,'Q.auraRadius = 10 ','Q.auraRadius = nothing.here ']]);
 const f=fs.readFileSync(path.join(__dirname,'fall.lua'),'utf8').replace(/\r\n/g,'\n'),i=f.indexOf('S[1]=function()'),j=f.indexOf('if now>=T.at');
 fs.writeFileSync(path.join(run,'livetest.lua'),f.slice(0,i)+`local good,bad=${good},${bad}
 S[1]=function()
   local names={} for _,r in ipairs{8,10,12} do for _,n in ipairs{'warning_'..r..'m','break_'..r..'m'} do names[tostring(nUtil.GetAsset('muzilius_'..n..'.ServerEventDef'))]=n end
-    for _,k in ipairs{'speed','heal','attack'} do for _,a in ipairs{25,50,75} do local n='ground_'..k..'_'..r..'m_'..a names[tostring(nUtil.GetAsset('muzilius_'..n..'.ServerEventDef'))]=n end end end
+    for _,k in ipairs{'speed','heal','attack'} do for _,a in ipairs{50,75,100} do local n='ring_'..k..'_'..r..'m_'..a names[tostring(nUtil.GetAsset('muzilius_'..n..'.ServerEventDef'))]=n end end end
   for _,n in ipairs{'glow_speed','glow_attack'} do names[tostring(nUtil.GetAsset('muzilius_'..n..'.ServerEventDef'))]=n end
   local k=0 for _ in pairs(names) do k=k+1 end p('different effects %d (must be 35)',k)
   T.fx={} local c,d=nEffect.CreateEffect,nEffect.DestroyEffect
