@@ -128,12 +128,44 @@ local function auras( t )
   end
 end
 
+-- dark icons (his wish): Q with no pillar ready counts down to the next one, E with none standing stays dark.
+-- A cooldown is the only thing that darkens an icon; the game does the same for Viridian's knives
+M.eAbility = nUtil.SPID( "ability_Muzilius_E_Explode" )
+M.eDark = 1  -- seconds, set again and again while nothing stands
+local function darken( p, t )
+  local m, q, me = modifier_Muzilius_Passive, ability_Muzilius_Q_Pillar, p.myObjectID
+  if p.qRank ~= nil then
+    local empty = heldNow( p ) == 0 and p.refillAt or nil
+    if empty ~= p.qDark then
+      p.qDark = empty
+      local ready = ( muzilius_cast[ tostring( me ) ] or -99 ) + q.Hasted( me, q.cooldown[ 1 ] )  -- the wait after a cast still counts
+      nAbility.SetCooldownRemaining( me, math.max( 0, ( empty or 0 ) - t, ready - t ), m.q )
+    end
+  end
+  local rank = nAbility.GetAbilityRank( me, m.eAbility )
+  if rank == nil or rank < 1 then return end
+  local stands = false
+  for _, pillar in ipairs( muzilius_pillars ) do
+    if pillar.caster == me and not pillar.over then stands = true end
+  end
+  if stands then
+    if p.eDarkUntil ~= nil then
+      p.eDarkUntil = nil
+      nAbility.SetCooldownRemaining( me, 0, m.eAbility )
+    end
+  elseif p.eDarkUntil == nil or t > p.eDarkUntil - m.eDark / 2 then
+    p.eDarkUntil = t + m.eDark
+    nAbility.SetCooldownRemaining( me, m.eDark, m.eAbility )
+  end
+end
+
 M[ nAbilityFns.Activate ] = function( p )
   nGameObject.SetResourcePoints( p.myObjectID, 0 )  -- none until Q is learned
 end
 -- by name, so an edit pushed into a running match counts at once (tools/muzilius/live.js)
 M.Step = function( p, t )
   refill( p, t )
+  darken( p, t )
   bar( p )
   auras( t )
 end
