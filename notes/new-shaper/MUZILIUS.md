@@ -242,3 +242,10 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - NEXT: his look at it, then W = the switch + icon colours (muzilius_pillars[].aura and P.looks are ready for it).
 - INSTALLED 2026-12-27 in Muzilius-Dev/game (the launcher before = Start-Client.build3.exe). He must quit the launcher (also by the clock) and start it again.
 - The landing shove now only moves people standing in the wall; before, it pushed someone at 4.5 m out of the 5 m circle. Host tests fall.lua + limit.lua pass. NOT PROVEN: everything on the screen, also that players SEE the crystal fall (the match moves it 22 times on the way down).
+
+### LIVE EDITS (2026-12-27, his "yes. it's the fastest way to iterate")
+- Edit mod/muzilius/scripts/*.lua, then `node tools/muzilius/live.js`: the running match has it within 2 s (the command says if the match took it). Copy the scripts to game/mods/muzilius too, or the next launcher start has the old ones.
+- LIVE: numbers and code of the match. Colour, size and strength of the ground by choosing: Q.auraRadius 4 / 5 / 6 with Q.radius the same, Q.groundStrength 25 / 50 / 75, Q.firstAura speed / heal / attack. New pillars show it; standing ones keep their pictures.
+- RESTART: mod.json (any other colour, size, strength; texts), icons, the aiming circle and range the player sees, aim snapping.
+- Switched on by test_lua in Muzilius-Dev/game/Start-Server.ini (before: Start-Server.before-live.ini). Tested in the match engine with hosttest/livetest.js (makes hostrun/livetest.lua, then run.ps1); the game's own 2 s reading is the way one_pillar.lua used, not yet seen with live.lua.
+- His screenshot of 00:53 (snowflakes, 7 m) was the OLD build: he had not restarted. He repeated the wish: ONLY Desecrator's ground effect with its circle, and the healing glow on the pillar, both blue for speed.

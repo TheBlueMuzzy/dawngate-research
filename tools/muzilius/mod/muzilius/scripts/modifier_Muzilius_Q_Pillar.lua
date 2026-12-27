@@ -10,24 +10,20 @@ P.crystal = nUtil.GetAsset( "snowQueen_crystala.Noun" )
 P.crystalOwnRadius = 0.85  -- the crystal model at size 1
 P.aimMod = nUtil.SPID( "modifier_Muzilius_Q_Aim" )
 P.landEffect = nUtil.GetAsset( "SnowQueen_passive_crystal_respawn_effect.ServerEventDef" )
--- the effects named muzilius_ are our own copies (mod.json, effects): silent, coloured, and as wide as Q.auraRadius
-P.warningEffect = nUtil.GetAsset( "muzilius_warning.ServerEventDef" )  -- the ring of Desecrator's E
-P.breakEffect = nUtil.GetAsset( "muzilius_break.ServerEventDef" )
 P.breakSeconds = 2
+-- the effects named muzilius_ are our own copies (mod.json, effects): silent, coloured, and drawn 4, 5 and 6 m wide
+local function own( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
+local function sized( name ) return own( name .. "_" .. ability_Muzilius_Q_Pillar.auraRadius .. "m" ) end
 -- what a standing pillar shows, by its aura: the ground of Desecrator's ultimate and the healing glow on the crystal.
 -- every = seconds between replays (they are short); under = seconds the last one stays below the new one
-local function looks( ground, glow )
+P.glows = { speed = "muzilius_glow_speed", heal = "heal_sustained_status_effect", attack = "muzilius_glow_attack" }
+P.Looks = function( aura )
   return {
-    { effect = nUtil.GetAsset( ground .. ".ServerEventDef" ), every = 7.5, under = 0.5 },
-    { effect = nUtil.GetAsset( glow .. ".ServerEventDef" ), every = 2, under = 2, scale = 4.67 },
+    { effect = own( "muzilius_ground_" .. aura .. "_" .. ability_Muzilius_Q_Pillar.auraRadius .. "m_" .. ability_Muzilius_Q_Pillar.groundStrength ),
+      every = 7.5, under = 0.5 },
+    { effect = own( modifier_Muzilius_Q_Pillar.glows[ aura ] ), every = 2, under = 2, scale = 4.67 },
   }
 end
-P.looks = {
-  speed = looks( "muzilius_ground_speed", "muzilius_glow_speed" ),      -- blue
-  heal = looks( "muzilius_ground_heal", "heal_sustained_status_effect" ),  -- green
-  attack = looks( "muzilius_ground_attack", "muzilius_glow_attack" ),   -- purple
-}
-P.firstAura = "speed"  -- until W exists every pillar has this one (DECIDED: Speed is what he starts with)
 nAbility.RegisterAbility( "modifier_Muzilius_Q_Pillar" )
 
 -- every standing pillar of the match, oldest first: { caster, team, pos, aura, over }. The passive reads it for the auras
@@ -66,7 +62,7 @@ local function fall( p )
   local q, m = ability_Muzilius_Q_Pillar, modifier_Muzilius_Q_Pillar
   local to = p.pillarPosition
   local function up( share ) return nVector.create( to.x, to.y, to.z + q.fallHeight * ( 1 - share * share ) ) end
-  p.warning = ground( m.warningEffect, p )
+  p.warning = ground( sized( "muzilius_warning" ), p )  -- the ring of Desecrator's E
   p.fallingID = nObjectManager.CreateObject( m.crystal, p.myTeam, up( 0 ), p.turn, q.crystalRadius / m.crystalOwnRadius )
   p.aimKey = p.fallingID
   tellAim( p, "forcefield_add" )
@@ -113,7 +109,8 @@ P[ nAbilityFns.Tick ] = function( p )
   p.wallID = nObjectManager.CreateObject( m.wall, p.myTeam, p.pillarPosition, p.turn, q.wallRadius / m.wallOwnRadius )
   p.crystalID = nObjectManager.CreateObject( m.crystal, p.myTeam, p.pillarPosition, p.turn, q.crystalRadius / m.crystalOwnRadius )
   nEffect.CreateEffect( false, m.landEffect, kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
-  p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = m.firstAura }
+  p.entry = { caster = p.myObjectID, team = p.myTeam, pos = p.pillarPosition, aura = q.firstAura }
+  p.looks = m.Looks( q.firstAura )
   muzilius_pillars[ #muzilius_pillars + 1 ] = p.entry
   crumble( p, nAbility.GetRankedValue( q.standing, p.rank ) )
   land( p )
@@ -122,7 +119,7 @@ P[ nAbilityFns.Tick ] = function( p )
   p.ends = nGameSimulator.GetGameTime() + q.lifespan
   while nGameSimulator.GetGameTime() < p.ends and not p.entry.over do
     local t = nGameSimulator.GetGameTime()
-    for i, look in ipairs( m.looks[ p.entry.aura ] ) do
+    for i, look in ipairs( p.looks ) do
       local s = p.shown[ i ] or { next = t }
       p.shown[ i ] = s
       if s.old ~= nil and t >= s.drop then wipe( s.old ) s.old = nil end
@@ -135,7 +132,7 @@ P[ nAbilityFns.Tick ] = function( p )
     nThread.WaitForXSeconds( 0.25, kObjIDNone )
   end
 
-  p.boom = ground( m.breakEffect, p )
+  p.boom = ground( sized( "muzilius_break" ), p )
   modifier_Muzilius_Q_Pillar.Clear( p )
   nThread.WaitForXSeconds( m.breakSeconds, kObjIDNone )
   wipe( p.boom )

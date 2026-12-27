@@ -5,7 +5,7 @@ local Q = ability_Muzilius_Q_Pillar
 
 -- ===== values to play with =====
 Q.range = { 20.6 }            -- how far away he can drop one
-Q.radius = { 5 }              -- landing: enemies this close are hit. The same as auraRadius, so one circle says it all
+Q.radius = { 5 }              -- landing: enemies this close are hit. Keep it the same as auraRadius: one circle says it all
 Q.damage = { 30, 45, 60, 75, 90 }
 Q.damageCoefficient = 0.15    -- + this much of his Power
 Q.refill = { 10, 9, 8, 7, 6 } -- seconds per pillar, one at a time, Haste shortens it
@@ -19,7 +19,9 @@ Q.lifespan = 30
 Q.crystalRadius = 2.25        -- how wide it looks (DECIDED)
 Q.wallRadius = 2.7            -- the wall: 2.55 and less is no wall for the game (DECIDED)
 Q.pushRadius = 2.7            -- who gets moved out of the wall when it lands: only those standing in it
-Q.auraRadius = 5              -- the circle. Another size: also change "scale" in mod.json, effects (it draws them)
+Q.auraRadius = 5              -- the circle: 4, 5 or 6 (the drawn sizes, mod.json effects)
+Q.groundStrength = 50         -- how strong the ground draws, in %: 25, 50 or 75 (mod.json effects)
+Q.firstAura = "speed"         -- "speed" blue, "heal" green, "attack" purple. Until W exists every pillar has it (DECIDED: speed)
 Q.allySpeed = 0.15            -- per pillar. The Speed aura of rank 5, on every pillar until W exists
 Q.enemySlow = 0.20
 Q.slowLimit = 0.60            -- all pillars together

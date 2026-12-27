@@ -118,14 +118,17 @@ end
 M[ nAbilityFns.Activate ] = function( p )
   nGameObject.SetResourcePoints( p.myObjectID, 0 )  -- Renzo's Inspiration bar stays empty
 end
+-- by name, so an edit pushed into a running match counts at once (tools/muzilius/live.js)
+M.Step = function( p, t )
+  refill( p, t )
+  auras( t )
+end
 M[ nAbilityFns.Tick ] = function( p )
   local m = modifier_Muzilius_Passive
   coroutine.yield()
   nModifier.RequestModifier( p.myObjectID, p.myObjectID, m.aimMod, p.snapshot, 1, kZeroVector, nil )
   while true do
-    local t = nGameSimulator.GetGameTime()
-    refill( p, t )
-    auras( t )
+    m.Step( p, nGameSimulator.GetGameTime() )
     nThread.WaitForXSeconds( m.every, kObjIDNone )
   end
 end
