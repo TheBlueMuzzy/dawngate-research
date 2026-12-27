@@ -9,7 +9,7 @@ E.range = { 20.6 }             -- how far away the pillar may be: the same as Q.
 E.damage = { 40, 55, 75, 90, 110 }  -- every blast does all of it, also on the same enemy (DECIDED: no half rule)
 E.damageCoefficient = 0.2      -- + this much of his Power
 E.stun = 0.5                   -- seconds: a stutter, as short as the game's own shortest (DECIDED). Everyone but minions. 0 = none
-E.reach = 3                    -- the cursor counts as ON a pillar this close to its middle (the crystal is 2.25 wide)
+E.reach = 5                    -- the cursor this close to a pillar's middle pops it, the nearest one (DECIDED "for now", was 3)
 E.rockBursts = 5               -- the stones that fly out
 E.rockBurstRadius = 3.2
 -- the blast hits everyone inside the ring you see: Q.auraRadius

@@ -361,3 +361,4 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - New: hosttest/run.sh <seconds> <test>.
 - E range (12:15): [M] "i'm struggling to get in an make it work... the stun is important enough that I should have the same range of placing one as popping one." DECIDED 20.6 = Pillar's. Sent live to his match on the version he had (31946dd2); the drawn circle follows at the restart. hosttest/explode.lua PASS.
 - Sakari's rune ring near a standing pillar (2026-12-27): [M] "I'm still noticing the old sakari placement indicator arounda pillar" → picture removed from modifier_Muzilius_Q_Aim, also the red "bad spot" one. The snap to 7.4 m apart stays. Seen after the restart. If he misses the preview: his own thin ring instead.
+- [M] "the ultimate feels really good." E.reach 5 m "for now" (was 3): the nearest pillar within 5 m of the mouse pops. Next step up if still hard: the whole ring (7). hosttest/reach.lua.

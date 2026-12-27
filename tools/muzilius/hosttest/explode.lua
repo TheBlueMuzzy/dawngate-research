@@ -32,8 +32,8 @@ local function lost() return T.hp-nGameObject.GetHitPoints(T.e) end
 S[1]=function() put(T.m,at(-9,-9)) put(T.e,at(0,18)) cast(at(0,0)) return 1.7 end
 S[2]=function() cast(at(9,0)) return 1.2 end
 S[3]=function() put(T.e,at(4.5,5)) return .3 end
-S[4]=function() boom(at(-4,0)) return .3 end
-S[5]=function() p('4 m beside: pillars %d (must be 2) lost %.0f (must be 0)',#muzilius_pillars,lost()) nLocomotion.MoveToPointExact(T.m,at(-9,9)) return .4 end
+S[4]=function() boom(at(-5.5,0)) return .3 end
+S[5]=function() p('5.5 m beside: pillars %d (must be 2) lost %.0f (must be 0)',#muzilius_pillars,lost()) nLocomotion.MoveToPointExact(T.m,at(-9,9)) return .4 end
 S[6]=function() T.p0=nGameObject.GetPosition(T.m) boom(at(1.5,1)) return .3 end
 S[7]=function() p('on it: pillars %d (must be 1) lost %.0f, he walked on %.1f m',#muzilius_pillars,lost(),dist(nGameObject.GetPosition(T.m),T.p0)) T.first=lost() put(T.m,at(-3,9)) return .2 end
 S[8]=function() boom(at(9,0)) return .3 end
