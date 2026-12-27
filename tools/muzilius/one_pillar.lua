@@ -25,14 +25,20 @@ local AURA_STAYS = 1.5         -- seconds it lasts after leaving the circle
 -- the looks on the ground, borrowed from other shapers (all names: tools/muzilius/fx_all.js), picked by Muzzy 2026-12-26.
 -- wide = the radius in metres the picture was made for (read in that shaper's own script); it is scaled to the aura's radius.
 -- every = seconds between replays: the pictures are short, so the next one starts before the last one is gone.
+-- fixed = keeps its normal size when the circle grows; overlap = seconds the last one stays under the new one (else: every).
+-- The debug_outlaw_ names are silent copies from zz_Muzilius.snap (tools/muzilius/silent_pack.js): 01 speed, 02 slow, 03 circle, 04 missile.
 local LOOKS = {
+  circle = { name = 'desecrator_default_ult_zombie_AOE_effect', wide = 7, every = 7.5, overlap = 0.5 },   -- ground mist + blue range circle
+  quietCircle = { name = 'debug_outlaw_counter03', wide = 7, every = 7.5, overlap = 0.5 },
+  quietSpeed  = { name = 'debug_outlaw_counter01', wide = 3.53, every = 1 },
+  quietSlow   = { name = 'debug_outlaw_counter02', wide = 10.53, every = 1.75 },
   speed = { name = 'dreamer_nightmare_AOE_effect', wide = 3.53, every = 1 },
   slow  = { name = 'SnowQueen_R_SlowZone', wide = 10.53, every = 1.75 },
   heal  = { name = 'loremaster_E_AOE_effect', wide = 3.5, every = 1 },
   -- test 14, for heal instead: Viyana's red spikes (her W), the mist of the Drain spell, the game's own "being healed" (no sound)
   spikes = { name = 'bloodmage_default_W_AOE_effect', wide = 6, every = 1.5 },
   mist   = { name = 'drain_burn_effect', wide = 1.5, every = 2 },               -- wide is a guess: made for one shaper
-  healed = { name = 'heal_sustained_status_effect', wide = 1.5, every = 2 },    -- wide is a guess
+  healed = { name = 'heal_sustained_status_effect', wide = 1.5, every = 2, fixed = true },    -- PICKED for heal; wide is a guess
 }
 local BOOMS = {   -- when a pillar goes; look only, no damage yet
   speed = { name = 'dreamer_nightmare_explosion_effect', wide = 2 },
@@ -43,11 +49,10 @@ local BOOMS = {   -- when a pillar goes; look only, no damage yet
 }
 -- speed's 2 is a guess: the game shows that one on a single shaper, not on an area
 local BOOM_SECONDS = 2        -- how long the explosion's picture is kept
--- what each next pillar is, over and over (test 14: three heal looks, three explosions; the speed and slow looks are off, their sound is built in). bigFrom, bigTo = seconds after landing it has R's size
+-- what each next pillar is, over and over (test 15: 1 = heal on Desecrator's ground, 2 = speed + slow, silent). bigFrom, bigTo = seconds after landing it has R's size
 local KINDS = {
-  { aura = 'heal', looks = { 'spikes' }, boom = 'missile', bigFrom = 12, bigTo = 18 },
-  { aura = 'heal', looks = { 'mist' },   boom = 'cage',    bigFrom = 12, bigTo = 18 },
-  { aura = 'heal', looks = { 'healed' }, boom = 'heal',    bigFrom = 12, bigTo = 18 },
+  { aura = 'heal',  looks = { 'circle', 'healed' }, boom = 'heal', bigFrom = 12, bigTo = 18 },
+  { aura = 'speed', looks = { 'quietCircle', 'quietSpeed', 'quietSlow' }, boom = 'heal', bigFrom = 12, bigTo = 18 },
 }
 local R_SIZE = 2              -- circles during R: this many times wider
 -- the blue range circle: desecrator_default_ult_zombie_AOE_effect (7 m, replay every 7.5 s; test 11)
@@ -163,9 +168,10 @@ local function showLooks(p, t)
   p.reach = reach
   for _, which in ipairs(p.kind.looks) do
     local look, had = LOOKS[which], p.shown[which]
-    if not had or resized or t >= had.next then
-      if had then M.fading[#M.fading + 1] = { e = had.e, till = resized and t or t + look.every } end
-      local e = picture(look, p, reach)
+    local grown = resized and not look.fixed
+    if not had or grown or t >= had.next then
+      if had then M.fading[#M.fading + 1] = { e = had.e, till = grown and t or t + (look.overlap or look.every) } end
+      local e = picture(look, p, look.fixed and AURA_RADIUS or reach)
       p.shown[which] = e and { e = e, next = t + look.every } or nil
     end
   end
@@ -284,7 +290,7 @@ nObjectManager.CreateObject = function(what, team, pos, turn, scale, ...)
   local ok, c = pcall(M.create, crystal, team, pos, turn, CRYSTAL_SHOWN / CRYSTAL_RADIUS)
   if ok then p.extras[1] = c end
   p.caster = nPlayer.GetPlayerControlledObjectID(0)
-  if M.turnTest ~= 14 then M.turnTest, M.turn = 14, 0 end
+  if M.turnTest ~= 15 then M.turnTest, M.turn = 15, 0 end
   M.turn = M.turn % #KINDS + 1
   p.kind = KINDS[M.turn]
   for i = 1, EDGE_CRYSTALS do
@@ -312,7 +318,7 @@ end
 auraSafe()
 local ok, err = pcall(checkWalls)
 if not ok then note('check ERROR ' .. tostring(err)) end
-local report = 'muzilius: test 14 (heal looks, explosions) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
+local report = 'muzilius: test 15 (heal on the circle, silent speed) on, looks ' .. CRYSTAL_SHOWN .. ' m, wall now ' .. WALL_RADII[M.try] .. ' m, pillars so far ' .. M.made
 for _, text in ipairs(M.notes) do report = report .. '\nmuzilius: ' .. text end
 M.notes = {}
 return report

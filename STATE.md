@@ -1,7 +1,7 @@
 # STATE — Dawngate research
 
 ## ▶ RESUME HERE (laptop, 2026-12-26 ~22:50): MUZILIUS, his new shaper, in the real game. Branch dev/muzilius
-- **NOW: test 14 is LIVE, waiting for his picks**: three heal looks and three blasts on top of Sakari's own break effect. Then: the silent pack (ask first), Attack look, speed + slow looks back on. All of it: end of notes/new-shaper/MUZILIUS.md. Read that file first.
+- **NOW: test 15 is LIVE, waiting for his look** (heal on Desecrator's circle; speed + slow silent, needs one game restart). A file of ours sits in the laptop's game folder: client game/Data/zz_Muzilius.snap (remove before main-server play). Then: heal on the silent circle, Attack look, real healing. All of it: end of notes/new-shaper/MUZILIUS.md. Read that file first.
 - Works in his real matches: Sakari's W = a pillar for 30 s, 2.25 m crystal + 2.7 m wall (DECIDED), Sakari's spacing stays (DECIDED), Speed aura +15% / -20% per pillar adds up, 7 m reach, blue circle of Desecrator's ultimate shows and stays. Script: tools/muzilius/one_pillar.lua, edits go live in seconds: dry-run a copy first.
 - After that: a look per aura, Attack and Heal auras, W to switch, E explode, R slam. Kit version 3 on paper + sketch: notes/new-shaper/ (he has not given notes on the version 3 sketch yet).
 - Before this: value engine steps 1 + 2 DELIVERED (merged to main, guide site updated).
