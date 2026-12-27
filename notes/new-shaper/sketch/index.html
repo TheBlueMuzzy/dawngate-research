@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- /sketch starter (BMUZ). The planner's Sketches tab uses the title as the tab name and the description as its blurb. -->
 <title>Muzilius: pillar feel test</title>
-<meta name="description" content="Play Muzilius' kit against dummies: drop, widen, explode and ring pillars. Look for: is hovering five pillars after R fun or fiddly?">
-<meta name="claude:search" content="A playable top-down test arena for a MOBA character called Muzilius who drops stone pillars. Walk with right-click, drop pillars with Q, widen their auras with W, explode them with E and slam them in a ring with R, against moving dummies. Sliders tune the feel. Also called: ability sandbox, pillar feel test.">
+<meta name="description" content="Play Muzilius' kit (version 3) against dummies: pick an aura with W, slam it down with Q, explode with E, slam the lot around your cursor with R. Look for: do you choose the aura, or just press Q?">
+<meta name="claude:search" content="A playable top-down test arena for a MOBA character called Muzilius who slams down stone pillars. W cycles the aura the next pillar gets (attack speed, movement, healing and shred), Q drops it, E explodes the pillar under the cursor, R slams all pillars in a circle around the cursor. Sliders tune the feel. Also called: ability sandbox, pillar feel test.">
 <style>
   :root { --bg: #05070d; --panel: #0b1224f0; --line: #1e293b; --ink: #e2e8f0; --dim: #64748b; --accent: #a855f7; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: #cbd5e1;
@@ -54,17 +54,14 @@
   body.side .bar { margin: 0 auto; }
   #opts { top: 56px; flex-wrap: wrap; padding: 0 16px; max-width: 760px; }
   #opts button { flex: 1 1 150px; min-height: 32px; font-size: 12px; }
-  #opts button.low { border-color: #f43f5e; color: #fecdd3; }
   #info { position: fixed; left: 16px; bottom: 100px; z-index: 1; font-size: 13px; line-height: 1.55; color: #94a3b8; pointer-events: none; text-shadow: 0 1px 3px #000; }
   #info b { color: #f1f5f9; }
-  #auras { position: fixed; left: 16px; bottom: 206px; z-index: 2; display: flex; gap: 6px; align-items: center; font-size: 12px; color: #94a3b8; }
-  #auras button { flex: 0 0 auto; min-height: 26px; padding: 0 8px; font-size: 12px; border-radius: 8px; }
   #bottom small { display: block; font: 600 11px system-ui, sans-serif; color: #94a3b8; }
   #bottom button.off { opacity: .45; }
   #hint { position: fixed; left: 0; top: 104px; z-index: 1; padding: 0 16px; box-sizing: border-box; font-size: 12px; color: #94a3b8; pointer-events: none; text-align: center; width: 100%; }
   body.side #hint { width: calc(100% - 300px); }
   @media (max-width: 699px) { #opts button { flex: 1 1 44%; } #hint { top: 142px; } #info { font-size: 12px; } }
-  body.sheet #info, body.sheet #auras { display: none; }
+  body.sheet #info { display: none; }
 </style>
 </head>
 <body>
@@ -74,11 +71,10 @@
   <button id="bReset">Reset</button><button id="bKnobs">Knobs</button>
 </div>
 <div class="bar" id="opts">
-  <button id="bMove">Dummies: Walk around</button><button id="bHp">Health 90%: helps allies (H)</button>
-  <button id="bFast">W + R: back in 8 s</button><button id="bCam">Camera: follows (Y)</button>
+  <button id="bMove">Dummies: Walk around</button>
+  <button id="bFast">R: back in 10 s</button><button id="bCam">Camera: follows (Y)</button>
 </div>
-<div id="hint">Right-click: walk · Q drop at cursor · W widen · E explode the pillar under your cursor · R ring · wheel: zoom<br>Touch: tap to walk, Q then tap to drop, tap a pillar to explode it</div>
-<div id="auras">Auras lit:</div>
+<div id="hint">Right-click: walk · W pick the next aura · Q slam a pillar at cursor · E explode the pillar under your cursor · R slam all pillars around your cursor · wheel: zoom<br>Touch: tap to walk, Q or R then tap a spot, tap a pillar to explode it</div>
 <div id="info"></div>
 <div id="panel"></div>
 <div class="bar" id="bottom">
@@ -88,52 +84,80 @@
 'use strict';
 const $ = id => document.getElementById(id);
 
-// ===== Tweakable values. Numbers = notes/new-shaper/MUZILIUS.md version 2, everything at max rank, level 18. =====
+// ===== Tweakable values. Numbers = notes/new-shaper/MUZILIUS.md version 3, everything at max rank, level 18, 40 Power. =====
 const GOO = {
   lifetime: 30,    // s a pillar stands
   refill: 6,       // s per new pillar
   held: 4,         // ready to drop
   standing: 5,     // most standing at once
+  push: 75,        // how far a landing pillar shoves enemies
   aimHelp: 0,      // extra units around a pillar that still count as hovering it
-  ringSize: 300,   // R: distance from Muzilius to the ring
+  auraSize: 250,   // aura circle, also the explosion
+  linger: 1.5,     // s attack speed / movement stays after leaving
+  atkUp: 20,       // % allies, per pillar: the same aura adds up
+  atkDown: 15,     // % enemies
+  moveUp: 15,      // % allies
+  slow: 20,        // % enemies
+  heal: 7,         // per pulse, one a second
+  shred: 2.5,      // % Armor + MR per pulse
+  shredMax: 20,    // % at most, however many pillars
+  ringSize: 300,   // R: distance from the cursor to the pillars
   hangTime: 0.75,  // R: s in the air
-  slowTime: 1,     // shockwave slow, s
+  rTime: 6,        // R: s the bigger, stronger auras last
+  rSize: 2,        // R: aura size x
+  rPower: 30,      // R: % stronger auras, only on the pillars R slammed
 };
-const FIX = { speed: 385, qRange: 700, qCast: 0.25, qGap: 0.5, qFall: 0.5, qHit: 200, push: 75, direct: 90, wave: 350, slowMid: 0.5, slowEdge: 0.2,
-  qDmg: 96, eDmg: 152, eRange: 1000, repeat: 0.5, repeatS: 3, rDmg: 378, rTake: 1500, rCast: 0.25, aura: 250, wTime: 4,
-  wCd: 16, rCd: 110, fastCd: 8, body: 60, unit: 35, tall: 170,
-  regen: 13, as: 0.04, power: 5.1, thorns: 7.4, heal: 5, shred: 2.5,   // per pillar, level 18
+const FIX = { speed: 385, qRange: 700, qCast: 0.25, qGap: 0.5, qFall: 0.5, qHit: 200,
+  qDmg: 96, eDmg: 130, eRange: 1000, repeat: 0.5, repeatS: 3, rDmg: 378, rRange: 900, rCast: 0.25,
+  rCd: 110, fastCd: 10, body: 60, unit: 35, tall: 170, shredS: 4, enemyCap: 0.6, // slows and slower attacks stop at 60%
   hp: 1829, ad: 295.4, base: 1 / 1.4, aps: 1.0057, reach: 550 };       // the dummies: a plain ranged carry, level 18, 200 Power
-const KNOBS = [['Pillars'], ['lifetime', 5, 90, 1], ['refill', 1, 15, 0.5], ['held', 1, 8, 1], ['standing', 1, 10, 1],
-  ['Exploding'], ['aimHelp', 0, 120, 5], ['Ring (R)'], ['ringSize', 150, 500, 10], ['hangTime', 0.3, 2, 0.05],
-  ['Shockwave'], ['slowTime', 0, 3, 0.1]];
+const AURAS = [ // W cycles through these
+  { name: 'Attack', sign: '⚔', rgb: '250,204,21', hex: '#facc15' },
+  { name: 'Speed', sign: '»', rgb: '56,189,248', hex: '#38bdf8' },
+  { name: 'Heal', sign: '+', rgb: '74,222,128', hex: '#4ade80' }];
+const KNOBS = [['Pillars (Q)'], ['lifetime', 5, 90, 1], ['refill', 1, 15, 0.5], ['held', 1, 8, 1], ['standing', 1, 10, 1], ['push', 0, 300, 5],
+  ['Exploding (E)'], ['aimHelp', 0, 120, 5],
+  ['Auras (W)'], ['auraSize', 100, 500, 10], ['linger', 0, 4, 0.1], ['atkUp', 0, 100, 5], ['atkDown', 0, 80, 5], ['moveUp', 0, 100, 5], ['slow', 0, 80, 5], ['heal', 0, 60, 1], ['shred', 0, 15, 0.5], ['shredMax', 5, 60, 1],
+  ['Ring (R)'], ['ringSize', 150, 500, 10], ['hangTime', 0.3, 2, 0.05], ['rTime', 2, 15, 0.5], ['rSize', 1, 3, 0.1], ['rPower', 0, 100, 5]];
 const KNOB_HELP = {
-  lifetime: 'Seconds a pillar stands. The bar over it runs down. Low = you must keep dropping to have the most up.',
+  lifetime: 'Seconds a pillar stands. The bar over it runs down.',
   refill: 'Seconds until you get another pillar to drop. Rank 1 is 10.',
   held: 'Pillars in your pocket. Rank 1 is 2.',
   standing: 'Most pillars up at once; one more crumbles the oldest. Rank 1 is 2.',
-  aimHelp: 'Forgiveness for E. 0 = the cursor must be on the pillar. Raise it if hovering feels fiddly.',
-  ringSize: 'How far from you the ring lands. Past 500, even W no longer reaches the middle.',
-  hangTime: 'Seconds the pillars are gone before they slam. Long = more time to walk the ring onto people.',
-  slowTime: 'How long a direct Q hit slows. Watch the blue dummies: long = they can\'t leave the ring.',
+  push: 'How far a landing pillar shoves enemies away from it.',
+  aimHelp: 'Forgiveness for E. 0 = the cursor must be on the pillar.',
+  auraSize: 'Size of the circle. The explosion is as big as the circle you see.',
+  linger: 'Seconds attack speed and movement stay on you (or them) after leaving the circle.',
+  atkUp: 'Yellow, allies: % faster attacks per pillar. Two overlapping = double. Rank 1 is 8.',
+  atkDown: 'Yellow, enemies: % slower attacks per pillar, 60 at most in total. Rank 1 is 7.',
+  moveUp: 'Blue, allies: % faster walking per pillar. Rank 1 is 7.',
+  slow: 'Blue, enemies: % slower walking per pillar, 60 at most in total. Rank 1 is 12.',
+  heal: 'Green, allies: Health every second per pillar. Rank 1 is 2.',
+  shred: 'Green, enemies: % Armor and Magic Resistance lost every second per pillar.',
+  shredMax: 'The most Armor and Magic Resistance they can lose. Two pillars get there twice as fast.',
+  ringSize: 'How far from your cursor the pillars land.',
+  hangTime: 'Seconds the pillars are gone before they slam. Long = more time to dodge.',
+  rTime: 'Seconds the auras stay big and strong after the slam.',
+  rSize: 'How many times bigger the circles get. New pillars get this too.',
+  rPower: 'How many % stronger the auras get. Only the slammed pillars.',
 };
 
 // ===== The sketch =====
 const canvas = $('c'), ctx = canvas.getContext('2d');
 const TILT = 0.75, ARENA = { x: 1500, y: 1000 };
 let dpr = 1, viewW = 0, viewH = 0, zoom = 1, T = 0;
-let me, foes, ally, pillars, shots, fx, pops, ammo, refillT, gapT, castT, queued, wT, wCd, rCd, ring, armed = false, seq = 0;
-let low = false, fast = true, moveMode = 1, camFree = false, cam = { x: 0, y: 0 }, auraR = FIX.aura;
-const lit = { Health: true, Haste: true, Power: true, Armor: true };
+let me, foes, ally, pillars, shots, fx, pops, ammo, refillT, gapT, castT, queued, rCd, rEnd, ring, armed = '', seq = 0;
+let next = 0, fast = true, moveMode = 1, camFree = false, cam = { x: 0, y: 0 }, auraR = GOO.auraSize;
 const mouse = { x: 0, y: 0, on: false }; let holdMove = false;
 const chain = { n: 0, t0: 0, t1: -9, miss: 0 }, combo = { t0: 0, t1: -9, by: new Map() }; let lastChain = '-', lastCombo = '-';
-const MODES = ['Still', 'Walk around', 'Run away'];
+const MODES = ['Still', 'Walk around', 'Run away', 'Avoid pillars'];
+const FX = () => ({ as: 0, asT: 0, mv: 0, mvT: 0, sh: 0, shT: 0, pulse: 0 }); // auras on someone right now
 
-function mkFoe(x, y, name) { return { x, y, home: { x, y }, name, hp: FIX.hp, slow: 0, slowT: 0, kx: 0, ky: 0, kT: 0, eAt: -99, goal: null, atk: Math.random(), dead: 0, flash: 0 }; }
+function mkFoe(x, y, name) { return { x, y, home: { x, y }, name, hp: FIX.hp, on: FX(), kx: 0, ky: 0, kT: 0, eAt: -99, goal: null, atk: Math.random(), dead: 0, flash: 0 }; }
 function reset() {
-  me = { x: 0, y: 150, goal: null }; ally = { x: -260, y: 330, atk: 0 };
+  me = { x: 0, y: 150, goal: null, hp: 0.6 * FIX.hp, on: FX() }; ally = { x: -260, y: 330, atk: 0, hp: 0.6 * FIX.hp, on: FX() };
   foes = [mkFoe(330, -60, 'Carry'), mkFoe(480, 160, 'Mage'), mkFoe(150, -260, 'Bruiser')];
-  pillars = []; shots = []; fx = []; pops = []; ammo = GOO.held; refillT = 0; gapT = 0; castT = 0; queued = null; wT = 0; wCd = 0; rCd = 0; ring = null;
+  pillars = []; shots = []; fx = []; pops = []; ammo = GOO.held; refillT = 0; gapT = 0; castT = 0; queued = null; rCd = 0; rEnd = -9; ring = null;
   cam.x = 0; cam.y = 0; chain.n = 0; chain.miss = 0; chain.t1 = -9; combo.by.clear(); combo.t1 = -9; lastChain = '-'; lastCombo = '-';
 }
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -152,7 +176,7 @@ function thud(f, len, vol) {
   } catch (e) {}
 }
 
-// --- damage, pushes, slows
+// --- damage, pushes
 function hurt(f, dmg, color) {
   if (f.dead > 0) return;
   f.hp -= dmg; f.flash = 0.12; pops.push({ x: f.x + (Math.random() - 0.5) * 50, y: f.y, t: 0, s: Math.round(dmg), c: color });
@@ -161,28 +185,23 @@ function hurt(f, dmg, color) {
   const best = Math.max(...combo.by.values()); lastCombo = `${Math.round(best).toLocaleString()} on one target, ${combo.by.size} hit, ${(T - combo.t0).toFixed(1)} s`;
   if (f.hp <= 0) { f.hp = 0; f.dead = 2; }
 }
-function shove(f, dx, dy) { const d = Math.hypot(dx, dy) || 1; f.kx = dx / d * FIX.push / 0.15; f.ky = dy / d * FIX.push / 0.15; f.kT = 0.15; }
+function shove(f, dx, dy) { const d = Math.hypot(dx, dy) || 1; f.kx = dx / d * GOO.push / 0.15; f.ky = dy / d * GOO.push / 0.15; f.kT = 0.15; }
 
 // --- abilities
-function pressQ(at) { if (ammo > 0 || refillT > GOO.refill - 0.3) queued = { x: at.x, y: at.y, t: 0.9 }; else thud(90, 0.08, 0.05); }
+function pressQ(at) { if (ammo > 0 || refillT > GOO.refill - 0.3) queued = { x: at.x, y: at.y, t: 0.9, kind: next }; else thud(90, 0.08, 0.05); }
 function dropQ(at) {
   const d = dist(at, me), k = d > FIX.qRange ? FIX.qRange / d : 1; let p = { x: me.x + (at.x - me.x) * k, y: me.y + (at.y - me.y) * k };
   for (let i = 0; i < 8; i++) for (const o of pillars) if (o.state !== 'air') { // bodies can't overlap: slide next to the other one
     const g = dist(p, o); if (g < FIX.body * 2 + 6) { const a = g > 1 ? Math.atan2(p.y - o.y, p.x - o.x) : Math.random() * 6.28; p.x = o.x + Math.cos(a) * (FIX.body * 2 + 7); p.y = o.y + Math.sin(a) * (FIX.body * 2 + 7); } }
-  clampA(p); pillars.push({ x: p.x, y: p.y, state: 'fall', t: 0, life: GOO.lifetime, id: ++seq }); ammo--; gapT = FIX.qGap; castT = FIX.qCast;
+  clampA(p); pillars.push({ x: p.x, y: p.y, kind: at.kind, state: 'fall', t: 0, life: GOO.lifetime, id: ++seq }); ammo--; gapT = FIX.qGap; castT = FIX.qCast;
 }
 function landQ(p) {
   p.state = 'up'; p.life = GOO.lifetime; thud(130, 0.22, 0.25); fx.push({ k: 'dust', x: p.x, y: p.y, r: FIX.qHit, t: 0, len: 0.35 });
-  let direct = false;
-  for (const f of foes) if (f.dead <= 0) { const d = dist(p, f); if (d < FIX.direct) direct = true; if (d < FIX.qHit) { hurt(f, FIX.qDmg, '#fcd34d'); shove(f, f.x - p.x, f.y - p.y); } }
-  if (direct) {
-    fx.push({ k: 'wave', x: p.x, y: p.y, r: FIX.wave, t: 0, len: 0.4 }); thud(300, 0.3, 0.12);
-    for (const f of foes) { const d = dist(p, f); if (d < FIX.wave && f.dead <= 0) { const s = FIX.slowMid + (FIX.slowEdge - FIX.slowMid) * Math.max(0, d - FIX.direct) / (FIX.wave - FIX.direct); f.slow = Math.max(f.slowT > 0 ? f.slow : 0, s); f.slowT = GOO.slowTime; } }
-  }
+  for (const f of foes) if (f.dead <= 0 && dist(p, f) < FIX.qHit) { hurt(f, FIX.qDmg, '#fcd34d'); shove(f, f.x - p.x, f.y - p.y); }
   const all = up().sort((a, b) => a.id - b.id); while (all.length > GOO.standing) crumble(all.shift());
 }
 function crumble(p) { p.state = 'gone'; fx.push({ k: 'crumble', x: p.x, y: p.y, r: 70, t: 0, len: 0.5 }); }
-function pressW() { if (wCd > 0) return; wT = FIX.wTime; wCd = fast ? FIX.fastCd : FIX.wCd; thud(420, 0.35, 0.12); }
+function pressW() { next = (next + 1) % AURAS.length; thud(380 + next * 130, 0.12, 0.1); }
 function hovered(sx, sy) { // on the drawn pillar: its foot or its column, plus aimHelp
   let best = null, bd = 1e9; const r = (FIX.body + GOO.aimHelp) * zoom, h = FIX.tall * zoom * 0.8;
   for (const p of pillars) if (p.state === 'up') {
@@ -199,20 +218,22 @@ function pressE(sx, sy) {
   thud(170 + chain.n * 45, 0.32, 0.3); fx.push({ k: 'boom', x: p.x, y: p.y, r: auraR, t: 0, len: 0.4 });
   for (const f of foes) if (f.dead <= 0 && dist(p, f) < auraR) { hurt(f, FIX.eDmg * (T - f.eAt < FIX.repeatS ? FIX.repeat : 1), '#fb923c'); f.eAt = T; }
 }
-function pressR() {
-  if (rCd > 0 || ring) return; rCd = fast ? FIX.fastCd : FIX.rCd; castT = FIX.rCast;
-  const take = pillars.filter(p => p.state === 'up' && dist(p, me) < FIX.rTake); while (take.length < 3) { const p = { x: me.x, y: me.y, life: GOO.lifetime, id: ++seq, free: true }; pillars.push(p); take.push(p); }
-  take.sort((a, b) => Math.atan2(a.y - me.y, a.x - me.x) - Math.atan2(b.y - me.y, b.x - me.x));
-  take.forEach((p, i) => { p.state = 'air'; p.ox = p.x; p.oy = p.y; p.a = -Math.PI / 2 + i / take.length * Math.PI * 2; });
-  ring = { t: -FIX.rCast, list: take }; thud(220, 0.4, 0.15);
+function pressR(at) { // every standing pillar, spread evenly around the cursor
+  const take = up(); if (rCd > 0 || ring || !take.length) { thud(90, 0.08, 0.05); return; }
+  rCd = fast ? FIX.fastCd : FIX.rCd; castT = FIX.rCast;
+  const d = dist(at, me), k = d > FIX.rRange ? FIX.rRange / d : 1, c = { x: me.x + (at.x - me.x) * k, y: me.y + (at.y - me.y) * k }, size = take.length > 1 ? GOO.ringSize : 0; clampA(c);
+  take.sort((a, b) => Math.atan2(a.y - c.y, a.x - c.x) - Math.atan2(b.y - c.y, b.x - c.x));
+  take.forEach((p, i) => { p.state = 'air'; p.ox = p.x; p.oy = p.y; const a = -Math.PI / 2 + i / take.length * Math.PI * 2; p.to = { x: c.x + Math.cos(a) * size, y: c.y + Math.sin(a) * size }; clampA(p.to); });
+  ring = { t: -FIX.rCast, list: take, c }; thud(220, 0.4, 0.15);
 }
 function landR() {
-  const hit = new Set();
-  for (const p of ring.list) { p.x = me.x + Math.cos(p.a) * GOO.ringSize; p.y = me.y + Math.sin(p.a) * GOO.ringSize; p.state = 'up'; p.life = GOO.lifetime;
+  const hit = new Set(); rEnd = T + GOO.rTime;
+  for (const p of ring.list) { p.x = p.to.x; p.y = p.to.y; p.state = 'up'; p.life = GOO.lifetime; p.strong = true;
     fx.push({ k: 'dust', x: p.x, y: p.y, r: FIX.qHit, t: 0, len: 0.45 }); for (const f of foes) if (f.dead <= 0 && dist(f, p) < FIX.qHit) hit.add(f); }
-  for (const f of hit) { hurt(f, FIX.rDmg, '#f87171'); shove(f, me.x - f.x, me.y - f.y); }
+  for (const f of hit) { hurt(f, FIX.rDmg, '#f87171'); shove(f, ring.c.x - f.x, ring.c.y - f.y); }
   shake = 10; thud(80, 0.6, 0.5); ring = null;
 }
+const ultOn = () => !!ring || T < rEnd;
 let shake = 0;
 
 // --- walking, blocked by pillar bodies
@@ -228,35 +249,45 @@ function unstick(u) {
   for (let i = 0; i < 3; i++) for (const p of pillars) if (p.state === 'up') { const d = dist(u, p), m = FIX.body + FIX.unit; if (d < m) { const a = d > 1 ? Math.atan2(u.y - p.y, u.x - p.x) : 0; u.x = p.x + Math.cos(a) * m; u.y = p.y + Math.sin(a) * m; } }
   clampA(u);
 }
-const units = u => up().filter(p => dist(p, u) < auraR).length * (wT > 0 ? 2 : 1);
-function carry(n, sign) { // damage a second of a plain carry with n aura units on it
-  const as = FIX.aps + sign * (lit.Haste ? FIX.base * FIX.as * n : 0), dmg = FIX.ad + sign * (lit.Power ? FIX.power * n : 0); return { as: Math.max(as, 0.1), dmg: Math.max(dmg, 0) };
+// --- auras: what the circles do to one unit. The same aura from several pillars adds up.
+function reachOf(u, kind) { let v = 0; for (const p of pillars) if (p.state === 'up' && p.kind === kind && dist(p, u) < auraR) { const s = p.strong && T < rEnd ? 1 + GOO.rPower / 100 : 1; v += s; } return v; }
+function feel(u, friend) {
+  const o = u.on, a = reachOf(u, 0), m = reachOf(u, 1), h = reachOf(u, 2);
+  if (a) { o.as = a * (friend ? GOO.atkUp : -GOO.atkDown) / 100; o.as = Math.max(o.as, -FIX.enemyCap); o.asT = T + GOO.linger; } else if (T > o.asT) o.as = 0;
+  if (m) { o.mv = m * (friend ? GOO.moveUp : -GOO.slow) / 100; o.mvT = T + GOO.linger; } else if (T > o.mvT) o.mv = 0;
+  o.mv = Math.max(o.mv, -FIX.enemyCap); if (T > o.shT) o.sh = 0;
+  if (h && T >= o.pulse) { o.pulse = T + 1;
+    if (friend) { if (u.hp < FIX.hp) { const n = Math.min(h * GOO.heal, FIX.hp - u.hp); u.hp += n; pops.push({ x: u.x, y: u.y, t: 0, s: '+' + Math.round(n), c: '#4ade80' }); } }
+    else { o.sh = Math.min(GOO.shredMax, o.sh + h * GOO.shred); o.shT = T + FIX.shredS; } }
 }
+function tags(u) { const o = u.on, L = [], pc = v => (v > 0 ? '+' : '') + Math.round(v * 100) + '%'; if (o.as) L.push('attacks ' + pc(o.as)); if (o.mv) L.push('speed ' + pc(o.mv)); if (o.sh) L.push('Armor + MR -' + Math.round(o.sh) + '%'); return L; }
+const swings = u => Math.max(0.1, FIX.aps + FIX.base * u.on.as); // attacks a second of a plain carry
 function update(dt) {
   T += dt; shake = Math.max(0, shake - 40 * dt);
   ammo = Math.min(ammo, GOO.held); if (ammo < GOO.held) { refillT += dt; if (refillT >= GOO.refill) { ammo++; refillT = 0; } } else refillT = 0;
-  gapT = Math.max(0, gapT - dt); castT = Math.max(0, castT - dt); wT = Math.max(0, wT - dt); wCd = Math.max(0, wCd - dt); rCd = Math.max(0, rCd - dt);
-  auraR += ((wT > 0 ? FIX.aura * 2 : FIX.aura) - auraR) * Math.min(1, dt * 25);
+  gapT = Math.max(0, gapT - dt); castT = Math.max(0, castT - dt); rCd = Math.max(0, rCd - dt);
+  auraR += (GOO.auraSize * (ultOn() ? GOO.rSize : 1) - auraR) * Math.min(1, dt * 25);
   if (queued) { queued.t -= dt; if (ammo > 0 && gapT <= 0 && castT <= 0) { dropQ(queued); queued = null; } else if (queued.t <= 0) queued = null; }
   for (const p of pillars) { if (p.state === 'fall') { p.t += dt; if (p.t >= FIX.qFall) landQ(p); } else if (p.state === 'up') { p.life = Math.min(p.life, GOO.lifetime) - dt; if (p.life <= 0) crumble(p); } }
   if (ring) { ring.t += dt; if (ring.t >= GOO.hangTime) landR(); }
   pillars = pillars.filter(p => p.state !== 'gone');
   if (holdMove) me.goal = ground(mouse.x, mouse.y);
-  if (me.goal && castT <= 0) { const d = dist(me, me.goal); if (d < 6) me.goal = null; else { const s = Math.min(FIX.speed, d / dt); walk(me, (me.goal.x - me.x) / d * s, (me.goal.y - me.y) / d * s, dt); } }
-  unstick(me); unstick(ally);
+  if (me.goal && castT <= 0) { const d = dist(me, me.goal); if (d < 6) me.goal = null; else { const s = Math.min(FIX.speed * (1 + me.on.mv), d / dt); walk(me, (me.goal.x - me.x) / d * s, (me.goal.y - me.y) / d * s, dt); } }
+  unstick(me); unstick(ally); feel(me, true); feel(ally, true);
   for (const f of foes) {
-    f.flash = Math.max(0, f.flash - dt); f.slowT = Math.max(0, f.slowT - dt);
-    if (f.dead > 0) { f.dead -= dt; if (f.dead <= 0) { Object.assign(f, { x: f.home.x, y: f.home.y, hp: FIX.hp, slowT: 0, eAt: -99, goal: null }); } continue; }
-    const sp = FIX.speed * (f.slowT > 0 ? 1 - f.slow : 1);
+    f.flash = Math.max(0, f.flash - dt); feel(f, false);
+    if (f.dead > 0) { f.dead -= dt; if (f.dead <= 0) { Object.assign(f, { x: f.home.x, y: f.home.y, hp: FIX.hp, on: FX(), eAt: -99, goal: null }); } continue; }
+    const sp = FIX.speed * (1 + f.on.mv);
     if (f.kT > 0) { f.kT -= dt; f.x += f.kx * dt; f.y += f.ky * dt; }
-    else if (moveMode === 1) { if (!f.goal || dist(f, f.goal) < 20 || Math.random() < dt * 0.4) f.goal = { x: f.home.x + (Math.random() - 0.5) * 520, y: f.home.y + (Math.random() - 0.5) * 420 }; const d = dist(f, f.goal) || 1; walk(f, (f.goal.x - f.x) / d * sp, (f.goal.y - f.y) / d * sp, dt); }
+    else if (moveMode === 3 && up().some(p => dist(p, f) < auraR + 30)) { let n = null; for (const p of up()) if (!n || dist(p, f) < dist(n, f)) n = p; const d = dist(n, f) || 1; walk(f, (f.x - n.x) / d * sp, (f.y - n.y) / d * sp, dt); f.goal = null; }
+    else if (moveMode === 1 || moveMode === 3) { if (!f.goal || dist(f, f.goal) < 20 || Math.random() < dt * 0.4) f.goal = { x: f.home.x + (Math.random() - 0.5) * 520, y: f.home.y + (Math.random() - 0.5) * 420 }; const d = dist(f, f.goal) || 1; walk(f, (f.goal.x - f.x) / d * sp, (f.goal.y - f.y) / d * sp, dt); }
     else if (moveMode === 2) { const d = dist(f, me) || 1; if (d < 620) f.run = true; if (d > 800) f.run = false; const s = f.run ? 1 : -0.7; walk(f, (f.x - me.x) / d * sp * s, (f.y - me.y) / d * sp * s, dt); }
     unstick(f);
-    const c = low ? carry(units(f), -1) : carry(0, 1); f.atk += c.as * dt; if (f.atk >= 1) { f.atk = 0; if (dist(f, ally) < FIX.reach + 100) shots.push({ x: f.x, y: f.y, to: ally, c: '#fda4af' }); }
+    f.atk += swings(f) * dt; if (f.atk >= 1) { f.atk = 0; if (dist(f, ally) < FIX.reach + 100) shots.push({ x: f.x, y: f.y, to: ally, c: '#fda4af' }); }
   }
-  const ca = low ? carry(0, 1) : carry(units(ally), 1); ally.atk += ca.as * dt;
-  if (ally.atk >= 1) { ally.atk = 0; let n = null; for (const f of foes) if (f.dead <= 0 && dist(f, ally) < FIX.reach + 100 && (!n || dist(f, ally) < dist(n, ally))) n = f; if (n) shots.push({ x: ally.x, y: ally.y, to: n, c: '#93c5fd', show: Math.round(ca.dmg) }); }
-  for (const s of shots) { const d = dist(s, s.to) || 1, m = 1500 * dt; if (d < m + 20) { s.done = true; if (s.show && s.to.dead <= 0) { s.to.flash = 0.06; } } else { s.x += (s.to.x - s.x) / d * m; s.y += (s.to.y - s.y) / d * m; } }
+  ally.atk += swings(ally) * dt;
+  if (ally.atk >= 1) { ally.atk = 0; let n = null; for (const f of foes) if (f.dead <= 0 && dist(f, ally) < FIX.reach + 100 && (!n || dist(f, ally) < dist(n, ally))) n = f; if (n) shots.push({ x: ally.x, y: ally.y, to: n, c: '#93c5fd', show: true }); }
+  for (const s of shots) { const d = dist(s, s.to) || 1, m = 1500 * dt; if (d < m + 20) { s.done = true; if (s.show && s.to.dead <= 0) s.to.flash = 0.06; if (s.to === ally) ally.hp = Math.max(0.2 * FIX.hp, ally.hp - 20); } else { s.x += (s.to.x - s.x) / d * m; s.y += (s.to.y - s.y) / d * m; } }
   shots = shots.filter(s => !s.done); for (const e of fx) e.t += dt; fx = fx.filter(e => e.t < e.len); for (const p of pops) p.t += dt; pops = pops.filter(p => p.t < 0.9);
   if (chain.n) lastChain = `${chain.n} in ${(chain.t1 - chain.t0).toFixed(2)} s, ${chain.miss} missed`;
   if (!camFree) { cam.x += (me.x - cam.x) * Math.min(1, dt * 12); cam.y += (me.y - cam.y) * Math.min(1, dt * 12); }
@@ -276,7 +307,8 @@ function pillarAt(p, z, hot, alpha) {
   const g = ctx.createLinearGradient(x - r, 0, x + r, 0); g.addColorStop(0, hot ? '#fde68a' : '#8b93a7'); g.addColorStop(0.45, hot ? '#fff7d6' : '#c3cad9'); g.addColorStop(1, hot ? '#d97706' : '#434a5e');
   ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, r, ry, 0, 0, Math.PI); ctx.lineTo(x - r, y - h); ctx.ellipse(x, y - h, r, ry, 0, Math.PI, 0, true); ctx.closePath(); ctx.fill();
   ctx.fillStyle = hot ? '#fffbeb' : '#dbe1ee'; ctx.beginPath(); ctx.ellipse(x, y - h, r, ry, 0, 0, 6.2832); ctx.fill();
-  ctx.fillStyle = low ? '#f43f5e' : '#facc15'; ctx.beginPath(); ctx.ellipse(x, y - h, r * 0.45, ry * 0.45, 0, 0, 6.2832); ctx.fill();
+  const au = AURAS[p.kind]; ctx.fillStyle = au.hex; ctx.beginPath(); ctx.ellipse(x, y - h, r * 0.72, ry * 0.72, 0, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#0b1224'; ctx.font = `800 ${Math.round(r * 0.95)}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(au.sign, x, y - h); ctx.textBaseline = 'alphabetic';
   if (hot) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y - h, r, ry, 0, 0, 6.2832); ctx.stroke(); }
   if (p.state === 'up') { const s = p.life / GOO.lifetime; ctx.fillStyle = '#000a'; ctx.fillRect(x - r, y - h - ry - 10, r * 2, 5); ctx.fillStyle = s < 0.25 ? '#f87171' : '#e2e8f0'; ctx.fillRect(x - r, y - h - ry - 10, r * 2 * s, 5); }
   ctx.globalAlpha = 1;
@@ -286,26 +318,26 @@ function draw() {
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, viewW, viewH); ctx.clip(); if (shake > 0) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
   const [ax, ay] = px(-ARENA.x, -ARENA.y), [bx, by] = px(ARENA.x, ARENA.y); ctx.fillStyle = '#1b2a26'; ctx.fillRect(ax, ay, bx - ax, by - ay);
   ctx.strokeStyle = '#ffffff0a'; ctx.lineWidth = 1; ctx.beginPath(); for (let x = -ARENA.x; x <= ARENA.x; x += 100) { const [a] = px(x, 0); ctx.moveTo(a, ay); ctx.lineTo(a, by); } for (let y = -ARENA.y; y <= ARENA.y; y += 100) { const b = px(0, y)[1]; ctx.moveTo(ax, b); ctx.lineTo(bx, b); } ctx.stroke();
-  const ups = up(), col = low ? '244,63,94' : '250,204,21';
-  for (const p of ups) disc(p.x, p.y, auraR, `rgba(${col},${wT > 0 ? 0.1 : 0.13})`, `rgba(${col},0.55)`, wT > 0 ? 3 : 1.5);
-  if (armed) disc(me.x, me.y, FIX.qRange, null, '#ffffff40', 2);
+  const ups = up(), big = ultOn();
+  for (const p of ups) { const c = AURAS[p.kind].rgb, st = p.strong && T < rEnd; disc(p.x, p.y, auraR, `rgba(${c},${big ? 0.08 : 0.13})`, `rgba(${c},${st ? 0.9 : 0.55})`, st ? 4 : 1.5); }
+  if (armed) disc(me.x, me.y, armed === 'r' ? FIX.rRange : FIX.qRange, null, '#ffffff40', 2);
   if (me.goal) disc(me.goal.x, me.goal.y, 14, null, '#4ade80aa', 2);
-  for (const p of pillars) if (p.state === 'fall') { disc(p.x, p.y, FIX.qHit, '#fcd34d18', '#fcd34d88', 1.5); disc(p.x, p.y, FIX.direct * p.t / FIX.qFall, '#fcd34d44'); }
-  if (ring && ring.t > 0) for (const p of ring.list) { const c = { x: me.x + Math.cos(p.a) * GOO.ringSize, y: me.y + Math.sin(p.a) * GOO.ringSize }; disc(c.x, c.y, FIX.qHit, '#f8717118', '#f87171aa', 2); disc(c.x, c.y, FIX.body * ring.t / GOO.hangTime, '#f8717155'); }
+  for (const p of pillars) if (p.state === 'fall') { disc(p.x, p.y, FIX.qHit, '#fcd34d18', '#fcd34d88', 1.5); disc(p.x, p.y, FIX.body * p.t / FIX.qFall, '#fcd34d44'); }
+  if (ring && ring.t > 0) for (const p of ring.list) { const c = p.to; disc(c.x, c.y, FIX.qHit, '#f8717118', '#f87171aa', 2); disc(c.x, c.y, FIX.body * ring.t / GOO.hangTime, '#f8717155'); }
   for (const e of fx) { const k = e.t / e.len, a = 1 - k;
     if (e.k === 'boom') { disc(e.x, e.y, e.r * (0.35 + 0.65 * Math.min(1, k * 2.5)), `rgba(251,146,60,${0.55 * a})`, `rgba(255,237,213,${a})`, 4); }
     if (e.k === 'dust') disc(e.x, e.y, e.r * (0.4 + 0.6 * k), `rgba(253,230,138,${0.3 * a})`, `rgba(253,230,138,${a})`, 3);
-    if (e.k === 'wave') disc(e.x, e.y, e.r * k, `rgba(96,165,250,${0.2 * a})`, `rgba(147,197,253,${a})`, 6);
     if (e.k === 'crumble') disc(e.x, e.y, e.r * (1 + k * 0.4), `rgba(148,163,184,${0.4 * a})`); }
   const hot = mouse.on ? hovered(mouse.x, mouse.y) : null, things = [];
   for (const p of ups) things.push([p.y, () => pillarAt(p, 0, p === hot && dist(p, me) <= FIX.eRange, dist(p, me) <= FIX.eRange ? 1 : 0.5)]);
-  for (const f of foes) if (f.dead <= 0) things.push([f.y, () => { if (f.slowT > 0) disc(f.x, f.y, 62, '#3b82f655', '#93c5fd', 3); const n = low ? units(f) : 0; body(f, f.slowT > 0 ? '#60a5fa' : '#e11d48', f.name, f.hp / FIX.hp, n ? { s: 'weakened x' + n, c: '#fda4af' } : null); }]);
-  things.push([me.y, () => { const n = low ? 0 : units(me); body(me, '#a78bfa', 'Muzilius', low ? 0.4 : 0.9, n ? { s: 'aura x' + n, c: '#fde047' } : null); }]);
-  things.push([ally.y, () => { const n = low ? 0 : units(ally); body(ally, '#38bdf8', 'Your carry', 1, n ? { s: 'aura x' + n, c: '#fde047' } : null); }]);
+  const tag = (u, c) => { const t = tags(u); return t.length ? { s: t.join(' · '), c } : null; };
+  for (const f of foes) if (f.dead <= 0) things.push([f.y, () => { if (f.on.mv < 0) disc(f.x, f.y, 62, '#3b82f655', '#93c5fd', 3); body(f, f.on.mv < 0 ? '#60a5fa' : '#e11d48', f.name, f.hp / FIX.hp, tag(f, '#fda4af')); }]);
+  things.push([me.y, () => body(me, '#a78bfa', 'Muzilius', me.hp / FIX.hp, tag(me, '#fde047'))]);
+  things.push([ally.y, () => body(ally, '#38bdf8', 'Your carry', ally.hp / FIX.hp, tag(ally, '#fde047'))]);
   things.sort((a, b) => a[0] - b[0]); for (const t of things) t[1]();
   for (const p of pillars) if (p.state === 'fall') { const k = p.t / FIX.qFall; pillarAt(p, 1500 * (1 - k * k), false, Math.min(1, k * 2)); }
   if (ring) { const t = Math.max(0, ring.t), H = GOO.hangTime, rise = Math.min(0.3, H * 0.4), drop = Math.min(0.2, H * 0.3); for (const p of ring.list) {
-    if (t < rise) { if (!p.free) pillarAt({ x: p.ox, y: p.oy }, 1600 * (t / rise) ** 2, false, 1); } else if (t > H - drop) { const k = 1 - (H - t) / drop; pillarAt({ x: me.x + Math.cos(p.a) * GOO.ringSize, y: me.y + Math.sin(p.a) * GOO.ringSize }, 1500 * (1 - k), false, 1); } } }
+    if (t < rise) { pillarAt({ x: p.ox, y: p.oy, kind: p.kind }, 1600 * (t / rise) ** 2, false, 1); } else if (t > H - drop) { const k = 1 - (H - t) / drop; pillarAt({ x: p.to.x, y: p.to.y, kind: p.kind }, 1500 * (1 - k), false, 1); } } }
   for (const s of shots) { const [x, y] = px(s.x, s.y, 60); ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(x, y, 5, 0, 6.3); ctx.fill(); }
   ctx.textAlign = 'center'; for (const p of pops) { const [x, y] = px(p.x, p.y, 150 + p.t * 120); ctx.globalAlpha = Math.min(1, 2 - p.t * 2.2); ctx.font = '800 20px system-ui'; ctx.lineWidth = 4; ctx.strokeStyle = '#000a'; ctx.strokeText(p.s, x, y); ctx.fillStyle = p.c; ctx.fillText(p.s, x, y); } ctx.globalAlpha = 1;
   for (const e of fx) if (e.k === 'miss') { ctx.strokeStyle = `rgba(248,113,113,${1 - e.t / e.len})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(e.sx - 8, e.sy - 8); ctx.lineTo(e.sx + 8, e.sy + 8); ctx.moveTo(e.sx + 8, e.sy - 8); ctx.lineTo(e.sx - 8, e.sy + 8); ctx.stroke(); }
@@ -315,13 +347,11 @@ let hudT = 0;
 function hud() {
   if (performance.now() - hudT < 80) return; hudT = performance.now();
   const set = (id, s, on, off) => { $(id).innerHTML = s; $(id).classList.toggle('on', !!on); $(id).classList.toggle('off', !!off); }, cd = v => v > 0 ? (v > 9.95 ? Math.ceil(v) : v.toFixed(1)) : '';
-  set('bQ', `Q <b>${ammo}</b><small>${ammo < GOO.held ? 'next ' + cd(GOO.refill - refillT) : 'drop'}</small>`, armed, ammo < 1); set('bW', `W<small>${wT > 0 ? 'on ' + wT.toFixed(1) : cd(wCd) || 'widen'}</small>`, wT > 0, wCd > 0 && wT <= 0);
-  set('bE', `E<small>${mouse.on && hovered(mouse.x, mouse.y) ? 'ready' : 'hover one'}</small>`, mouse.on && hovered(mouse.x, mouse.y)); set('bR', `R<small>${cd(rCd) || 'ring'}</small>`, ring, rCd > 0);
-  const who = low ? foes[0] : ally, n = units(who), c = carry(low && foes[0].dead > 0 ? 0 : n, low ? -1 : 1), was = FIX.ad * FIX.aps, now = c.as * c.dmg, pc = Math.round((now / was - 1) * 100), m = units(me), L = [];
-  if (lit.Health) L.push(low ? `healing -${n * FIX.heal}%` : `heals ${(m * FIX.regen / 5).toFixed(0)}/s`); if (lit.Haste) L.push(`attack speed ${low ? '-' : '+'}${Math.round((low ? n : m) * FIX.as * 100)}%`);
-  if (lit.Power) L.push(low ? `Power -${(n * FIX.power).toFixed(0)}` : `on-hit +${(m * FIX.power).toFixed(0)}`); if (lit.Armor) L.push(low ? `Armor + MR -${(n * FIX.shred).toFixed(0)}%` : `thorns ${(m * FIX.thorns).toFixed(0)}`);
+  const n = AURAS[next], left = rEnd - T;
+  set('bQ', `Q <b>${ammo}</b><small>${ammo < GOO.held ? 'next ' + cd(GOO.refill - refillT) : 'slam'}</small>`, armed === 'q', ammo < 1); set('bW', `<span style="color:${n.hex}">W ${n.sign}</span><small>next: ${n.name}</small>`, true);
+  set('bE', `E<small>${mouse.on && hovered(mouse.x, mouse.y) ? 'ready' : 'hover one'}</small>`, mouse.on && hovered(mouse.x, mouse.y)); set('bR', `R<small>${left > 0 ? 'on ' + left.toFixed(1) : cd(rCd) || (up().length ? 'slam all' : 'no pillars')}</small>`, ring || left > 0 || armed === 'r', (rCd > 0 && left <= 0) || !up().length);
   $('info').innerHTML = `<div><b>${up().length}/${GOO.standing}</b> standing</div><div>Last explosions: <b>${lastChain}</b></div><div>Last combo: <b>${lastCombo}</b></div>`
-    + `<div>${low ? 'Enemy Carry' : 'Your carry'}'s damage: <b>${Math.round(now)}/s (${pc >= 0 ? '+' : ''}${pc}%)</b></div><div>${low ? 'On the enemy Carry' : 'On Muzilius'}: ${L.join(' · ') || 'no aura lit'}</div>`;
+    + `<div>Your carry's damage: <b>${Math.round(swings(ally) * FIX.ad)}/s</b> · enemy Carry's: <b>${foes[0].dead > 0 ? 0 : Math.round(swings(foes[0]) * FIX.ad)}/s</b> (297 without auras)</div>`;
 }
 
 // --- input: Dawngate's own (right-click walks, Q W E R at the cursor). Touch: tap walks, tap a pillar explodes it, Q then tap drops.
@@ -337,8 +367,8 @@ canvas.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.c
 canvas.addEventListener('pointerdown', e => {
   window.focus(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   mouse.x = e.clientX; mouse.y = e.clientY; const g = ground(e.clientX, e.clientY);
-  if (e.button === 2) { armed = false; holdMove = true; me.goal = g; return; }
-  if (armed) { pressQ(g); armed = false; return; }
+  if (e.button === 2) { armed = ''; holdMove = true; me.goal = g; return; }
+  if (armed) { if (armed === 'r') pressR(g); else pressQ(g); armed = ''; return; }
   if (e.pointerType !== 'mouse') { if (hovered(e.clientX, e.clientY)) pressE(e.clientX, e.clientY); else me.goal = g; }
 });
 addEventListener('pointerup', () => { holdMove = false; }); addEventListener('blur', () => { holdMove = false; });
@@ -346,15 +376,13 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); wheel = Math.max(0.6
 addEventListener('keydown', e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target.classList && e.target.classList.contains('num'))) return;
   const k = e.key.toLowerCase(), g = ground(mouse.x, mouse.y);
-  if (k === 'q') pressQ(g); else if (k === 'w') pressW(); else if (k === 'e') pressE(mouse.x, mouse.y); else if (k === 'r') pressR(); else if (k === 's') me.goal = null;
-  else if (k === 'h') $('bHp').click(); else if (k === 'y') $('bCam').click(); else return; e.preventDefault();
+  if (k === 'q') pressQ(g); else if (k === 'w') pressW(); else if (k === 'e') pressE(mouse.x, mouse.y); else if (k === 'r') pressR(g); else if (k === 's') me.goal = null;
+  else if (k === 'y') $('bCam').click(); else return; e.preventDefault();
 });
-$('bReset').onclick = reset; $('bQ').onclick = () => { armed = !armed; }; $('bW').onclick = pressW; $('bR').onclick = pressR; $('bE').onclick = () => {};
-$('bHp').onclick = () => { low = !low; $('bHp').textContent = low ? 'Health 40%: weakens enemies (H)' : 'Health 90%: helps allies (H)'; $('bHp').classList.toggle('low', low); };
-$('bMove').onclick = () => { moveMode = (moveMode + 1) % 3; $('bMove').textContent = 'Dummies: ' + MODES[moveMode]; };
-$('bFast').onclick = () => { fast = !fast; if (fast) { wCd = Math.min(wCd, FIX.fastCd); rCd = Math.min(rCd, FIX.fastCd); } $('bFast').textContent = fast ? 'W + R: back in 8 s' : 'W + R: real 16 / 110 s'; };
+$('bReset').onclick = reset; $('bQ').onclick = () => { armed = armed === 'q' ? '' : 'q'; }; $('bW').onclick = pressW; $('bR').onclick = () => { armed = armed === 'r' ? '' : 'r'; }; $('bE').onclick = () => {};
+$('bMove').onclick = () => { moveMode = (moveMode + 1) % MODES.length; $('bMove').textContent = 'Dummies: ' + MODES[moveMode]; };
+$('bFast').onclick = () => { fast = !fast; if (fast) rCd = Math.min(rCd, FIX.fastCd); $('bFast').textContent = fast ? 'R: back in 10 s' : 'R: real 110 s'; };
 $('bCam').onclick = () => { camFree = !camFree; $('bCam').textContent = camFree ? 'Camera: stays (Y)' : 'Camera: follows (Y)'; };
-for (const k of Object.keys(lit)) { const b = document.createElement('button'); b.textContent = k; b.className = 'on'; b.title = k + ' aura lit'; b.onclick = () => { lit[k] = !lit[k]; b.classList.toggle('on', lit[k]); }; $('auras').append(b); }
 document.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') e.target.blur(); });
 reset();
 
@@ -438,7 +466,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.sketch = { GOO, FIX, readKnobs, setKnobs, px, hovered, pressQ, pressW, pressE, pressR, get s() { return { me, foes, ally, pillars, ammo, T, chain, combo, auraR, zoom }; } }; // for Playwright checks
+window.sketch = { GOO, FIX, readKnobs, setKnobs, px, hovered, pressQ, pressW, pressE, pressR, get s() { return { me, foes, ally, pillars, ammo, T, chain, combo, auraR, zoom, next, rEnd }; } }; // for Playwright checks
 </script>
 </body>
 </html>
