@@ -379,3 +379,7 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - [M] "expand the aura radius for the pillars to 10m from it's current 7. however, I need a smaller blue ring that indicate 7m still, because that's the only area that the explode damage and stun can occur" → Q.auraRadius 10, Q.blastRadius 7, always blue. R: 14 and 10 [C], same proportion. The game's search also hit bodies touching the circle (8.5 m was hit): now the middle of the shaper must be inside (Q.Inside), for landing, Shatter and R.
 - Bug [M, picture]: white glow piling up on him = W's flash (heal_sustained_status_effect never ends by itself). Removed.
 - Tests: own, edge, warn, passive, stun, fall, explode, ult, wicon, live edit PASS.
+
+### Launcher changes shared (2026-12-27)
+- [M] the mod system's creator asks for the difference in the launcher "so that he can replicate it"; "do it so that I can share a git link and he can do what he wants with it". → tools/muzilius/launcher (README, patch against OpenDawngateServer 4b13cf3, AGPL). Checked on a clean copy: same tree as ours, builds, tests pass. The mod folder itself keeps the repo's licence.
+- After a change to the launcher source: make the patch again (git diff --binary --full-index 4b13cf3 HEAD in C:/Games/Muzilius-Dev/source).
