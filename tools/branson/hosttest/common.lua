@@ -13,7 +13,8 @@ local function dist(a,b) return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2) end
 local function gap(a,b) return dist(pos(a),pos(b)) end
 local function at(dx,dy) return nVector.create(T.c.x+dx,T.c.y+dy,T.c.z) end
 local function put(id,dx,dy) nLocomotion.TeleportToPositionAndFacing(id,at(dx,dy),kForwardVector) end
-local function cast(g,where) return nAbility.RequestAbility(g,T.b,kObjIDNone,where or pos(T.b),nAbility.GetAbilityRank(T.b,g),0,slots[tostring(g)],kObjIDNone,true,false,nil) end
+local function cast(g,where) if g==Q and branson and branson[tostring(T.b)] and branson[tostring(T.b)].shield then return modifier_Branson_Passive.PullBack(branson[tostring(T.b)]) end -- in a game the slot holds 'pull it back' then
+  return nAbility.RequestAbility(g,T.b,kObjIDNone,where or pos(T.b),nAbility.GetAbilityRank(T.b,g),0,slots[tostring(g)],kObjIDNone,true,false,nil) end
 local function hp(id) return nGameObject.GetHitPoints(id) end
 local function full(id) local shot=nAttribute.CreateAttributeSnapshot_FromObject(id,Q) nGameObject.HealDamage(shot,id,99999,0,0,false,false,false,false) nAttribute.RemoveAttributeSnapshot(shot) end
 local function val(id,n) return nAttribute.GetAttributeValue(id,AT[n]) end

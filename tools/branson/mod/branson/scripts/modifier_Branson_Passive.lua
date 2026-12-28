@@ -17,7 +17,8 @@ local M = modifier_Branson_Passive
 M.most = 100
 M.healthPerCharge = 0.015    -- damage of the held type worth this part of his max Health (before resistances) = 1 charge
 M.fromOthers = 0.4           -- minions and monsters count this much; shapers and towers fully
-M.haste = 0.3                -- Haste per charge
+M.haste = { 10, 30 }         -- Haste at 100 charge, at level 1 and at level 20, even steps between (30 vim a point in the shop)
+M.regen = 0.03               -- per 5 seconds this part of his max Health, x the part of it that is missing, x charge / 100
 M.deathKeeps = 0.5
 -- ===============================
 M.duration = { 0 }
@@ -59,7 +60,8 @@ nAbility.RegisterAbility( "modifier_Branson_Passive" )
 M[ nAbilityFns.TranslateToken ] = function( p )
   local m, s = modifier_Branson_Passive, branson and branson[ tostring( p.myObjectID ) ]
   p.translatedToken = 0
-  if p.token == "haste" then p.translatedToken = m.haste * m.most
+  if p.token == "haste" then p.translatedToken = m.HasteAt( p.myObjectID )
+  elseif p.token == "regen" then p.translatedToken = m.regen * 100
   elseif p.token == "charge" then p.translatedToken = s and s.charge or nGameObject.GetResourcePoints( p.myObjectID ) end
   return p.translatedToken
 end
@@ -112,6 +114,12 @@ M.Hit = function( s, who, ability, amount, coefficient, kind )
   nAttribute.SetSnapshotSpawningAbilityGUID( shot, ability )
   nGameObject.TakeDamage( shot, who, amount, coefficient, nBit.Or( nDescriptors.IsAoE, M.types[ kind ] ), kZeroVector )
   nAttribute.RemoveAttributeSnapshot( shot )
+end
+-- his Haste at 100 charge, at his level
+M.HasteAt = function( id )
+  local first, last = M.haste[ 1 ], M.haste[ 2 ]
+  local level = id ~= nil and id ~= kObjIDNone and nGameObject.GetPlayerLevel( id ) or 1
+  return first + ( last - first ) * math.max( 0, math.min( 19, level - 1 ) ) / 19
 end
 local function stronger( s, much ) return 1 + much * s.charge / modifier_Branson_Passive.most end
 
@@ -212,7 +220,10 @@ M.Throw = function( s, way, far, qRank )
   if found and free ~= nil then to = free end
   local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, rank = qRank, start = now(), type = s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) }
   s.shield = x
-  x.long = fly( s, x, from, to, ability_Branson_Q_Slam.speed )
+  local q = ability_Branson_Q_Slam
+  x.long = fly( s, x, from, to, q.speed )
+  local wait = nAbility.GetRankedValue( q.cooldown, qRank ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
+  nAbility.SetCooldownRemaining( s.id, wait, q.me )
 end
 -- hook = false: it only comes home (his death, R)
 M.Recall = function( s, hook )
@@ -231,8 +242,6 @@ M.Recall = function( s, hook )
     for _, who in ipairs( inHook( s, x.from, me ) ) do take( s, x, who, q.scoop ) end   -- those next to it on his side go first
     if alive( s.id ) then nGameObject.SetOverlayAnimationState( s.id, modifier_Branson_Passive.pulls[ s.held ] ) end
   end
-  local wait = nAbility.GetRankedValue( q.cooldown, rank( s, q.me ) ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
-  nAbility.SetCooldownRemaining( s.id, wait, q.me )
 end
 -- he pressed for it: now, or as soon as it can (runShield looks 20 times a second), so a press is never lost
 M.PullBack = function( s )
@@ -278,14 +287,27 @@ M.Smash = function( s, spot, eRank )
 end
 
 -- ---- W: tap = swap, hold = Bulwark ----
-local function endBulwark( s )
-  if s.bulwark == nil then return end
-  if s.bulwark.look ~= nil then nEffect.DestroyEffect( s.id, false, s.bulwark.look ) end
+-- burst = true: he let go, or held it to the end. Not when a stun or his death broke it
+local function endBulwark( s, burst )
+  local b, w, m = s.bulwark, ability_Branson_W_Shields, modifier_Branson_Passive
+  if b == nil then return end
+  if b.look ~= nil then nEffect.DestroyEffect( s.id, false, b.look ) end
   s.bulwark = nil
+  if not burst or not alive( s.id ) then return end
+  s.burstAt = s.burstAt or {}
+  show( s, "branson_burst_" .. m.colours[ s.held ], nil, s.id )
+  for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), w.radius[ 1 ] ) ) do
+    local key, t = tostring( who ), now()
+    if t >= ( s.burstAt[ key ] or 0 ) then
+      s.burstAt[ key ] = t + w.burstAgain
+      show( s, "branson_hit_" .. m.colours[ s.held ], nil, who )
+      m.Hit( s, who, w.me, nAbility.GetRankedValue( w.burst, b.rank ) + w.burstBlocked * b.blocked, w.damageCoefficient, s.held )
+    end
+  end
 end
 local function startBulwark( s, t )
   local w, m = ability_Branson_W_Shields, modifier_Branson_Passive
-  s.bulwark = { ends = t + w.longest, rank = s.w.rank or 1, look = keepShowing( s, "branson_bulwark_" .. m.colours[ s.held ], s.id ) }
+  s.bulwark = { blocked = 0, ends = t + w.longest, rank = s.w.rank or 1, look = keepShowing( s, "branson_bulwark_" .. m.colours[ s.held ], s.id ) }
   show( s, "branson_roar", nil, s.id )
   local long = nAbility.GetRankedValue( w.taunt, s.bulwark.rank )
   for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), w.radius[ 1 ] ) ) do
@@ -420,7 +442,7 @@ local function runKeys( s, t )
     s.held = 3 - s.held
     show( s, "branson_swap_" .. m.colours[ s.held ], nil, s.id )
   end
-  if s.bulwark ~= nil and ( t >= s.bulwark.ends or m.Stunned( s.id ) ) then endBulwark( s ) end
+  if s.bulwark ~= nil and ( t >= s.bulwark.ends or m.Stunned( s.id ) ) then endBulwark( s, not m.Stunned( s.id ) ) end
 end
 
 -- ---- the keys: every press of W or R turns "down" into "up" and back; the launcher sends the one when the key comes up ----
@@ -442,7 +464,7 @@ M.Key = function( s, name, abilityRank )
   if name == "r" then
     if key.used then endSpin( s, t, true ) end
   elseif s.bulwark ~= nil then
-    endBulwark( s )
+    endBulwark( s, not m.Stunned( s.id ) )
   elseif not key.used and t - key.since < 0.6 and alive( s.id ) then              -- a tap: every one counts (runKeys)
     s.swap = not s.swap
     runKeys( s, t )
@@ -464,6 +486,7 @@ M[ nAbilityFns.ModifyDamageIncoming ] = function( p )
   if s.bulwark ~= nil then
     local w = ability_Branson_W_Shields
     local stopped = much * nAbility.GetRankedValue( w.block, s.bulwark.rank )
+    s.bulwark.blocked = s.bulwark.blocked + stopped
     s.toHeal = ( s.toHeal or 0 ) + stopped * nAbility.GetRankedValue( w.heal, s.bulwark.rank )
     return much - stopped
   end
@@ -484,7 +507,10 @@ local function stats( s )
     setStat( s, "resist" .. kind, m.resists[ kind ], want - bonus[ kind ] )
   end
   s.bonus = all
-  setStat( s, "haste", "Haste", math.floor( s.charge * m.haste ) )
+  local part, most = s.charge / m.most, math.max( 1, nGameObject.GetMaxHitPoints( s.id ) )
+  setStat( s, "haste", "Haste", math.floor( part * m.HasteAt( s.id ) ) )
+  local missing = alive( s.id ) and math.max( 0, 1 - nGameObject.GetHitPoints( s.id ) / most ) or 0
+  setStat( s, "regen", "HealthRegen", math.floor( m.regen * most * missing * part + 0.5 ) )   -- the game counts it per 5 seconds
   setStat( s, "slower", "MovementSpeedPercentDecrease", s.bulwark ~= nil and ability_Branson_W_Shields.slow or 0 )
   setStat( s, "faster", "MovementSpeedPercentIncrease", s.spin ~= nil and ability_Branson_R_Spin.speed or 0 )
   setStat( s, "noAttack", "AutoAttackDisabled", ( s.bulwark ~= nil or s.spin ~= nil ) and 1 or 0 )

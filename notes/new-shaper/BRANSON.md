@@ -199,3 +199,10 @@ Tools: `free_stats.js` (vim of free stats, his match 2026-12-28 13:46 replayed: 
 
 **Proposal 3 = proposal 2 with these changes, waits for his OK:** no W tap bonus; letting go of W bursts 40/65/90/115/140 (+40% of Power) +25% of what was blocked; the same enemy can be taunted or burst again after 6 s (no cooldown on W); E without a shield smashes in place (no dash). Ability damage 30 s: level 6 938 (tanks 1074), 11 1945 (1879), 18 with 40 Power 2800 (2753), with 150 Power 3529 (3519). Row F in branson_variants.js.
 - ▶ 16:14 SEEN in the real client (C:/Games/Branson-Art/show/auras.png): particles on both rims (small, stars clearer than streaks), rings turn, both follow the chains in R (they trail behind, shields turn fast). Match tests e r q w passive minion together hook: nothing wrong. W by key: 6/6 calm, 6/6 while walking; very fast (8 presses) 5 swaps and ONE false Bulwark in one of three runs: heals by itself (2.5 s), still open.
+
+### [M] 2026-12-28 ~16:40: "put the proposed numbers in. slow down the projectile speed of the Q on the way out, and on the way back. it's oppressive i think. i haven't played him yet"
+- BUILT: proposal 3 whole (hosttest/numbers.lua checks it), W's texts, burst effect branson_burst_<kind>. R unchanged: charge drains 12.5 a second while spinning, the rest blasts [M: "there's a nice balance of spin for how long, or dont' spin and do a bigger blast"].
+- Q flies 45 m/s out (was 100) and 40 back (was 75): 0.6 s each way at full range. Shapers run 11.5 m/s. Knobs: Q.speed, Q.returnSpeed.
+- Not a bug: Q refused after W in a test = Desecrator's passive (his basic attack silences 0.75 s). While he is SILENCED the match hears no W either: a key let go then isn't heard, Bulwark runs to its end (2.5 s) and down/up are right again after 3.5 s (M.holds).
+- Real client 16:50: auras, W calm 6/6, walking 6/6, holds right; 8 very fast taps: 4 swaps and a false Bulwark (seen in 2 of 4 runs that afternoon), OPEN.
+- Not answered yet: particles bigger and brighter, or subtle.

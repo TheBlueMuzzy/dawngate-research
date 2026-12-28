@@ -1,8 +1,8 @@
--- Branson's basic attack: Raina's overhead slam with the shield he isn't holding, with the numbers every tank in the game shares.
+-- Branson's basic attack: Raina's overhead slam with the shield he isn't holding, with Basko's numbers.
 ability_Branson_Basic = nAbility.create()
 local B = ability_Branson_Basic
-B.damage = { 61 }              -- + 2.85 per level (mod.json)
-B.damageCoefficient = 0.8
+B.damage = { 59 }              -- + 2.4 per level (mod.json)
+B.damageCoefficient = 1
 B.cooldown = { 1.5 }
 B.hasteCoefficient = 0.5
 B.range = { 3.83 }

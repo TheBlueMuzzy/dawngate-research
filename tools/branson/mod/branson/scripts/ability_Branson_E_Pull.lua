@@ -6,9 +6,9 @@ local E = ability_Branson_E_Pull
 -- ===== values to play with =====
 E.damage = { 50, 85, 120, 155, 190 }  -- the held shield's type
 E.damageCoefficient = 0.4             -- + this much of his Power
-E.fullCharge = 0.3                    -- + this much at 100 charge (30%)
+E.fullCharge = 0.15                   -- + this much at 100 charge (15%)
 E.radius = { 5.5 }                    -- the smash
-E.cooldown = { 12, 11, 10, 9, 8 }
+E.cooldown = { 14, 13, 12, 11, 10 }
 E.speed = 65
 E.stopsShort = 1.5                    -- he lands this far before the shield
 E.windup = 0.25                       -- without a planted shield: from the key to the smash
