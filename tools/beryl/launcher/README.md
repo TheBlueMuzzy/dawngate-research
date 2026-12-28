@@ -4,7 +4,7 @@
 [OpenDawngateServer](https://github.com/Aisoga/OpenDawngateServer) and the launcher Beryl runs on.
 
 - **Made from:** commit `4b13cf31c4ab08b3f231b03d02d342050b4a9425` (main, 2026-12-23, after v1.4).
-- **Size:** 42 files, about 3,500 lines added and 6 changed. Most of it is in new files.
+- **Size:** 42 files, about 4,400 lines added and 6 changed. Most of it is in new files.
 - **Licence:** GNU AGPL v3, like OpenDawngate itself (`LICENSE` here). This folder only: the rest of this repository
   has its own licence.
 - **For OpenDawngate's authors:** take, change, rewrite or leave out any of these launcher changes as you like, with no
@@ -83,6 +83,8 @@ The generated icons are found at `Heroes/<Hero>/<key>/icons/<name>.dds`.
 | `setup/skins/newmodels.go` | The new models and pictures |
 | `setup/skins/newbody.go` | The shaper's own body |
 | `setup/skins/newquiet.go` | Its copies of the base's animations without their events |
+| `setup/skins/newmoves.go` | Another shaper's animations put on this one's skeleton, mirrored if asked |
+| `setup/skins/newicons.go` | Its own icons, portrait, card and minimap face |
 | `setup/skins/newanims.go` | Their animations: the .banim files and the list of names |
 
 **Small changes in existing files**
@@ -106,3 +108,15 @@ The generated icons are found at `Heroes/<Hero>/<key>/icons/<name>.dds`.
 - **Restart:** changes to `mod.json` or to a script the client reads need the copy to be set up again.
 - **Tests:** most of the new ones need a real game copy and skip without it: set `BERYL_COPY` to its Dawngate
   folder, `BERYL_GAME` for the server test, and `BERYL_MOD` to a `mod.json`.
+
+## What a general system would still need
+
+We built this for two shapers, not as a finished system. What we ran into:
+
+- **No skeleton of its own:** a new shaper stands on a shipped shaper's skeleton. Its body is weighted to that one.
+- **Other shapers' moves:** bones are matched by name. Only Raina's and Kahgen's moves on Renzo's skeleton have been tried.
+- **Voice:** it keeps the voice of the shaper it starts from.
+- **Only Renzo tried as `from`:** nothing in the block is meant to be Renzo's alone, but no other base has been tested.
+- **Icon paths in scripts are written out in full**, with the base shaper's folder in them (`Heroes/Sculptor/<key>/icons/...`).
+- **Beryl's body is not in this repository** (it holds a bought head and hair), so she shows up as a white Renzo.
+  Branson is complete: use him to test `body`, `moves`, `icons` and `faces`.
