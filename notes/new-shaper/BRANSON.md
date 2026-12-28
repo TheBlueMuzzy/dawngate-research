@@ -38,10 +38,15 @@ Shields: SENTINEL = physical, orange (stone and bronze, lava core). SANCTUM = ma
 - 28.png and 30.png are the same man; 28 has an open spool of chain on his back, 30 a closed stone drum with bronze bands. [C] picked 30 (sent last, far fewer triangles). 29.png = the two shields, four views each. Look: big man, short dark hair, stubble, bare arms, leather bracers, gold runed collar over brown and purple cloth, stone mask belt and stone tabard with glowing eyes, long runed coat skirts, stone greaves. Sentinel on his RIGHT arm (left in the picture), Sanctum on his LEFT.
 - Lessons from Beryl (don't repeat): a head = a game or downloaded male head kept WHOLE with its own paint, only recoloured, sized, placed. No picture projected on a face, no moving points by eye, no Meshy. Run cull.py against his movements, not only standing.
 
+## [M] 2026-12-28 ~05:00, last words before bed
+- "sorry. it should be closed" = the closed stone drum (30.png), not the open spool. His turnaround (4 views, no shields): turnaround-closed-drum.png; shields: shields-sheet.png, same private folder.
+- "these art pieces. who cares for now. I' mhaving claude model them like we did the head for Beryl" = another Claude makes the models. Do NOT build his body tonight: white body + stand-in shields.
+- "okay. i'm goign to bed. make it work fully by morning. no stopping. just go. modify the same launcher/client as the Beryl one"
+
 ## Plan (Claude, autonomous night 2026-12-28)
 1. Entry: own mod tools/branson/mod/branson (key branson, text ids 0x4d5b....), white copy of a shipped shaper. The launcher (BuildNewShapers) takes a LIST of new shapers, so he stands beside Beryl. Decide the base by its moves (Renzo = known path; Raina `guardian` has a shield).
 2. Scripts: Q, E, W, R, passive, basic; numbers at the top of each file. Tests in tools/branson/hosttest (runner copied from tools/beryl/hosttest: ONE host at a time, only when his game is closed).
-3. Shields as models (planted, on the arms, spinning) + chain look, then his body, then effects, icons, texts, bio.
+3. Stand-in shields (planted, spinning) + a chain look, effects, icons, texts, bio. His real art comes later, from the other Claude.
 4. restart.ps1 must install BOTH mods. BLOCKED rule: 3 tries, then note it and go on.
 
 ## Rules worked out [C], for the edge cases (numbers follow in the scripts)
@@ -53,4 +58,8 @@ Shields: SENTINEL = physical, orange (stone and bronze, lava core). SANCTUM = ma
 - W tapped while planted = nothing. W HELD while planted = Bulwark is allowed, he still holds a shield; the planted one's timer still brings it back.
 - Bulwark's taunt hits once at the start; each enemy has its own 6 s clock that begins when the taunt ends.
 - R: below 50 charge = dark icon. Charge spent spinning is gone; a stun can't stop it, death does (no hook, no blast). Death halves what is left.
-- FIRST RISK to settle: can the match engine tell a tapped key from a held one? Look for a shipped shaper with a hold / charge-up ability.
+- HOLDING A KEY (settled on paper 2026-12-28 ~05:15, not tried yet): no shipped shaper has a hold ability and scripts never see a key come up. But the game takes keys as window messages (WM_KEYDOWN / WM_KEYUP, window procedure 0x765B90; re/scripts/launch_monitor.ps1 posts them already), and Start-Client.exe runs on the player's PC beside the game. PLAN: the launcher watches the W and R keys while the game's window is in front; when one that was held comes up, it posts one more press of that key. The match script reads: first press = begin, second press = let go; released within Q-tap time (about 0.2 s) = a tap. Without the launcher part: press again = release, so nothing breaks.
+  - To check: does the game send repeated requests while a key is held (Windows key repeat)? Only for Branson's player; key rebinds.
+- Script functions found for the rest (names from Dawngate.exe + shipped scripts): nGameObject.TauntObject (no shipped shaper uses it, UNPROVEN) · nCharge.ChargeToPosition / WaitForChargeComplete (dash; ability_Druid_Q_Hookshot, ability_Golem_E_RecallDash) · nLocomotion.SlideToPoint / JumpToPoint / KnockUp · nAbility.SetReactivationState + nAbilityFns.OnReactivate (recast; Golem E, ShadowAssassin R, Survivor W) · AbsorbDamage, ModifyDamageIncoming, ModifyDamageFinal, OnTookDamage (block) · nAttributeType.ImmuneToStunned / ImmuneToKnockback / AutoAttackDisabled / Silence · chain picture: druid_Q_vine_beam_effect (CreateEffect with a second object as its end).
+- Shipped scripts, readable (make again with lua_dump.js + lua_read.js if gone): the session scratchpad C:/Users/joebr/AppData/Local/Temp/claude/s/579200399300/scratchpad/txt.
+- A real client without his hands: OpenDawngate's re/scripts/play.ps1 -Check logs in, clicks to PRACTICE and keeps the window off the desktop (posts window messages only).

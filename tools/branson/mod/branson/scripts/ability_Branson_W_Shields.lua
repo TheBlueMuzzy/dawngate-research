@@ -1,0 +1,51 @@
+-- Branson W, Sentinel & Sanctum. A tap swaps shields, holding is Bulwark. The match never sees a key come up, so the launcher
+-- sends one more W when the held key is let go: first W = down, second W = up. (No launcher help: press again to let go.)
+-- It must arrive also while he is stunned, or down and up would swap places: requiresAgent = false, no CanUse.
+ability_Branson_W_Shields = nAbility.create()
+local W = ability_Branson_W_Shields
+
+-- ===== values to play with =====
+W.tap = 0.2                                  -- let go sooner than this = a tap
+W.longest = 2.5                              -- Bulwark ends by itself after this many seconds
+W.block = { 0.50, 0.55, 0.60, 0.65, 0.70 }   -- of the held shield's damage type
+W.heal = { 0.20, 0.225, 0.25, 0.275, 0.30 }  -- of what Bulwark blocked, as Health
+W.taunt = { 1, 1.2, 1.4, 1.6, 1.8 }          -- seconds
+W.radius = { 8 }                             -- the taunt's reach
+W.immune = 6                                 -- seconds after a taunt ended until the same enemy can be taunted again
+W.slow = 0.4                                 -- he walks this much slower
+-- ===============================
+
+W.cooldown = { 0 }
+W.interfaceType = nAbilityInterfaceType.SelfCast
+W.castType = nAbilityCastType.Self
+W.castOnTopFlags = nCastOnTopFlags.CastOnTop
+W.cooldownType = nCooldownType.Manual
+W.descriptors = nDescriptors.DoesNotGenerateAbilityUsedCallback
+W.hasteCoefficient = 0
+W.requiresAgent = false
+W.allowsMovement = true
+W.faceTargetOnCreate = false
+W.icons = { "Heroes/Sculptor/branson/icons/branson_w_sentinel.dds", "Heroes/Sculptor/branson/icons/branson_w_sanctum.dds" }
+W.icon = W.icons[ 1 ]
+W.localizedGroup = nUtil.SPID( "branson" )
+W.localizedName = nUtil.ToGUID( "0x4d5b0007" )
+W.localizedDescription = nUtil.ToGUID( "0x4d5b0008" )
+W.localizedShortDescription = nUtil.ToGUID( "0x4d5b0009" )
+W.me = nUtil.SPID( "ability_Branson_W_Shields" )
+nAbility.RegisterAbility( "ability_Branson_W_Shields" )
+
+W[ nAbilityFns.TranslateToken ] = function( p )
+  local w = ability_Branson_W_Shields
+  p.translatedToken = 0
+  if p.token == "block" or p.token == "heal" then p.translatedToken = nAbility.GetRankedValue( w[ p.token ], p.rank ) * 100
+  elseif p.token == "taunt" then p.translatedToken = nAbility.GetRankedValue( w.taunt, p.rank )
+  elseif p.token == "longest" or p.token == "immune" then p.translatedToken = w[ p.token ] end
+  return p.translatedToken
+end
+W[ nAbilityFns.GetIcon ] = function( p )
+  return ability_Branson_W_Shields.icons[ branson_held or 1 ]
+end
+W[ nAbilityFns.Tick ] = function( p )
+  if not nAbility.PayCooldownAndMana( false, true ) then return false end
+  modifier_Branson_Passive.Key( modifier_Branson_Passive.State( p.myObjectID ), "w", p.rank )
+end

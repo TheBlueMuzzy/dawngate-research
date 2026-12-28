@@ -1,0 +1,78 @@
+-- Branson E, Chain Shield: only while a shield is planted. He pulls himself to it and smashes where he lands. The shield stays.
+ability_Branson_E_Pull = nAbility.create()
+local E = ability_Branson_E_Pull
+
+-- ===== values to play with =====
+E.damage = { 50, 85, 120, 155, 190 }  -- the held shield's type
+E.damageCoefficient = 0.4             -- + this much of his Power
+E.fullCharge = 0.3                    -- + this much at 100 charge (30%)
+E.radius = { 5.5 }                    -- the smash
+E.cooldown = { 12, 11, 10, 9, 8 }
+E.speed = 45
+E.stopsShort = 1.5                    -- he lands this far before the shield
+-- ===============================
+
+E.interfaceType = nAbilityInterfaceType.SelfCast
+E.castType = nAbilityCastType.Self
+E.cooldownType = nCooldownType.Manual
+E.revealType = nAbilityRevealType.Always
+E.descriptors = nBit.Or( nDescriptors.IsAoE, nDescriptors.IsPhysicalDamage, nDescriptors.IsHighMobility )
+E.hasteCoefficient = 0.5
+E.shouldPursue = false
+E.requiresAgent = true
+E.useModifierPriority = true
+E.modifierPriority = nModifierPriorities.Charge
+E.icon = "Heroes/Sculptor/shared/ui/textures/sculptor_e_active_full.dds"
+E.darkIcon = "Heroes/Sculptor/branson/icons/branson_e_dark.dds"
+E.localizedGroup = nUtil.SPID( "branson" )
+E.localizedName = nUtil.ToGUID( "0x4d5b0004" )
+E.localizedDescription = nUtil.ToGUID( "0x4d5b0005" )
+E.localizedShortDescription = nUtil.ToGUID( "0x4d5b0006" )
+E.animationState = nUtil.SPID( "sculptor_e_attack" )
+E.me = nUtil.SPID( "ability_Branson_E_Pull" )
+nAbility.RegisterAbility( "ability_Branson_E_Pull" )
+
+E[ nAbilityFns.TranslateToken ] = function( p )
+  local e = ability_Branson_E_Pull
+  p.translatedToken = 0
+  if p.token == "damage" then p.translatedToken = nAbility.GetRankedValue( e.damage, p.rank )
+  elseif p.token == "addDamage" then p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * e.damageCoefficient
+  elseif p.token == "charge" then p.translatedToken = e.fullCharge * 100 end
+  return p.translatedToken
+end
+E[ nAbilityFns.GetIcon ] = function( p )
+  local e = ability_Branson_E_Pull
+  return branson_planted and e.icon or e.darkIcon
+end
+E[ nAbilityFns.CanUse ] = function( p )
+  local s = branson and branson[ tostring( p.myObjectID ) ]
+  if s == nil then return true end
+  return s.shield ~= nil and s.shield.phase == "planted" and s.bulwark == nil and s.spin == nil
+end
+E[ nAbilityFns.Tick ] = function( p )
+  local e, m, me = ability_Branson_E_Pull, modifier_Branson_Passive, p.myObjectID
+  local s = m.State( me )
+  if s.shield == nil or s.shield.phase ~= "planted" or s.bulwark ~= nil or s.spin ~= nil then return false end
+  if m.Rooted( me ) then return false end
+  if not nAbility.PayCooldownAndMana( true, true ) then return false end
+  local from, to = nGameObject.GetPosition( me ), s.shield.pos
+  local dx, dy = to.x - from.x, to.y - from.y
+  local far = math.sqrt( dx * dx + dy * dy )
+  s.pulling = true
+  nGameObject.SetAnimationState( me, e.animationState )
+  if far > e.stopsShort + 0.3 then
+    local part = ( far - e.stopsShort ) / far
+    local spot = nVector.create( from.x + dx * part, from.y + dy * part, to.z )
+    local found, free = nLocomotion.GetClosestPosition( me, spot )
+    p.charge = nCharge.ChargeToPosition( e, me, kZeroVector, found and free or spot, e.speed, true )
+    nCharge.WaitForChargeComplete( me )
+  end
+  s.pulling = nil
+  if not nGameObject.IsAlive( me ) then return end
+  m.Smash( s, nGameObject.GetPosition( me ), p.rank )
+end
+E[ nAbilityFns.Deactivate ] = function( p )
+  local s = branson and branson[ tostring( p.myObjectID ) ]
+  if s ~= nil then s.pulling = nil end
+  if p.charge ~= nil then nCharge.ChargeCleanup( p.myObjectID, p.charge ) end
+end
