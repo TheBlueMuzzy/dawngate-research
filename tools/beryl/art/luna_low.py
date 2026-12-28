@@ -4,8 +4,14 @@ import sys; sys.path.insert(0, 'C:/Games/Beryl-Dev/art/heads/py')
 import bpy, json, numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-W, OUT = sys.argv[1:3]; GOAL = int(sys.argv[3]) if len(sys.argv) > 3 else 2800
+W, OUT = sys.argv[1:3]; GOAL = int(sys.argv[3]) if len(sys.argv) > 3 else 2900
 H = json.load(open(W + '/beryl-head.json')); UV = json.load(open(W + '/../heads/cgtrader/head-uv.json')); V = np.array(H['V']); F = H['F']
+def round_chin(V, r=.080, top=6.370):  # Muzzy: "the chin is super pointy from the side". A round front, then level back to the throat, as his side view has it
+    V = V.copy(); ax = np.abs(V[:, 0]); side = np.clip((.19 - ax) / .08, 0, 1); side = side * side * (3 - 2 * side); near = (V[:, 1] > .13) & (V[:, 2] < 6.46)
+    drop = np.interp(V[:, 1], [.150, .180, .210, .240, .270, .300, .330], [0, .034, .035, .028, .020, .012, .004]); low = np.clip((6.385 - V[:, 2]) / .045, 0, 1); V[:, 2] -= near * drop * low * side
+    xs = np.linspace(0, .2, 9); fr = [V[(np.abs(ax - x) < .02) & (np.abs(V[:, 2] - top) < .02) & (V[:, 1] > .2)][:, 1].max(initial=.2) for x in xs]; cy = np.interp(ax, xs, fr) - r; dy, dz = V[:, 1] - cy, V[:, 2] - top; d = np.hypot(dy, dz); k = near & (dy > 0) & (dz < 0) & (d > r)
+    s = np.where(k, 1 + (r / np.maximum(d, 1e-6) - 1) * side, 1); V[:, 1] = np.where(k, cy + dy * s, V[:, 1]); V[:, 2] = np.where(k, top + dz * s, V[:, 2]); return V
+if 'oldchin' not in sys.argv: V = round_chin(V)
 bvh = BVHTree.FromPolygons([Vector(v) for v in V], F); eyes = [BVHTree.FromPolygons([Vector(v) for v in e['V']], e['F']) for e in H['E']]
 dirs = [Vector((np.cos(e) * np.sin(a), np.cos(e) * np.cos(a), np.sin(e))) for e in np.radians((-75, -50, -25, 0, 30, 65)) for a in np.radians(np.arange(0, 360, 20))]
 def seen(f):  # can this face be seen from anywhere around her?
@@ -22,7 +28,7 @@ for p, i in zip(me.polygons, keep):
 o = bpy.data.objects.new('h', me); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.objects.active = o
 g = o.vertex_groups.new(name='thin'); P = V[used]; x, y, z = abs(P[:, 0]), P[:, 1], P[:, 2]
 face = np.clip((y - .10) / .10, 0, 1) * np.clip((6.95 - z) / .10, 0, 1) * np.clip((z - 6.28) / .04, 0, 1); fine = np.maximum(np.exp(-((x - .145) / .09) ** 2 - ((z - 6.756) / .045) ** 2), np.exp(-(x / .13) ** 4 - ((z - 6.52) / .10) ** 4)) * (y > .25)
-hold = np.clip(.05 + .45 * face + .5 * fine, 0, 1); ear = (x > .315) & (abs(z - 6.69) < .15) & (abs(y + .02) < .12); hold[ear] = .62
+hold = np.clip(.05 + .45 * face + .5 * fine, 0, 1); hold = np.maximum(hold, .9 * (x < .15) * (y > .17) * (z < 6.42) * (z > 6.26)); ear = (x > .315) & (abs(z - 6.69) < .15) & (abs(y + .02) < .12); hold[ear] = .62
 for i, w in enumerate(hold): g.add([i], float(1 - w), 'REPLACE')
 tri = sum(len(p.vertices) - 2 for p in me.polygons); m = o.modifiers.new('d', 'DECIMATE'); m.vertex_group = 'thin'; m.vertex_group_factor = 6; m.use_symmetry = True; m.symmetry_axis = 'X'; m.use_collapse_triangulate = True; m.ratio = GOAL / tri
 q = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); Q = np.array([v.co[:] for v in q.vertices]); T = [list(p.vertices) for p in q.polygons]; U = [[list(q.uv_layers[0].data[l].uv) for l in p.loop_indices] for p in q.polygons]

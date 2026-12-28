@@ -40,6 +40,10 @@
       "beryl_r_dark": "Heroes/Sculptor/shared/ui/textures/sculptor_r_active_full.dds"
     },
     "pictures": {"flame": "flame.png", "ring_edge": "ring_edge.png", "ring_runes": "ring_runes.png", "cracks": "cracks.png", "spark": "spark.png", "smoke": "smoke.png"},
+    "body": [
+      { "mesh": "beryl_body.mesh", "diffuse": "beryl_body_d.png", "normal": "beryl_body_n.png", "specular": "beryl_body_s.png", "material": { "EmissiveLevel": [0.6], "GlowLevel": [0.25] } },
+      { "mesh": "beryl_gauntlet.mesh", "diffuse": "beryl_gauntlet_d.png", "normal": "beryl_gauntlet_n.png", "specular": "beryl_gauntlet_s.png", "material": { "EmissiveLevel": [0.6], "GlowLevel": [0.25] } }
+    ],
     "models": {
       "beryl_pillar": {"from": "snowQueen_crystala", "mesh": "pillar.json", "animations": "pillar_moves.json", "diffuse": "pillar_d.png", "normal": "pillar_n.png", "specular": "pillar_s.png",
         "material": {"DiffuseTint": [1, 1, 1], "SpecularTint": [1, 1, 1], "ReflectTint": [0.12, 0.2, 0.18], "EmissiveLevel": [0.6], "GlowLevel": [0.25]}}

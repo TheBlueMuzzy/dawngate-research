@@ -9,3 +9,7 @@ results/clock_?.log
 tools/beryl/hosttest/hostrun/
 
 tools/beryl/live.lua
+
+# her body: made from a bought head and hair, and from his pictures (private; tools/beryl/art/tomod.js)
+tools/beryl/mod/beryl/art/beryl_body*
+tools/beryl/mod/beryl/art/beryl_gauntlet*
