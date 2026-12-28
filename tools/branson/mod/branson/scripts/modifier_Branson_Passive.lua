@@ -3,11 +3,13 @@
 --   held 1 = Sentinel (physical, orange), 2 = Sanctum (magical, purple) - charge 0-100
 --   shield = the thrown one { phase = out / planted / back } - bulwark, spin = while they last - w, r = is the key down
 require( "Abilities!ability_Branson_Q_Slam.lua" )
+require( "Abilities!ability_Branson_Q_Back.lua" )
 require( "Abilities!ability_Branson_E_Pull.lua" )
 require( "Abilities!ability_Branson_W_Shields.lua" )
 require( "Abilities!ability_Branson_R_Spin.lua" )
 require( "Modifiers!modifier_Branson_Taunt.lua" )
 require( "Modifiers!modifier_Branson_Hook.lua" )
+require( "Modifiers!modifier_Branson_Screen.lua" )
 modifier_Branson_Passive = nAbility.create()
 local M = modifier_Branson_Passive
 
@@ -473,6 +475,16 @@ M.Tidy = function( s )
   s.w.down, s.r.down, s.throwing, s.pulling, s.toHeal = false, false, nil, nil, nil
 end
 
+-- while the shield is planted the Q slot holds "pull it back" (one press, no aiming)
+local function slotQ( s )
+  local back = s.shield ~= nil and s.shield.phase == "planted" and nGameObject.IsAlive( s.id )
+  if back == ( s.backInSlot or false ) then return end
+  s.backInSlot = back
+  local player = nPlayer.GetPlayerIdForObject( s.id )
+  if player == nil then return end
+  if back then nPlayer.EnableAlternateAbility( player, nAbilitySlot.Q ) else nPlayer.DisableAlternateAbility( player, nAbilitySlot.Q ) end
+end
+
 -- his own screen: which icon colours to show
 local function tell( s, t )
   local m = modifier_Branson_Passive
@@ -503,6 +515,7 @@ M.Step = function( s, t )
   unshred( s, t )
   stats( s )
   worn( s )
+  slotQ( s )
   tell( s, t )
 end
 M[ nAbilityFns.Activate ] = function( p )

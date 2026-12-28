@@ -102,6 +102,7 @@ const lines = [
   'All bonus Armor and Magic Resistance go to the held shield. Blocking its damage type builds charge.',
   'Taunted', 'Forced to attack Branson.',
   'Hooked', 'Pulled in by one of Branson\'s shields.',
+  'Pull Back', `Branson pulls the planted shield back: enemies next to it on his side and in its path are hooked to him.`, 'Pull the shield back and hook enemies to you.',
 ]
 const texts = { '0x1114957a': 'Branson', '0x612acf79': 'Branson', '0x0e5354e1': `<font size="20"><b>Branson, Dual Shield Master</b><br></font><font size="14">${about}</font>` }
 lines.forEach((t, i) => { texts['0x4d5b' + (i + 1).toString(16).padStart(4, '0')] = t })
@@ -114,7 +115,7 @@ const orbit = kind => ({ ...model(kind), mesh: 'orbit.json', animations: 'orbit_
 const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Branson, a new shaper. Changes nothing else.', newShaper: {
   key: 'branson', name: 'Branson', about, from: 'sculptor', white: true,
   stats: { resourceChunks: 1, baseHealth: 530, healthPerLevel: 78, baseHealthRegen: 8, healthRegenPerLevel: .75, basePhysicalDamageReduction: 20, physicalDamageReductionPerLevel: 3.1, baseMagicalDamageReduction: 33, magicalDamageReductionPerLevel: 1, basicAttackDamagePerLevel: 2.85, attackSpeedPercentPerLevel: .024 },
-  abilities: { passiveAbility: 'modifier_Branson_Passive', basicAbility: 'ability_Branson_Basic', specialAbility1: 'ability_Branson_Q_Slam', specialAbility2: 'ability_Branson_W_Shields', specialAbility3: 'ability_Branson_E_Pull', specialAbility4: 'ability_Branson_R_Spin' },
+  abilities: { passiveAbility: 'modifier_Branson_Passive', basicAbility: 'ability_Branson_Basic', specialAbility1: 'ability_Branson_Q_Slam', specialAbility2: 'ability_Branson_W_Shields', specialAbility3: 'ability_Branson_E_Pull', specialAbility4: 'ability_Branson_R_Spin', alternateAbility1: 'ability_Branson_Q_Back' },
   tintedIcons: { branson_w_sentinel: { from: ico + 'w_active_full.dds', hue: 28 }, branson_w_sanctum: { from: ico + 'w_active_full.dds', hue: 280 }, branson_q_out: { from: ico + 'q_active_full.dds', hue: 28 }, branson_q_back: { from: ico + 'q_active_full.dds', hue: 125 } },
   darkIcons: { branson_e_dark: ico + 'e_active_full.dds', branson_r_dark: ico + 'r_active_full.dds' },
   pictures: Object.fromEntries(PICTURES.map(k => [k, k + '.png'])),

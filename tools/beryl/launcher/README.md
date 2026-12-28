@@ -4,12 +4,13 @@
 [OpenDawngateServer](https://github.com/Aisoga/OpenDawngateServer) and the launcher Beryl runs on.
 
 - **Made from:** commit `4b13cf31c4ab08b3f231b03d02d342050b4a9425` (main, 2026-12-23, after v1.4).
-- **Size:** 31 files, about 3,300 lines added and 5 changed. Most of it is in new files.
+- **Size:** 36 files, about 3,500 lines added and 6 changed. Most of it is in new files.
 - **Licence:** GNU AGPL v3, like OpenDawngate itself (`LICENSE` here). This folder only: the rest of this repository
   has its own licence.
 - **For OpenDawngate's authors:** take, change, rewrite or leave out any of these launcher changes as you like, with no
   need to ask or to credit us.
-- **The mod that uses it:** [`../mod/beryl`](../mod/beryl) (`mod.json` and `scripts/`).
+- **The mods that use it:** [`../mod/beryl`](../mod/beryl) and [`../../branson/mod/branson`](../../branson/mod/branson)
+  (`mod.json` and `scripts/`).
 
 ## Try it
 
@@ -30,6 +31,14 @@ A mod's `mod.json` may have one new block, `newShaper`. It makes a shaper with a
 starting from a copy of a shipped shaper's records. No shipped record is replaced.
 
 The files are built into the game copy whether or not a game picks the mod: the shaper is an addition, not a rule change.
+
+## Held keys
+
+The game tells the match that an ability key went down, never that it came up. For an ability that lasts as long as its
+key is held (Branson's W and R), `launcher/heldkeys.go` presses the key once more when it comes up, and the script takes
+every second press as "let go". It starts only when the shaper's own script writes `[branson_keys_on]` into the game's
+log, and stops when the match ends. Limits: the keys are W and R, so a player who moved those abilities to other keys
+has to press again to let go; the word is Branson's own.
 
 ## The `newShaper` block
 
@@ -61,6 +70,7 @@ The generated icons are found at `Heroes/<Hero>/<key>/icons/<name>.dds`.
 
 | File | Job |
 |---|---|
+| `launcher/heldkeys.go`, `heldkeys_windows.go` | Tells a script that a held ability key came up |
 | `content/newshaper.go` | The block, its checks, and adding the shaper to the server's list (`AddNewShapers`), owned by everyone |
 | `setup/modc/newshaper.go` | Reading the block and scripts from the mods folder (`NewShapersIn`), and the mod checker's rule |
 | `setup/newshapers.go` | The setup steps: string table, script package, effects |
@@ -87,8 +97,8 @@ The generated icons are found at `Heroes/<Hero>/<key>/icons/<name>.dds`.
 
 ## Good to know
 
-- **Tested:** one new shaper, in matches on one Windows PC. Not tested: several players online, two new shapers at
-  once, or languages other than English.
+- **Tested:** two new shapers installed at once, in matches on one Windows PC. Not tested: several players online, or
+  languages other than English.
 - **Every player's copy needs the same mod**, because its records, texts and effects are built into the copy.
 - **Restart:** changes to `mod.json` or to a script the client reads need the copy to be set up again.
 - **Tests:** most of the new ones need a real game copy and skip without it: set `BERYL_COPY` to its Dawngate

@@ -28,7 +28,8 @@
       "specialAbility1": "ability_Branson_Q_Slam",
       "specialAbility2": "ability_Branson_W_Shields",
       "specialAbility3": "ability_Branson_E_Pull",
-      "specialAbility4": "ability_Branson_R_Spin"
+      "specialAbility4": "ability_Branson_R_Spin",
+      "alternateAbility1": "ability_Branson_Q_Back"
     },
     "tintedIcons": {
       "branson_w_sentinel": {
@@ -1455,7 +1456,10 @@
       "0x4d5b0010": "Taunted",
       "0x4d5b0011": "Forced to attack Branson.",
       "0x4d5b0012": "Hooked",
-      "0x4d5b0013": "Pulled in by one of Branson's shields."
+      "0x4d5b0013": "Pulled in by one of Branson's shields.",
+      "0x4d5b0014": "Pull Back",
+      "0x4d5b0015": "Branson pulls the planted shield back: enemies next to it on his side and in its path are hooked to him.",
+      "0x4d5b0016": "Pull the shield back and hook enemies to you."
     }
   }
 }

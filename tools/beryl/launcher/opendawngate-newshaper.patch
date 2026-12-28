@@ -1,6 +1,6 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..657e690
+index 0000000000000000000000000000000000000000..657e690a856c4b6504970e7c8861f6403848111a
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
 @@ -0,0 +1,366 @@
@@ -371,7 +371,7 @@ index 0000000..657e690
 +	return nil
 +}
 diff --git a/server/internal/dgserver/dgserver.go b/server/internal/dgserver/dgserver.go
-index 007d02f..898b056 100644
+index 007d02f28e2bac89f110c6f7637ab0a6ea26b42a..898b056e7a39edaf77cd17882e283bc0c845e5da 100644
 --- a/server/internal/dgserver/dgserver.go
 +++ b/server/internal/dgserver/dgserver.go
 @@ -41,6 +41,7 @@ import (
@@ -395,7 +395,7 @@ index 007d02f..898b056 100644
  		info += fmt.Sprintf(", %d custom skin(s)", len(custom))
 diff --git a/server/internal/dgserver/newshaper_test.go b/server/internal/dgserver/newshaper_test.go
 new file mode 100644
-index 0000000..43cdac0
+index 0000000000000000000000000000000000000000..43cdac0cb7f4673906215a49126988c0ad99ba91
 --- /dev/null
 +++ b/server/internal/dgserver/newshaper_test.go
 @@ -0,0 +1,38 @@
@@ -437,8 +437,265 @@ index 0000000..43cdac0
 +	}
 +	t.Logf("%d shapers, last: %+v", len(c.Shapers), last)
 +}
+diff --git a/server/internal/launcher/client.go b/server/internal/launcher/client.go
+index cfc01389e34105db2c2959366ffc782046fc03e6..b79b1ee76509aeedbb422f7e7f1b548a1e122164 100644
+--- a/server/internal/launcher/client.go
++++ b/server/internal/launcher/client.go
+@@ -586,6 +586,9 @@ func RunClient(args []string, o IO) (code int) {
+ 	// what the last Play installed for its server (setup.Setup.KeepContent, KeptSkinSetup). Play then installs the
+ 	// selected server's set (PlayerContentSetup), so the start and Play don't undo each other's work. Without the
+ 	// launcher the copy gets every package of the maps folder and the player's skin set, as before.
++	if dir, err := os.UserConfigDir(); err == nil { // heldkeys.go
++		heldKeysLog = filepath.Join(dir, "DawngateData"+firstNonEmpty(*lane, OwnDataSuffix), "Application.log")
++	}
+ 	keepContent := launcherOn || launcherCopy
+ 	newSetup := func(out io.Writer, findZip func() (string, error)) (*setup.Setup, error) {
+ 		s := &setup.Setup{Layout: l, Out: out, FindZip: findZip, Manifest: manifest, WebDomain: webDomain,
+diff --git a/server/internal/launcher/game_windows.go b/server/internal/launcher/game_windows.go
+index a11d45a3c1f6160ff40f4b5b48f7a513e5c4f210..43adebec158e03d0e73915ef7778777f0cd492f9 100644
+--- a/server/internal/launcher/game_windows.go
++++ b/server/internal/launcher/game_windows.go
+@@ -142,7 +142,11 @@ func StartGame(gameDir string, o StartOptions) (*Game, error) {
+ 		return nil, err
+ 	}
+ 	exe := filepath.Join(gameDir, "game", "Dawngate.exe")
+-	return startProcess(exe, o)
++	g, err := startProcess(exe, o)
++	if err == nil && heldKeysLog != "" {
++		go watchHeldKeys(uint32(g.Pid), heldKeysLog)
++	}
++	return g, err
+ }
+ 
+ func startProcess(exe string, o StartOptions) (*Game, error) {
+diff --git a/server/internal/launcher/heldkeys.go b/server/internal/launcher/heldkeys.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..4738c973b2237254ac64c9c2b84e4b5d7f9afe44
+--- /dev/null
++++ b/server/internal/launcher/heldkeys.go
+@@ -0,0 +1,81 @@
++package launcher
++
++import (
++	"bytes"
++	"io"
++	"os"
++	"time"
++)
++
++// Held keys (Beryl-Dev, not in OpenDawngate): a new shaper's ability that lasts as long as its key is down. The game
++// tells the match only that a key went down, never that it came up. So while the player plays such a shaper, this
++// presses the key once more when it comes up; the ability's script takes every second press as "let go".
++//
++// It does nothing until the shaper's own script says so: that writes heldKeysOn into the game's log (a line the game
++// logs for an ability name it doesn't know) when the player's shaper is one of these. Leaving the match ends it.
++
++var (
++	heldKeysOn  = []byte("[branson_keys_on]")
++	heldKeysOff = []byte("transitioning from kGameStateDungeon")
++	// heldKeysLog is the running copy's log, %APPDATA%\DawngateData<X>\Application.log ("": no watching).
++	heldKeysLog string
++)
++
++// heldKeys are the keys such abilities are on: W and R.
++var heldKeys = []byte{'W', 'R'}
++
++const (
++	heldKeysTick  = 5 * time.Millisecond
++	heldKeysAfter = 25 * time.Millisecond // the real key-up reaches the game first
++)
++
++// heldKeysTail reads what the game adds to its log and keeps whether the last word was on.
++type heldKeysTail struct {
++	path string
++	at   int64
++	rest []byte
++	on   bool
++}
++
++func newHeldKeysTail(path string) *heldKeysTail {
++	t := &heldKeysTail{path: path}
++	if st, err := os.Stat(path); err == nil {
++		t.at = st.Size() // an earlier game's lines
++	}
++	return t
++}
++
++func (t *heldKeysTail) read() bool {
++	f, err := os.Open(t.path)
++	if err != nil {
++		return t.on
++	}
++	defer f.Close()
++	st, err := f.Stat()
++	if err != nil || st.Size() == t.at {
++		return t.on
++	}
++	if st.Size() < t.at { // the game began a new log
++		t.at, t.rest = 0, nil
++	}
++	b, _ := io.ReadAll(io.NewSectionReader(f, t.at, st.Size()-t.at))
++	t.at += int64(len(b))
++	b = append(t.rest, b...)
++	if on, off := bytes.LastIndex(b, heldKeysOn), bytes.LastIndex(b, heldKeysOff); on >= 0 || off >= 0 {
++		t.on = on > off
++	}
++	t.rest = append([]byte(nil), b[max(0, len(b)-len(heldKeysOff)):]...) // a word cut in two
++	return t.on
++}
++
++// heldKey is one key's state: step says whether it just came up after it went down in the game.
++type heldKey struct{ down, ours bool }
++
++func (k *heldKey) step(down, inGame bool) bool {
++	up := k.down && !down && k.ours
++	if down && !k.down {
++		k.ours = inGame
++	}
++	k.down = down
++	return up
++}
+diff --git a/server/internal/launcher/heldkeys_test.go b/server/internal/launcher/heldkeys_test.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..f747740f7718c8c768a65a2f3f4c9da29cdd5e59
+--- /dev/null
++++ b/server/internal/launcher/heldkeys_test.go
+@@ -0,0 +1,51 @@
++package launcher
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++)
++
++func TestHeldKeysTail(t *testing.T) {
++	path := filepath.Join(t.TempDir(), "Application.log")
++	add := func(s string) {
++		f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
++		if err != nil {
++			t.Fatal(err)
++		}
++		f.WriteString(s)
++		f.Close()
++	}
++	add("an old game: [branson_keys_on]\n")
++	tail := newHeldKeysTail(path)
++	want := func(on bool, when string) {
++		t.Helper()
++		if tail.read() != on {
++			t.Fatalf("%s: on is %v", when, !on)
++		}
++	}
++	want(false, "an earlier game's word")
++	add("namespace [branson_")
++	want(false, "half a word")
++	add("keys_on] during\n")
++	want(true, "the other half")
++	add("something else\n")
++	want(true, "still in the match")
++	add("Client game state transitioning from kGameStateDungeon -> kGameStateLobby\n")
++	want(false, "left the match")
++	os.WriteFile(path, []byte("[branson_keys_on]\n"), 0o600)
++	want(true, "a new, shorter log")
++}
++
++func TestHeldKey(t *testing.T) {
++	var k heldKey
++	for i, s := range []struct{ down, front, press bool }{
++		{false, true, false}, {true, true, false}, {true, true, false}, {false, true, true}, {false, true, false}, // held and let go
++		{true, true, false}, {false, false, true}, // let go after switching windows: the game must hear of it
++		{true, false, false}, {true, true, false}, {false, true, false}, // went down in another window: not ours
++	} {
++		if k.step(s.down, s.front) != s.press {
++			t.Fatalf("step %d: press is %v", i, !s.press)
++		}
++	}
++}
+diff --git a/server/internal/launcher/heldkeys_windows.go b/server/internal/launcher/heldkeys_windows.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..dcbb3ac4d95513283465464f06192cb3b3ade2ab
+--- /dev/null
++++ b/server/internal/launcher/heldkeys_windows.go
+@@ -0,0 +1,76 @@
++package launcher
++
++import (
++	"os"
++	"strings"
++	"syscall"
++	"time"
++)
++
++var (
++	procGetAsyncKeyState   = user32.NewProc("GetAsyncKeyState")
++	procSendNotifyMessageW = user32.NewProc("SendNotifyMessageW")
++)
++
++// testHeldKeysEnv is a test hook: a file that holds the letters of the keys that are down, instead of the keyboard and
++// the foreground window.
++const testHeldKeysEnv = "DAWNGATE_TEST_HELDKEYS"
++
++// watchHeldKeys runs until the game pid has ended.
++func watchHeldKeys(pid uint32, log string) {
++	p, err := syscall.OpenProcess(syscall.SYNCHRONIZE, false, pid)
++	if err != nil {
++		return
++	}
++	defer syscall.CloseHandle(p)
++	fake := os.Getenv(testHeldKeysEnv)
++	tail, on := newHeldKeysTail(log), false
++	keys := make([]heldKey, len(heldKeys))
++	for n := 0; ; n++ {
++		wait := heldKeysTick
++		if !on {
++			wait = 200 * time.Millisecond
++		}
++		if ev, _ := syscall.WaitForSingleObject(p, uint32(wait/time.Millisecond)); ev != syscall.WAIT_TIMEOUT {
++			return
++		}
++		if !on || n%40 == 0 {
++			on = tail.read()
++			if !on {
++				clear(keys)
++				continue
++			}
++		}
++		front, held := false, ""
++		if fake != "" {
++			b, _ := os.ReadFile(fake)
++			front, held = true, string(b)
++		} else {
++			front = windowPid(ForegroundWindow()) == pid
++		}
++		for i, vk := range heldKeys {
++			down := strings.IndexByte(held, vk) >= 0
++			if fake == "" {
++				s, _, _ := procGetAsyncKeyState.Call(uintptr(vk))
++				down = s&0x8000 != 0
++			}
++			if keys[i].step(down, front) {
++				time.Sleep(heldKeysAfter)
++				pressKey(pid, vk)
++			}
++		}
++	}
++}
++
++// heldKeyScans are the keys' scan codes, as the keyboard's own messages carry them.
++var heldKeyScans = map[byte]uintptr{'W': 0x11, 'R': 0x13}
++
++// pressKey gives the game's window a key press. It is sent, not posted: a posted one would also type the letter into an
++// open chat line (the game's message loop makes characters of posted keys).
++func pressKey(pid uint32, vk byte) {
++	scan := heldKeyScans[vk] << 16
++	for _, h := range windowsOf(pid) {
++		procSendNotifyMessageW.Call(uintptr(h), 0x0100, uintptr(vk), 1|scan)          // WM_KEYDOWN
++		procSendNotifyMessageW.Call(uintptr(h), 0x0101, uintptr(vk), 0xC0000001|scan) // WM_KEYUP
++	}
++}
 diff --git a/server/internal/setup/botprofiles.go b/server/internal/setup/botprofiles.go
-index dad64f7..f27f00c 100644
+index dad64f757ce2c3b5cf706d6fae315ae5888acec5..f27f00c1a01330549ab39838b40eba7cd39ffdbd 100644
 --- a/server/internal/setup/botprofiles.go
 +++ b/server/internal/setup/botprofiles.go
 @@ -11,6 +11,7 @@ import (
@@ -463,7 +720,7 @@ index dad64f7..f27f00c 100644
  	return p, nil
  }
 diff --git a/server/internal/setup/customskins.go b/server/internal/setup/customskins.go
-index 496d2f4..01c5163 100644
+index 496d2f41ebc8cca96801f415de3b45532e457aeb..01c516395f9e64e4b4620e68d6c555884bdecbdd 100644
 --- a/server/internal/setup/customskins.go
 +++ b/server/internal/setup/customskins.go
 @@ -347,6 +347,7 @@ func (s *Setup) stepSkinsFallback(where, copy string) bool {
@@ -486,7 +743,7 @@ index 496d2f4..01c5163 100644
  	line := fmt.Sprintf("%s: %d custom skin effect(s) (%s)", s.show(added), n, hex.EncodeToString(h[:])[:16])
  	return s.addedFile(step, added, want, line, "no custom skin effects")
 diff --git a/server/internal/setup/modc/check.go b/server/internal/setup/modc/check.go
-index ab4a621..a57b068 100644
+index ab4a621bb62a23d22d787840388049a97ee716c0..a57b068b4630d509f06d985659bfda6719eac80b 100644
 --- a/server/internal/setup/modc/check.go
 +++ b/server/internal/setup/modc/check.go
 @@ -108,6 +108,7 @@ var Rules = []Rule{
@@ -514,7 +771,7 @@ index ab4a621..a57b068 100644
  			subs, err := os.ReadDir(filepath.Join(c.dir, n))
  			if err != nil {
 diff --git a/server/internal/setup/modc/format.go b/server/internal/setup/modc/format.go
-index a08f000..fab3e7f 100644
+index a08f000fb8e68f528cf15e452c665e3dbdfd7c52..fab3e7f86ca63885f61bcd509d3638c8c7729f18 100644
 --- a/server/internal/setup/modc/format.go
 +++ b/server/internal/setup/modc/format.go
 @@ -19,6 +19,7 @@ import (
@@ -536,7 +793,7 @@ index a08f000..fab3e7f 100644
  	Bundled Bundled `json:"-"`
 diff --git a/server/internal/setup/modc/newbody_test.go b/server/internal/setup/modc/newbody_test.go
 new file mode 100644
-index 0000000..b97ba28
+index 0000000000000000000000000000000000000000..b97ba286bd56bfc45d923ac3b75d59aa6c1e219c
 --- /dev/null
 +++ b/server/internal/setup/modc/newbody_test.go
 @@ -0,0 +1,68 @@
@@ -610,7 +867,7 @@ index 0000000..b97ba28
 +}
 diff --git a/server/internal/setup/modc/newquiet_test.go b/server/internal/setup/modc/newquiet_test.go
 new file mode 100644
-index 0000000..dc3ae8c
+index 0000000000000000000000000000000000000000..dc3ae8c0018c3eab3d24eb1604f385d0842e7af9
 --- /dev/null
 +++ b/server/internal/setup/modc/newquiet_test.go
 @@ -0,0 +1,60 @@
@@ -676,7 +933,7 @@ index 0000000..dc3ae8c
 +}
 diff --git a/server/internal/setup/modc/newshaper.go b/server/internal/setup/modc/newshaper.go
 new file mode 100644
-index 0000000..f5f2617
+index 0000000000000000000000000000000000000000..f5f261783ebc0eeca9488839e1a74377da5033fb
 --- /dev/null
 +++ b/server/internal/setup/modc/newshaper.go
 @@ -0,0 +1,135 @@
@@ -816,7 +1073,7 @@ index 0000000..f5f2617
 +	return out
 +}
 diff --git a/server/internal/setup/mods.go b/server/internal/setup/mods.go
-index e3179ba..416bcb9 100644
+index e3179ba2bb8211bed362f55d73f114f993c0d4ea..416bcb9722cdbf8baa600ca88fae284a3a58784d 100644
 --- a/server/internal/setup/mods.go
 +++ b/server/internal/setup/mods.go
 @@ -407,6 +407,7 @@ func (s *Setup) stepModsSet(where, copy string) bool {
@@ -829,7 +1086,7 @@ index e3179ba..416bcb9 100644
  	if b.err != nil {
 diff --git a/server/internal/setup/newshapers.go b/server/internal/setup/newshapers.go
 new file mode 100644
-index 0000000..78cda1f
+index 0000000000000000000000000000000000000000..78cda1f6fcf11aa5e57beb4d559733911ca6e0f4
 --- /dev/null
 +++ b/server/internal/setup/newshapers.go
 @@ -0,0 +1,69 @@
@@ -904,7 +1161,7 @@ index 0000000..78cda1f
 +}
 diff --git a/server/internal/setup/skins/berylmod_test.go b/server/internal/setup/skins/berylmod_test.go
 new file mode 100644
-index 0000000..8c359e0
+index 0000000000000000000000000000000000000000..8c359e0bfdbac98cb42154caa5baf7d97b969442
 --- /dev/null
 +++ b/server/internal/setup/skins/berylmod_test.go
 @@ -0,0 +1,96 @@
@@ -1005,7 +1262,7 @@ index 0000000..8c359e0
 +	}
 +}
 diff --git a/server/internal/setup/skins/fire.go b/server/internal/setup/skins/fire.go
-index f03f3b1..d766460 100644
+index f03f3b1169ed50573ec34dd83ac8b32400fb3820..d766460901b9ead6311a6c7d476e1f495e0f426e 100644
 --- a/server/internal/setup/skins/fire.go
 +++ b/server/internal/setup/skins/fire.go
 @@ -586,6 +586,7 @@ const (
@@ -1094,7 +1351,7 @@ index f03f3b1..d766460 100644
  	}
  	grow(l.matSizeAt, l.matCountAt, l.matEnd, c.mats)
 diff --git a/server/internal/setup/skins/fxown.go b/server/internal/setup/skins/fxown.go
-index 57aafe3..e68cd24 100644
+index 57aafe3e85acbcb491670c6137b58cb8dad50c47..e68cd24ea949db139819ff66202eb36e30e3fb5c 100644
 --- a/server/internal/setup/skins/fxown.go
 +++ b/server/internal/setup/skins/fxown.go
 @@ -91,6 +91,8 @@ type reader struct {
@@ -1120,10 +1377,10 @@ index 57aafe3..e68cd24 100644
  	r.skip(12)                // +0xE8
 diff --git a/server/internal/setup/skins/newanims.go b/server/internal/setup/skins/newanims.go
 new file mode 100644
-index 0000000..3c06dc7
+index 0000000000000000000000000000000000000000..694873225e94c26402e6cc984a16409e487d568c
 --- /dev/null
 +++ b/server/internal/setup/skins/newanims.go
-@@ -0,0 +1,191 @@
+@@ -0,0 +1,201 @@
 +package skins
 +
 +// A new model's own animations (content.NewModel.Animations; Beryl-Dev, not in OpenDawngate): one bone that moves and
@@ -1146,12 +1403,14 @@ index 0000000..3c06dc7
 +)
 +
 +// ownAnim is one animation. A key of Move is the time and x, y, z in metres, one of Tilt the time and the degrees about
-+// x and y. Without keys it stands still.
++// x and y, one of Turn (instead of Tilt) the time and the degrees about z: a round in steps under 180.
++// Without keys it stands still.
 +type ownAnim struct {
 +	Length float64      `json:"length"`
 +	Loop   bool         `json:"loop"` // else it holds its last moment
 +	Move   [][4]float64 `json:"move"`
 +	Tilt   [][3]float64 `json:"tilt"`
++	Turn   [][2]float64 `json:"turn"`
 +}
 +
 +var ownAnimName = regexp.MustCompile(`^[a-z][a-z0-9_]{0,31}$`)
@@ -1165,7 +1424,7 @@ index 0000000..3c06dc7
 +		return nil, fmt.Errorf("it needs an animation named idle, and has 16 at most")
 +	}
 +	for k, a := range m {
-+		if !ownAnimName.MatchString(k) || !(a.Length >= 0.1 && a.Length <= 60) || len(a.Move) > 2000 || len(a.Tilt) > 2000 {
++		if !ownAnimName.MatchString(k) || !(a.Length >= 0.1 && a.Length <= 60) || len(a.Move) > 2000 || len(a.Tilt) > 2000 || len(a.Turn) > 2000 || len(a.Turn) > 0 && len(a.Tilt) > 0 {
 +			return nil, fmt.Errorf("%s: a name of small letters, 0.1 to 60 seconds, 2000 keys at most", k)
 +		}
 +		var ts [][]float64
@@ -1174,6 +1433,10 @@ index 0000000..3c06dc7
 +		}
 +		ts = append(ts, nil)
 +		for _, v := range a.Tilt {
++			ts = append(ts, v[:])
++		}
++		ts = append(ts, nil)
++		for _, v := range a.Turn {
 +			ts = append(ts, v[:])
 +		}
 +		last := -1.0
@@ -1187,7 +1450,7 @@ index 0000000..3c06dc7
 +			}
 +			last = v[0]
 +			for _, x := range v[1:] {
-+				if !(math.Abs(x) <= 200) {
++				if !(math.Abs(x) <= 360) {
 +					return nil, fmt.Errorf("%s: a key is out of bounds", k)
 +				}
 +			}
@@ -1235,7 +1498,7 @@ index 0000000..3c06dc7
 +	if len(move) == 0 {
 +		move = [][4]float64{{0}, {a.Length}}
 +	}
-+	if len(tilt) == 0 {
++	if len(tilt) == 0 && len(a.Turn) == 0 {
 +		tilt = [][3]float64{{0}, {a.Length}}
 +	}
 +	chs, _ := an.F["channels"].([]*bmdl.Node)
@@ -1255,6 +1518,10 @@ index 0000000..3c06dc7
 +				sx, cx := math.Sincos(k[1] * math.Pi / 360)
 +				sy, cy := math.Sincos(k[2] * math.Pi / 360)
 +				times, vals = append(times, k[0]), append(vals, []float64{sx * cy, cx * sy, sx * sy, cx * cy})
++			}
++			for _, k := range a.Turn {
++				s, c := math.Sincos(k[1] * math.Pi / 360)
++				times, vals = append(times, k[0]), append(vals, []float64{0, 0, s, c})
 +			}
 +		default:
 +			return nil, fmt.Errorf("a channel %s", n)
@@ -1317,7 +1584,7 @@ index 0000000..3c06dc7
 +}
 diff --git a/server/internal/setup/skins/newanims_test.go b/server/internal/setup/skins/newanims_test.go
 new file mode 100644
-index 0000000..a1bf19d
+index 0000000000000000000000000000000000000000..a1bf19d2dc413c4f1535fdf079319d54ea1f5d82
 --- /dev/null
 +++ b/server/internal/setup/skins/newanims_test.go
 @@ -0,0 +1,60 @@
@@ -1383,7 +1650,7 @@ index 0000000..a1bf19d
 +}
 diff --git a/server/internal/setup/skins/newbody.go b/server/internal/setup/skins/newbody.go
 new file mode 100644
-index 0000000..2a7359c
+index 0000000000000000000000000000000000000000..2a7359cb85d33e116cdca60cec21974593dd6f3f
 --- /dev/null
 +++ b/server/internal/setup/skins/newbody.go
 @@ -0,0 +1,226 @@
@@ -1615,7 +1882,7 @@ index 0000000..2a7359c
 +}
 diff --git a/server/internal/setup/skins/newbody_test.go b/server/internal/setup/skins/newbody_test.go
 new file mode 100644
-index 0000000..e4cd758
+index 0000000000000000000000000000000000000000..e4cd7580cf1295e7c6c63abea3450239d3496cd2
 --- /dev/null
 +++ b/server/internal/setup/skins/newbody_test.go
 @@ -0,0 +1,74 @@
@@ -1695,7 +1962,7 @@ index 0000000..e4cd758
 +}
 diff --git a/server/internal/setup/skins/neweffects.go b/server/internal/setup/skins/neweffects.go
 new file mode 100644
-index 0000000..01901e2
+index 0000000000000000000000000000000000000000..01901e2343ac16077afff3ba7bf4f2f27413bc68
 --- /dev/null
 +++ b/server/internal/setup/skins/neweffects.go
 @@ -0,0 +1,297 @@
@@ -1998,7 +2265,7 @@ index 0000000..01901e2
 +}
 diff --git a/server/internal/setup/skins/neweffects_test.go b/server/internal/setup/skins/neweffects_test.go
 new file mode 100644
-index 0000000..1701e68
+index 0000000000000000000000000000000000000000..1701e68dbc6bcb843e7488a271ed2ff36e5b2b9b
 --- /dev/null
 +++ b/server/internal/setup/skins/neweffects_test.go
 @@ -0,0 +1,134 @@
@@ -2138,7 +2405,7 @@ index 0000000..1701e68
 +}
 diff --git a/server/internal/setup/skins/newlayers.go b/server/internal/setup/skins/newlayers.go
 new file mode 100644
-index 0000000..f65e240
+index 0000000000000000000000000000000000000000..f65e2402b6f39ffa372a4fb60ab22ded7ec527c9
 --- /dev/null
 +++ b/server/internal/setup/skins/newlayers.go
 @@ -0,0 +1,225 @@
@@ -2369,7 +2636,7 @@ index 0000000..f65e240
 +}
 diff --git a/server/internal/setup/skins/newlayers_test.go b/server/internal/setup/skins/newlayers_test.go
 new file mode 100644
-index 0000000..4294f10
+index 0000000000000000000000000000000000000000..4294f10da10ef318c286a564d0505522fffa18fd
 --- /dev/null
 +++ b/server/internal/setup/skins/newlayers_test.go
 @@ -0,0 +1,46 @@
@@ -2421,7 +2688,7 @@ index 0000000..4294f10
 +}
 diff --git a/server/internal/setup/skins/newmodels.go b/server/internal/setup/skins/newmodels.go
 new file mode 100644
-index 0000000..20d154a
+index 0000000000000000000000000000000000000000..20d154ae26a19e1b5f18d1769721fdf89567ffba
 --- /dev/null
 +++ b/server/internal/setup/skins/newmodels.go
 @@ -0,0 +1,274 @@
@@ -2701,7 +2968,7 @@ index 0000000..20d154a
 +}
 diff --git a/server/internal/setup/skins/newquiet.go b/server/internal/setup/skins/newquiet.go
 new file mode 100644
-index 0000000..a1bc3a3
+index 0000000000000000000000000000000000000000..a1bc3a3884e8e2d4a98eef3a4b0452101bd3e9c1
 --- /dev/null
 +++ b/server/internal/setup/skins/newquiet.go
 @@ -0,0 +1,91 @@
@@ -2798,7 +3065,7 @@ index 0000000..a1bc3a3
 +}
 diff --git a/server/internal/setup/skins/newring_test.go b/server/internal/setup/skins/newring_test.go
 new file mode 100644
-index 0000000..52e79c8
+index 0000000000000000000000000000000000000000..52e79c833313ef73c013dbda6d705006f01a2732
 --- /dev/null
 +++ b/server/internal/setup/skins/newring_test.go
 @@ -0,0 +1,107 @@
@@ -2911,7 +3178,7 @@ index 0000000..52e79c8
 +}
 diff --git a/server/internal/setup/skins/newshaper.go b/server/internal/setup/skins/newshaper.go
 new file mode 100644
-index 0000000..11a7078
+index 0000000000000000000000000000000000000000..11a7078cf95e37d4dff0b444e63befb46d2d10da
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper.go
 @@ -0,0 +1,469 @@
@@ -3386,7 +3653,7 @@ index 0000000..11a7078
 +}
 diff --git a/server/internal/setup/skins/newshaper_test.go b/server/internal/setup/skins/newshaper_test.go
 new file mode 100644
-index 0000000..2cabf6c
+index 0000000000000000000000000000000000000000..2cabf6c88155f4186298de773c336100f404dad5
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper_test.go
 @@ -0,0 +1,63 @@
@@ -3455,7 +3722,7 @@ index 0000000..2cabf6c
 +}
 diff --git a/server/internal/setup/skins/newsound_test.go b/server/internal/setup/skins/newsound_test.go
 new file mode 100644
-index 0000000..0483811
+index 0000000000000000000000000000000000000000..04838110fd66a869b003c42022c55a7613ff8914
 --- /dev/null
 +++ b/server/internal/setup/skins/newsound_test.go
 @@ -0,0 +1,105 @@
@@ -3566,7 +3833,7 @@ index 0000000..0483811
 +}
 diff --git a/server/testdata/mods/bad/newshaper/tm_bad/mod.json b/server/testdata/mods/bad/newshaper/tm_bad/mod.json
 new file mode 100644
-index 0000000..ea51aff
+index 0000000000000000000000000000000000000000..ea51affc1386a0b45c710bfde8b7c4894804c6ec
 --- /dev/null
 +++ b/server/testdata/mods/bad/newshaper/tm_bad/mod.json
 @@ -0,0 +1,7 @@
@@ -3579,7 +3846,7 @@ index 0000000..ea51aff
 +}
 diff --git a/server/tools/showasset/main.go b/server/tools/showasset/main.go
 new file mode 100644
-index 0000000..98de0c9
+index 0000000000000000000000000000000000000000..98de0c9a5597c96f9783221c1de2f0eec4d1951d
 --- /dev/null
 +++ b/server/tools/showasset/main.go
 @@ -0,0 +1,42 @@
