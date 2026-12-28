@@ -1,5 +1,5 @@
 # Beryl herself, on Renzo's bones: mayapy body.py <work folder> <concept picture> [draft]
-# Her skin is Renzo's own body reshaped, her head is Maya's female base head fitted to Muzzy's render (head.py); hair, clothes and gear are made here. A corner's 'src' is a place
+# Her skin is Renzo's own body reshaped, her head is Muzzy's turnaround, made from Mikella's loops (head.py); hair, clothes and gear are made here. A corner's 'src' is a place
 # on the concept picture, so every part is painted from the same part of the picture; the rest is painted by brushes.
 import sys, os, time, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,9 +11,9 @@ def picture(path):
 def look_up(img, x, y):
     h, w = img.shape[:2]; x = np.clip(x - .5, 0, w - 1.001); y = np.clip(y - .5, 0, h - 1.001); i, j = x.astype(int), y.astype(int); a, b = (x - i)[:, None], (y - j)[:, None]
     return (img[j, i] * (1 - a) + img[j, i + 1] * a) * (1 - b) + (img[j + 1, i] * (1 - a) + img[j + 1, i + 1] * a) * b
-CON, REN, RAI = picture(concept), picture(work + '/src/sculptor_rgb.png'), picture(work + '/src/guardian_rgb.png')
+CON, REN, MIK = picture(concept), picture(work + '/src/sculptor_rgb.png'), picture(work + '/src/merchantprincess_rgb.png')
 load = lambda f: {k: (v if k == 'bones' else np.array(v)) for k, v in json.load(open(work + '/src/' + f + '.json')).items()}
-R, G = load('sculptor'), load('guardian'); BI = {b: i for i, b in enumerate(R['bones'])}; NB = len(R['bones'])
+R, G = load('sculptor'), load('merchantprincess'); BI = {b: i for i, b in enumerate(R['bones'])}; NB = len(R['bones'])
 full = np.zeros((len(R['P']), NB)); np.add.at(full, (np.arange(len(full))[:, None], R['J'].astype(int)), R['W'])  # every corner's hold on every bone
 ip = lambda x, xs, ys: np.interp(x, xs, ys)
 # ---- where things follow the bones ----
@@ -247,22 +247,34 @@ rows, srcs = [], []
 for z, x, (a, b), v in ((6.18, .72, (395, 480), 5), (5.95, .74, (400, 480), 60), (5.72, .75, (398, 478), 165), (5.50, .74, (395, 475), 250), (5.32, .73, (386, 440), 330)):
     y = (skin(.70 if z < 6 else .62, z) or .2) + .13; rows.append([[x + .09, y - .10, z], [x + .085, y - .02, z], [x - .085, y + .03, z], [x - .09, y - .06, z]]); srcs.append([Z2(a, v), Z2(a + 3, v), Z2(b - 3, v), Z2(b, v)])
 put(grid(rows, 'leather', srcs, out=[.72, -.4, 5.7]), trunk)
-# ---- her head, neck and trapezius (head.py). 'final': where it ends up; it is painted at the size the hair is made in ----
+# ---- her head: Mikella's loops on the turnaround's volumes. Neck foot and trapezius: head.py. 'final': where it ends up; it is painted at the size the hair is made in ----
 import head as hd_
 option = lambda k, v: next((float(a.split('=')[1]) for a in sys.argv if a.startswith(k + '=')), v)
-HEAD_SIZE, HEAD_UP = option('head', 1.18), option('up', .0)
-skull = hd_.build(work, skin); ch = {q: m.chart() for q in ('face', 'neck', 'brow')}; O_ = np.array([0, -.08, 6.30])
+HEAD_SIZE, HEAD_UP = option('head', 1.18), option('up', .0); FACE, CHIN, FORE = option('face', 1.15), option('chin', 6.30), option('fore', .265)  # face: how much bigger than Mikella's; chin: its height; fore: how far forward
+O_ = np.array([0, -.08, 6.30])
 def small(q): k = ss(6.0, 6.28, q[2]); return q + (O_ + (q - [0, 0, HEAD_UP] - O_) / HEAD_SIZE - q) * k
-for t in skull:
-    q = t['p']; k_ = np.array([ss(5.78, 5.98, z) * (1 - ss(6.03, 6.16, z)) * (1 - ss(.55, .66, abs(x))) * ss(-.15, .05, y) for x, y, z in q])[:, None]
-    n = unit(t['n'] * (1 - k_) + unit(np.stack([q[:, 0] * 1.3, .62 + 0 * q[:, 0], .30 + 0 * q[:, 0]], 1)) * k_)
-    m.face([small(p) for p in q], t['mat'], list(n), t['uv'], [False] * 3, ch[t['mat']], seed=0); f = m.faces[-1]; f['final'] = (q, n); f['src'] = q
-    f['w'] = [(lambda k: HEAD(p) * k + trunk(p) * (1 - k))(float(np.clip((p[2] - 6.0) / .3, 0, 1)) * (1 if p[1] > -.05 or p[2] > 6.4 else .5)) for p in q]
-SK_ = np.concatenate([t['p'] for t in skull]); EAR_X = np.abs(SK_[np.linalg.norm(SK_[:, 1:] - [.065, 6.755], axis=1).argsort()[:12], 0]).max()
+def on_her(p): return np.array([p[0] * FACE, p[1] * FACE + FORE, CHIN + (p[2] - 5.832) * FACE])
+neckrig = lambda q: (lambda k: HEAD(q) * k + trunk(q) * (1 - k))(float(np.clip((q[2] - 6.0) / .3, 0, 1)))
+def lay_final(q, n, mat, uv, chart, src, rig): m.face([small(a) for a in q], mat, [unit(a) for a in n], uv, [False] * 3, chart, seed=0); f = m.faces[-1]; f['final'] = (q, unit(n)); f['src'] = src; f['w'] = [rig(a) for a in q]
+c_ = m.chart()
+hs_ = [t for t in soup(G, G['G'] == 0) if t['uv'][:, 0].max() <= 256 and t['uv'][:, 1].max() <= 366 and t['p'][:, 2].min() >= 5.45]; HP = np.array([[on_her(q) for q in t['p']] for t in hs_]); onto = hd_.onto_turn(np.unique(np.round(HP.reshape(-1, 3), 4), axis=0)); HQ = onto(HP.reshape(-1, 3)).reshape(-1, 3, 3); HQ[..., :2] *= (1 - .10 * (1 - ss(6.17, 6.25, HQ[..., 2])))[..., None]  # its foot goes inside the neck below
+HN = {}; key_ = lambda q: tuple(np.round(q, 3))
+for q0, q, t in zip(HP, HQ, hs_):
+    n = np.cross(q[1] - q[0], q[2] - q[0]); n = n if n @ t['n'].mean(0) > 0 else -n
+    for a in q0: HN[key_(a)] = HN.get(key_(a), 0) + n
+for q0, q, t in zip(HP, HQ, hs_):
+    s_ = 1 if q0[:, 0].mean() > 0 else -1; lay_final(q, np.array([unit(HN[key_(a)]) for a in q0]), 'face', np.c_[-s_ * t['uv'][:, 0], -t['uv'][:, 1]] / 200, c_, np.c_[s_ * t['uv'][:, 0], t['uv'][:, 1], np.ones(3)], neckrig)
+for g in (9, 10):  # the eyeballs keep their round shape and go where the sockets went
+    c_ = m.chart(); ey_ = soup(G, G['G'] == g); mid_ = np.mean([[on_her(q) for q in t['p']] for t in ey_], (0, 1)); go_ = onto(mid_)[0] - mid_
+    for t in ey_: lay_final(np.array([on_her(q) + go_ for q in t['p']]), t['n'], 'eye', t['uv'] / 420, c_, np.c_[t['uv'], np.ones(3)], HEAD)
+print('head', len(m.faces), 'lowest', min(f['final'][0][:, 2].min() for f in m.faces if f['mat'] == 'face').round(3))
+c_ = m.chart()
+for t in hd_.build(work, skin):
+    if t['mat'] != 'neck' or t['p'][:, 2].min() > 6.24 and t['p'][:, 1].mean() > -.12: continue
+    q = t['p'].copy(); k_ = ss(6.06, 6.16, q[:, 2]) * (np.abs(q[:, 0]) < .27); q[:, :2] = q[:, :2] * (1 + .02 * k_)[:, None]
+    k_ = np.array([ss(5.78, 5.98, z) * (1 - ss(6.03, 6.16, z)) * (1 - ss(.55, .66, abs(x))) * ss(-.15, .05, y) for x, y, z in q])[:, None]
+    lay_final(q, unit(t['n'] * (1 - k_) + unit(np.stack([q[:, 0] * 1.3, .62 + 0 * q[:, 0], .30 + 0 * q[:, 0]], 1)) * k_), 'neck', t['uv'], c_, q, neckrig)
 AT = {'ear': len(m.faces)}
-# ear
-for s_ in (1, -1):
-    er = grid([[[s_ * (.345 + d), -.02 + r * np.cos(a) * .62, 6.80 + r * np.sin(a) - .02 * np.cos(a)] for a in np.linspace(0, 2 * np.pi, 9)[:-1]] for r, d in ((.085, -.03), (.110, .040), (.078, .046), (.045, .018), (.002, .012))], 'skinflat', [[[390 + 7 * np.cos(a) * r / .125, 171.5 - 14 * np.sin(a) * r / .125] for a in np.linspace(0, 2 * np.pi, 9)[:-1]] for r in (.10, .118, .08, .045, .002)], closed=True, out=[0, 0, 6.8]); put(er, HEAD)
 AT['hair'] = len(m.faces)
 # ---- hair: swept up and back to a high tie at the crown ----
 C0, RT = np.array([0, -.05, 6.88]), np.array([0, -.42, 7.24]); el = np.array([.385, .47, .57]); rad = lambda d: 1 / np.linalg.norm(d / el)
@@ -312,9 +324,8 @@ def drawn_in(q):  # the hair, strap and tail on a skull of the right size: eyes 
     y2 = -.05 + (y + .05) * .94 if y > -.05 else (-.05 + (y + .05) * .84 if y > -.55 else y + .08); return np.array([x + (x * .885 - x) * k, y + (y2 - y) * k, z2])
 def lock_in(q): x, y, z = q; return np.array([np.sign(x) * min(abs(x), .30 + max(abs(x) - .30, 0) * .55), y - .015, 6.86 + (z - 6.86) * .70 if z > 6.86 else z])
 def goggles_in(q): s_ = np.sign(q[0]); return np.array([s_ * .152, .388, 7.052]) + (np.asarray(q) - [s_ * .168, .405, 7.19]) * .84
-def ear_in(q): return np.array([np.sign(q[0]) * (EAR_X + abs(q[0]) - .345), .065 + (q[1] + .02), 6.755 + (q[2] - 6.80)])
-for a, b, fn in (('ear', 'hair', ear_in), ('hair', 'lock', drawn_in), ('lock', 'tail', lock_in), ('tail', 'strap', drawn_in), ('strap', 'goggles', lambda q: drawn_in(q) * [1.03, 1.02, 1] + [0, 0, -.015 - .125 * (1 - ss(-.50, .30, q[1]))]), ('goggles', 'bridge', goggles_in), ('bridge', 'end', lambda q: drawn_in(q) + [0, .004, -.035])):
-    for f in m.faces[AT[a]:AT[b]]: f['fn'] = fn; f['still'] = a == 'ear'
+for a, b, fn in (('hair', 'lock', drawn_in), ('lock', 'tail', lock_in), ('tail', 'strap', drawn_in), ('strap', 'goggles', lambda q: drawn_in(q) * [1.03, 1.02, 1] + [0, 0, -.015 - .125 * (1 - ss(-.50, .30, q[1]))]), ('goggles', 'bridge', goggles_in), ('bridge', 'end', lambda q: drawn_in(q) + [0, .004, -.035])):
+    for f in m.faces[AT[a]:AT[b]]: f['fn'] = fn
 for f in m.faces:
     if f['mat'] == 'skin':
         q = np.asarray(f['p'], float); k_ = np.array([ss(5.78, 5.98, z) * (1 - ss(6.03, 6.16, z)) * (1 - ss(.55, .66, abs(x))) * ss(-.15, .05, y) for x, y, z in q])[:, None]
@@ -323,7 +334,7 @@ for f in m.faces:
 print('tris', m.tris(), '%.0f s' % (time.time() - t0)); cnt = {}
 for f in m.faces: cnt[f['mat']] = cnt.get(f['mat'], 0) + len(f['p']) - 2
 print(cnt)
-k = pack(m, SIZE, max(2, 3 * SIZE // 1024), {'face': 2.2, 'neck': 1.0, 'skin': 1.0, 'skinflat': 1.0, 'brow': .5, 'shirt': 1.35, 'hung': 1.35, 'lining': .5, 'sole': .6, 'hair': 1.15, 'lock': 1.5, 'fleece': 1.1, 'cloth': .95, 'coat': 1.0, 'gold': 1.2, 'leather': .95, 'copper': 1.0, 'bark': 1.2, 'crystal': 2.4})
+k = pack(m, SIZE, max(2, 3 * SIZE // 1024), {'face': 1.9, 'eye': 1.6, 'neck': 1.0, 'skin': 1.0, 'skinflat': 1.0, 'brow': .5, 'shirt': 1.35, 'hung': 1.35, 'lining': .5, 'sole': .6, 'hair': 1.15, 'lock': 1.5, 'fleece': 1.1, 'cloth': .95, 'coat': 1.0, 'gold': 1.2, 'leather': .95, 'copper': 1.0, 'bark': 1.2, 'crystal': 2.4})
 p = Paint(m, SIZE, 1.6, 1.4, 8, 32); print('texels a unit %.0f' % k, 'filled %.2f' % p.on.mean(), '%.0f s' % (time.time() - t0))
 lum = lambda a: a @ np.array([.3, .55, .15])
 def ramp(v, stops): xs = [s[0] for s in stops]; return np.stack([np.interp(v, xs, [s[1][k] / 255 for s in stops]) for k in range(3)], 1)
@@ -370,7 +381,7 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
     for f in m.faces:
         if not f.get('copy') and twin[f['chart']]: q = f['px']; a, b = np.maximum(np.floor(q.min(0)).astype(int) - 1, 0), np.ceil(q.max(0)).astype(int) + 2; both_[a[1]:b[1], a[0]:b[0]] = 1
     col, trust = views.paint(p.P.astype(float), p.N.astype(float), work, work + '/target.png', tri, both_[p.on])
-    trust[p.on_('crystal') | p.on_('face') | p.on_('brow') | p.on_('neck')] = 0; col = np.clip(np.clip(col, 0, 1) ** .90 * 1.06, 0, 1)
+    trust[p.on_('crystal') | p.on_('face') | p.on_('eye') | p.on_('neck')] = 0; col = np.clip(np.clip(col, 0, 1) ** .90 * 1.06, 0, 1)
     red = p.on_('hair') | p.on_('lock'); trust = np.where(red, trust * ss(.20, .32, col[:, 0] - col[:, 2]) * (1 - ss(.50, .58, col[:, 1] / (col[:, 0] + .01))), trust)  # the dark backdrop is not hair, nor is her skin
     dull = p.on_('coat') | p.on_('leather') | p.on_('cloth') | p.on_('lining') | p.on_('fleece') | p.on_('bark'); trust = np.where(dull, trust * (1 - ss(.02, .09, col[:, 2] - col[:, 0])), trust)  # nor are the crystals' glow and edges coat
     trust = np.where(p.on_('skin') & (np.abs(p.P[:, 0]) < 1.12), trust * ss(.24, .38, col @ np.array([.3, .55, .15])) * ss(.05, .11, col[:, 0] - col[:, 1]), trust)  # nor is the vest skin
@@ -386,24 +397,25 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
     L_ = col @ np.array([.3, .55, .15]); col[skin_] = np.clip(col * (np.clip(.60 / (L_ + .02), .6, 2.2) ** .45)[:, None], 0, 1)[skin_]  # the picture's own light, softened on skin
     for q in p.mats:  # my own brushes take on the target's tone, material by material
         w = p.on_(q); g = w & (trust > .8)
-        if q in ('face', 'brow', 'neck', 'crystal') or g.sum() < 150: continue
+        if q in ('face', 'eye', 'neck', 'crystal') or g.sum() < 150: continue
         a, b = p.D[g], col[g]; p.D[w] = np.clip((p.D[w] - a.mean(0)) * np.clip(b.std(0) / (a.std(0) + .02), .5, 1.3) + b.mean(0), 0, 1)
     p.D = mix(p.D, col, trust); done = trust; w = trust > .5
-    # her face, from the picture made for this head; beyond its edge her own plain skin
-    own3 = p.on_('face') | p.on_('brow') | p.on_('neck'); AT_ = np.where(own3[:, None], X, p.P).astype(float); FP, tone0 = hd_.face_picture(work, views); QImage((FP * 255).astype(np.uint8).copy().data, FP.shape[1], FP.shape[0], FP.shape[1] * 3, QImage.Format_RGB888).save(work + '/art/face.png')
-    w = p.on_('face'); q = AT_[w]; k = hd_.inside(q[:, 0], q[:, 2]); pic = look_up(FP, (q[:, 0] - hd_.X0) * hd_.D, (hd_.Z1 - q[:, 2]) * hd_.D)
-    plain3 = tone0 * (1 - .30 * ss(.19, .31, np.abs(q[:, 0])) - .16 * (1 - ss(6.30, 6.40, q[:, 2])))[:, None] * (1 + .07 * (p.wob[w] - .5) + .05 * (p.fine[w] - .5))[:, None]; p.D[w] = mix(plain3, pic, k); p.Sp[w] = .12; p.D[p.on_('brow')] = tone0 * .85
+    # her skin: from the turnaround; its shaved scalp becomes the red of her hair, so that the hairline is painted
+    zf = np.linspace(5.8, 7.6, 400); zs = np.array([small(np.array([0, 0, z]))[2] for z in zf]); AT_ = p.P.astype(float).copy(); g = p.on_('face') | p.on_('neck') | p.on_('eye'); z_ = np.interp(p.ZZ[g], zs, zf); r_ = 1 + (1 / HEAD_SIZE - 1) * ss(6.0, 6.28, z_); AT_[g] = np.c_[p.P[g, 0] / r_, (p.P[g, 1] + .08 * (1 - r_)) / r_, z_]
+    w = p.on_('eye'); a = look_up(MIK, X[w, 0], X[w, 1]); a = mix(a, np.repeat(lum(a)[:, None], 3, 1) * [1.0, .97, .94], .6) * (.80 - .38 * ss(6.755, 6.785, AT_[w, 2]))[:, None]; p.D[w] = a; p.Sp[w] = .5
+    w = p.on_('face'); q = AT_[w]; a, t = hd_.turn_paint(work, views, q, p.N[w].astype(float)); L_ = lum(a); cheek = (q[:, 1] > .25) & (q[:, 2] > 6.5) & (q[:, 2] < 6.72) & (np.abs(q[:, 0]) > .08) & (t > .9); tone0 = np.median(a[cheek], 0); up_l = (.58 / lum(tone0[None])[0]) ** .8; a, tone0 = np.clip(a * up_l, 0, 1), tone0 * up_l; print('  skin', tone0.round(2))
+    a = mix(np.tile(tone0 * .9, (len(a), 1)), a, t); scalp = (1 - ss(.27, .37, (a[:, 0] - a[:, 2]) / (a[:, 0] + .01))) * np.maximum(ss(7.05, 7.09, q[:, 2]), (1 - ss(.16, .24, q[:, 1])) * ss(6.55, 6.62, q[:, 2])) * (np.abs(q[:, 0]) < .335)
+    a = mix(a, mix(c(84, 30, 15), c(150, 62, 30), p.fine[w]), np.clip(scalp, 0, 1)); p.D[w] = a; p.Sp[w] = .12
     bust = (p.on_('neck') | p.on_('skinflat') | p.on_('skin')) & (p.ZZ < 6.0) & (np.abs(p.P[:, 0]) < .64) & (p.ZZ > 5.6); arm_ = p.on_('skin') & ~bust; plain_ = lambda g: np.median(p.D[g & (lum(p.D) > .34)], 0)
     ref = tone0
     for g in (bust, arm_): r_ = np.clip(ref / plain_(g), .7, 1.45); print('  skin tone x', r_.round(2)); p.D[g] = np.clip(p.D[g] * r_, 0, 1)
-    ax_, zz = np.abs(AT_[:, 0]), AT_[:, 2]; low_ = (p.on_('neck') | p.on_('skinflat') | (p.on_('skin') & (ax_ < .66))) & (zz < 6.6)
-    behind = np.where(p.on_('neck'), 1 - ss(-.10, .04, AT_[:, 1]), 0) * ss(6.02, 6.12, zz)  # the trapezius, in the shadow of the head
+    ax_, zz = np.abs(AT_[:, 0]), AT_[:, 2]; low_ = np.where(p.on_('face'), (1 - ss(6.20, 6.36, zz)) * (1 - ss(.16, .28, AT_[:, 1])), (p.on_('neck') | (p.on_('skin') & (ax_ < .66))) & (zz < 6.6))
+    behind = np.where(p.on_('neck') | p.on_('face'), 1 - ss(-.10, .04, AT_[:, 1]), 0) * ss(6.02, 6.12, zz)  # the trapezius, in the shadow of the head
     column = ss(6.00, 6.32, zz) * (1 - behind); round_ = ss(.10, .23, ax_) * ss(6.00, 6.12, zz) * (1 - behind)
     cord = np.exp(-((ax_ - (.045 + .42 * np.clip(zz - 5.97, 0, .4))) / .024) ** 2) * ss(5.95, 6.02, zz) * (1 - ss(6.2, 6.32, zz)); notch = np.exp(-((ax_ / .045) ** 2 + ((zz - 5.985) / .04) ** 2))
     bone = np.exp(-((zz - (5.945 + .10 * ax_)) / .020) ** 2) * ss(.05, .10, ax_) * (1 - ss(.42, .58, ax_)); under = np.exp(-((zz - (5.995 + .10 * ax_)) / .026) ** 2) * ss(.07, .13, ax_) * (1 - ss(.42, .58, ax_))
-    dark = np.clip(.40 * column + .34 * behind + .15 * round_ + .16 * notch + .13 * under - .09 * cord - .10 * bone, -.2, .75); tone_ = ref * (1 - dark[:, None] * np.array([.92, 1.08, 1.12])) * (1 + .08 * (p.wob - .5) + .05 * (p.fine - .5))[:, None]
+    dark = np.clip(.40 * column + .34 * behind + .15 * round_ + .16 * notch + .13 * under - .09 * cord - .10 * bone, -.2, .75); tone_ = ref * (1 - dark[:, None] * np.array([.98, 1.04, 1.08])) * (1 + .08 * (p.wob - .5) + .05 * (p.fine - .5))[:, None]
     p.D = mix(p.D, tone_, low_ * ss(5.80, 5.93, zz) * .94)
-    e_ = p.on_('skinflat') & (p.ZZ > 6.64) & (np.abs(p.P[:, 0]) > .28); r_ = np.hypot((p.P[:, 1] + .02) / .62, p.ZZ - 6.80); p.D[e_] = (ref * (np.interp(r_, [0, .03, .055, .08, .10, .12], [.62, .64, .76, .98, 1.06, .94]) * (1 + .08 * (p.wob - .5)))[:, None])[e_]  # the ear: dark in the cup, light on the rim
     metal = np.isin(p.M, [p.mats.index(q) for q in ('gold', 'bark') if q in p.mats])
     p.Sp[w] = mix(p.Sp, col * np.where(metal, .7, .16)[:, None], trust)[w]; p.H[w] = (col @ np.array([.3, .55, .15]) * 1.1)[w]; g = p.on_('hung') & w; p.D[g] = np.clip(p.D[g] * 1.12, 0, 1)
     print('painted from the target: %.0f%%' % (100 * trust.mean()), '%.0f s' % (time.time() - t0))
@@ -412,7 +424,7 @@ if 'plain' not in sys.argv:
     for q, a, b in (('hair', .75, .1), ('lock', .75, .1), ('leather', .5, .30), ('coat', .55, .32), ('lining', .5, .3), ('cloth', .55, .38), ('shirt', .45, .28), ('fleece', .75, .25), ('bark', .5, .25), ('gold', .35, .16), ('sole', .4, .3), ('skin', .10, .05), ('neck', .1, .05), ('skinflat', .1, .05), ('face', 0, .04), ('brow', 0, .05)): w = p.on_(q); gain[w] = a; grit[w] = b
     gain = np.where(p.on_('hair') & (p.P[:, 1] < -.62) & (p.ZZ < 6.6), .25, gain)  # the plait keeps its painted pattern
     p.D = np.clip(p.D * (1 + gain * up_ + grit * gr_)[:, None], 0, 1); p.H = p.H + .8 * gain * up_ + .5 * grit * gr_
-ao = p.ao.copy(); soft = p.on_('face') | p.on_('neck') | p.on_('skin') | p.on_('skinflat') | p.on_('brow'); p.ao = np.where(p.on_('hung'), 1, np.where(soft, .45 + .55 * ao, np.where(X[:, 2] > .5, .35 + .65 * ao, ao))); open_ = np.maximum(nk, np.maximum(p.on_('brow') * 1.0, p.on_('face') * ss(6.86, 6.98, p.ZZ))); p.ao = p.ao * (1 - open_) + .93 * open_; p.ao = p.ao * (1 - done) + .97 * done; p.ao = np.where(p.on_('face') | p.on_('neck') | p.on_('brow'), .97, p.ao); p.finish(work + '/art/body', ('hung', 'crystal'), .34)
+ao = p.ao.copy(); soft = p.on_('face') | p.on_('neck') | p.on_('skin') | p.on_('skinflat') | p.on_('brow'); p.ao = np.where(p.on_('hung'), 1, np.where(soft, .45 + .55 * ao, np.where(X[:, 2] > .5, .35 + .65 * ao, ao))); open_ = np.maximum(nk, np.maximum(p.on_('brow') * 1.0, p.on_('face') * ss(6.86, 6.98, p.ZZ))); p.ao = p.ao * (1 - open_) + .93 * open_; p.ao = p.ao * (1 - done) + .97 * done; p.ao = np.where(p.on_('face') | p.on_('neck') | p.on_('eye'), .97, p.ao); p.finish(work + '/art/body', ('hung', 'crystal'), .34)
 # ---- out ----
 # her head against her body: size (1 = Raina's a quarter bigger), how far it is lifted, how wide the neck is (1 = as painted)
 def grown(q, soft_):  # soft_: what is sewn to the body follows little by little

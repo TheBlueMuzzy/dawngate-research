@@ -1,6 +1,6 @@
-# Her head, neck and trapezius, one skin: Maya's own female base head, moved point by point onto Muzzy's render.
-# Step 1 (mayapy head.py <work folder>): takes the base head out of Maya's examples -> work/src/base_head.json
-# Step 2 (build() and face_picture(), called by body.py)
+# The foot of her neck, her collarbones and trapezius: cut from Maya's own female base body, placed by Muzzy's marks (her head itself is Mikella's, see body.py).
+# Step 1 (mayapy head.py <work folder>): takes the base out of Maya's examples -> work/src/base_head.json
+# Step 2 (build(), tone(), called by body.py)
 import sys, os, json
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,11 +15,6 @@ SIDE = [((2.2, 160.9), (.082, 6.735)), ((3.8, 161.2), (.147, 6.752)), ((5.3, 161
         ((2.5, 150.3), (.110, 6.305)), ((4.2, 151.1), (.175, 6.35)), ((6.1, 152.5), (.235, 6.42)), ((6.5, 154), (.262, 6.49)), ((7.2, 156), (.285, 6.56)), ((7.8, 158), (.297, 6.63)),  # chin, jaw, cheekbone
         ((8.3, 160), (.305, 6.70)), ((8.6, 162), (.308, 6.78)), ((8.2, 164), (.305, 6.86)), ((8, 166), (.30, 6.95)), ((7.1, 168), (.275, 7.07)), ((5.2, 170), (.20, 7.16)),  # temple, skull
         ((5.6, 149), (.225, 6.26)), ((5.7, 148), (.228, 6.22)), ((7, 146), (.285, 6.15)), ((14, 143), (.58, 6.0)), ((14, 139), (.58, 5.86))]  # neck, shoulders
-# her head (across, height) -> where the same feature lies on the render and on the cleaned-up sheet, both turned a hair
-RENDER = [((0, 6.30), (0, 6.30)), ((0, 6.475), (.002, 6.475)), ((0, 6.56), (-.008, 6.558)), ((0, 6.77), (-.006, 6.77)), ((0, 7.0), (0, 7.0)), ((-.147, 6.752), (-.145, 6.752)), ((.147, 6.752), (.152, 6.752)), ((-.297, 6.63), (-.282, 6.63)), ((.297, 6.63), (.303, 6.63)), ((-.235, 6.42), (-.225, 6.42)), ((.235, 6.42), (.24, 6.42))]
-SHEET_MID = [((0, 6.285), (0, 6.302)), ((0, 6.405), (0, 6.437)), ((0, 6.475), (0, 6.490)), ((0, 6.505), (0, 6.530)), ((0, 6.56), (0, 6.572)), ((0, 6.70), (0, 6.70)), ((0, 7.06), (0, 7.06))]
-SHEET = [((.108, 6.47), (.120, 6.488)), ((.075, 6.575), (.075, 6.585)), ((.147, 6.752), (.153, 6.758)), ((.208, 6.765), (.225, 6.775)), ((.082, 6.735), (.088, 6.742)), ((.04, 6.80), (.035, 6.78)), ((.20, 6.865), (.215, 6.86)), ((.255, 6.845), (.26, 6.85)),
-         ((.297, 6.63), (.275, 6.60)), ((.262, 6.49), (.235, 6.49)), ((.235, 6.42), (.200, 6.425)), ((.175, 6.35), (.140, 6.36))]
 both = lambda L: [(a, b) for a, b in L] + [((-a[0], a[1]), (-b[0], b[1])) for a, b in L]
 
 
@@ -38,7 +33,7 @@ def build(work, chest):
     y = y - .024 * np.exp(-(x / .10) ** 2) * ss(6.40, 6.47, z) * (1 - ss(6.60, 6.76, z)) * ss(.2, .35, y)              # nose and lips, against the side view
     x = x * (1 - .17 * ss(.07, .24, np.abs(x)) * ss(6.27, 6.33, z) * (1 - ss(6.38, 6.74, z)) * ss(-.12, .04, y))         # jaw, tapering to the chin
     y = np.where(y < 0, y * (1 - .40 * ss(6.18, 6.34, z) * (1 - ss(6.55, 6.80, z))), y)                                # nape
-    z = z + .10 * np.exp(-((np.abs(x) - .30) / .13) ** 2) * (1 - ss(-.12, .06, y)) * (1 - ss(6.24, 6.36, z)) * ss(5.9, 6.05, z)  # trapezius
+    z = z + .07 * np.exp(-((np.abs(x) - .30) / .15) ** 2) * (1 - ss(-.12, .06, y)) * (1 - ss(6.24, 6.36, z)) * ss(5.9, 6.05, z)  # trapezius
     for i in np.where((z < 6.15) & (y > 0) & (np.abs(x) < .62))[0]:                                                     # runs into the chest
         c = chest(x[i], min(z[i], 6.0))
         if c is not None: y[i] += (c + .004 - y[i]) * (1 - ss(5.99, 6.15, z[i]))
@@ -63,25 +58,54 @@ def build(work, chest):
     return out
 
 
-D, X0, Z1 = 400, -.40, 7.14  # the face picture: pixels a unit, its left edge, its top
-def face_picture(work, views):
-    # her face seen straight from the front, in the head's own places: the sheet's fine lines, the render's light and colour
-    gx, gz = np.meshgrid(X0 + np.arange(320) / D, Z1 - np.arange(368) / D); q = np.c_[gx.ravel(), gz.ravel()]
-    r = spline(RENDER)(q); s = spline(SHEET_MID + both(SHEET))(q); blur = views.blur
-    ren = views.look_up(views.enlarged(work + '/target.png', (0, 0, 1344, 744)), (215 + r[:, 0] * 89) * 3, (722 - r[:, 1] * 89) * 3).reshape(gx.shape + (3,))
-    sh = views.look_up(views.enlarged(work + '/cleaned.png', (440, 630, 850, 1116)), (644.45 + s[:, 0] * 220 - 440) * 3, (847.2 - (s[:, 1] - 6.6) * 220 - 630) * 3).reshape(gx.shape + (3,))
-    lock = (gx > -.235) & (gx < -.075) & (gz > 6.875)  # the loose strand on her forehead is a real one: under it, the other side
-    k = blur(lock * 1.0, 9)[..., None]; flip = lambda a: a[:, np.clip(int(round(-2 * X0 * D)) - np.arange(a.shape[1]), 0, a.shape[1] - 1)]
-    ren, sh = ren * (1 - k) + flip(ren) * k, sh * (1 - k) + flip(sh) * k
-    ok = inside(gx, gz); m = blur(ok, 21) + 1e-3; low = lambda a: np.stack([blur(a[..., c] * ok, 21) / m for c in range(3)], 2)
-    a, b = low(ren), low(sh); a = .65 * a + .35 * flip(a)
-    pic = np.clip(sh * np.clip(a / (b + .02), .3, 1.6), 0, 1); L = pic @ np.array([.3, .55, .15]); g = ok > .9
-    pic = np.clip(pic * (.60 / np.median(L[g])) ** .75, 0, 1)
-    return pic, np.median(pic[g & (gz > 6.55) & (np.abs(gx) > .08)], 0)
+# ---- her head itself: Mikella's loops, moved onto Muzzy's turnaround (work/headturn.png), measured on its wireframe ----
+# game units: across (0 = middle), forward, height. Mikella's are after scaling 1.15 with her chin at 6.30.
+PROFILE = [((.284, 7.098), (.22, 7.19)), ((.367, 7.093), (.33, 7.14)), ((.074, 7.07), (0, 7.21)), ((-.025, 6.997), (-.18, 7.10)), ((-.064, 6.898), (-.29, 6.95)), ((-.078, 6.833), (-.32, 6.86)), ((-.234, 6.694), (-.29, 6.66)), ((-.117, 6.475), (-.23, 6.49)), ((-.097, 6.335), (-.24, 6.33)),
+           ((.443, 6.95), (.449, 6.95)), ((.468, 6.85), (.449, 6.85)), ((.468, 6.754), (.432, 6.76)), ((.537, 6.593), (.517, 6.593)), ((.466, 6.554), (.445, 6.559)), ((.475, 6.494), (.463, 6.504)), ((.458, 6.467), (.440, 6.475)), ((.460, 6.431), (.449, 6.444)),
+           ((.432, 6.401), (.409, 6.401)), ((.426, 6.359), (.418, 6.359)), ((.383, 6.300), (.376, 6.304)), ((.199, 6.315), (.205, 6.304)), ((.172, 6.26), (.146, 6.26))]  # middle line (forward, height)
+FRONT = [((.133, 6.756), (.157, 6.756), .37), ((.071, 6.747), (.084, 6.747), None), ((.203, 6.764), (.232, 6.763), .30), ((.133, 6.800), (.157, 6.782), None), ((.133, 6.705), (.157, 6.727), None), ((.062, 6.79), (.055, 6.80), None), ((.199, 6.852), (.222, 6.862), None),  # eye, brow
+         ((.067, 6.593), (.075, 6.583), .416), ((.093, 6.48), (.120, 6.475), .374), ((.071, 6.438), (.090, 6.418), None),  # nose wing, corner of the mouth, lower lip
+         ((.287, 6.846), (.322, 6.85), None), ((.27, 6.997), (.30, 7.0), None), ((.24, 7.07), (.255, 7.10), None), ((.268, 6.648), (.294, 6.648), None), ((.242, 6.543), (.275, 6.543), None), ((.209, 6.464), (.255, 6.464), None), ((.176, 6.398), (.222, 6.398), None), ((.124, 6.346), (.170, 6.346), None), ((.071, 6.306), (.104, 6.313), None),  # temple, cheekbone, jaw, chin
+         ((.19, 6.24), (.222, 6.24), None), ((.19, 6.12), (.232, 6.12), None)]  # neck. (across, height), (across, height), forward where the side view shows it
+EAR = [((.33, .02, 6.76), (.383, -.04, 6.825)), ((.26, .06, 6.537), (.29, .02, 6.563)), ((.28, .09, 6.68), (.305, .034, 6.70)), ((.32, -.045, 6.66), (.36, -.11, 6.68))]
+K, CHIN_ROW = 175.8, 422.0  # the turnaround's pixels a unit, its row at height 6.30
 
 
-def inside(x, z):  # where that picture shows skin and not hair, goggles or backdrop
-    lim = np.interp(z, [6.27, 6.32, 6.38, 6.45, 6.52, 6.63, 6.85, 7.0], [.04, .10, .145, .175, .20, .235, .235, .21]); return (1 - ss(-.06, .0, np.abs(x) - lim)) * (1 - ss(6.96, 7.01, z)) * ss(6.305, 6.345, z)
+def onto_turn(P):  # P: Mikella's points -> the function that carries any point of her head onto the turnaround
+    A, B = [], []; back = lambda y: y - .05 * np.clip((.42 - y) / .33, 0, 1)
+    def pair(k, d): A.append(P[k]); B.append(P[k] + d)
+    mid = np.where(np.abs(P[:, 0]) < .012)[0]
+    for (y, z), (y2, z2) in PROFILE: k = mid[np.hypot(P[mid, 1] - y, P[mid, 2] - z).argmin()]; pair(k, np.array([0, y2 - y, z2 - z])); A[-1] = A[-1] * [0, 1, 1]; B[-1] = B[-1] * [0, 1, 1]
+    fr = np.where((P[:, 0] > .01) & (P[:, 1] > -.02))[0]
+    for (x, z), (x2, z2), y2 in FRONT:
+        d = np.hypot(P[fr, 0] - x, P[fr, 2] - z); near = fr[d < d.min() + .012]; k = near[P[near, 1].argmax()]; pair(k, np.array([x2 - x, (y2 if y2 is not None else back(P[k, 1])) - P[k, 1], z2 - z]))
+    rt = np.where(P[:, 0] > .2)[0]
+    for a, b in EAR: k = rt[np.linalg.norm(P[rt] - a, axis=1).argmin()]; pair(k, np.array(b) - a)
+    A, B = np.array(A), np.array(B); s = A[:, 0] > .005; A = np.r_[A, A[s] * [-1, 1, 1]]; B = np.r_[B, B[s] * [-1, 1, 1]]; keep = np.unique(np.round(A, 4), axis=0, return_index=True)[1]; A, B = A[keep], B[keep]; n = len(A)
+    far = lambda a: np.linalg.norm(a[:, None] - A[None], axis=2); M = np.zeros((n + 4, n + 4)); M[:n, :n] = far(A) - .004 * np.eye(n); M[:n, n:] = np.c_[np.ones(n), A]; M[n:, :n] = M[:n, n:].T; w = np.linalg.solve(M, np.r_[B - A, np.zeros((4, 3))])
+    def f(q): q = np.atleast_2d(q); return q + far(q) @ w[:n] + np.c_[np.ones(len(q)), q] @ w[n:]
+    e = np.linalg.norm(f(A) - B, axis=1); print('head: %d matching points, off by %.4f on average, %.4f at worst' % (n, e.mean(), e.max())); return f
+
+
+def turn_paint(work, views, P, N):
+    # colour and trust of each place of her head from the turnaround: front, both three-quarter views, both sides. The angles in between are found by comparing with the front
+    sharp = views.enlarged(work + '/headturn.png', (0, 0, 1344, 756)); row = lambda z, dz=0: (CHIN_ROW + dz - (z - 6.30) * K) * 3
+    def look(cx, th, dz=0):  # th: how far she is turned; + shows her left side
+        c, s = np.cos(th), np.sin(th); u = -P[:, 0] * c - P[:, 1] * s; face = N @ np.array([-s, c, 0]); return views.look_up(sharp, (cx + u * K) * 3, row(P[:, 2], dz)), face
+    num = np.zeros((len(P), 3)); den = np.zeros(len(P)); a, fa = look(87.5, 0); w = np.clip((fa - .15) / .85, 0, 1) ** 3 * 1.6; num += a * w[:, None]; den += w; pick = np.random.default_rng(2).permutation(np.where((fa > .55) & (P[:, 2] > 6.36) & (P[:, 2] < 7.0))[0])[:4000]; P0, N0 = P, N
+    for cx0, th0, wide in ((251.5, .50, .16), (1258, -.50, .16), (428.3, np.pi / 2, .02), (1083, -np.pi / 2, .02)):
+        P, N = P0[pick], N0[pick]; best = (9,)
+        if wide > .1:
+            for step in (1, .33):
+                cs, ts = (best[1], best[2]) if len(best) > 1 else (cx0, th0)
+                for cx in cs + np.arange(-5, 6) * 2 * step:
+                    for th in ts + np.arange(-3, 4) * wide / 3 * step:
+                        b, fb = look(cx, th); g = fb > .5
+                        if g.sum() > 300: e = np.abs((b[g] - b[g].mean(0)) - (a[pick][g] - a[pick][g].mean(0))).mean(); best = min(best, (e, cx, th))
+            cx, th = best[1:]
+        else: cx, th = cx0, th0
+        P, N = P0, N0; b, fb = look(cx, th); w = np.clip((fb - .30) / .70, 0, 1) ** 3; num += b * w[:, None]; den += w; print('  view at px %.0f, turned %.0f degrees' % (cx, np.degrees(th)), 'difference %.3f' % best[0] if len(best) > 1 else '')
+    return np.clip(num / np.maximum(den, 1e-5)[:, None], 0, 1), np.clip(den / .05, 0, 1)
 
 
 if __name__ == '__main__':
