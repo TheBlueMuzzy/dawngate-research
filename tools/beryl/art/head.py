@@ -74,6 +74,28 @@ def eye_paint(P, wob):  # the eyeball's colour, iris and pupil where the turnaro
     return mix(out, np.array([.85, .86, .86]), 1 - ss(.0035, .0060, np.hypot(P[:, 0] - np.sign(P[:, 0]) * .148 + .009, z - 6.767)))
 
 
+# ---- her hairline: its height by angle round the head (0 = front, 90 = ear). Just under the goggles' strap, down along the temples ----
+HAIRLINE = [(0, 7.040), (12, 7.036), (24, 7.012), (35, 6.975), (45, 6.935), (56, 6.895), (75, 6.925)]
+def hairline(a): return np.interp(np.abs(a), *np.array(HAIRLINE).T)
+class Skull:  # her head's own surface: how far out it is, seen from the middle (angle, height) or from the side (forward, height)
+    def __init__(s, tris): s.t = np.concatenate([tris, tris[:, ::-1] * [-1, 1, 1]])
+    def out(s, a, z):
+        d = np.array([np.sin(np.radians(a)), np.cos(np.radians(a))]); best = .3; A, B, C = s.t[:, 0], s.t[:, 1], s.t[:, 2]
+        for t in s.t[(s.t[..., 2].min(1) < z) & (s.t[..., 2].max(1) > z)]:
+            p = [t[i, :2] + (t[(i + 1) % 3, :2] - t[i, :2]) * (z - t[i, 2]) / (t[(i + 1) % 3, 2] - t[i, 2]) for i in range(3) if (t[i, 2] - z) * (t[(i + 1) % 3, 2] - z) < 0]
+            if len(p) < 2: continue
+            m = np.array([d, -(p[1] - p[0])]).T
+            if abs(np.linalg.det(m)) < 1e-9: continue
+            r, k = np.linalg.solve(m, p[0] - [0, -.05])
+            if -1e-6 <= k <= 1 + 1e-6 and r < .62: best = max(best, r)
+        return best
+    def at(s, a, z, off=0): r = s.out(a, z) + off; return np.array([r * np.sin(np.radians(a)), -.05 + r * np.cos(np.radians(a)), z])
+    def side(s, y, z):
+        a, b, c = s.t[:, 0, 1:], s.t[:, 1, 1:], s.t[:, 2, 1:]; d = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0]); d = np.where(np.abs(d) < 1e-12, 1e-12, d)
+        u = ((y - a[:, 0]) * (c[:, 1] - a[:, 1]) - (z - a[:, 1]) * (c[:, 0] - a[:, 0])) / d; v = ((b[:, 0] - a[:, 0]) * (z - a[:, 1]) - (b[:, 1] - a[:, 1]) * (y - a[:, 0])) / d; k = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+        return (s.t[k, 0, 0] + u[k] * (s.t[k, 1, 0] - s.t[k, 0, 0]) + v[k] * (s.t[k, 2, 0] - s.t[k, 0, 0])).max() if k.any() else 0
+
+
 FOUND = {}  # the three-quarter views' middle and angle, found on the face, used again for the neck
 def turn_paint(work, views, P, N):
     # colour and trust of each place of her head from the turnaround: front, both three-quarter views, both sides. The angles in between are found by comparing with the front
