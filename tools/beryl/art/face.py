@@ -15,8 +15,8 @@ ring('f', [(x, z, y) for (x, z), y in zip(fold, (.362, .372, .376, .376, .366, .
 ring('g', [(.058, 6.738, .376), (.080, 6.780, .399), (.115, 6.806, .413), (.155, 6.823, .407), (.200, 6.826, .379), (.238, 6.800, .321), (.257, 6.756, .256), (.236, 6.721, .298), (.193, 6.700, .346), (.148, 6.692, .368), (.106, 6.698, .373), (.076, 6.715, .374)])
 ring('h', [(.037, 6.748, .404), (.047, 6.792, .433), (.088, 6.829, .439), (.150, 6.857, .417), (.212, 6.873, .361), (.257, 6.833, .272), (.279, 6.765, .220), (.263, 6.700, .242), (.222, 6.668, .302), (.165, 6.652, .350), (.112, 6.657, .371), (.070, 6.686, .386)])
 # ---- the mouth: 0 = middle of the upper lip, 4 = corner, 8 = middle of the lower lip ----
-ring('l', [(0, 6.4755, .434), (.030, 6.4785, .433), (.060, 6.4775, .421), (.086, 6.4745, .401), (.110, 6.471, .376), (.086, 6.4725, .400), (.060, 6.4745, .419), (.030, 6.4755, .431), (0, 6.4725, .432)])
-ring('m', [(0, 6.494, .4495), (.028, 6.4985, .449), (.060, 6.495, .434), (.090, 6.485, .406), (.116, 6.471, .372), (.088, 6.459, .402), (.060, 6.451, .426), (.030, 6.446, .440), (0, 6.445, .4425)])
+ring('l', [(0, 6.4745, .442), (.030, 6.4770, .441), (.060, 6.4765, .427), (.086, 6.4745, .401), (.110, 6.471, .376), (.086, 6.4725, .400), (.060, 6.4735, .425), (.030, 6.4742, .439), (0, 6.4718, .440)])
+ring('m', [(0, 6.491, .4575), (.028, 6.4945, .457), (.060, 6.491, .440), (.090, 6.485, .406), (.116, 6.471, .372), (.088, 6.459, .402), (.060, 6.452, .432), (.030, 6.449, .447), (0, 6.4485, .4495)])
 ring('n', [(0, 6.511, .449), (.024, 6.519, .449), (.060, 6.510, .431), (.095, 6.491, .398), (.126, 6.470, .363), (.092, 6.443, .391), (.062, 6.430, .413), (.030, 6.424, .4235), (0, 6.422, .4245)])
 ring('o', [(0, 6.533, .440), (.026, 6.538, .439), (.066, 6.529, .419), (.110, 6.506, .385), (.147, 6.470, .347), (.110, 6.423, .377), (.071, 6.399, .399), (.033, 6.392, .409), (0, 6.390, .410)])
 ring('p', [(0, 6.553, .440), (.026, 6.555, .437), (.066, 6.556, .410), (.126, 6.530, .372), (.170, 6.472, .322), (.128, 6.406, .357), (.082, 6.376, .392), (.037, 6.363, .411), (0, 6.361, .4135)])
@@ -128,7 +128,42 @@ odd = {}
 for f in F:
     for a, b in zip(f, f[1:] + f[:1]): odd[a, b] = odd.get((a, b), 0) + 1
 print('edges used twice the same way (should be 0):', sum(v > 1 for v in odd.values()))
-C = V.copy()  # the smooth surface has to go THROUGH the points: move the cage until it does
-for _ in range(12): S1, G1 = halve(C, F); C += .8 * (V - S1[:len(V)])
+def through(V):  # the smooth surface has to go THROUGH the points: move the cage until it does
+    C = V.copy()
+    for _ in range(12): C += .8 * (V - halve(C, F)[0][:len(V)])
+    return C
+# ---- volumes: 468 spots found on his front AND three-quarter picture give real depth (facepoints.json, page read3d.html) ----
+def volumes(V):
+    J = json.load(open(sys.argv[1] + '/art/facepoints.json')); K = 175.8; A, B = np.array(J['front'])[:468], np.array(J['q'])[:468]
+    px = lambda P, x0, x1: (x0 + P[:, 0] * 244 - (244 - (x1 - x0)) // 2, 218 + P[:, 1] * 244)
+    (u, v), (uq, _) = px(A, 4, 172), px(B, 170, 334); x, z = (87.8 - u) / K, 6.3 + (422 - v) / K; t = np.radians(27.4)
+    two = (246.2 - uq) / K / np.sin(t) - x / np.tan(t); g = -A[:, 2]; a, b = np.polyfit(g, two, 1); g = a * g + b  # from two pictures: true but shaky; the reader's own: smooth
+    near = np.exp(-((x[:, None] - x) ** 2 + (z[:, None] - z) ** 2) / 2 / .05 ** 2); y = g + near @ (two - g) / near.sum(1)
+    line = np.array([10, 151, 9, 8, 168, 6, 197, 195, 5, 4, 1, 164, 0, 17, 18, 200, 199, 175]); x = x - x[line].mean()
+    X, Z, Y = np.r_[x, -x], np.r_[z, z], np.r_[y, y]  # both halves count for each other
+    def front(M, px_, pz_):  # how far forward the model is at a place, seen from the front
+        d = (M[:, 0] - px_) ** 2 + (M[:, 2] - pz_) ** 2; k = np.argsort(d)[:14]; k = k[M[k, 1] > M[k, 1].max() - .03]; w = 1 / (d[k] + 1e-6); return (w * M[k, 1]).sum() / w.sum()
+    M = halve(halve(through(V), F)[0], halve(V, F)[1])[0]; M0 = M
+    o = np.argsort(z[line]); prof = np.array([front(M, 0, h) for h in z[line][o]]); shift = lambda h: np.interp(h, z[line][o], prof - y[line][o])  # the middle line stays on his side view
+    Y = Y + shift(Z); skip = {1, 2, 98, 97, 326, 327, 13, 14, 78, 308, 82, 312, 87, 317, 81, 311, 178, 402, 80, 310, 88, 318, 191, 415, 95, 324, 94, 19, 20, 250, 60, 290, 75, 305, 59, 289, 166, 392, 79, 309, 238, 458, 239, 459, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109, 242, 462, 141, 370, 125, 354, 44, 274, 241, 461, 237, 457}
+    keep = np.array([(i % 468) not in skip for i in range(936)]); X, Z, Y = X[keep], Z[keep], Y[keep]
+    for turn in range(4):
+        cur = np.array([front(M, a_, b_) for a_, b_ in zip(X, Z)]); d = Y - cur
+        if turn in (0, 3): print('volume still off, average %.4f, worst %.4f' % (np.abs(d).mean(), np.abs(d).max()))
+        if turn == 0:
+            for name, x0, x1, z0, z1 in (('forehead side', .15, .27, 6.88, 6.99), ('brow', .05, .22, 6.80, 6.87), ('eye', .09, .21, 6.72, 6.79), ('cheekbone', .15, .29, 6.62, 6.72), ('beside nose', .08, .15, 6.58, 6.68), ('beside mouth', .13, .25, 6.44, 6.56), ('jaw', .10, .24, 6.30, 6.42), ('lips', 0, .11, 6.43, 6.52)):
+                k = (np.abs(X) > x0) & (np.abs(X) < x1) & (Z > z0) & (Z < z1); print('  %-14s should move %+.3f' % (name, d[k].mean() if k.any() else 0))
+        L = np.c_[X, cur, Z]; D2 = ((V[:, None] - L[None]) ** 2).sum(2); w = np.exp(-D2 / 2 / .028 ** 2) + 1e-4 * np.exp(-D2 / 2 / .06 ** 2) + 1e-30
+        move = .85 * (w @ d) / w.sum(1) * np.clip((.17 - np.sqrt(D2.min(1))) / .14, 0, 1) * mask
+        if turn == 0: k = (np.abs(X) > .07) & (np.abs(X) < .22) & (Z > 6.725) & (Z < 6.79); lidd = d[k].mean(); print('  lids and eyeball together %+.4f' % lidd)
+        move = np.where(lids > 0, move * (1 - lids) + lids * (lidd if turn == 0 else 0), move); V = V.copy(); V[:, 1] += move; M = halve(halve(through(V), F)[0], halve(V, F)[1])[0]
+    return V, lidd
+loose = {ID[k, s] for k in names for s in (1, -1) if k[0] == 'y'}; mask = np.array([0. if i in loose else 1. for i in range(len(V))])
+lids = np.zeros(len(V))
+for k in names:
+    for s in (1, -1):
+        if k[0] in 'ie' and k[1:].isdigit(): lids[ID[k, s]] = 1
+        if k[0] == 'f' and k[1:].isdigit(): lids[ID[k, s]] = .95
+V, eye = volumes(V); C = through(V)
 S1, G1 = halve(C, F); S2, G2 = halve(S1, G1); print('points %d, faces %d, triangles as a game mesh %d; the smooth surface misses the points by %.4f at worst' % (len(V), len(F), sum(len(f) - 2 for f in F), np.abs(S1[:len(V)] - V).max()))
-json.dump(dict(V=V.round(5).tolist(), F=F, S=S2.round(5).tolist(), G=G2), open(sys.argv[1] + '/art/face.json', 'w'))
+print('eyes move', round(float(eye), 4)); json.dump(dict(eye=float(eye), V=V.round(5).tolist(), F=F, S=S2.round(5).tolist(), G=G2), open(sys.argv[1] + '/art/face.json', 'w'))
