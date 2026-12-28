@@ -10,6 +10,6 @@ tools/beryl/hosttest/hostrun/
 
 tools/beryl/live.lua
 
-# her body: made from a bought head and hair, and from his pictures (private; tools/beryl/art/tomod.js)
-tools/beryl/mod/beryl/art/beryl_body*
-tools/beryl/mod/beryl/art/beryl_gauntlet*
+# her meshes: the body holds a bought head and hair (private; her textures are public, his yes 2026-12-28)
+tools/beryl/mod/beryl/art/beryl_body.mesh
+tools/beryl/mod/beryl/art/beryl_gauntlet.mesh

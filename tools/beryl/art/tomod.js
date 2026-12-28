@@ -1,6 +1,6 @@
 // Puts Beryl's body and gauntlets into the mod: node tomod.js <work folder> [mod art folder]
 // Her mesh goes into a packed file of our own (the bought head and hair must not lie about as open 3D files);
-// these files are in .gitignore. The launcher reads them in setup/skins/newbody.go.
+// the .mesh files are in .gitignore, the textures are public. The launcher reads them in setup/skins/newbody.go.
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), work = process.argv[2], to = process.argv[3] || path.join(__dirname, '../mod/beryl/art')
 const bones = JSON.parse(fs.readFileSync(work + '/src/sculptor.json')).bones
 for (const [from, name] of [['body', 'beryl_body'], ['gauntlet', 'beryl_gauntlet']]) {

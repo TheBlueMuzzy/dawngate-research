@@ -562,3 +562,4 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Into the game: `tomod.js` packs body + gauntlets into .mesh files (BBM1: bone names, corners with 4 bones, triangles, deflated) with their textures; mod.json `body`; launcher `setup/skins/newbody.go` puts them on Renzo's skeleton in place of his mesh. Files missing = the white Renzo stays (tested both ways).
 - About 18,800 triangles with gauntlets; the game's biggest shaper has about 15,500. Kept: cutting more would cost her face or hair. Thin her only if the game stutters.
 - Boots: the soles were only a rim (see-through when she runs); closed underneath in body.py. Final: 18,890 triangles with gauntlets. Pictures: C:/Games/Beryl-Dev/art/bust-13.png, body-13-moves.png.
+- [M] asked if her painted texture may be public: "Yes.i tshould go in to that beryl git" = textures in the repo; the bought head and hair (.mesh, body.json) stay out.
