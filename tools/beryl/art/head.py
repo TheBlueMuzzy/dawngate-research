@@ -74,9 +74,9 @@ def lids(U, ball):  # U: the head's points on the turnaround, ball: the eyeball'
     return f
 def eye_paint(P, wob):  # the eyeball's colour, iris and pupil where the turnaround has them
     x, z = np.abs(P[:, 0]), P[:, 2]; r = np.hypot(x - .148, z - 6.756); a = np.arctan2(z - 6.756, x - .148); mix = lambda a, b, t: a + (b - a) * t[:, None]
-    white = np.array([.60, .54, .50]) * (1 + .05 * (wob - .5))[:, None]; white = mix(white, np.array([.50, .28, .23]), np.maximum(1 - ss(.090, .101, x), ss(.198, .220, x) * .7))
-    streak = .5 + .5 * np.sin(a * 23 + 3 * np.sin(a * 5)); iris = mix(np.array([.15, .23, .26]) * np.ones((len(x), 1)), np.array([.29, .40, .43]), ss(.028, .012, r) * .55 + .30 * streak * ss(.030, .020, r)); iris = mix(iris, np.array([.06, .10, .13]), ss(.0245, .0295, r)); iris = mix(iris, np.array([.02, .02, .025]), 1 - ss(.0105, .0130, r))
-    out = mix(iris, white, ss(.0285, .0315, r)); u = np.interp(x, *np.array(UPPER).T); out = out * (.30 + .70 * ss(-.002, .022, u - z))[:, None]
+    white = np.array([.69, .64, .60]) * (1 + .05 * (wob - .5))[:, None]; white = mix(white, np.array([.50, .28, .23]), np.maximum(1 - ss(.090, .101, x), ss(.198, .220, x) * .7))
+    streak = .5 + .5 * np.sin(a * 23 + 3 * np.sin(a * 5)); iris = mix(np.array([.20, .30, .34]) * np.ones((len(x), 1)), np.array([.42, .55, .58]), ss(.028, .012, r) * .55 + .30 * streak * ss(.030, .020, r)); iris = mix(iris, np.array([.06, .10, .13]), ss(.0245, .0295, r)); iris = mix(iris, np.array([.02, .02, .025]), 1 - ss(.0115, .0140, r))
+    out = mix(iris, white, ss(.0285, .0315, r)); u = np.interp(x, *np.array(UPPER).T); out = out * (.48 + .52 * ss(-.002, .018, u - z))[:, None]
     return mix(out, np.array([.85, .86, .86]), 1 - ss(.0035, .0060, np.hypot(P[:, 0] - np.sign(P[:, 0]) * .148 + .009, z - 6.767)))
 
 
@@ -148,8 +148,10 @@ def turn_paint(work, views, P, N):
 
 # the skin from the neck to under the collar: five rays (0 = front, 90 = side, 180 = back), each from the neck outwards: across, forward, height
 RAYS = {0: [(0, .160, 6.09), (0, .185, 5.995), (0, .235, 5.915), (0, .27, 5.84)], 45: [(.185, .105, 6.13), (.27, .14, 6.035), (.40, .19, 5.975), (.54, .20, 5.90)],
-        90: [(.262, -.05, 6.235), (.33, -.06, 6.175), (.435, -.07, 6.11), (.58, -.08, 6.05)], 135: [(.19, -.205, 6.27), (.265, -.275, 6.19), (.385, -.355, 6.11), (.54, -.44, 6.03)], 180: [(0, -.245, 6.28), (0, -.29, 6.18), (0, -.36, 6.10), (0, -.48, 6.02)]}
+        90: [(.272, -.06, 6.250), (.345, -.075, 6.205), (.460, -.09, 6.155), (.60, -.10, 6.09)], 135: [(.212, -.225, 6.285), (.290, -.30, 6.230), (.41, -.375, 6.17), (.55, -.45, 6.07)], 180: [(0, -.245, 6.28), (0, -.29, 6.18), (0, -.36, 6.10), (0, -.48, 6.02)]}
 def seam(a): return np.interp(np.abs(a), [0, 60, 120, 180], [6.215, 6.29, 6.34, 6.38])  # the height where the head's own skin ends, by angle around the neck
+def strong_neck(P):  # the bought head's neck is a slim woman's: thicker here, the jaw stays as it is
+    k = (ss(6.52, 6.34, P[:, 2]) * (1 - ss(.02, .16, P[:, 1]) * ss(6.27, 6.33, P[:, 2])))[:, None]; mid = np.array([0, -.05, 0]); return P + (P - mid) * [.17, .10, 0] * k
 def foot(tris, chest, cols=24):
     # tris: the head's triangles where they end up. -> rows of points around the neck, the first two lying on it
     mid = np.array([0, -.05])
@@ -168,7 +170,7 @@ def foot(tris, chest, cols=24):
     for c in range(cols):
         a = c * 360 / cols; a = a - 360 if a > 180 else a; i = np.clip(np.searchsorted(A, a, 'right') - 1, 1, len(A) - 3); f = (a - A[i]) / (A[i + 1] - A[i]); g = V[i - 1:i + 3]
         ray = .5 * (2 * g[1] + (g[2] - g[0]) * f + (2 * g[0] - 5 * g[1] + 4 * g[2] - g[3]) * f ** 2 + (3 * g[1] - g[0] - 3 * g[2] + g[3]) * f ** 3); z0 = float(seam(a)); q = np.radians(a)
-        for k, (z, d) in enumerate(((z0 + .004, -.002), (z0 - .03, .002))): r = on_neck(z, q) + d; rows[k].append([r * np.sin(q), mid[1] + r * np.cos(q), z])
+        for k, (z, d) in enumerate(((z0 + .004, -.003), (z0 - .03, .006))): r = on_neck(z, q) + d; rows[k].append([r * np.sin(q), mid[1] + r * np.cos(q), z])
         for k, p in enumerate(ray):
             if p[1] > .06 and k >= 1:
                 y = chest(float(np.clip(p[0], -.58, .58)), min(p[2], 5.93))

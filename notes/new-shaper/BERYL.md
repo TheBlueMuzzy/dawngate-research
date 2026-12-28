@@ -547,3 +547,10 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - [M] on luna-fitted-2: "i prefer the previous one (last one I saw) jaw and cheek bones actually, but I like the new one's brow changes. so revert, and only make the brow changes. you'll also likely need to increase the thickness of teh neck and give her trapezius muscles to match her stron body, but we can cross that bridge after." = jaw + cheekbones of luna-fitted-1, brow bone of luna-fitted-2; neck thicker + trapezius AFTER, at the body step.
 - DONE: fit_luna.py takes parts by name (`fit_luna.py <work> brow` = default; also nose, ears, jaw, cheeks). Picture C:/Games/Beryl-Dev/art/luna-fitted-3.png: A = brow only (exactly his words, kept as 'lunafit'), B = brow + the wider nose bridge and bigger ears he had asked for. WAITING: A or B, then body join with a thicker neck and trapezius muscles, then hair.
 - [M] "B is better. good work. move forward." = HEAD LOCKED: B (brow, nose, ears), kept as C:/Games/Beryl-Dev/art/work/beryl-head.json. NOW: join to body, thicker neck, trapezius; then hair.
+
+### Head, neck and hair on the body (2026-12-28)
+- `luna_low.py`: locked head 3,954 quads -> 2,800 triangles (off the full shape by .0007 on average). Rings round neck, ears, lips, lids are kept: leaving them out gave holes.
+- `hair_low.py`: Free Hair, 37 locks of 900 points -> 38 locks, 2,696 triangles, moved from its skull onto hers. Changed from the bought shape: locks lie closer to the head; the two locks across the forehead end under the strap (his art shows her forehead); side strands down to the jaw; tail 20% smaller; his small curl added; ears free.
+- `body.py` / `head.py`: reads both (private `head_low.json`, `hair_low.json` in the work folder, NEVER in the repo). Neck 17% wider and 10% deeper below the jaw (`strong_neck`), trapezius higher and wider (`RAYS`). Goggles x1.15.
+- Paint: old plait on the coat back is no longer copied from his picture; ears shaded by my own brush; one even shadow under the jaw.
+- Look: `bust.html` (his on top, hers below), `close.html`, `locks.html` (every lock numbered); copies in C:/Games/Beryl-Dev/art/work.
