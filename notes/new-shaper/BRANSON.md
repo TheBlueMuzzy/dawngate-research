@@ -84,3 +84,6 @@ How it works, for the next Claude:
 Not seen by anyone yet: Q thrown by a real click (thrown by script it works), how it all FEELS, a full match, other players online.
 
 ASK MUZZY: 1. the feel of W tap against hold (0.2 s) · 2. are the hook and taunt too strong or too weak · 3. is charge filling too fast or too slow.
+
+- Last check 05:58, real client, 5 enemy bots put around him at level 20: taunt pulls them in and they hit him, charge 0 to 16.6 in one Bulwark, R spin + blast, no script error in the match log, live push taken ("branson live adfbf443: in"). Installed in C:/Games/Beryl-Dev/game, identical to the tested copy.
+- Restart Beryl stops when any other Start-Client is open: close Claude's test copy first (it ends by itself after its time limit).
