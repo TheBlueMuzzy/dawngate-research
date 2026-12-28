@@ -116,3 +116,14 @@ ASK MUZZY: 1. the feel of W tap against hold (0.2 s) · 2. are the hook and taun
 - Held shield 1.5 x: its lit body piece is a bigger mesh (tomod.js BIG), grown out from its back.
 - Q range 26.5 = Kahgen's; chain 36. Chain effect: `width: 3, repeat: 8` (new launcher fields for ropes): the shipped plain rope is a thin line with its picture once from end to end, which smeared his links.
 - Seen in the real client: both stances, the flip on a swap, the big shield, running, the straight chain (then still thin).
+
+## His answers (2026-12-28 ~13:20)
+- [M] Branson's art in the public repo: "1. c" = ALL of it (body, shields, chain). In git since then. Beryl's two meshes stay private (bought head and hair).
+- [M] Portrait and ability icons next: "2. a. also do this for Beryl please!" = both shapers.
+- PLAN: launcher gets `portrait` and `icons` in mod.json (PNGs of the art folder); pictures are rendered from the real models in the viewer; tools in tools/branson/art (icons), one dark copy where a script shows an unusable ability.
+
+## Portraits and icons (2026-12-28 ~13:35)
+- BUILT for Beryl and Branson: portrait 256 x 256, Collection card 64 x 128, minimap face (circle, 64 x 64), all ability icons, dark copies for E and R, status icons (Hooked, Taunted, pillars ready). Look: the game's own (one bold subject, glowing burst, light edge).
+- Made by `tools/shaper-icons` (node serve.js C:/Games/Beryl-Dev/art/work C:/Games/Branson-Art/work/art, open http://127.0.0.1:5397/, Save all): their real models, posed and lit; one entry in ICONS = one picture. Then `node tools/branson/make.js`.
+- Launcher: `icons` (name -> PNG, found at Heroes/Sculptor/<key>/icons/<name>.dds) and `faces` (portrait, card, minimap) in mod.json; setup/skins/newicons.go. The minimap icon is a real .tga.
+- His verdict on the pictures: OPEN.

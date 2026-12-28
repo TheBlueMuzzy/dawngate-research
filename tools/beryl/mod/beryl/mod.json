@@ -30,15 +30,18 @@
       "specialAbility3": "ability_Beryl_E_Explode",
       "specialAbility4": "ability_Beryl_R_Slam"
     },
-    "tintedIcons": {
-      "beryl_w_speed": { "from": "Heroes/Sculptor/shared/ui/textures/sculptor_w_active_full.dds", "hue": 212 },
-      "beryl_w_heal": { "from": "Heroes/Sculptor/shared/ui/textures/sculptor_w_active_full.dds", "hue": 125 },
-      "beryl_w_attack": { "from": "Heroes/Sculptor/shared/ui/textures/sculptor_w_active_full.dds", "hue": 280 }
+    "icons": {
+      "beryl_q": "icon_q.png",
+      "beryl_w_speed": "icon_w_speed.png",
+      "beryl_w_heal": "icon_w_heal.png",
+      "beryl_w_attack": "icon_w_attack.png",
+      "beryl_e": "icon_e.png",
+      "beryl_e_dark": "icon_e_dark.png",
+      "beryl_r": "icon_r.png",
+      "beryl_r_dark": "icon_r_dark.png",
+      "beryl_p": "icon_p.png"
     },
-    "darkIcons": {
-      "beryl_e_dark": "Heroes/Sculptor/shared/ui/textures/sculptor_e_active_full.dds",
-      "beryl_r_dark": "Heroes/Sculptor/shared/ui/textures/sculptor_r_active_full.dds"
-    },
+    "faces": { "portrait": "icon_portrait.png", "card": "icon_card.png", "minimap": "icon_minimap.png" },
     "pictures": {"flame": "flame.png", "ring_edge": "ring_edge.png", "ring_runes": "ring_runes.png", "cracks": "cracks.png", "spark": "spark.png", "smoke": "smoke.png"},
     "quietMoves": ["sculptor_q_attack"],
     "body": [

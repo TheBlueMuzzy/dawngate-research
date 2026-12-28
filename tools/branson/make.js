@@ -138,8 +138,8 @@ const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Bra
   key: 'branson', name: 'Branson', about, from: 'sculptor', white: true, ...(REAL ? { body } : {}),
   stats: { resourceChunks: 1, baseHealth: 530, healthPerLevel: 78, baseHealthRegen: 8, healthRegenPerLevel: .75, basePhysicalDamageReduction: 20, physicalDamageReductionPerLevel: 3.1, baseMagicalDamageReduction: 33, magicalDamageReductionPerLevel: 1, basicAttackDamagePerLevel: 2.85, attackSpeedPercentPerLevel: .024 },
   abilities: { passiveAbility: 'modifier_Branson_Passive', basicAbility: 'ability_Branson_Basic', specialAbility1: 'ability_Branson_Q_Slam', specialAbility2: 'ability_Branson_W_Shields', specialAbility3: 'ability_Branson_E_Pull', specialAbility4: 'ability_Branson_R_Spin', alternateAbility1: 'ability_Branson_Q_Back' },
-  tintedIcons: { branson_w_sentinel: { from: ico + 'w_active_full.dds', hue: 28 }, branson_w_sanctum: { from: ico + 'w_active_full.dds', hue: 280 }, branson_q_out: { from: ico + 'q_active_full.dds', hue: 28 }, branson_q_back: { from: ico + 'q_active_full.dds', hue: 125 } },
-  darkIcons: { branson_e_dark: ico + 'e_active_full.dds', branson_r_dark: ico + 'r_active_full.dds' },
+  icons: Object.fromEntries(['q', 'q_back', 'w_sentinel', 'w_sanctum', 'e', 'e_dark', 'r', 'r_dark', 'p', 'taunt'].map(k => ['branson_' + k, `icon_${k}.png`])),   // drawn by ../shaper-icons
+  faces: { portrait: 'icon_portrait.png', card: 'icon_card.png', minimap: 'icon_minimap.png' },
   pictures: { ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}) },
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
   // Raina's stance behind her shield, her run in it and her overhead slam [M]. As she does it = Sanctum held (left arm forward, the right one slams); mirrored = Sentinel held. pull = Kahgen's heave on the chain

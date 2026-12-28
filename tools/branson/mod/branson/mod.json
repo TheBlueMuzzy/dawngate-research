@@ -121,27 +121,22 @@
       "specialAbility4": "ability_Branson_R_Spin",
       "alternateAbility1": "ability_Branson_Q_Back"
     },
-    "tintedIcons": {
-      "branson_w_sentinel": {
-        "from": "Heroes/Sculptor/shared/ui/textures/sculptor_w_active_full.dds",
-        "hue": 28
-      },
-      "branson_w_sanctum": {
-        "from": "Heroes/Sculptor/shared/ui/textures/sculptor_w_active_full.dds",
-        "hue": 280
-      },
-      "branson_q_out": {
-        "from": "Heroes/Sculptor/shared/ui/textures/sculptor_q_active_full.dds",
-        "hue": 28
-      },
-      "branson_q_back": {
-        "from": "Heroes/Sculptor/shared/ui/textures/sculptor_q_active_full.dds",
-        "hue": 125
-      }
+    "icons": {
+      "branson_q": "icon_q.png",
+      "branson_q_back": "icon_q_back.png",
+      "branson_w_sentinel": "icon_w_sentinel.png",
+      "branson_w_sanctum": "icon_w_sanctum.png",
+      "branson_e": "icon_e.png",
+      "branson_e_dark": "icon_e_dark.png",
+      "branson_r": "icon_r.png",
+      "branson_r_dark": "icon_r_dark.png",
+      "branson_p": "icon_p.png",
+      "branson_taunt": "icon_taunt.png"
     },
-    "darkIcons": {
-      "branson_e_dark": "Heroes/Sculptor/shared/ui/textures/sculptor_e_active_full.dds",
-      "branson_r_dark": "Heroes/Sculptor/shared/ui/textures/sculptor_r_active_full.dds"
+    "faces": {
+      "portrait": "icon_portrait.png",
+      "card": "icon_card.png",
+      "minimap": "icon_minimap.png"
     },
     "pictures": {
       "ring_edge": "ring_edge.png",

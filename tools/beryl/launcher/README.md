@@ -4,7 +4,7 @@
 [OpenDawngateServer](https://github.com/Aisoga/OpenDawngateServer) and the launcher Beryl runs on.
 
 - **Made from:** commit `4b13cf31c4ab08b3f231b03d02d342050b4a9425` (main, 2026-12-23, after v1.4).
-- **Size:** 40 files, about 3,500 lines added and 6 changed. Most of it is in new files.
+- **Size:** 42 files, about 3,500 lines added and 6 changed. Most of it is in new files.
 - **Licence:** GNU AGPL v3, like OpenDawngate itself (`LICENSE` here). This folder only: the rest of this repository
   has its own licence.
 - **For OpenDawngate's authors:** take, change, rewrite or leave out any of these launcher changes as you like, with no
@@ -60,6 +60,8 @@ has to press again to let go; the word is Branson's own.
 | `effects` with `layers` | An effect drawn from scratch with those pictures: particles (flipbook sheets, rings, forces) or a picture on the ground. Fields: `EffectLayer` in `internal/content/newshaper.go` |
 | `darkIcons` | Grey, dark copies of ability icons, for a script's `GetIcon` |
 | `tintedIcons` | One-colour copies of ability icons (`from`, `hue`) |
+| `icons` | Its own icons by name: PNGs of the art folder (64 x 64, a passive 128 x 128), at the same path as the generated ones |
+| `faces` | `portrait` (256 x 256), `card` (64 x 128), `minimap` (64 x 64): PNGs of the art folder |
 | `texts` | Lines of the shaper's own string table by id (`0x4d5a0001`), named in scripts with `nUtil.ToGUID` |
 
 Scripts are Lua source files in the mod's `scripts` folder, named `ability_...` or `modifier_...`.

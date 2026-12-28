@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..c1c25c0
+index 0000000..3b12a95
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,394 @@
+@@ -0,0 +1,429 @@
 +package content
 +
 +import (
@@ -35,6 +35,11 @@ index 0000000..c1c25c0
 +	DarkIcons map[string]string `json:"darkIcons,omitempty"`
 +	// TintedIcons are the same in one colour, as bright as the shipped one: a stance's icons.
 +	TintedIcons map[string]TintedIcon `json:"tintedIcons,omitempty"`
++	// Icons are its own icons by name: a PNG of the art folder each (the game's: 64 x 64, the passive 128 x 128). The game
++	// finds one at DarkIconPath too.
++	Icons map[string]string `json:"icons,omitempty"`
++	// Faces are its own pictures in the menus and on the minimap.
++	Faces *NewFaces `json:"faces,omitempty"`
 +	// Texts are lines of its string table by id ("0x4d5a0001"), which its scripts name with nUtil.ToGUID.
 +	Texts map[string]string `json:"texts,omitempty"`
 +	// Models are new things by Noun name: a shipped one with a mesh and textures of the mod's art folder.
@@ -95,6 +100,16 @@ index 0000000..c1c25c0
 +	}
 +	return out
 +}
++
++// NewFaces are PNGs of the art folder.
++type NewFaces struct {
++	Portrait string `json:"portrait"` // 256 x 256
++	Card     string `json:"card"`     // 64 x 128, for the Collection
++	Minimap  string `json:"minimap"`  // 64 x 64, clear outside its circle
++}
++
++// list is the three files.
++func (f *NewFaces) list() []string { return []string{f.Portrait, f.Card, f.Minimap} }
 +
 +// TintedIcon is one of From's ability icons in one colour (Hue in degrees: 120 green, 210 blue, 280 purple).
 +type TintedIcon struct {
@@ -313,6 +328,20 @@ index 0000000..c1c25c0
 +			return fmt.Sprintf("tintedIcons.%s: a name of its own, the path of a .dds icon and a hue of 0 to 359", k)
 +		}
 +	}
++	for k, v := range n.Icons {
++		_, dark := n.DarkIcons[k]
++		_, tinted := n.TintedIcons[k]
++		if !newShaperEffect.MatchString(k) || !newShaperArt.MatchString(v) || !strings.HasSuffix(v, ".png") || dark || tinted {
++			return fmt.Sprintf("icons.%s: a name of its own and a .png of the art folder", k)
++		}
++	}
++	if n.Faces != nil {
++		for _, v := range n.Faces.list() {
++			if !newShaperArt.MatchString(v) || !strings.HasSuffix(v, ".png") {
++				return "faces: portrait, card and minimap: a .png of the art folder each"
++			}
++		}
++	}
 +	for k, v := range n.Texts {
 +		if !newShaperText.MatchString(k) || v == "" || strings.ContainsAny(v, "\r\n") {
 +			return fmt.Sprintf("texts.%s: an id like 0x4d5a0001 and one line of text", k)
@@ -354,6 +383,12 @@ index 0000000..c1c25c0
 +	}
 +	for _, p := range n.Pictures {
 +		add(p)
++	}
++	for _, p := range n.Icons {
++		add(p)
++	}
++	if n.Faces != nil {
++		add(n.Faces.list()...)
 +	}
 +	return out
 +}
@@ -891,6 +926,84 @@ index 0000000..b97ba28
 +		if !found {
 +			t.Fatal("no model")
 +		}
++	}
++}
+diff --git a/server/internal/setup/modc/newicons_test.go b/server/internal/setup/modc/newicons_test.go
+new file mode 100644
+index 0000000..ff9136d
+--- /dev/null
++++ b/server/internal/setup/modc/newicons_test.go
+@@ -0,0 +1,72 @@
++package modc
++
++import (
++	"os"
++	"path/filepath"
++	"regexp"
++	"strings"
++	"testing"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/dds"
++	"dawngate/server/internal/setup/skins"
++)
++
++// TestOwnIcons builds the shapers of the folder MODS from the game in BERYL_COPY: every icon a script of theirs names is
++// made or shipped, and the records name their own three faces.
++func TestOwnIcons(t *testing.T) {
++	dir, mods := os.Getenv("BERYL_COPY"), os.Getenv("MODS")
++	if dir == "" || mods == "" {
++		t.Skip("BERYL_COPY or MODS not set")
++	}
++	read := func(n string) ([]byte, error) { return os.ReadFile(filepath.Join(dir, "game", "Data", n)) }
++	ad, err := read("AssetData.snap")
++	if err != nil {
++		t.Fatal(err)
++	}
++	list := NewShapersIn(mods)
++	if len(list) == 0 {
++		t.Fatal("no shapers")
++	}
++	path := regexp.MustCompile(`"(Heroes/[^"]*\.dds)"`)
++	for _, n := range list {
++		out, err := skins.BuildNewShapers(ad, []content.NewShaper{n}, read)
++		if err != nil {
++			t.Fatal(n.Key, err)
++		}
++		files := map[string][]byte{}
++		for _, f := range out.Files {
++			files[strings.ToLower(f.Name)] = f.Data
++		}
++		seen := 0
++		for name, s := range n.Scripts {
++			for _, m := range path.FindAllSubmatch(s, -1) {
++				p := strings.ToLower(string(m[1]))
++				if !strings.Contains(p, "/"+n.Key+"/") {
++					t.Errorf("%s: %s still draws a shipped icon: %s", n.Key, name, p)
++				} else if in, err := dds.ReadInfo(files[p]); err != nil || in.Mips < 4 {
++					t.Errorf("%s: %s names %s: %v %+v", n.Key, name, p, err, in)
++				}
++				seen++
++			}
++		}
++		if n.Faces == nil {
++			t.Fatal(n.Key, "has no faces")
++		}
++		for _, f := range []string{"_portrait.dds", "_card.dds", "_minimap.tga"} {
++			p := "Heroes/Sculptor/" + n.Key + "/ui/" + n.Key + f
++			b := files[strings.ToLower(p)]
++			if strings.HasSuffix(f, ".tga") && len(b) != 18+64*64*4 || len(b) == 0 {
++				t.Errorf("%s: %d bytes", p, len(b))
++			}
++			named := false
++			for name, d := range files {
++				named = named || strings.HasSuffix(name, ".bin") && strings.Contains(string(d), p)
++			}
++			if !named {
++				t.Errorf("no record names %s", p)
++			}
++		}
++		t.Log(n.Key, seen, "icons in scripts,", len(n.Icons), "made")
 +	}
 +}
 diff --git a/server/internal/setup/modc/newmoves_test.go b/server/internal/setup/modc/newmoves_test.go
@@ -2607,6 +2720,86 @@ index 0000000..1701e68
 +		}
 +	}
 +}
+diff --git a/server/internal/setup/skins/newicons.go b/server/internal/setup/skins/newicons.go
+new file mode 100644
+index 0000000..b5720b4
+--- /dev/null
++++ b/server/internal/setup/skins/newicons.go
+@@ -0,0 +1,74 @@
++package skins
++
++import (
++	"fmt"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/assetdata"
++	"dawngate/server/internal/setup/botprofiles"
++	"dawngate/server/internal/setup/dds"
++	"dawngate/server/internal/setup/snap"
++)
++
++// newIcons adds the shaper's own icons and puts its own faces in its records: noun is its body, item its entry in the
++// Collection.
++func newIcons(n content.NewShaper, hero string, src *botprofiles.CatalogSource, noun, item *assetdata.Object) error {
++	for _, k := range sortedKeys(n.Icons) {
++		w, h, px, err := ownPixels(n.Art[n.Icons[k]])
++		if err != nil {
++			return fmt.Errorf("icons.%s: %w", k, err)
++		}
++		b, err := dds.Encode(w, h, px, "argb", 0)
++		if err != nil {
++			return fmt.Errorf("icons.%s: %w", k, err)
++		}
++		src.Files = append(src.Files, snap.File{Name: n.DarkIconPath(hero, k), Data: b})
++	}
++	if n.Faces == nil {
++		return nil
++	}
++	v, _ := noun.Get("iconData")
++	icons, _ := v.(*assetdata.Object)
++	if icons == nil {
++		return fmt.Errorf("faces: %s.Noun has no pictures", n.From)
++	}
++	dir := hero + "/" + n.Key + "/ui/"
++	for _, f := range []struct {
++		member, file, name string
++		w, h               int
++	}{
++		{"largeIcon", n.Faces.Portrait, n.Key + "_portrait.dds", 256, 256},
++		{"purchaseIcon", n.Faces.Card, n.Key + "_card.dds", 64, 128},
++		{"minimapIcon", n.Faces.Minimap, n.Key + "_minimap.tga", 64, 64},
++	} {
++		w, h, px, err := ownPixels(n.Art[f.file])
++		if err != nil {
++			return fmt.Errorf("faces: %s: %w", f.file, err)
++		}
++		if w != f.w || h != f.h {
++			return fmt.Errorf("faces: %s is %d x %d, not %d x %d", f.file, w, h, f.w, f.h)
++		}
++		b := tga(w, h, px)
++		if f.member != "minimapIcon" {
++			if b, err = dds.Encode(w, h, px, "argb", 0); err != nil {
++				return fmt.Errorf("faces: %s: %w", f.file, err)
++			}
++		}
++		src.Files = append(src.Files, snap.File{Name: dir + f.name, Data: b})
++		icons.Set(f.member, dir+f.name)
++	}
++	item.Set("thumbnailIcon", dir+n.Key+"_card.dds")
++	return nil
++}
++
++// tga is a picture as the game's minimap icons are stored: 32 bits, not packed, the lowest row first.
++func tga(w, h int, px []byte) []byte {
++	b := []byte{0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, byte(w), byte(w >> 8), byte(h), byte(h >> 8), 32, 8}
++	for y := h - 1; y >= 0; y-- {
++		for x := 0; x < w; x++ {
++			p := px[4*(y*w+x):]
++			b = append(b, p[2], p[1], p[0], p[3])
++		}
++	}
++	return b
++}
 diff --git a/server/internal/setup/skins/newlayers.go b/server/internal/setup/skins/newlayers.go
 new file mode 100644
 index 0000000..f65e240
@@ -2892,10 +3085,10 @@ index 0000000..4294f10
 +}
 diff --git a/server/internal/setup/skins/newmodels.go b/server/internal/setup/skins/newmodels.go
 new file mode 100644
-index 0000000..20d154a
+index 0000000..1cc8b11
 --- /dev/null
 +++ b/server/internal/setup/skins/newmodels.go
-@@ -0,0 +1,274 @@
+@@ -0,0 +1,283 @@
 +package skins
 +
 +// The new shapers' own models and pictures (content.NewModel; Beryl-Dev, not in OpenDawngate). A model is a copy of a
@@ -3000,23 +3193,32 @@ index 0000000..20d154a
 +
 +// ownPicture is a mod's PNG as a DXT5 texture.
 +func ownPicture(b []byte) ([]byte, error) {
-+	cfg, err := png.DecodeConfig(bytes.NewReader(b))
++	w, h, px, err := ownPixels(b)
 +	if err != nil {
 +		return nil, err
 +	}
++	return dds.Encode(w, h, px, "dxt5", 0)
++}
++
++// ownPixels reads a PNG of the art folder: its size and its pixels as RGBA.
++func ownPixels(b []byte) (int, int, []byte, error) {
++	cfg, err := png.DecodeConfig(bytes.NewReader(b))
++	if err != nil {
++		return 0, 0, nil, err
++	}
 +	if w, h := cfg.Width, cfg.Height; w < 4 || h < 4 || w > ownTexMax || h > ownTexMax || w&(w-1) != 0 || h&(h-1) != 0 {
-+		return nil, fmt.Errorf("%d x %d: a side is 4, 8, 16 ... %d", w, h, ownTexMax)
++		return 0, 0, nil, fmt.Errorf("%d x %d: a side is 4, 8, 16 ... %d", w, h, ownTexMax)
 +	}
 +	img, err := png.Decode(bytes.NewReader(b))
 +	if err != nil {
-+		return nil, err
++		return 0, 0, nil, err
 +	}
 +	px, ok := img.(*image.NRGBA)
 +	if !ok {
 +		px = image.NewNRGBA(image.Rect(0, 0, cfg.Width, cfg.Height))
 +		draw.Draw(px, px.Rect, img, img.Bounds().Min, draw.Src)
 +	}
-+	return dds.Encode(cfg.Width, cfg.Height, px.Pix, "dxt5", 0)
++	return cfg.Width, cfg.Height, px.Pix, nil
 +}
 +
 +func sortedKeys[V any](m map[string]V) []string {
@@ -3901,10 +4103,10 @@ index 0000000..52e79c8
 +}
 diff --git a/server/internal/setup/skins/newshaper.go b/server/internal/setup/skins/newshaper.go
 new file mode 100644
-index 0000000..11a7078
+index 0000000..93f249c
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper.go
-@@ -0,0 +1,469 @@
+@@ -0,0 +1,473 @@
 +package skins
 +
 +// The new shapers (content.NewShaper, a mod's newShaper block; Beryl-Dev, not in OpenDawngate): new records beside
@@ -4062,6 +4264,10 @@ index 0000000..11a7078
 +		if v, _ := icons.Get("purchaseIcon"); v != nil {
 +			item.Set("thumbnailIcon", v)
 +		}
++	}
++
++	if err := newIcons(n, hero, src, noun, item); err != nil {
++		return err
 +	}
 +
 +	// the parent is needed here already: both name the moves

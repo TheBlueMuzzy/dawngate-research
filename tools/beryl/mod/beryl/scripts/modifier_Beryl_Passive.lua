@@ -11,7 +11,7 @@ M.resistLast = 6      -- and at level 20, in even steps
 M.resistStays = 2     -- seconds each of them still counts after the shaper left that ring, or the pillar is gone (DECIDED)
 -- ===============================
 M.duration = { 0 }
-M.icon = "Heroes/Sculptor/shared/ui/textures/sculptor_p_active_full.dds"
+M.icon = "Heroes/Sculptor/beryl/icons/beryl_p.dds"
 M.localizedGroup = nUtil.SPID( "beryl" )
 M.localizedName = nUtil.ToGUID( "0x4d5a0008" )
 M.localizedDescription = nUtil.ToGUID( "0x4d5a0009" )

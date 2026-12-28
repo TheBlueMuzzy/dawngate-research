@@ -21,7 +21,7 @@ M.haste = 0.3                -- Haste per charge
 M.deathKeeps = 0.5
 -- ===============================
 M.duration = { 0 }
-M.icon = "Heroes/Sculptor/shared/ui/textures/sculptor_p_active_full.dds"
+M.icon = "Heroes/Sculptor/branson/icons/branson_p.dds"
 M.localizedGroup = nUtil.SPID( "branson" )
 M.localizedName = nUtil.ToGUID( "0x4d5b000d" )
 M.localizedDescription = nUtil.ToGUID( "0x4d5b000e" )
