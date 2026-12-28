@@ -43,6 +43,9 @@ The files are built into the game copy whether or not a game picks the mod: the 
 | `abilities` | PlayerClass members (`specialAbility1` = Q, `basicAbility`, `passiveAbility`) to script names |
 | `effects` | New effects by name: silent copies of a shipped one with `hue`, `alpha`, `scale`, `ring` (keep only the ground ring) and `sound` (one sound to keep) |
 | `silentEffects` | Copies without their sounds, nothing else changed |
+| `models` | New things by Noun name: a copy of a shipped one (`from`, one mesh) with a mesh (.json) and three textures (.png) from the mod's `art` folder |
+| `pictures` | New effect pictures by name: a .png of the `art` folder |
+| `effects` with `layers` | An effect drawn from scratch with those pictures: particles (flipbook sheets, rings, forces) or a picture on the ground. Fields: `EffectLayer` in `internal/content/newshaper.go` |
 | `darkIcons` | Grey, dark copies of ability icons, for a script's `GetIcon` |
 | `tintedIcons` | One-colour copies of ability icons (`from`, `hue`) |
 | `texts` | Lines of the shaper's own string table by id (`0x4d5a0001`), named in scripts with `nUtil.ToGUID` |
@@ -61,6 +64,8 @@ The generated icons are found at `Heroes/<Hero>/<key>/icons/<name>.dds`.
 | `setup/newshapers.go` | The setup steps: string table, script package, effects |
 | `setup/skins/newshaper.go` | The records, the white model, the icons, the string table and the script package |
 | `setup/skins/neweffects.go` | The coloured, resized and ring-only effect copies |
+| `setup/skins/newlayers.go` | The effects drawn from scratch: the particle, ground picture and material records |
+| `setup/skins/newmodels.go` | The new models and pictures |
 
 **Small changes in existing files**
 

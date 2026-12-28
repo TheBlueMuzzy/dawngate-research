@@ -17,6 +17,8 @@ Write-Host 'Putting in the newest version...'
 Copy-Item "$dev\build\start-client.exe" "$game\Start-Client.exe" -Force
 Copy-Item "$PSScriptRoot\mod\beryl\mod.json" "$game\mods\beryl\mod.json" -Force
 Copy-Item "$PSScriptRoot\mod\beryl\scripts\*.lua" "$game\mods\beryl\scripts\" -Force
+New-Item -ItemType Directory -Force "$game\mods\beryl\art" | Out-Null
+Copy-Item "$PSScriptRoot\mod\beryl\art\*.json", "$PSScriptRoot\mod\beryl\art\*.png" "$game\mods\beryl\art\" -Force
 # the live file must be this same version, or it would put older numbers into the new match
 & node "$PSScriptRoot\live.js" "$PSScriptRoot\mod\beryl\scripts" "$PSScriptRoot\live.lua"
 if ($LASTEXITCODE -ne 0) { throw 'The live file was not made.' }

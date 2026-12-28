@@ -34,6 +34,8 @@ Q.auraRadius = 10             -- the aura, the big ring (DECIDED, was 7): 5 to 1
 Q.blastRadius = 7             -- the small blue ring: where the landing and Shatter hurt and stun (DECIDED). 5 to 14, whole metres
 Q.blastStrength = 75          -- how strong the small ring draws, in %: 50, 75 or 100
 Q.ringStrength = 100          -- how strong the ring draws, in %: 50, 75 or 100 (mod.json effects)
+Q.flames = true               -- the aether flames around the ring
+Q.face = 0                    -- degrees: which side of the pillar the camera sees
 Q.glow = true                 -- the healing effect on the crystal, in the aura's colour (DECIDED: on, blue = speed)
 -- the auras and their numbers: ability_Beryl_W_Aura
 Q.apart = 7.4                 -- never closer to her other pillars, middle to middle (the aiming: modifier_Beryl_Q_Aim)

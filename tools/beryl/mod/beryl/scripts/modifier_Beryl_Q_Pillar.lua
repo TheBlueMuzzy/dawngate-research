@@ -6,8 +6,8 @@ local P = modifier_Beryl_Q_Pillar
 P.deactivationType = nDeactivationType.OnAgentDestroyed
 P.wall = nUtil.GetAsset( "Ability_SnowQueen_Forcefield.Noun" )
 P.wallOwnRadius = 3.8      -- Sakari's wall at size 1
-P.crystal = nUtil.GetAsset( "snowQueen_crystala.Noun" )
-P.crystalOwnRadius = 0.85  -- the crystal model at size 1
+P.crystal = nUtil.GetAsset( "beryl_pillar.Noun" )  -- our own model (mod.json, models)
+P.crystalOwnRadius = 2.37  -- so that its boosters reach the wall's edge
 P.aimMod = nUtil.SPID( "modifier_Beryl_Q_Aim" )
 P.landEffect = nUtil.GetAsset( "SnowQueen_passive_crystal_respawn_effect.ServerEventDef" )
 P.hitEffect = nUtil.GetAsset( "sculptor_earthShock_impact_effect.ServerEventDef" )  -- the stone of Renzo's E
@@ -26,19 +26,21 @@ P.Circle = function( caster )
   if big ~= nil and nGameSimulator.GetGameTime() < big.till then return big.circle, big.stronger, big.blast or ability_Beryl_R_Slam.blast end
   return ability_Beryl_Q_Pillar.auraRadius, 1, ability_Beryl_Q_Pillar.blastRadius
 end
--- what a standing pillar shows, by its aura: the ring of Desecrator's ultimate, a small blue one for the blast and,
+-- what a standing pillar shows, by its aura: our own ring and the flames around it (mod.json, art/effects.js), a small blue ring for the blast and,
 -- if Q.glow, the healing glow on the crystal. ring = it blinks at the end; the glow shrinks instead.
 -- every = seconds between replays (they are short); under = seconds the last one stays below the new one
 P.glows = { speed = "beryl_glow_speed", heal = "heal_sustained_status_effect", attack = "beryl_glow_attack" }
 P.Looks = function( aura, circle, blast )
   local looks = {
-    { ring = true, effect = own( "beryl_ring_" .. aura .. "_" .. circle .. "m_" .. ability_Beryl_Q_Pillar.ringStrength ),
-      every = 7.5, under = 0.5 },
+    { ring = true, effect = own( "beryl_rune_" .. aura .. "_" .. circle .. "m" ), every = 99, under = 0.5 },
     { ring = true, effect = own( "beryl_ring_speed_" .. blast .. "m_" .. ability_Beryl_Q_Pillar.blastStrength ),
       every = 7.5, under = 0.5 },
   }
+  if ability_Beryl_Q_Pillar.flames then
+    looks[ #looks + 1 ] = { ring = true, effect = own( "beryl_flames_" .. aura ), every = 99, under = 1, scale = circle / 10 }
+  end
   if ability_Beryl_Q_Pillar.glow then
-    looks[ 3 ] = { effect = own( modifier_Beryl_Q_Pillar.glows[ aura ] ), every = 2, under = 2, scale = 4.67 }
+    looks[ #looks + 1 ] = { effect = own( modifier_Beryl_Q_Pillar.glows[ aura ] ), every = 2, under = 2, scale = 4.67 }
   end
   return looks
 end
@@ -131,7 +133,8 @@ end
 
 P[ nAbilityFns.Tick ] = function( p )
   local q, m = ability_Beryl_Q_Pillar, modifier_Beryl_Q_Pillar
-  p.turn = nMathUtil.GetQuaternionFromFacingAndPosition( nGameObject.GetFacing( p.myObjectID ), nGameObject.GetPosition( p.myObjectID ) )
+  local face = math.rad( q.face )  -- always the same side to the camera: the gear, the tube and the fork, and the jets fit the boosters
+  p.turn = nMathUtil.GetQuaternionFromFacingAndPosition( nVector.create( -math.sin( face ), math.cos( face ), 0 ), nGameObject.GetPosition( p.myObjectID ) )
   fall( p )
   p.wallID = nObjectManager.CreateObject( m.wall, p.myTeam, p.pillarPosition, p.turn, q.wallRadius / m.wallOwnRadius )
   p.crystalID = nObjectManager.CreateObject( m.crystal, p.myTeam, p.pillarPosition, p.turn, q.crystalRadius / m.crystalOwnRadius )
@@ -143,6 +146,9 @@ P[ nAbilityFns.Tick ] = function( p )
     nEffect.CreateEffect( false, percent( "beryl_rocks", q.rockSize ), kObjIDNone, nVector.create( at.x + q.rockBurstRadius * math.cos( turn ), at.y + q.rockBurstRadius * math.sin( turn ), at.z ),
       kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   end
+  p.cracks = ground( own( "beryl_cracks" ), p )
+  p.jets = ground( own( "beryl_jets" ), p )
+  nEffect.CreateEffect( false, own( "beryl_landing" ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   local circle, stronger, blast = m.Circle( p.myObjectID )
   p.stance = p.stance or 1
   local aura = ability_Beryl_W_Aura.order[ p.stance ]
@@ -188,7 +194,7 @@ P[ nAbilityFns.Tick ] = function( p )
           wipe( s.now ) wipe( s.old )
           s.now, s.old = nil, nil
         elseif s ~= nil and on and s.now == nil then
-          s.now = ground( look.effect, p )
+          s.now = ground( look.effect, p, look.scale )
         end
       end
     else for i, look in ipairs( p.looks ) do
@@ -229,6 +235,8 @@ P.Clear = function( p )
   end
   for _, s in pairs( p.shown or {} ) do wipe( s.now ) wipe( s.old ) end
   p.shown = {}
+  wipe( p.cracks ) wipe( p.jets )
+  p.cracks, p.jets = nil, nil
   if p.aimKey ~= nil then tellAim( p, "forcefield_remove" ) p.aimKey = nil end
   if p.wallID ~= nil then
     nObjectManager.RemoveObjectById( p.wallID )

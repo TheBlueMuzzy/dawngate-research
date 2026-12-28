@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..7ac4feb811543462406eb09b501efefb95c2d76f
+index 0000000000000000000000000000000000000000..f3add689e6f6f588c547f6df60a47cd920ee2679
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,169 @@
+@@ -0,0 +1,316 @@
 +package content
 +
 +import (
@@ -37,8 +37,25 @@ index 0000000000000000000000000000000000000000..7ac4feb811543462406eb09b501efefb
 +	TintedIcons map[string]TintedIcon `json:"tintedIcons,omitempty"`
 +	// Texts are lines of its string table by id ("0x4d5a0001"), which its scripts name with nUtil.ToGUID.
 +	Texts map[string]string `json:"texts,omitempty"`
++	// Models are new things by Noun name: a shipped one with a mesh and textures of the mod's art folder.
++	Models map[string]NewModel `json:"models,omitempty"`
++	// Pictures are new effect textures by name: a PNG of the mod's art folder, for NewEffect.Textures.
++	Pictures map[string]string `json:"pictures,omitempty"`
++	// Art is the mod's art/<file> by file name (modc.NewShapersIn reads them).
++	Art map[string][]byte `json:"-"`
 +	// Scripts are the mod's scripts/<name>.lua by name (modc.NewShapersIn reads them).
 +	Scripts map[string][]byte `json:"-"`
++}
++
++// NewModel is a copy of a shipped Noun (From) that shows a mesh of our own. From's model has one mesh.
++type NewModel struct {
++	From     string `json:"from"`
++	Mesh     string `json:"mesh"`     // vertices and triangles, a .json
++	Diffuse  string `json:"diffuse"`  // PNGs: the colours (alpha: how much a place glows)
++	Normal   string `json:"normal"`   // the bumps
++	Specular string `json:"specular"` // the shine
++	// Material are values of the shader by name that differ from From's (GlowLevel, ReflectTint ...).
++	Material map[string][]float32 `json:"material,omitempty"`
 +}
 +
 +// TintedIcon is one of From's ability icons in one colour (Hue in degrees: 120 green, 210 blue, 280 purple).
@@ -60,6 +77,78 @@ index 0000000000000000000000000000000000000000..7ac4feb811543462406eb09b501efefb
 +	Ring bool `json:"ring,omitempty"`
 +	// Sound is the one sound it plays, by its name in the shipped events (Play_...); without it the copy is silent.
 +	Sound string `json:"sound,omitempty"`
++	// Textures are shipped textures it draws, by path, and the name in Pictures it draws instead.
++	Textures map[string]string `json:"textures,omitempty"`
++	// Layers draw it from scratch: From gives only the event's form then, and Hue, Alpha, Ring and Textures don't count.
++	Layers []EffectLayer `json:"layers,omitempty"`
++}
++
++// EffectLayer is one part of an effect of our own: particles, or with Ground a picture lying on the ground. A curve
++// runs over the life of a particle (or the picture), a rate over a second. Metres and seconds; colours 0 to 1.
++type EffectLayer struct {
++	Picture string       `json:"picture"`          // a name in Pictures
++	Ground  bool         `json:"ground,omitempty"` // lies on the ground; Life[0] is one round of its curves, Size its width
++	Light   bool         `json:"light,omitempty"`  // particles: adds light, instead of covering what is behind
++	Flat    bool         `json:"flat,omitempty"`   // particles: lying flat, instead of facing the camera
++	Burst   bool         `json:"burst,omitempty"`  // once: Rate[0] particles at a stroke; a ground picture plays one round
++	For     float64      `json:"for,omitempty"`    // particles: only for these seconds
++	Life    [2]float64   `json:"life"`             // shortest and longest
++	Rate    []float64    `json:"rate,omitempty"`   // particles a second
++	Size    []float64    `json:"size"`
++	Aspect  []float64    `json:"aspect,omitempty"`
++	Alpha   []float64    `json:"alpha,omitempty"`
++	Color   [][3]float64 `json:"color,omitempty"`
++	Turn    []float64    `json:"turn,omitempty"` // whole turns
++
++	SizeVary  float64 `json:"sizeVary,omitempty"`
++	AlphaVary float64 `json:"alphaVary,omitempty"`
++	TurnVary  float64 `json:"turnVary,omitempty"`
++
++	Tiles    [2]int  `json:"tiles,omitempty"`    // the picture is a sheet of so many frames across and down
++	FPS      float64 `json:"fps,omitempty"`      // frames a second
++	AnyFrame bool    `json:"anyFrame,omitempty"` // each starts at a frame of its own
++
++	Ring      float64    `json:"ring,omitempty"`      // particles start on a circle of this radius ...
++	RingWidth float64    `json:"ringWidth,omitempty"` // ... this wide, 0 to 1 of it
++	BoxMin    [3]float64 `json:"boxMin,omitempty"`    // or in a box
++	BoxMax    [3]float64 `json:"boxMax,omitempty"`
++	DirMin    [3]float64 `json:"dirMin,omitempty"` // where they fly; up if left out
++	DirMax    [3]float64 `json:"dirMax,omitempty"`
++	Speed     [2]float64 `json:"speed,omitempty"`
++	Force     [3]float64 `json:"force,omitempty"`
++	Drag      float64    `json:"drag,omitempty"`
++	Stretch   float64    `json:"stretch,omitempty"`
++	At        [3]float64 `json:"at,omitempty"`
++	Sort      float64    `json:"sort,omitempty"` // lower is drawn in front
++}
++
++// check says what is wrong with a layer ("" = nothing). The rates are held low: many can stand at once.
++func (y EffectLayer) check(pics map[string]string) string {
++	if _, ok := pics[y.Picture]; !ok {
++		return "picture: a name in pictures"
++	}
++	if y.Life[0] <= 0 || y.Life[1] < y.Life[0] || y.Life[1] > 60 || len(y.Size) == 0 {
++		return "life: two rising numbers, 60 at most, and a size"
++	}
++	if y.Tiles[0] < 0 || y.Tiles[1] < 0 || y.Tiles[0] > 16 || y.Tiles[1] > 16 || (y.Tiles[0] == 0) != (y.Tiles[1] == 0) {
++		return "tiles: 1 to 16 each"
++	}
++	for _, r := range y.Rate {
++		if r < 0 || r > 300 {
++			return "rate: 0 to 300"
++		}
++	}
++	for _, c := range [][]float64{y.Rate, y.Size, y.Aspect, y.Alpha, y.Turn} {
++		if len(c) > 32 {
++			return "a curve has 32 numbers at most"
++		}
++	}
++	for _, s := range y.Size {
++		if s < 0 || s > 60 {
++			return "size: 0 to 60"
++		}
++	}
++	return ""
 +}
 +
 +var newShaperKey = regexp.MustCompile(`^[a-z][a-z0-9]{1,23}$`)
@@ -70,6 +159,8 @@ index 0000000000000000000000000000000000000000..7ac4feb811543462406eb09b501efefb
 +var (
 +	newShaperText   = regexp.MustCompile(`^0x[0-9a-f]{8}$`)
 +	newShaperIcon   = regexp.MustCompile(`^Heroes/[A-Za-z0-9_/]{1,160}\.dds$`)
++	newShaperArt    = regexp.MustCompile(`^[a-z][a-z0-9_]{0,60}\.(json|png)$`)
++	newShaperTex    = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_/]{1,160}\.dds$`)
 +	newShaperEffect = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_]{1,80}$`)
 +)
 +
@@ -106,6 +197,36 @@ index 0000000000000000000000000000000000000000..7ac4feb811543462406eb09b501efefb
 +			return fmt.Sprintf("effects.%s: sound: a name of letters, digits and _", k)
 +		}
 +	}
++	for k, v := range n.Effects {
++		if len(v.Layers) > 16 {
++			return fmt.Sprintf("effects.%s: 16 layers at most", k)
++		}
++		for i, y := range v.Layers {
++			if why := y.check(n.Pictures); why != "" {
++				return fmt.Sprintf("effects.%s: layer %d: %s", k, i+1, why)
++			}
++		}
++		for from, to := range v.Textures {
++			if _, ok := n.Pictures[to]; !ok || !newShaperTex.MatchString(from) {
++				return fmt.Sprintf("effects.%s: textures: a shipped .dds path and a name in pictures", k)
++			}
++		}
++	}
++	for k, v := range n.Pictures {
++		if !newShaperEffect.MatchString(k) || !newShaperArt.MatchString(v) || !strings.HasSuffix(v, ".png") {
++			return fmt.Sprintf("pictures.%s: a name of letters, digits and _, and a .png of the art folder", k)
++		}
++	}
++	for k, v := range n.Models {
++		if !newShaperEffect.MatchString(k) || !newShaperEffect.MatchString(v.From) || !newShaperArt.MatchString(v.Mesh) || !strings.HasSuffix(v.Mesh, ".json") {
++			return fmt.Sprintf("models.%s: names of letters, digits and _, and a mesh .json of the art folder", k)
++		}
++		for _, p := range []string{v.Diffuse, v.Normal, v.Specular} {
++			if !newShaperArt.MatchString(p) || !strings.HasSuffix(p, ".png") {
++				return fmt.Sprintf("models.%s: diffuse, normal and specular: a .png of the art folder each", k)
++			}
++		}
++	}
 +	for k, v := range n.DarkIcons {
 +		if !newShaperEffect.MatchString(k) || !newShaperIcon.MatchString(v) {
 +			return fmt.Sprintf("darkIcons.%s: a name of letters, digits and _, and the path of a .dds icon", k)
@@ -131,6 +252,32 @@ index 0000000000000000000000000000000000000000..7ac4feb811543462406eb09b501efefb
 +// DarkIconPath is where the game finds the dark icon name; hero is From's folder ("Heroes/Sculptor").
 +func (n NewShaper) DarkIconPath(hero, name string) string {
 +	return hero + "/" + n.Key + "/icons/" + name + ".dds"
++}
++
++// PicturePath is where the game finds the picture name.
++func (n NewShaper) PicturePath(hero, name string) string {
++	return hero + "/" + n.Key + "/textures/fx_" + name + ".dds"
++}
++
++// ArtFiles are the art folder's files the block names, each once.
++func (n NewShaper) ArtFiles() []string {
++	var out []string
++	seen := map[string]bool{}
++	add := func(list ...string) {
++		for _, f := range list {
++			if !seen[f] {
++				seen[f] = true
++				out = append(out, f)
++			}
++		}
++	}
++	for _, m := range n.Models {
++		add(m.Mesh, m.Diffuse, m.Normal, m.Specular)
++	}
++	for _, p := range n.Pictures {
++		add(p)
++	}
++	return out
 +}
 +
 +func (n NewShaper) Noun() string      { return n.Key + ".Noun" }
@@ -289,7 +436,7 @@ index 496d2f41ebc8cca96801f415de3b45532e457aeb..01c516395f9e64e4b4620e68d6c55588
  	line := fmt.Sprintf("%s: %d custom skin effect(s) (%s)", s.show(added), n, hex.EncodeToString(h[:])[:16])
  	return s.addedFile(step, added, want, line, "no custom skin effects")
 diff --git a/server/internal/setup/modc/check.go b/server/internal/setup/modc/check.go
-index ab4a621bb62a23d22d787840388049a97ee716c0..0410d8fdb9106f112540dd6cbe734d99af3320e2 100644
+index ab4a621bb62a23d22d787840388049a97ee716c0..a57b068b4630d509f06d985659bfda6719eac80b 100644
 --- a/server/internal/setup/modc/check.go
 +++ b/server/internal/setup/modc/check.go
 @@ -108,6 +108,7 @@ var Rules = []Rule{
@@ -312,7 +459,7 @@ index ab4a621bb62a23d22d787840388049a97ee716c0..0410d8fdb9106f112540dd6cbe734d99
  		case n == FileName && e.Type().IsRegular():
  		case n == CardName && e.Type().IsRegular():
  			c.card(filepath.Join(c.dir, n))
-+		case n == ScriptsDir && e.IsDir(): // Beryl-Dev: a new shaper's own scripts (newShaper checks them)
++		case (n == ScriptsDir || n == ArtDir) && e.IsDir(): // Beryl-Dev: a new shaper's own scripts and art (newShaper checks them)
  		case (n == MapsDir || n == SkinsDir) && e.IsDir():
  			subs, err := os.ReadDir(filepath.Join(c.dir, n))
  			if err != nil {
@@ -339,10 +486,10 @@ index a08f000fb8e68f528cf15e452c665e3dbdfd7c52..fab3e7f86ca63885f61bcd509d3638c8
  	Bundled Bundled `json:"-"`
 diff --git a/server/internal/setup/modc/newshaper.go b/server/internal/setup/modc/newshaper.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..b33564d19d7b05a659a73b87ddbcc635d0216285
+index 0000000000000000000000000000000000000000..7b07cedf4d17ad5158f83d495c55e69c4a61b4d9
 --- /dev/null
 +++ b/server/internal/setup/modc/newshaper.go
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,119 @@
 +package modc
 +
 +import (
@@ -376,6 +523,9 @@ index 0000000000000000000000000000000000000000..b33564d19d7b05a659a73b87ddbcc635
 +		c.errorf(RuleNewShaper, ScriptsDir, "%v", err)
 +		return
 +	}
++	if _, err := newShaperArt(c.dir, *c.m.NewShaper); err != nil {
++		c.errorf(RuleNewShaper, ArtDir, "%v", err)
++	}
 +	for slot, name := range c.m.NewShaper.Abilities {
 +		if _, ok := scripts[name]; !ok {
 +			c.errorf(RuleNewShaper, "newShaper.abilities."+slot, "no %s/%s.lua", ScriptsDir, name)
@@ -388,6 +538,27 @@ index 0000000000000000000000000000000000000000..b33564d19d7b05a659a73b87ddbcc635
 +			c.errorf(RuleNewShaper, "newShaper.abilities."+slot, "not a PlayerClass ability member")
 +		}
 +	}
++}
++
++// ArtDir holds a new shaper's own meshes and pictures.
++const ArtDir = "art"
++
++const artFileMax = 16 << 20
++
++// newShaperArt reads the art files the block names.
++func newShaperArt(dir string, n content.NewShaper) (map[string][]byte, error) {
++	out := map[string][]byte{}
++	for _, f := range n.ArtFiles() {
++		p := filepath.Join(dir, ArtDir, f)
++		st, err := os.Lstat(p)
++		if err != nil || !st.Mode().IsRegular() || st.Size() > artFileMax {
++			return nil, fmt.Errorf("%s: no such file, or over %d MB", f, artFileMax>>20)
++		}
++		if out[f], err = os.ReadFile(p); err != nil {
++			return nil, err
++		}
++	}
++	return out, nil
 +}
 +
 +// newShaperScripts reads a mod folder's scripts (none: an empty map). Printable ASCII only, as the game's own reader
@@ -432,6 +603,7 @@ index 0000000000000000000000000000000000000000..b33564d19d7b05a659a73b87ddbcc635
 +		if p.Mod.NewShaper != nil {
 +			n := *p.Mod.NewShaper
 +			n.Scripts, _ = newShaperScripts(p.Dir) // read well by the check just now
++			n.Art, _ = newShaperArt(p.Dir, n)
 +			out = append(out, n)
 +		}
 +	}
@@ -742,10 +914,10 @@ index 57aafe3e85acbcb491670c6137b58cb8dad50c47..e68cd24ea949db139819ff66202eb36e
  	r.skip(12)                // +0xE8
 diff --git a/server/internal/setup/skins/neweffects.go b/server/internal/setup/skins/neweffects.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..af2876a0a2fbe8794daaab0343c9aa02f8ffa1c5
+index 0000000000000000000000000000000000000000..01901e2343ac16077afff3ba7bf4f2f27413bc68
 --- /dev/null
 +++ b/server/internal/setup/skins/neweffects.go
-@@ -0,0 +1,262 @@
+@@ -0,0 +1,297 @@
 +package skins
 +
 +// The new shapers' own effects (content.NewEffect; Beryl-Dev, not in OpenDawngate): a silent copy of a shipped
@@ -921,10 +1093,14 @@ index 0000000000000000000000000000000000000000..af2876a0a2fbe8794daaab0343c9aa02
 +			return nil, err
 +		}
 +		for _, n := range list {
++			pics, err := g.picturePaths(n)
++			if err != nil {
++				return nil, err
++			}
 +			for _, k := range newEffectNames(n) {
 +				_, _, _, _, from, err := g.shippedPicture(n.Effects[k].From)
 +				if err == nil {
-+					d, err = newEffect(d, k, from, n.Effects[k])
++					d, err = newEffect(d, k, from, n.Effects[k], pics)
 +				}
 +				if err != nil {
 +					return nil, fmt.Errorf("effects.%s: %w", k, err)
@@ -965,8 +1141,8 @@ index 0000000000000000000000000000000000000000..af2876a0a2fbe8794daaab0343c9aa02
 +	return nil
 +}
 +
-+// newEffect is the directory d with the copy name of the effect from.
-+func newEffect(d []byte, name, from string, look content.NewEffect) ([]byte, error) {
++// newEffect is the directory d with the copy name of the effect from; pics are the paths of the shaper's own pictures.
++func newEffect(d []byte, name, from string, look content.NewEffect, pics map[string]string) ([]byte, error) {
 +	l, err := readFull(d)
 +	if err != nil {
 +		return nil, err
@@ -983,10 +1159,19 @@ index 0000000000000000000000000000000000000000..af2876a0a2fbe8794daaab0343c9aa02
 +	if src < 0 {
 +		return nil, fmt.Errorf("the game has no effect %s", strings.TrimSpace(from))
 +	}
++	if len(look.Layers) > 0 {
++		return drawnEffect(d, l, name, src, look, pics)
++	}
 +	own := &newLook{look}
 +	c := &fireCopier{d: d, l: l, memo: map[[3]int]int{}, recs: map[int][][]byte{}, matNew: map[[2]uint64]uint64{},
 +		used: map[uint64]bool{}, key: own.key, own: own, tex: make([]map[uint64]uint64, nStyles),
 +		models: make([]map[string]string, nStyles)}
++	if len(look.Textures) > 0 {
++		c.tex[styleCharcoal] = map[uint64]uint64{}
++		for p, to := range look.Textures {
++			c.tex[styleCharcoal][uint64(bmdl.FNV1(p))] = uint64(bmdl.FNV1(pics[to]))
++		}
++	}
 +	i, err := c.effect(styleCharcoal, src)
 +	if err != nil {
 +		return nil, err
@@ -1007,6 +1192,28 @@ index 0000000000000000000000000000000000000000..af2876a0a2fbe8794daaab0343c9aa02
 +	}
 +	exp := be.AppendUint64(be.AppendUint32(nil, uint32(i)), uint64(bmdl.FNV1(name)))
 +	return c.write(append([]byte(nil), d...), exp, 1)
++}
++
++// picturePaths are the shaper's own pictures' paths in the game, by name.
++func (g *game) picturePaths(n content.NewShaper) (map[string]string, error) {
++	if len(n.Pictures) == 0 {
++		return nil, nil
++	}
++	_, noun, _, err := g.parse("Noun", n.From+".Noun")
++	if err != nil {
++		return nil, err
++	}
++	v, _ := noun.Get("modelPath")
++	body, _ := v.(string)
++	hero, err := heroDir(body)
++	if err != nil {
++		return nil, err
++	}
++	out := map[string]string{}
++	for k := range n.Pictures {
++		out[k] = n.PicturePath(hero, k)
++	}
++	return out, nil
 +}
 diff --git a/server/internal/setup/skins/neweffects_test.go b/server/internal/setup/skins/neweffects_test.go
 new file mode 100644
@@ -1148,6 +1355,564 @@ index 0000000000000000000000000000000000000000..1701e68dbc6bcb843e7488a271ed2ff3
 +		}
 +	}
 +}
+diff --git a/server/internal/setup/skins/newlayers.go b/server/internal/setup/skins/newlayers.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..f65e2402b6f39ffa372a4fb60ab22ded7ec527c9
+--- /dev/null
++++ b/server/internal/setup/skins/newlayers.go
+@@ -0,0 +1,225 @@
++package skins
++
++// The new shapers' effects drawn from scratch (content.EffectLayer; Beryl-Dev, not in OpenDawngate): instead of a
++// shipped effect's parts, records of our own with our own pictures. The records are Spore's (the open SporeModder FX
++// names every field: ParticleEffect, DecalEffect); this build's particle has one curve and one float more, before the
++// size. The effect's head and its blocks' unused fields are those of the shipped effect the event comes from.
++
++import (
++	"encoding/binary"
++	"encoding/hex"
++	"fmt"
++	"math"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/bmdl"
++)
++
++const (
++	decalShader  = 0x9e2758a2 // draws one picture on the ground, mixed in by its alpha (every shipped textured decal's)
++	drawBlend    = 0          // the texture slot's modes
++	drawAdditive = 4
++	drawMaterial = 0xF
++	partRound    = 1 << 4 // particle flags: the box is an ellipse
++	partBurst    = 1 << 0 // the rate is a number, all at once
++	lifeLoop     = 0
++	lifeSingle   = 1
++)
++
++// particleTail is what follows the screw rate in a shipped particle without wiggles, collisions or paths.
++var particleTail, _ = hex.DecodeString("0000000000ff00ff0000000000000000000000003f80000000000000000000000000000000000000ce6e6b28" +
++	"0000000000401cc600401c46ffffffffffffffffffffffffffffffffffffffffffffffff0000a0400000a04000000000000000003e800000000000000000000000" +
++	"00000002000000000000000000000000000000003f8000000000000000000000")
++
++// rec writes a record: big-endian numbers, little-endian vectors, as the client reads them.
++type rec struct{ b []byte }
++
++func (r *rec) f(v ...float64) {
++	for _, x := range v {
++		r.b = binary.BigEndian.AppendUint32(r.b, math.Float32bits(float32(x)))
++	}
++}
++func (r *rec) l(v ...float64) {
++	for _, x := range v {
++		r.b = binary.LittleEndian.AppendUint32(r.b, math.Float32bits(float32(x)))
++	}
++}
++func (r *rec) curve(v []float64, none float64) {
++	if len(v) == 0 {
++		v = []float64{none}
++	}
++	r.b = binary.BigEndian.AppendUint32(r.b, uint32(len(v)))
++	r.f(v...)
++}
++func (r *rec) colors(v [][3]float64) {
++	if len(v) == 0 {
++		v = [][3]float64{{1, 1, 1}}
++	}
++	r.b = binary.BigEndian.AppendUint32(r.b, uint32(len(v)))
++	for _, c := range v {
++		r.l(c[:]...)
++	}
++}
++func (r *rec) slot(key uint64, mode byte, sort float64) {
++	r.b = binary.BigEndian.AppendUint64(r.b, key)
++	r.b = append(r.b, 0, mode, 0, 0, 0, 0)
++	r.f(sort)
++	r.b = append(r.b, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff)
++}
++
++func particleRecord(y content.EffectLayer, key uint64) []byte {
++	r := &rec{}
++	var flags uint64
++	lo, hi, torus := y.BoxMin, y.BoxMax, -1.0
++	if y.Ring > 0 {
++		flags |= partRound
++		lo, hi, torus = [3]float64{-y.Ring, -y.Ring, 0}, [3]float64{y.Ring, y.Ring, 0}, y.RingWidth
++	}
++	cycles := uint16(0)
++	loop := 1.0
++	if y.Burst {
++		flags |= partBurst
++		cycles, loop = 1, 0.01
++	} else if y.For > 0 {
++		cycles, loop = 1, y.For
++	}
++	r.b = binary.BigEndian.AppendUint64(r.b, flags)
++	r.l(y.Life[:]...)
++	r.f(0)
++	r.l(-1, -1, -1, -1)
++	dlo, dhi := y.DirMin, y.DirMax
++	if dlo == ([3]float64{}) && dhi == dlo {
++		dlo, dhi = [3]float64{0, 0, 1}, [3]float64{0, 0, 1}
++	}
++	r.l(dlo[:]...)
++	r.l(dhi[:]...)
++	r.l(y.Speed[:]...)
++	r.l(lo[:]...)
++	r.l(hi[:]...)
++	r.f(torus)
++	r.curve(y.Rate, 1)
++	r.f(loop)
++	r.b = binary.BigEndian.AppendUint16(r.b, cycles)
++	r.f(0)
++	r.b = append(r.b, 0, 0, 0, 0) // this build's own curve, empty
++	r.f(0)
++	r.curve(y.Size, 1)
++	r.f(y.SizeVary)
++	r.curve(y.Aspect, 1)
++	r.f(0)
++	r.f(y.TurnVary, 0)
++	r.curve(y.Turn, 0)
++	r.curve(y.Alpha, 1)
++	r.f(y.AlphaVary)
++	r.colors(y.Color)
++	r.l(0, 0, 0)
++	mode := byte(drawBlend)
++	if y.Light {
++		mode = drawAdditive
++	}
++	r.slot(key, mode, y.Sort)
++	tiles := y.Tiles
++	if tiles[0] == 0 {
++		tiles = [2]int{1, 1}
++	}
++	random := byte(0)
++	if y.AnyFrame {
++		random = byte(tiles[0] * tiles[1])
++	}
++	align := byte(0)
++	if y.Flat {
++		align = 1
++	}
++	r.b = append(r.b, 0, 0, byte(tiles[0]), byte(tiles[1]), align, 0, 0, random)
++	r.f(y.FPS)
++	r.l(y.Force[:]...)
++	r.f(0, 0, 0)
++	r.l(0, 0, 0)
++	r.f(y.Drag, y.Stretch, 0)
++	r.b = append(r.b, particleTail...)
++	return r.b
++}
++
++func decalRecord(y content.EffectLayer, material uint64) []byte {
++	r := &rec{}
++	life := byte(lifeLoop)
++	if y.Burst {
++		life = lifeSingle
++	}
++	r.b = append(r.b, 0, 0, 0, 0, 0, life)
++	r.slot(material, drawMaterial, y.Sort)
++	r.f(y.Life[0])
++	r.curve(y.Turn, 0)
++	r.curve(y.Size, 1)
++	r.curve(y.Alpha, 1)
++	r.colors(y.Color)
++	r.curve(nil, 1)
++	r.f(0, 0, 0, 1)
++	r.l(0, 0)
++	r.b = append(r.b, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff)
++	return r.b
++}
++
++// drawnEffect is the directory d with the effect name made of look's layers; src is the shipped effect it takes the
++// head from, pics the paths of the shaper's own pictures.
++func drawnEffect(d []byte, l *fullLayout, name string, src int, look content.NewEffect, pics map[string]string) ([]byte, error) {
++	be, e := binary.BigEndian, l.effects[src]
++	if len(e.blocks) == 0 {
++		return nil, fmt.Errorf("the effect is empty")
++	}
++	c := &fireCopier{d: d, l: l, recs: map[int][][]byte{}}
++	first := e.blocks[0]
++	block := d[first[1] : first[2]+4]
++	const curveAt = 1 + 4 + 2 + 4 + 0x24 + 0xC + 1 + 1
++	scale := look.Scale
++	if scale == 0 {
++		scale = 1
++	}
++	head := append([]byte(nil), d[e.start:first[1]]...)
++	be.PutUint32(head[len(head)-4:], uint32(len(look.Layers)))
++	for _, y := range look.Layers {
++		pic := uint64(bmdl.FNV1(pics[y.Picture]))
++		typ, rb := typeParts, []byte(nil)
++		if y.Ground {
++			typ = typeDecal
++			id := uint64(bmdl.FNV1("newshaper_material/" + pics[y.Picture]))
++			if _, ok := l.matByID[id]; !ok && len(c.mats) == countMats(c.mats, id) {
++				m := be.AppendUint64(be.AppendUint64(nil, id), decalShader)
++				m = be.AppendUint64(be.AppendUint32(m, 1), 2) // one value: number 2, a texture (6)
++				c.mats = append(c.mats, be.AppendUint64(append(m, 6), pic))
++			}
++			rb = decalRecord(y, id)
++		} else {
++			rb = particleRecord(y, pic)
++		}
++		if l.sections[typ] == nil {
++			return nil, fmt.Errorf("no section of type %d", typ)
++		}
++		n := len(l.sections[typ].recs) + len(c.recs[typ])
++		c.recs[typ] = append(c.recs[typ], rb)
++		// the block: its type, no flags but "scaled and placed", the size, no turn, the place; then the shipped end
++		b := &rec{b: []byte{byte(typ), 0, 0, 0, 0, 0, 4 | blockScaled}}
++		b.f(scale)
++		b.l(1, 0, 0, 0, 1, 0, 0, 0, 1)
++		b.l(y.At[:]...)
++		b.b = append(b.b, block[curveAt-2], block[curveAt-1])
++		b.b = append(b.b, 0, 0, 0, 0)
++		tail := append([]byte(nil), block[len(block)-(8*4+2+2+4+4):]...)
++		be.PutUint32(tail[len(tail)-4:], uint32(n))
++		head = append(head, append(b.b, tail...)...)
++	}
++	c.effs = [][]byte{head}
++	exp := be.AppendUint64(be.AppendUint32(nil, uint32(len(l.effects))), uint64(bmdl.FNV1(name)))
++	return c.write(append([]byte(nil), d...), exp, 1)
++}
++
++// countMats is how many of mats are not id's: all of them, if it is new.
++func countMats(mats [][]byte, id uint64) int {
++	n := 0
++	for _, m := range mats {
++		if binary.BigEndian.Uint64(m) != id {
++			n++
++		}
++	}
++	return n
++}
+diff --git a/server/internal/setup/skins/newlayers_test.go b/server/internal/setup/skins/newlayers_test.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..4294f10da10ef318c286a564d0505522fffa18fd
+--- /dev/null
++++ b/server/internal/setup/skins/newlayers_test.go
+@@ -0,0 +1,46 @@
++package skins
++
++import (
++	"testing"
++
++	"dawngate/server/internal/content"
++)
++
++// A record of ours is read to its last byte by the reader of the shipped ones, and its colours are where they belong.
++func TestLayerRecords(t *testing.T) {
++	y := content.EffectLayer{Picture: "a", Life: [2]float64{1, 2}, Rate: []float64{3, 4}, Size: []float64{1, 2, 3}, Color: [][3]float64{{1, 0, 0}, {0, 1, 0}},
++		Ring: 10, RingWidth: 0.1, Tiles: [2]int{4, 4}, FPS: 16}
++	for _, y.Burst = range []bool{false, true} {
++		b := particleRecord(y, 7)
++		r := &reader{d: b}
++		if col := r.particle(); r.err != nil || r.p != len(b) || b[col+3] != 2 {
++			t.Errorf("particle: %d of %d bytes read, %v", r.p, len(b), r.err)
++		}
++		b = decalRecord(y, 7)
++		r = &reader{d: b}
++		if r.decal(); r.err != nil || r.p != len(b) {
++			t.Errorf("ground picture: %d of %d bytes read, %v", r.p, len(b), r.err)
++		}
++	}
++}
++
++func TestOwnMesh(t *testing.T) {
++	ok := `{"vertices":[[0,0,0,0,0,1,0,0,0],[1,0,0,0,0,1,1,0,0],[0,1,0,0,0,1,0,1,0]],"triangles":[[0,1,2]]}`
++	m, err := readOwnMesh([]byte(ok), 1)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if a := m.tangents()[0]; a != [4]float64{1, 0, 0, 1} {
++		t.Errorf("tangent %v", a)
++	}
++	for _, bad := range []string{
++		`{"vertices":[],"triangles":[]}`,
++		`{"vertices":[[0,0,0,0,0,1,0,0,1]],"triangles":[[0,0,0]]}`, // no such bone
++		`{"vertices":[[0,0,0,0,0,1,0,0,0]],"triangles":[[0,0,1]]}`, // no such vertex
++		`{"vertices":[[0,0,0,0,0,1,2,0,0]],"triangles":[[0,0,0]]}`, // off the texture
++	} {
++		if _, err := readOwnMesh([]byte(bad), 1); err == nil {
++			t.Errorf("%s was taken", bad)
++		}
++	}
++}
+diff --git a/server/internal/setup/skins/newmodels.go b/server/internal/setup/skins/newmodels.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..a663cf57752e624c30076ca2cd1246620389639a
+--- /dev/null
++++ b/server/internal/setup/skins/newmodels.go
+@@ -0,0 +1,269 @@
++package skins
++
++// The new shapers' own models and pictures (content.NewModel; Beryl-Dev, not in OpenDawngate). A model is a copy of a
++// shipped thing's records with our mesh and textures in place of its one mesh: its shader, bone and behaviour stay.
++
++import (
++	"bytes"
++	"encoding/binary"
++	"encoding/json"
++	"fmt"
++	"image"
++	"image/draw"
++	"image/png"
++	"math"
++	"sort"
++	"strings"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/assetdata"
++	"dawngate/server/internal/setup/bmdl"
++	"dawngate/server/internal/setup/botprofiles"
++	"dawngate/server/internal/setup/dds"
++	"dawngate/server/internal/setup/snap"
++)
++
++// ownMesh is a mesh file: per vertex the place, the normal, the texture place (from the top left) and a bone's index.
++type ownMesh struct {
++	Vertices  [][]float64 `json:"vertices"`
++	Triangles [][3]int    `json:"triangles"`
++}
++
++const (
++	ownMeshMax = 20000 // vertices; the shapers have up to 42,000 with their corners apart
++	ownTexMax  = 2048
++)
++
++func readOwnMesh(b []byte, bones int) (*ownMesh, error) {
++	var m ownMesh
++	if err := json.Unmarshal(b, &m); err != nil {
++		return nil, err
++	}
++	if len(m.Vertices) == 0 || len(m.Vertices) > ownMeshMax || len(m.Triangles) == 0 || len(m.Triangles) > ownMeshMax {
++		return nil, fmt.Errorf("%d vertices and %d triangles, not 1 to %d", len(m.Vertices), len(m.Triangles), ownMeshMax)
++	}
++	for i, v := range m.Vertices {
++		if len(v) != 9 {
++			return nil, fmt.Errorf("vertex %d has %d numbers, not 9", i, len(v))
++		}
++		for _, x := range v {
++			if math.IsNaN(x) || math.Abs(x) > 100 {
++				return nil, fmt.Errorf("vertex %d is out of bounds", i)
++			}
++		}
++		if v[6] < 0 || v[6] > 1 || v[7] < 0 || v[7] > 1 || v[8] < 0 || int(v[8]) >= bones {
++			return nil, fmt.Errorf("vertex %d: its texture place or bone is out of bounds", i)
++		}
++	}
++	for i, t := range m.Triangles {
++		for _, k := range t {
++			if k < 0 || k >= len(m.Vertices) {
++				return nil, fmt.Errorf("triangle %d names no vertex", i)
++			}
++		}
++	}
++	return &m, nil
++}
++
++// tangents are every vertex's texture direction, summed over its triangles, and the side the other one is on.
++func (m *ownMesh) tangents() [][4]float64 {
++	n := len(m.Vertices)
++	tan, bit := make([][3]float64, n), make([][3]float64, n)
++	for _, t := range m.Triangles {
++		a, b, c := m.Vertices[t[0]], m.Vertices[t[1]], m.Vertices[t[2]]
++		u1, v1, u2, v2 := b[6]-a[6], b[7]-a[7], c[6]-a[6], c[7]-a[7]
++		det := u1*v2 - u2*v1
++		if math.Abs(det) < 1e-14 {
++			continue
++		}
++		for k := 0; k < 3; k++ {
++			e1, e2 := b[k]-a[k], c[k]-a[k]
++			for _, i := range t {
++				tan[i][k] += (e1*v2 - e2*v1) / det
++				bit[i][k] += (e2*u1 - e1*u2) / det
++			}
++		}
++	}
++	out := make([][4]float64, n)
++	for i, v := range m.Vertices {
++		nn := unit(v[3], v[4], v[5])
++		t := tan[i]
++		d := t[0]*nn[0] + t[1]*nn[1] + t[2]*nn[2]
++		u := unit(t[0]-d*nn[0], t[1]-d*nn[1], t[2]-d*nn[2])
++		x := [3]float64{nn[1]*u[2] - nn[2]*u[1], nn[2]*u[0] - nn[0]*u[2], nn[0]*u[1] - nn[1]*u[0]}
++		side := 1.0
++		if x[0]*bit[i][0]+x[1]*bit[i][1]+x[2]*bit[i][2] < 0 {
++			side = -1
++		}
++		out[i] = [4]float64{u[0], u[1], u[2], side}
++	}
++	return out
++}
++
++// ownPicture is a mod's PNG as a DXT5 texture.
++func ownPicture(b []byte) ([]byte, error) {
++	cfg, err := png.DecodeConfig(bytes.NewReader(b))
++	if err != nil {
++		return nil, err
++	}
++	if w, h := cfg.Width, cfg.Height; w < 4 || h < 4 || w > ownTexMax || h > ownTexMax || w&(w-1) != 0 || h&(h-1) != 0 {
++		return nil, fmt.Errorf("%d x %d: a side is 4, 8, 16 ... %d", w, h, ownTexMax)
++	}
++	img, err := png.Decode(bytes.NewReader(b))
++	if err != nil {
++		return nil, err
++	}
++	px, ok := img.(*image.NRGBA)
++	if !ok {
++		px = image.NewNRGBA(image.Rect(0, 0, cfg.Width, cfg.Height))
++		draw.Draw(px, px.Rect, img, img.Bounds().Min, draw.Src)
++	}
++	return dds.Encode(cfg.Width, cfg.Height, px.Pix, "dxt5", 0)
++}
++
++func sortedKeys[V any](m map[string]V) []string {
++	out := make([]string, 0, len(m))
++	for k := range m {
++		out = append(out, k)
++	}
++	sort.Strings(out)
++	return out
++}
++
++// newPictures adds the shaper's own effect pictures.
++func newPictures(n content.NewShaper, hero string, src *botprofiles.CatalogSource) error {
++	for _, k := range sortedKeys(n.Pictures) {
++		b, err := ownPicture(n.Art[n.Pictures[k]])
++		if err != nil {
++			return fmt.Errorf("pictures.%s: %w", k, err)
++		}
++		src.Files = append(src.Files, snap.File{Name: n.PicturePath(hero, k), Data: b})
++	}
++	return nil
++}
++
++// newModels adds the shaper's own models: a Noun, a .bmdl and three textures each.
++func (g *game) newModels(n content.NewShaper, hero string, archive func(string) ([]byte, error), src *botprofiles.CatalogSource,
++	put func(string, *assetdata.Type, *assetdata.Object, []byte, ...string) error) error {
++	for _, k := range sortedKeys(n.Models) {
++		if err := g.newModel(n, k, n.Models[k], hero, archive, src, put); err != nil {
++			return fmt.Errorf("models.%s: %w", k, err)
++		}
++	}
++	return nil
++}
++
++func (g *game) newModel(n content.NewShaper, name string, m content.NewModel, hero string, archive func(string) ([]byte, error),
++	src *botprofiles.CatalogSource, put func(string, *assetdata.Type, *assetdata.Object, []byte, ...string) error) error {
++	nt, noun, like, err := g.parse("Noun", m.From+".Noun")
++	if err != nil {
++		return err
++	}
++	v, _ := noun.Get("modelPath")
++	from, _ := v.(string)
++	dir, err := heroDir(from)
++	if err != nil {
++		return err
++	}
++	raw, err := archive(strings.TrimPrefix(dir, "Heroes/") + ".snap")
++	if err != nil {
++		return err
++	}
++	ha, err := openHero(raw)
++	if err != nil {
++		return err
++	}
++	if raw, err = ha.read(from); err != nil {
++		return err
++	}
++	tree, err := bmdl.Parse(raw)
++	if err != nil {
++		return err
++	}
++	dm, err := bmdl.Decode(raw)
++	if err != nil {
++		return err
++	}
++	model, _ := tree.Root.F["model"].(*bmdl.Node)
++	if model == nil || len(dm.Meshes) != 1 || len(dm.Parts) != 1 || len(dm.Parts[0].Submeshes) != 1 || len(dm.Materials) != 1 || len(dm.BoneNames) == 0 {
++		return fmt.Errorf("%s isn't one mesh of one material", from)
++	}
++	mesh, err := readOwnMesh(n.Art[m.Mesh], len(dm.BoneNames))
++	if err != nil {
++		return fmt.Errorf("%s: %w", m.Mesh, err)
++	}
++	me := model.F["meshes"].([]*bmdl.Node)[0]
++	decl, _ := me.F["decl"].([]byte)
++	stride := declStride(decl)
++	if stride != 32 && stride != 36 {
++		return fmt.Errorf("%s: a vertex of %d bytes", from, stride)
++	}
++	var vb, ib []byte
++	lo := [3]float32{math.MaxFloat32, math.MaxFloat32, math.MaxFloat32}
++	hi := [3]float32{-math.MaxFloat32, -math.MaxFloat32, -math.MaxFloat32}
++	tan := mesh.tangents()
++	for i, v := range mesh.Vertices {
++		out := make([]byte, stride)
++		t := tan[i]
++		encodePartVertex([]float64{v[0], v[1], v[2], v[3], v[4], v[5], t[0], t[1], t[2], t[3], v[6], v[7], 0, 0, 0, 0, 1, 0, 0, 0},
++			[4]int{int(v[8]), 0, 0, 0}, out)
++		vb = append(vb, out...)
++		for k := 0; k < 3; k++ {
++			lo[k], hi[k] = min(lo[k], float32(v[k])), max(hi[k], float32(v[k]))
++		}
++	}
++	for _, t := range mesh.Triangles {
++		for _, x := range t {
++			ib = binary.LittleEndian.AppendUint16(ib, uint16(x))
++		}
++	}
++	box := boundsOf(lo, hi)
++	me.F["name"], me.F["name_hash"] = name, bmdl.FNV1(name)
++	me.F["vertices"], me.F["indices"] = vb, ib
++	me.F["vertex_count"], me.F["index_count"] = uint32(len(mesh.Vertices)), uint32(len(ib)/2)
++	me.F["bounds"] = box
++	if _, ok := me.F["target_count"]; ok {
++		me.F["target_count"], me.F["targets"] = uint32(0), nil
++	}
++	part := model.F["parts"].([]*bmdl.Node)[0]
++	sub := part.F["submeshes"].([]*bmdl.Node)[0]
++	sub.F["bounds"], sub.F["index_start"], sub.F["index_count"] = box, uint32(0), uint32(len(ib)/2)
++	part.F["bounds"] = box
++	model.F["bounds"] = box
++
++	mat := model.F["materials"].([]*bmdl.Node)[0]
++	if err := setParams(mat, m.Material, name); err != nil {
++		return err
++	}
++	own := hero + "/" + n.Key
++	texs, _ := mat.F["textures"].([]*bmdl.Node)
++	set := 0
++	for _, t := range texs {
++		slot, _ := t.F["slot"].(string)
++		at := map[string][2]string{"diffuseMap": {m.Diffuse, "_D"}, "normalMap": {m.Normal, "_N"}, "specularMap": {m.Specular, "_S"}}[slot]
++		if at[0] == "" {
++			continue // the environment map stays
++		}
++		b, err := ownPicture(n.Art[at[0]])
++		if err != nil {
++			return fmt.Errorf("%s: %w", at[0], err)
++		}
++		p := own + "/textures/" + name + at[1] + ".dds"
++		t.F["path"], t.F["path_hash"] = p, bmdl.FNV1(p)
++		src.Files = append(src.Files, snap.File{Name: p, Data: b})
++		set++
++	}
++	if set != 3 {
++		return fmt.Errorf("%s has %d of the diffuse, normal and specular maps", from, set)
++	}
++	b, err := bmdl.Write(tree)
++	if err != nil {
++		return err
++	}
++	file := name + ".bmdl"
++	src.Files = append(src.Files, snap.File{Name: own + "/models/" + file, Data: b})
++	noun.Set("modelPath", own+"/models/"+file)
++	noun.Set("modelKey", "models!"+file)
++	noun.Set("skin", []any{name + ".Noun"})
++	return put(name+".Noun", nt, noun, like, "creature")
++}
 diff --git a/server/internal/setup/skins/newring_test.go b/server/internal/setup/skins/newring_test.go
 new file mode 100644
 index 0000000000000000000000000000000000000000..52e79c833313ef73c013dbda6d705006f01a2732
@@ -1263,10 +2028,10 @@ index 0000000000000000000000000000000000000000..52e79c833313ef73c013dbda6d705006
 +}
 diff --git a/server/internal/setup/skins/newshaper.go b/server/internal/setup/skins/newshaper.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..85cb4c3e13f72ee18c380ea4b12ff0e3ee532dd6
+index 0000000000000000000000000000000000000000..93f81c796f8f0d8a2c4dd4b0cf47c52ff35c943d
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper.go
-@@ -0,0 +1,452 @@
+@@ -0,0 +1,459 @@
 +package skins
 +
 +// The new shapers (content.NewShaper, a mod's newShaper block; Beryl-Dev, not in OpenDawngate): new records beside
@@ -1370,6 +2135,13 @@ index 0000000000000000000000000000000000000000..85cb4c3e13f72ee18c380ea4b12ff0e3
 +	}
 +
 +	if err := darkIcons(n, hero, archive, src); err != nil {
++		return err
++	}
++
++	if err := newPictures(n, hero, src); err != nil {
++		return err
++	}
++	if err := g.newModels(n, hero, archive, src, put); err != nil {
 +		return err
 +	}
 +
