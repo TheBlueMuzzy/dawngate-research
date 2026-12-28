@@ -2,7 +2,7 @@ S[1]=function() put(T.b,0,0) put(T.e,5,0) put(T.f,0,12) nAttribute.AddAttributeM
 S[2]=function() ok(s().spin==nil,'49 charge: no spin') cast(R) s().charge=100 return .1 end
 S[3]=function() T.h=hp(T.e) cast(R) return .3 end
 S[4]=function() ok(s().spin~=nil,'spinning') ok(near(val(T.b,'PhysicalDamageReduction'),170,.1) and near(val(T.b,'MagicalDamageReduction'),183,.1),'averaged: armor %.0f (170) mr %.0f (183)',val(T.b,'PhysicalDamageReduction'),val(T.b,'MagicalDamageReduction'))
-  ok(#s().spin.shields==2,'two shields out: %.1f and %.1f m',dist(pos(s().spin.shields[1].object),pos(T.b)),dist(pos(s().spin.shields[2].object),pos(T.b)))
+  ok(#s().spin.shields==2,'two shields around him: %.1f and %.1f m',dist(pos(s().spin.shields[1].object),pos(T.b)),dist(pos(s().spin.shields[2].object),pos(T.b)))
   hurt(T.b,T.e,200,'IsPhysicalDamage') p('charge %.1f after 0.3 s and a hit (96)',s().charge) stun(T.b,T.e,2) return .5 end
 S[5]=function() p('stunned while spinning: %s, still spinning %s',tostring(modifier_Branson_Passive.Stunned(T.b)),tostring(s().spin~=nil)) return 1.2 end
 S[6]=function() p('after 2 s: E lost %.0f, armor %.1f mr %.1f, charge %.1f',T.h-hp(T.e),nAttribute.GetDerivedAttributeValue and val(T.e,'ArmorReductionPercentDecrease') or 0,val(T.e,'MagicResistReductionPercentDecrease'),s().charge)
@@ -16,5 +16,5 @@ S[12]=function() return .5 end
 S[13]=function() ok(s().spin==nil,'50 charge: dry after 4 s') ok(gap(T.b,T.e)<3,'still hooks: %.1f m',gap(T.b,T.e)) p('took %.0f since 3.7 s (no blast)',T.h-hp(T.e)) cast(R) return .1 end
 S[14]=function() s().charge=80 cast(R) return .1 end
 S[15]=function() ok(s().spin~=nil,'again with 80') hurt(T.b,T.e,9999,'IsTrueDamage') return .2 end
-S[16]=function() ok(s().spin==nil and s().charge>35 and s().charge<41,'died in the spin: over, charge %.1f',s().charge) return 2.5 end
+S[16]=function() ok(s().spin==nil and s().charge>35 and s().charge<41,'died in the spin: over, charge %.1f',s().charge) return 3.3 end
 S[17]=function() ok(near(val(T.e,'ArmorReductionPercentDecrease'),0),'shred gone: %.2f',val(T.e,'ArmorReductionPercentDecrease')) end

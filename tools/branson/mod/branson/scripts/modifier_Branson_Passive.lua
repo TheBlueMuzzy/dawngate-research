@@ -28,6 +28,7 @@ M.deactivationType = nDeactivationType.OnAgentDestroyed
 M.activationType = nActivationType.Unique
 M.descriptors = nDescriptors.IsPassive
 M.every = 0.05
+M.lift = 1.3                 -- a thrown shield stands on its rim: its middle is this far up
 M.me = nUtil.SPID( "modifier_Branson_Passive" )
 M.screen = nUtil.SPID( "modifier_Branson_Screen" )
 M.hookMod = nUtil.SPID( "modifier_Branson_Hook" )
@@ -36,9 +37,10 @@ M.types = { nDescriptors.IsPhysicalDamage, nDescriptors.IsMagicalDamage }
 M.resists = { "PhysicalDamageReduction", "MagicalDamageReduction" }
 M.shreds = { "ArmorReductionPercentDecrease", "MagicResistReductionPercentDecrease" }
 M.nouns = { nUtil.GetAsset( "branson_sentinel.Noun" ), nUtil.GetAsset( "branson_sanctum.Noun" ) }
+M.orbits = { nUtil.GetAsset( "branson_orbit_sentinel.Noun" ), nUtil.GetAsset( "branson_orbit_sanctum.Noun" ) }  -- they turn by themselves
 M.carrier = nUtil.GetAsset( "Ability_Fireball.Noun" )   -- the unseen thing a flying shield hangs on
 local function fx( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
-M.chainFx = fx( "raider_R_chainLink_effect" )  -- Kahgen's chain
+M.chainFx = fx( "branson_chain" )
 M.colours = { "sentinel", "sanctum" }
 M.foes = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs )
 nAbility.RegisterAbility( "modifier_Branson_Passive" )
@@ -139,6 +141,7 @@ M.WipeShield = wipeShield
 -- a shield in the air: every player's game flies the carrier itself, the shield hangs on it
 local function fly( s, x, from, to, speed )
   local m = modifier_Branson_Passive
+  from, to = nVector.create( from.x, from.y, from.z + m.lift ), nVector.create( to.x, to.y, to.z + m.lift )
   local far = math.max( 0.1, flat( from, to ) )
   local way = nVector.create( ( to.x - from.x ) / far, ( to.y - from.y ) / far, 0 )
   local turn = nMathUtil.GetQuaternionFromFacingAndPosition( way, from )
@@ -211,7 +214,7 @@ local function runShield( s, t )
     if share >= 1 then
       x.phase, x.at = "planted", t
       nLocomotion.DetachObject( x.object )
-      nGameObject.SetPosition( x.object, x.pos )
+      nGameObject.SetPosition( x.object, nVector.create( x.pos.x, x.pos.y, x.pos.z + m.lift ) )
       show( s, "branson_plant", x.pos )
     end
   elseif x.phase == "planted" then
@@ -277,15 +280,17 @@ local function startSpin( s, t )
   local r, m = ability_Branson_R_Spin, modifier_Branson_Passive
   endBulwark( s )
   m.Recall( s, false )
-  local x = { rank = s.r.rank or 1, next = t, shields = {}, tokens = {}, turn = 0 }
+  local x = { rank = s.r.rank or 1, next = t, shields = {}, tokens = {}, at = t }
   for _, stat in ipairs( { "ImmuneToStunned", "ImmuneToKnockback" } ) do
     x.tokens[ #x.tokens + 1 ] = nAttribute.AddAttributeModifier( s.id, nAttributeType[ stat ], 1, nAttributeOp.kAdd )
   end
   s.spin = x
   local at = nGameObject.GetPosition( s.id )
   for kind = 1, 2 do
-    local object = nObjectManager.CreateObject( m.nouns[ kind ], s.team, at, kIdentityQuaternion, 1 )
-    x.shields[ kind ] = { object = object, chain = nEffect.CreateEffect( true, m.chainFx, object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 ) }
+    local way = nVector.create( kind == 1 and 1 or -1, 0, 0 )   -- opposite each other
+    local object = nObjectManager.CreateObject( m.orbits[ kind ], s.team, at, nMathUtil.GetQuaternionFromFacingAndPosition( way, at ), 1 )
+    nLocomotion.AttachObject( object, s.id, kZeroVector, false, false, 0, false )
+    x.shields[ kind ] = { object = object }
   end
   x.look = keepShowing( s, "branson_spin", s.id )
 end
@@ -323,18 +328,22 @@ local function endSpin( s, t, blast )
   local r, m, x = ability_Branson_R_Spin, modifier_Branson_Passive, s.spin
   if x == nil or x.ending ~= nil then return end
   x.ending, x.blast = t + r.hookTime, blast and s.charge > 0
+  local at = nGameObject.GetPosition( s.id )
+  for kind, one in ipairs( x.shields ) do                -- the turning ones make place for two that fly home
+    nObjectManager.RemoveObjectById( one.object )
+    local side = kind == 1 and 1 or -1
+    local from = nVector.create( at.x + side * r.radius[ 1 ], at.y, at.z )
+    one.object = nObjectManager.CreateObject( m.nouns[ kind ], s.team, from, kIdentityQuaternion, 1 )
+    one.chain = nEffect.CreateEffect( true, m.chainFx, one.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
+    nLocomotion.AttachObject( one.object, s.id, nVector.create( side, 0, 1.5 ), false, false, r.hookTime, false )
+  end
   for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), r.radius[ 1 ] ) ) do m.Hook( s, who, r.radius[ 1 ] / r.hookTime ) end
 end
 local function runSpin( s, t )
   local r, m, x = ability_Branson_R_Spin, modifier_Branson_Passive, s.spin
   if x == nil then return end
-  local reach = r.radius[ 1 ]
-  if x.ending ~= nil then reach = reach * math.max( 0.15, ( x.ending - t ) / r.hookTime ) end
-  x.turn = x.turn + m.every * 2 * math.pi * 1.5       -- one and a half turns a second
-  for kind, one in ipairs( x.shields ) do
-    local a = x.turn + kind * math.pi
-    nLocomotion.AttachObject( one.object, s.id, nVector.create( reach * math.cos( a ), reach * math.sin( a ), 1.5 ), false, false, m.every, false )
-  end
+  local gone = t - x.at                                -- the match steps in frames, not exactly every 0.05 s
+  x.at = t
   if x.ending ~= nil then
     if t < x.ending then return end
     if x.blast then
@@ -346,7 +355,7 @@ local function runSpin( s, t )
     dropSpin( s )
     return
   end
-  s.charge = math.max( 0, s.charge - r.drain * m.every )
+  s.charge = math.max( 0, s.charge - r.drain * gone )
   if t >= x.next then
     x.next = x.next + r.every
     if t < x.next then
@@ -441,8 +450,8 @@ end
 local function worn( s )
   local m, want = modifier_Branson_Passive, {}
   if s.alive and s.spin == nil then
-    want[ s.held ] = 1.5
-    if s.shield == nil then want[ 3 - s.held ] = -1.5 end
+    want[ s.held ] = 1.9
+    if s.shield == nil then want[ 3 - s.held ] = -1.7 end
   end
   s.worn = s.worn or {}
   local f = nGameObject.GetFacing( s.id )
@@ -453,9 +462,9 @@ local function worn( s )
     elseif x == nil or x.place ~= want[ kind ] then
       if x ~= nil then nObjectManager.RemoveObjectById( x.object ) end
       local at = nGameObject.GetPosition( s.id )
-      x = { place = want[ kind ], object = nObjectManager.CreateObject( m.nouns[ kind ], s.team, at, nMathUtil.GetQuaternionFromFacingAndPosition( f, at ), 0.7 ) }
+      x = { place = want[ kind ], object = nObjectManager.CreateObject( m.nouns[ kind ], s.team, at, nMathUtil.GetQuaternionFromFacingAndPosition( f, at ), 1 ) }
       s.worn[ kind ] = x
-      nLocomotion.AttachObject( x.object, s.id, nVector.create( 0, want[ kind ], 1.6 ), true, true, 0, false )
+      nLocomotion.AttachObject( x.object, s.id, nVector.create( 0, want[ kind ], 2 ), true, true, 0, false )
     end
   end
 end
@@ -465,13 +474,13 @@ M.Tidy = function( s )
 end
 
 -- his own screen: which icon colours to show
-local function tell( s )
+local function tell( s, t )
   local m = modifier_Branson_Passive
   local word = s.held .. ( s.shield ~= nil and s.shield.phase == "planted" and "p" or "-" ) .. ( s.charge >= ability_Branson_R_Spin.needs and "r" or "-" )
-  if word == s.told then return end
+  if word == s.told and t - s.toldAt < 3 then return end      -- again now and then: his game may still have been loading
   local screen = nModifier.GetFirstModifierByGUID( s.id, m.screen )
   if screen == nil or screen == kObjIDNone then return end
-  s.told = word
+  s.told, s.toldAt = word, t
   nAbility.SendMessageToClientAbility( screen, { eventID = "b_" .. word, forcefieldObject = s.id, forcefieldLocation = nGameObject.GetPosition( s.id ) } )
 end
 
@@ -494,7 +503,7 @@ M.Step = function( s, t )
   unshred( s, t )
   stats( s )
   worn( s )
-  tell( s )
+  tell( s, t )
 end
 M[ nAbilityFns.Activate ] = function( p )
   nGameObject.SetResourcePoints( p.myObjectID, 0 )

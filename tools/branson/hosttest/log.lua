@@ -1,0 +1,5 @@
+S[1]=function() print('BRANSON_print') for n,f in pairs{asset=function() nUtil.GetAsset('branson_hold_a.Noun') end, eff=function() nEffect.CreateEffect(false,nUtil.GetAsset('branson_hold_b.ServerEventDef'),T.b,kZeroVector,kZeroVector,T.b,1,0,kObjIDNone,kZeroVector,0) end,
+ inst=function() nModifier.GetStackCount(0) end, anim=function() nGameObject.SetAnimationState(T.b,G'branson_hold_c') end, snd=function() nAudio.x() end, err=function() error('BRANSON_error') end, create=function() nObjectManager.CreateObject(nUtil.GetAsset('branson_hold_d.Noun'),1,pos(T.b),kIdentityQuaternion,1) end,
+ req=function() nAbility.RequestAbility(G'branson_hold_e',T.b,kObjIDNone,pos(T.b),1,0,nAbilitySlot.None,kObjIDNone,false,false,nil) end, reg=function() nAbility.RegisterAbility('branson_hold_f') end, rq=function() require('Abilities!branson_hold_g.lua') end} do local fine,e=pcall(f) p('%s %s %s',n,tostring(fine),tostring(e)) end
+ local l={} for k in pairs(nAudio) do l[#l+1]=k end p('nAudio %s',table.concat(l,' ')) l={} for k in pairs(nUtil) do l[#l+1]=k end p('nUtil %s',table.concat(l,' ')) return .5 end
+S[2]=function() end

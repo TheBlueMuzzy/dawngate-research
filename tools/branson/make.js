@@ -16,6 +16,7 @@ function png(file, size, at) {
 }
 
 // ---- the stand-in shield: a closed drum standing on its edge, its face along x. The real ones are being modelled ----
+const REACH = 5.6   // the middle of the spinning shields; the spin hits to 6.5
 function shield() {
   const V = [], T = [], N = 32
   // the outline, turned around the x axis: x, radius
@@ -34,14 +35,25 @@ function shield() {
   const p = JSON.parse(fs.readFileSync(path.join(beryl, 'pillar.json'))), want = Math.sign(p.triangles.slice(0, 300).reduce((s, t) => s + Math.sign(turn(p.vertices, t)), 0))
   const tris = T.filter(t => Math.abs(turn(V, t)) > 1e-6).map(t => Math.sign(turn(V, t)) === want ? t : [t[0], t[2], t[1]])
   fs.writeFileSync(path.join(art, 'shield.json'), JSON.stringify({ vertices: V, triangles: tris }))
+  // the spin: the same shield out at the end of a chain, seen from him. Its animation turns it around him
+  const O = V.map(v => [+(v[0] + REACH).toFixed(5), v[1], +(v[2] + 1.5).toFixed(5), ...v.slice(3)]), OT = tris.slice()
+  const box = (x, half) => {   // one chain link: a small box in the dark steel of the picture
+    for (const [n, u, w] of [[0, 1, 2], [1, 2, 0], [2, 0, 1]]) for (const side of [-1, 1]) {
+      const base = O.length, normal = [0, 0, 0]; normal[n] = side
+      for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const q = [x, 0, 1.5]; q[n] += side * half[n]; q[u] += a * half[u]; q[w] += b * half[w]; O.push([...q.map(k => +k.toFixed(5)), ...normal, .5 + .3 * .7, .5 + .3 * .4, 0]) }
+      for (const t of [[base, base + 1, base + 2], [base, base + 2, base + 3]]) OT.push(Math.sign(turn(O, t)) === want ? t : [t[0], t[2], t[1]])
+    }
+  }
+  for (let x = 0.8, i = 0; x < REACH - 0.5; x += 0.36, i++) box(x, i % 2 ? [.2, .13, .05] : [.2, .05, .13])
+  fs.writeFileSync(path.join(art, 'orbit.json'), JSON.stringify({ vertices: O, triangles: OT }))
   return [V.length, tris.length, want]
 }
 fs.mkdirSync(art, { recursive: true })
 console.log('shield: vertices, triangles, turn', shield().join(' '))
 for (const [name, c] of Object.entries(KINDS)) png(`shield_${name}_d.png`, 256, (x, y) => {
-  const r = Math.hypot(x - .5, y - .5) / .49, a = Math.atan2(y - .5, x - .5), band = r < .25 || (r > .74 && r < .8), spoke = r > .3 && r < .72 && Math.abs(Math.sin(a * 3)) < .12
-  const m = band || spoke ? 1 : 0, steel = .34 + .1 * Math.cos(r * 9)
-  return [...c.map(v => m ? v : steel * (0.75 + 0.25 * v)), m ? 1 : 0]
+  const r = Math.hypot(x - .5, y - .5) / .49, a = Math.atan2(y - .5, x - .5), band = r < .3 || (r > .72 && r < .82), spoke = r > .3 && r < .72 && Math.abs(Math.sin(a * 3)) < .2
+  const m = band || spoke || r > .93 ? 1 : 0, steel = .55 + .12 * Math.cos(r * 9)
+  return [...c.map(v => m ? v : steel * (0.6 + 0.4 * v)), m ? 1 : 0]
 })
 png('shield_n.png', 32, () => [.5, .5, 1, 1])
 png('shield_s.png', 32, () => [.45, .45, .5, .5])
@@ -58,6 +70,7 @@ const drawn = (...layers) => ({ from: FROM, layers })
 const BOTH = [.85, .4, .55]
 const rim = c => ({ picture: 'spark', light: true, life: [.2, .45], rate: [40], ring: 6.5, ringWidth: .06, at: [0, 0, 1.4], speed: [1, 3], size: [.5, .4, 0], sizeVary: .4, alpha: [.8, .6, 0], color: [c] })
 const effects = {
+  branson_chain: { from: 'raider_default_R_chainLink_effect' },   // Kahgen's
   branson_plant: { ...drawn(dust(14, 1, [2, 5]), sparks(16, [.9, .8, .7], [4, 9]), ring(2, [.8, .7, .6], .35, [.8, .5, 0])), sound: 'Play_Sculptor_E_hit' },
   branson_smash: { ...drawn(ring(5.5, [.95, .75, .5], .45, [1, .8, .35, 0]), dust(24, 2.5, [4, 8]), sparks(34, [.95, .7, .45], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   branson_hooked: drawn(sparks(8, [.85, .85, .9], [2, 5], .3)),
@@ -93,8 +106,11 @@ const lines = [
 const texts = { '0x1114957a': 'Branson', '0x612acf79': 'Branson', '0x0e5354e1': `<font size="20"><b>Branson, Dual Shield Master</b><br></font><font size="14">${about}</font>` }
 lines.forEach((t, i) => { texts['0x4d5b' + (i + 1).toString(16).padStart(4, '0')] = t })
 const model = kind => ({ from: 'snowQueen_crystala', mesh: 'shield.json', animations: 'shield_moves.json', diffuse: `shield_${kind}_d.png`, normal: 'shield_n.png', specular: 'shield_s.png',
-  material: { DiffuseTint: [1, 1, 1], SpecularTint: [1, 1, 1], ReflectTint: [.12, .14, .18], EmissiveLevel: [.6], GlowLevel: [.25] } })
+  material: { DiffuseTint: [1, 1, 1], SpecularTint: [1, 1, 1], ReflectTint: [.12, .14, .18], EmissiveLevel: [1], GlowLevel: [.4] } })
 fs.writeFileSync(path.join(art, 'shield_moves.json'), JSON.stringify({ idle: { length: 1, loop: true }, death: { length: 1, loop: false } }))
+const round = [...Array(13)].map((_, i) => [+(i / 12 * .65).toFixed(4), i * 30])   // a round in 0.65 s
+fs.writeFileSync(path.join(art, 'orbit_moves.json'), JSON.stringify({ idle: { length: .65, loop: true, turn: round }, death: { length: 1, loop: false } }))
+const orbit = kind => ({ ...model(kind), mesh: 'orbit.json', animations: 'orbit_moves.json' })
 const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Branson, a new shaper. Changes nothing else.', newShaper: {
   key: 'branson', name: 'Branson', about, from: 'sculptor', white: true,
   stats: { resourceChunks: 1, baseHealth: 530, healthPerLevel: 78, baseHealthRegen: 8, healthRegenPerLevel: .75, basePhysicalDamageReduction: 20, physicalDamageReductionPerLevel: 3.1, baseMagicalDamageReduction: 33, magicalDamageReductionPerLevel: 1, basicAttackDamagePerLevel: 2.85, attackSpeedPercentPerLevel: .024 },
@@ -103,6 +119,6 @@ const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Bra
   darkIcons: { branson_e_dark: ico + 'e_active_full.dds', branson_r_dark: ico + 'r_active_full.dds' },
   pictures: Object.fromEntries(PICTURES.map(k => [k, k + '.png'])),
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
-  models: { branson_sentinel: model('sentinel'), branson_sanctum: model('sanctum') }, effects, texts } }
+  models: { branson_sentinel: model('sentinel'), branson_sanctum: model('sanctum'), branson_orbit_sentinel: orbit('sentinel'), branson_orbit_sanctum: orbit('sanctum') }, effects, texts } }
 fs.writeFileSync(path.join(mod, 'mod.json'), JSON.stringify(out, null, 2) + '\n')
 console.log('about', about.length, 'characters,', Object.keys(effects).length, 'effects')

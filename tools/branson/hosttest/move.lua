@@ -1,0 +1,7 @@
+S[1]=function() put(T.b,0,0) put(T.e,7,0) put(T.f,0,-7) p('basic E %s F %s B %s, want %s',tostring(nAbility.GetAbilityGUIDFromSlot(T.e,nAbilitySlot.Basic,nAbilityGUIDLookupType.Current)),tostring(nAbility.GetAbilityGUIDFromSlot(T.f,nAbilitySlot.Basic,nAbilityGUIDLookupType.Default)),tostring(nAbility.GetAbilityGUIDFromSlot(T.b,nAbilitySlot.Basic,nAbilityGUIDLookupType.Default)),tostring(G'ability_Golem_Basic'))
+ p('move E object: %s',tostring(nLocomotion.MoveToObject(T.e,T.b,2,false))) p('move F exact: %s',tostring(nLocomotion.MoveToPointExact(T.f,at(0,0),false))) p('speed %.1f',nAttribute.GetDerivedAttributeValue(T.e,nDerivedAttributeType.Movespeed)) return .5 end
+S[2]=function() p('E %.1f F %.1f',gap(T.b,T.e),gap(T.b,T.f)) return .5 end
+S[3]=function() p('E %.1f F %.1f',gap(T.b,T.e),gap(T.b,T.f)) put(T.f,0,-7) local t=nTable.CreateTable() nTable.SetTableValue(t,'duration',2) nModifier.RequestModifier(T.f,T.b,G'modifier_StatusEffect_Fear',kObjIDNone,1,kZeroVector,t) return .5 end
+S[4]=function() p('feared F at %.1f',gap(T.b,T.f)) return .8 end
+S[5]=function() p('feared F at %.1f',gap(T.b,T.f)) return 1 end
+S[6]=function() put(T.f,0,-7) put(T.e,7,0) T.m=T.b for n,v in pairs(_G) do if type(n)=='string' and (n:find('^ability_.*Basic$') or n:find('^ability_Golem_B') or n:find('^ability_Desec.*Ba')) then T.l=(T.l or '')..n..' ' end end p('basics: %s',tostring(T.l):sub(1,180)) return .1 end

@@ -1,0 +1,3 @@
+S[1]=function() p('io %s os %s debug %s package %s loadfile %s print %s log %s',type(io),type(os),type(debug),type(package),type(loadfile),type(print),type(nLog))
+ if type(io)=='table' then local l={} for k in pairs(io) do l[#l+1]=k end p('io: %s',table.concat(l,' ')) end if type(os)=='table' then local l={} for k in pairs(os) do l[#l+1]=k end p('os: %s',table.concat(l,' ')) end
+ local l={} for k,v in pairs(nClient or {}) do l[#l+1]=k end table.sort(l) p('nClient: %s',table.concat(l,' ')) l={} for k,v in pairs(_G) do if type(k)=='string' and k:match('^n[A-Z]') and type(v)=='table' then l[#l+1]=k end end table.sort(l) p('all: %s',table.concat(l,' ')) end

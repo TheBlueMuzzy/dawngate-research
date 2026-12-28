@@ -86,10 +86,10 @@
             0.18
           ],
           "EmissiveLevel": [
-            0.6
+            1
           ],
           "GlowLevel": [
-            0.25
+            0.4
           ]
         }
       },
@@ -117,15 +117,80 @@
             0.18
           ],
           "EmissiveLevel": [
-            0.6
+            1
           ],
           "GlowLevel": [
-            0.25
+            0.4
+          ]
+        }
+      },
+      "branson_orbit_sentinel": {
+        "from": "snowQueen_crystala",
+        "mesh": "orbit.json",
+        "animations": "orbit_moves.json",
+        "diffuse": "shield_sentinel_d.png",
+        "normal": "shield_n.png",
+        "specular": "shield_s.png",
+        "material": {
+          "DiffuseTint": [
+            1,
+            1,
+            1
+          ],
+          "SpecularTint": [
+            1,
+            1,
+            1
+          ],
+          "ReflectTint": [
+            0.12,
+            0.14,
+            0.18
+          ],
+          "EmissiveLevel": [
+            1
+          ],
+          "GlowLevel": [
+            0.4
+          ]
+        }
+      },
+      "branson_orbit_sanctum": {
+        "from": "snowQueen_crystala",
+        "mesh": "orbit.json",
+        "animations": "orbit_moves.json",
+        "diffuse": "shield_sanctum_d.png",
+        "normal": "shield_n.png",
+        "specular": "shield_s.png",
+        "material": {
+          "DiffuseTint": [
+            1,
+            1,
+            1
+          ],
+          "SpecularTint": [
+            1,
+            1,
+            1
+          ],
+          "ReflectTint": [
+            0.12,
+            0.14,
+            0.18
+          ],
+          "EmissiveLevel": [
+            1
+          ],
+          "GlowLevel": [
+            0.4
           ]
         }
       }
     },
     "effects": {
+      "branson_chain": {
+        "from": "raider_default_R_chainLink_effect"
+      },
       "branson_plant": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [

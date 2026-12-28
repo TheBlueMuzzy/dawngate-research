@@ -32,5 +32,6 @@ S[0]=function()
   nPlayer.GetPlayerControlledObjectID=function(i) if i==0 then return T.b elseif i==1 then return T.e elseif i==2 then return T.f end return pg(i) end
   local pc=nPlayer.IsPlayerControlledObject nPlayer.IsPlayerControlledObject=function(o) return same(o,T.b) or same(o,T.e) or same(o,T.f) or pc(o) end
   nAbility.GetAbilityRank=function(o,g) if same(o,T.b) then return same(g,R) and 3 or 5 end return ar(o,g) end
+  local gs=nAbility.GetAbilityGUIDFromSlot nAbility.GetAbilityGUIDFromSlot=function(o,l,k) if l==nAbilitySlot.Basic then if same(o,T.e) then return G'ability_Desecrator_Basic' elseif same(o,T.f) then return G'ability_Raider_Basic' end end return gs(o,l,k) end
   local f,n=nLocomotion.GetClosestPosition(T.b,spot) T.c=f and n or spot
   nModifier.RequestModifier(T.b,T.b,G'modifier_Branson_Passive',kObjIDNone,1,kZeroVector,nil) return 1 end
