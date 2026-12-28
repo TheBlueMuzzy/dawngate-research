@@ -1,0 +1,89 @@
+<body style="margin:0;background:#222"><script type="importmap">{"imports":{"three":"/bodies/build/three.module.js"}}</script><script type="module">
+// Beryl's abilities as scenes in the mod's own timing. await film('q'|'e'|'r', from, to) saves frames; still(clip, seconds) draws one
+import * as T from 'three'
+import { GLTFLoader } from '/bodies/jsm/loaders/GLTFLoader.js'
+const W = 1280, H = 720, FPS = 30, r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(W, H); document.body.append(r.domElement)
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }, R = (a, b) => a + (b - a) * rnd()
+const s = new T.Scene(), c = new T.PerspectiveCamera(30, W / H, .1, 400), L = new T.TextureLoader(); s.background = new T.Color(0x4f5a3a); s.fog = new T.Fog(0x4f5a3a, 70, 150)
+s.add(new T.HemisphereLight(0xffffff, 0x9a8f84, 2.4)); const l = new T.DirectionalLight(0xfff4e0, 1.5); l.position.set(-4, 8, 6); s.add(l)
+// a plain painted meadow
+const g0 = document.createElement('canvas'); g0.width = g0.height = 1024; { const g = g0.getContext('2d'); g.fillStyle = '#5b6440'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 2600; i++) { const x = rnd() * 1024, y = rnd() * 1024, z = 6 + rnd() * 46; g.fillStyle = ['#66704822', '#4d573622', '#75704a1c', '#59503a1c'][i % 4]; for (const dx of [-1024, 0, 1024]) for (const dy of [-1024, 0, 1024]) { g.beginPath(); g.ellipse(x + dx, y + dy, z, z * .6, i, 0, 7); g.fill() } } }
+const gt = new T.CanvasTexture(g0); gt.wrapS = gt.wrapT = T.RepeatWrapping; gt.repeat.set(9, 9); gt.colorSpace = T.SRGBColorSpace; gt.anisotropy = 8; const floor = new T.Mesh(new T.PlaneGeometry(300, 300), new T.MeshBasicMaterial({ map: gt })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.03; s.add(floor)
+// Beryl
+const o = (await new GLTFLoader().loadAsync('/bodies/sculptor.glb')).scene; s.add(o); let k; o.traverse(m => { if (m.isSkinnedMesh) k = m }); k.visible = false
+const P = await (await fetch('/art/poses.json')).json(), B = P.bones.map(n => k.skeleton.bones.find(b => b.name === n))
+const glow = h => { h.fragmentShader = h.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n float glow = diffuseColor.a; vec3 own = diffuseColor.rgb; diffuseColor.a = 1.;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += own * glow * .9;') }
+const tex = async (f, flip, col = true) => { const t = await L.loadAsync('/art/' + f); t.flipY = flip; t.anisotropy = 8; if (col) t.colorSpace = T.SRGBColorSpace; return t }
+for (const name of ['body', 'gauntlet']) {
+  const j = await (await fetch('/art/' + name + '.json')).json(), V = j.vertices, g = new T.BufferGeometry(), F = (n, f) => new T.Float32BufferAttribute(V.flatMap(f), n)
+  g.setAttribute('position', F(3, v => [v[0], v[2], -v[1]])); g.setAttribute('normal', F(3, v => [v[3], v[5], -v[4]])); g.setAttribute('uv', F(2, v => [v[6], v[7]])); g.setIndex(j.triangles.flat())
+  g.setAttribute('skinIndex', new T.Uint16BufferAttribute(V.flatMap(v => Array.isArray(v[8]) ? v[8] : [v[8], 0, 0, 0]), 4)); g.setAttribute('skinWeight', F(4, v => v[9] || [1, 0, 0, 0]))
+  const m = new T.MeshPhongMaterial({ map: await tex(name + '_D.png', false), normalMap: await tex(name + '_N.png', false, false), specularMap: await tex(name + '_S.png', false, false), specular: 0x666666, shininess: 26 }); m.onBeforeCompile = glow
+  const w = new T.SkinnedMesh(g, m); w.frustumCulled = false; w.bind(k.skeleton, k.bindMatrix); s.add(w)
+}
+const anim = n => P.animations.find(a => a.name === 'sculptor_' + n), q1 = new T.Quaternion()
+const read = (a, t, loop) => { const n = a.frames.length - 1, f = (loop ? (t / a.length) % 1 : Math.min(1, t / a.length)) * n, i = Math.min(n - 1, Math.floor(f)), u = f - i, x = a.frames[i].bones, y = a.frames[i + 1].bones
+  return x.map((p, b) => { const z = y[b], qa = new T.Quaternion(p[3], p[4], p[5], p[6]); qa.slerp(q1.set(z[3], z[4], z[5], z[6]), u); return { p: [0, 1, 2].map(d => p[d] + (z[d] - p[d]) * u), q: qa, s: [7, 8, 9].map(d => p[d] + (z[d] - p[d]) * u) } }) }
+function pose(t, casts) { // idle, and each cast on top with a short blend
+  let out = read(anim('idle1'), t, true)
+  for (const [n, at] of casts) { const a = anim(n), d = t - at; if (d < 0 || d > a.length + .2) continue; const w = Math.min(1, d / .08) * Math.min(1, Math.max(0, (a.length + .2 - d) / .2)), z = read(a, d, false); out = out.map((b, i) => ({ p: b.p.map((v, e) => v + (z[i].p[e] - v) * w), q: b.q.clone().slerp(z[i].q, w), s: b.s.map((v, e) => v + (z[i].s[e] - v) * w) })) }
+  out.forEach((b, i) => { if (B[i]) { B[i].position.set(...b.p); B[i].quaternion.copy(b.q); B[i].scale.set(...b.s) } })
+}
+// effects: the mod's own settings (mod.json), a small copy of the game's particle rules
+const mod = await (await fetch('/art/mod.json')).json(), fx = mod.newShaper.effects, pics = {}
+for (const [n, f] of Object.entries(mod.newShaper.pictures)) pics[n] = await tex(f, true)
+const at = (v, t) => { const x = t * (v.length - 1), i = Math.max(0, Math.min(Math.floor(x), v.length - 2)); return v.length < 2 ? v[0] : v[i] + (v[i + 1] - v[i]) * (x - i) }, rgb = (v, t) => v ? [0, 1, 2].map(d => at(v.map(z => z[d]), t)) : [1, 1, 1]
+let live = [], lift = 0
+// stand-ins for what only the game can draw: its dust and flying stones, and the red-orange warning ring
+const dust = (n, z, far) => ({ layers: [
+  { picture: 'ring_edge', ground: true, burst: true, life: [.4, .4], size: [z, z * 2.6, z * 3], alpha: [.8, .4, 0], color: [[1, .82, .55]] },
+  { picture: 'smoke', burst: true, tiles: [2, 2], anyFrame: true, life: [.6, 1.5], rate: [n], ring: z * .5, ringWidth: .8, at: [0, 0, .6], dirMin: [-1, -1, .05], dirMax: [1, 1, .7], speed: [far * .5, far * 1.6], drag: 2.4, size: [z * .35, z * .8, z], sizeVary: .3, alpha: [.7, .45, 0], color: [[.66, .57, .45]], turnVary: 1, turn: [0, .12] },
+  { stone: true, burst: true, life: [.7, 1.2], rate: [Math.round(n * .8)], ring: z * .4, ringWidth: .8, at: [0, 0, .4], dirMin: [-1, -1, .9], dirMax: [1, 1, 2], speed: [far * .5, far * 1.1], force: [0, 0, -26], size: [.32], sizeVary: .6 }] })
+const warn = z => ({ layers: [{ picture: 'ring_edge', ground: true, life: [1, 1], size: [z * 2 / .92], alpha: [.75], color: [[1, .45, .2]] }] })
+const rock = new T.DodecahedronGeometry(1, 0), chip = new T.OctahedronGeometry(1, 0)
+function play(e, x, y, scale = 1) { const g = new T.Group(); g.position.set(x, 0, -y); s.add(g); const h = { g, on: true }
+  for (const Y of (typeof e === 'string' ? fx[e] : e).layers) { if (Y.ground) { const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: pics[Y.picture], transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = .015 * (lift++ % 40 + 1); m.renderOrder = (Y.sort ? 1 : 2) + lift * .001; g.add(m); live.push({ y: Y, m, h, g, age: 0, scale, ground: true }) } else live.push({ y: Y, h, g, age: 0, due: 0, list: [], scale }) } return h }
+function step(dt) { for (const e of [...live]) { const y = e.y; e.age += dt; const gone = () => { live.splice(live.indexOf(e), 1) }
+  if (e.ground) { const t = e.age / y.life[0]; if (!e.h.on) e.fade = (e.fade ?? 1) - dt / .3; if ((y.burst && t >= 1) || e.fade <= 0) { e.g.remove(e.m); gone(); continue } const f = t % 1, z = at(y.size, f) * e.scale; e.m.scale.set(z, z, 1); e.m.rotation.z = at(y.turn || [0], f) * 6.283; e.m.material.opacity = at(y.alpha || [1], f) * (e.fade ?? 1); e.m.material.color.setRGB(...rgb(y.color, f)); continue }
+  if (y.burst) { if (!e.done) { e.due = y.rate[0]; e.done = 1 } } else if (e.h.on && !(y.for && e.age > y.for)) e.due += y.rate[0] * dt
+  for (; e.due >= 1; e.due--) { let m; if (y.stone) { m = new T.Mesh(y.tint ? chip : rock, new T.MeshPhongMaterial(y.tint ? { color: new T.Color(...y.tint), emissive: new T.Color(...y.tint).multiplyScalar(.35), shininess: 60 } : { color: [0x6d6251, 0x574e42, 0x7b6e58][Math.floor(rnd() * 3)], flatShading: true })); m.rotation.set(R(0, 6), R(0, 6), 0) } else { const tx = pics[y.picture].clone(); tx.needsUpdate = true; if (y.tiles) tx.repeat.set(1 / y.tiles[0], 1 / y.tiles[1]); m = new T.Sprite(new T.SpriteMaterial({ map: tx, transparent: true, depthWrite: false, blending: y.light ? T.AdditiveBlending : T.NormalBlending })); m.renderOrder = 50 }
+    const a = rnd() * 6.283, w = y.ring ? y.ring * (1 - R(0, y.ringWidth)) : 0, A = y.at || [0, 0, 0], d0 = y.dirMin || [0, 0, 1], d1 = y.dirMax || [0, 0, 1], sp = R(...(y.speed || [0, 0]))
+    e.list.push({ m, p: [Math.cos(a) * w, Math.sin(a) * w, 0].map((x, d) => (x + A[d]) * e.scale), v: d0.map((x, d) => R(x, d1[d]) * sp), age: 0, life: R(...y.life), z: 1 + R(-1, 1) * (y.sizeVary || 0), f0: y.anyFrame ? Math.floor(rnd() * y.tiles[0] * y.tiles[1]) : 0, r: R(-1, 1) * (y.turnVary || 0), al: 1 - rnd() * (y.alphaVary || 0) }); e.g.add(m) }
+  e.list = e.list.filter(n => { n.age += dt; const f = n.age / n.life; if (f >= 1) { e.g.remove(n.m); n.m.material.map?.dispose(); n.m.material.dispose(); return false }
+    const F = y.force || [0, 0, 0], G = Math.exp(-(y.drag || 0) * dt); for (let d = 0; d < 3; d++) { n.v[d] = (n.v[d] + F[d] * dt) * G; n.p[d] += n.v[d] * dt * e.scale } if (y.stone && n.p[2] < .1) { n.p[2] = .1; n.v = [n.v[0] * .4, n.v[1] * .4, -n.v[2] * .3] }
+    n.m.position.set(n.p[0], n.p[2], -n.p[1]); const z = at(y.size, f) * n.z * e.scale
+    if (y.stone) { n.m.scale.setScalar(z * Math.min(1, (1 - f) * 4)); n.m.rotation.x += dt * 6; return true }
+    n.m.scale.set(z, z * at(y.aspect || [1], f), 1); n.m.material.rotation = (at(y.turn || [0], f) + n.r) * 6.283; n.m.material.opacity = at(y.alpha || [1], f) * n.al; n.m.material.color.setRGB(...rgb(y.color, f)); if (y.tiles) { const K = Math.floor(n.f0 + n.age * (y.fps || 0)) % (y.tiles[0] * y.tiles[1]); n.m.material.map.offset.set(K % y.tiles[0] / y.tiles[0], 1 - (Math.floor(K / y.tiles[0]) + 1) / y.tiles[1]) } return true })
+  if ((y.burst || !e.h.on || (y.for && e.age > y.for)) && !e.list.length && e.age > .05) gone() } }
+// the pillar
+const j = await (await fetch('/art/pillar.json')).json(), pg = new T.BufferGeometry(), V = j.vertices
+pg.setAttribute('position', new T.Float32BufferAttribute(V.flatMap(v => [v[0], v[2], -v[1]]), 3)); pg.setAttribute('normal', new T.Float32BufferAttribute(V.flatMap(v => [v[3], v[5], -v[4]]), 3)); pg.setAttribute('uv', new T.Float32BufferAttribute(V.flatMap(v => [v[6], v[7]]), 2)); pg.setIndex(j.triangles.flat())
+const mats = {}; for (const a of ['speed', 'heal', 'attack']) { mats[a] = new T.MeshPhongMaterial({ map: await tex('pillar_' + a + '_d.png', false), specular: 0x555555, shininess: 28 }); mats[a].onBeforeCompile = glow }
+const M = await (await fetch('/art/pillar_moves.json')).json(), key = (K, t) => { let i = 0; while (i < K.length - 2 && K[i + 1][0] <= t) i++; const [a, b] = [K[i], K[i + 1]], u = Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))); return a.slice(1).map((x, d) => x + (b[d + 1] - x) * u) }
+let shake = 0, todo = [], pillars = []
+// one pillar: pressed at t0. air = fall seconds, big = her ult, stay = seconds it stands, end = 'fly' | 'boom'
+function pillar(t0, x, y, aura, { stay, end = 'fly', big = false, air = .25, there = false }) {
+  const m = new T.Mesh(pg, mats[aura]); m.scale.setScalar(.95); m.visible = false; s.add(m); const p = { m, x, y, t0, hit: t0 + air, out: t0 + air + stay, air, end, there, warn: end === 'fly' && !big && !there ? 3 : 0 }; pillars.push(p); const held = [], n = big ? 14 : 10
+  if (!there) todo.push([t0, () => p.w = play(warn(big ? 10 : 7), x, y)])
+  todo.push([p.hit, () => { p.w && (p.w.on = false); held.push(play('beryl_cracks', x, y), play('beryl_rune_' + aura + '_' + n + 'm', x, y), play('beryl_flames_' + aura, x, y, n / 10)); p.j = play('beryl_jets', x, y); if (!there) { play('beryl_landing', x, y); play(dust(22, 4, 7), x, y); shake = Math.max(shake, .35) } }])
+  if (p.warn) todo.push([p.out - 3, () => { p.j.on = false; p.j = play('beryl_jets_hot', x, y) }])
+  todo.push([p.out, () => { held.forEach(h => h.on = false); p.j.on = false; if (end === 'fly') play('beryl_liftoff', x, y); else { play(dust(80, 7, 11), x, y); for (let i = 1; i <= 5; i++) play(dust(9, 3, 9), x + 3.2 * Math.cos(1.2566 * i), y + 3.2 * Math.sin(1.2566 * i)); shake = .7 } }])
+}
+function movePillars(t) { for (const p of pillars) { const d = t - p.out; let v = [0, 0, 0], tl = [0, 0]; p.m.visible = p.there ? true : t >= p.t0
+  if (t < p.hit) v[2] = p.there ? 0 : 14 * (p.hit - t) / p.air; else if (d >= 0) { if (p.end === 'boom' || d > .7) p.m.visible = false; else v = key(M.launch.move, d) } else if (p.warn && d > -p.warn) { v = key(M.shake.move, d + 3); tl = key(M.shake.tilt, d + 3) }
+  p.m.position.set(p.x + v[0], v[2], -(p.y + v[1])); p.m.rotation.set(tl[0] * Math.PI / 180, 0, -tl[1] * Math.PI / 180) } }
+const face = (x, y, tx, ty) => { o.position.set(x, 0, -y); o.rotation.y = Math.atan2(-(tx - x), (ty - y)) }
+const clips = {
+  q: { length: 8.4, view: [0, 3.6, 24, 37], casts: [['q_attack', .6]], make() { face(-10, -4, 3, 0); pillar(.85, 3, 0, 'speed', { stay: 5 }) } },
+  e: { length: 4.2, view: [0, 3.6, 24, 37], casts: [], make() { face(-10, -4, 3, 0); pillar(-1, 3, 0, 'attack', { stay: 2.45, end: 'boom', there: true }) } },
+  r: { length: 8, view: [2, -1.5, 34, 68], casts: [['r_attack', 1.2]], make() { face(-15, -6, 5, 0); const spots = [[-4, 9, 'speed'], [9, 11, 'heal'], [17, -1, 'attack']]; for (const [x, y, a] of spots) { pillar(-1, x, y, a, { stay: 1.95, end: 'fly', there: true }) }
+    const h = Math.atan2(6, 20); spots.forEach(([, , a], i) => pillar(1.2, 5 + 8.8 * Math.cos(h + i * 2.094), 8.8 * Math.sin(h + i * 2.094), a, { stay: 20, big: true, air: .75 })); todo.push([1.95, () => { play(dust(60, 9, 14), 5, 0); shake = 1.1 }]) } },
+}
+let C, now, casts
+function start(n) { for (const e of live) s.remove(e.g); for (const p of pillars) s.remove(p.m); live = []; pillars = []; todo = []; shake = 0; seed = 7; lift = 0; C = clips[n]; casts = C.casts; now = -1; C.make(); todo.sort((a, b) => a[0] - b[0]); while (now < -1e-6) tick(1 / 60) }
+function tick(dt) { now += dt; while (todo.length && todo[0][0] <= now) todo.shift()[1](); step(dt); shake *= Math.exp(-6 * dt) }
+function draw() { const T0 = Math.max(0, now); pose(T0 + 5, casts.map(([n, a]) => [n, a + 5])); movePillars(now); s.updateMatrixWorld(true); const [x, y, e, d] = C.view, E = e * Math.PI / 180, a = shake * .5 * Math.sin(now * 71), b = shake * .5 * Math.cos(now * 57); c.position.set(x + a, y + d * Math.sin(E) + b, d * Math.cos(E)); c.lookAt(x + a, y + b, 0); r.render(s, c) }
+window.still = (n, t) => { start(n); while (now < t) tick(1 / 60); draw(); return 1 }
+window.film = async (n, keep = null) => { start(n); const N = Math.round(C.length * FPS); for (let i = 0; i < N; i++) { draw(); if (!keep || keep.includes(i)) { const b = await new Promise(q => r.domElement.toBlob(q, 'image/jpeg', .95)); await fetch('/save/clip' + n + '-' + String(i).padStart(4, '0') + '.jpg', { method: 'POST', body: b }) } tick(1 / 60); tick(1 / 60) } return N }
+window.ready = 1
+</script>
