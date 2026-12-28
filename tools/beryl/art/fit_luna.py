@@ -72,7 +72,9 @@ for i in range(468):
 d2 = np.array(d2); print('cheek and forehead spots %d, depth added: mean %.3f, most %.3f' % (len(d2), d2.mean(), abs(d2).max()))
 two = warp(np.r_[base, s2], np.r_[np.zeros((len(base), 3)), np.c_[0 * d2, d2, 0 * d2]], .05); N = two(N); move = lambda q: two(one(q)); E = []
 
-# pass 3: chin, jaw, cheekbones, nose bridge and ears, from outlines traced on his pictures (across, height)
+# pass 3 has parts, chosen by name: brow (his pick, on its own), nose, ears, jaw, cheeks (jaw and cheeks: tried, he liked them better without)
+DO = set((sys.argv[2] if len(sys.argv) > 2 else 'brow').split(',')); NAME = sys.argv[3] if len(sys.argv) > 3 else 'lunafit'
+# chin, jaw, cheekbones, nose bridge and ears, from outlines traced on his pictures (across, height)
 FRONT = np.array([(0, 6.304), (.05, 6.312), (.10, 6.336), (.15, 6.375), (.19, 6.415), (.23, 6.44)])  # chin and jaw against the neck
 NEAR = np.array([(.161, 6.299), (.086, 6.299), (.022, 6.314), (-.074, 6.359), (-.159, 6.418), (-.207, 6.471), (-.239, 6.535)])  # the same edge in his 3/4 view
 FAR = np.array([(.340, 6.599), (.3265, 6.556), (.305, 6.503), (.284, 6.439), (.262, 6.386), (.236, 6.332), (.198, 6.306), (.161, 6.295)])  # far cheek and chin in his 3/4 view
@@ -91,7 +93,7 @@ def edge(N, a, line, across):  # going down each column: where the jaw ends and 
     return np.array(out)
 held = np.isin(tag, ['middle']) & (S_[:, 2] > 6.43)  # nose and lips on the middle line stay too
 anchor = move(S_[held | np.isin(tag, ['upper lid', 'lower lid', 'upper lip', 'lower lip', 'mouth line', 'nose wing', 'nose tip', 'brow top', 'brow low', 'skull'])]); mirror = lambda p, d: ([p, p * [-1, 1, 1]], [d, d * [-1, 1, 1]])
-for turn_ in range(5):
+for turn_ in range(5 if 'jaw' in DO else 0):
     ps, ds = [], []
     for a, line, across in ((0, FRONT, np.arange(.0, .20, .025)), (np.radians(27.4), NEAR, np.arange(.14, -.22, -.03))):
         c, s = np.cos(a), np.sin(a); e = edge(N, a, line, across); miss = []
@@ -116,11 +118,13 @@ ps, ds = [], []
 def push(x, z, d):  # a thumb on the clay
     while front(N, x, z) is None: x -= .004
     p = np.array([x, front(N, x, z), z]); i, j = mirror(p, np.array(d, float)); ps.extend(i); ds.extend(j)
-push(.225, 6.675, (.010, .008, .002)); push(.262, 6.675, (.009, .002, 0)); push(.195, 6.555, (0, .002, 0)); push(.245, 6.555, (.003, .002, 0))  # cheekbone; the cheek below stays full, like his
-push(.262, 6.475, (.004, 0, -.002)); push(.05, 6.350, (0, 0, 0)); push(0, 6.340, (0, 0, 0)); push(.09, 6.365, (0, 0, 0))  # jaw corner; the chin stays
+if 'cheeks' in DO: push(.225, 6.675, (.010, .008, .002)); push(.262, 6.675, (.009, .002, 0)); push(.195, 6.555, (0, .002, 0)); push(.245, 6.555, (.003, .002, 0))  # cheekbone; the cheek below stays full, like his
+if 'jaw' in DO: push(.262, 6.475, (.004, 0, -.002)); push(.05, 6.350, (0, 0, 0)); push(0, 6.340, (0, 0, 0)); push(.09, 6.365, (0, 0, 0))  # jaw corner; the chin stays
+if 'jaw' not in DO:
+    for x, z in ((.10, 6.70), (.18, 6.70), (.25, 6.70), (.20, 6.55), (.26, 6.50), (.10, 6.40), (.05, 6.34), (.17, 6.42)): push(x, z, (0, 0, 0))  # cheeks, jaw and chin stay
 for x, z, d in ((.055, 6.812, .013), (.10, 6.826, .017), (.15, 6.836, .017), (.20, 6.836, .013), (.235, 6.825, .008)): push(x, z, (0, d, 0))  # brow bone, stronger
 for x, z in ((.07, 6.782), (.10, 6.792), (.15, 6.796), (.20, 6.785), (.05, 6.92), (.13, 6.93), (.21, 6.92)): push(x, z, (0, 0, 0))  # sockets and forehead stay
-for z, x, wide in ((6.775, .030, .006), (6.74, .022, .010), (6.70, .022, .012), (6.66, .024, .012), (6.63, .028, .010), (6.74, .050, .007), (6.70, .050, .011), (6.66, .055, .011)): push(x, z, (wide, 0, 0))  # nose bridge
+for z, x, wide in () if 'nose' not in DO else ((6.775, .030, .006), (6.74, .022, .010), (6.70, .022, .012), (6.66, .024, .012), (6.63, .028, .010), (6.74, .050, .007), (6.70, .050, .011), (6.66, .055, .011)): push(x, z, (wide, 0, 0))  # nose bridge
 for z in (6.78, 6.74, 6.70, 6.66, 6.61): ps.append(np.array([0, front(N, 0, z), z])); ds.append(np.zeros(3))
 ps.append(np.array([0, front(N, 0, 6.822), 6.822])); ds.append(np.array([0, .007, 0]))
 anchor = move(S_[(held & (S_[:, 2] < 6.80)) | np.isin(tag, ['upper lid', 'lower lid', 'upper lip', 'lower lip', 'mouth line', 'nose wing', 'nose tip', 'skull'])])
@@ -129,9 +133,9 @@ k = np.clip((abs(N[:, 0]) - .312) / .020, 0, 1) * (N[:, 2] > 6.54) * (N[:, 2] < 
 ring_ = [set() for _ in N]
 for q in H['F']:
     for a_, b_ in zip(q, q[1:] + q[:1]): ring_[a_].add(b_); ring_[b_].add(a_)
-soften = np.clip((6.405 - N[:, 2]) / .03, 0, 1) * np.clip((N[:, 2] - 6.26) / .02, 0, 1) * (N[:, 1] > .10)
+soften = ('jaw' in DO) * np.clip((6.405 - N[:, 2]) / .03, 0, 1) * np.clip((N[:, 2] - 6.26) / .02, 0, 1) * (N[:, 1] > .10)
 for _ in range(4): N = N + (soften * .5)[:, None] * (np.array([N[list(s)].mean(0) for s in ring_]) - N)  # smooth the roll of the chin
-N = N + k * (np.c_[N[:, 0], -.025 + (N[:, 1] + .02) * 1.25, 6.6885 + (N[:, 2] - 6.6925) * 1.09] - N)  # ears as big as his
+if 'ears' in DO: N = N + k * (np.c_[N[:, 0], -.025 + (N[:, 1] + .02) * 1.25, 6.6885 + (N[:, 2] - 6.6925) * 1.09] - N)  # ears as big as his
 rim = move(S_[np.char.endswith(tag, 'lid')])
 for side in (1, -1):  # eyeballs stay round: sized with the eye opening, then set back until every bit of eyelid lies in front of them
     pair = [np.array(e['V']) for e in H['E'] if np.mean([p[0] for p in e['V']]) * side > 0]; F = [e['F'] for e in H['E'] if np.mean([p[0] for p in e['V']]) * side > 0]
@@ -143,4 +147,4 @@ for side in (1, -1):  # eyeballs stay round: sized with the eye opening, then se
             if y is not None and np.hypot(x - o[0], z - o[2]) < r * .97: lids.append([x, y, z])
     lids = np.array(lids); reach = np.sqrt((r + .0015) ** 2 - (lids[:, 0] - o[0]) ** 2 - (lids[:, 2] - o[2]) ** 2); back = max(0, (o[1] + reach - lids[:, 1]).max()); print('eye size x%.2f, radius %.3f, set back %.4f' % (sc, r, back))
     for p, g in zip(pair, F): E.append(dict(V=((p - c) * sc + o - [0, back, 0]).round(5).tolist(), F=g))
-C['lunafit'] = dict(V=N.round(5).tolist(), F=H['F'], E=E, face=H['face']); json.dump(C, open(W + 'cand.json', 'w'))
+C[NAME] = dict(V=N.round(5).tolist(), F=H['F'], E=E, face=H['face']); json.dump(C, open(W + 'cand.json', 'w'))
