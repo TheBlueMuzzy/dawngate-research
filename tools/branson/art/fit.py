@@ -93,14 +93,17 @@ for kind, side in (('Sentinel', 'Right'), ('Sanctum', 'Left')):
     save('arm_' + kind.lower(), *corners(o, lambda i: q[i], lambda i, n: full @ rot @ n, lambda i: bone))
     mid = (p.min(0) + p.max(0)) / 2; z = (p - mid) @ quarter.T; save('shield_' + kind.lower(), *corners(o, lambda i: z[i], lambda i, n: quarter @ rot @ n, lambda i: [0]))
     # his barrier (ShieldBarriers pack): the shield's own pivot, so the same way to the arm and to the thrown shield. Sanctum: dome left, rings right on one picture
-    load('/barriers/ShieldBarriers/%s_Barrier.fbx' % kind); far, near_, tri, half = [], [], [], kind == 'Sanctum'
+    load('/barriers/ShieldBarriers/%s_Barrier.fbx' % kind); far, near_, tri, ring, half = [], [], [], [], kind == 'Sanctum'
+    arm_ = lambda p: ((p - ca) @ H.T + cb) @ W[:3, :3].T + W[:3, 3]; far_ = lambda p: (p - mid) @ quarter.T
     for o in [o for o in bpy.data.objects if o.type == 'MESH']:
         p = at(o); q = ((p - ca) @ H.T + cb) @ W[:3, :3].T + W[:3, 3]; z = (p - mid) @ quarter.T; rot = np.array(o.matrix_world.to_3x3().normalized())
         a, t = corners(o, lambda i: q[i], lambda i, n: full @ rot @ n, lambda i: bone); b, _ = corners(o, lambda i: z[i], lambda i, n: quarter @ rot @ n, lambda i: [0])
         for v in a + b:
             if half: v[6] = v[6] / 2 + (0 if 'Dome' in o.name else .5)
-        tri += [[k + len(near_) for k in c] for c in t]; near_ += a; far += b
+        tri += [[k + len(near_) for k in c] for c in t]; near_ += a; far += b; ring += [half and 'Dome' not in o.name] * len(a)
     save('aura_arm_' + kind.lower(), near_, tri); save('aura_far_' + kind.lower(), far, tri)
+    marks = np.array([[0, -.3, 0], [0, .7, 0]] + ([[.64 * np.cos(k * np.pi / 4), -.27, .64 * np.sin(k * np.pi / 4)] for k in range(8)] if half else [[x, -.25, z] for x in (-.45, .45) for z in (-.58, .54)]))   # middle, along the axle, the rim (Sentinel: its corners)
+    json.dump({'ring': ring, 'arm': arm_(marks).tolist(), 'far': far_(marks).tolist()}, open(OUT + '/aura_%s_marks.json' % kind.lower(), 'w'))
 
 # ---- textures: the game wants colour + glow (alpha), normals with green down, and a shine colour ----
 def png(path, a):
@@ -154,3 +157,6 @@ for name, src, size in (('outfit', CH + 'Outfit', 2048), ('head', CH + 'Head', 1
 # the barriers' pictures: light on black
 B_ = A + '/barriers/ShieldBarriers/textures/'; whole = lambda a: np.concatenate([a, np.ones((*a.shape[:2], 1))], 2)
 png(OUT + '/aura_sentinel_D.png', whole(pic(B_ + 'Sentinel_Barrier.png', 1024))); png(OUT + '/aura_sanctum_D.png', whole(np.concatenate([pic(B_ + 'Sanctum_Dome.png', 1024), pic(B_ + 'Sanctum_Ring.png', 1024)], 1)))
+# his particle sheet (2 x 2): the ember streak and the four-point star, as light on black
+i = bpy.data.images.load(B_ + 'Barrier_Particles.png'); w, h = i.size; a = np.array(i.pixels[:], np.float32).reshape(h, w, 4)[::-1]; a = np.repeat((a[..., :1] * a[..., 3:]), 3, 2)
+png(OUT + '/mote_sentinel_D.png', whole(a[:h // 2, :w // 2])); png(OUT + '/mote_sanctum_D.png', whole(a[:h // 2, w // 2:]))

@@ -500,10 +500,16 @@ end
 local function worn( s, t )
   local m, word = modifier_Branson_Passive, ""
   local arm, aura = {}, {}
+  s.motes, s.moteFx = s.motes or {}, s.moteFx or {}
   for kind = 1, 2 do
     arm[ kind ] = s.spin == nil and not ( s.shield ~= nil and s.shield.kind == kind )
     aura[ kind ] = s.spin ~= nil or arm[ kind ] and s.held == kind         -- in R they are out on the chains
     word = word .. tostring( arm[ kind ] ) .. tostring( aura[ kind ] )
+    local motes = aura[ kind ] and alive( s.id ) and "branson_motes_" .. ( s.spin ~= nil and "far_" or "arm_" ) .. m.colours[ kind ] or nil
+    if s.motes[ kind ] ~= motes then                                       -- the particles around it
+      if s.moteFx[ kind ] ~= nil then nEffect.DestroyEffect( s.id, false, s.moteFx[ kind ] ) end
+      s.motes[ kind ], s.moteFx[ kind ] = motes, motes and keepShowing( s, motes, s.id ) or nil
+    end
   end
   if word == s.wornAs and t - ( s.wornAt or 0 ) < 3 then return end   -- again now and then: his game may still have been loading
   s.wornAs, s.wornAt = word, t

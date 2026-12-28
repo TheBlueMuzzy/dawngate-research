@@ -91,8 +91,8 @@ const about = 'Branson held the gate alone for a night with two shields: Sentine
 const lines = [
   'Chain Slam', `Branson slams the shield he isn't holding into the ground, dealing ${dmg} damage around it, up to ${y('~charge~%')} more with charge. The shield stays planted on its chain for ~planted~ seconds.<br><br>Press again, or let the time run out, to pull it back: enemies next to it on Branson's side and in its path are hooked to him.<br><br>The damage is physical while he holds ${S}, magical while he holds ${M}.`,
   'Slam a shield into the ground on its chain, hitting everyone around it. It stays planted; press again to pull it back and hook enemies to you.',
-  'Chain Shield', `Only while a shield is planted. Branson pulls himself to it and smashes the ground where he lands, dealing ${dmg} damage to enemies around him, up to ${y('~charge~%')} more with charge. The shield stays planted.<br><br>The damage is physical while he holds ${S}, magical while he holds ${M}.`,
-  'Pull yourself to your planted shield and smash the ground where you land.',
+  'Chain Shield', `Branson pulls himself to his planted shield and smashes the ground where he lands. With no shield planted, he smashes the ground where he stands. Deals ${dmg} damage to enemies around him, up to ${y('~charge~%')} more with charge. The shield stays planted.<br><br>The damage is physical while he holds ${S}, magical while he holds ${M}.`,
+  'Smash the ground around you. If a shield is planted, pull yourself to it first.',
   'Sentinel & Sanctum', `<b>Tap:</b> swap shields. While one is planted, the swap waits until it is back. ${S} blocks physical damage, ${M} magical damage.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for ~taunt~.~tauntTenths~ seconds. While holding, up to ~longest~.~longestTenths~ seconds, Branson takes ${y('~block~%')} less damage of the held shield's type and is healed for ${g('~heal~%')} of what he blocks. He is slowed and can't attack or use his other abilities.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.`,
   'Tap to swap shields. Hold to taunt nearby enemies and block, healing for part of the damage.',
   'Ironclad Retribution', `Needs ~needs~ charge. <b>Hold:</b> Branson spins with both shields out on their chains, moving faster, and can't be stunned or knocked up. His charge drains; every ${y('100')} charge deals ${y('~perCharge~')} (${g('+~addDamage~')}) physical and as much magical damage to enemies around him and lowers their Armor and Magic Resistance by up to ~shred~%. His bonus Armor and Magic Resistance are shared evenly.<br><br><b>Release:</b> both shields hook enemies in, then all remaining charge blasts outward, dealing ~blast~% more per charge. If the charge runs dry there is no blast.`,
@@ -119,8 +119,17 @@ fs.writeFileSync(path.join(art, 'shield_moves.json'), JSON.stringify({ idle: { l
 // bones nothing else hangs on (Renzo's fingers; his hands are fists): the big shields ride along with his forearms, out of sight in every move
 // that also plays where no script runs (shaper select, cards, end of a match), so the normal ones show there. The chains of R only show in R
 const NO_SCRIPT = ['sculptor_idle_only', 'sculptor_idle', 'sculptor_idle_lobby', 'idle_lobby_test', 'selected', 'hover_collectioncard', 'bake_collectioncard', 'collectioncard', 'victory_idle1', 'victory_idle2', 'defeat_idle1', 'defeat_idle2']
+// his auras (art/tomod.js, MARKS): Sanctum's rings turn, streaks fly off Sentinel's corners, stars drift around Sanctum's rim [M]
+const MARKS = JSON.parse(fs.readFileSync(path.join(mod, 'art/branson_aura_marks.json')))
+const axle = m => ({ at: m.at.map(x => +x.toFixed(3)), axis: m.axis.map(x => +x.toFixed(4)), every: 6, same: 4 })
+const unit = v => v.map(x => x / Math.hypot(...v)), away = (v, wide) => [v.map(x => +(x - wide).toFixed(3)), v.map(x => +(x + wide).toFixed(3))]
+const MOTE = {
+  sentinel: (at, out) => { const [dirMin, dirMax] = away(unit(out), .25); return { picture: 'mote_sentinel', light: true, life: [.35, .7], rate: [5], at, dirMin, dirMax, speed: [2, 4.5], drag: 1.5, size: [.9, .7, 0], sizeVary: .4, alpha: [0, 1, .7, 0], color: [[1, .75, .4], ORANGE], stretch: 1.5 } },
+  sanctum: (at, out) => { const [dirMin, dirMax] = away(unit(out), .8); return { picture: 'mote_sanctum', light: true, life: [1, 2], rate: [1.6], at, dirMin, dirMax, speed: [.2, .7], size: [.2, .9, .7, 0], sizeVary: .5, alpha: [0, 1, .8, 0], color: [[.9, .75, 1], PURPLE], turnVary: .1 } } }
+for (const k in MARKS) for (const part in MARKS[k]) { const m = MARKS[k][part]; effects[`branson_motes_${part}_${k}`] = { ...drawn(...m.rim.map((at, i) => MOTE[k](at, m.out[i]))), from: "warlock_knight_passive_glow_sparks_effect_sentinel", bone: m.bone } }
 const riders = { finger_1_R_1: { on: 'arm_2_R_1', fold: [...NO_SCRIPT, 'spin_round'] }, finger_1_L_1: { on: 'arm_2_L_1', fold: [...NO_SCRIPT, 'spin_round'] },
-  finger_1_R_2: { on: 'arm_3_R_1', level: true, only: ['spin_round'] }, finger_1_L_2: { on: 'arm_3_L_1', level: true, only: ['spin_round'] } }
+  finger_1_R_2: { on: 'arm_3_R_1', level: true, only: ['spin_round'] }, finger_1_L_2: { on: 'arm_3_L_1', level: true, only: ['spin_round'] },
+  finger_1_L_3: { on: 'arm_2_L_1', fold: [...NO_SCRIPT, 'spin_round'], turn: axle(MARKS.sanctum.arm) }, finger_1_R_3: { on: 'arm_3_L_1', level: true, only: ['spin_round'], turn: axle(MARKS.sanctum.far) } }
 // the arm with the held shield hangs lower than Raina's, so his face shows over it [M]: which way upper arm and forearm point (x = to that arm's side, y = forward, z = up)
 const LOW = Object.fromEntries(['stand', 'run', 'stop'].map(n => [n, [[.45, .62, -.8], [-.75, .5, -.35]]]))
 const low = (k, [upper, fore]) => { const right = k === 'sentinel', at = v => [right ? v[0] : -v[0], v[1], v[2]], s = right ? 'R' : 'L'; return { [`arm_1_${s}_1`]: at(upper), [`arm_2_${s}_1`]: at(fore) } }
@@ -132,7 +141,7 @@ const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Bra
   abilities: { passiveAbility: 'modifier_Branson_Passive', basicAbility: 'ability_Branson_Basic', specialAbility1: 'ability_Branson_Q_Slam', specialAbility2: 'ability_Branson_W_Shields', specialAbility3: 'ability_Branson_E_Pull', specialAbility4: 'ability_Branson_R_Spin', alternateAbility1: 'ability_Branson_Q_Back' },
   icons: Object.fromEntries(['q', 'q_back', 'w_sentinel', 'w_sanctum', 'e', 'e_dark', 'r', 'r_dark', 'p', 'taunt'].map(k => ['branson_' + k, `icon_${k}.png`])),   // drawn by ../shaper-icons
   faces: { portrait: 'icon_portrait.png', card: 'icon_card.png', minimap: 'icon_minimap.png' },
-  pictures: { ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}) },
+  pictures: { ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}), mote_sentinel: 'branson_mote_sentinel_d.png', mote_sanctum: 'branson_mote_sanctum_d.png' },
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
   // Raina's stance behind her shield, her run in it and her overhead slam [M]. As she does it = Sanctum held (left arm forward, the right one slams); mirrored = Sentinel held. pull = Kahgen's heave on the chain
   moves: Object.fromEntries(['sanctum', 'sentinel'].flatMap(k => [['stand', 'w_idle1', true], ['run', 'w_forward_run', true], ['stop', 'w_walkstop', false, .1], ['slam', 'basic_attack1', false, .1], ['pull', 'r_yank_outtro', false, .05, 'raider']]

@@ -155,7 +155,9 @@
       "spark": "spark.png",
       "smoke": "smoke.png",
       "chain_strip": "branson_chain_strip.png",
-      "chain_wave": "branson_chain_wave.png"
+      "chain_wave": "branson_chain_wave.png",
+      "mote_sentinel": "branson_mote_sentinel_d.png",
+      "mote_sanctum": "branson_mote_sanctum_d.png"
     },
     "quietMoves": [
       "sculptor_q_attack",
@@ -396,6 +398,59 @@
         "only": [
           "spin_round"
         ]
+      },
+      "finger_1_L_3": {
+        "on": "arm_2_L_1",
+        "fold": [
+          "sculptor_idle_only",
+          "sculptor_idle",
+          "sculptor_idle_lobby",
+          "idle_lobby_test",
+          "selected",
+          "hover_collectioncard",
+          "bake_collectioncard",
+          "collectioncard",
+          "victory_idle1",
+          "victory_idle2",
+          "defeat_idle1",
+          "defeat_idle2",
+          "spin_round"
+        ],
+        "turn": {
+          "at": [
+            -3.288,
+            -0.378,
+            5.542
+          ],
+          "axis": [
+            3.1725,
+            0.8118,
+            -2.118
+          ],
+          "every": 6,
+          "same": 4
+        }
+      },
+      "finger_1_R_3": {
+        "on": "arm_3_L_1",
+        "level": true,
+        "only": [
+          "spin_round"
+        ],
+        "turn": {
+          "at": [
+            16.278,
+            0,
+            0
+          ],
+          "axis": [
+            -3.9,
+            0,
+            0
+          ],
+          "every": 6,
+          "same": 4
+        }
       }
     },
     "models": {
@@ -1732,6 +1787,1374 @@
             ]
           }
         ]
+      },
+      "branson_motes_arm_sentinel": {
+        "from": "warlock_knight_passive_glow_sparks_effect_sentinel",
+        "layers": [
+          {
+            "picture": "mote_sentinel",
+            "light": true,
+            "life": [
+              0.35,
+              0.7
+            ],
+            "rate": [
+              5
+            ],
+            "at": [
+              2.18,
+              4.363,
+              7.911
+            ],
+            "dirMin": [
+              0.186,
+              -0.411,
+              0.635
+            ],
+            "dirMax": [
+              0.686,
+              0.089,
+              1.135
+            ],
+            "speed": [
+              2,
+              4.5
+            ],
+            "drag": 1.5,
+            "size": [
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              0,
+              1,
+              0.7,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.75,
+                0.4
+              ],
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "stretch": 1.5
+          },
+          {
+            "picture": "mote_sentinel",
+            "light": true,
+            "life": [
+              0.35,
+              0.7
+            ],
+            "rate": [
+              5
+            ],
+            "at": [
+              -1.713,
+              5.105,
+              6.075
+            ],
+            "dirMin": [
+              -1.211,
+              -0.148,
+              0.006
+            ],
+            "dirMax": [
+              -0.711,
+              0.352,
+              0.506
+            ],
+            "speed": [
+              2,
+              4.5
+            ],
+            "drag": 1.5,
+            "size": [
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              0,
+              1,
+              0.7,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.75,
+                0.4
+              ],
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "stretch": 1.5
+          },
+          {
+            "picture": "mote_sentinel",
+            "light": true,
+            "life": [
+              0.35,
+              0.7
+            ],
+            "rate": [
+              5
+            ],
+            "at": [
+              3.639,
+              4.135,
+              4.727
+            ],
+            "dirMin": [
+              0.694,
+              -0.49,
+              -0.474
+            ],
+            "dirMax": [
+              1.194,
+              0.01,
+              0.026
+            ],
+            "speed": [
+              2,
+              4.5
+            ],
+            "drag": 1.5,
+            "size": [
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              0,
+              1,
+              0.7,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.75,
+                0.4
+              ],
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "stretch": 1.5
+          },
+          {
+            "picture": "mote_sentinel",
+            "light": true,
+            "life": [
+              0.35,
+              0.7
+            ],
+            "rate": [
+              5
+            ],
+            "at": [
+              -0.254,
+              4.877,
+              2.891
+            ],
+            "dirMin": [
+              -0.68,
+              -0.231,
+              -1.152
+            ],
+            "dirMax": [
+              -0.18,
+              0.269,
+              -0.652
+            ],
+            "speed": [
+              2,
+              4.5
+            ],
+            "drag": 1.5,
+            "size": [
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              0,
+              1,
+              0.7,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.75,
+                0.4
+              ],
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "stretch": 1.5
+          }
+        ],
+        "bone": "finger_1_R_1"
+      },
+      "branson_motes_far_sentinel": {
+        "from": "warlock_knight_passive_glow_sparks_effect_sentinel",
+        "layers": [
+          {
+            "picture": "mote_sentinel",
+            "light": true,
+            "life": [
+              0.35,
+              0.7
+            ],
+            "rate": [
+              5
+            ],
+            "at": [
+              8.976,
+              1.841,
+              -11.841
+            ],
+            "dirMin": [
+              0.331,
+              -1.063,
+              -0.283
+            ],
+            "dirMax": [
+              0.831,
+              -0.563,
+              0.217
+            ],
+            "speed": [
+              2,
+              4.5
+            ],
+            "drag": 1.5,
+            "size": [
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              0,
+              1,
+              0.7,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.75,
+                0.4
+              ],
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "stretch": 1.5
+          },
+          {
+            "picture": "mote_sentinel",
+            "light": true,
+            "life": [
+              0.35,
+              0.7
+            ],
+            "rate": [
+              5
+            ],
+            "at": [
+              8.927,
+              5.984,
+              -10.456
+            ],
+            "dirMin": [
+              0.339,
+              0.408,
+              0.219
+            ],
+            "dirMax": [
+              0.839,
+              0.908,
+              0.719
+            ],
+            "speed": [
+              2,
+              4.5
+            ],
+            "drag": 1.5,
+            "size": [
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              0,
+              1,
+              0.7,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.75,
+                0.4
+              ],
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "stretch": 1.5
+          },
+          {
+            "picture": "mote_sentinel",
+            "light": true,
+            "life": [
+              0.35,
+              0.7
+            ],
+            "rate": [
+              5
+            ],
+            "at": [
+              5.59,
+              2.098,
+              -12.73
+            ],
+            "dirMin": [
+              -0.849,
+              -0.974,
+              -0.593
+            ],
+            "dirMax": [
+              -0.349,
+              -0.474,
+              -0.093
+            ],
+            "speed": [
+              2,
+              4.5
+            ],
+            "drag": 1.5,
+            "size": [
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              0,
+              1,
+              0.7,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.75,
+                0.4
+              ],
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "stretch": 1.5
+          },
+          {
+            "picture": "mote_sentinel",
+            "light": true,
+            "life": [
+              0.35,
+              0.7
+            ],
+            "rate": [
+              5
+            ],
+            "at": [
+              5.541,
+              6.24,
+              -11.345
+            ],
+            "dirMin": [
+              -0.893,
+              0.501,
+              -0.104
+            ],
+            "dirMax": [
+              -0.393,
+              1.001,
+              0.396
+            ],
+            "speed": [
+              2,
+              4.5
+            ],
+            "drag": 1.5,
+            "size": [
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              0,
+              1,
+              0.7,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.75,
+                0.4
+              ],
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "stretch": 1.5
+          }
+        ],
+        "bone": "finger_1_R_2"
+      },
+      "branson_motes_arm_sanctum": {
+        "from": "warlock_knight_passive_glow_sparks_effect_sentinel",
+        "layers": [
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              -0.13,
+              -4.872,
+              7.634
+            ],
+            "dirMin": [
+              -1.223,
+              -0.819,
+              0.106
+            ],
+            "dirMax": [
+              0.377,
+              0.781,
+              1.706
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              -1.399,
+              -5.124,
+              6.228
+            ],
+            "dirMin": [
+              -1.732,
+              -0.92,
+              -0.457
+            ],
+            "dirMax": [
+              -0.132,
+              0.68,
+              1.143
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              -1.317,
+              -5.134,
+              4.32
+            ],
+            "dirMin": [
+              -1.699,
+              -0.924,
+              -1.221
+            ],
+            "dirMax": [
+              -0.099,
+              0.676,
+              0.379
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              0.068,
+              -4.895,
+              3.026
+            ],
+            "dirMin": [
+              -1.145,
+              -0.828,
+              -1.738
+            ],
+            "dirMax": [
+              0.455,
+              0.772,
+              -0.138
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              1.945,
+              -4.548,
+              3.105
+            ],
+            "dirMin": [
+              -0.393,
+              -0.689,
+              -1.707
+            ],
+            "dirMax": [
+              1.207,
+              0.911,
+              -0.107
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              3.214,
+              -4.295,
+              4.51
+            ],
+            "dirMin": [
+              0.114,
+              -0.588,
+              -1.145
+            ],
+            "dirMax": [
+              1.714,
+              1.012,
+              0.455
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              3.132,
+              -4.286,
+              6.418
+            ],
+            "dirMin": [
+              0.082,
+              -0.584,
+              -0.381
+            ],
+            "dirMax": [
+              1.682,
+              1.016,
+              1.219
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              1.747,
+              -4.524,
+              7.712
+            ],
+            "dirMin": [
+              -0.473,
+              -0.68,
+              0.137
+            ],
+            "dirMax": [
+              1.127,
+              0.92,
+              1.737
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          }
+        ],
+        "bone": "finger_1_L_1"
+      },
+      "branson_motes_far_sanctum": {
+        "from": "warlock_knight_passive_glow_sparks_effect_sentinel",
+        "layers": [
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              -3.634,
+              5.747,
+              17.217
+            ],
+            "dirMin": [
+              -1.751,
+              -0.888,
+              -1.096
+            ],
+            "dirMax": [
+              -0.151,
+              0.712,
+              0.504
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              -2.948,
+              4.127,
+              17.961
+            ],
+            "dirMin": [
+              -1.477,
+              -1.536,
+              -0.798
+            ],
+            "dirMax": [
+              0.123,
+              0.064,
+              0.802
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              -1.254,
+              3.562,
+              18.64
+            ],
+            "dirMin": [
+              -0.799,
+              -1.762,
+              -0.526
+            ],
+            "dirMax": [
+              0.801,
+              -0.162,
+              1.074
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              0.457,
+              4.385,
+              18.855
+            ],
+            "dirMin": [
+              -0.114,
+              -1.433,
+              -0.44
+            ],
+            "dirMax": [
+              1.486,
+              0.167,
+              1.16
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              1.182,
+              6.112,
+              18.481
+            ],
+            "dirMin": [
+              0.176,
+              -0.742,
+              -0.59
+            ],
+            "dirMax": [
+              1.776,
+              0.858,
+              1.01
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              0.497,
+              7.732,
+              17.736
+            ],
+            "dirMin": [
+              -0.098,
+              -0.093,
+              -0.888
+            ],
+            "dirMax": [
+              1.502,
+              1.507,
+              0.712
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              -1.198,
+              8.296,
+              17.057
+            ],
+            "dirMin": [
+              -0.776,
+              0.133,
+              -1.159
+            ],
+            "dirMax": [
+              0.824,
+              1.733,
+              0.441
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          },
+          {
+            "picture": "mote_sanctum",
+            "light": true,
+            "life": [
+              1,
+              2
+            ],
+            "rate": [
+              1.6
+            ],
+            "at": [
+              -2.908,
+              7.474,
+              16.842
+            ],
+            "dirMin": [
+              -1.461,
+              -0.196,
+              -1.245
+            ],
+            "dirMax": [
+              0.139,
+              1.404,
+              0.355
+            ],
+            "speed": [
+              0.2,
+              0.7
+            ],
+            "size": [
+              0.2,
+              0.9,
+              0.7,
+              0
+            ],
+            "sizeVary": 0.5,
+            "alpha": [
+              0,
+              1,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.9,
+                0.75,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "turnVary": 0.1
+          }
+        ],
+        "bone": "finger_1_L_2"
       }
     },
     "texts": {
@@ -1742,8 +3165,8 @@
       "0x4d5b0002": "Branson slams the shield he isn't holding into the ground, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage around it, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted on its chain for ~planted~ seconds.<br><br>Press again, or let the time run out, to pull it back: enemies next to it on Branson's side and in its path are hooked to him.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
       "0x4d5b0003": "Slam a shield into the ground on its chain, hitting everyone around it. It stays planted; press again to pull it back and hook enemies to you.",
       "0x4d5b0004": "Chain Shield",
-      "0x4d5b0005": "Only while a shield is planted. Branson pulls himself to it and smashes the ground where he lands, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
-      "0x4d5b0006": "Pull yourself to your planted shield and smash the ground where you land.",
+      "0x4d5b0005": "Branson pulls himself to his planted shield and smashes the ground where he lands. With no shield planted, he smashes the ground where he stands. Deals <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
+      "0x4d5b0006": "Smash the ground around you. If a shield is planted, pull yourself to it first.",
       "0x4d5b0007": "Sentinel & Sanctum",
       "0x4d5b0008": "<b>Tap:</b> swap shields. While one is planted, the swap waits until it is back. <font color=\"#FF9933\">Sentinel</font> blocks physical damage, <font color=\"#BB66FF\">Sanctum</font> magical damage.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for ~taunt~.~tauntTenths~ seconds. While holding, up to ~longest~.~longestTenths~ seconds, Branson takes <font color=\"#FFFF99\">~block~%</font> less damage of the held shield's type and is healed for <font color=\"#55FF55\">~heal~%</font> of what he blocks. He is slowed and can't attack or use his other abilities.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.",
       "0x4d5b0009": "Tap to swap shields. Hold to taunt nearby enemies and block, healing for part of the damage.",

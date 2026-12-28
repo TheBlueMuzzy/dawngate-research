@@ -14,7 +14,14 @@ const chain = kind => { const s = read('shield_' + kind), link = read('link'), f
   return riding({ vertices: V, triangles: T }, `finger_1_${SIDE[kind]}_2`) }
 // the aura of a shield, twice in one piece: around the one on his arm, and around the one at the end of its chain. Each on a bone of its own, make.js folds one away
 const aura = kind => { const a = riding(read('aura_arm_' + kind), `finger_1_${SIDE[kind]}_1`), b = riding(read('aura_far_' + kind), `finger_1_${SIDE[kind]}_2`), n = a.vertices.length
+  // Sanctum's rings on two bones more, which turn
+  const { ring } = read(`aura_${kind}_marks`); for (const [part, bone] of [[a, 'finger_1_L_3'], [b, 'finger_1_R_3']]) part.vertices.forEach((v, i) => { if (ring[i]) v[8] = [bones.indexOf(bone), 0, 0, 0] })
   b.vertices.forEach(v => { v[0] += FAR }); return { vertices: [...a.vertices, ...b.vertices], triangles: [...a.triangles, ...b.triangles.map(t => t.map(k => k + n))] } }
+// where the auras' middles, axles and rims are, for make.js: as the mesh has them (at, axis) and in the bone the particles hang on (rim, out)
+const ib = JSON.parse(fs.readFileSync('C:/Games/Beryl-Dev/art/work/src/sculptor.json')).ib, by = (p, b, w) => [0, 1, 2].map(k => +(p[0] * ib[b][k] + p[1] * ib[b][4 + k] + p[2] * ib[b][8 + k] + w * ib[b][12 + k]).toFixed(3))
+fs.writeFileSync(`${to}/branson_aura_marks.json`, JSON.stringify(Object.fromEntries(Object.keys(SIDE).map(kind => [kind, Object.fromEntries(['arm', 'far'].map((part, n) => {
+  const m = read(`aura_${kind}_marks`)[part].map(p => [p[0] + n * FAR, p[1], p[2]]), bone = `finger_1_${SIDE[kind]}_${n + 1}`, b = bones.indexOf(bone), less = p => p.map((x, k) => x - m[0][k])
+  return [part, { bone, at: m[0], axis: less(m[1]), rim: m.slice(2).map(p => by(p, b, 1)), out: m.slice(2).map(p => by(less(p), b, 0)), front: by(less(m[1]), b, 0) }] }))]))))
 for (const name of ['outfit', 'head', 'arm_sentinel', 'arm_sanctum', 'aura_sentinel', 'aura_sanctum', 'chain_sentinel', 'chain_sanctum']) {
   const own = name.split('_')[1], j = name.startsWith('aura') ? aura(own) : name.startsWith('chain') ? chain(own) : read(name), head = [Buffer.from([bones.length]), ...bones.flatMap(b => [Buffer.from([b.length]), Buffer.from(b, 'latin1')])], n = Buffer.alloc(8); n.writeUInt32LE(j.vertices.length, 0); n.writeUInt32LE(j.triangles.length, 4)
   const v = Buffer.alloc(j.vertices.length * 40), t = Buffer.alloc(j.triangles.length * 6)
@@ -31,4 +38,4 @@ for (const p of ['outfit', 'head', 'shield_sentinel', 'shield_sanctum']) for (co
 // his chain (chain.py)
 fs.copyFileSync(`${from}/link.json`, `${to}/branson_link.json`); for (const p of ['strip', 'wave']) fs.copyFileSync(`${from}/chain_${p}.png`, `${to}/branson_chain_${p}.png`)
 for (const k of ['sentinel', 'sanctum']) for (const s of 'DNS') fs.copyFileSync(`${from}/orbit_${k}_${s}.png`, `${to}/branson_orbit_${k}_${s.toLowerCase()}.png`)
-for (const k of ['sentinel', 'sanctum']) fs.copyFileSync(`${from}/aura_${k}_D.png`, `${to}/branson_aura_${k}_d.png`)
+for (const k of ['sentinel', 'sanctum']) for (const p of ['aura', 'mote']) fs.copyFileSync(`${from}/${p}_${k}_D.png`, `${to}/branson_${p}_${k}_d.png`)

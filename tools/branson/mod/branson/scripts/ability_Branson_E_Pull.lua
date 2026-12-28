@@ -1,4 +1,5 @@
--- Branson E, Chain Shield: only while a shield is planted. He pulls himself to it and smashes where he lands. The shield stays.
+-- Branson E, Chain Shield. A shield is planted: he pulls himself to it and smashes where he lands, the shield stays.
+-- None is planted: he smashes where he stands [M].
 ability_Branson_E_Pull = nAbility.create()
 local E = ability_Branson_E_Pull
 
@@ -10,6 +11,7 @@ E.radius = { 5.5 }                    -- the smash
 E.cooldown = { 12, 11, 10, 9, 8 }
 E.speed = 65
 E.stopsShort = 1.5                    -- he lands this far before the shield
+E.windup = 0.25                       -- without a planted shield: from the key to the smash
 -- ===============================
 
 E.interfaceType = nAbilityInterfaceType.SelfCast
@@ -47,19 +49,28 @@ E[ nAbilityFns.TranslateToken ] = function( p )
 end
 E[ nAbilityFns.GetIcon ] = function( p )
   local e = ability_Branson_E_Pull
-  return branson_planted and e.icon or e.darkIcon
+  return e.icon
 end
 E[ nAbilityFns.CanUse ] = function( p )
   local s = branson and branson[ tostring( p.myObjectID ) ]
   if s == nil then return true end
-  return s.shield ~= nil and s.shield.phase == "planted" and s.bulwark == nil and s.spin == nil
+  return s.bulwark == nil and s.spin == nil and not s.throwing
 end
 E[ nAbilityFns.Tick ] = function( p )
   local e, m, me = ability_Branson_E_Pull, modifier_Branson_Passive, p.myObjectID
   local s = m.State( me )
-  if s.shield == nil or s.shield.phase ~= "planted" or s.bulwark ~= nil or s.spin ~= nil then return false end
-  if m.Rooted( me ) then return false end
+  if s.bulwark ~= nil or s.spin ~= nil or s.throwing then return false end
+  local planted = s.shield ~= nil and s.shield.phase == "planted"
+  if planted and m.Rooted( me ) then return false end
   if not nAbility.PayCooldownAndMana( true, true ) then return false end
+  if not planted then
+    nGameObject.SetAnimationState( me, m.SlamMove( me ) )
+    nThread.WaitForXSeconds( e.windup, p.snapshot )
+    if nGameObject.IsAlive( me ) and not m.Stunned( me ) and s.bulwark == nil and s.spin == nil then
+      m.Smash( s, nGameObject.GetPosition( me ), p.rank )
+    end
+    return
+  end
   local from, to = nGameObject.GetPosition( me ), s.shield.pos
   local dx, dy = to.x - from.x, to.y - from.y
   local far = math.sqrt( dx * dx + dy * dy )

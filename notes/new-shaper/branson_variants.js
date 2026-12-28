@@ -7,7 +7,9 @@ const low = L => 10 + 20 * (L - 1) / 19, E1 = [13, 12, 11, 10, 9], E2 = [14, 13,
 const V = {
   first: { full: .3, haste: L => 15 + 25 * (L - 1) / 19, q: .5, e: .5, ec: E1, w: [50, 80, 110, 140, 170], wp: .4, wc: 6, tap: [15, 30, 45, 60, 75], tp: .3 },
   C: { full: .15, haste: low, q: .5, e: .4, ec: E2, w: [40, 60, 80, 100, 120], wp: .3, wc: 10, tap: [10, 20, 30, 40, 50], tp: .2 },
-  D: { full: .15, haste: low, q: .5, e: .4, ec: E2, w: [40, 60, 80, 100, 120], wp: .3, wc: 10, tap: [10, 15, 20, 25, 30], tp: .15 } }
+F: { full: .15, haste: low, q: .5, e: .4, ec: E2, w: [40, 65, 90, 115, 140], wp: .4, wc: 6, tap: [0, 0, 0, 0, 0], tp: 0 },
+  G: { full: .15, haste: low, q: .5, e: .4, ec: E1, w: [40, 60, 80, 100, 120], wp: .3, wc: 6, tap: [0, 0, 0, 0, 0], tp: 0 },
+  H: { full: .15, haste: low, q: .5, e: .4, ec: E1, w: [50, 70, 90, 110, 130], wp: .3, wc: 6, tap: [0, 0, 0, 0, 0], tp: 0 } }
 for (const [name, L, R, P] of cases) { const all = T => o => { const k = make(o, L); return fight(k, L, R, P, T) + (Math.floor((T - .01) / 5) + 1) * (R.mid ? o.tap[R.mid - 1] + o.tp * P : 0) }
   const one = (k, T) => { const o = {}; for (const s of ['hi', 'mid', 'lo']) if (k[s] && R[s]) o[s] = k[s]; if (k.passive) o.passive = k.passive; return fight(o, L, R, P, T) }
   const row = (n, f) => console.log('  ' + n.padEnd(10), [5, 10, 30].map(T => f(T).toFixed(0)).join(' '))

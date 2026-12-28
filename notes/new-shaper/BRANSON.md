@@ -190,3 +190,11 @@ Tools: `free_stats.js` (vim of free stats, his match 2026-12-28 13:46 replayed: 
 - Passive at 100 charge: Haste 10 at level 1 to 30 at level 20 (300 to 900 vim); Q and E +15% (was 30%); regen per 5 s 3% of max Health x missing Health x charge (at half Health 9 to 31 = 160 to 555 vim). In fights on average 257 to 797 vim.
 - Peers, vim: Nissa W 450-1050 always, Raina W 225-625 always, Zeri W 240-720 always, Salous W 600-1800 while on (218-1029 averaged), Voluc E 600-1800 (240-900).
 - Ability damage 30 s: level 6 918 (tanks 1074), 11 1922 (1879), 18 with 40 Power 2764 (2753), with 150 Power 3504 (3519).
+
+### [M] 2026-12-28 ~15:50, his answers
+- "E: when no shield is planted. smash where you stand" -> BUILT (hosttest/e.lua).
+- "W tap JUST swaps the shield. the W Hold is the ability. since there is no cooldown, and I don't want there to be. a W swap is spammable and I don't want an effect from it." -> no tap bonus, ever.
+- Aura motion: "combine what you proppose with my particles I think.do both" -> BUILT: Sanctum's rings turn (riders with `turn`), streaks off Sentinel's corners, stars around Sanctum's rim (effects on a `bone`).
+- "don't worry about his resistance balancing for vim value. just the passive gains." -> only Haste and regen are priced.
+
+**Proposal 3 = proposal 2 with these changes, waits for his OK:** no W tap bonus; letting go of W bursts 40/65/90/115/140 (+40% of Power) +25% of what was blocked; the same enemy can be taunted or burst again after 6 s (no cooldown on W); E without a shield smashes in place (no dash). Ability damage 30 s: level 6 938 (tanks 1074), 11 1945 (1879), 18 with 40 Power 2800 (2753), with 150 Power 3529 (3519). Row F in branson_variants.js.

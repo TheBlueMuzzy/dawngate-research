@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..803d777
+index 0000000..379a144
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,478 @@
+@@ -0,0 +1,495 @@
 +package content
 +
 +import (
@@ -81,7 +81,17 @@ index 0000000..803d777
 +	On    string   `json:"on"`              // the bone it goes along with
 +	Level bool     `json:"level,omitempty"` // it only starts there and lies flat the way that bone points: a chain. Its mesh runs along x from 0
 +	Fold  []string `json:"fold,omitempty"`  // moves in which it is out of sight: From's (animstate names) and the shaper's own (names of Moves)
-+	Only  []string `json:"only,omitempty"`  // the shaper's own moves (names of Moves) that show it, and nothing else does
++	// Turn makes it go round and round in every move: a wheel, a ring of runes.
++	Turn *RiderTurn `json:"turn,omitempty"`
++	Only []string   `json:"only,omitempty"` // the shaper's own moves (names of Moves) that show it, and nothing else does
++}
++
++// RiderTurn is how a rider turns, in the places of its mesh.
++type RiderTurn struct {
++	At    [3]float64 `json:"at"`             // a point of the axle
++	Axis  [3]float64 `json:"axis"`           // which way the axle points
++	Every float64    `json:"every"`          // about so many seconds a turn: each move is fitted so that it ends as it began
++	Same  int        `json:"same,omitempty"` // it looks the same after 1/Same of a turn (4: a quarter), so short moves need no whole one
 +}
 +
 +// NewMove is another shaper's animation (setup/skins/newmoves.go).
@@ -156,6 +166,8 @@ index 0000000..803d777
 +	Ring bool `json:"ring,omitempty"`
 +	// Sound is the one sound it plays, by its name in the shipped events (Play_...); without it the copy is silent.
 +	Sound string `json:"sound,omitempty"`
++	// Bone hangs it on that bone of the shaper it plays on: it moves and turns along with it.
++	Bone string `json:"bone,omitempty"`
 +	// Textures are shipped textures it draws, by path, and the name in Pictures it draws instead.
 +	Textures map[string]string `json:"textures,omitempty"`
 +	// Layers draw it from scratch: From gives only the event's form then, and Hue, Alpha, Ring and Textures don't count.
@@ -273,6 +285,8 @@ index 0000000..803d777
 +			return fmt.Sprintf("effects.%s: a name of its own and from, of letters, digits and _", k)
 +		case v.Hue != nil && (*v.Hue < 0 || *v.Hue >= 360), v.Alpha < 0 || v.Alpha > 1, v.Scale < 0 || v.Scale > 10, v.Width < 0 || v.Width > 10, v.Repeat < 0 || v.Repeat > 100:
 +			return fmt.Sprintf("effects.%s: hue 0 to 359, alpha 0 to 1, scale 0 to 10", k)
++		case v.Bone != "" && !newShaperEffect.MatchString(v.Bone):
++			return fmt.Sprintf("effects.%s: bone: a name of letters, digits and _", k)
 +		case v.Sound != "" && !newShaperEffect.MatchString(v.Sound):
 +			return fmt.Sprintf("effects.%s: sound: a name of letters, digits and _", k)
 +		}
@@ -339,6 +353,9 @@ index 0000000..803d777
 +	for k, v := range n.Riders {
 +		if !newShaperEffect.MatchString(k) || !newShaperEffect.MatchString(v.On) || k == v.On {
 +			return fmt.Sprintf("riders.%s: two bones", k)
++		}
++		if t := v.Turn; t != nil && (t.Every < 0.5 || t.Every > 600 || t.Same < 0 || t.Same > 64 || t.Axis == [3]float64{}) {
++			return fmt.Sprintf("riders.%s: turn: an axis, every 0.5 to 600 seconds, same 1 to 64", k)
 +		}
 +		for _, x := range v.Only {
 +			if _, ok := n.Moves[x]; !ok {
@@ -2514,10 +2531,10 @@ index 0000000..e4cd758
 +}
 diff --git a/server/internal/setup/skins/neweffects.go b/server/internal/setup/skins/neweffects.go
 new file mode 100644
-index 0000000..af625ea
+index 0000000..d20760e
 --- /dev/null
 +++ b/server/internal/setup/skins/neweffects.go
-@@ -0,0 +1,307 @@
+@@ -0,0 +1,318 @@
 +package skins
 +
 +// The new shapers' own effects (content.NewEffect; Beryl-Dev, not in OpenDawngate): a silent copy of a shipped
@@ -2671,6 +2688,17 @@ index 0000000..af625ea
 +		}
 +		ev.Set("audio", sounds)
 +		pic.Set("name", k)
++		if bone := n.Effects[k].Bone; bone != "" {
++			v, _ := pic.Get("objectHardpoint")
++			on, _ := v.(*assetdata.Object)
++			if on == nil {
++				return fmt.Errorf("effects.%s: bone: %s has no place on an object to change", k, n.Effects[k].From)
++			}
++			on.Set("type", "body part")
++			on.Set("bodyCap", bone)
++			on.Set("attached", true)
++			pic.Set("bRotateWithObject", true)
++		}
 +		if err := put(k+".ServerEventDef", t, ev, like); err != nil {
 +			return err
 +		}
@@ -4330,10 +4358,10 @@ index 0000000..a771b51
 +}
 diff --git a/server/internal/setup/skins/newriders.go b/server/internal/setup/skins/newriders.go
 new file mode 100644
-index 0000000..76c73c9
+index 0000000..533d3ef
 --- /dev/null
 +++ b/server/internal/setup/skins/newriders.go
-@@ -0,0 +1,303 @@
+@@ -0,0 +1,325 @@
 +package skins
 +
 +// A new shaper's riders (content.NewShaper.Riders; Beryl-Dev, not in OpenDawngate): a bone nothing else hangs on (Renzo's
@@ -4360,6 +4388,25 @@ index 0000000..76c73c9
 +	bone, on, up, tip int // up = the bone it hangs on, tip = what on leads to
 +	level             bool
 +	name              string
++	turn              *content.RiderTurn
++}
++
++// turned is what its own turn does to a point of the mesh, share (0 to 1) into a move of that length.
++func (r rider) turned(share, length float64) [16]float64 {
++	same := math.Max(1, float64(r.turn.Same))
++	parts := math.Max(1, math.Round(length/r.turn.Every*same)) // whole parts, so a move that repeats has no jump
++	s, c := math.Sincos(2 * math.Pi * parts / same * share)
++	a, p := unit3(r.turn.Axis), r.turn.At
++	x, y, z, d := a[0], a[1], a[2], 1-c
++	m := [16]float64{
++		c + d*x*x, d*x*y + s*z, d*x*z - s*y, 0,
++		d*x*y - s*z, c + d*y*y, d*y*z + s*x, 0,
++		d*x*z + s*y, d*y*z - s*x, c + d*z*z, 0,
++		0, 0, 0, 1}
++	for k := 0; k < 3; k++ {
++		m[12+k] = p[k] - (p[0]*m[k] + p[1]*m[4+k] + p[2]*m[8+k])
++	}
++	return m
 +}
 +
 +// tipOf is the bone i leads to, -1 without.
@@ -4390,13 +4437,13 @@ index 0000000..76c73c9
 +				return nil, fmt.Errorf("riders.%s hangs on the rider %s: folded with it", k, m.to.Names[d])
 +			}
 +		}
-+		out = append(out, rider{bone: b, on: on, up: m.to.Parent[b], tip: m.to.tipOf(on), level: v.Level, name: k})
++		out = append(out, rider{bone: b, on: on, up: m.to.Parent[b], tip: m.to.tipOf(on), level: v.Level, name: k, turn: v.Turn})
 +	}
 +	return out, nil
 +}
 +
-+// place is the rider's own turn and move in the pose whose bones stand at w.
-+func (m *mover) place(r rider, w [][16]float64) ([4]float64, [3]float64, error) {
++// place is the rider's own turn and move in the pose whose bones stand at w, share (0 to 1) into a move of that length.
++func (m *mover) place(r rider, w [][16]float64, share, length float64) ([4]float64, [3]float64, error) {
 +	s := mulRow(stiffInverse(m.bind[r.on]), stiff(w[r.on])) // what the pose does to a point on the bone
 +	if r.level {                                            // x along the bone, z up, from where it starts
 +		if r.tip < 0 {
@@ -4409,6 +4456,9 @@ index 0000000..76c73c9
 +		}
 +		x, y = x/l, y/l
 +		s = [16]float64{x, y, 0, 0, -y, x, 0, 0, 0, 0, 1, 0, w[r.on][12], w[r.on][13], w[r.on][14], 1}
++	}
++	if r.turn != nil {
++		s = mulRow(r.turned(share, length), s)
 +	}
 +	l := mulRow(mulRow(m.bind[r.bone], s), stiffInverse(stiff(w[r.up])))
 +	return turnOf(l), [3]float64{l[12], l[13], l[14]}, nil
@@ -4424,7 +4474,7 @@ index 0000000..76c73c9
 +	for _, t := range times {
 +		w := world(t)
 +		for i, r := range riders {
-+			q, tr, err := m.place(r, w)
++			q, tr, err := m.place(r, w, t/length, length)
 +			if err != nil {
 +				return err
 +			}
