@@ -4,7 +4,7 @@
 [OpenDawngateServer](https://github.com/Aisoga/OpenDawngateServer) and the launcher Beryl runs on.
 
 - **Made from:** commit `4b13cf31c4ab08b3f231b03d02d342050b4a9425` (main, 2026-12-23, after v1.4).
-- **Size:** 42 files, about 4,400 lines added and 6 changed. Most of it is in new files.
+- **Size:** 43 files, about 5,000 lines added and 6 changed. Most of it is in new files.
 - **Licence:** GNU AGPL v3, like OpenDawngate itself (`LICENSE` here). This folder only: the rest of this repository
   has its own licence.
 - **For OpenDawngate's authors:** take, change, rewrite or leave out any of these launcher changes as you like, with no
@@ -35,8 +35,8 @@ The files are built into the game copy whether or not a game picks the mod: the 
 ## Held keys
 
 The game tells the match that an ability key went down, never that it came up. For an ability that lasts as long as its
-key is held (Branson's W and R), `launcher/heldkeys.go` presses the key once more when it comes up, and the script takes
-every second press as "let go". It starts only when the shaper's own script writes `[branson_keys_on]` into the game's
+key is held (Branson's W and R), `launcher/heldkeys.go` presses the key twice when it comes up (one may get lost), and the script takes
+the first of them as "let go" (the second is a spare, in case one gets lost). It starts only when the shaper's own script writes `[branson_keys_on]` into the game's
 log, and stops when the match ends. Limits: the keys are W and R, so a player who moved those abilities to other keys
 has to press again to let go; the word is Branson's own.
 
@@ -53,7 +53,8 @@ has to press again to let go; the word is Branson's own.
 | `effects` | New effects by name: silent copies of a shipped one with `hue`, `alpha`, `scale`, `width` and `repeat` (a rope: how wide, how often its picture repeats), `ring` (keep only the ground ring) and `sound` (one sound to keep) |
 | `silentEffects` | Copies without their sounds, nothing else changed |
 | `models` | New things by Noun name: a copy of a shipped one (`from`, one mesh) with a mesh (.json) and three textures (.png) from the mod's `art` folder; `animations` (.json) gives it moves of its own, played by scripts as `<model>_<name>` |
-| `moves` | Other shapers' animations on `from`'s skeleton (`newmoves.go`): `{ "slam_left": { "from": "guardian", "anim": "guardian_basic_attack1", "mirror": true, "loop": false, "blendIn": 0.1 } }`; scripts play them as `<key>_slam_left` |
+| `moves` | Other shapers' animations on `from`'s skeleton (`newmoves.go`): `{ "slam_left": { "from": "guardian", "anim": "guardian_basic_attack1", "mirror": true, "loop": false, "blendIn": 0.1 } }`; scripts play them as `<key>_slam_left`. Also: `still` (only its first moment), `length` (seconds), `round` (whole turns around the shaper in that time), `point` (bones that point another way: `{ "arm_1_L_1": [-1, 0, 0] }`; x = its right, y = forward, z = up) |
+| `riders` | Bones nothing else hangs on (Renzo's fingers) that go along with another bone (`newriders.go`): `{ "finger_1_R_1": { "on": "arm_2_R_1", "fold": ["selected"] } }`. A body piece on such a bone is out of sight in the moves named in `fold`, or shows only in the shaper's own moves named in `only`. For what must not show where no script runs: shaper select, cards, the end of a match. `level: true` lays it flat the way the bone points (a chain) |
 | `body` | Its own body: up to 8 weighted meshes (.mesh, format in `newbody.go`) with their textures, on `from`'s skeleton and animations. Needs `white`, which stays its look when the files are missing. A piece's `name` lets a script hide or show it: `nGameObject.SetMaterialOnOrOff( id, nUtil.SPID( name ), false )` |
 | `quietMoves` | Names of `from`'s animations it plays without what they set off themselves (Renzo's Q holds a mace that way) |
 | `pictures` | New effect pictures by name: a .png of the `art` folder |
@@ -83,6 +84,7 @@ The generated icons are found at `Heroes/<Hero>/<key>/icons/<name>.dds`.
 | `setup/skins/newmodels.go` | The new models and pictures |
 | `setup/skins/newbody.go` | The shaper's own body |
 | `setup/skins/newquiet.go` | Its copies of the base's animations without their events |
+| `setup/skins/newriders.go` | Body pieces that some moves hide, and turning or pointing a borrowed pose |
 | `setup/skins/newmoves.go` | Another shaper's animations put on this one's skeleton, mirrored if asked |
 | `setup/skins/newicons.go` | Its own icons, portrait, card and minimap face |
 | `setup/skins/newanims.go` | Their animations: the .banim files and the list of names |

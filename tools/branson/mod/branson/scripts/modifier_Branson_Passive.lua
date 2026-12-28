@@ -47,7 +47,8 @@ M.runs = { nUtil.SPID( "branson_run_sentinel" ), nUtil.SPID( "branson_run_sanctu
 M.stops = { nUtil.SPID( "branson_stop_sentinel" ), nUtil.SPID( "branson_stop_sanctum" ) }
 M.slams = { nUtil.SPID( "branson_slam_sentinel" ), nUtil.SPID( "branson_slam_sanctum" ) }
 M.pulls = { nUtil.SPID( "branson_pull_sentinel" ), nUtil.SPID( "branson_pull_sanctum" ) }   -- Kahgen's heave: over his legs' own move
-M.orbits = { nUtil.GetAsset( "branson_orbit_sentinel.Noun" ), nUtil.GetAsset( "branson_orbit_sanctum.Noun" ) }  -- they turn by themselves
+M.spinning = nUtil.SPID( "branson_spin_round" )   -- R: arms out, turning; the chains and their shields are parts of his body that only this move shows
+M.round = 0.9                -- seconds for one turn (make.js: moves.spin_round)
 M.carrier = nUtil.GetAsset( "Ability_Fireball.Noun" )   -- the unseen thing a flying shield hangs on
 local function fx( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
 M.chainFx = fx( "branson_chain" )
@@ -122,14 +123,16 @@ M.CanMove = function( who )
     or kind == nNPCType.Locus or kind == nNPCType.Nub or kind == nNPCType.GoldMine or kind == nNPCType.Ward then return false end
   return ( nAttribute.GetAttributeValue( who, nAttributeType.ImmuneToKnockback ) or 0 ) <= 0
 end
-M.Hook = function( s, who, speed )
+-- the target hangs on what pulls it (the thing the shield flies on, or himself), so both move as one
+--   on = that thing, x, y, z = its place next to it, ease = seconds to get to that place, long = seconds until it is let go
+M.Hook = function( s, who, on, x, y, z, ease, long )
   local m, q = modifier_Branson_Passive, ability_Branson_Q_Slam
   if not alive( who ) or not m.CanMove( who ) then return false end
   if flat( nGameObject.GetPosition( s.id ), nGameObject.GetPosition( who ) ) <= q.dropAt + 0.2 then return true end       -- already with him
-  local params = nTable.CreateTable()
-  nTable.SetTableValue( params, "speed", speed )
-  nModifier.RequestModifier( who, s.id, m.hookMod, s.p.snapshot, 1, kZeroVector, params )
-  show( s, "branson_hooked", nil, who )
+  s.hooks = s.hooks or {}
+  s.hooks[ tostring( who ) ] = { on = on, x = x, y = y, z = z, ease = ease, long = math.max( 0.05, long ) }
+  nModifier.RequestModifier( who, s.id, m.hookMod, s.p.snapshot, 1, kZeroVector, nil )
+  show( s, "branson_pull_hit", nil, who )
   return true
 end
 
@@ -138,11 +141,18 @@ local function wipeShield( s )
   local x = s.shield
   if x == nil then return end
   if x.chain ~= nil and x.object ~= nil then nEffect.DestroyEffect( x.object, false, x.chain ) x.chain = nil end
+  if x.trail ~= nil and x.object ~= nil then nEffect.DestroyEffect( x.object, false, x.trail ) x.trail = nil end
   if x.object ~= nil then nObjectManager.RemoveObjectById( x.object ) x.object = nil end
   s.shield = nil
 end
 M.WipeShield = wipeShield
--- a shield in the air: every player's game flies the carrier itself, the shield hangs on it
+-- the unseen thing that flies in a straight line; every player's game moves it itself. Shields and hooked enemies hang on one
+local function carrier( s, from, way, far, speed )
+  local m = modifier_Branson_Passive
+  local shot = nProjectile.SpawnProjectile( m, s.p, s.p.snapshot, m.carrier, s.id, from, way, far, 0, kNullAsset, kNullAsset, kNullAsset, speed,
+    0, 0, 0, 0, 0, 0, 0, nil, 1, 1, nProjectileFlags.NoForwardOffset )
+  return shot and nProjectile.GetProjectileObject( shot )
+end
 local function fly( s, x, from, to, speed )
   local m = modifier_Branson_Passive
   from, to = nVector.create( from.x, from.y, from.z + m.lift ), nVector.create( to.x, to.y, to.z + m.lift )
@@ -150,10 +160,8 @@ local function fly( s, x, from, to, speed )
   local way = nVector.create( ( to.x - from.x ) / far, ( to.y - from.y ) / far, 0 )
   local turn = nMathUtil.GetQuaternionFromFacingAndPosition( way, from )
   if x.object == nil then x.object = nObjectManager.CreateObject( m.nouns[ x.kind ], s.team, from, turn, 1 ) end
-  local shot = nProjectile.SpawnProjectile( m, s.p, s.p.snapshot, m.carrier, s.id, from, way, far, 0, kNullAsset, kNullAsset, kNullAsset, speed,
-    0, 0, 0, 0, 0, 0, 0, nil, 1, 1, nProjectileFlags.NoForwardOffset )
-  local carrier = shot and nProjectile.GetProjectileObject( shot )
-  if carrier ~= nil and carrier ~= kObjIDNone then nLocomotion.AttachObject( x.object, carrier, kZeroVector, false, false, 0, false ) end
+  x.carrier = carrier( s, from, way, far, speed )
+  if x.carrier ~= nil and x.carrier ~= kObjIDNone then nLocomotion.AttachObject( x.object, x.carrier, kZeroVector, false, false, 0, false ) end
   if x.chain == nil then
     x.chain = nEffect.CreateEffect( true, m.chainFx, x.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
   end
@@ -185,6 +193,18 @@ local function inHook( s, spot, home )
   end
   return list
 end
+-- the shield takes who along: just in front of it on his side, where the pull ends at dropAt from him
+local function take( s, x, who, ease )
+  local m, q = modifier_Branson_Passive, ability_Branson_Q_Slam
+  x.hooked[ tostring( who ) ] = true
+  if x.carrier == nil or x.carrier == kObjIDNone then return end
+  local at, dx, dy = nGameObject.GetPosition( who ), x.to.x - x.from.x, x.to.y - x.from.y
+  local far = math.max( 0.01, math.sqrt( dx * dx + dy * dy ) )
+  dx, dy = dx / far, dy / far
+  local side = ( at.x - x.from.x ) * -dy + ( at.y - x.from.y ) * dx       -- left or right of the line, a little of it stays
+  side = math.max( -q.hookWide, math.min( q.hookWide, side ) ) * 0.6
+  m.Hook( s, who, x.carrier, dx * q.ahead - dy * side, dy * q.ahead + dx * side, -m.lift, ease, x.long - ( now() - x.start ) )
+end
 M.Throw = function( s, way, far, qRank )
   local from = nGameObject.GetPosition( s.id )
   local to = nVector.create( from.x + way.x * far, from.y + way.y * far, from.z )
@@ -201,12 +221,14 @@ M.Recall = function( s, hook )
   if not hook then
     wipeShield( s )
   else
-    x.phase, x.start, x.from, x.to, x.hooked = "back", now(), x.pos, nGameObject.GetPosition( s.id ), {}
-    for _, who in ipairs( inHook( s, x.pos, x.to ) ) do     -- those next to it on his side go first
-      x.hooked[ tostring( who ) ] = true
-      modifier_Branson_Passive.Hook( s, who, q.returnSpeed )
-    end
+    local me = nGameObject.GetPosition( s.id )
+    local far = math.max( 0.01, flat( me, x.pos ) )
+    local short = math.min( far * 0.9, q.dropAt + q.ahead ) / far          -- it stops where those it brings are let go
+    x.phase, x.start, x.from, x.hooked = "back", now(), x.pos, {}
+    x.to = nVector.create( me.x + ( x.pos.x - me.x ) * short, me.y + ( x.pos.y - me.y ) * short, me.z )
     x.long = fly( s, x, x.from, x.to, q.returnSpeed )
+    x.trail = keepShowing( s, "branson_hook_" .. modifier_Branson_Passive.colours[ x.kind ], x.object )
+    for _, who in ipairs( inHook( s, x.from, me ) ) do take( s, x, who, q.scoop ) end   -- those next to it on his side go first
     if alive( s.id ) then nGameObject.SetOverlayAnimationState( s.id, modifier_Branson_Passive.pulls[ s.held ] ) end
   end
   local wait = nAbility.GetRankedValue( q.cooldown, rank( s, q.me ) ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
@@ -238,11 +260,9 @@ local function runShield( s, t )
     end
   else
     local share = math.min( 1, ( t - x.start ) / math.max( 0.01, x.long ) )
-    for _, who in ipairs( onLine( s, x.from, x.to, 0, share, q.hookWide ) ) do
-      if not x.hooked[ tostring( who ) ] then
-        x.hooked[ tostring( who ) ] = true
-        m.Hook( s, who, q.returnSpeed )
-      end
+    local soon = math.min( 1, share + 0.5 * m.every / math.max( 0.01, x.long ) )     -- it moves on until the next look
+    for _, who in ipairs( onLine( s, x.from, x.to, 0, soon, q.hookWide ) ) do
+      if not x.hooked[ tostring( who ) ] then take( s, x, who, q.scoop ) end
     end
     if share >= 1 then wipeShield( s ) end
   end
@@ -287,7 +307,7 @@ local function dropSpin( s )
     if one.chain ~= nil then nEffect.DestroyEffect( one.object, false, one.chain ) end
     nObjectManager.RemoveObjectById( one.object )
   end
-  if x.look ~= nil then nEffect.DestroyEffect( s.id, false, x.look ) end
+  for _, look in ipairs( x.looks or {} ) do nEffect.DestroyEffect( s.id, false, look ) end
   for _, token in ipairs( x.tokens or {} ) do nAttribute.RemoveAttributeModifier( s.id, token ) end
   s.spin = nil
 end
@@ -299,15 +319,9 @@ local function startSpin( s, t )
   for _, stat in ipairs( { "ImmuneToStunned", "ImmuneToKnockback" } ) do
     x.tokens[ #x.tokens + 1 ] = nAttribute.AddAttributeModifier( s.id, nAttributeType[ stat ], 1, nAttributeOp.kAdd )
   end
+  x.began = t
   s.spin = x
-  local at = nGameObject.GetPosition( s.id )
-  for kind = 1, 2 do
-    local way = nVector.create( kind == 1 and 1 or -1, 0, 0 )   -- opposite each other
-    local object = nObjectManager.CreateObject( m.orbits[ kind ], s.team, at, nMathUtil.GetQuaternionFromFacingAndPosition( way, at ), 1 )
-    nLocomotion.AttachObject( object, s.id, kZeroVector, false, false, 0, false )
-    x.shields[ kind ] = { object = object }
-  end
-  x.look = keepShowing( s, "branson_spin", s.id )
+  x.looks = { keepShowing( s, "branson_spin", s.id ), keepShowing( s, "branson_spin_arms", s.id ) }
 end
 -- each shield takes its own resistance: Sentinel Armor, Sanctum Magic Resistance
 local function shred( s, who, t )
@@ -344,15 +358,26 @@ local function endSpin( s, t, blast )
   if x == nil or x.ending ~= nil then return end
   x.ending, x.blast = t + r.hookTime, blast and s.charge > 0
   local at = nGameObject.GetPosition( s.id )
-  for kind, one in ipairs( x.shields ) do                -- the turning ones make place for two that fly home
-    nObjectManager.RemoveObjectById( one.object )
-    local side = kind == 1 and 1 or -1
-    local from = nVector.create( at.x + side * r.radius[ 1 ], at.y, at.z )
+  local face, turned = nGameObject.GetFacing( s.id ), ( t - x.began ) / m.round * 2 * math.pi
+  for kind = 1, 2 do                                     -- those on his arms make place for two that fly home from where they are
+    local side = kind == 1 and 1 or -1                   -- Sentinel is on his right
+    local dx, dy = face.y * side, -face.x * side
+    dx, dy = dx * math.cos( turned ) - dy * math.sin( turned ), dx * math.sin( turned ) + dy * math.cos( turned )
+    local from, one = nVector.create( at.x + dx * r.radius[ 1 ], at.y + dy * r.radius[ 1 ], at.z + 1.5 ), {}
+    x.shields[ kind ] = one
     one.object = nObjectManager.CreateObject( m.nouns[ kind ], s.team, from, kIdentityQuaternion, 1 )
     one.chain = nEffect.CreateEffect( true, m.chainFx, one.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
-    nLocomotion.AttachObject( one.object, s.id, nVector.create( side, 0, 1.5 ), false, false, r.hookTime, false )
+    local on = carrier( s, from, nVector.create( -dx, -dy, 0 ), r.radius[ 1 ] - 1, ( r.radius[ 1 ] - 1 ) / r.hookTime )
+    if on ~= nil and on ~= kObjIDNone then nLocomotion.AttachObject( one.object, on, kZeroVector, false, false, 0, false ) end
   end
-  for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), r.radius[ 1 ] ) ) do m.Hook( s, who, r.radius[ 1 ] / r.hookTime ) end
+  for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), r.radius[ 1 ] ) ) do   -- in the same time as the shields
+    local spot = nGameObject.GetPosition( who )
+    local far, stop = math.max( 0.01, flat( spot, at ) ), ability_Branson_Q_Slam.dropAt
+    if far > stop + 0.2 and m.CanMove( who ) then
+      local on = carrier( s, nVector.create( spot.x, spot.y, spot.z + m.lift ), nVector.create( ( at.x - spot.x ) / far, ( at.y - spot.y ) / far, 0 ), far - stop, ( far - stop ) / r.hookTime )
+      if on ~= nil and on ~= kObjIDNone then m.Hook( s, who, on, 0, 0, -m.lift, 0, r.hookTime ) end
+    end
+  end
 end
 local function runSpin( s, t )
   local r, m, x = ability_Branson_R_Spin, modifier_Branson_Passive, s.spin
@@ -383,11 +408,30 @@ local function runSpin( s, t )
   if s.charge <= 0 then endSpin( s, t, false ) end
 end
 
--- ---- the keys: every request of W or R turns "down" into "up" and back ----
+local function runKeys( s, t )
+  local w, m = ability_Branson_W_Shields, modifier_Branson_Passive
+  if s.w.down and not s.w.used and t - s.w.since >= w.tap + 0.05 and s.spin == nil and not s.pulling and not s.throwing and not m.Stunned( s.id ) then
+    s.w.used = true
+    startBulwark( s, t )
+  end
+  -- a tap swaps at once; while a shield is away the swap waits and comes the moment it is back
+  if s.swap and s.shield == nil and s.spin == nil and not s.throwing and s.bulwark == nil then
+    s.swap = nil
+    s.held = 3 - s.held
+    show( s, "branson_swap_" .. m.colours[ s.held ], nil, s.id )
+  end
+  if s.bulwark ~= nil and ( t >= s.bulwark.ends or m.Stunned( s.id ) ) then endBulwark( s ) end
+end
+
+-- ---- the keys. The match hears only presses: the real one when the key goes down, and two from the launcher (30 ms apart)
+-- when it comes up. A press while "down" is the end, the one right behind it only its twin: one of the three may get lost ----
+M.twin = 0.09                -- a second press this soon after the key came up belongs to it
+M.stale = 10                 -- nobody holds that long: then both presses of a key-up got lost, and this one is a new "down"
 M.Key = function( s, name, abilityRank )
   local t, key, m = now(), s[ name ], modifier_Branson_Passive
-  key.rank = abilityRank
-  if not key.down then
+  key.rank, key.heard = abilityRank, ( key.heard or 0 ) + 1
+  if not key.down and key.twin and t - key.up < m.twin then key.twin = false return end
+  if not key.down or t - key.since > m.stale then
     key.down, key.since, key.used = true, t, false
     if name == "r" and s.spin == nil and s.charge >= ability_Branson_R_Spin.needs and alive( s.id ) and not m.Stunned( s.id ) and not s.pulling then
       key.used = true
@@ -395,25 +439,16 @@ M.Key = function( s, name, abilityRank )
     end
     return
   end
-  key.down = false
+  key.down, key.up, key.twin = false, t, true
   if name == "r" then
     if key.used then endSpin( s, t, true ) end
   elseif s.bulwark ~= nil then
     endBulwark( s )
-  elseif not key.used and t - key.since < ability_Branson_W_Shields.tap + 0.06 and s.shield == nil and s.spin == nil and not s.throwing and alive( s.id ) then
-    s.held = 3 - s.held                                  -- a tap; locked while one is planted
-    show( s, "branson_swap_" .. m.colours[ s.held ], nil, s.id )
+  elseif not key.used and t - key.since < 0.6 and alive( s.id ) then              -- a tap: every one counts (runKeys)
+    s.swap = not s.swap
+    runKeys( s, t )
   end
 end
-local function runKeys( s, t )
-  local w, m = ability_Branson_W_Shields, modifier_Branson_Passive
-  if s.w.down and not s.w.used and t - s.w.since >= w.tap + 0.05 and s.spin == nil and not s.pulling and not s.throwing and not m.Stunned( s.id ) then
-    s.w.used = true
-    startBulwark( s, t )
-  end
-  if s.bulwark ~= nil and ( t >= s.bulwark.ends or m.Stunned( s.id ) ) then endBulwark( s ) end
-end
-
 -- ---- damage: Bulwark and charge. This is asked before resistances ----
 M[ nAbilityFns.ModifyDamageIncoming ] = function( p )
   local s = branson[ tostring( p.myObjectID ) ]
@@ -487,8 +522,13 @@ end
 -- which side stands forward
 local function stance( s )
   local m, index = modifier_Branson_Passive, nOverrideAnimationIndex
-  if s.stands == s.held then return end
-  s.stands = s.held
+  local want = s.spin ~= nil and s.spin.ending == nil and "spin" or s.held
+  if s.stands == want then return end
+  s.stands = want
+  if want == "spin" then
+    for _, one in ipairs( { "Idle", "Move", "MoveStop" } ) do nGameObject.SetOverrideAnimationState( s.id, index[ one ], m.spinning ) end
+    return
+  end
   nGameObject.SetOverrideAnimationState( s.id, index.Idle, m.stands[ s.held ] )
   nGameObject.SetOverrideAnimationState( s.id, index.Move, m.runs[ s.held ] )
   nGameObject.SetOverrideAnimationState( s.id, index.MoveStop, m.stops[ s.held ] )
@@ -496,7 +536,7 @@ end
 M.Tidy = function( s )
   s.stands = nil                                          -- set again when he is back
   wipeShield( s ) endBulwark( s ) dropSpin( s )
-  s.w.down, s.r.down, s.throwing, s.pulling, s.toHeal = false, false, nil, nil, nil
+  s.w.down, s.r.down, s.throwing, s.pulling, s.toHeal, s.swap = false, false, nil, nil, nil, nil
 end
 
 -- while the shield is planted the Q slot holds "pull it back" (one press, no aiming)

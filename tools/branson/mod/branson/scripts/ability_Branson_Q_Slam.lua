@@ -22,6 +22,8 @@ Q.chain = 36                          -- walking farther away than this pulls it
 Q.hookLong = 3                        -- from the shield towards him
 Q.hookBack = 0.5                      -- and this much behind it
 Q.hookWide = 1.5                      -- to each side
+Q.ahead = 0.8                         -- they hang this far in front of the shield
+Q.scoop = 0                           -- seconds to get there. Not 0 = they trail behind the shield
 Q.dropAt = 2.5                        -- the hooked land this far in front of him
 -- ===============================
 

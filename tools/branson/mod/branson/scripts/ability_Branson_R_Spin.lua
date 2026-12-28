@@ -4,14 +4,14 @@ ability_Branson_R_Spin = nAbility.create()
 local R = ability_Branson_R_Spin
 
 -- ===== values to play with =====
-R.needs = 50                          -- charge to start
+R.needs = 100                         -- charge to start: all of it, so charge may fill quickly without R being up all the time [M]
 R.drain = 12.5                        -- charge per second: 100 lasts 8 s
 R.every = 0.5                         -- seconds between hits
 R.damage = { 1.0, 1.6, 2.2 }          -- per charge burned, of EACH type
 R.damageCoefficient = 0.006           -- + this much of his Power per charge, of each type
 R.blastTimes = 1.2                    -- the blast, per charge, against the spin
-R.radius = { 6.5, 6.5, 6.5 }          -- the spin and the hook
-R.blastRadius = 7.5
+R.radius = { 19.9, 19.9, 19.9 }       -- the spin and the hook: 75% of Q's distance (make.js: SPIN, the length of the chains)
+R.blastRadius = 19.9
 R.speed = 0.25                        -- he moves this much faster
 R.shred = 0.05                        -- Armor and Magic Resistance lost per hit
 R.shredMost = 0.25

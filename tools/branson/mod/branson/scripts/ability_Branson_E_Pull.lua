@@ -30,7 +30,11 @@ E.localizedDescription = nUtil.ToGUID( "0x4d5b0005" )
 E.localizedShortDescription = nUtil.ToGUID( "0x4d5b0006" )
 E.animationState = nUtil.SPID( "sculptor_e_attack" )
 E.me = nUtil.SPID( "ability_Branson_E_Pull" )
+E.dashes = { nUtil.GetAsset( "branson_dash_sentinel.ServerEventDef" ), nUtil.GetAsset( "branson_dash_sanctum.ServerEventDef" ) }   -- Salous's dash
 nAbility.RegisterAbility( "ability_Branson_E_Pull" )
+E.Undash = function( p )
+  if p.dash ~= nil then nEffect.DestroyEffect( p.myObjectID, false, p.dash ) p.dash = nil end
+end
 
 E[ nAbilityFns.TranslateToken ] = function( p )
   local e = ability_Branson_E_Pull
@@ -64,8 +68,10 @@ E[ nAbilityFns.Tick ] = function( p )
     local part = ( far - e.stopsShort ) / far
     local spot = nVector.create( from.x + dx * part, from.y + dy * part, to.z )
     local found, free = nLocomotion.GetClosestPosition( me, spot )
+    p.dash = nEffect.CreateEffect( true, e.dashes[ s.held ], me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
     p.charge = nCharge.ChargeToPosition( e, me, kZeroVector, found and free or spot, e.speed, true )
     nCharge.WaitForChargeComplete( me )
+    e.Undash( p )
   end
   s.pulling = nil
   if not nGameObject.IsAlive( me ) then return end
@@ -74,5 +80,6 @@ end
 E[ nAbilityFns.Deactivate ] = function( p )
   local s = branson and branson[ tostring( p.myObjectID ) ]
   if s ~= nil then s.pulling = nil end
+  ability_Branson_E_Pull.Undash( p )
   if p.charge ~= nil then nCharge.ChargeCleanup( p.myObjectID, p.charge ) end
 end

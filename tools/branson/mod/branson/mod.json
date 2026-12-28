@@ -97,6 +97,36 @@
           ]
         },
         "name": "branson_sanctum_lit"
+      },
+      {
+        "mesh": "branson_chain_sentinel.mesh",
+        "diffuse": "branson_orbit_sentinel_d.png",
+        "normal": "branson_orbit_sentinel_n.png",
+        "specular": "branson_orbit_sentinel_s.png",
+        "material": {
+          "EmissiveLevel": [
+            0.8
+          ],
+          "GlowLevel": [
+            0.3
+          ]
+        },
+        "name": "branson_sentinel_chain"
+      },
+      {
+        "mesh": "branson_chain_sanctum.mesh",
+        "diffuse": "branson_orbit_sanctum_d.png",
+        "normal": "branson_orbit_sanctum_n.png",
+        "specular": "branson_orbit_sanctum_s.png",
+        "material": {
+          "EmissiveLevel": [
+            0.8
+          ],
+          "GlowLevel": [
+            0.3
+          ]
+        },
+        "name": "branson_sanctum_chain"
       }
     ],
     "stats": {
@@ -155,21 +185,57 @@
         "anim": "guardian_w_idle1",
         "mirror": false,
         "loop": true,
-        "blendIn": 0
+        "blendIn": 0,
+        "point": {
+          "arm_1_L_1": [
+            -0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.5,
+            -0.35
+          ]
+        }
       },
       "run_sanctum": {
         "from": "guardian",
         "anim": "guardian_w_forward_run",
         "mirror": false,
         "loop": true,
-        "blendIn": 0
+        "blendIn": 0,
+        "point": {
+          "arm_1_L_1": [
+            -0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.5,
+            -0.35
+          ]
+        }
       },
       "stop_sanctum": {
         "from": "guardian",
         "anim": "guardian_w_walkstop",
         "mirror": false,
         "loop": false,
-        "blendIn": 0.1
+        "blendIn": 0.1,
+        "point": {
+          "arm_1_L_1": [
+            -0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.5,
+            -0.35
+          ]
+        }
       },
       "slam_sanctum": {
         "from": "guardian",
@@ -185,26 +251,103 @@
         "loop": false,
         "blendIn": 0.05
       },
+      "spin_round": {
+        "from": "guardian",
+        "anim": "guardian_idle1",
+        "still": true,
+        "length": 0.9,
+        "round": 1,
+        "loop": true,
+        "blendIn": 0.15,
+        "point": {
+          "arm_1_R_1": [
+            1,
+            0,
+            0.06
+          ],
+          "arm_2_R_1": [
+            1,
+            0,
+            0.02
+          ],
+          "arm_3_R_1": [
+            1,
+            0,
+            0
+          ],
+          "arm_1_L_1": [
+            -1,
+            0,
+            0.06
+          ],
+          "arm_2_L_1": [
+            -1,
+            0,
+            0.02
+          ],
+          "arm_3_L_1": [
+            -1,
+            0,
+            0
+          ]
+        }
+      },
       "stand_sentinel": {
         "from": "guardian",
         "anim": "guardian_w_idle1",
         "mirror": true,
         "loop": true,
-        "blendIn": 0
+        "blendIn": 0,
+        "point": {
+          "arm_1_R_1": [
+            0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.5,
+            -0.35
+          ]
+        }
       },
       "run_sentinel": {
         "from": "guardian",
         "anim": "guardian_w_forward_run",
         "mirror": true,
         "loop": true,
-        "blendIn": 0
+        "blendIn": 0,
+        "point": {
+          "arm_1_R_1": [
+            0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.5,
+            -0.35
+          ]
+        }
       },
       "stop_sentinel": {
         "from": "guardian",
         "anim": "guardian_w_walkstop",
         "mirror": true,
         "loop": false,
-        "blendIn": 0.1
+        "blendIn": 0.1,
+        "point": {
+          "arm_1_R_1": [
+            0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.5,
+            -0.35
+          ]
+        }
       },
       "slam_sentinel": {
         "from": "guardian",
@@ -219,6 +362,56 @@
         "mirror": true,
         "loop": false,
         "blendIn": 0.05
+      }
+    },
+    "riders": {
+      "finger_1_R_1": {
+        "on": "arm_2_R_1",
+        "fold": [
+          "sculptor_idle_only",
+          "sculptor_idle",
+          "sculptor_idle_lobby",
+          "idle_lobby_test",
+          "selected",
+          "hover_collectioncard",
+          "bake_collectioncard",
+          "collectioncard",
+          "victory_idle1",
+          "victory_idle2",
+          "defeat_idle1",
+          "defeat_idle2"
+        ]
+      },
+      "finger_1_L_1": {
+        "on": "arm_2_L_1",
+        "fold": [
+          "sculptor_idle_only",
+          "sculptor_idle",
+          "sculptor_idle_lobby",
+          "idle_lobby_test",
+          "selected",
+          "hover_collectioncard",
+          "bake_collectioncard",
+          "collectioncard",
+          "victory_idle1",
+          "victory_idle2",
+          "defeat_idle1",
+          "defeat_idle2"
+        ]
+      },
+      "finger_1_R_2": {
+        "on": "arm_3_R_1",
+        "level": true,
+        "only": [
+          "spin_round"
+        ]
+      },
+      "finger_1_L_2": {
+        "on": "arm_3_L_1",
+        "level": true,
+        "only": [
+          "spin_round"
+        ]
       }
     },
     "models": {
@@ -260,68 +453,6 @@
         "diffuse": "branson_shield_sanctum_d.png",
         "normal": "branson_shield_sanctum_n.png",
         "specular": "branson_shield_sanctum_s.png",
-        "material": {
-          "DiffuseTint": [
-            1,
-            1,
-            1
-          ],
-          "SpecularTint": [
-            1,
-            1,
-            1
-          ],
-          "ReflectTint": [
-            0.12,
-            0.14,
-            0.18
-          ],
-          "EmissiveLevel": [
-            1
-          ],
-          "GlowLevel": [
-            0.4
-          ]
-        }
-      },
-      "branson_orbit_sentinel": {
-        "from": "snowQueen_crystala",
-        "mesh": "branson_orbit_sentinel.json",
-        "animations": "orbit_moves.json",
-        "diffuse": "branson_orbit_sentinel_d.png",
-        "normal": "branson_orbit_sentinel_n.png",
-        "specular": "branson_orbit_sentinel_s.png",
-        "material": {
-          "DiffuseTint": [
-            1,
-            1,
-            1
-          ],
-          "SpecularTint": [
-            1,
-            1,
-            1
-          ],
-          "ReflectTint": [
-            0.12,
-            0.14,
-            0.18
-          ],
-          "EmissiveLevel": [
-            1
-          ],
-          "GlowLevel": [
-            0.4
-          ]
-        }
-      },
-      "branson_orbit_sanctum": {
-        "from": "snowQueen_crystala",
-        "mesh": "branson_orbit_sanctum.json",
-        "animations": "orbit_moves.json",
-        "diffuse": "branson_orbit_sanctum_d.png",
-        "normal": "branson_orbit_sanctum_n.png",
-        "specular": "branson_orbit_sanctum_s.png",
         "material": {
           "DiffuseTint": [
             1,
@@ -734,6 +865,18 @@
           }
         ]
       },
+      "branson_pull_hit": {
+        "from": "raider_default_R_pull_hit_effect",
+        "sound": "Play_Raider_Ult_hit"
+      },
+      "branson_spin_arms": {
+        "from": "artificer_default_spin_armGlow",
+        "scale": 3
+      },
+      "branson_spin_hit": {
+        "from": "artificer_default_spin_impact",
+        "sound": "Play_Artificer_E_hit"
+      },
       "branson_roar": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [
@@ -779,10 +922,10 @@
               0.5
             ],
             "size": [
-              3.26,
-              12.23,
-              15.49,
-              16.3
+              4.33,
+              32.45,
+              41.1,
+              43.26
             ],
             "alpha": [
               1,
@@ -807,10 +950,10 @@
               0.7
             ],
             "size": [
-              1.63,
-              12.23,
-              15.49,
-              16.3
+              2.16,
+              32.45,
+              41.1,
+              43.26
             ],
             "alpha": [
               1,
@@ -839,7 +982,7 @@
               1.2
             ],
             "rate": [
-              26
+              40
             ],
             "ring": 3,
             "ringWidth": 0.3,
@@ -859,8 +1002,8 @@
               0.3
             ],
             "speed": [
-              5,
-              11
+              12,
+              30
             ],
             "drag": 2.5,
             "size": [
@@ -896,7 +1039,7 @@
               0.7
             ],
             "rate": [
-              40
+              60
             ],
             "at": [
               0,
@@ -914,8 +1057,8 @@
               0.9
             ],
             "speed": [
-              8,
-              17
+              16,
+              42
             ],
             "force": [
               0,
@@ -924,8 +1067,8 @@
             ],
             "drag": 1,
             "size": [
-              0.5,
-              0.35,
+              0.7,
+              0.49,
               0
             ],
             "sizeVary": 0.4,
@@ -957,7 +1100,7 @@
               0.7
             ],
             "rate": [
-              40
+              60
             ],
             "at": [
               0,
@@ -975,8 +1118,8 @@
               0.9
             ],
             "speed": [
-              8,
-              17
+              16,
+              42
             ],
             "force": [
               0,
@@ -985,8 +1128,8 @@
             ],
             "drag": 1,
             "size": [
-              0.5,
-              0.35,
+              0.7,
+              0.49,
               0
             ],
             "sizeVary": 0.4,
@@ -1023,14 +1166,14 @@
               2
             ],
             "size": [
-              14.13
+              43.26
             ],
             "turn": [
               0,
               1
             ],
             "alpha": [
-              0.45
+              0.22
             ],
             "color": [
               [
@@ -1048,9 +1191,9 @@
               0.45
             ],
             "rate": [
-              40
+              110
             ],
-            "ring": 6.5,
+            "ring": 19.9,
             "ringWidth": 0.06,
             "at": [
               0,
@@ -1088,9 +1231,9 @@
               0.45
             ],
             "rate": [
-              40
+              110
             ],
-            "ring": 6.5,
+            "ring": 19.9,
             "ringWidth": 0.06,
             "at": [
               0,
@@ -1121,6 +1264,15 @@
             ]
           }
         ]
+      },
+      "branson_dash_sentinel": {
+        "from": "salous_default_echo_dash_effect",
+        "hue": 28,
+        "sound": "Play_Salous_Q_dash"
+      },
+      "branson_hook_sentinel": {
+        "from": "raider_default_R_return_hook_effect",
+        "hue": 28
       },
       "branson_hit_sentinel": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
@@ -1359,6 +1511,15 @@
             ]
           }
         ]
+      },
+      "branson_dash_sanctum": {
+        "from": "salous_default_echo_dash_effect",
+        "hue": 272,
+        "sound": "Play_Salous_Q_dash"
+      },
+      "branson_hook_sanctum": {
+        "from": "raider_default_R_return_hook_effect",
+        "hue": 272
       },
       "branson_hit_sanctum": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
@@ -1610,10 +1771,10 @@
       "0x4d5b0005": "Only while a shield is planted. Branson pulls himself to it and smashes the ground where he lands, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
       "0x4d5b0006": "Pull yourself to your planted shield and smash the ground where you land.",
       "0x4d5b0007": "Sentinel & Sanctum",
-      "0x4d5b0008": "<b>Tap:</b> swap shields. Not while one is planted. <font color=\"#FF9933\">Sentinel</font> blocks physical damage, <font color=\"#BB66FF\">Sanctum</font> magical damage.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for ~taunt~.~tauntTenths~ seconds. While holding, up to ~longest~.~longestTenths~ seconds, Branson takes <font color=\"#FFFF99\">~block~%</font> less damage of the held shield's type and is healed for <font color=\"#55FF55\">~heal~%</font> of what he blocks. He is slowed and can't attack or use his other abilities.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.",
+      "0x4d5b0008": "<b>Tap:</b> swap shields. While one is planted, the swap waits until it is back. <font color=\"#FF9933\">Sentinel</font> blocks physical damage, <font color=\"#BB66FF\">Sanctum</font> magical damage.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for ~taunt~.~tauntTenths~ seconds. While holding, up to ~longest~.~longestTenths~ seconds, Branson takes <font color=\"#FFFF99\">~block~%</font> less damage of the held shield's type and is healed for <font color=\"#55FF55\">~heal~%</font> of what he blocks. He is slowed and can't attack or use his other abilities.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.",
       "0x4d5b0009": "Tap to swap shields. Hold to taunt nearby enemies and block, healing for part of the damage.",
       "0x4d5b000a": "Ironclad Retribution",
-      "0x4d5b000b": "Needs ~needs~ charge. <b>Hold:</b> Branson spins with both shields, moving faster, and can't be stunned or knocked up. His charge drains; every <font color=\"#FFFF99\">100</font> charge deals <font color=\"#FFFF99\">~perCharge~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical and as much magical damage to enemies around him and lowers their Armor and Magic Resistance by up to ~shred~%. His bonus Armor and Magic Resistance are shared evenly.<br><br><b>Release:</b> both shields hook enemies in, then all remaining charge blasts outward, dealing ~blast~% more per charge. If the charge runs dry there is no blast.",
+      "0x4d5b000b": "Needs ~needs~ charge. <b>Hold:</b> Branson spins with both shields out on their chains, moving faster, and can't be stunned or knocked up. His charge drains; every <font color=\"#FFFF99\">100</font> charge deals <font color=\"#FFFF99\">~perCharge~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical and as much magical damage to enemies around him and lowers their Armor and Magic Resistance by up to ~shred~%. His bonus Armor and Magic Resistance are shared evenly.<br><br><b>Release:</b> both shields hook enemies in, then all remaining charge blasts outward, dealing ~blast~% more per charge. If the charge runs dry there is no blast.",
       "0x4d5b000c": "Hold to spin with both shields, burning charge. Release to hook enemies in and blast them with what is left.",
       "0x4d5b000d": "Vanguard's Resolve",
       "0x4d5b000e": "All of Branson's bonus Armor and Magic Resistance go to the shield he holds: Armor with <font color=\"#FF9933\">Sentinel</font>, Magic Resistance with <font color=\"#BB66FF\">Sanctum</font>. Being hit by the damage type it blocks builds charge, up to 100. Charge never fades; dying costs him half.<br><br>Charge gives up to <font color=\"#FFFF99\">~haste~</font> Haste and makes Chain Slam and Chain Shield stronger.",

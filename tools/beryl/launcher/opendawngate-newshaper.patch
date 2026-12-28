@@ -1,13 +1,14 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..3b12a95
+index 0000000..17765ee
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,429 @@
+@@ -0,0 +1,469 @@
 +package content
 +
 +import (
 +	"fmt"
++	"math"
 +	"regexp"
 +	"strings"
 +)
@@ -51,6 +52,9 @@ index 0000000..3b12a95
 +	QuietMoves []string `json:"quietMoves,omitempty"`
 +	// Moves are other shapers' animations on its skeleton, by the name its scripts play them: <key>_<name>.
 +	Moves map[string]NewMove `json:"moves,omitempty"`
++	// Riders are bones nothing else hangs on that go along with another bone, by name: what the body has on one is out of
++	// sight in some moves (a big shield in shaper select, where no script runs to hide it).
++	Riders map[string]NewRider `json:"riders,omitempty"`
 +	// Pictures are new effect textures by name: a PNG of the mod's art folder, for NewEffect.Textures.
 +	Pictures map[string]string `json:"pictures,omitempty"`
 +	// Art is the mod's art/<file> by file name (modc.NewShapersIn reads them).
@@ -72,6 +76,14 @@ index 0000000..3b12a95
 +	Material map[string][]float32 `json:"material,omitempty"`
 +}
 +
++// NewRider is a bone that goes along with another (setup/skins/newriders.go).
++type NewRider struct {
++	On    string   `json:"on"`              // the bone it goes along with
++	Level bool     `json:"level,omitempty"` // it only starts there and lies flat the way that bone points: a chain. Its mesh runs along x from 0
++	Fold  []string `json:"fold,omitempty"`  // From's moves (animstate names) in which it is out of sight
++	Only  []string `json:"only,omitempty"`  // the shaper's own moves (names of Moves) that show it, and nothing else does
++}
++
 +// NewMove is another shaper's animation (setup/skins/newmoves.go).
 +type NewMove struct {
 +	From    string  `json:"from"`              // guardian
@@ -79,6 +91,11 @@ index 0000000..3b12a95
 +	Mirror  bool    `json:"mirror,omitempty"`  // left and right change places
 +	Loop    bool    `json:"loop,omitempty"`    // a stance or a run
 +	BlendIn float64 `json:"blendIn,omitempty"` // seconds
++	Still   bool    `json:"still,omitempty"`   // only its first moment, held
++	Length  float64 `json:"length,omitempty"`  // seconds, when not its own
++	Round   float64 `json:"round,omitempty"`   // turns around the shaper's own middle in that time, against the clock seen from above
++	// Point are bones that point another way than in the borrowed move: x to its right, y forward, z up.
++	Point map[string][3]float64 `json:"point,omitempty"`
 +}
 +
 +// NewBodyPiece is one mesh of a new shaper's body with its own textures.
@@ -299,6 +316,29 @@ index 0000000..3b12a95
 +	for k, v := range n.Moves {
 +		if !newShaperEffect.MatchString(k) || !newShaperEffect.MatchString(v.From) || !newShaperEffect.MatchString(v.Anim) || !(v.BlendIn >= 0 && v.BlendIn <= 2) {
 +			return fmt.Sprintf("moves.%s: names of letters, digits and _, and a blendIn of 0 to 2 seconds", k)
++		}
++	}
++	for k, v := range n.Moves {
++		if !(v.Length >= 0 && v.Length <= 20) || !(math.Abs(v.Round) <= 20) || len(v.Point) > 32 {
++			return fmt.Sprintf("moves.%s: a length of 0 to 20 seconds, a round of 20 turns at most, 32 points at most", k)
++		}
++		for b, p := range v.Point {
++			if !newShaperEffect.MatchString(b) || !(math.Abs(p[0])+math.Abs(p[1])+math.Abs(p[2]) > 0) || !(math.Abs(p[0])+math.Abs(p[1])+math.Abs(p[2]) < 1000) {
++				return fmt.Sprintf("moves.%s: point.%s: a bone and a direction", k, b)
++			}
++		}
++	}
++	if len(n.Riders) > 8 {
++		return "riders: 8 at most"
++	}
++	for k, v := range n.Riders {
++		if !newShaperEffect.MatchString(k) || !newShaperEffect.MatchString(v.On) || k == v.On {
++			return fmt.Sprintf("riders.%s: two bones", k)
++		}
++		for _, x := range v.Only {
++			if _, ok := n.Moves[x]; !ok {
++				return fmt.Sprintf("riders.%s: only: no move %q", k, x)
++			}
 +		}
 +	}
 +	if len(n.Body) > 8 || len(n.Body) > 0 && !n.White {
@@ -533,10 +573,10 @@ index a11d45a..43adebe 100644
  func startProcess(exe string, o StartOptions) (*Game, error) {
 diff --git a/server/internal/launcher/heldkeys.go b/server/internal/launcher/heldkeys.go
 new file mode 100644
-index 0000000..4738c97
+index 0000000..42ff054
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys.go
-@@ -0,0 +1,81 @@
+@@ -0,0 +1,94 @@
 +package launcher
 +
 +import (
@@ -548,7 +588,8 @@ index 0000000..4738c97
 +
 +// Held keys (Beryl-Dev, not in OpenDawngate): a new shaper's ability that lasts as long as its key is down. The game
 +// tells the match only that a key went down, never that it came up. So while the player plays such a shaper, this
-+// presses the key once more when it comes up; the ability's script takes every second press as "let go".
++// presses the key twice when it comes up. The ability's script takes a press while it thinks "down" as "let go" and the
++// one right behind it as its twin: so a press that gets lost on its way can't leave down and up the wrong way round.
 +//
 +// It does nothing until the shaper's own script says so: that writes heldKeysOn into the game's log (a line the game
 +// logs for an ability name it doesn't know) when the player's shaper is one of these. Leaving the match ends it.
@@ -566,6 +607,7 @@ index 0000000..4738c97
 +const (
 +	heldKeysTick  = 5 * time.Millisecond
 +	heldKeysAfter = 25 * time.Millisecond // the real key-up reaches the game first
++	heldKeysTwin  = 30 * time.Millisecond // and the second press follows the first
 +)
 +
 +// heldKeysTail reads what the game adds to its log and keeps whether the last word was on.
@@ -607,29 +649,41 @@ index 0000000..4738c97
 +	return t.on
 +}
 +
-+// heldKey is one key's state: step says whether it just came up after it went down in the game.
-+type heldKey struct{ down, ours bool }
++// heldKey is one key: whether it is down, and whether it went down in the game.
++type heldKey struct {
++	down, ours bool
++	left       int           // presses still to send
++	at         time.Duration // when the next is due
++}
 +
-+func (k *heldKey) step(down, inGame bool) bool {
-+	up := k.down && !down && k.ours
++// step says whether to press the key in the game now.
++func (k *heldKey) step(down, inGame bool, now time.Duration) bool {
 +	if down && !k.down {
-+		k.ours = inGame
++		k.ours, k.left = inGame, 0 // the game gets this one itself
++	}
++	if !down && k.down && k.ours {
++		k.left, k.at = 2, now+heldKeysAfter
 +	}
 +	k.down = down
-+	return up
++	if k.left == 0 || now < k.at {
++		return false
++	}
++	k.left, k.at = k.left-1, now+heldKeysTwin
++	return true
 +}
 diff --git a/server/internal/launcher/heldkeys_test.go b/server/internal/launcher/heldkeys_test.go
 new file mode 100644
-index 0000000..f747740
+index 0000000..fddaabd
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_test.go
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,123 @@
 +package launcher
 +
 +import (
 +	"os"
 +	"path/filepath"
 +	"testing"
++	"time"
 +)
 +
 +func TestHeldKeysTail(t *testing.T) {
@@ -663,21 +717,92 @@ index 0000000..f747740
 +	want(true, "a new, shorter log")
 +}
 +
++// keyMatch plays the match as Branson's script does (modifier_Branson_Passive.lua, M.Key).
++type keyMatch struct {
++	down, used, twin bool
++	swaps, holds     int
++	since, up        time.Duration
++	heard            []time.Duration // presses on their way
++}
++
++func (m *keyMatch) step(now time.Duration) {
++	for len(m.heard) > 0 && now >= m.heard[0] {
++		m.heard = m.heard[1:]
++		switch {
++		case !m.down && m.twin && now-m.up < 90*time.Millisecond:
++			m.twin = false
++		case !m.down:
++			m.down, m.since, m.used = true, now, false
++		default:
++			m.down, m.up, m.twin = false, now, true
++			if !m.used {
++				m.swaps++
++			}
++		}
++	}
++	if m.down && !m.used && now-m.since >= 400*time.Millisecond {
++		m.used = true
++		m.holds++
++	}
++}
++
++// playKey holds the key at the times of holds (from, to); lost says which presses never arrive.
++func playKey(holds [][2]int, lag time.Duration, lost int) *keyMatch {
++	m, k, sent, was := &keyMatch{}, &heldKey{}, 0, false
++	press := func(now time.Duration) {
++		if sent++; sent != lost {
++			m.heard = append(m.heard, now+lag)
++		}
++	}
++	for ms := 0; ms <= holds[len(holds)-1][1]+500; ms += 5 {
++		now, down := time.Duration(ms)*time.Millisecond, false
++		for _, h := range holds {
++			down = down || ms >= h[0] && ms < h[1]
++		}
++		if down && !was {
++			press(now) // the real key reaches the game itself
++		}
++		was = down
++		if k.step(down, true, now) {
++			press(now)
++		}
++		m.step(now)
++	}
++	return m
++}
++
 +func TestHeldKey(t *testing.T) {
-+	var k heldKey
-+	for i, s := range []struct{ down, front, press bool }{
-+		{false, true, false}, {true, true, false}, {true, true, false}, {false, true, true}, {false, true, false}, // held and let go
-+		{true, true, false}, {false, false, true}, // let go after switching windows: the game must hear of it
-+		{true, false, false}, {true, true, false}, {false, true, false}, // went down in another window: not ours
-+	} {
-+		if k.step(s.down, s.front) != s.press {
-+			t.Fatalf("step %d: press is %v", i, !s.press)
++	const lag = 40 * time.Millisecond
++	taps := [][2]int{{100, 180}, {600, 660}, {800, 900}, {1500, 1530}, {1650, 1850}, {1950, 2000}}
++	if m := playKey(taps, lag, 0); m.swaps != 6 || m.holds != 0 || m.down {
++		t.Errorf("six taps: %d swaps, %d holds, down %v", m.swaps, m.holds, m.down)
++	}
++	if m := playKey([][2]int{{100, 1500}, {2500, 5600}}, lag, 0); m.swaps != 0 || m.holds != 2 || m.down {
++		t.Errorf("two holds: %d swaps, %d holds, down %v", m.swaps, m.holds, m.down)
++	}
++	// any one press gets lost: every tap still swaps, and what comes after is the right way round
++	for n := 1; n <= 15; n++ {
++		if m := playKey([][2]int{{100, 180}, {1100, 1180}, {2100, 2180}, {3100, 3180}, {4100, 4180}}, lag, n); m.swaps != 5 || m.holds != 0 || m.down {
++			t.Errorf("press %d lost: %d swaps, %d holds, down %v", n, m.swaps, m.holds, m.down)
++		}
++	}
++	// one of a hold's: it still ends, and the tap after it swaps
++	for n := 2; n <= 3; n++ {
++		if m := playKey([][2]int{{100, 1500}, {2500, 2580}}, lag, n); m.swaps != 1 || m.holds != 1 || m.down {
++			t.Errorf("hold, press %d lost: %d swaps, %d holds, down %v", n, m.swaps, m.holds, m.down)
++		}
++	}
++	// down in another window: not ours
++	k := &heldKey{}
++	for i, s := range []struct{ down, front bool }{{true, false}, {true, true}, {false, true}, {false, true}} {
++		if k.step(s.down, s.front, time.Duration(i)*100*time.Millisecond) {
++			t.Error("pressed for a key that went down in another window")
 +		}
 +	}
 +}
 diff --git a/server/internal/launcher/heldkeys_windows.go b/server/internal/launcher/heldkeys_windows.go
 new file mode 100644
-index 0000000..dcbb3ac
+index 0000000..defd3d7
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_windows.go
 @@ -0,0 +1,76 @@
@@ -709,6 +834,7 @@ index 0000000..dcbb3ac
 +	fake := os.Getenv(testHeldKeysEnv)
 +	tail, on := newHeldKeysTail(log), false
 +	keys := make([]heldKey, len(heldKeys))
++	began := time.Now()
 +	for n := 0; ; n++ {
 +		wait := heldKeysTick
 +		if !on {
@@ -737,8 +863,7 @@ index 0000000..dcbb3ac
 +				s, _, _ := procGetAsyncKeyState.Call(uintptr(vk))
 +				down = s&0x8000 != 0
 +			}
-+			if keys[i].step(down, front) {
-+				time.Sleep(heldKeysAfter)
++			if keys[i].step(down, front, time.Since(began)) {
 +				pressKey(pid, vk)
 +			}
 +		}
@@ -1008,15 +1133,17 @@ index 0000000..ff9136d
 +}
 diff --git a/server/internal/setup/modc/newmoves_test.go b/server/internal/setup/modc/newmoves_test.go
 new file mode 100644
-index 0000000..7e748f8
+index 0000000..f12cc7a
 --- /dev/null
 +++ b/server/internal/setup/modc/newmoves_test.go
-@@ -0,0 +1,48 @@
+@@ -0,0 +1,93 @@
 +package modc
 +
 +import (
++	"math"
 +	"os"
 +	"path/filepath"
++	"slices"
 +	"strings"
 +	"testing"
 +
@@ -1044,8 +1171,10 @@ index 0000000..7e748f8
 +		t.Fatal(err)
 +	}
 +	files, text := map[string]bool{}, ""
++	made := map[string][]byte{}
 +	for _, f := range out.Files {
 +		files[f.Name] = true
++		made[f.Name] = f.Data
 +		if strings.HasSuffix(f.Name, "BGAnimStates_branson.animstate") {
 +			text = string(f.Data)
 +		}
@@ -1059,6 +1188,47 @@ index 0000000..7e748f8
 +		t.Error("the list lost its end:", text[max(0, len(text)-300):])
 +	}
 +	t.Log(text[max(0, len(text)-420):])
++
++	// the riders: every move of the list has its copy; the big shields are folded away where no script runs, and only there
++	if strings.Contains(strings.ToLower(text), "shared/animations/sculptor_select") {
++		t.Error("shaper select still plays Renzo's own files")
++	}
++	size := func(state, bone string) float64 {
++		_, rest, ok := strings.Cut(text, "animstate "+state)
++		if !ok {
++			t.Fatal("no state", state)
++		}
++		_, rest, _ = strings.Cut(rest, "-path \"")
++		name, _, _ := strings.Cut(rest, "\"")
++		a, err := skins.ReadAnim(made[name], name)
++		if err != nil {
++			t.Fatal(state, name, err)
++		}
++		if a.Name != strings.TrimSuffix(filepath.Base(name), ".banim") { // or the game doesn't play it
++			t.Errorf("%s is called %q inside", name, a.Name)
++		}
++		return a.Tracks[bone+".scale"].Values[0][0]
++	}
++	for bone, r := range list[0].Riders {
++		for _, state := range []string{"selected", "sculptor_idle_lobby", "sculptor_death", "flail", "branson_stand_sentinel", "branson_slam_sanctum", "branson_spin_round"} {
++			want := 1.0
++			if slices.Contains(r.Fold, state) || len(r.Only) > 0 && !slices.Contains(r.Only, strings.TrimPrefix(state, "branson_")) {
++				want = 0.001
++			}
++			if got := size(state, bone); math.Abs(got-want) > 1e-4 {
++				t.Errorf("%s in %s: size %g, not %g", bone, state, got, want)
++			}
++		}
++	}
++	if to := os.Getenv("OWN_MOVES"); to != "" { // the files, for TestOwnPoses
++		for name, data := range made {
++			if strings.HasSuffix(name, ".banim") {
++				if err := os.WriteFile(filepath.Join(to, filepath.Base(name)), data, 0o644); err != nil {
++					t.Fatal(err)
++				}
++			}
++		}
++	}
 +}
 diff --git a/server/internal/setup/modc/newquiet_test.go b/server/internal/setup/modc/newquiet_test.go
 new file mode 100644
@@ -1954,10 +2124,10 @@ index 0000000..eae478d
 +}
 diff --git a/server/internal/setup/skins/newbody.go b/server/internal/setup/skins/newbody.go
 new file mode 100644
-index 0000000..ca26d2e
+index 0000000..ada761a
 --- /dev/null
 +++ b/server/internal/setup/skins/newbody.go
-@@ -0,0 +1,229 @@
+@@ -0,0 +1,244 @@
 +package skins
 +
 +// A new shaper's own body (content.NewBodyPiece; Beryl-Dev, not in OpenDawngate): weighted meshes of ours on the base
@@ -2097,6 +2267,7 @@ index 0000000..ca26d2e
 +		}
 +	}
 +	var meshes, parts, mats []*bmdl.Node
++	reach := map[int][]float32{} // a chain that only one move shows: its own box, not the shaper's (what the mouse finds)
 +	var pics []snap.File
 +	for i, p := range n.Body {
 +		name := fmt.Sprintf("%s_body%d", n.Key, i+1)
@@ -2106,6 +2277,8 @@ index 0000000..ca26d2e
 +		}
 +		var vb, ib []byte
 +		tan := mesh.tangents()
++		own := len(n.Riders[dm.BoneNames[int(mesh.Vertices[0][8])]].Only) > 0
++		far := float32(0)
 +		for q, v := range mesh.Vertices {
 +			t := tan[q]
 +			out := make([]byte, stride)
@@ -2113,8 +2286,16 @@ index 0000000..ca26d2e
 +				v[12], v[13], v[14], v[15]}, [4]int{int(v[8]), int(v[9]), int(v[10]), int(v[11])}, out)
 +			vb = append(vb, out...)
 +			for k := 0; k < 3; k++ {
++				if own {
++					far = max(far, float32(math.Abs(v[k])))
++					continue
++				}
 +				lo[k], hi[k] = min(lo[k], float32(v[k])), max(hi[k], float32(v[k]))
 +			}
++		}
++		if own {
++			far += 10 // it turns around him, from his hand
++			reach[i] = boundsOf([3]float32{-far, -far, -far}, [3]float32{far, far, far})
 +		}
 +		for _, t := range mesh.Triangles {
 +			for _, x := range t {
@@ -2161,8 +2342,12 @@ index 0000000..ca26d2e
 +	}
 +	box := boundsOf(lo, hi)
 +	for i := range meshes {
-+		meshes[i].F["bounds"], parts[i].F["bounds"] = box, box
-+		parts[i].F["submeshes"].([]*bmdl.Node)[0].F["bounds"] = box
++		b := box
++		if reach[i] != nil {
++			b = reach[i]
++		}
++		meshes[i].F["bounds"], parts[i].F["bounds"] = b, b
++		parts[i].F["submeshes"].([]*bmdl.Node)[0].F["bounds"] = b
 +	}
 +	model.F["bounds"] = box
 +	model.F["meshes"], model.F["mesh_count"] = meshes, uint32(len(meshes))
@@ -3374,10 +3559,10 @@ index 0000000..1cc8b11
 +}
 diff --git a/server/internal/setup/skins/newmoves.go b/server/internal/setup/skins/newmoves.go
 new file mode 100644
-index 0000000..c650d45
+index 0000000..5a56531
 --- /dev/null
 +++ b/server/internal/setup/skins/newmoves.go
-@@ -0,0 +1,369 @@
+@@ -0,0 +1,393 @@
 +package skins
 +
 +// A new shaper's borrowed moves (content.NewShaper.Moves; Beryl-Dev, not in OpenDawngate): another shaper's animation put
@@ -3388,6 +3573,7 @@ index 0000000..c650d45
 +import (
 +	"fmt"
 +	"math"
++	"slices"
 +	"strings"
 +
 +	"dawngate/server/internal/content"
@@ -3591,7 +3777,7 @@ index 0000000..c650d45
 +}
 +
 +// movedBanim is like (a .banim of to's) playing a, the other's animation.
-+func (m *mover) movedBanim(like []byte, name string, a *Anim, mirror bool) ([]byte, error) {
++func (m *mover) movedBanim(like []byte, name string, a *Anim, v content.NewMove, riders []rider, folded func(string) bool) ([]byte, error) {
 +	t, err := bmdl.Parse(like)
 +	if err != nil {
 +		return nil, err
@@ -3600,10 +3786,21 @@ index 0000000..c650d45
 +	if len(anims) != 1 || a.Length <= 0 {
 +		return nil, fmt.Errorf("%d animations, not 1, or no length", len(anims))
 +	}
-+	times := frameTimes(a.Length, int(math.Ceil(a.Length*moveRate))+1)
++	length := a.Length
++	if v.Length > 0 {
++		length = v.Length
++	}
++	times := frameTimes(length, int(math.Ceil(length*moveRate))+1)
 +	var poses []rigPose
 +	for _, x := range times {
-+		p := m.at(a, x, mirror)
++		from := x / length * a.Length
++		if v.Still {
++			from = 0
++		}
++		p, err := m.pose(m.at(a, from, v.Mirror), v, x/length)
++		if err != nil {
++			return nil, err
++		}
 +		if n := len(poses); n > 0 { // the short way from key to key
 +			for i, q := range p.q {
 +				l := poses[n-1].q[i]
@@ -3615,7 +3812,7 @@ index 0000000..c650d45
 +		poses = append(poses, p)
 +	}
 +	an := anims[0]
-+	an.F["name"], an.F["name_hash"], an.F["frame_time"] = name, bmdl.FNV1(name), float32(a.Length)
++	an.F["name"], an.F["name_hash"], an.F["frame_time"] = name, bmdl.FNV1(name), float32(length)
 +	an.F["events"], an.F["event_count"] = []*bmdl.Node(nil), uint32(0)
 +	index := map[string]int{}
 +	for i, n := range m.to.Names {
@@ -3630,14 +3827,14 @@ index 0000000..c650d45
 +		if !ok {
 +			return nil, fmt.Errorf("a channel %s", n)
 +		}
-+		still := []float64{0, a.Length}
++		still := []float64{0, length}
 +		switch n[dot+1:] {
 +		case "rotate":
 +			var v [][]float64
 +			for _, p := range poses {
 +				v = append(v, []float64{p.q[i][0], p.q[i][1], p.q[i][2], p.q[i][3]})
 +			}
-+			setChannel(c, a.Length, times, v)
++			setChannel(c, length, times, v)
 +			if m.pair[i] >= 0 {
 +				turned++
 +			}
@@ -3647,20 +3844,24 @@ index 0000000..c650d45
 +				for _, p := range poses {
 +					v = append(v, []float64{p.t[0][0], p.t[0][1], p.t[0][2]})
 +				}
-+				setChannel(c, a.Length, times, v)
++				setChannel(c, length, times, v)
 +				continue
 +			}
 +			x := m.to.Trans[i]
-+			setChannel(c, a.Length, still, [][]float64{x[:], x[:]})
++			setChannel(c, length, still, [][]float64{x[:], x[:]})
 +		case "scale":
 +			x := m.to.Scale[i]
-+			setChannel(c, a.Length, still, [][]float64{x[:], x[:]})
++			setChannel(c, length, still, [][]float64{x[:], x[:]})
 +		default:
 +			return nil, fmt.Errorf("a channel %s", n)
 +		}
 +	}
 +	if turned < 20 {
 +		return nil, fmt.Errorf("only %d bones move", turned)
++	}
++	at := 0
++	if err := m.ride(an, length, riders, folded, func(float64) [][16]float64 { at++; return m.to.world(poses[at-1]) }); err != nil {
++		return nil, err
 +	}
 +	return bmdl.Write(t)
 +}
@@ -3728,7 +3929,15 @@ index 0000000..c650d45
 +			return nil, "", fmt.Errorf("%s: %w", k, err)
 +		}
 +		name := n.Key + "_" + k
-+		if b, err = movers[v.From].movedBanim(like, name, a, v.Mirror); err != nil {
++		riders, err := movers[v.From].ridersOf(n)
++		if err != nil {
++			return nil, "", err
++		}
++		folded := func(r string) bool { // a rider that belongs to some moves shows only in those
++			o := n.Riders[r].Only
++			return len(o) > 0 && !slices.Contains(o, k)
++		}
++		if b, err = movers[v.From].movedBanim(like, name, a, v, riders, folded); err != nil {
 +			return nil, "", fmt.Errorf("%s: %w", k, err)
 +		}
 +		files = append(files, snap.File{Name: to + name + ".banim", Data: b})
@@ -3749,10 +3958,10 @@ index 0000000..c650d45
 +}
 diff --git a/server/internal/setup/skins/newmoves_test.go b/server/internal/setup/skins/newmoves_test.go
 new file mode 100644
-index 0000000..a20f25a
+index 0000000..5113c31
 --- /dev/null
 +++ b/server/internal/setup/skins/newmoves_test.go
-@@ -0,0 +1,126 @@
+@@ -0,0 +1,180 @@
 +package skins
 +
 +import (
@@ -3762,6 +3971,8 @@ index 0000000..a20f25a
 +	"path/filepath"
 +	"strings"
 +	"testing"
++
++	"dawngate/server/internal/content"
 +)
 +
 +// TestNewMoves puts Raina's and Kahgen's moves on Renzo's skeleton (BERYL_COPY = a copy's Dawngate folder): the limbs point where hers
@@ -3826,7 +4037,7 @@ index 0000000..a20f25a
 +			t.Fatal(err)
 +		}
 +		for _, mirror := range []bool{false, true} {
-+			nb, err := m.movedBanim(like, name, a, mirror)
++			nb, err := m.movedBanim(like, name, a, content.NewMove{Mirror: mirror}, nil, nil)
 +			if err != nil {
 +				t.Fatal(name, err)
 +			}
@@ -3879,12 +4090,64 @@ index 0000000..a20f25a
 +		}
 +	}
 +}
++
++// TestOwnPoses writes a folder of a new shaper's own moves (OWN_MOVES, from modc's TestBransonMoves) for the viewer: MOVES_OUT.
++func TestOwnPoses(t *testing.T) {
++	dir, from, to := os.Getenv("BERYL_COPY"), os.Getenv("OWN_MOVES"), os.Getenv("MOVES_OUT")
++	if dir == "" || from == "" || to == "" {
++		t.Skip("BERYL_COPY, OWN_MOVES or MOVES_OUT not set")
++	}
++	raw, err := os.ReadFile(filepath.Join(dir, "game", "Data", "Sculptor.snap"))
++	if err != nil {
++		t.Fatal(err)
++	}
++	_, tree, _, err := readModel(raw, "Heroes/Sculptor/default/models/sculptor.bmdl")
++	if err != nil {
++		t.Fatal(err)
++	}
++	r, err := rigOf(tree)
++	if err != nil {
++		t.Fatal(err)
++	}
++	out := &Poses{Bones: r.Names, Parents: r.Parent}
++	list, _ := filepath.Glob(filepath.Join(from, "*.banim"))
++	for _, f := range list {
++		b, err := os.ReadFile(f)
++		if err != nil {
++			t.Fatal(err)
++		}
++		a, err := ReadAnim(b, f)
++		if err != nil {
++			t.Fatal(f, err)
++		}
++		ap := AnimPoses{Name: strings.TrimSuffix(filepath.Base(f), ".banim"), Length: a.Length}
++		for _, x := range frameTimes(a.Length, 25) {
++			fp := FramePoses{Time: x}
++			for i, n := range r.Names {
++				q, tr, sc := r.local(i, a, x)
++				if k, ok := a.Tracks[n+".scale"]; ok {
++					if v := k.sample(x); len(v) >= 3 {
++						sc = [3]float64{v[0], v[1], v[2]}
++					}
++				}
++				fp.Bones = append(fp.Bones, glTRS(q, tr, sc))
++			}
++			ap.Frames = append(ap.Frames, fp)
++		}
++		out.Animations = append(out.Animations, ap)
++	}
++	b, _ := json.Marshal(out)
++	if err := os.WriteFile(to, b, 0o644); err != nil {
++		t.Fatal(err)
++	}
++	t.Log(len(list), "moves")
++}
 diff --git a/server/internal/setup/skins/newquiet.go b/server/internal/setup/skins/newquiet.go
 new file mode 100644
-index 0000000..84127fb
+index 0000000..a771b51
 --- /dev/null
 +++ b/server/internal/setup/skins/newquiet.go
-@@ -0,0 +1,103 @@
+@@ -0,0 +1,120 @@
 +package skins
 +
 +// A new shaper's quiet moves (content.NewShaper.QuietMoves; Beryl-Dev, not in OpenDawngate): its own copies of the base
@@ -3922,7 +4185,7 @@ index 0000000..84127fb
 +
 +func (g *game) quietMoves(n content.NewShaper, hero string, archive func(string) ([]byte, error), src *botprofiles.CatalogSource,
 +	put func(string, *assetdata.Type, *assetdata.Object, []byte, ...string) error, nouns ...*assetdata.Object) error {
-+	if len(n.QuietMoves)+len(n.Moves) == 0 {
++	if len(n.QuietMoves)+len(n.Moves)+len(n.Riders) == 0 {
 +		return nil
 +	}
 +	v, _ := nouns[0].Get("characterAnimationData")
@@ -3968,6 +4231,23 @@ index 0000000..84127fb
 +		list = list[:i] + `"` + to + m + `.banim"` + list[i+len(old)+2:]
 +		src.Files = append(src.Files, snap.File{Name: to + m + ".banim", Data: b})
 +	}
++	if len(n.Riders) > 0 {
++		quiet := map[string][]byte{}
++		for _, f := range src.Files {
++			quiet[strings.ToLower(f.Name)] = f.Data
++		}
++		l, rode, err := g.riderMoves(n, to, list, func(name string) ([]byte, error) {
++			if b := quiet[strings.ToLower(name)]; b != nil {
++				return b, nil
++			}
++			return ha.read(name)
++		}, archive)
++		if err != nil {
++			return fmt.Errorf("riders: %w", err)
++		}
++		list = l
++		src.Files = append(src.Files, rode...)
++	}
 +	files, more, err := g.moves(n, to, archive)
 +	if err != nil {
 +		return fmt.Errorf("moves: %w", err)
@@ -3987,6 +4267,315 @@ index 0000000..84127fb
 +		o.Set("characterAnimationData", n.Class()+".CharacterAnimation")
 +	}
 +	return put(n.Class()+".CharacterAnimation", at, ca, like)
++}
+diff --git a/server/internal/setup/skins/newriders.go b/server/internal/setup/skins/newriders.go
+new file mode 100644
+index 0000000..76c73c9
+--- /dev/null
++++ b/server/internal/setup/skins/newriders.go
+@@ -0,0 +1,303 @@
++package skins
++
++// A new shaper's riders (content.NewShaper.Riders; Beryl-Dev, not in OpenDawngate): a bone nothing else hangs on (Renzo's
++// fingers) that goes along with another bone in every move, so a piece of the body on it can be folded away by the moves
++// that shouldn't show it. No script runs in shaper select or at the end of a match, so only a move can hide something there.
++
++import (
++	"fmt"
++	"math"
++	"regexp"
++	"strings"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/bmdl"
++	"dawngate/server/internal/setup/snap"
++)
++
++const (
++	foldedSize = 0.001 // not 0: a bone must stay invertible
++	moveUp     = 2     // the model's z
++)
++
++type rider struct {
++	bone, on, up, tip int // up = the bone it hangs on, tip = what on leads to
++	level             bool
++	name              string
++}
++
++// tipOf is the bone i leads to, -1 without.
++func (r *Rig) tipOf(i int) int {
++	for k, d := range r.Parent {
++		if d == i {
++			return k
++		}
++	}
++	return -1
++}
++
++func (m *mover) ridersOf(n content.NewShaper) ([]rider, error) {
++	index := map[string]int{}
++	for i, x := range m.to.Names {
++		index[x] = i
++	}
++	var out []rider
++	for _, k := range sortedKeys(n.Riders) {
++		v := n.Riders[k]
++		b, ok := index[k]
++		on, ok2 := index[v.On]
++		if !ok || !ok2 || m.to.Parent[b] < 0 {
++			return nil, fmt.Errorf("riders.%s: no such bones", k)
++		}
++		for d := m.to.Parent[b]; d >= 0; d = m.to.Parent[d] {
++			if _, ok := n.Riders[m.to.Names[d]]; ok {
++				return nil, fmt.Errorf("riders.%s hangs on the rider %s: folded with it", k, m.to.Names[d])
++			}
++		}
++		out = append(out, rider{bone: b, on: on, up: m.to.Parent[b], tip: m.to.tipOf(on), level: v.Level, name: k})
++	}
++	return out, nil
++}
++
++// place is the rider's own turn and move in the pose whose bones stand at w.
++func (m *mover) place(r rider, w [][16]float64) ([4]float64, [3]float64, error) {
++	s := mulRow(stiffInverse(m.bind[r.on]), stiff(w[r.on])) // what the pose does to a point on the bone
++	if r.level {                                            // x along the bone, z up, from where it starts
++		if r.tip < 0 {
++			return [4]float64{}, [3]float64{}, fmt.Errorf("riders.%s: its bone leads nowhere", r.name)
++		}
++		x, y := w[r.tip][12]-w[r.on][12], w[r.tip][13]-w[r.on][13]
++		l := math.Hypot(x, y)
++		if l < 1e-6 {
++			x, y, l = 1, 0, 1
++		}
++		x, y = x/l, y/l
++		s = [16]float64{x, y, 0, 0, -y, x, 0, 0, 0, 0, 1, 0, w[r.on][12], w[r.on][13], w[r.on][14], 1}
++	}
++	l := mulRow(mulRow(m.bind[r.bone], s), stiffInverse(stiff(w[r.up])))
++	return turnOf(l), [3]float64{l[12], l[13], l[14]}, nil
++}
++
++// ride writes the riders' channels into an animation; world gives the bones at a time.
++func (m *mover) ride(an *bmdl.Node, length float64, riders []rider, folded func(string) bool, world func(float64) [][16]float64) error {
++	if len(riders) == 0 {
++		return nil
++	}
++	times := frameTimes(length, int(math.Ceil(length*moveRate))+1)
++	turns, moves := make([][][]float64, len(riders)), make([][][]float64, len(riders))
++	for _, t := range times {
++		w := world(t)
++		for i, r := range riders {
++			q, tr, err := m.place(r, w)
++			if err != nil {
++				return err
++			}
++			if n := len(turns[i]); n > 0 {
++				if l := turns[i][n-1]; q[0]*l[0]+q[1]*l[1]+q[2]*l[2]+q[3]*l[3] < 0 {
++					q = [4]float64{-q[0], -q[1], -q[2], -q[3]}
++				}
++			}
++			turns[i], moves[i] = append(turns[i], q[:]), append(moves[i], tr[:])
++		}
++	}
++	chs, _ := an.F["channels"].([]*bmdl.Node)
++	for _, r := range riders { // most moves name no size for a bone that keeps its own
++		var like *bmdl.Node
++		has := false
++		for _, c := range chs {
++			n, _ := c.F["name"].(string)
++			has = has || n == r.name+".scale"
++			if n == r.name+".translate" {
++				like = c
++			}
++		}
++		if !has && like != nil {
++			c := like.Clone()
++			c.F["name"], c.F["attr_hash"] = r.name+".scale", bmdl.FNV1("scale")
++			chs = append(chs, c)
++		}
++	}
++	an.F["channels"], an.F["channel_count"] = chs, uint32(len(chs))
++	for i, r := range riders {
++		size := 1.0
++		if folded(r.name) {
++			size = foldedSize
++		}
++		set := 0
++		for _, c := range chs {
++			switch n, _ := c.F["name"].(string); n {
++			case r.name + ".rotate":
++				setChannel(c, length, times, turns[i])
++			case r.name + ".translate":
++				setChannel(c, length, times, moves[i])
++			case r.name + ".scale":
++				setChannel(c, length, []float64{0, length}, [][]float64{{size, size, size}, {size, size, size}})
++			default:
++				continue
++			}
++			set++
++		}
++		if set != 3 {
++			return fmt.Errorf("riders.%s: %d of its 3 channels", r.name, set)
++		}
++	}
++	return nil
++}
++
++var (
++	stateLine = regexp.MustCompile(`(?i)^\s*animstate\s+(\S+)`)
++	bankLine  = regexp.MustCompile(`(?i)^(\s*(?:intro|outro)?anim\s+-path\s+")([^"]+)(".*)$`)
++)
++
++// riderMoves gives every move of list (the base's animations, by state) a copy in which the riders ride.
++func (g *game) riderMoves(n content.NewShaper, to, list string, read func(string) ([]byte, error), archive func(string) ([]byte, error)) (string, []snap.File, error) {
++	own, _, _, err := g.rigIn(n.From, archive)
++	if err != nil {
++		return "", nil, err
++	}
++	m, err := newMover(own, own)
++	if err != nil {
++		return "", nil, err
++	}
++	riders, err := m.ridersOf(n)
++	if err != nil {
++		return "", nil, err
++	}
++	var files []snap.File
++	made, state := map[string]string{}, ""
++	lines := strings.Split(list, "\n")
++	for i, line := range lines {
++		if strings.HasPrefix(strings.TrimSpace(line), "#") {
++			continue
++		}
++		if s := stateLine.FindStringSubmatch(line); s != nil {
++			state = s[1]
++			continue
++		}
++		p := bankLine.FindStringSubmatch(line)
++		if p == nil {
++			continue
++		}
++		folded := func(name string) bool {
++			v := n.Riders[name]
++			if len(v.Only) > 0 {
++				return true
++			}
++			for _, x := range v.Fold {
++				if x == state {
++					return true
++				}
++			}
++			return false
++		}
++		key := strings.ToLower(p[2])
++		for _, r := range riders {
++			if folded(r.name) {
++				key += "|" + r.name
++			}
++		}
++		if made[key] == "" {
++			raw, err := read(p[2])
++			if err != nil {
++				return "", nil, err
++			}
++			a, err := ReadAnim(raw, p[2])
++			if err != nil {
++				return "", nil, err
++			}
++			t, err := bmdl.Parse(raw)
++			if err != nil {
++				return "", nil, err
++			}
++			anims, _ := t.Root.F["anims"].([]*bmdl.Node)
++			if len(anims) != 1 || a.Length <= 0 {
++				return "", nil, fmt.Errorf("%s: %d animations, not 1, or no length", p[2], len(anims))
++			}
++			err = m.ride(anims[0], a.Length, riders, folded, func(t float64) [][16]float64 {
++				p := rigPose{}
++				for i := range own.Names {
++					q, tr, _ := own.local(i, a, t)
++					p.q, p.t = append(p.q, q), append(p.t, tr)
++				}
++				return own.world(p)
++			})
++			if err != nil {
++				return "", nil, fmt.Errorf("%s: %w", p[2], err)
++			}
++			name := fmt.Sprintf("%s_ride%d", n.Key, len(made)+1)
++			anims[0].F["name"], anims[0].F["name_hash"] = name, bmdl.FNV1(name) // the game looks it up by its file's name
++			b, err := bmdl.Write(t)
++			if err != nil {
++				return "", nil, err
++			}
++			made[key] = to + name + ".banim"
++			files = append(files, snap.File{Name: made[key], Data: b})
++		}
++		lines[i] = p[1] + made[key] + p[3]
++	}
++	if len(files) == 0 {
++		return "", nil, fmt.Errorf("no moves in the list")
++	}
++	return strings.Join(lines, "\n"), files, nil
++}
++
++// pose changes a borrowed pose at t as the move asks: bones pointed another way, a whole turn around the shaper.
++func (m *mover) pose(p rigPose, v content.NewMove, share float64) (rigPose, error) {
++	for i, n := range m.to.Names { // from the body outward
++		to, ok := v.Point[n]
++		if !ok {
++			continue
++		}
++		tip := m.to.tipOf(i)
++		if tip < 0 {
++			return p, fmt.Errorf("point.%s: it leads nowhere", n)
++		}
++		w := m.to.world(p)
++		a := unit3([3]float64{w[tip][12] - w[i][12], w[tip][13] - w[i][13], w[tip][14] - w[i][14]})
++		b := unit3(to)
++		turned := mulRow(w[i], shortest(a, b))
++		if k := m.to.Parent[i]; k >= 0 {
++			turned = mulRow(turned, stiffInverse(stiff(w[k])))
++		}
++		p.q[i] = turnOf(stiff(turned))
++	}
++	if v.Round != 0 {
++		s, c := math.Sincos(2 * math.Pi * v.Round * share)
++		round := [16]float64{c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}
++		root := mulRow(rowLocal(p.q[0], p.t[0], [3]float64{1, 1, 1}), round)
++		p.q[0], p.t[0] = turnOf(root), [3]float64{root[12], root[13], root[14]}
++	}
++	return p, nil
++}
++
++func unit3(v [3]float64) [3]float64 {
++	l := math.Sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2])
++	if l < 1e-9 {
++		return [3]float64{1, 0, 0}
++	}
++	return [3]float64{v[0] / l, v[1] / l, v[2] / l}
++}
++
++// shortest is the row-vector matrix that turns the direction a into b the short way.
++func shortest(a, b [3]float64) [16]float64 {
++	k := [3]float64{a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]}
++	s, c := math.Sqrt(k[0]*k[0]+k[1]*k[1]+k[2]*k[2]), a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
++	if s < 1e-9 {
++		if c > 0 {
++			return [16]float64{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}
++		}
++		k = [3]float64{-a[1], a[0], 0} // half a turn around anything across
++		if math.Abs(a[2]) > 0.9 {
++			k = [3]float64{0, -a[2], a[1]}
++		}
++		s, c = 0, -1
++	}
++	k = unit3(k)
++	d := 1 - c
++	x, y, z := k[0], k[1], k[2]
++	return [16]float64{
++		c + d*x*x, d*x*y + s*z, d*x*z - s*y, 0,
++		d*x*y - s*z, c + d*y*y, d*y*z + s*x, 0,
++		d*x*z + s*y, d*y*z - s*x, c + d*z*z, 0,
++		0, 0, 0, 1}
 +}
 diff --git a/server/internal/setup/skins/newring_test.go b/server/internal/setup/skins/newring_test.go
 new file mode 100644

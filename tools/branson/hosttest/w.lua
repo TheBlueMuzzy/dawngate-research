@@ -18,3 +18,28 @@ S[14]=function() ok(not s().w.down,'key-up arrives while stunned') return .8 end
 S[15]=function() cast(Q,at(12,0)) return .8 end
 S[16]=function() cast(W) return .5 end
 S[17]=function() ok(s().bulwark~=nil and s().shield~=nil,'Bulwark with a shield planted') cast(W) return .1 end
+-- every tap swaps; one while a shield is away waits for it; a quick double tap is two
+S[18]=function() modifier_Branson_Passive.WipeShield(s()) nAbility.SetCooldownRemaining(T.b,0,Q) T.k=s().held cast(W) return .1 end
+S[19]=function() cast(W) return .12 end
+S[20]=function() ok(s().held==3-T.k,'tap: swapped') cast(W) return .1 end
+S[21]=function() cast(W) return .12 end
+S[22]=function() cast(W) return .1 end
+S[23]=function() cast(W) return .12 end
+S[24]=function() ok(s().held==3-T.k,'two quick taps: swapped twice') T.k=s().held put(T.e,20,20) put(T.f,20,-20) cast(Q,at(12,0)) return .8 end
+S[25]=function() cast(W) return .1 end
+S[26]=function() cast(W) return .1 end
+S[27]=function() ok(s().held==T.k and s().swap and s().shield~=nil,'tap while the shield is planted: waits') cast(Q) return .9 end
+S[28]=function() ok(s().shield==nil and s().held==3-T.k and not s().swap,'shield back: swapped') p('the match heard W %d times',s().w.heard) end
+-- the launcher's three presses: down, up, its twin; and each of them lost once
+S[29]=function() T.k=s().held cast(W) return .1 end
+S[30]=function() cast(W) return .03 end
+S[31]=function() cast(W) return .2 end
+S[32]=function() ok(s().held==3-T.k and not s().w.down,'down, up, twin: one swap') cast(W) return .03 end
+S[33]=function() cast(W) return .2 end
+S[34]=function() ok(s().held==T.k and not s().w.down,'the down got lost: still one swap') cast(W) return .1 end
+S[35]=function() cast(W) return .2 end
+S[36]=function() ok(s().held==3-T.k and not s().w.down,'the twin got lost: one swap') cast(W) return .1 end
+S[37]=function() s().w.since=s().w.since-11 cast(W) return .1 end
+S[38]=function() ok(s().w.down,'both ups lost: the next press is a down again') cast(W) return .03 end
+S[39]=function() cast(W) return .2 end
+S[40]=function() ok(s().held==T.k and not s().w.down,'and its tap swaps') end

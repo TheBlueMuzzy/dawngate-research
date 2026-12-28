@@ -7,7 +7,7 @@ nAbility.RegisterAbility( "modifier_Branson_Screen" )
 
 A[ nAbilityFns.Tick ] = function( p ) nThread.WaitForever() end
 A[ nAbilityFns.ClientActivate ] = function( p ) p.told = false end
--- The launcher on his PC has to know that he plays Branson: then it presses W and R once more when they come up (heldkeys.go).
+-- The launcher on his PC has to know that he plays Branson: then it presses W and R twice when they come up (heldkeys.go).
 -- An unknown ability name is harmless and lands in the game's own log, which the launcher reads.
 A[ nAbilityFns.ClientTick ] = function( p )
   nThread.WaitForXSeconds( 1, kObjIDNone )
@@ -17,7 +17,8 @@ A[ nAbilityFns.ClientTick ] = function( p )
   nThread.WaitForever()
 end
 A[ nAbilityFns.ClientEvent ] = function( p )
-  if p.myObjectID ~= nClient.GetMyPlayerObjectId() or string.sub( p.eventID, 1, 2 ) ~= "b_" then return end
+  if p.myObjectID ~= nClient.GetMyPlayerObjectId() then return end
+  if string.sub( p.eventID, 1, 2 ) ~= "b_" then return end
   branson_held = tonumber( string.sub( p.eventID, 3, 3 ) ) or 1
   branson_planted = string.sub( p.eventID, 4, 4 ) == "p"
   branson_ready = string.sub( p.eventID, 5, 5 ) == "r"

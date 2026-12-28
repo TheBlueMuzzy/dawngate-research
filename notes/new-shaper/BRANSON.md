@@ -127,3 +127,50 @@ ASK MUZZY: 1. the feel of W tap against hold (0.2 s) · 2. are the hook and taun
 - Made by `tools/shaper-icons` (node serve.js C:/Games/Beryl-Dev/art/work C:/Games/Branson-Art/work/art, open http://127.0.0.1:5397/, Save all): their real models, posed and lit; one entry in ICONS = one picture. Then `node tools/branson/make.js`.
 - Launcher: `icons` (name -> PNG, found at Heroes/Sculptor/<key>/icons/<name>.dds) and `faces` (portrait, card, minimap) in mod.json; setup/skins/newicons.go. The minimap icon is a real .tga.
 - His verdict on the pictures: OPEN.
+
+## His second play, his notes (2026-12-28 ~14:00)
+- [M] "his shields are way too big here. they only get that big when they are the selected stance/shield with W. looks like it's right in game though. just in the preview window at shaper select."
+- [M] "the shield is being held way too high. i want to be able to see his face at least a little."
+- [M] "sometimes it feels like the pull back of the shield happens and then after that the caught shapers/minions get pulled instead of them moving with the shield."
+- [M] "I'm still having trouble with W. it should change every time it's tapped, but if held, it enters taunt mode until released or until the taunt runs out."
+- [M] "his ult: he should be spinning with his arms outstretched, and there is a chain attached to each arm, with a shield at the end of that. the area needs to be 75% of the distance of the Q"
+
+### BUILT for these notes (2026-12-28 ~14:30)
+- PREVIEW: the big shields ride on a finger bone (his hands are fists, the fingers carry nothing) that every move without a script behind it folds away: shaper select, cards, end of a match (`riders` in make.js, launcher newriders.go). In a match the scripts choose as before.
+- SHIELD LOWER: the front arm hangs lower than Raina's in stand, run and stop (make.js LOW), and the big shield grows down from its top edge, not from its middle (tomod.js LOWER .75).
+- HOOK: the hooked hang on the same unseen carrier as the shield (AttachObject), Kahgen's jump is gone: that one started a tick later and flew its own arc. Measured each step: never more than 0.8 m from the shield (Q.ahead). AttachObject with an easing time makes them trail: keep 0. R's double hook: one carrier per enemy, all home in R.hookTime.
+- W: every tap swaps; while a shield is away the swap waits and comes the moment it is back [C, his kit locks it]. A tap = let go within 0.35 s; Bulwark lasts until let go or 2.5 s.
+  - WHY IT WENT WRONG [C, likely, not caught in the act]: the match only hears presses, first = down, second = up. One lost press turned that round for good: taps became Bulwark. Now the match answers each press (M.Answer -> his screen -> the game's log) and the launcher presses again when one is missing (heldkeys.go; tested with every press lost in turn).
+- ULT: both arms out, he turns once in 0.9 s (M.round = ROUND in make.js), chain and shield on each hand are parts of his body (branson_chain_<kind>.mesh, tomod.js SPIN) that only this move shows. Reach 6.5 -> 19.9 m (75% of 26.5), blast too. Damage unchanged: with three times the reach it may be too strong, to feel in play.
+
+## His notes while the five were being built (2026-12-28 ~14:25)
+- [M] "i'd like to see what you propose for his ability scaling values. I would also base his base values off of someone like Basko. His pacing feels off. Also I realized an E start means no ability, and a W start is a non-active start, other than taunt. His W doesnt' seem to have any scaling. the kit I gave you was basic, no numbers. and you were meant to do the scaling and values so that it feels like it fits with the other shapers. including his haste passive... to which I think we should add regen - he regens more the lower hp he has, and the more energy stored. you also have to figure out the right amount of speed for his charge to build from damage. looks like you've got the most basi functionality in there, but not the balanced yet."
+- [M] "Also, look at Petrus for the spinning vfx. Look at Kahgan for the hook vfx. look at salous for the dash to vfx, or basko ult vfx."
+- [M] "let's not scale his shields.. instead. i'm creating some aura geometry/textures for them that turn on when the shield is active. the auras should be on also during the ult spin. < these are just the concepts. I'll deliver the files shortly."
+- Concepts (private folder C:/Games/Branson-Art/reference: aura-side.png, aura-front.png): Sentinel = a bowed orange honeycomb barrier with cut corners, floating in front of the shield, about twice its size, sparks; Sanctum = a bowed round purple ward, a ring of runes, four points and four small rune circles, about twice its size.
+
+### Charge and the ult (Muzzy, 2026-12-28 ~14:28)
+- [M] "remember, though. having charge does increase stats from my passive, which is good. maybe it's okay to fill the charge decently quickly. the key is not too quickly so that his ult is up all the time. we may need to let it charge quickly still, but the ult uses 100, not 50"
+- So: charge fills quickly (it feeds the passive), R needs and spends all 100. Numbers: branson_calc.js.
+
+### Balance proposal (Claude, 2026-12-28) - PROPOSED, waits for Muzzy's OK. Only R = 100 charge is in (his word)
+Sources: data/shapers_*.json, the game's scripts, `node notes/new-shaper/branson_calc.js [dgsim.log matchrec.txt]` (paper: one target, all hits land, before resistances).
+- **Why he feels slow:** Q stays planted up to 10 s and its 12-8 s cooldown starts only then; E needs Q. Damage over 30 s at level 6: Branson 360, tanks 1074, Basko 1294.
+- **Base = Basko's block** (Petrus and Salous have the same one): Health 515 +77, regen 7.5 +0.65 per 5 s, Armor 19 +3.4, Magic Resistance 33 +1, basic attack 59 +2.4 and all of his Power (tanks 80%), attack speed +3.1% per level (tanks 2.4%), Movement Speed 390 (tanks 385).
+- **Q:** 60/95/130/165/200 +50% Power. Cooldown 10/9/8/7/6 s, counted from the throw. Still up to +30% at full charge.
+- **W tap:** the swap makes his next basic attack within 3 s hit for 15/30/45/60/75 +30% Power more, once every 5 s. (Swapping itself has no cooldown.)
+- **W hold:** block 50/55/60/65/70%, heal 20/25/30/35/40% of what was blocked. Letting go bursts around him: 50/80/110/140/170 +40% Power +25% of what was blocked. Taunt as now. The burst and the taunt: every 6 s.
+- **E:** 50/85/120/155/190 +50% Power, cooldown 13/12/11/10/9 s. Shield planted: to the shield (as now). No shield planted: a short dash, 10 m, towards the mouse, same smash.
+- **R:** costs all 100. Per 100 charge 100/160/220 +60% Power of EACH type, blast x1.2 if let go at once.
+- **Passive, charge:** 1 charge per 1.5% of max Health in blocked-type damage (as now), minions and monsters 40%. Replayed on his match of 2026-12-28 13:46 (Sentinel always held): R at 100 three times in 17 minutes (8', 11', 17'); 26% of the time full.
+- **Passive, Haste:** at 100 charge 15 at level 1, up to 40 at level 20 (now 30 always). Peers: Salous W 20-60 for 4 s, Freia 5.3 +0.3 per level per stack.
+- **Passive, regen (new):** per 5 s up to 6% of max Health x missing Health x charge. Full charge and half Health = 3% per 5 s (about 60 at 2,060 Health; his base regen is 14 there).
+- **Damage on paper, 5 / 10 / 30 s:** level 6: new 245 / 440 / 1010, tanks 277 / 416 / 1074. Level 18, 40 Power: new 668 / 1161 / 3077, tanks 641 / 1114 / 2753, Basko 790 / 1072 / 2934.
+- **Watch in play:** 30 s at level 18 is 12% over tanks; first knob: the W burst.
+
+### State, 2026-12-28 ~14:45 (dev/branson)
+- Built after his newest notes: shields never grow (tomod.js BIG = 1); R needs all 100; E shows Salous's dash, the Q pull Kahgen's hook trail and hit, R Petrus's sweep (scale 3) and hits (make.js effects).
+- W keys: the game thins repeated log lines (counts 1-10, 20, 40 ... 100, 200), for every kind of line, so the match can NOT answer the launcher through the log. Now: one press down, two presses on key-up 30 ms apart, no answers (M.Key, heldkeys.go).
+- Seen in the real client: the shaper select preview (normal shields), Petrus's sweep in R. Not seen yet: stance, hook, dash, W by real key after the fix.
+- Real client check: `C:/Games/Branson-Test/match.sh` (background, ~3 min), then wtest.sh, ask.sh, d.sh. It closes itself after ~7 min.
+- Waiting for his aura files (Sentinel, Sanctum): on for the held shield, both on during R. Proposal above waits for his OK.
