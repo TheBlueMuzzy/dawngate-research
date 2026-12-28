@@ -482,3 +482,10 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - [M] "from the side it looks good. from the back good. from the front bad. i think the head is still slightly too small, and might have too thick of a neck, and/or the head is slightly too low."
 - Tried: head 1.18, lifted .045, neck .83, shadow under the chin. [M] "you made the head a little too high, but the thinned neck is slightly better. I'll show you" = he is making a Photoshop paint-over; WAIT for it, then match it.
 - Quick tries: tools/beryl/art/shape.py ... head=1.18 up=.045 neck=.83 (5 s, keeps the painted texture). For good: the numbers in body.py `option(...)`.
+
+### NEW HEAD, started over (2026-12-27 ~22:15)
+- [M] sent his marks over both fronts (C:/Games/Beryl-Dev/art/muzzy-front-marks.png): forehead height, brow line, eyes, nose, lips, head shape, neck width, trapezius above the clavicle: "you're pretty off". Then: "you REALLY missed the mark. i almost want you to start over with the head", and his render's head pasted onto my body (muzzy-head-pasted-on.png): "you can see just how off it was".
+- So: Raina's head is OUT. tools/beryl/art/head.py = Maya's own female base head (Examples/Modeling/Sculpting_Base_Meshes/Bipeds/CharacterFemale.ma), its points moved onto the render by a table of matching points (MIDDLE, SIDE); head, neck and trapezius are one skin that runs into the chest.
+- The face paint: fine lines from his cleaned-up sheet, light and colour from the render, both lined up feature by feature (RENDER, SHEET tables) -> work/art/face.png.
+- To move a feature: change its line in those tables. First time on a machine: mayapy head.py <work folder> (takes the base head out of Maya; the file stays out of the repo).
+- Eyes are painted, not separate eyeballs: she cannot look around or blink.

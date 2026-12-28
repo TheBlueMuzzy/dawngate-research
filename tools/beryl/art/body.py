@@ -1,5 +1,5 @@
 # Beryl herself, on Renzo's bones: mayapy body.py <work folder> <concept picture> [draft]
-# Her skin is Renzo's own body reshaped, her head is Raina's; hair, clothes and gear are made here. A corner's 'src' is a place
+# Her skin is Renzo's own body reshaped, her head is Maya's female base head fitted to Muzzy's render (head.py); hair, clothes and gear are made here. A corner's 'src' is a place
 # on the concept picture, so every part is painted from the same part of the picture; the rest is painted by brushes.
 import sys, os, time, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -109,7 +109,7 @@ arms = cut(cut([t for t in trk], lambda p: -armhole(p) + .30), fore); ca = m.cha
 for sgn in (1, -1):
     part = [t for t in arms if np.sign(t['p'][:, 0].mean()) == sgn]; a = len(m.faces); lay(part, 'skin', lambda t, i: t['uv'][i] / 190, ca, lambda t, i: [*t['uv'][i], 1])
     if sgn < 0: [f.__setitem__('copy', True) for f in m.faces[a:]]
-chest = cut(cut(cut(trk, lambda p: p[2] - neckline(p[0]) + .02), lambda p: .62 - abs(p[0])), lambda p: 6.13 - p[2]); cn = m.chart(); lay(chest, 'skin', lambda t, i: t['uv'][i] / 190, cn, lambda t, i: [465 - abs(t['uv'][i][0] - 465) if t['p'][:, 1].mean() > 0 else t['uv'][i][0], t['uv'][i][1], 1])
+chest = cut(cut(cut(trk, lambda p: p[2] - neckline(p[0]) + .02), lambda p: .62 - abs(p[0])), lambda p: 5.985 - p[2]); cn = m.chart(); lay(chest, 'skin', lambda t, i: t['uv'][i] / 190, cn, lambda t, i: [465 - abs(t['uv'][i][0] - 465) if t['p'][:, 1].mean() > 0 else t['uv'][i][0], t['uv'][i][1], 1])
 off = lambda tr, d: [dict(t, p=t['p'] + unit(t['n']) * d) for t in tr]
 shirt = cut(cut(cut(off(trk, .015), lambda p: neckline(p[0]) - p[2]), lambda p: opening(p[2]) + .07 - abs(p[0])), lambda p: p[1] - .05)
 lay(shirt, 'shirt', lambda t, i: [-t['p'][i][0], t['p'][i][2]], m.chart(), lambda t, i: (lambda x, z: [cx(z) - x * (150 if x > 0 else 132), py(z), 1])(t['p'][i][0], t['p'][i][2]))
@@ -247,40 +247,18 @@ rows, srcs = [], []
 for z, x, (a, b), v in ((6.18, .72, (395, 480), 5), (5.95, .74, (400, 480), 60), (5.72, .75, (398, 478), 165), (5.50, .74, (395, 475), 250), (5.32, .73, (386, 440), 330)):
     y = (skin(.70 if z < 6 else .62, z) or .2) + .13; rows.append([[x + .09, y - .10, z], [x + .085, y - .02, z], [x - .085, y + .03, z], [x - .09, y - .06, z]]); srcs.append([Z2(a, v), Z2(a + 3, v), Z2(b - 3, v), Z2(b, v)])
 put(grid(rows, 'leather', srcs, out=[.72, -.4, 5.7]), trunk)
-# ---- her head: Raina's, a quarter bigger, a stronger jaw and neck ----
-HS = 1.25; hz = lambda p: (lambda q: q)(np.array([p[0] * HS * (1 + .42 * ip(p[2], [5.62, 5.76], [1, 0]) + .05), (p[1] * (1 + .30 * ip(p[2], [5.62, 5.76], [1, 0]))) * HS - .04, 6.33 + (p[2] - 5.73) * HS]))
-hd = [dict(t, p=np.array([hz(p) for p in t['p']])) for t in cut(cut(soup(G, G['G'] == 1), lambda p: p[2] - 5.50), lambda p: .215 - abs(p[0]) if p[2] < 5.70 else 1)]
-fine_ = []
-for t in hd:
-    if t['uv'][:, 0].max() >= 232 or t['p'][:, 2].min() >= 6.365: fine_.append(t); continue
-    mid_ = {k: (t[k] + np.roll(t[k], -1, 0)) / 2 for k in ('p', 'n', 'uv')}
-    for a_, b_, c_ in ((('v', 0), ('m', 0), ('m', 2)), (('m', 0), ('v', 1), ('m', 1)), (('m', 2), ('m', 1), ('v', 2)), (('m', 0), ('m', 1), ('m', 2))):
-        fine_.append(dict(t, **{k: np.array([(t if h == 'v' else mid_)[k][i] for h, i in (a_, b_, c_)]) for k in ('p', 'n', 'uv')}))
-hd = fine_
-def chin(q, n):
-    x, y, z = q; f_ = 1 - ss(.07, .13, abs(x)); cy, cz, R_ = .248 - 2.6 * x * x, 6.368 + 1.5 * x * x, .087; d = np.array([y - cy, z - cz]); r = np.linalg.norm(d)
-    if z > 6.36 or y < .17 or r < 1e-4: return q, n
-    k = f_ * (1 - ss(6.335, 6.36, z)) * ss(.17, .23, y); e = d / r * R_
-    return np.array([x, y + (cy + e[0] - y) * k, z + (cz + e[1] - z) * k]), unit(np.asarray(n) * (1 - .8 * k) + unit(np.array([x * 5, *(d / r)])) * .8 * k)
-for t in hd:
-    if t['uv'][:, 0].max() < 232: g = [chin(q, unit(n)) for q, n in zip(t['p'], t['n'])]; t['p'], t['n'] = np.array([a for a, _ in g]), np.array([b for _, b in g])
-sg = lambda t: 1 if t['p'][:, 0].mean() > 0 else -1
-lay([t for t in hd if t['uv'][:, 0].max() < 232], 'face', lambda t, i: [-sg(t) * (t['uv'][i][0] - 10) / 200, -t['uv'][i][1] / 200], m.chart(), lambda t, i: [sg(t) * (t['uv'][i][0] - 10), t['uv'][i][1], 1], HEAD)
-lay([t for t in hd if t['uv'][:, 0].max() >= 232], 'neck', lambda t, i: [t['p'][i][0] + t['p'][i][1], t['p'][i][2]], m.chart(), None, lambda q: (lambda k: HEAD(q) * k + trunk(q) * (1 - k))(float(np.clip((q[2] - 6.1) / .22, 0, 1))))
-for g, sh in ((30, 0), (31, 0), (15, 1)):
-    c_ = m.chart(); lay([dict(t, p=np.array([hz(p) for p in t['p']])) for t in soup(G, G['G'] == g)], 'eye', lambda t, i: t['uv'][i] / 420, c_, lambda t, i: [*t['uv'][i], 1], HEAD)
-# the rest of her head: skin that starts exactly on the edge of Raina's face and goes on under the hair, down to the nape
-rim_ = np.concatenate([f['p'] for f in m.faces if f['mat'] in ('face', 'neck')])
-EDGE = [(0, .36, 6.99), (.08, .34, 7.0), (.15, .31, 7.0), (.24, .24, 6.99), (.29, .17, 6.96), (.31, .07, 6.91), (.32, -.03, 6.83), (.32, -.03, 6.74), (.30, -.04, 6.66), (.27, -.03, 6.60), (.25, -.05, 6.57), (.23, -.14, 6.54), (.20, -.20, 6.52), (.12, -.27, 6.51), (0, -.30, 6.52)]
-edge_ = np.array([rim_[np.linalg.norm(rim_ - e, axis=1).argmin()] for e in EDGE]); edge_[[0, -1], 0] = 0; edge_ = np.concatenate([edge_, edge_[-2:0:-1] * [-1, 1, 1]])
-SC, SR, sd = np.array([0, -.03, 6.86]), np.array([.318, .385, .33]), unit(np.array([0, -.5, .5])); rows = []
-for u in (0, .14, .30, .48):
-    row = []
-    for q in edge_:
-        d0 = unit(q - SC); th = np.arccos(np.clip(d0 @ sd, -1, 1)); d = unit((np.sin((1 - u) * th) * d0 + np.sin(u * th) * sd) / max(np.sin(th), 1e-6)); k_ = min(u * 3.4, 1); row.append(SC + d * (np.linalg.norm(q - SC) * (1 - k_) + k_ / np.linalg.norm(d / SR)))
-    rows.append(row)
-put(grid(rows, 'brow', closed=True, out=SC), HEAD)
-put(grid([[[rx * np.sin(a), y0 + ry * np.cos(a), z] for a in np.linspace(0, 2 * np.pi, 10, endpoint=False)] for z, rx, ry, y0 in ((6.85, .22, .26, -.12), (6.52, .235, .25, -.12), (6.36, .255, .27, -.11), (6.22, .35, .33, -.12), (6.08, .52, .385, -.16), (5.98, .60, .38, -.18))], 'skinflat', closed=True, out=[0, -.12, 6.4]), lambda q: (lambda k: HEAD(q) * k + trunk(q) * (1 - k))(float(np.clip((q[2] - 6.1) / .3, 0, 1))))
+# ---- her head, neck and trapezius (head.py). 'final': where it ends up; it is painted at the size the hair is made in ----
+import head as hd_
+option = lambda k, v: next((float(a.split('=')[1]) for a in sys.argv if a.startswith(k + '=')), v)
+HEAD_SIZE, HEAD_UP = option('head', 1.18), option('up', .0)
+skull = hd_.build(work, skin); ch = {q: m.chart() for q in ('face', 'neck', 'brow')}; O_ = np.array([0, -.08, 6.30])
+def small(q): k = ss(6.0, 6.28, q[2]); return q + (O_ + (q - [0, 0, HEAD_UP] - O_) / HEAD_SIZE - q) * k
+for t in skull:
+    q = t['p']; k_ = np.array([ss(5.78, 5.98, z) * (1 - ss(6.03, 6.16, z)) * (1 - ss(.55, .66, abs(x))) * ss(-.15, .05, y) for x, y, z in q])[:, None]
+    n = unit(t['n'] * (1 - k_) + unit(np.stack([q[:, 0] * 1.3, .62 + 0 * q[:, 0], .30 + 0 * q[:, 0]], 1)) * k_)
+    m.face([small(p) for p in q], t['mat'], list(n), t['uv'], [False] * 3, ch[t['mat']], seed=0); f = m.faces[-1]; f['final'] = (q, n); f['src'] = q
+    f['w'] = [(lambda k: HEAD(p) * k + trunk(p) * (1 - k))(float(np.clip((p[2] - 6.0) / .3, 0, 1)) * (1 if p[1] > -.05 or p[2] > 6.4 else .5)) for p in q]
+SK_ = np.concatenate([t['p'] for t in skull]); EAR_X = np.abs(SK_[np.linalg.norm(SK_[:, 1:] - [.065, 6.755], axis=1).argsort()[:12], 0]).max()
 AT = {'ear': len(m.faces)}
 # ear
 for s_ in (1, -1):
@@ -288,7 +266,7 @@ for s_ in (1, -1):
 AT['hair'] = len(m.faces)
 # ---- hair: swept up and back to a high tie at the crown ----
 C0, RT = np.array([0, -.05, 6.88]), np.array([0, -.42, 7.24]); el = np.array([.385, .47, .57]); rad = lambda d: 1 / np.linalg.norm(d / el)
-HL = [(0, (0, .375, 7.16)), (22, (.12, .36, 7.12)), (45, (.235, .29, 7.02)), (68, (.315, .14, 6.93)), (90, (.335, .02, 6.95)), (112, (.35, -.12, 6.86)), (135, (.32, -.22, 6.62)), (158, (.21, -.34, 6.48)), (180, (0, -.38, 6.44))]
+HL = [(0, (0, .375, 7.16)), (22, (.12, .36, 7.12)), (45, (.235, .29, 7.02)), (68, (.325, .19, 6.85)), (90, (.345, .055, 6.80)), (112, (.35, -.03, 6.72)), (135, (.31, -.13, 6.54)), (158, (.21, -.27, 6.46)), (180, (0, -.38, 6.44))]
 hl = lambda v: np.array([np.sign(180 - v % 360 if v % 360 else 0) * ip(min(v % 360, 360 - v % 360), [a for a, _ in HL], [p[0] for _, p in HL]), *[ip(min(v % 360, 360 - v % 360), [a for a, _ in HL], [p[k] for _, p in HL]) for k in (1, 2)]])
 rows = []; NV = 24; d1 = unit(RT - C0)
 for u in (0, .10, .28, .5, .72, .9, 1.0):
@@ -303,7 +281,7 @@ def lock(path, r0, sides=4, flat=.45, n=7, share=None, rig=HEAD, mat='lock'):  #
     q = np.array(path, float); t = np.linspace(0, len(q) - 1, n); i = np.clip(t.astype(int), 0, len(q) - 2); fr = (t - i)[:, None]; a_, b_ = q[np.maximum(i - 1, 0)], q[np.minimum(i + 2, len(q) - 1)]
     sm = .5 * (2 * q[i] + (q[i + 1] - a_) * fr + (2 * a_ - 5 * q[i] + 4 * q[i + 1] - b_) * fr ** 2 + (3 * q[i] - a_ - 3 * q[i + 1] + b_) * fr ** 3); k = np.linspace(0, 1, n); o = tube(sm, r0 * np.maximum(.04, (1 - k) ** .7 * (.6 + .9 * np.minimum(k * 3, 1))), sides, mat); hi = np.max([f['uv'].max(0) for f in o.faces], 0); [f.__setitem__('uv', f['uv'] / hi * [.24, .8]) for f in o.faces]; [f.__setitem__('src', np.c_[f['uv'] / [.24, .8], np.zeros(len(f['uv']))]) for f in o.faces]; put(o, rig, share=share)
 lk = {}
-FR = [[(.24, .29, 7.08), (.325, .25, 6.92), (.350, .20, 6.68), (.335, .22, 6.44), (.35, .26, 6.20)], [(.29, .19, 7.04), (.36, .10, 6.86), (.375, .06, 6.66), (.36, .09, 6.42), (.38, .10, 6.26)], [(.10, .38, 7.12), (.15, .43, 7.04), (.17, .42, 6.96), (.16, .40, 6.90)]]
+FR = [[(.22, .31, 7.10), (.285, .27, 6.92), (.300, .22, 6.68), (.300, .20, 6.44), (.33, .24, 6.18)], [(.26, .24, 7.06), (.325, .19, 6.86), (.335, .155, 6.66), (.325, .15, 6.44), (.36, .17, 6.28)], [(.10, .40, 7.04), (.125, .415, 6.92), (.145, .395, 6.84), (.130, .378, 6.785)]]
 for p, r in zip(FR, (.062, .078, .014)): lock(p, r)
 for p, r in zip([FR[0], FR[1]], (.062, .078)): lock([(-x, y, z) for x, y, z in p], r)
 AT['tail'] = len(m.faces)
@@ -319,7 +297,7 @@ put(grid(rows, 'hair', closed=True, out=[0, -.80, 6.2]), braidrig)
 put(lathe([(.085, -.07), (.115, -.05), (.115, .05), (.085, .07)], 8, 'leather'), braidrig, np.eye(3), [0, -.89, 4.91])
 # ---- goggles, pushed up on the forehead ----
 gb = [[[x * (1 + d), -.05 + y * (1 + d), z + dz] for x, y, z in [(.388 * np.sin(a), (.505 if np.cos(a) > 0 else .455) * np.cos(a) - .02, 7.14 - .15 * (1 - np.cos(a)) / 2 * 2) for a in np.linspace(0, 2 * np.pi, 20, endpoint=False)]] for dz, d in ((-.055, -.02), (-.05, .035), (.05, .035), (.055, -.02))]
-put(grid(gb, 'leather', closed=True, out=[0, -.05, 7.05]), HEAD); gs = {}; AT['goggles'] = len(m.faces)
+AT['strap'] = len(m.faces); put(grid(gb, 'leather', closed=True, out=[0, -.05, 7.05]), HEAD); gs = {}; AT['goggles'] = len(m.faces)
 for s_ in (1, -1):
     A = rot([0, 0, 1], -s_ * 17) @ rot([1, 0, 0], -90 + 20); A = A * .86; o = lathe([(.165, -.10), (.175, -.03), (.172, .06), (.160, .085), (.128, .085), (.122, .055)], 12, 'gold'); p0 = np.array([s_ * .168, .405, 7.19]); put(o, HEAD, A, p0, share=gs)
     ln = Mesh(); ring = [np.array([.125 * np.cos(a), .125 * np.sin(a), .056]) for a in np.radians(np.arange(0, 360, 30) + 30)]; hx = [np.array([.066 * np.cos(a), .066 * np.sin(a), .112]) for a in np.radians(np.arange(0, 360, 60) + 30)]
@@ -331,27 +309,21 @@ put(grid([[[x, .44 + d, 7.18 + z] for x in (.05, -.05)] for z, d in ((.05, -.03)
 AT['end'] = len(m.faces)
 def drawn_in(q):  # the hair, strap and tail on a skull of the right size: eyes halfway up the head
     x, y, z = q; k = ss(6.25, 6.62, z); z2 = 6.86 + (z - 6.86) * .66 if z > 6.86 else z
-    y2 = -.05 + (y + .05) * .94 if y > -.05 else (-.05 + (y + .05) * .84 if y > -.55 else y + .08); return np.array([x + (x * .93 - x) * k, y + (y2 - y) * k, z2])
+    y2 = -.05 + (y + .05) * .94 if y > -.05 else (-.05 + (y + .05) * .84 if y > -.55 else y + .08); return np.array([x + (x * .885 - x) * k, y + (y2 - y) * k, z2])
 def lock_in(q): x, y, z = q; return np.array([np.sign(x) * min(abs(x), .30 + max(abs(x) - .30, 0) * .55), y - .015, 6.86 + (z - 6.86) * .70 if z > 6.86 else z])
-def goggles_in(q): s_ = np.sign(q[0]); return np.array([s_ * .150, .372, 7.085]) + (np.asarray(q) - [s_ * .168, .405, 7.19]) * .84
-def ear_in(q): return np.asarray(q) + [-.022 * np.sign(q[0]), -.045, -.055]
-for a, b, fn in (('ear', 'hair', ear_in), ('hair', 'lock', drawn_in), ('lock', 'tail', lock_in), ('tail', 'goggles', drawn_in), ('goggles', 'bridge', goggles_in), ('bridge', 'end', drawn_in)):
-    for f in m.faces[AT[a]:AT[b]]: f['fn'] = fn
-N_ = {}  # one skin: where face, neck and head share a corner they share its facing
+def goggles_in(q): s_ = np.sign(q[0]); return np.array([s_ * .152, .388, 7.052]) + (np.asarray(q) - [s_ * .168, .405, 7.19]) * .84
+def ear_in(q): return np.array([np.sign(q[0]) * (EAR_X + abs(q[0]) - .345), .065 + (q[1] + .02), 6.755 + (q[2] - 6.80)])
+for a, b, fn in (('ear', 'hair', ear_in), ('hair', 'lock', drawn_in), ('lock', 'tail', lock_in), ('tail', 'strap', drawn_in), ('strap', 'goggles', lambda q: drawn_in(q) * [1.03, 1.02, 1] + [0, 0, -.015 - .125 * (1 - ss(-.50, .30, q[1]))]), ('goggles', 'bridge', goggles_in), ('bridge', 'end', lambda q: drawn_in(q) + [0, .004, -.035])):
+    for f in m.faces[AT[a]:AT[b]]: f['fn'] = fn; f['still'] = a == 'ear'
 for f in m.faces:
-    if f['mat'] in ('face', 'neck', 'brow'):
-        for q, n in zip(f['p'], f['n']): k_ = tuple(np.round(q, 3)); N_.setdefault(k_, {}).setdefault(f['mat'], []).append(n)
-for f in m.faces:
-    if f['mat'] in ('face', 'neck', 'brow'): f['n'] = np.array([n if len(N_[tuple(np.round(q, 3))]) < 2 else unit(sum(unit(np.sum(v, 0)) for v in N_[tuple(np.round(q, 3))].values())) for q, n in zip(f['p'], f['n'])])
-for f in m.faces:
-    if f['mat'] in ('skin', 'neck', 'skinflat'):
-        q = np.asarray(f['p'], float); k_ = np.array([ss(5.78, 5.98, z) * (1 - ss(6.30, 6.52, z)) * (1 - ss(.55, .66, abs(x))) * ss(-.15, .05, y) for x, y, z in q])[:, None]
+    if f['mat'] == 'skin':
+        q = np.asarray(f['p'], float); k_ = np.array([ss(5.78, 5.98, z) * (1 - ss(6.03, 6.16, z)) * (1 - ss(.55, .66, abs(x))) * ss(-.15, .05, y) for x, y, z in q])[:, None]
         f['n'] = unit(np.asarray(f['n'], float) * (1 - k_) + unit(np.stack([q[:, 0] * 1.3, .62 + 0 * q[:, 0], .30 + 0 * q[:, 0]], 1)) * k_)
 # ---- the texture ----
 print('tris', m.tris(), '%.0f s' % (time.time() - t0)); cnt = {}
 for f in m.faces: cnt[f['mat']] = cnt.get(f['mat'], 0) + len(f['p']) - 2
 print(cnt)
-k = pack(m, SIZE, max(2, 3 * SIZE // 1024), {'face': 2.2, 'neck': 1.0, 'eye': 1.6, 'skin': 1.0, 'skinflat': 1.0, 'brow': 1.3, 'shirt': 1.35, 'hung': 1.35, 'lining': .5, 'sole': .6, 'hair': 1.15, 'lock': 1.5, 'fleece': 1.1, 'cloth': .95, 'coat': 1.0, 'gold': 1.2, 'leather': .95, 'copper': 1.0, 'bark': 1.2, 'crystal': 2.4})
+k = pack(m, SIZE, max(2, 3 * SIZE // 1024), {'face': 2.2, 'neck': 1.0, 'skin': 1.0, 'skinflat': 1.0, 'brow': .5, 'shirt': 1.35, 'hung': 1.35, 'lining': .5, 'sole': .6, 'hair': 1.15, 'lock': 1.5, 'fleece': 1.1, 'cloth': .95, 'coat': 1.0, 'gold': 1.2, 'leather': .95, 'copper': 1.0, 'bark': 1.2, 'crystal': 2.4})
 p = Paint(m, SIZE, 1.6, 1.4, 8, 32); print('texels a unit %.0f' % k, 'filled %.2f' % p.on.mean(), '%.0f s' % (time.time() - t0))
 lum = lambda a: a @ np.array([.3, .55, .15])
 def ramp(v, stops): xs = [s[0] for s in stops]; return np.stack([np.interp(v, xs, [s[1][k] / 255 for s in stops]) for k in range(3)], 1)
@@ -371,20 +343,6 @@ def strands(q, wide, k_, sheen):
 strands('hair', .6, 44, .16); strands('lock', .5, 9, .30)
 X = p.X; w = p.on_('skin'); a = look_up(REN, X[w, 0], X[w, 1]); v = lum(a); p.D[w] = ramp(np.clip((v - .07) / .36, 0, 1) * .86 + .10 + .12 * (LX[w] - .5), SKIN); p.Sp[w] = .10
 brush('neck', SKIN, .36 + .40 * LX + .12 * grain, .1); brush('skinflat', SKIN, .36 + .36 * LX + .1 * grain, .1)
-w = p.on_('eye'); a = look_up(RAI, X[w, 0], X[w, 1]); gy = lum(a)[:, None]; blue = np.clip((a[:, 2] - a[:, 0]) * 4, 0, 1)[:, None]; p.D[w] = a * (1 - blue) + (gy * np.array([.86, 1.0, .84]) * 1.25) * blue; p.Sp[w] = .5
-# ---- her face, on Raina's: the black under the helmet becomes forehead, then brows, lids, lips, scars and freckles ----
-w = p.on_('face'); fx, fy = np.abs(X[w, 0]), X[w, 1]; sx = X[w, 0]; a = look_up(RAI, fx + 10, fy); v = lum(a)
-def stroke(pts, width, soft=2.0, side=None):  # how close to a line; width along it
-    pts = np.array(pts, float); wd = np.broadcast_to(np.array(width, float), len(pts)); best = np.full(len(fx), -99.0); xx = sx if side else fx
-    for i in range(len(pts) - 1): d = pts[i + 1] - pts[i]; t = np.clip(((xx - pts[i][0]) * d[0] + (fy - pts[i][1]) * d[1]) / (d @ d), 0, 1); best = np.maximum(best, wd[i] + (wd[i + 1] - wd[i]) * t - np.hypot(xx - pts[i][0] - d[0] * t, fy - pts[i][1] - d[1] * t))
-    return ss(-soft, soft, best)
-base = np.clip(.60 + .10 * np.exp(-((fx - 5) / 45) ** 2 - ((fy - 60) / 45) ** 2) - .30 * ss(95, 190, fx) + .05 * (p.wob[w] - .5), 0, 1); hid = np.maximum.reduce([ss(100, 122, fx), 1 - ss(88, 96, fy) * 1.0, 1 - ss(-6, 14, fy - (118 - 1.15 * fx))]); hid = np.where((fx > 30) & (fx < 122) & (fy > 90), ss(108, 124, fx), hid)
-v2 = np.clip(.10 + v * 1.08, 0, 1); v2 = v2 * (1 - hid) + base * hid; red = np.clip((a[:, 0] - a[:, 1]) * 1.6 - .32, 0, 1) * (1 - hid); col_ = ramp(v2, SKIN); col_ = mix(col_, c(196, 104, 82), red * .35)
-lid = stroke([(46, 108), (56, 96), (74, 91), (95, 94), (114, 101)], [3, 6, 7, 6, 3], 4); col_ = mix(col_, c(150, 88, 64), lid * .55); inn = (fx > 45) & (fx < 112) & (fy > 95) & (fy < 118) & (v < .32); col_ = np.where(inn[:, None], mix(a * .9, np.tile(c(136, 78, 58), (len(a), 1)), .25 + .6 * ss(96, 108, fx)), col_); col_ = mix(col_, c(48, 24, 18), stroke([(46, 114), (52, 102), (66, 95.5), (84, 95), (102, 99.5), (117, 101)], [1, 1.8, 2.4, 2.5, 2.2, .6], 1.3) * .95)
-col_ = mix(col_, c(150, 92, 70), stroke([(56, 119), (74, 123), (96, 118)], .8, 2) * .4); brow = stroke([(20, 92), (36, 87), (58, 78), (82, 69), (102, 70), (120, 80)], [6, 7.2, 7, 5.8, 3.8, .8], 1.6); col_ = mix(col_, mix(c(74, 32, 17), c(126, 60, 30), np.clip(noise(np.stack([fx * .5 + fy * .3, fy * .1, fx * 0], 1), 1.0, 2), 0, 1)), brow * .95)
-lips = np.maximum(stroke([(0, 184), (18, 183), (40, 188)], [6, 7, 1], 3), stroke([(0, 203), (18, 204), (38, 196)], [8, 7, 1], 3)); col_ = mix(col_, mix(c(150, 76, 62), c(206, 124, 102), ss(190, 206, fy)), lips * .55); col_ = mix(col_, c(90, 38, 30), stroke([(0, 197), (20, 196), (36, 199), (50, 200)], [1.0, 1.2, 1.1, .7], 1.0) * .85)
-for q, wd in (([(-30, 128), (-8, 122), (12, 126), (34, 121), (52, 128)], 1.2), ([(94, 128), (78, 148), (60, 172)], 1.2), ([(108, 170), (92, 190), (84, 206)], .9), ([(-80, 150), (-70, 172), (-66, 186)], .9), ([(4, 58), (-6, 74), (-3, 84)], .8)): col_ = mix(col_, c(236, 176, 150), stroke(q, wd + 1.1, 1.0, True) * .5); col_ = mix(col_, c(148, 74, 58), stroke(q, wd, .9, True) * .8)
-fr_ = ss(.72, .82, noise(np.stack([sx, fy, sx * 0], 1), .33, 12)) * np.exp(-((fy - 132) / 24) ** 2) * ss(6, 20, fx); col_ = mix(col_, c(166, 92, 64), fr_ * .4); col_ = mix(col_, c(120, 62, 44), hid * ss(-.2, .8, (150 - fx) * 0 + ss(120, 190, fx)) * .35); p.D[w] = col_; p.Sp[w] = .12
 # scars on the arms
 w = p.on_('skin'); n_ = p.P[w] @ rot([1, .4, .2], 35).T; sc_ = ss(.93, .97, noise(n_ * [9, 1.2, 1.2], 1.0, 33)); p.D[w] = mix(p.D[w], c(236, 178, 150), sc_ * .5)
 # one tone where head, neck and chest meet
@@ -392,7 +350,7 @@ brush('brow', SKIN, .655 + .05 * (p.wob - .5), .12)
 nk = ss(5.80, 6.10, p.ZZ) * (np.abs(p.P[:, 0]) < .66) * (p.on_('skin') | p.on_('neck') | p.on_('skinflat')) * (1 - ss(6.62, 6.75, p.ZZ)); side_ = np.clip(np.abs(p.P[:, 0]) / .30, 0, 1); cords = np.exp(-((np.abs(p.P[:, 0]) - (.06 + .5 * np.clip(p.ZZ - 6.05, 0, .5))) / .035) ** 2) * (p.P[:, 1] > 0)
 tone = ramp(np.clip(.66 - .07 * side_ - .20 * ss(6.26, 6.50, p.ZZ) + .07 * cords + .10 * (p.wob - .5), 0, 1), SKIN); p.D[:] = mix(p.D, tone, nk * .92)
 # the picture itself, where a part knows its place on it
-w = (X[:, 2] > .01) & ~p.on_('skin') & ~p.on_('face') & ~p.on_('eye'); pic = look_up(CON, X[w, 0], X[w, 1]); t = np.clip(X[w, 2], 0, 1); p.D[w] = mix(p.D[w], pic, t); metal = np.isin(p.M[w], [p.mats.index(q) for q in ('gold', 'copper') if q in p.mats]); p.Sp[w] = mix(p.Sp[w], pic * np.where(metal, .7, .10)[:, None], t); p.H[w] = lum(pic) * 1.2
+w = (X[:, 2] > .01) & ~p.on_('skin') & ~p.on_('face') & ~p.on_('neck') & ~p.on_('brow'); pic = look_up(CON, X[w, 0], X[w, 1]); t = np.clip(X[w, 2], 0, 1); p.D[w] = mix(p.D[w], pic, t); metal = np.isin(p.M[w], [p.mats.index(q) for q in ('gold', 'copper') if q in p.mats]); p.Sp[w] = mix(p.Sp[w], pic * np.where(metal, .7, .10)[:, None], t); p.H[w] = lum(pic) * 1.2
 w = p.on_('hung'); p.D[w] = np.clip(p.D[w] * 1.08, 0, 1); p.G[w] = ss(.25, .75, lum(p.D[w])) * .55; p.Sp[w] = p.D[w] * .8
 # seams and wear on the coat
 w = p.on_('coat') & (X[:, 2] < .5); e = p.E / (1.6 * 1.9); hem = ss(.045, .055, e) * (1 - ss(.06, .072, e)); p.D[w] = mix(p.D, c(28, 15, 10), hem * .8)[w]; p.D[w] = mix(p.D, c(176, 122, 84), (1 - ss(.0, .02, e)) * .6)[w]; seam = lambda d: (1 - ss(.008, .016, np.abs(d))) * .8; bk_ = p.P[:, 1] < -.1; sm_ = np.maximum(np.where(bk_, np.maximum(seam(p.P[:, 0]) * (p.ZZ > 3.5), np.maximum(seam(p.ZZ - 5.72 + .1 * np.abs(p.P[:, 0])), seam(np.abs(p.P[:, 0]) - .45 + .05 * np.sin(p.ZZ * 3)) * (p.ZZ < 5.7))), 0), 0); p.D[w] = mix(p.D, c(30, 16, 11), sm_)[w]; ms = ss(.68, .78, fbm(p.Q, .9, 71) + .16 * np.clip(2.95 - p.ZZ, 0, 1)); p.D[w] = mix(p.D, mix(c(48, 60, 24), c(112, 128, 58), p.fine), ms * .75)[w]
@@ -412,13 +370,13 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
     for f in m.faces:
         if not f.get('copy') and twin[f['chart']]: q = f['px']; a, b = np.maximum(np.floor(q.min(0)).astype(int) - 1, 0), np.ceil(q.max(0)).astype(int) + 2; both_[a[1]:b[1], a[0]:b[0]] = 1
     col, trust = views.paint(p.P.astype(float), p.N.astype(float), work, work + '/target.png', tri, both_[p.on])
-    trust[p.on_('eye') | p.on_('crystal')] = 0; col = np.clip(np.clip(col, 0, 1) ** .90 * 1.06, 0, 1)
-    red = p.on_('hair') | p.on_('lock'); trust = np.where(red, trust * ss(.20, .32, col[:, 0] - col[:, 2]), trust)  # the dark backdrop is not hair
+    trust[p.on_('crystal') | p.on_('face') | p.on_('brow') | p.on_('neck')] = 0; col = np.clip(np.clip(col, 0, 1) ** .90 * 1.06, 0, 1)
+    red = p.on_('hair') | p.on_('lock'); trust = np.where(red, trust * ss(.20, .32, col[:, 0] - col[:, 2]) * (1 - ss(.50, .58, col[:, 1] / (col[:, 0] + .01))), trust)  # the dark backdrop is not hair, nor is her skin
     dull = p.on_('coat') | p.on_('leather') | p.on_('cloth') | p.on_('lining') | p.on_('fleece') | p.on_('bark'); trust = np.where(dull, trust * (1 - ss(.02, .09, col[:, 2] - col[:, 0])), trust)  # nor are the crystals' glow and edges coat
     trust = np.where(p.on_('skin') & (np.abs(p.P[:, 0]) < 1.12), trust * ss(.24, .38, col @ np.array([.3, .55, .15])) * ss(.05, .11, col[:, 0] - col[:, 1]), trust)  # nor is the vest skin
     skin_ = p.on_('face') | p.on_('brow') | p.on_('neck') | p.on_('skinflat') | p.on_('skin'); near_ = skin_ | p.on_('fleece') | p.on_('shirt')
     if os.path.exists(work + '/cleaned.png'):  # the close-up of her head on his earlier sheet: over twice as sharp
-        c2, w2 = views.closeup(p.P.astype(float), p.N.astype(float), work, tri); w2 = w2 * near_ * (1 - p.on_('eye'))
+        c2, w2 = views.closeup(p.P.astype(float), p.N.astype(float), work, tri); w2 = w2 * near_ * (1 - (p.on_('face') | p.on_('brow') | p.on_('neck'))) * (1 - (p.on_('neck') | p.on_('skinflat') | p.on_('skin')) * ss(5.80, 5.98, p.ZZ))
         w2 = np.where(skin_, w2 * (1 - ss(.24, .27, np.abs(p.P[:, 0])) * (1 - ss(.54, .62, c2[:, 1] / (c2[:, 0] + .01)))), w2)  # her old side hair hangs over the skin there
         for grp in (skin_, p.on_('fleece'), p.on_('shirt')):
             g = grp & (w2 > .6) & (trust > .6)
@@ -428,15 +386,23 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
     L_ = col @ np.array([.3, .55, .15]); col[skin_] = np.clip(col * (np.clip(.60 / (L_ + .02), .6, 2.2) ** .45)[:, None], 0, 1)[skin_]  # the picture's own light, softened on skin
     for q in p.mats:  # my own brushes take on the target's tone, material by material
         w = p.on_(q); g = w & (trust > .8)
-        if q in ('eye', 'crystal') or g.sum() < 150: continue
+        if q in ('face', 'brow', 'neck', 'crystal') or g.sum() < 150: continue
         a, b = p.D[g], col[g]; p.D[w] = np.clip((p.D[w] - a.mean(0)) * np.clip(b.std(0) / (a.std(0) + .02), .5, 1.3) + b.mean(0), 0, 1)
     p.D = mix(p.D, col, trust); done = trust; w = trust > .5
-    bust = (p.on_('neck') | p.on_('skinflat') | p.on_('skin')) & (np.abs(p.P[:, 0]) < .64) & (p.ZZ > 5.6); arm_ = p.on_('skin') & ~bust; plain_ = lambda g: np.median(p.D[g & (lum(p.D) > .34)], 0)
-    ref = .5 * plain_(p.on_('face')) + .5 * plain_(bust)
-    for g in (p.on_('face'), p.on_('brow'), bust, arm_): r_ = np.clip(ref / plain_(g), .7, 1.45); print('  skin tone x', r_.round(2)); p.D[g] = np.clip(p.D[g] * r_, 0, 1)
-    # the last bit of face before the edge runs into the tone of what lies beyond it
-    e_ = p.on_('face') * np.maximum(ss(.265, .315, np.abs(p.P[:, 0])), ss(6.90, 6.97, p.ZZ)); e_ = np.maximum(e_, p.on_('brow') * .8); p.D = mix(p.D, ref * (.97 + .10 * (p.wob - .5))[:, None], e_ * .85)
-    p.D = p.D * (1 - np.array([.40, .50, .52]) * ((p.on_('neck') | p.on_('skinflat')) * ss(6.06, 6.32, p.ZZ) * (1 - ss(6.50, 6.58, p.ZZ)) * (p.P[:, 1] > -.12))[:, None])
+    # her face, from the picture made for this head; beyond its edge her own plain skin
+    own3 = p.on_('face') | p.on_('brow') | p.on_('neck'); AT_ = np.where(own3[:, None], X, p.P).astype(float); FP, tone0 = hd_.face_picture(work, views); QImage((FP * 255).astype(np.uint8).copy().data, FP.shape[1], FP.shape[0], FP.shape[1] * 3, QImage.Format_RGB888).save(work + '/art/face.png')
+    w = p.on_('face'); q = AT_[w]; k = hd_.inside(q[:, 0], q[:, 2]); pic = look_up(FP, (q[:, 0] - hd_.X0) * hd_.D, (hd_.Z1 - q[:, 2]) * hd_.D)
+    plain3 = tone0 * (1 - .20 * ss(.24, .33, np.abs(q[:, 0])) - .16 * (1 - ss(6.30, 6.40, q[:, 2])))[:, None] * (1 + .07 * (p.wob[w] - .5) + .05 * (p.fine[w] - .5))[:, None]; p.D[w] = mix(plain3, pic, k); p.Sp[w] = .12; p.D[p.on_('brow')] = tone0 * .85
+    bust = (p.on_('neck') | p.on_('skinflat') | p.on_('skin')) & (p.ZZ < 6.0) & (np.abs(p.P[:, 0]) < .64) & (p.ZZ > 5.6); arm_ = p.on_('skin') & ~bust; plain_ = lambda g: np.median(p.D[g & (lum(p.D) > .34)], 0)
+    ref = tone0
+    for g in (bust, arm_): r_ = np.clip(ref / plain_(g), .7, 1.45); print('  skin tone x', r_.round(2)); p.D[g] = np.clip(p.D[g] * r_, 0, 1)
+    ax_, zz = np.abs(AT_[:, 0]), AT_[:, 2]; low_ = (p.on_('neck') | p.on_('skinflat') | (p.on_('skin') & (ax_ < .66))) & (zz < 6.6)
+    behind = np.where(p.on_('neck'), 1 - ss(-.10, .04, AT_[:, 1]), 0) * ss(6.02, 6.12, zz)  # the trapezius, in the shadow of the head
+    column = ss(6.00, 6.32, zz) * (1 - behind); round_ = ss(.10, .23, ax_) * ss(6.00, 6.12, zz) * (1 - behind)
+    cord = np.exp(-((ax_ - (.045 + .42 * np.clip(zz - 5.97, 0, .4))) / .024) ** 2) * ss(5.95, 6.02, zz) * (1 - ss(6.2, 6.32, zz)); notch = np.exp(-((ax_ / .045) ** 2 + ((zz - 5.985) / .04) ** 2))
+    bone = np.exp(-((zz - (5.945 + .10 * ax_)) / .020) ** 2) * ss(.05, .10, ax_) * (1 - ss(.42, .58, ax_)); under = np.exp(-((zz - (5.995 + .10 * ax_)) / .026) ** 2) * ss(.07, .13, ax_) * (1 - ss(.42, .58, ax_))
+    dark = np.clip(.40 * column + .34 * behind + .15 * round_ + .16 * notch + .13 * under - .09 * cord - .10 * bone, -.2, .75); tone_ = ref * (1 - dark[:, None] * np.array([.92, 1.08, 1.12])) * (1 + .08 * (p.wob - .5) + .05 * (p.fine - .5))[:, None]
+    p.D = mix(p.D, tone_, low_ * ss(5.80, 5.93, zz) * .94)
     e_ = p.on_('skinflat') & (p.ZZ > 6.64) & (np.abs(p.P[:, 0]) > .28); r_ = np.hypot((p.P[:, 1] + .02) / .62, p.ZZ - 6.80); p.D[e_] = (ref * (np.interp(r_, [0, .03, .055, .08, .10, .12], [.62, .64, .76, .98, 1.06, .94]) * (1 + .08 * (p.wob - .5)))[:, None])[e_]  # the ear: dark in the cup, light on the rim
     metal = np.isin(p.M, [p.mats.index(q) for q in ('gold', 'bark') if q in p.mats])
     p.Sp[w] = mix(p.Sp, col * np.where(metal, .7, .16)[:, None], trust)[w]; p.H[w] = (col @ np.array([.3, .55, .15]) * 1.1)[w]; g = p.on_('hung') & w; p.D[g] = np.clip(p.D[g] * 1.12, 0, 1)
@@ -446,27 +412,21 @@ if 'plain' not in sys.argv:
     for q, a, b in (('hair', .75, .1), ('lock', .75, .1), ('leather', .5, .30), ('coat', .55, .32), ('lining', .5, .3), ('cloth', .55, .38), ('shirt', .45, .28), ('fleece', .75, .25), ('bark', .5, .25), ('gold', .35, .16), ('sole', .4, .3), ('skin', .10, .05), ('neck', .1, .05), ('skinflat', .1, .05), ('face', 0, .04), ('brow', 0, .05)): w = p.on_(q); gain[w] = a; grit[w] = b
     gain = np.where(p.on_('hair') & (p.P[:, 1] < -.62) & (p.ZZ < 6.6), .25, gain)  # the plait keeps its painted pattern
     p.D = np.clip(p.D * (1 + gain * up_ + grit * gr_)[:, None], 0, 1); p.H = p.H + .8 * gain * up_ + .5 * grit * gr_
-ao = p.ao.copy(); soft = p.on_('face') | p.on_('neck') | p.on_('eye') | p.on_('skin') | p.on_('skinflat') | p.on_('brow'); p.ao = np.where(p.on_('hung'), 1, np.where(soft, .45 + .55 * ao, np.where(X[:, 2] > .5, .35 + .65 * ao, ao))); open_ = np.maximum(nk, np.maximum(p.on_('brow') * 1.0, p.on_('face') * ss(6.86, 6.98, p.ZZ))); p.ao = p.ao * (1 - open_) + .93 * open_; p.ao = p.ao * (1 - done) + .97 * done; p.finish(work + '/art/body', ('hung', 'crystal'), .34)
+ao = p.ao.copy(); soft = p.on_('face') | p.on_('neck') | p.on_('skin') | p.on_('skinflat') | p.on_('brow'); p.ao = np.where(p.on_('hung'), 1, np.where(soft, .45 + .55 * ao, np.where(X[:, 2] > .5, .35 + .65 * ao, ao))); open_ = np.maximum(nk, np.maximum(p.on_('brow') * 1.0, p.on_('face') * ss(6.86, 6.98, p.ZZ))); p.ao = p.ao * (1 - open_) + .93 * open_; p.ao = p.ao * (1 - done) + .97 * done; p.ao = np.where(p.on_('face') | p.on_('neck') | p.on_('brow'), .97, p.ao); p.finish(work + '/art/body', ('hung', 'crystal'), .34)
 # ---- out ----
 # her head against her body: size (1 = Raina's a quarter bigger), how far it is lifted, how wide the neck is (1 = as painted)
-option = lambda k, v: next((float(a.split('=')[1]) for a in sys.argv if a.startswith(k + '=')), v)
-HEAD_SIZE, HEAD_UP, NECK = option('head', 1.18), option('up', .045), option('neck', .83)
 def grown(q, soft_):  # soft_: what is sewn to the body follows little by little
     k = ss(6.0, 6.28, q[2]) if soft_ else 1; o_ = np.array([0, -.08, 6.30]); return o_ + (q - o_) * (1 + (HEAD_SIZE - 1) * k) + np.array([0, 0, HEAD_UP * k])
-def slim(q, sewn):  # the neck, narrower between shoulders and jaw. sewn: the piece that shares its edge with the jaw
-    q = np.asarray(q, float); k = ss(5.93, 6.12, q[2]) * (1 - ss(6.22, 6.34, q[2]) if sewn else 1); return q * [1 - (1 - NECK) * k, 1, 1]
 tail_ = {id(f) for f in m.faces[AT['tail']:AT['goggles']]}
 def fit_head(f):
-    own, mat = f.get('fn'), f['mat']
-    if mat == 'skin': return (lambda q: slim(q, False)) if np.abs(f['p'][:, 0]).max() < .66 and f['p'][:, 2].max() > 5.93 else None
-    if own is None and mat not in ('face', 'eye', 'brow', 'neck', 'skinflat'): return None
-    if own is None: own = (lambda q: slim(q, mat == 'neck')) if mat in ('neck', 'skinflat') else (lambda q: np.asarray(q, float)); soft_ = mat in ('neck', 'skinflat')
-    else: soft_ = id(f) in tail_
-    return lambda q: grown(own(q), soft_)
+    own = f.get('fn')
+    if own is None or f.get('still'): return None
+    return lambda q: grown(own(q), id(f) in tail_)
 for f in m.faces:
     g = fit_head(f)
     if g is not None: f['fn'] = g
 for f in m.faces:
+    if 'final' in f: f['p'], f['n'] = f['final']
     if 'fn' not in f: continue
     fn, P0 = f['fn'], np.asarray(f['p'], float); nn = []
     for q, n in zip(P0, f['n']): J = np.stack([(fn(q + e) - fn(q - e)) / 2e-4 for e in np.eye(3) * 1e-4], 1); nn.append(unit(np.linalg.inv(J + np.eye(3) * 1e-6).T @ n))
