@@ -1,29 +1,32 @@
--- Branson Q, Chain Slam: throws the offhand shield out in a line; it stays planted on its chain. Pressed again: it comes back and hooks.
+-- Branson Q, Chain Slam: slams the offhand shield into the ground where he points: damage in a circle there. It stays planted on its chain.
+-- Pressed again: it comes back and hooks.
 -- The shield itself (flight, planted, return, hook) is run by modifier_Branson_Passive. Distances are metres.
 ability_Branson_Q_Slam = nAbility.create()
 local Q = ability_Branson_Q_Slam
 
 -- ===== values to play with =====
-Q.range = { 18 }                      -- the farthest it plants; it goes to the cursor
-Q.nearest = 4                         -- and never plants closer than this
-Q.width = { 2 }                       -- half the width of the line, out and back
-Q.damage = { 60, 95, 130, 165, 200 }  -- once per enemy on the way out, the held shield's type
+Q.range = { 25 }                      -- the farthest it lands; it goes to the cursor (the game's other slams: 21 to 26)
+Q.nearest = 2.5                       -- and never lands closer than this
+Q.radius = { 5 }                      -- the slam: everyone this close to where it lands is hit
+Q.damage = { 60, 95, 130, 165, 200 }  -- the slam, the held shield's type
 Q.damageCoefficient = 0.4             -- + this much of his Power
 Q.fullCharge = 0.3                    -- + this much at 100 charge (30%)
 Q.cooldown = { 12, 11, 10, 9, 8 }   -- starts when the shield is back
-Q.windup = 0.2
-Q.speed = 55                          -- out
-Q.returnSpeed = 45                    -- back: the hooked travel with it
-Q.planted = 4                         -- seconds until it comes back by itself
-Q.recastAfter = 0.3                   -- the second press counts only this long after it planted
-Q.chain = 24                          -- walking farther away than this pulls it back
-Q.hookRadius = 4                      -- "next to it": this close to the planted shield, on his side
+Q.windup = 0.15
+Q.speed = 100                         -- out: the farthest slam lands 0.25 s after it left his arm
+Q.returnSpeed = 75                    -- back, as Kahgen's hook; the hooked travel with it
+Q.planted = 10                        -- seconds until it comes back by itself
+Q.recastAfter = 0.3                   -- pressed again sooner after it planted: it comes back at this moment
+Q.chain = 34                          -- walking farther away than this pulls it back
+-- the hook: a box, one shaper big, that starts at the shield and points at him. It rides home with the shield. Bodies count: touching it is enough
+Q.hookLong = 3                        -- from the shield towards him
+Q.hookBack = 0.5                      -- and this much behind it
+Q.hookWide = 1.5                      -- to each side
 Q.dropAt = 2.5                        -- the hooked land this far in front of him
 -- ===============================
 
-Q.length = Q.range
 Q.interfaceType = nAbilityInterfaceType.TerrainPoint
-Q.castType = nAbilityCastType.Line
+Q.castType = nAbilityCastType.Circle
 Q.cooldownType = nCooldownType.Manual
 Q.revealType = nAbilityRevealType.Always
 Q.descriptors = nBit.Or( nDescriptors.IsAoE, nDescriptors.IsPhysicalDamage )
@@ -66,9 +69,8 @@ Q[ nAbilityFns.Tick ] = function( p )
   local q, m, me = ability_Branson_Q_Slam, modifier_Branson_Passive, p.myObjectID
   local s = m.State( me )
   if s.bulwark ~= nil or s.spin ~= nil or s.throwing then return false end
-  local t = nGameSimulator.GetGameTime()
   if s.shield ~= nil then
-    if s.shield.phase == "planted" and t - s.shield.at >= q.recastAfter then m.Recall( s, true ) end
+    m.PullBack( s )
     return false
   end
   local from, to = nGameObject.GetPosition( me ), p.targetPosition

@@ -24,9 +24,6 @@ nAbility.RegisterAbility( "ability_Branson_Q_Back" )
 B[ nAbilityFns.Tick ] = function( p )
   local m = modifier_Branson_Passive
   local s = m.State( p.myObjectID )
-  local x = s.shield
-  if s.bulwark ~= nil or s.spin ~= nil or x == nil or x.phase ~= "planted" then return false end
-  local wait = ability_Branson_Q_Slam.recastAfter - ( nGameSimulator.GetGameTime() - x.at )
-  if wait > 0 then nThread.WaitForXSeconds( wait, kObjIDNone ) end       -- pressed a moment too early: as soon as it can
-  if s.shield == x and x.phase == "planted" and s.bulwark == nil and s.spin == nil then m.Recall( s, true ) end
+  if s.bulwark ~= nil or s.spin ~= nil or s.shield == nil then return false end
+  m.PullBack( s )
 end

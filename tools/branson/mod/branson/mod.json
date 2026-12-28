@@ -282,15 +282,42 @@
     },
     "effects": {
       "branson_chain": {
-        "from": "raider_default_R_chainLink_effect",
+        "from": "raider_default_R_chainLink_return_effect",
         "textures": {
-          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip",
-          "heroes/Raider/shared/textures/vfx_rope_twist.dds": "chain_wave"
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
       "branson_plant": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "burst": true,
+            "life": [
+              0.4,
+              0.4
+            ],
+            "size": [
+              4.35,
+              8.15,
+              10.33,
+              10.87
+            ],
+            "alpha": [
+              1,
+              0.8,
+              0.35,
+              0
+            ],
+            "color": [
+              [
+                0.965,
+                0.825,
+                0.65
+              ]
+            ]
+          },
           {
             "picture": "smoke",
             "burst": true,
@@ -304,9 +331,9 @@
               1.2
             ],
             "rate": [
-              14
+              26
             ],
-            "ring": 1,
+            "ring": 2.2,
             "ringWidth": 0.3,
             "at": [
               0,
@@ -324,8 +351,8 @@
               0.3
             ],
             "speed": [
-              2,
-              5
+              4,
+              9
             ],
             "drag": 2.5,
             "size": [
@@ -361,7 +388,7 @@
               0.7
             ],
             "rate": [
-              16
+              30
             ],
             "at": [
               0,
@@ -379,8 +406,8 @@
               0.9
             ],
             "speed": [
-              4,
-              9
+              6,
+              13
             ],
             "force": [
               0,
@@ -401,44 +428,17 @@
             ],
             "color": [
               [
-                0.935,
-                0.87,
-                0.805
+                0.968,
+                0.838,
+                0.675
               ],
               [
-                0.9,
-                0.8,
-                0.7
+                0.95,
+                0.75,
+                0.5
               ]
             ],
             "stretch": 1.5
-          },
-          {
-            "picture": "ring_edge",
-            "ground": true,
-            "burst": true,
-            "life": [
-              0.35,
-              0.35
-            ],
-            "size": [
-              1.74,
-              3.26,
-              4.13,
-              4.35
-            ],
-            "alpha": [
-              0.8,
-              0.5,
-              0
-            ],
-            "color": [
-              [
-                0.86,
-                0.79,
-                0.72
-              ]
-            ]
           }
         ],
         "sound": "Play_Sculptor_E_hit"
@@ -1535,8 +1535,8 @@
       "0x612acf79": "Branson",
       "0x0e5354e1": "<font size=\"20\"><b>Branson, Dual Shield Master</b><br></font><font size=\"14\">Branson held the gate alone for a night with two shields: Sentinel, forged to stop steel, and Sanctum, blessed to stop sorcery. Chained to both, he has learned that a wall can also be thrown. Whatever strikes him makes him stronger, and he gives all of it back.</font>",
       "0x4d5b0001": "Chain Slam",
-      "0x4d5b0002": "Branson slams the shield he isn't holding out in a line, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted on its chain for ~planted~ seconds.<br><br>Press again, or let the time run out, to pull it back: enemies next to it on Branson's side and in its path are hooked to him.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
-      "0x4d5b0003": "Slam a shield out on a chain. It stays planted; press again to pull it back and hook enemies to you.",
+      "0x4d5b0002": "Branson slams the shield he isn't holding into the ground, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage around it, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted on its chain for ~planted~ seconds.<br><br>Press again, or let the time run out, to pull it back: enemies next to it on Branson's side and in its path are hooked to him.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
+      "0x4d5b0003": "Slam a shield into the ground on its chain, hitting everyone around it. It stays planted; press again to pull it back and hook enemies to you.",
       "0x4d5b0004": "Chain Shield",
       "0x4d5b0005": "Only while a shield is planted. Branson pulls himself to it and smashes the ground where he lands, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
       "0x4d5b0006": "Pull yourself to your planted shield and smash the ground where you land.",

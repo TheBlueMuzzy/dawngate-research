@@ -1688,7 +1688,7 @@ index 0000000..a1bf19d
 +}
 diff --git a/server/internal/setup/skins/newbeam_test.go b/server/internal/setup/skins/newbeam_test.go
 new file mode 100644
-index 0000000..41b6265
+index 0000000..39b8f76
 --- /dev/null
 +++ b/server/internal/setup/skins/newbeam_test.go
 @@ -0,0 +1,60 @@
@@ -1718,8 +1718,8 @@ index 0000000..41b6265
 +		t.Fatal(err)
 +	}
 +	n := content.NewShaper{Key: "branson", From: "sculptor", Pictures: map[string]string{"wave": "wave.png"},
-+		Effects: map[string]content.NewEffect{"t_chain": {From: "raider_default_R_chainLink_effect",
-+			Textures: map[string]string{"heroes/Raider/shared/textures/vfx_rope_twist.dds": "wave"}}}}
++		Effects: map[string]content.NewEffect{"t_chain": {From: "raider_default_R_chainLink_return_effect",
++			Textures: map[string]string{"heroes/Raider/shared/textures/vfx_rope.dds": "wave"}}}}
 +	out, err := NewShapersEffects(shipped, []content.NewShaper{n}, read)
 +	if err != nil {
 +		t.Fatal(err)
@@ -1742,12 +1742,12 @@ index 0000000..41b6265
 +				t.Fatal("a shipped beam changed", i)
 +			}
 +		}
-+		m, ok := l.matByID[be.Uint64(now[g][b[len(a)].texture:])]
-+		if !ok {
-+			t.Fatal("the new beam's material is missing")
++		got := be.Uint64(now[g][b[len(a)].texture:]) // the picture itself, or a material that draws it
++		if m, ok := l.matByID[got]; ok {
++			got = be.Uint64(now[g][l.mats[m].texAt:])
 +		}
 +		want := uint64(bmdl.FNV1(n.PicturePath("Heroes/Sculptor", "wave")))
-+		if got := be.Uint64(now[g][l.mats[m].texAt:]); got != want {
++		if got != want {
 +			t.Fatalf("it draws %x, not %x", got, want)
 +		}
 +	}

@@ -119,15 +119,9 @@ end
 M.Hook = function( s, who, speed )
   local m, q = modifier_Branson_Passive, ability_Branson_Q_Slam
   if not alive( who ) or not m.CanMove( who ) then return false end
-  local me, at = nGameObject.GetPosition( s.id ), nGameObject.GetPosition( who )
-  local far = flat( me, at )
-  if far <= q.dropAt + 0.2 then return true end       -- already with him
-  local part = q.dropAt / far
-  local want = nVector.create( me.x + ( at.x - me.x ) * part, me.y + ( at.y - me.y ) * part, me.z )
-  local found, free = nLocomotion.GetClosestPosition( who, want )
-  if found and free ~= nil then want = free end
+  if flat( nGameObject.GetPosition( s.id ), nGameObject.GetPosition( who ) ) <= q.dropAt + 0.2 then return true end       -- already with him
   local params = nTable.CreateTable()
-  for name, value in pairs( { x = want.x, y = want.y, z = want.z, time = math.min( 0.5, math.max( 0.12, flat( at, want ) / speed ) ) } ) do nTable.SetTableValue( params, name, value ) end
+  nTable.SetTableValue( params, "speed", speed )
   nModifier.RequestModifier( who, s.id, m.hookMod, s.p.snapshot, 1, kZeroVector, params )
   show( s, "branson_hooked", nil, who )
   return true
@@ -172,12 +166,25 @@ local function onLine( s, a, b, low, high, width )
   end
   return list
 end
+-- who touches the hook's box: it starts at spot (the shield) and points to him
+local function inHook( s, spot, home )
+  local q, list = ability_Branson_Q_Slam, {}
+  local dx, dy = home.x - spot.x, home.y - spot.y
+  local far = math.sqrt( dx * dx + dy * dy )
+  for _, who in ipairs( near( s, spot, q.hookLong + q.hookWide ) ) do
+    local at, body = nGameObject.GetPosition( who ), 0.75
+    local ax, ay = at.x - spot.x, at.y - spot.y
+    local along, side = ( ax * dx + ay * dy ) / math.max( 0.01, far ), math.abs( ax * dy - ay * dx ) / math.max( 0.01, far )
+    if far < 1 or ( along >= -q.hookBack - body and along <= q.hookLong + body and side <= q.hookWide + body ) then list[ #list + 1 ] = who end
+  end
+  return list
+end
 M.Throw = function( s, way, far, qRank )
   local from = nGameObject.GetPosition( s.id )
   local to = nVector.create( from.x + way.x * far, from.y + way.y * far, from.z )
   local found, free = nLocomotion.GetClosestPosition( s.id, to )
   if found and free ~= nil then to = free end
-  local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, hit = {}, rank = qRank, start = now(), type = s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) }
+  local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, rank = qRank, start = now(), type = s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) }
   s.shield = x
   x.long = fly( s, x, from, to, ability_Branson_Q_Slam.speed )
 end
@@ -189,45 +196,42 @@ M.Recall = function( s, hook )
     wipeShield( s )
   else
     x.phase, x.start, x.from, x.to, x.hooked = "back", now(), x.pos, nGameObject.GetPosition( s.id ), {}
-    -- those next to it on his side of it go first
-    local dx, dy = x.to.x - x.pos.x, x.to.y - x.pos.y
-    for _, who in ipairs( near( s, x.pos, q.hookRadius ) ) do
-      local at = nGameObject.GetPosition( who )
-      if dx * dx + dy * dy < 9 or ( at.x - x.pos.x ) * dx + ( at.y - x.pos.y ) * dy >= 0 then  -- he stands at the shield: every side is his
-        x.hooked[ tostring( who ) ] = true
-        modifier_Branson_Passive.Hook( s, who, q.returnSpeed )
-      end
+    for _, who in ipairs( inHook( s, x.pos, x.to ) ) do     -- those next to it on his side go first
+      x.hooked[ tostring( who ) ] = true
+      modifier_Branson_Passive.Hook( s, who, q.returnSpeed )
     end
     x.long = fly( s, x, x.from, x.to, q.returnSpeed )
   end
   local wait = nAbility.GetRankedValue( q.cooldown, rank( s, q.me ) ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
   nAbility.SetCooldownRemaining( s.id, wait, q.me )
 end
+-- he pressed for it: now, or as soon as it can (runShield looks 20 times a second), so a press is never lost
+M.PullBack = function( s )
+  if s.shield ~= nil and s.shield.phase == "planted" then s.shield.wanted = true end
+end
 local function runShield( s, t )
   local q, m, x = ability_Branson_Q_Slam, modifier_Branson_Passive, s.shield
   if x == nil then return end
   if x.phase == "out" then
-    local share = math.min( 1, ( t - x.start ) / math.max( 0.01, x.long ) )
-    for _, who in ipairs( onLine( s, x.from, x.pos, 0, share, q.width[ 1 ] ) ) do
-      if not x.hit[ tostring( who ) ] then
-        x.hit[ tostring( who ) ] = true
-        show( s, "branson_hit_" .. m.colours[ x.type ], nil, who )
-        m.Hit( s, who, q.me, nAbility.GetRankedValue( q.damage, x.rank ) * x.times, q.damageCoefficient * x.times, x.type )
-      end
-    end
-    if share >= 1 then
+    if t - x.start >= x.long then
       x.phase, x.at = "planted", t
       nLocomotion.DetachObject( x.object )
       nGameObject.SetPosition( x.object, nVector.create( x.pos.x, x.pos.y, x.pos.z + m.lift ) )
       show( s, "branson_plant", x.pos )
+      for _, who in ipairs( near( s, x.pos, q.radius[ 1 ] ) ) do
+        show( s, "branson_hit_" .. m.colours[ x.type ], nil, who )
+        m.Hit( s, who, q.me, nAbility.GetRankedValue( q.damage, x.rank ) * x.times, q.damageCoefficient * x.times, x.type )
+      end
     end
   elseif x.phase == "planted" then
-    if t - x.at >= q.planted or ( flat( nGameObject.GetPosition( s.id ), x.pos ) > q.chain and not s.pulling ) then
+    if x.wanted and t - x.at >= q.recastAfter and s.bulwark == nil and not s.pulling then
+      m.Recall( s, true )
+    elseif t - x.at >= q.planted or ( flat( nGameObject.GetPosition( s.id ), x.pos ) > q.chain and not s.pulling ) then
       if not s.pulling then m.Recall( s, true ) end
     end
   else
     local share = math.min( 1, ( t - x.start ) / math.max( 0.01, x.long ) )
-    for _, who in ipairs( onLine( s, x.from, x.to, 0, share, q.width[ 1 ] ) ) do
+    for _, who in ipairs( onLine( s, x.from, x.to, 0, share, q.hookWide ) ) do
       if not x.hooked[ tostring( who ) ] then
         x.hooked[ tostring( who ) ] = true
         m.Hook( s, who, q.returnSpeed )

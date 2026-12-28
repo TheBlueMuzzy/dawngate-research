@@ -85,9 +85,9 @@ const drawn = (...layers) => ({ from: FROM, layers })
 const BOTH = [.85, .4, .55]
 const rim = c => ({ picture: 'spark', light: true, life: [.2, .45], rate: [40], ring: 6.5, ringWidth: .06, at: [0, 0, 1.4], speed: [1, 3], size: [.5, .4, 0], sizeVary: .4, alpha: [.8, .6, 0], color: [c] })
 const effects = {
-  branson_chain: { from: 'raider_default_R_chainLink_effect',   // Kahgen's rope, drawn as his chain
-    ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip', 'heroes/Raider/shared/textures/vfx_rope_twist.dds': 'chain_wave' } } : {}) },
-  branson_plant: { ...drawn(dust(14, 1, [2, 5]), sparks(16, [.9, .8, .7], [4, 9]), ring(2, [.8, .7, .6], .35, [.8, .5, 0])), sound: 'Play_Sculptor_E_hit' },
+  branson_chain: { from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
+    ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) },
+  branson_plant: { ...drawn(ring(5, [.95, .75, .5], .4, [1, .8, .35, 0]), dust(26, 2.2, [4, 9]), sparks(30, [.95, .75, .5], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   branson_smash: { ...drawn(ring(5.5, [.95, .75, .5], .45, [1, .8, .35, 0]), dust(24, 2.5, [4, 8]), sparks(34, [.95, .7, .45], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   branson_hooked: drawn(sparks(8, [.85, .85, .9], [2, 5], .3)),
   branson_roar: drawn(ring(8, [1, .25, .15], .4, [.9, .7, .3, 0], .15)),
@@ -106,8 +106,8 @@ const y = s => `<font color="#FFFF99">${s}</font>`, g = s => `<font color="#55FF
 const S = '<font color="#FF9933">Sentinel</font>', M = '<font color="#BB66FF">Sanctum</font>', ico = 'Heroes/Sculptor/shared/ui/textures/sculptor_'
 const about = 'Branson held the gate alone for a night with two shields: Sentinel, forged to stop steel, and Sanctum, blessed to stop sorcery. Chained to both, he has learned that a wall can also be thrown. Whatever strikes him makes him stronger, and he gives all of it back.'
 const lines = [
-  'Chain Slam', `Branson slams the shield he isn't holding out in a line, dealing ${dmg} damage, up to ${y('~charge~%')} more with charge. The shield stays planted on its chain for ~planted~ seconds.<br><br>Press again, or let the time run out, to pull it back: enemies next to it on Branson's side and in its path are hooked to him.<br><br>The damage is physical while he holds ${S}, magical while he holds ${M}.`,
-  'Slam a shield out on a chain. It stays planted; press again to pull it back and hook enemies to you.',
+  'Chain Slam', `Branson slams the shield he isn't holding into the ground, dealing ${dmg} damage around it, up to ${y('~charge~%')} more with charge. The shield stays planted on its chain for ~planted~ seconds.<br><br>Press again, or let the time run out, to pull it back: enemies next to it on Branson's side and in its path are hooked to him.<br><br>The damage is physical while he holds ${S}, magical while he holds ${M}.`,
+  'Slam a shield into the ground on its chain, hitting everyone around it. It stays planted; press again to pull it back and hook enemies to you.',
   'Chain Shield', `Only while a shield is planted. Branson pulls himself to it and smashes the ground where he lands, dealing ${dmg} damage to enemies around him, up to ${y('~charge~%')} more with charge. The shield stays planted.<br><br>The damage is physical while he holds ${S}, magical while he holds ${M}.`,
   'Pull yourself to your planted shield and smash the ground where you land.',
   'Sentinel & Sanctum', `<b>Tap:</b> swap shields. Not while one is planted. ${S} blocks physical damage, ${M} magical damage.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for ~taunt~.~tauntTenths~ seconds. While holding, up to ~longest~.~longestTenths~ seconds, Branson takes ${y('~block~%')} less damage of the held shield's type and is healed for ${g('~heal~%')} of what he blocks. He is slowed and can't attack or use his other abilities.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.`,

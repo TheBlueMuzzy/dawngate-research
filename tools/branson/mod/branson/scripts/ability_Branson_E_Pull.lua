@@ -8,7 +8,7 @@ E.damageCoefficient = 0.4             -- + this much of his Power
 E.fullCharge = 0.3                    -- + this much at 100 charge (30%)
 E.radius = { 5.5 }                    -- the smash
 E.cooldown = { 12, 11, 10, 9, 8 }
-E.speed = 45
+E.speed = 65
 E.stopsShort = 1.5                    -- he lands this far before the shield
 -- ===============================
 

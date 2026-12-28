@@ -5,7 +5,7 @@ ability_Branson_W_Shields = nAbility.create()
 local W = ability_Branson_W_Shields
 
 -- ===== values to play with =====
-W.tap = 0.2                                  -- let go sooner than this = a tap
+W.tap = 0.35                                 -- let go sooner than this = a tap
 W.longest = 2.5                              -- Bulwark ends by itself after this many seconds
 W.block = { 0.50, 0.55, 0.60, 0.65, 0.70 }   -- of the held shield's damage type
 W.heal = { 0.20, 0.225, 0.25, 0.275, 0.30 }  -- of what Bulwark blocked, as Health
