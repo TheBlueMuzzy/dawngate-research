@@ -73,7 +73,7 @@ d2 = np.array(d2); print('cheek and forehead spots %d, depth added: mean %.3f, m
 two = warp(np.r_[base, s2], np.r_[np.zeros((len(base), 3)), np.c_[0 * d2, d2, 0 * d2]], .05); N = two(N); move = lambda q: two(one(q)); E = []
 
 # pass 3 has parts, chosen by name: brow (his pick, on its own), nose, ears, jaw, cheeks (jaw and cheeks: tried, he liked them better without)
-DO = set((sys.argv[2] if len(sys.argv) > 2 else 'brow').split(',')); NAME = sys.argv[3] if len(sys.argv) > 3 else 'lunafit'
+DO = set((sys.argv[2] if len(sys.argv) > 2 else 'brow,nose,ears').split(',')); NAME = sys.argv[3] if len(sys.argv) > 3 else 'lunafit'
 # chin, jaw, cheekbones, nose bridge and ears, from outlines traced on his pictures (across, height)
 FRONT = np.array([(0, 6.304), (.05, 6.312), (.10, 6.336), (.15, 6.375), (.19, 6.415), (.23, 6.44)])  # chin and jaw against the neck
 NEAR = np.array([(.161, 6.299), (.086, 6.299), (.022, 6.314), (-.074, 6.359), (-.159, 6.418), (-.207, 6.471), (-.239, 6.535)])  # the same edge in his 3/4 view
