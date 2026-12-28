@@ -36,6 +36,7 @@ def build(work, chest):
     j = json.load(open(work + '/src/base_head.json')); V, F = np.array(j['v'], float), j['f']
     q = spline([((0, a), (0, b)) for a, b in MIDDLE] + both(SIDE), 10.0)(V[:, :2]); x, z = q[:, 0], q[:, 1]; y = .0427 * V[:, 2] - .0235
     y = y - .024 * np.exp(-(x / .10) ** 2) * ss(6.40, 6.47, z) * (1 - ss(6.60, 6.76, z)) * ss(.2, .35, y)              # nose and lips, against the side view
+    x = x * (1 - .17 * ss(.07, .24, np.abs(x)) * ss(6.27, 6.33, z) * (1 - ss(6.38, 6.74, z)) * ss(-.12, .04, y))         # jaw, tapering to the chin
     y = np.where(y < 0, y * (1 - .40 * ss(6.18, 6.34, z) * (1 - ss(6.55, 6.80, z))), y)                                # nape
     z = z + .10 * np.exp(-((np.abs(x) - .30) / .13) ** 2) * (1 - ss(-.12, .06, y)) * (1 - ss(6.24, 6.36, z)) * ss(5.9, 6.05, z)  # trapezius
     for i in np.where((z < 6.15) & (y > 0) & (np.abs(x) < .62))[0]:                                                     # runs into the chest
@@ -80,7 +81,7 @@ def face_picture(work, views):
 
 
 def inside(x, z):  # where that picture shows skin and not hair, goggles or backdrop
-    lim = np.interp(z, [6.27, 6.32, 6.38, 6.45, 6.52, 6.63, 6.85, 7.0], [.04, .105, .155, .19, .213, .238, .235, .21]); return (1 - ss(-.06, .0, np.abs(x) - lim)) * (1 - ss(6.96, 7.01, z)) * ss(6.305, 6.345, z)
+    lim = np.interp(z, [6.27, 6.32, 6.38, 6.45, 6.52, 6.63, 6.85, 7.0], [.04, .10, .145, .175, .20, .235, .235, .21]); return (1 - ss(-.06, .0, np.abs(x) - lim)) * (1 - ss(6.96, 7.01, z)) * ss(6.305, 6.345, z)
 
 
 if __name__ == '__main__':

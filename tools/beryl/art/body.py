@@ -392,7 +392,7 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
     # her face, from the picture made for this head; beyond its edge her own plain skin
     own3 = p.on_('face') | p.on_('brow') | p.on_('neck'); AT_ = np.where(own3[:, None], X, p.P).astype(float); FP, tone0 = hd_.face_picture(work, views); QImage((FP * 255).astype(np.uint8).copy().data, FP.shape[1], FP.shape[0], FP.shape[1] * 3, QImage.Format_RGB888).save(work + '/art/face.png')
     w = p.on_('face'); q = AT_[w]; k = hd_.inside(q[:, 0], q[:, 2]); pic = look_up(FP, (q[:, 0] - hd_.X0) * hd_.D, (hd_.Z1 - q[:, 2]) * hd_.D)
-    plain3 = tone0 * (1 - .20 * ss(.24, .33, np.abs(q[:, 0])) - .16 * (1 - ss(6.30, 6.40, q[:, 2])))[:, None] * (1 + .07 * (p.wob[w] - .5) + .05 * (p.fine[w] - .5))[:, None]; p.D[w] = mix(plain3, pic, k); p.Sp[w] = .12; p.D[p.on_('brow')] = tone0 * .85
+    plain3 = tone0 * (1 - .30 * ss(.19, .31, np.abs(q[:, 0])) - .16 * (1 - ss(6.30, 6.40, q[:, 2])))[:, None] * (1 + .07 * (p.wob[w] - .5) + .05 * (p.fine[w] - .5))[:, None]; p.D[w] = mix(plain3, pic, k); p.Sp[w] = .12; p.D[p.on_('brow')] = tone0 * .85
     bust = (p.on_('neck') | p.on_('skinflat') | p.on_('skin')) & (p.ZZ < 6.0) & (np.abs(p.P[:, 0]) < .64) & (p.ZZ > 5.6); arm_ = p.on_('skin') & ~bust; plain_ = lambda g: np.median(p.D[g & (lum(p.D) > .34)], 0)
     ref = tone0
     for g in (bust, arm_): r_ = np.clip(ref / plain_(g), .7, 1.45); print('  skin tone x', r_.round(2)); p.D[g] = np.clip(p.D[g] * r_, 0, 1)
