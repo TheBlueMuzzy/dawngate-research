@@ -429,3 +429,8 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Built for the left arm (x < 0) and mirrored. The picture has big crystals on her right arm and few on the left; both have them for now.
 - Triangle budget: shapers have 5,500 to 15,000, so the gauntlets take a big share; keep her body near 8,000.
 - NEXT: her body on Renzo's skeleton (own mesh with 4 weights a vertex: the launcher can't add that yet, newmodels.go takes one bone a vertex).
+
+### Gauntlets, version 2 (2026-12-27 ~20:20): after his answer
+- [M] "1. a" = gauntlets OK, go on to the body. "2. a try to get even closer to my image. i think you can do a better job." = the arms differ like in his picture, and match it closer.
+- Rebuilt: jagged bark plate with a gold rim and a notch with pipes, two-pointed crystals (tall on her right, hanging under her left), gems set in the plates, dark stone scales, flat riveted bands, toothed gears, looping copper wires, round bronze knuckles, long crystal fingers, the buckled strap with its hose. 6,738 triangles, 512 texture. Pictures: C:/Games/Beryl-Dev/art/gauntlet-made-2.png (beside his) and gauntlet-made-2-front.png.
+- Known gaps: the strap is wider than Renzo's arm (fit it to HER arm), the gem on the forearm is partly hidden by a crystal, the fingers are paler than his, wires have few corners. Not in the game yet.

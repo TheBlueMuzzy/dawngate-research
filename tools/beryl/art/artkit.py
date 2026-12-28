@@ -34,7 +34,7 @@ class Mesh:
             c = m.setdefault(f['chart'], None)
             if c is None: c = m[f['chart']] = s.chart()
             s.faces.append(dict(f, p=f['p'] @ R.T + np.asarray(t, float), n=f['n'] @ R.T, chart=c, copy=f.get('copy', False) or bool(share is not None and m.get('used'))))
-        if share is not None: m['used'] = True
+        if share is not None and type(share) is dict: m['used'] = True
     def tris(s): return sum(len(f['p']) - 2 for f in s.faces)
 
 def box(size, mat, taper=(1, 1), bevel=0.0):
@@ -217,7 +217,7 @@ def save(m, path, size):
     for f in m.faces:
         ids = []
         for p, n, q in zip(f['p'], f['n'], f['px']):
-            b = f['bone']; k = tuple(np.round(np.r_[p, n, q / size], 5)) + (str(b),)
+            b = f['bone'] if not isinstance(f['bone'], list) else f['bone'][len(ids)]; k = tuple(np.round(np.r_[p, n, q / size], 5)) + (str(b),)
             if k not in seen: seen[k] = len(V); V.append([*map(float, k[:8]), b])
             ids.append(seen[k])
         for i in range(1, len(ids) - 1): I.append([ids[0], ids[i], ids[i + 1]])
