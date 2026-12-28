@@ -1,62 +1,9 @@
-# The foot of her neck, her collarbones and trapezius: cut from Maya's own female base body, placed by Muzzy's marks (her head itself is Mikella's, see body.py).
-# Step 1 (mayapy head.py <work folder>): takes the base out of Maya's examples -> work/src/base_head.json
-# Step 2 (build(), tone(), called by body.py)
-import sys, os, json
+# Her head, neck and shoulders after Muzzy's turnaround (work/headturn.png): onto_turn() moves Mikella's loops onto it,
+# foot() makes the skin from the neck out under the collar, turn_paint() takes the colours from it. Called by body.py
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
-
-# a point on the base head (across, height; centimetres) -> the same point on the render seen from the front (across, height; game units)
-MIDDLE = [(149.5, 6.285), (151, 6.335), (152.5, 6.39), (153.4, 6.43), (154.2, 6.475), (155, 6.503), (156.3, 6.54), (157.2, 6.56), (158.1, 6.585), (161.9, 6.77), (163.5, 6.84), (165.4, 6.94), (167.8, 7.06), (170, 7.165), (172.9, 7.28), (148.3, 6.24), (145.5, 6.11), (141.7, 5.93)]
-SIDE = [((2.2, 160.9), (.082, 6.735)), ((3.8, 161.2), (.147, 6.752)), ((5.3, 161.2), (.208, 6.765)), ((3.8, 160.0), (.147, 6.70)), ((3.8, 162.6), (.150, 6.81)), ((3.8, 163.7), (.155, 6.86)), ((5.5, 163.2), (.215, 6.85)),  # eye, brow
-        ((1.8, 157.3), (.075, 6.575)), ((2.0, 158.4), (.078, 6.61)), ((2.5, 154.2), (.108, 6.47)),  # nose wing, corner of the mouth
-        ((2.5, 150.3), (.110, 6.305)), ((4.2, 151.1), (.175, 6.35)), ((6.1, 152.5), (.235, 6.42)), ((6.5, 154), (.262, 6.49)), ((7.2, 156), (.285, 6.56)), ((7.8, 158), (.297, 6.63)),  # chin, jaw, cheekbone
-        ((8.3, 160), (.305, 6.70)), ((8.6, 162), (.308, 6.78)), ((8.2, 164), (.305, 6.86)), ((8, 166), (.30, 6.95)), ((7.1, 168), (.275, 7.07)), ((5.2, 170), (.20, 7.16)),  # temple, skull
-        ((5.6, 149), (.225, 6.26)), ((5.7, 148), (.228, 6.22)), ((7, 146), (.285, 6.15)), ((14, 143), (.58, 6.0)), ((14, 139), (.58, 5.86))]  # neck, shoulders
-both = lambda L: [(a, b) for a, b in L] + [((-a[0], a[1]), (-b[0], b[1])) for a, b in L]
-
-
-def spline(pairs, size=1.0, soft=1e-4):  # the smoothest sheet that carries every first point to its second one
-    A = np.array([a for a, _ in pairs], float) / size; B = np.array([b for _, b in pairs], float); n = len(A)
-    def U(a, b): r = ((a[:, None] - b[None]) ** 2).sum(2); return r * np.log(r + 1e-12)
-    M = np.zeros((n + 3, n + 3)); M[:n, :n] = U(A, A) + soft * np.eye(n); M[:n, n:] = np.c_[np.ones(n), A]; M[n:, :n] = M[:n, n:].T
-    w = np.linalg.solve(M, np.r_[B, np.zeros((3, 2))])
-    return lambda q: U(np.asarray(q, float) / size, A) @ w[:n] + np.c_[np.ones(len(q)), np.asarray(q, float) / size] @ w[n:]
-
-
-def build(work, chest):
-    # -> triangles: dict(p, n, uv, mat). chest(x, z): how far forward her chest lies there, or None
-    j = json.load(open(work + '/src/base_head.json')); V, F = np.array(j['v'], float), j['f']
-    q = spline([((0, a), (0, b)) for a, b in MIDDLE] + both(SIDE), 10.0)(V[:, :2]); x, z = q[:, 0], q[:, 1]; y = .0427 * V[:, 2] - .0235
-    y = y - .024 * np.exp(-(x / .10) ** 2) * ss(6.40, 6.47, z) * (1 - ss(6.60, 6.76, z)) * ss(.2, .35, y)              # nose and lips, against the side view
-    x = x * (1 - .17 * ss(.07, .24, np.abs(x)) * ss(6.27, 6.33, z) * (1 - ss(6.38, 6.74, z)) * ss(-.12, .04, y))         # jaw, tapering to the chin
-    y = np.where(y < 0, y * (1 - .40 * ss(6.18, 6.34, z) * (1 - ss(6.55, 6.80, z))), y)                                # nape
-    z = z + .07 * np.exp(-((np.abs(x) - .30) / .15) ** 2) * (1 - ss(-.12, .06, y)) * (1 - ss(6.24, 6.36, z)) * ss(5.9, 6.05, z)  # trapezius
-    for i in np.where((z < 6.15) & (y > 0) & (np.abs(x) < .62))[0]:                                                     # runs into the chest
-        c = chest(x[i], min(z[i], 6.0))
-        if c is not None: y[i] += (c + .004 - y[i]) * (1 - ss(5.99, 6.15, z[i]))
-    k = np.maximum(ss(7.02, 7.14, z), (1 - ss(-.05, .08, y)) * ss(6.6, 6.75, z)); P = np.c_[x, y, z]; o = np.array([0, 0, 6.85]); P = P + (o - P) * (.05 * k)[:, None]  # skull, well inside the hair
-    N = np.zeros_like(P); T = []
-    for f in F:
-        for i in range(1, len(f) - 1):
-            t = [f[0], f[i], f[i + 1]]; n = np.cross(P[t[1]] - P[t[0]], P[t[2]] - P[t[0]]); T.append(t); N[t] += n
-    N = unit(N)
-    if ((P - [0, 0, 6.8]) * N).sum(1)[P[:, 2] > 6.7].mean() < 0: N = -N; T = [t[::-1] for t in T]
-    out = []
-    for t in T:
-        p = P[t]; c = p.mean(0)
-        if p[:, 2].max() < 5.95 or abs(c[0]) > .70: continue
-        a = np.arctan2(p[:, 0], p[:, 1] + .02); n = N[t]; mid = abs(np.arctan2(c[0], c[1] + .02)); down = unit(n.sum(0))[2]
-        if c[2] < 6.30 and (down > -.75 or c[1] < .2) or c[2] < 6.42 and c[1] < .06: mat = 'neck'
-        elif mid < 1.45 and c[2] < 7.10: mat = 'face'
-        else: mat = 'brow'
-        if mat != 'face' and np.ptp(a) > np.pi: a = np.where(a < 0, a + 2 * np.pi, a)
-        r = np.hypot(p[:, 0], p[:, 1] + .02); uv = np.c_[-a * (.30 if mat != 'neck' else .27), p[:, 2] - (.75 * np.maximum(r - .25, 0) if mat == 'neck' else 0) + (.6 * np.minimum(r - .30, 0) if mat == 'face' and c[2] < 6.36 else 0)]
-        out.append(dict(p=p, n=n, uv=uv, mat=mat))
-    return out
-
 
 # ---- her head itself: Mikella's loops, moved onto Muzzy's turnaround (work/headturn.png), measured on its wireframe ----
 # game units: across (0 = middle), forward, height. Mikella's are after scaling 1.15 with her chin at 6.30.
@@ -87,33 +34,97 @@ def onto_turn(P):  # P: Mikella's points -> the function that carries any point 
     e = np.linalg.norm(f(A) - B, axis=1); print('head: %d matching points, off by %.4f on average, %.4f at worst' % (n, e.mean(), e.max())); return f
 
 
+# ---- her eyelids: their edge lies on the edge of the eye Muzzy's turnaround shows, and all of the lid lies in front of the eyeball. (across, height) ----
+UPPER = [(.086, 6.737), (.095, 6.750), (.104, 6.7605), (.118, 6.7715), (.134, 6.7785), (.150, 6.7808), (.170, 6.7785), (.187, 6.7725), (.200, 6.7655), (.214, 6.7555), (.222, 6.7505)]
+LOWER = [(.086, 6.737), (.097, 6.7345), (.119, 6.7318), (.135, 6.7292), (.150, 6.7285), (.174, 6.7318), (.195, 6.7400), (.213, 6.7468), (.222, 6.7505)]
+LIDS = [((.095, 6.734), (.088, 6.7375)), ((.109, 6.752), (.104, 6.7605)), ((.136, 6.763), (.134, 6.7785)), ((.172, 6.769), (.170, 6.7785)), ((.213, 6.774), (.200, 6.7655)), ((.229, 6.772), (.214, 6.7555)), ((.238, 6.766), (.222, 6.7505)),
+        ((.097, 6.727), (.097, 6.7345)), ((.119, 6.733), (.119, 6.7318)), ((.152, 6.733), (.150, 6.7285)), ((.175, 6.732), (.174, 6.7318)), ((.196, 6.737), (.195, 6.7400)), ((.224, 6.744), (.213, 6.7468))]
+CLEAR = .012  # how far the lids stay in front of the eyeball
+def ball(q): s = np.sign(q[..., :1]); return np.concatenate([s * (.150 + (np.abs(q[..., :1]) - .150) * .93), q[..., 1:2] - .008, q[..., 2:]], -1)  # the eyeball sits a little deeper and narrower than Mikella's: its sides stay under the lids
+def in_eye(P, grow=0):  # is a place inside the eye's outline, seen from the front?
+    x, z = np.abs(P[..., 0]), P[..., 2]; u, l = np.array(UPPER), np.array(LOWER); return (x > u[0, 0] - grow) & (x < u[-1, 0] + grow) & (z < np.interp(x, *u.T) + grow) & (z > np.interp(x, *l.T) - grow)
+def lids(U, ball):  # U: the head's points on the turnaround, ball: the eyeball's triangles there -> moves any point of the head so that the lids open as they should
+    def front(x, z):  # how far forward the eyeball is there
+        a, b, c = ball[:, 0], ball[:, 1], ball[:, 2]; d = (b[:, 0] - a[:, 0]) * (c[:, 2] - a[:, 2]) - (b[:, 2] - a[:, 2]) * (c[:, 0] - a[:, 0]); d = np.where(np.abs(d) < 1e-12, 1e-12, d)
+        s = ((x - a[:, 0]) * (c[:, 2] - a[:, 2]) - (z - a[:, 2]) * (c[:, 0] - a[:, 0])) / d; t = ((b[:, 0] - a[:, 0]) * (z - a[:, 2]) - (b[:, 2] - a[:, 2]) * (x - a[:, 0])) / d; k = (s >= -1e-6) & (t >= -1e-6) & (s + t <= 1 + 1e-6)
+        return (a[k, 1] + s[k] * (b[k, 1] - a[k, 1]) + t[k] * (c[k, 1] - a[k, 1])).max() if k.any() else -9
+    U = U[(U[:, 0] > .03) & (U[:, 1] > .1)]; ring = lambda p: np.hypot((p[..., 0] - .155) / .115, (p[..., 2] - 6.756) / .060); A, B = [], []
+    for (x, z), (x2, z2) in LIDS:
+        d = np.hypot(U[:, 0] - x, U[:, 2] - z); near = np.where(d < d.min() + .0025)[0]; p = U[near[U[near, 1].argmax()]]; A.append(p); B.append([x2, max(p[1], front(x2, z2) + CLEAR), z2])
+    e = ring(U); still = U[(e > 1) & (e < 2.2)]; A, B = np.r_[A, still], np.r_[B, still]; far = lambda a, A: np.linalg.norm(a[:, None] - A[None], axis=2)
+    def solve(A, B): k = np.unique(np.round(A, 4), axis=0, return_index=True)[1]; A, B = A[k], B[k]; w = np.linalg.solve(far(A, A) - .00002 * np.eye(len(A)), B - A); return lambda r: r + far(r, A) @ w
+    f1 = solve(A, B); zone = U[e < 1.5]; new = f1(zone); add = []  # then: every point of the lids' outside in front of the eyeball. the fold and the lining behind the edge go behind it
+    for p, q in zip(zone, new):
+        deep = ((np.hypot(zone[:, 0] - p[0], zone[:, 2] - p[2]) < .009) & (zone[:, 1] > p[1] + .008)).any() or in_eye(q, -.003)
+        if deep and in_eye(q, .004) and not in_eye(q, -.013):  # the fold goes straight back from the edge
+            u, l = np.interp(q[0], *np.array(UPPER).T), np.interp(q[0], *np.array(LOWER).T); q = np.array([q[0], q[1], u + .001 if u - q[2] < q[2] - l else l - .001])
+        if deep and in_eye(q, .004) and not in_eye(q, -.013):  # the fold goes straight back from the edge
+            u, l = np.interp(q[0], *np.array(UPPER).T), np.interp(q[0], *np.array(LOWER).T); q = np.array([q[0], q[1], u + .001 if u - q[2] < q[2] - l else l - .001])
+        if deep and q[0] > .203: q = np.array([max(q[0], .2235), min(q[1], .285), q[2]])  # at the outer corner it goes out of sight sideways
+        y = front(q[0], q[2]); add.append((p, [q[0], q[1] if y < 0 else min(q[1], y - .012) if deep else max(q[1], y + CLEAR), q[2]]))
+    a, b = np.array([x for x, _ in add]), np.array([x for _, x in add]); f2 = solve(np.r_[a, A[ring(A) >= 1.5]], np.r_[b, B[ring(A) >= 1.5]])
+    def f(q):
+        q = np.atleast_2d(np.asarray(q, float)); s = np.where(q[:, :1] < 0, -1, 1) * [1, 0, 0] + [0, 1, 1]; r = q * s; return (r + (f2(r) - r) * ((1 - ss(1.5, 2.1, ring(r))) * ss(.1, .2, r[:, 1]))[:, None]) * s
+    return f
+def eye_paint(P, wob):  # the eyeball's colour, iris and pupil where the turnaround has them
+    x, z = np.abs(P[:, 0]), P[:, 2]; r = np.hypot(x - .148, z - 6.756); a = np.arctan2(z - 6.756, x - .148); mix = lambda a, b, t: a + (b - a) * t[:, None]
+    white = np.array([.60, .54, .50]) * (1 + .05 * (wob - .5))[:, None]; white = mix(white, np.array([.50, .28, .23]), np.maximum(1 - ss(.090, .101, x), ss(.198, .220, x) * .7))
+    streak = .5 + .5 * np.sin(a * 23 + 3 * np.sin(a * 5)); iris = mix(np.array([.15, .23, .26]) * np.ones((len(x), 1)), np.array([.29, .40, .43]), ss(.028, .012, r) * .55 + .30 * streak * ss(.030, .020, r)); iris = mix(iris, np.array([.06, .10, .13]), ss(.0245, .0295, r)); iris = mix(iris, np.array([.02, .02, .025]), 1 - ss(.0105, .0130, r))
+    out = mix(iris, white, ss(.0285, .0315, r)); u = np.interp(x, *np.array(UPPER).T); out = out * (.30 + .70 * ss(-.002, .022, u - z))[:, None]
+    return mix(out, np.array([.85, .86, .86]), 1 - ss(.0035, .0060, np.hypot(P[:, 0] - np.sign(P[:, 0]) * .148 + .009, z - 6.767)))
+
+
+FOUND = {}  # the three-quarter views' middle and angle, found on the face, used again for the neck
 def turn_paint(work, views, P, N):
     # colour and trust of each place of her head from the turnaround: front, both three-quarter views, both sides. The angles in between are found by comparing with the front
     sharp = views.enlarged(work + '/headturn.png', (0, 0, 1344, 756)); row = lambda z, dz=0: (CHIN_ROW + dz - (z - 6.30) * K) * 3
     def look(cx, th, dz=0):  # th: how far she is turned; + shows her left side
         c, s = np.cos(th), np.sin(th); u = -P[:, 0] * c - P[:, 1] * s; face = N @ np.array([-s, c, 0]); return views.look_up(sharp, (cx + u * K) * 3, row(P[:, 2], dz)), face
+    lid = in_eye(P, .03) & (P[:, 1] > .2)  # round the eyes only the front view counts: from the side the eye would land on the lids
     num = np.zeros((len(P), 3)); den = np.zeros(len(P)); a, fa = look(87.5, 0); w = np.clip((fa - .15) / .85, 0, 1) ** 3 * 1.6; num += a * w[:, None]; den += w; pick = np.random.default_rng(2).permutation(np.where((fa > .55) & (P[:, 2] > 6.36) & (P[:, 2] < 7.0))[0])[:4000]; P0, N0 = P, N
     for cx0, th0, wide in ((251.5, .50, .16), (1258, -.50, .16), (428.3, np.pi / 2, .02), (1083, -np.pi / 2, .02)):
         P, N = P0[pick], N0[pick]; best = (9,)
-        if wide > .1:
+        if cx0 in FOUND: cx, th = FOUND[cx0]
+        elif wide > .1:
             for step in (1, .33):
                 cs, ts = (best[1], best[2]) if len(best) > 1 else (cx0, th0)
                 for cx in cs + np.arange(-5, 6) * 2 * step:
                     for th in ts + np.arange(-3, 4) * wide / 3 * step:
                         b, fb = look(cx, th); g = fb > .5
                         if g.sum() > 300: e = np.abs((b[g] - b[g].mean(0)) - (a[pick][g] - a[pick][g].mean(0))).mean(); best = min(best, (e, cx, th))
-            cx, th = best[1:]
+            cx, th = FOUND[cx0] = best[1:]
         else: cx, th = cx0, th0
-        P, N = P0, N0; b, fb = look(cx, th); w = np.clip((fb - .30) / .70, 0, 1) ** 3; num += b * w[:, None]; den += w; print('  view at px %.0f, turned %.0f degrees' % (cx, np.degrees(th)), 'difference %.3f' % best[0] if len(best) > 1 else '')
-    return np.clip(num / np.maximum(den, 1e-5)[:, None], 0, 1), np.clip(den / .05, 0, 1)
+        P, N = P0, N0; b, fb = look(cx, th); w = np.where(lid & (fa > .25), 0, np.clip((fb - .30) / .70, 0, 1) ** 3); num += b * w[:, None]; den += w; print('  view at px %.0f, turned %.0f degrees' % (cx, np.degrees(th)), 'difference %.3f' % best[0] if len(best) > 1 else '')
+    out = np.clip(num / np.maximum(den, 1e-5)[:, None], 0, 1); edge = in_eye(P, .0015) & (P[:, 1] > .2); up = P[:, 2] > np.interp(np.abs(P[:, 0]), [.086, .222], [6.742, 6.755]); out[edge] = np.where(up[edge, None], [.17, .085, .06], [.36, .19, .14]); den[edge] = 1  # the lids' own thickness: lash line above, bare rim below
+    grey = ss(.20, .30, (out[:, 0] - out[:, 2]) / (out[:, 0] + .01)); return out, np.clip(den / .05, 0, 1) * np.where(P0[:, 2] < 6.30, grey, 1)  # below the chin: the grey behind the bust is not skin
 
 
-if __name__ == '__main__':
-    import maya.standalone; maya.standalone.initialize()
-    import maya.cmds as mc, maya.api.OpenMaya as om
-    try: mc.file(os.environ.get('MAYA_LOCATION', 'C:/Program Files/Autodesk/Maya2027').replace('\\', '/') + '/Examples/Modeling/Sculpting_Base_Meshes/Bipeds/CharacterFemale.ma', open=True, force=True, prompt=False, executeScriptNodes=False)
-    except RuntimeError as e: print('opened with a warning')
-    sel = om.MSelectionList(); sel.add('womanShape'); me = om.MFnMesh(sel.getDagPath(0)); P = [[p.x, p.y, p.z] for p in me.getPoints(om.MSpace.kWorld)]; n, ids = me.getVertices(); F, k = [], 0
-    for c in n: F.append(list(ids[k:k + c])); k += c
-    F = [f for f in F if min(P[i][1] for i in f) > 137 and max(abs(P[i][0]) for i in f) < 18]; use = sorted({i for f in F for i in f}); to = {i: k for k, i in enumerate(use)}
-    json.dump(dict(v=[P[i] for i in use], f=[[to[i] for i in f] for f in F]), open(sys.argv[1] + '/src/base_head.json', 'w')); print(len(use), 'points', len(F), 'faces', flush=True); os._exit(0)
+# the skin from the neck to under the collar: five rays (0 = front, 90 = side, 180 = back), each from the neck outwards: across, forward, height
+RAYS = {0: [(0, .160, 6.09), (0, .185, 5.995), (0, .235, 5.915), (0, .27, 5.84)], 45: [(.185, .105, 6.13), (.27, .14, 6.035), (.40, .19, 5.975), (.54, .20, 5.90)],
+        90: [(.262, -.05, 6.235), (.33, -.06, 6.175), (.435, -.07, 6.11), (.58, -.08, 6.05)], 135: [(.20, -.225, 6.27), (.275, -.30, 6.19), (.39, -.37, 6.11), (.54, -.44, 6.03)], 180: [(0, -.275, 6.28), (0, -.33, 6.18), (0, -.41, 6.10), (0, -.52, 6.02)]}
+def seam(a): return np.interp(np.abs(a), [0, 60, 120, 180], [6.215, 6.29, 6.34, 6.38])  # the height where the head's own skin ends, by angle around the neck
+def foot(tris, chest, cols=24):
+    # tris: the head's triangles where they end up. -> rows of points around the neck, the first two lying on it
+    mid = np.array([0, -.05])
+    def on_neck(z, a):  # where a ray from inside the neck leaves it at that height
+        d = np.array([np.sin(a), np.cos(a)]); best = 0
+        for t in tris[(tris[..., 2].min(1) < z) & (tris[..., 2].max(1) > z)]:
+            p = [t[i, :2] + (t[(i + 1) % 3, :2] - t[i, :2]) * (z - t[i, 2]) / (t[(i + 1) % 3, 2] - t[i, 2]) for i in range(3) if (t[i, 2] - z) * (t[(i + 1) % 3, 2] - z) < 0]
+            if len(p) < 2: continue
+            e = p[1] - p[0]; m = np.array([d, -e]).T
+            if abs(np.linalg.det(m)) < 1e-9: continue
+            r, k = np.linalg.solve(m, p[0] - mid)
+            if -1e-6 <= k <= 1 + 1e-6 and .08 < r < .36: best = max(best, r)
+        return best or .21
+    keys = sorted(RAYS); full = [(-k, [(-x, y, z) for x, y, z in RAYS[k]]) for k in keys[::-1][:-1]] + [(k, RAYS[k]) for k in keys]; full = [(k - 360, v) for k, v in full if k > 0] + full + [(k + 360, v) for k, v in full if k < 0]; full = sorted({k: v for k, v in full}.items()); A = np.array([k for k, _ in full], float); V = np.array([v for _, v in full], float)
+    rows = [[] for _ in range(6)]
+    for c in range(cols):
+        a = c * 360 / cols; a = a - 360 if a > 180 else a; i = np.clip(np.searchsorted(A, a, 'right') - 1, 1, len(A) - 3); f = (a - A[i]) / (A[i + 1] - A[i]); g = V[i - 1:i + 3]
+        ray = .5 * (2 * g[1] + (g[2] - g[0]) * f + (2 * g[0] - 5 * g[1] + 4 * g[2] - g[3]) * f ** 2 + (3 * g[1] - g[0] - 3 * g[2] + g[3]) * f ** 3); z0 = float(seam(a)); q = np.radians(a)
+        for k, (z, d) in enumerate(((z0 + .004, -.002), (z0 - .03, .002))): r = on_neck(z, q) + d; rows[k].append([r * np.sin(q), mid[1] + r * np.cos(q), z])
+        for k, p in enumerate(ray):
+            if p[1] > .06 and k >= 1:
+                y = chest(float(np.clip(p[0], -.58, .58)), min(p[2], 5.93))
+                if y is not None: p = np.array([p[0], p[1] + (y + .006 - p[1]) * (0, .45, 1, 1)[k] * float(ss(.04, .16, p[1])), p[2]])
+            rows[k + 2].append(p)
+    return np.array(rows)
