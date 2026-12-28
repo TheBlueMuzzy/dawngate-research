@@ -14,6 +14,3 @@ tools/branson/live.lua
 # her meshes: the body holds a bought head and hair (private; her textures are public, his yes 2026-12-28)
 tools/beryl/mod/beryl/art/beryl_body.mesh
 tools/beryl/mod/beryl/art/beryl_gauntlet.mesh
-
-# Branson's own body and shields (Muzzy's packs): private until Muzzy says yes. Without them run: node tools/branson/make.js (stand-ins)
-tools/branson/mod/branson/art/branson_*
