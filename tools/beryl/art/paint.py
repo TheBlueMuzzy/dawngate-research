@@ -19,6 +19,8 @@ class Paint:
         w = s.on_(q); base = .30 + .34 * s.light + .75 * (s.facet - .5) + .45 * (s.wob - .5) + .25 * (s.C @ np.array([.55, .8]) - .6)
         col = mix(c(4, 44, 56), c(10, 96, 98), ss(-.05, .3, base)); col = mix(col, c(28, 152, 126), ss(.25, .55, base)); col = mix(col, c(112, 222, 176), ss(.55, .95, base))
         green = ss(.10, .42, s.E) * (.35 + .65 * ss(.35, .55, fbm(s.Q + 40, .8, 21))) * (.55 + .45 * (s.facet2 > .35)); col = mix(col, mix(c(44, 164, 92), c(184, 248, 118), ss(.1, .7, base)), green * .92)  # green light in the middle, teal at the edges
+        d1, d2, ci = cells(s.Q * [1, 1, .55] + (s.wob[:, None] - .5) * .9, 1.5, 3); inner = 1 - ss(0, .10, d2 - d1)  # cracks and clouds inside, as in the pillar
+        col = mix(col, col * .74, ss(.5, .9, ci) * .5); col = mix(col, c(176, 246, 216), inner * .34 * ss(.2, .7, base + .2)); col = mix(col, c(196, 252, 226), ss(.62, .8, noise(s.Q * [3.2, 3.2, .55], 1.3, 8)) * ss(.3, .7, base) * .3)
         edge = 1 - ss(.02, .09, s.E + (s.fine - .5) * .05); halo = 1 - ss(.05, .4, s.E)
         col = mix(col, c(120, 232, 196), halo * .16); col = mix(col, c(186, 250, 228), edge * (.12 + .7 * s.up))
         s.D[w] = col[w]; s.G[w] = (glow * (.16 + .16 * green + .3 * ss(.3, .9, base) + .15 * edge + .08 * halo))[w]; s.Sp[w] = mix(c(60, 90, 90), c(200, 235, 225), ss(.3, .9, base))[w]; s.H[w] = (edge * .4)[w]
@@ -29,6 +31,11 @@ class Paint:
         s.D[w] = a[w]; s.Sp[w] = (a * spec + ed[:, None] * .35 * spec)[w]; s.H[w] = (-.5 * (1 - ss(0, .06, s.E)))[w]
     def bronze(s, q='bronze'): s.metal(q, c(52, 27, 14), c(134, 80, 34), c(196, 134, 62), c(250, 214, 136), 1, .7, .3)
     def gold(s, q='gold'): s.metal(q, c(52, 26, 10), c(140, 84, 32), c(204, 140, 60), c(255, 224, 140), 1, .8, .2)
+    def teal(s, q='teal'):
+        # teal metal: dark in the hollows, a broad sheen along the plate, worn light edges, no glow
+        s.metal(q, c(6, 34, 36), c(26, 96, 88), c(62, 158, 134), c(176, 240, 212), .9, .95, .12); w = s.on_(q)
+        sheen = np.exp(-((s.C[:, 1] - .62) / .16) ** 2) * ss(-.2, .5, s.light); a = mix(s.D, c(128, 214, 170), sheen * .45); a = mix(a, c(120, 176, 84), ss(.5, .7, s.wob) * sheen * .5)
+        s.D[w] = a[w]; s.Sp[w] += (sheen[:, None] * .3)[w]
     def scale(s, q='scale'):
         # dark cracked stone scales
         w = s.on_(q); s.steel(q); d1, d2, ci = cells(s.Q * [1, 1, 1.5], 2.6, 7); cr = 1 - ss(.04, .16, d2 - d1); lip = ss(.16, .22, d2 - d1) * (1 - ss(.22, .36, d2 - d1))

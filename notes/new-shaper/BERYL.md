@@ -434,3 +434,11 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - [M] "1. a" = gauntlets OK, go on to the body. "2. a try to get even closer to my image. i think you can do a better job." = the arms differ like in his picture, and match it closer.
 - Rebuilt: jagged bark plate with a gold rim and a notch with pipes, two-pointed crystals (tall on her right, hanging under her left), gems set in the plates, dark stone scales, flat riveted bands, toothed gears, looping copper wires, round bronze knuckles, long crystal fingers, the buckled strap with its hose. 6,738 triangles, 512 texture. Pictures: C:/Games/Beryl-Dev/art/gauntlet-made-2.png (beside his) and gauntlet-made-2-front.png.
 - Known gaps: the strap is wider than Renzo's arm (fit it to HER arm), the gem on the forearm is partly hidden by a crystal, the fingers are paler than his, wires have few corners. Not in the game yet.
+
+### Gauntlets, version 3 (2026-12-27 20:46): after his three notes on version 2
+- [M] "they go above the elbows, so when the arm bends, it's going to look bad" -> every solid part now starts below the elbow joint; only the strap and the hose sit above it. Crystals may still point up past the elbow.
+- [M] "the finger crystals aren't really like what was in the image", "the fingers aren't crystals. they are just teal metal" -> new `teal` metal paint; one long six-sided plate a finger, a ball joint, a short tip. No glow.
+- [M] "the crystals aren't really crystal shaped on the upper gauntlet... like you did when you made the big crystal" -> `spindle` is now cut like the pillar's crystal (turned rings of slanted planes, point off the middle, cracks inside).
+- Checked on Renzo's own animations (40; elbows bend up to ~152 degrees): preview `?pose=1&nohand=1`, stills only. The upper arm stays clear of the gauntlet in the sharpest bends looked at; the hose follows.
+- Open: the strap touches the top band in a full fold (set it higher and tighter on HER arm); crystals less green than his. 6,882 triangles for both arms. Not in the game yet.
+- Pictures: C:/Games/Beryl-Dev/art/gauntlet-made-3.png (beside his), gauntlet-made-3-bends.png.

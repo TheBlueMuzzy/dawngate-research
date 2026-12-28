@@ -18,10 +18,24 @@ m.onBeforeCompile = h => {  // the diffuse map's alpha is the glow
     .replace('#include <map_fragment>', '#include <map_fragment>\n float glow = diffuseColor.a; vec3 own = diffuseColor.rgb; diffuseColor.a = 1.;')
     .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += own * glow * .9;')
 }
-s.add(new T.Mesh(g, m))
+const own = q.has('pose') ? null : new T.Mesh(g, m); if (own) s.add(own)
 if (q.get('who')) {
   const o = (await new GLTFLoader().loadAsync('/bodies/' + q.get('who') + '.glb')).scene; if (!q.has('on')) { o.rotation.y = Math.PI; o.position.x = -5.6 }  // on: worn, the front is at look(180, ...)
   o.traverse(m => { if (m.isMesh) { m.frustumCulled = false; m.material.metalness = 0; m.material.transparent = false } }); s.add(o)
+  if (q.has('pose')) {  // ?pose=1: worn on the moving skeleton; window.pose(animation, 0 to 1)
+    const P = await (await fetch('/art/poses.json')).json(); let k; o.traverse(m => { if (m.isSkinnedMesh) k = m })
+    g.setAttribute('skinIndex', new T.Uint16BufferAttribute(V.flatMap(v => [v[8], 0, 0, 0]), 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(V.flatMap(() => [1, 0, 0, 0]), 4))
+    const w = new T.SkinnedMesh(g, m); w.frustumCulled = false; w.bind(k.skeleton, k.bindMatrix); s.add(w)
+    if (q.has('nohand')) {  // the body without its own hands
+      const G = k.geometry, J = G.attributes.skinIndex, I = [...G.index.array], hand = new Set(k.skeleton.bones.map((b, i) => /arm_3|finger/.test(b.name) ? i : -1)), keep = []
+      for (let i = 0; i < I.length; i += 3) if (![0, 1, 2].some(c => hand.has(J.getX(I[i + c])))) keep.push(I[i], I[i + 1], I[i + 2]); G.setIndex(keep)
+    }
+    const B = P.bones.map(n => k.skeleton.bones.find(b => b.name === n)); window.anims = P.animations.map(a => a.name)
+    window.near = (bone, a, e, d) => { const p = new T.Vector3(); k.skeleton.bones.find(b => b.name === bone).getWorldPosition(p); a *= Math.PI / 180; e *= Math.PI / 180
+      c.position.set(p.x + d * Math.sin(a) * Math.cos(e), p.y + d * Math.sin(e), p.z + d * Math.cos(a) * Math.cos(e)); c.lookAt(p); r.render(s, c) }
+    window.pose = (name, f) => { const a = P.animations.find(a => a.name === name), z = a.frames[Math.round(f * (a.frames.length - 1))]
+      z.bones.forEach((t, i) => { if (B[i]) { B[i].position.set(t[0], t[1], t[2]); B[i].quaternion.set(t[3], t[4], t[5], t[6]); B[i].scale.set(t[7], t[8], t[9]) } }); s.updateMatrixWorld(true); return a.length }
+  }
 }
 const c = new T.PerspectiveCamera(28, W / H, .1, 200)
 window.look = (a, e, d, y = 3.6, x = 0) => {
