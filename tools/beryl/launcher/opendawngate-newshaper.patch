@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..a460dce
+index 0000000..c1c25c0
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,392 @@
+@@ -0,0 +1,394 @@
 +package content
 +
 +import (
@@ -113,6 +113,8 @@ index 0000000..a460dce
 +	Scale float64 `json:"scale,omitempty"`
 +	// Width makes its beams (ropes, rays) that many times as wide. 0: as shipped.
 +	Width float64 `json:"width,omitempty"`
++	// Repeat draws their picture that many times from end to end (a chain needs it). 0: as shipped.
++	Repeat float64 `json:"repeat,omitempty"`
 +	// Ring keeps only its range circle, the ring on the ground, and drops everything else it shows.
 +	Ring bool `json:"ring,omitempty"`
 +	// Sound is the one sound it plays, by its name in the shipped events (Play_...); without it the copy is silent.
@@ -232,7 +234,7 @@ index 0000000..a460dce
 +		switch {
 +		case !newShaperEffect.MatchString(k) || !newShaperEffect.MatchString(v.From) || twice:
 +			return fmt.Sprintf("effects.%s: a name of its own and from, of letters, digits and _", k)
-+		case v.Hue != nil && (*v.Hue < 0 || *v.Hue >= 360), v.Alpha < 0 || v.Alpha > 1, v.Scale < 0 || v.Scale > 10, v.Width < 0 || v.Width > 10:
++		case v.Hue != nil && (*v.Hue < 0 || *v.Hue >= 360), v.Alpha < 0 || v.Alpha > 1, v.Scale < 0 || v.Scale > 10, v.Width < 0 || v.Width > 10, v.Repeat < 0 || v.Repeat > 100:
 +			return fmt.Sprintf("effects.%s: hue 0 to 359, alpha 0 to 1, scale 0 to 10", k)
 +		case v.Sound != "" && !newShaperEffect.MatchString(v.Sound):
 +			return fmt.Sprintf("effects.%s: sound: a name of letters, digits and _", k)
@@ -1765,10 +1767,10 @@ index 0000000..a1bf19d
 +}
 diff --git a/server/internal/setup/skins/newbeam_test.go b/server/internal/setup/skins/newbeam_test.go
 new file mode 100644
-index 0000000..b9b8915
+index 0000000..eae478d
 --- /dev/null
 +++ b/server/internal/setup/skins/newbeam_test.go
-@@ -0,0 +1,65 @@
+@@ -0,0 +1,68 @@
 +package skins
 +
 +import (
@@ -1797,7 +1799,7 @@ index 0000000..b9b8915
 +	}
 +	n := content.NewShaper{Key: "branson", From: "sculptor", Pictures: map[string]string{"wave": "wave.png"},
 +		Effects: map[string]content.NewEffect{"t_chain": {From: "raider_default_R_chainLink_return_effect",
-+			Textures: map[string]string{"heroes/Raider/shared/textures/vfx_rope.dds": "wave"}, Width: 3}}}
++			Textures: map[string]string{"heroes/Raider/shared/textures/vfx_rope.dds": "wave"}, Width: 3, Repeat: 8}}}
 +	out, err := NewShapersEffects(shipped, []content.NewShaper{n}, read)
 +	if err != nil {
 +		t.Fatal(err)
@@ -1828,6 +1830,9 @@ index 0000000..b9b8915
 +		x := b[len(a)]
 +		if w := math.Float32frombits(be.Uint32(now[g][x.width+4:])); math.Abs(float64(w)-0.9) > 1e-4 {
 +			t.Fatalf("it is %v wide, not 0.9", w)
++		}
++		if k := math.Float32frombits(be.Uint32(now[g][x.texture-96:])); k != 8 {
++			t.Fatal("its picture repeats", k)
 +		}
 +		if got != want {
 +			t.Fatalf("it draws %x, not %x", got, want)
@@ -2151,10 +2156,10 @@ index 0000000..e4cd758
 +}
 diff --git a/server/internal/setup/skins/neweffects.go b/server/internal/setup/skins/neweffects.go
 new file mode 100644
-index 0000000..3b57d97
+index 0000000..af625ea
 --- /dev/null
 +++ b/server/internal/setup/skins/neweffects.go
-@@ -0,0 +1,304 @@
+@@ -0,0 +1,307 @@
 +package skins
 +
 +// The new shapers' own effects (content.NewEffect; Beryl-Dev, not in OpenDawngate): a silent copy of a shipped
@@ -2216,6 +2221,9 @@ index 0000000..3b57d97
 +// apply dims a copied component b (r: its offsets) and gives a range circle the look's colour for every viewer.
 +func (n *newLook) apply(b []byte, r compRec) {
 +	be, le := binary.BigEndian, binary.LittleEndian
++	if n.Repeat > 0 && r.width > 0 { // a beam's second number, 96 bytes before its picture
++		be.PutUint32(b[r.texture-r.start-96:], math.Float32bits(float32(n.Repeat)))
++	}
 +	if n.Width > 0 && r.width > 0 {
 +		at, be := r.width-r.start, binary.BigEndian
 +		for k, cnt := 0, int(be.Uint32(b[at:])); k < cnt; k++ {

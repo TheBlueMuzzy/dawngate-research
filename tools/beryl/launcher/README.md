@@ -50,7 +50,7 @@ has to press again to let go; the word is Branson's own.
 | `white` | The model in plain white, so it can be told apart |
 | `stats` | ClassAttributes numbers that differ from `from` |
 | `abilities` | PlayerClass members (`specialAbility1` = Q, `basicAbility`, `passiveAbility`) to script names |
-| `effects` | New effects by name: silent copies of a shipped one with `hue`, `alpha`, `scale`, `ring` (keep only the ground ring) and `sound` (one sound to keep) |
+| `effects` | New effects by name: silent copies of a shipped one with `hue`, `alpha`, `scale`, `width` and `repeat` (a rope: how wide, how often its picture repeats), `ring` (keep only the ground ring) and `sound` (one sound to keep) |
 | `silentEffects` | Copies without their sounds, nothing else changed |
 | `models` | New things by Noun name: a copy of a shipped one (`from`, one mesh) with a mesh (.json) and three textures (.png) from the mod's `art` folder; `animations` (.json) gives it moves of its own, played by scripts as `<model>_<name>` |
 | `moves` | Other shapers' animations on `from`'s skeleton (`newmoves.go`): `{ "slam_left": { "from": "guardian", "anim": "guardian_basic_attack1", "mirror": true, "loop": false, "blendIn": 0.1 } }`; scripts play them as `<key>_slam_left` |

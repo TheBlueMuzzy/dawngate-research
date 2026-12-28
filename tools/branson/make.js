@@ -85,7 +85,7 @@ const drawn = (...layers) => ({ from: FROM, layers })
 const BOTH = [.85, .4, .55]
 const rim = c => ({ picture: 'spark', light: true, life: [.2, .45], rate: [40], ring: 6.5, ringWidth: .06, at: [0, 0, 1.4], speed: [1, 3], size: [.5, .4, 0], sizeVary: .4, alpha: [.8, .6, 0], color: [c] })
 const effects = {
-  branson_chain: { width: 3, from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
+  branson_chain: { width: 3, repeat: 8, from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
     ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) },
   branson_plant: { ...drawn(ring(5, [.95, .75, .5], .4, [1, .8, .35, 0]), dust(26, 2.2, [4, 9]), sparks(30, [.95, .75, .5], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   branson_smash: { ...drawn(ring(5.5, [.95, .75, .5], .45, [1, .8, .35, 0]), dust(24, 2.5, [4, 8]), sparks(34, [.95, .7, .45], [6, 13])), sound: 'Play_Sculptor_E_hit' },

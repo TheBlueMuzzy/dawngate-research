@@ -114,5 +114,5 @@ ASK MUZZY: 1. the feel of W tap against hold (0.2 s) · 2. are the hook and taun
 - Per held shield (Sanctum = as Raina does it, left arm forward; Sentinel = mirrored): stand = guardian_w_idle1, run = guardian_w_forward_run, stop = guardian_w_walkstop, slam = guardian_basic_attack1, pull = raider_r_yank_outtro. `stance` in the passive sets idle / run / stop with nGameObject.SetOverrideAnimationState when the held shield changes; the pull plays as an overlay, his legs keep going.
 - [C] He attacks (and throws Q) with the arm that does NOT hold the big shield, as Raina does with her hammer; while that shield is planted he slams with the held one. Basic: the hit lands at 0.2 s (was 0.05), when the shield comes down.
 - Held shield 1.5 x: its lit body piece is a bigger mesh (tomod.js BIG), grown out from its back.
-- Q range 26.5 = Kahgen's; chain 36. Chain effect: `width: 3` (new launcher field for ropes), the shipped plain rope is a thin line.
+- Q range 26.5 = Kahgen's; chain 36. Chain effect: `width: 3, repeat: 8` (new launcher fields for ropes): the shipped plain rope is a thin line with its picture once from end to end, which smeared his links.
 - Seen in the real client: both stances, the flip on a swap, the big shield, running, the straight chain (then still thin).

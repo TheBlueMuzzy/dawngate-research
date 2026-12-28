@@ -355,6 +355,7 @@
     "effects": {
       "branson_chain": {
         "width": 3,
+        "repeat": 8,
         "from": "raider_default_R_chainLink_return_effect",
         "textures": {
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
