@@ -297,58 +297,61 @@ for i in range(len(FC) - 1):
 AT = {'ear': len(m.faces)}
 AT['hair'] = len(m.faces)
 # ---- hair: swept up and back to a high tie at the crown ----
-C0, RT = np.array([0, -.05, 6.88]), np.array([0, -.42, 7.24]); el = np.array([.385, .47, .57]); rad = lambda d: 1 / np.linalg.norm(d / el)
-HL = [(0, (0, .375, 7.16)), (22, (.12, .36, 7.12)), (45, (.235, .29, 7.02)), (68, (.325, .19, 6.85)), (90, (.345, .055, 6.80)), (112, (.35, -.03, 6.72)), (135, (.31, -.13, 6.54)), (158, (.21, -.27, 6.46)), (180, (0, -.38, 6.44))]
-hl = lambda v: np.array([np.sign(180 - v % 360 if v % 360 else 0) * ip(min(v % 360, 360 - v % 360), [a for a, _ in HL], [p[0] for _, p in HL]), *[ip(min(v % 360, 360 - v % 360), [a for a, _ in HL], [p[k] for _, p in HL]) for k in (1, 2)]])
-rows = []; NV = 24; d1 = unit(RT - C0)
-for u in (0, .10, .28, .5, .72, .9, 1.0):
-    row = []
-    for j in range(NV):
-        h0 = hl(360 * j / NV) - C0; d0 = unit(h0); th = np.arccos(np.clip(d0 @ d1, -1, 1)); d = unit((np.sin((1 - u) * th) * d0 + np.sin(u * th) * d1) / max(np.sin(th), 1e-6)); r = np.linalg.norm(h0) * (1 - min(u * 5, 1)) * 1.0 + min(u * 5, 1) * rad(d) * (1.0 + .06 * np.sin(np.pi * u) + (.028 if j % 2 else -.012) * np.sin(np.pi * min(u * 1.6, 1)))
-        row.append(C0 + d * r if u < 1 else RT + unit(C0 + d0 * .1 - C0) * .09)
-    rows.append(row)
-skull, hair_rows = hd_.Skull(HQ), rows; put(grid(rows, 'hair', closed=True, out=C0), HEAD)
+def finals(a):  # these faces are where they belong already
+    for f in m.faces[a:]: f['final'] = (np.array(f['p'], float), np.array(f['n'], float)); f['p'] = np.array([small(q) for q in f['p']])
+C0, RT = np.array([0, -.02, 6.92]), np.array([0, -.315, 7.115]); d1 = unit(RT - C0); skull = hd_.Skull(HQ); NV = 24; rows = [[] for _ in range(7)]
+for j in range(NV):
+    v = 360 * j / NV; a = v if v <= 180 else v - 360; front = abs(a) <= 75; ra = np.array([np.sin(np.radians(a)), np.cos(np.radians(a)), 0])
+    zl = float(hd_.hairline(a)) if front else float(np.interp(abs(a), *np.array(hd_.HAIR_NAPE).T)); q0 = skull.at(a, zl, .003) if front else np.array([0, -.05, zl]) + ra * hd_.hair_edge([0, -.05, zl], ra) * .95; rows[0].append(q0); d0 = unit(q0 - C0); th = np.arccos(np.clip(d0 @ d1, -1, 1))
+    for i, u in enumerate((.10, .28, .5, .72, .9), 1):
+        if i == 1 and front: rows[1].append(skull.at(a, zl + .05, .020)); continue
+        d = unit((np.sin((1 - u) * th) * d0 + np.sin(u * th) * d1) / max(np.sin(th), 1e-6)); q = C0 + d * hd_.hair_edge(C0, d) * (1 + (.022 if j % 2 else -.002) * np.sin(np.pi * min(u * 1.6, 1)))
+        r = np.hypot(q[0], q[1] + .05); b = np.degrees(np.arctan2(q[0], q[1] + .05)); need = skull.out(b, q[2], 0) + .016 if q[2] > 6.88 and r > .02 else 0; q[:2] = np.array([0, -.05]) + (q[:2] - [0, -.05]) * max(1, need / max(r, 1e-3)); rows[i].append(q)
+    e = d0 - d1 * (d0 @ d1); rows[6].append(RT + unit(e) * .07)
+put(grid(rows, 'hair', closed=True, out=C0), HEAD); hairy = hd_.Skull(np.concatenate([HQ, np.array([f['p'] for f in m.faces[AT['hair']:]])])); finals(AT['hair'])
 AT['lock'] = len(m.faces)
 def lock(path, r0, sides=4, flat=.45, n=7, share=None, rig=HEAD, mat='lock'):  # a strand that ends in a point
     q = np.array(path, float); t = np.linspace(0, len(q) - 1, n); i = np.clip(t.astype(int), 0, len(q) - 2); fr = (t - i)[:, None]; a_, b_ = q[np.maximum(i - 1, 0)], q[np.minimum(i + 2, len(q) - 1)]
     sm = .5 * (2 * q[i] + (q[i + 1] - a_) * fr + (2 * a_ - 5 * q[i] + 4 * q[i + 1] - b_) * fr ** 2 + (3 * q[i] - a_ - 3 * q[i + 1] + b_) * fr ** 3); k = np.linspace(0, 1, n); o = tube(sm, r0 * np.maximum(.04, (1 - k) ** .7 * (.6 + .9 * np.minimum(k * 3, 1))), sides, mat); hi = np.max([f['uv'].max(0) for f in o.faces], 0); [f.__setitem__('uv', f['uv'] / hi * [.24, .8]) for f in o.faces]; [f.__setitem__('src', np.c_[f['uv'] / [.24, .8], np.zeros(len(f['uv']))]) for f in o.faces]; put(o, rig, share=share)
-lk = {}
-lock([(.10, .40, 7.04), (.125, .415, 6.92), (.145, .395, 6.84), (.130, .378, 6.785)], .014)
-# the hair before her ears: flat strands lying on the side of her head, from under the strap down past the jaw. (forward, height) from top to tip, half width, how far off the skin
-SIDE = [([(.292, 7.10), (.292, 6.98), (.272, 6.84), (.258, 6.69), (.250, 6.52), (.252, 6.34), (.262, 6.13)], .046, .026), ([(.207, 7.07), (.208, 6.95), (.196, 6.81), (.190, 6.66), (.194, 6.50), (.208, 6.31)], .047, .022), ([(.126, 7.04), (.128, 6.93), (.126, 6.80), (.134, 6.66), (.150, 6.52)], .042, .018),
-        ([(.308, 7.09), (.322, 6.95), (.318, 6.82), (.304, 6.69), (.296, 6.57)], .021, .020), ([(.079, 6.99), (.078, 6.90), (.082, 6.79), (.098, 6.68)], .022, .014), ([(.170, 7.05), (.166, 6.80), (.160, 6.58), (.156, 6.44), (.150, 6.30)], .018, .030)]  # the last one flies off a little
-def flat_strand(path, half, off, s_, n=10, fly=0):
-    q = np.array(path, float); t = np.linspace(0, len(q) - 1, n); c_ = np.stack([np.interp(t, range(len(q)), q[:, x]) for x in (0, 1)], 1); d = np.gradient(c_, axis=0); d = unit(np.stack([-d[:, 1], d[:, 0]], 1)); w = half * np.interp(np.linspace(0, 1, n), [0, .25, .65, 1], [.85, 1, .80, .02]); rows = []
-    X = lambda y, z: skull.side(y, max(z, 6.63)) + (.028 + fly) * float(ss(6.66, 6.34, z))  # on the head down to the cheek, then it hangs, a little away from the jaw
+def loose(path, r, both=True, sides=3, n=6):
+    for s_ in ((1, -1) if both else (1,)): a = len(m.faces); lock([(x * s_, y, z) for x, y, z in path], r, sides=sides, n=n); finals(a)
+def brow(x, z, off): a = min(np.linspace(-60, 60, 121), key=lambda a: abs(skull.at(a, z)[0] - x)); return tuple(skull.at(a, z, off))
+loose([brow(.158, 7.03, .03), brow(.150, 6.96, .022), brow(.128, 6.905, .018), brow(.100, 6.862, .016)], .016, both=False, sides=4)  # the curl on her forehead
+loose([(.31, .12, 6.86), (.350, .125, 6.75), (.40, .13, 6.665), (.465, .13, 6.615)], .017); loose([(.29, .14, 7.05), (.355, .14, 7.03), (.42, .13, 6.985), (.47, .12, 6.955)], .016)  # flicks at the cheeks and at the strap
+loose([(.055, .06, 7.25), (.085, .09, 7.325), (.14, .11, 7.355), (.21, .13, 7.335), (.31, .15, 7.255)], .027, both=False, sides=4); loose([(-.085, .06, 7.25), (-.115, .08, 7.315), (-.155, .10, 7.345), (-.180, .12, 7.32), (-.195, .13, 7.27)], .024, both=False, sides=4)  # and the two that stand up behind the goggles
+# the hair before her ears, from his side view: (forward, height) from under the strap to the tip, half width, how far off the skin, how far it flies out below the cheek
+SIDE = [([(.170, 7.02), (.130, 6.86), (.085, 6.70), (.062, 6.55), (.075, 6.42), (.110, 6.30), (.150, 6.215)], .052, .026, .012), ([(.245, 7.04), (.220, 6.90), (.192, 6.75), (.190, 6.64), (.205, 6.545)], .042, .022, .004),
+        ([(.305, 7.05), (.290, 6.93), (.264, 6.81), (.247, 6.70), (.240, 6.61)], .024, .018, 0), ([(.085, 6.99), (.045, 6.87), (.025, 6.77), (.035, 6.67)], .038, .016, 0), ([(.110, 6.93), (.045, 6.72), (.022, 6.56), (.040, 6.42), (.085, 6.31)], .018, .032, .040)]
+def flat_strand(path, half, off, fly, s_, n=9):
+    q = np.array(path, float); t = np.linspace(0, len(q) - 1, n); c_ = np.stack([np.interp(t, range(len(q)), q[:, x]) for x in (0, 1)], 1); d = np.gradient(c_, axis=0); d = unit(np.stack([-d[:, 1], d[:, 0]], 1)); w = half * np.interp(np.linspace(0, 1, n), [0, .25, .65, 1], [.90, 1, .80, .02]); rows = []
+    X = lambda y, z: hairy.side(max(y, .09), max(z, 6.63)) + .10 * max(0, .09 - y) + (.022 + fly) * float(ss(6.66, 6.34, z))  # on the head down to the cheek, then it hangs
     for (y, z), (dy, dz), w_ in zip(c_, d, w):
-        m_ = X(y, z); e = [(y + dy * w_ * g, z + dz * w_ * g) for g in (1, -1)]; x = [max(X(*p), m_ - .035) if z > 6.60 else m_ + (X(*p) - m_) * .6 for p in e]
-        g = min(1, w_ / half * 1.4); up_ = float(ss(6.84, 6.95, z)); o_ = off * g * (1 - up_) + .050 * up_; ed = .45 + .40 * up_;  # at the root on top of the hair, under the strap
-        tw = .55 * w_ * float(ss(6.66, 6.45, z)); f_ = 1 if e[0][0] > e[1][0] else -1
-        rows.append([[x[0] + o_ * ed - tw * f_, *e[0]], [m_ + o_ + .012 * g, y, z], [x[1] + o_ * ed + tw * f_, *e[1]], [m_ + o_ * .3 - .010 * g, y, z]])
+        m_ = X(y, z); e = [(y + dy * w_ * g, z + dz * w_ * g) for g in (1, -1)]; x = [max(X(*p), m_ - .03) if z > 6.60 else m_ + (X(*p) - m_) * .6 for p in e]; g = min(1, w_ / half * 1.4); o_ = off * g * (1 - .5 * float(ss(6.95, 7.03, z))); tw = .55 * w_ * float(ss(6.66, 6.45, z)); f_ = 1 if e[0][0] > e[1][0] else -1
+        rows.append([[x[0] + o_ * .45 - tw * f_, *e[0]], [m_ + o_ + .010 * g, y, z], [x[1] + o_ * .45 + tw * f_, *e[1]], [m_ + o_ * .3 - .010 * g, y, z]])
     rows = np.array(rows)
     for _ in range(2): rows[1:-1, :, 0] = (rows[:-2, :, 0] + 2 * rows[1:-1, :, 0] + rows[2:, :, 0]) / 4
-    a = len(m.faces); o = grid(np.array(rows) * [s_, 1, 1], 'lock', closed=True); hi = np.max([f['uv'].max(0) for f in o.faces], 0)
-    for f in o.faces: f['uv'] = f['uv'] / hi * [.24, .8]; f['src'] = np.c_[f['uv'] / [.24, .8], np.zeros(3)]
-    put(o, HEAD)
-    for f in m.faces[a:]: f['final'] = (np.array(f['p']), np.array(f['n']))
-for k_, (p, w_, o_) in enumerate(SIDE):
-    for s_ in (1, -1): flat_strand([(y, z + (.05 * (.3 if k_ % 2 else -.6) * i / (len(p) - 1) if s_ < 0 else 0)) for i, (y, z) in enumerate(p)], w_, o_, s_, fly=(0, .012, .02, -.01, 0, .055)[k_])
+    a = len(m.faces); o = grid(rows * [s_, 1, 1], 'lock', closed=True); hi = np.max([f['uv'].max(0) for f in o.faces], 0)
+    for f in o.faces: f['uv'] = f['uv'] / hi * [.24, .8]; f['src'] = np.c_[f['uv'] / [.24, .8], np.zeros(len(f['uv']))]
+    put(o, HEAD); finals(a)
+for k_, (p, w_, o_, fly) in enumerate(SIDE):
+    for s_ in (1, -1): flat_strand([(y, z + (.05 * (.3 if k_ % 2 else -.6) * i / (len(p) - 1) if s_ < 0 else 0)) for i, (y, z) in enumerate(p)], w_, o_, fly, s_)
 AT['tail'] = len(m.faces)
 # the braid, one piece: a full tail from the tie, up and over, plaited down the middle of her back, bound near the end. The plait itself is painted
 braidrig = lambda q: (lambda k: HEAD(q) * k + only(spine_3_C_1=1)(q) * (1 - k))(float(np.clip((q[2] - 5.7) / .85, 0, 1)))
-z_ = unit(np.array([0, -.62, .78])); x_ = np.array([1.0, 0, 0]); F_ = np.stack([x_, np.cross(z_, x_), z_], 1); put(lathe([(.10, -.05), (.135, -.04), (.135, .05), (.10, .06)], 9, 'leather'), HEAD, F_, RT + z_ * .03)
-TL = [(-.42, 7.24, .10, .09, 0), (-.50, 7.35, .14, .11, 0), (-.62, 7.40, .18, .13, 0), (-.73, 7.35, .215, .16, 0), (-.80, 7.20, .24, .19, 0), (-.82, 6.98, .245, .19, 0), (-.82, 6.75, .225, .17, 0), (-.82, 6.56, .195, .145, 0)]
-for i in range(13): z = 6.42 - i * .118; TL.append((ip(z, [5.0, 5.9, 6.42], [-.90, -.92, -.84]), z, ip(i, [0, 12], [.20, .145]), ip(i, [0, 12], [.135, .10]), 1 if i % 2 else -1))
-TL += [(-.89, 4.90, .085, .08, 0), (-.89, 4.78, .13, .11, 0), (-.89, 4.62, .15, .12, 0), (-.89, 4.45, .10, .08, 0), (-.89, 4.28, .015, .015, 0)]
+z_ = unit(np.array([0, -.92, .38])); x_ = np.array([1.0, 0, 0]); F_ = np.stack([x_, np.cross(z_, x_), z_], 1); a_ = len(m.faces); put(lathe([(.075, -.035), (.100, -.028), (.100, .032), (.075, .04)], 9, 'leather'), HEAD, F_, RT + z_ * .035)
+by_ = lambda z: float(np.interp(z, *np.array(hd_.BRAID_Y).T))
+TL = [(-.33, 7.12, .07, .07, 0), (-.41, 7.17, .11, .09, 0), (-.50, 7.185, .155, .105, 0), (-.57, 7.12, .185, .115, 0), (-.60, 6.99, .19, .12, 0), (-.62, 6.86, .185, .12, 0), (-.66, 6.74, .165, .115, 0), (-.70, 6.64, .14, .10, 0)]
+for i in range(14):  # the plait: each lobe swells to its own side
+    z = 6.545 - i * .112; k = i / 13; s_ = 1 if i % 2 else -1; TL.append((by_(z), z, .148 - .028 * k, .125 - .025 * k, s_)); TL.append((by_(z - .056), z - .056, .134 - .024 * k, .098 - .018 * k, 0))
+TL += [(-.90, 4.93, .07, .065, 0), (-.89, 4.80, .115, .10, 0), (-.89, 4.64, .13, .11, 0), (-.89, 4.46, .09, .075, 0), (-.89, 4.28, .012, .012, 0)]
 tp = np.array([(0, t[0], t[1]) for t in TL]); tt = unit(np.gradient(tp, axis=0)); rows = []
-for (y, z, w_, d_, s_), t in zip(TL, tt): n_ = np.cross(t, [1.0, 0, 0]); rows.append([[w_ * np.cos(a) * (1 + .17 * s_ * np.sign(np.cos(a)) * (abs(np.cos(a)) > .2)), y, z] + n_ * d_ * np.sin(a) for a in np.linspace(0, 2 * np.pi, 10, endpoint=False)])
-put(grid(rows, 'hair', closed=True, out=[0, -.80, 6.2]), braidrig)
-put(lathe([(.085, -.07), (.115, -.05), (.115, .05), (.085, .07)], 8, 'leather'), braidrig, np.eye(3), [0, -.89, 4.91])
+for (y, z, w_, d_, s_), t in zip(TL, tt): n_ = np.cross(t, [1.0, 0, 0]); rows.append([[w_ * np.cos(a) + s_ * .020, y, z] + n_ * d_ * np.sin(a) for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)])
+put(grid(rows, 'hair', closed=True, out=[0, -.80, 6.2]), braidrig); put(lathe([(.075, -.06), (.10, -.045), (.10, .045), (.075, .06)], 8, 'leather'), braidrig, np.eye(3), [0, -.90, 4.96]); finals(a_)
 # ---- goggles, pushed up on the forehead ----
 gb = [[[x * (1 + d), -.05 + y * (1 + d), z + dz] for x, y, z in [(.388 * np.sin(a), (.505 if np.cos(a) > 0 else .455) * np.cos(a) - .02, 7.14 - .15 * (1 - np.cos(a)) / 2 * 2) for a in np.linspace(0, 2 * np.pi, 28, endpoint=False)]] for dz, d in ((-.055, -.02), (-.05, .035), (.05, .035), (.055, -.02))]
 AT['strap'] = len(m.faces); put(grid(gb, 'leather', closed=True, out=[0, -.05, 7.05]), HEAD); gs = {}; AT['goggles'] = len(m.faces)
 for s_ in (1, -1):
-    A = rot([0, 0, 1], -s_ * 17) @ rot([1, 0, 0], -90 + 20); A = A * .86; o = lathe([(.165, -.10), (.175, -.03), (.172, .06), (.160, .085), (.128, .085), (.122, .055)], 12, 'gold'); p0 = np.array([s_ * .168, .405, 7.19]); put(o, HEAD, A, p0, share=gs)
+    A = rot([0, 0, 1], -s_ * 17) @ rot([1, 0, 0], -90 + 20); A = A * .86; o = lathe([(.0, -.085), (.165, -.10), (.175, -.03), (.172, .06), (.160, .085), (.128, .085), (.122, .055)], 12, 'gold'); p0 = np.array([s_ * .168, .405, 7.19]); put(o, HEAD, A, p0, share=gs)
     ln = Mesh(); ring = [np.array([.125 * np.cos(a), .125 * np.sin(a), .056]) for a in np.radians(np.arange(0, 360, 30) + 30)]; hx = [np.array([.066 * np.cos(a), .066 * np.sin(a), .112]) for a in np.radians(np.arange(0, 360, 60) + 30)]
     ln.face(hx, 'crystal')
     for k in range(6): ln.face([hx[k], ring[2 * k], ring[(2 * k + 1) % 12], ring[(2 * k + 2) % 12], hx[(k + 1) % 6]], 'crystal')
@@ -361,27 +364,25 @@ def drawn_in(q):  # the hair, strap and tail on a skull of the right size: eyes 
     y2 = -.05 + (y + .05) * .94 if y > -.05 else (-.05 + (y + .05) * .84 if y > -.55 else y + .08); return np.array([x + (x * .885 - x) * k, y + (y2 - y) * k, z2])
 def behind_ear(q): x, y, z = drawn_in(q); return np.array([x - np.sign(x) * .10 * ss(-.42, -.30, y) * (1 - ss(.04, .13, y)) * ss(6.45, 6.60, z) * (1 - ss(6.98, 7.07, z)) * ss(.2, .3, abs(x)), y, z])
 def lock_in(q): x, y, z = q; return np.array([np.sign(x) * min(abs(x), .30 + max(abs(x) - .30, 0) * .55), y - .015, 6.86 + (z - 6.86) * .70 if z > 6.86 else z])
-def goggles_in(q): s_ = np.sign(q[0]); return np.array([s_ * .152, .398, 7.010]) + (np.asarray(q) - [s_ * .168, .405, 7.19]) * .84
-for a, b, fn in (('hair', 'lock', behind_ear), ('lock', 'tail', lock_in), ('tail', 'strap', drawn_in), ('strap', 'goggles', lambda q: drawn_in(q) * [1.03, 1.02, 1] + [0, 0, -.015 - .125 * (1 - ss(-.50, .30, q[1]))]), ('goggles', 'bridge', goggles_in), ('bridge', 'end', lambda q: drawn_in(q) + [0, .014, -.077])):
+O_H = np.array([0, -.08, 6.30]); to_small = lambda q: O_H + (np.asarray(q) - O_H) / HEAD_SIZE
+def goggles_in(q): s_ = np.sign(q[0]); return to_small(np.array([s_ * .159, .362, 7.113]) + rot([0, 0, 1], -s_ * 10) @ (np.asarray(q) - [s_ * .168, .405, 7.19]) * .80)  # size, place and turn from his turnaround
+for a, b, fn in (('hair', 'lock', behind_ear), ('lock', 'tail', lock_in), ('tail', 'strap', drawn_in), ('strap', 'goggles', lambda q: drawn_in(q) * [1.03, 1.02, 1] + [0, 0, -.015 - .125 * (1 - ss(-.50, .30, q[1]))]), ('goggles', 'bridge', goggles_in), ('bridge', 'end', lambda q: to_small([q[0] * 1.1, .400 + (q[1] - .44) * .8, 7.105 + (q[2] - 7.18) * .75]))):
     for f in m.faces[AT[a]:AT[b]]: f['fn'] = fn
-# the hair's front edge lies on her head along the hairline; the rest of it where it was
-O_H = np.array([0, -.08, 6.30]); fin = np.array([[O_H + (behind_ear(q) - O_H) * HEAD_SIZE for q in r] for r in hair_rows])
-for j in range(NV):
-    v = 360 * j / NV; a = v if v <= 180 else v - 360
-    if abs(a) <= 75: fin[0, j] = skull.at(a, float(hd_.hairline(a)), .003); fin[1, j] = skull.at(a, float(hd_.hairline(a)) + .055, .026)
-    if 100 <= abs(a) <= 140: fin[0, j, 0] *= .88  # behind the ear the edge goes into the head
-    for i in (2, 3):
-        q = fin[i, j]; r = np.hypot(q[0], q[1] + .05)
-        if q[2] < 7.30 and r > 1e-3 and q[1] > .02: fin[i, j, :2] = np.array([0, -.05]) + (q[:2] - [0, -.05]) * max(1, (skull.out(np.degrees(np.arctan2(q[0], q[1] + .05)), q[2]) + .03) / r)
-new_ = grid(fin, 'hair', closed=True, out=O_H + (C0 - O_H) * HEAD_SIZE).faces; old_ = m.faces[AT['hair']:AT['lock']]; assert len(new_) == len(old_), (len(new_), len(old_))
-for f, g in zip(old_, new_): f['final'] = (np.array(g['p']), np.array(g['n']))
-hairy = hd_.Skull(np.concatenate([HQ, np.array([g['p'] for g in new_])])); band = []
+band = []
 for a in np.linspace(0, 360, 28, endpoint=False):
-    b = a if a <= 180 else a - 360; z = float(ip(abs(b), [0, 35, 60, 90, 120, 150, 180], [7.090, 7.075, 7.030, 6.955, 6.89, 6.835, 6.82])); r = max(hairy.out(b, z + d) for d in (-.035, 0, .035)); band.append((b, z, r))
+    b = a if a <= 180 else a - 360; z = float(ip(abs(b), [0, 35, 60, 90, 120, 150, 180], [7.075, 7.045, 6.980, 6.893, 6.813, 6.770, 6.760])); r = max(hairy.out(b, z + d) for d in (-.035, 0, .035)); band.append((b, z, r))
 R_ = np.array([r for *_, r in band]); R_ = np.maximum(R_, (np.roll(R_, 1) + 2 * R_ + np.roll(R_, -1)) / 4)
-gb = [[[(r + d) * np.sin(np.radians(b)), -.05 + (r + d) * np.cos(np.radians(b)), z + dz] for (b, z, _), r in zip(band, R_)] for dz, d in ((-.042, -.01), (-.036, .026), (.036, .026), (.042, -.01))]
+gb = [[[(r + d) * np.sin(np.radians(b)), -.05 + (r + d) * np.cos(np.radians(b)), z + dz] for (b, z, _), r in zip(band, R_)] for dz, d in ((-.042, -.02), (-.036, .014), (.036, .014), (.042, -.02))]
 st_ = grid(gb, 'leather', closed=True, out=[0, -.05, 6.97]).faces; a_ = m.faces[AT['strap']:AT['goggles']]; assert len(st_) == len(a_), (len(st_), len(a_))
-for f, g in zip(a_, st_): f['final'] = (np.array(g['p']), np.array(g['n']))
+for f, g in zip(a_, st_): f['final'] = (np.array(g['p']), np.array(g['n'])); f['p'] = np.array([small(q) for q in g['p']])
+# her skin under the hair goes in a little, so that it never shows through; the ears' tips lie closer to her head
+def tucked(q):
+    x, y, z = q; r = np.hypot(x, y + .05); a = np.degrees(np.arctan2(abs(x), y + .05)); zl = float(hd_.hairline(a)) if a <= 75 else float(np.interp(a, *np.array(hd_.HAIR_NAPE).T)); k = float(ss(.01, .06, z - zl))
+    if k > 0 and r > .02 and r < hd_.hair_edge([0, -.05, min(z, 7.28)], np.array([x, y + .05, 0]) / r) + .02: g = 1 - (.042 + .035 * float(ss(95, 125, a))) * k / r; return np.array([x * g, -.05 + (y + .05) * g, z - .02 * k * float(ss(7.0, 7.15, z))])
+    if abs(x) > .335 and a > 75: return np.array([np.sign(x) * (.335 + (abs(x) - .335) * (1 - .65 * float(ss(6.74, 6.86, z)))), y, z])
+    return np.asarray(q)
+for f in m.faces:
+    if f['mat'] == 'face': f['final'] = (np.array([tucked(q) for q in f['final'][0]]), f['final'][1])
 for f in m.faces:
     if 'final' in f: f.pop('fn', None)
 for f in m.faces:
@@ -392,7 +393,7 @@ for f in m.faces:
 print('tris', m.tris(), '%.0f s' % (time.time() - t0)); cnt = {}
 for f in m.faces: cnt[f['mat']] = cnt.get(f['mat'], 0) + len(f['p']) - 2
 print(cnt)
-k = pack(m, SIZE, max(2, 3 * SIZE // 1024), {'face': 1.9, 'eye': 1.6, 'neck': 1.0, 'skin': 1.0, 'skinflat': 1.0, 'brow': .5, 'shirt': 1.35, 'hung': 1.35, 'lining': .5, 'sole': .6, 'hair': 1.15, 'lock': 1.5, 'fleece': 1.1, 'cloth': .95, 'coat': 1.0, 'gold': 1.2, 'leather': .95, 'copper': 1.0, 'bark': 1.2, 'crystal': 2.4})
+k = pack(m, SIZE, max(2, 3 * SIZE // 1024), {'face': 1.9, 'eye': 1.6, 'neck': 1.0, 'skin': 1.0, 'skinflat': 1.0, 'brow': .5, 'shirt': 1.35, 'hung': 1.35, 'lining': .5, 'sole': .6, 'hair': 1.6, 'lock': 1.5, 'fleece': 1.1, 'cloth': .95, 'coat': 1.0, 'gold': 1.2, 'leather': .95, 'copper': 1.0, 'bark': 1.2, 'crystal': 2.4})
 p = Paint(m, SIZE, 1.6, 1.4, 8, 32); print('texels a unit %.0f' % k, 'filled %.2f' % p.on.mean(), '%.0f s' % (time.time() - t0))
 lum = lambda a: a @ np.array([.3, .55, .15])
 def ramp(v, stops): xs = [s[0] for s in stops]; return np.stack([np.interp(v, xs, [s[1][k] / 255 for s in stops]) for k in range(3)], 1)
@@ -460,8 +461,12 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
         a, b = p.D[g], col[g]; p.D[w] = np.clip((p.D[w] - a.mean(0)) * np.clip(b.std(0) / (a.std(0) + .02), .5, 1.3) + b.mean(0), 0, 1)
     brow_hair = p.on_('hair') * (1 - ss(.24, .50, X[:, 1] + .16 * (p.fine - .5))) * ss(-.12, .12, p.P[:, 1]) * ss(6.62, 6.80, p.ZZ); trust = trust * (1 - brow_hair)  # what the picture shows there is the goggles
     trust = np.where(p.on_('fleece') & (p.ZZ > 6.02) & (p.P[:, 1] < .20), trust * ss(.88, 1.0, col[:, 1] / (col[:, 0] + .01)), trust)  # only green is fleece there
+    trust[p.on_('leather') & (p.ZZ > 6.55)] = 0  # the strap and the tie: my own brush, they moved
+    # all her hair: from his turnaround with hair
+    zf_ = np.linspace(4.0, 7.6, 900); zs_ = np.array([small(np.array([0, 0, z]))[2] for z in zf_]); g = p.on_('hair') | p.on_('lock'); z_ = np.interp(p.ZZ[g], zs_, zf_); r_ = 1 + (1 / HEAD_SIZE - 1) * ss(6.0, 6.28, z_); a, b = hd_.hair_paint(work, views, np.c_[p.P[g, 0] / r_, (p.P[g, 1] + .08 * (1 - r_)) / r_, z_].astype(float), p.N[g].astype(float))
+    a = np.clip(a ** .90 * 1.06, 0, 1); k_ = b > .8; o_ = p.D[g]; o_ = np.clip((o_ - o_.mean(0)) * np.clip(a[k_].std(0) / (o_.std(0) + .02), .5, 1.3) + a[k_].mean(0) * .92, 0, 1); p.D[g] = o_; col[g] = a; trust[g] = b; print('  hair from the turnaround: %.0f%%' % (100 * b.mean()))
     p.D = mix(p.D, col, trust); done = trust; w = trust > .5
-    p.D[inner_] *= .62; g, k_ = p.on_('lock'), p.on_('hair') & (p.ZZ > 6.4); a, b = p.D[g], p.D[k_]; p.D[g] = np.clip((a - a.mean(0)) * np.clip(b.std(0) / (a.std(0) + .02), .6, 1.4) + b.mean(0) * [1.24, 1.14, 1.06], 0, 1)
+    p.D[inner_] *= .62; g, k_ = p.on_('lock'), p.on_('hair') & (p.ZZ > 6.4); a, b = p.D[g], p.D[k_]; p.D[g] = np.clip((a - a.mean(0)) * np.clip(b.std(0) / (a.std(0) + .02), .6, 1.4) + b.mean(0) * [1.08, 1.05, 1.02], 0, 1)
     # her skin: from the turnaround; its shaved scalp becomes the red of her hair, so that the hairline is painted
     zf = np.linspace(5.8, 7.6, 400); zs = np.array([small(np.array([0, 0, z]))[2] for z in zf]); AT_ = p.P.astype(float).copy(); g = p.on_('face') | p.on_('neck') | p.on_('eye'); z_ = np.interp(p.ZZ[g], zs, zf); r_ = 1 + (1 / HEAD_SIZE - 1) * ss(6.0, 6.28, z_); AT_[g] = np.c_[p.P[g, 0] / r_, (p.P[g, 1] + .08 * (1 - r_)) / r_, z_]
     w = p.on_('eye'); p.D[w] = hd_.eye_paint(AT_[w], p.wob[w]); p.Sp[w] = .5
@@ -480,8 +485,8 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
     print('painted from the target: %.0f%%' % (100 * trust.mean()), '%.0f s' % (time.time() - t0))
 if 'plain' not in sys.argv:
     up_ = lift(own_, SIZE // 48); gr_ = noise(p.Q, 15, 91) - .5; gain = np.zeros(len(p.M)); grit = gain.copy()
-    for q, a, b in (('hair', .75, .1), ('lock', .75, .1), ('leather', .5, .30), ('coat', .55, .32), ('lining', .5, .3), ('cloth', .55, .38), ('shirt', .45, .28), ('fleece', .75, .25), ('bark', .5, .25), ('gold', .35, .16), ('sole', .4, .3), ('skin', .10, .05), ('neck', .1, .05), ('skinflat', .1, .05), ('face', 0, .04), ('brow', 0, .05)): w = p.on_(q); gain[w] = a; grit[w] = b
-    gain = np.where(p.on_('hair') & (p.P[:, 1] < -.62) & (p.ZZ < 6.6), .25, gain)  # the plait keeps its painted pattern
+    for q, a, b in (('hair', .22, .04), ('lock', .30, .05), ('leather', .5, .30), ('coat', .55, .32), ('lining', .5, .3), ('cloth', .55, .38), ('shirt', .45, .28), ('fleece', .75, .25), ('bark', .5, .25), ('gold', .35, .16), ('sole', .4, .3), ('skin', .10, .05), ('neck', .1, .05), ('skinflat', .1, .05), ('face', 0, .04), ('brow', 0, .05)): w = p.on_(q); gain[w] = a; grit[w] = b
+    gain = np.where(p.on_('hair') & (p.P[:, 1] < -.42) & (p.ZZ < 6.6), .25, gain)  # the plait keeps its painted pattern
     p.D = np.clip(p.D * (1 + gain * up_ + grit * gr_)[:, None], 0, 1); p.H = p.H + .8 * gain * up_ + .5 * grit * gr_
 ao = p.ao.copy(); soft = p.on_('face') | p.on_('neck') | p.on_('skin') | p.on_('skinflat') | p.on_('brow'); p.ao = np.where(p.on_('hung'), 1, np.where(soft, .45 + .55 * ao, np.where(X[:, 2] > .5, .35 + .65 * ao, ao))); open_ = np.maximum(nk, np.maximum(p.on_('brow') * 1.0, p.on_('face') * ss(6.86, 6.98, p.ZZ))); p.ao = p.ao * (1 - open_) + .93 * open_; p.ao = p.ao * (1 - done) + .97 * done; front_ = p.on_('hair') * (1 - ss(.24, .50, X[:, 1])) * ss(-.12, .12, p.P[:, 1]) * ss(6.62, 6.80, p.ZZ); p.ao = np.maximum(p.ao, .80) * front_ + p.ao * (1 - front_); p.ao = np.where(p.on_('face') | p.on_('neck') | p.on_('eye') | (p.on_('skin') & (np.abs(p.P[:, 0]) < .66) & (p.ZZ > 5.5)), .97, p.ao); p.finish(work + '/art/body', ('hung', 'crystal'), .34)
 # ---- out ----
@@ -502,6 +507,12 @@ for f in m.faces:
     fn, P0 = f['fn'], np.asarray(f['p'], float); nn = []
     for q, n in zip(P0, f['n']): J = np.stack([(fn(q + e) - fn(q - e)) / 2e-4 for e in np.eye(3) * 1e-4], 1); nn.append(unit(np.linalg.inv(J + np.eye(3) * 1e-6).T @ n))
     f['p'], f['n'] = np.array([fn(q) for q in P0]), np.array(nn)
+# her parts by name, to lay over the turnaround (only for looking)
+def part_of(i, f):  # (the tie and the plait are 'tail')
+    for a, b in (('hair', 'lock'), ('lock', 'tail'), ('tail', 'strap'), ('strap', 'goggles'), ('goggles', 'end')):
+        if AT[a] <= i < AT[b]: return a
+    return f['mat'] if f['mat'] in ('face', 'eye', 'neck') else 'body'
+json.dump([[part_of(i, f), [[round(float(x), 4) for x in q] for q in f['p']]] for i, f in enumerate(m.faces) if f['p'][:, 2].max() > 5.3 and abs(f['p'][:, 0]).max() < 1.3], open(work + '/art/parts.json', 'w'))
 V, I, seen = [], [], {}
 for f in m.faces:
     ids = []

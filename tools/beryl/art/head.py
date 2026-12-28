@@ -79,8 +79,8 @@ HAIRLINE = [(0, 7.040), (12, 7.036), (24, 7.012), (35, 6.975), (45, 6.935), (56,
 def hairline(a): return np.interp(np.abs(a), *np.array(HAIRLINE).T)
 class Skull:  # her head's own surface: how far out it is, seen from the middle (angle, height) or from the side (forward, height)
     def __init__(s, tris): s.t = np.concatenate([tris, tris[:, ::-1] * [-1, 1, 1]])
-    def out(s, a, z):
-        d = np.array([np.sin(np.radians(a)), np.cos(np.radians(a))]); best = .3; A, B, C = s.t[:, 0], s.t[:, 1], s.t[:, 2]
+    def out(s, a, z, least=.3):
+        d = np.array([np.sin(np.radians(a)), np.cos(np.radians(a))]); best = least; A, B, C = s.t[:, 0], s.t[:, 1], s.t[:, 2]
         for t in s.t[(s.t[..., 2].min(1) < z) & (s.t[..., 2].max(1) > z)]:
             p = [t[i, :2] + (t[(i + 1) % 3, :2] - t[i, :2]) * (z - t[i, 2]) / (t[(i + 1) % 3, 2] - t[i, 2]) for i in range(3) if (t[i, 2] - z) * (t[(i + 1) % 3, 2] - z) < 0]
             if len(p) < 2: continue
@@ -94,6 +94,24 @@ class Skull:  # her head's own surface: how far out it is, seen from the middle 
         a, b, c = s.t[:, 0, 1:], s.t[:, 1, 1:], s.t[:, 2, 1:]; d = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0]); d = np.where(np.abs(d) < 1e-12, 1e-12, d)
         u = ((y - a[:, 0]) * (c[:, 1] - a[:, 1]) - (z - a[:, 1]) * (c[:, 0] - a[:, 0])) / d; v = ((b[:, 0] - a[:, 0]) * (z - a[:, 1]) - (b[:, 1] - a[:, 1]) * (y - a[:, 0])) / d; k = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
         return (s.t[k, 0, 0] + u[k] * (s.t[k, 1, 0] - s.t[k, 0, 0]) + v[k] * (s.t[k, 2, 0] - s.t[k, 0, 0])).max() if k.any() else 0
+
+# her hair as one smooth body, read off the outlines of his turnaround with hair (side and back view): height -> back edge, front edge, half width
+HAIR_BACK = [(6.50, -.22), (6.545, -.271), (6.636, -.317), (6.715, -.330), (6.806, -.335), (6.931, -.355), (7.03, -.345), (7.13, -.31), (7.204, -.249), (7.25, -.158), (7.284, -.044), (7.295, .02)]
+HAIR_FRONT = [(6.50, .30), (7.0, .385), (7.04, .375), (7.10, .335), (7.17, .275), (7.216, .262), (7.266, .190), (7.289, .09), (7.295, .02)]
+HAIR_HALF = [(6.50, .22), (6.545, .24), (6.624, .296), (6.76, .337), (6.897, .346), (7.011, .322), (7.125, .275), (7.216, .205), (7.273, .137), (7.295, .02)]
+def in_hair(P):
+    P = np.asarray(P, float); z = P[..., 2]; b, f, w = (np.interp(z, *np.array(t).T) for t in (HAIR_BACK, HAIR_FRONT, HAIR_HALF)); return (np.abs(P[..., 0] / w) ** 2.2 + np.abs((P[..., 1] - (b + f) / 2) / ((f - b) / 2 + 1e-6)) ** 2.2 < 1) & (z < 7.295) & (z > 6.45)
+def hair_edge(o, d):  # from a point inside along a direction to the outside of her hair
+    t = np.linspace(.02, .75, 740); k = in_hair(np.asarray(o) + t[:, None] * d); return t[np.where(k)[0].max()] if k.any() else .02
+HAIR_NAPE = [(75, 6.925), (90, 6.88), (105, 6.74), (118, 6.63), (135, 6.565), (155, 6.535), (180, 6.52)]
+BRAID_Y = [(4.2, -.90), (5.9, -.90), (6.1, -.88), (6.30, -.83), (6.55, -.73), (6.75, -.66), (6.87, -.62), (7.0, -.60), (7.3, -.50)]
+def hair_paint(work, views, P, N):  # colour and trust from the eight views of the turnaround with hair
+    sharp = views.enlarged(work + '/hairturn.png', (0, 0, 1344, 756)); P = P.copy(); low = P[:, 2] < 5.90; z2 = np.where(low, 5.90 + np.mod(P[:, 2] - 5.90, .224), P[:, 2]); by = lambda z: np.interp(z, *np.array(BRAID_Y).T); P[:, 1] += np.where(low, by(z2) - by(P[:, 2]), 0); P[:, 2] = z2  # the picture ends at her shoulders: further down the plait repeats
+    tail = P[:, 1] < -.40; num = np.zeros((len(P), 3)); den = np.zeros(len(P))
+    for cx, th in ((87.8, 0), (251.5, .5), (428.3, np.pi / 2), (588, 2.642), (756, np.pi), (924, -2.642), (1083, -np.pi / 2), (1258, -.5)):
+        c, s = np.cos(th), np.sin(th); u = -P[:, 0] * c - P[:, 1] * s; b = views.look_up(sharp, (cx + u * K) * 3, (CHIN_ROW - (P[:, 2] - 6.30) * K) * 3); face = N @ np.array([-s, c, 0])
+        red = ss(.18, .28, b[:, 0] - b[:, 2]) * (1 - ss(.50, .58, b[:, 1] / (b[:, 0] + .01))); w = np.clip((face - .10) / .90, 0, 1) ** 9 * red * np.where(tail & (np.abs(th) < 2), 0, 1) + (.002 * red * tail if th == np.pi else 0); num += b * w[:, None]; den += w
+    return num / np.maximum(den, 1e-5)[:, None], np.clip(den / .0015, 0, 1)
 
 
 FOUND = {}  # the three-quarter views' middle and angle, found on the face, used again for the neck
@@ -123,7 +141,7 @@ def turn_paint(work, views, P, N):
 
 # the skin from the neck to under the collar: five rays (0 = front, 90 = side, 180 = back), each from the neck outwards: across, forward, height
 RAYS = {0: [(0, .160, 6.09), (0, .185, 5.995), (0, .235, 5.915), (0, .27, 5.84)], 45: [(.185, .105, 6.13), (.27, .14, 6.035), (.40, .19, 5.975), (.54, .20, 5.90)],
-        90: [(.262, -.05, 6.235), (.33, -.06, 6.175), (.435, -.07, 6.11), (.58, -.08, 6.05)], 135: [(.20, -.225, 6.27), (.275, -.30, 6.19), (.39, -.37, 6.11), (.54, -.44, 6.03)], 180: [(0, -.275, 6.28), (0, -.33, 6.18), (0, -.41, 6.10), (0, -.52, 6.02)]}
+        90: [(.262, -.05, 6.235), (.33, -.06, 6.175), (.435, -.07, 6.11), (.58, -.08, 6.05)], 135: [(.19, -.205, 6.27), (.265, -.275, 6.19), (.385, -.355, 6.11), (.54, -.44, 6.03)], 180: [(0, -.245, 6.28), (0, -.29, 6.18), (0, -.36, 6.10), (0, -.48, 6.02)]}
 def seam(a): return np.interp(np.abs(a), [0, 60, 120, 180], [6.215, 6.29, 6.34, 6.38])  # the height where the head's own skin ends, by angle around the neck
 def foot(tris, chest, cols=24):
     # tris: the head's triangles where they end up. -> rows of points around the neck, the first two lying on it
