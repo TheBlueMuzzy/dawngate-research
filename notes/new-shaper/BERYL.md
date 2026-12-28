@@ -422,3 +422,10 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - How animations work: a CharacterAnimation names a folder and a group; the folder holds a plain text list (.animstate: animstate <name>, anim -path "..." -loop or -hold) and .banim files. Scripts play one with nGameObject.SetAnimationState( object, nUtil.SPID( name ) ). The launcher makes them for a model of ours (models.<name>.animations, skins/newanims.go). The same way can carry animations for her own body.
 - [M] after playing it (2026-12-27 ~20:05), on shake intensity, facing and take-off speed: "it's perfect. no change" = the PILLAR IS DONE. DECIDED: upright and still, the shake as built, Q.face 0, take-off 0.7 s.
 - Live edits: Q.face yes; the shake's strength and the take-off's speed are in the animation file, so they need Restart Beryl.
+
+## Her gauntlets (2026-12-27 ~20:10): first version MADE, in the preview only, waiting for his look
+- tools/beryl/art/gauntlet.py (paint.py = the brushes, taken from the pillar's), both arms 4,592 triangles, 512 texture. Picture: C:/Games/Beryl-Dev/art/gauntlet-made-1.png.
+- Rigid: forearm on Renzo's arm_2 bone, fist on arm_3. His finger bones do nothing for her: the fist stays closed.
+- Built for the left arm (x < 0) and mirrored. The picture has big crystals on her right arm and few on the left; both have them for now.
+- Triangle budget: shapers have 5,500 to 15,000, so the gauntlets take a big share; keep her body near 8,000.
+- NEXT: her body on Renzo's skeleton (own mesh with 4 weights a vertex: the launcher can't add that yet, newmodels.go takes one bone a vertex).

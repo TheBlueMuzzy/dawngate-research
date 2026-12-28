@@ -20,7 +20,7 @@ m.onBeforeCompile = h => {  // the diffuse map's alpha is the glow
 }
 s.add(new T.Mesh(g, m))
 if (q.get('who')) {
-  const o = (await new GLTFLoader().loadAsync('/bodies/' + q.get('who') + '.glb')).scene; o.rotation.y = Math.PI; o.position.x = -5.6
+  const o = (await new GLTFLoader().loadAsync('/bodies/' + q.get('who') + '.glb')).scene; if (!q.has('on')) { o.rotation.y = Math.PI; o.position.x = -5.6 }  // on: worn, the front is at look(180, ...)
   o.traverse(m => { if (m.isMesh) { m.frustumCulled = false; m.material.metalness = 0; m.material.transparent = false } }); s.add(o)
 }
 const c = new T.PerspectiveCamera(28, W / H, .1, 200)
