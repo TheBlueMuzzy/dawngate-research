@@ -45,7 +45,7 @@ if T.hurt and nAbility.GetCooldownRemaining(T.e,Eb)<=0 then nAbility.RequestAbil
 -- the aura around him (9 m) once W is learned, no pillars at first; health regen; two radii of a pillar
 local function at1(id,s) return nAttribute.GetAttributeValue(id,nAttributeType[s]) end
 local function rings() local l={} for _,n in pairs(T.fx) do l[#l+1]=n end table.sort(l) return table.concat(l," ") end
-S[1]=function() local names={} for _,k in ipairs{"speed","heal","attack"} do for _,r in ipairs{7,9,10,14} do for _,s in ipairs{75,100} do local n="ring_"..k.."_"..r.."m_"..s names[tostring(nUtil.GetAsset("beryl_"..n..".ServerEventDef"))]=n end end end
+S[1]=function() local names={} for _,k in ipairs{"speed","heal","attack"} do for _,r in ipairs{7,9,10,14} do local u="rune_"..k.."_"..r.."m" names[tostring(nUtil.GetAsset("beryl_"..u..".ServerEventDef"))]=u for _,s in ipairs{75,100} do local n="ring_"..k.."_"..r.."m_"..s names[tostring(nUtil.GetAsset("beryl_"..n..".ServerEventDef"))]=n end end end
   T.fx={} local c,d=nEffect.CreateEffect,nEffect.DestroyEffect
   nEffect.CreateEffect=function(stays,x,...) local e=c(stays,x,...) if stays and e and names[tostring(x)] then T.fx[tostring(e)]=names[tostring(x)] end return e end
   nEffect.DestroyEffect=function(o,x,e) T.fx[tostring(e)]=nil return d(o,x,e) end

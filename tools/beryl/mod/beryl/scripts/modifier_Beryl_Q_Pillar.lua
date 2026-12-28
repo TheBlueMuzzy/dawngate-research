@@ -7,6 +7,8 @@ P.deactivationType = nDeactivationType.OnAgentDestroyed
 P.wall = nUtil.GetAsset( "Ability_SnowQueen_Forcefield.Noun" )
 P.wallOwnRadius = 3.8      -- Sakari's wall at size 1
 P.crystal = nUtil.GetAsset( "beryl_pillar.Noun" )  -- our own model (mod.json, models)
+P.shake = nUtil.SPID( "beryl_pillar_shake" )    -- its own animations (art/anims.js); standing still is its idle
+P.launch = nUtil.SPID( "beryl_pillar_launch" )
 P.crystalOwnRadius = 2.37  -- so that its boosters reach the wall's edge
 P.aimMod = nUtil.SPID( "modifier_Beryl_Q_Aim" )
 P.landEffect = nUtil.GetAsset( "SnowQueen_passive_crystal_respawn_effect.ServerEventDef" )
@@ -27,7 +29,7 @@ P.Circle = function( caster )
   return ability_Beryl_Q_Pillar.auraRadius, 1, ability_Beryl_Q_Pillar.blastRadius
 end
 -- what a standing pillar shows, by its aura: our own ring and the flames around it (mod.json, art/effects.js), a small blue ring for the blast and,
--- if Q.glow, the healing glow on the crystal. ring = it blinks at the end; the glow shrinks instead.
+-- if Q.glow, the healing glow on the crystal. ring = it stays as it is to the end; the glow shrinks.
 -- every = seconds between replays (they are short); under = seconds the last one stays below the new one
 P.glows = { speed = "beryl_glow_speed", heal = "heal_sustained_status_effect", attack = "beryl_glow_attack" }
 P.Looks = function( aura, circle, blast )
@@ -179,8 +181,13 @@ P[ nAbilityFns.Tick ] = function( p )
       end
     end
     if left <= q.warnTime then
-      -- about to go: the rings blink, the flame shrinks away
-      local on = math.floor( left * q.warnBlinks * 2 ) % 2 == 1
+      -- about to go: it gears up to take off, the flame shrinks away. The rings stay
+      if not p.gearing then
+        p.gearing = true
+        nGameObject.SetAnimationState( p.crystalID, m.shake )
+        wipe( p.jets )
+        p.jets = ground( own( "beryl_jets_hot" ), p )
+      end
       for i, look in ipairs( p.looks ) do
         local s = p.shown[ i ]
         if s ~= nil and not look.ring then
@@ -190,14 +197,10 @@ P[ nAbilityFns.Tick ] = function( p )
             s.old = s.now
             s.now = ground( look.effect, p, look.scale * ( q.flameEnd + ( 1 - q.flameEnd ) * left / q.warnTime ) )
           end
-        elseif s ~= nil and not on and s.now ~= nil then
-          wipe( s.now ) wipe( s.old )
-          s.now, s.old = nil, nil
-        elseif s ~= nil and on and s.now == nil then
-          s.now = ground( look.effect, p, look.scale )
         end
       end
-    else for i, look in ipairs( p.looks ) do
+    end
+    for i, look in ipairs( p.looks ) do if look.ring or left > q.warnTime then
       local s = p.shown[ i ] or { next = t }
       p.shown[ i ] = s
       if s.old ~= nil and t >= s.drop then wipe( s.old ) s.old = nil end
@@ -210,8 +213,15 @@ P[ nAbilityFns.Tick ] = function( p )
     nThread.WaitForXSeconds( left <= q.warnTime and 0.03 or 0.1, kObjIDNone )
   end
 
-  -- time ran out or over the limit: it only crumbles. The blast belongs to E
+  -- time ran out, over the limit or called by her R: it flies away. Only E blows it up where it stands
+  if not p.entry.blown then
+    p.leaving, p.crystalID = p.crystalID, nil
+    nGameObject.SetAnimationState( p.leaving, m.launch )
+    nEffect.CreateEffect( false, own( "beryl_liftoff" ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+  end
   modifier_Beryl_Q_Pillar.Clear( p )
+  nThread.WaitForXSeconds( q.launchTime, kObjIDNone )
+  modifier_Beryl_Q_Pillar.Gone( p )
   nThread.WaitForXSeconds( m.breakSeconds, kObjIDNone )
   wipe( p.boom )
   p.boom = nil
@@ -222,6 +232,11 @@ P.Landed = function( p )
   wipe( p.warning )
   p.warning = nil
   if p.fallingID ~= nil then nObjectManager.RemoveObjectById( p.fallingID ) p.fallingID = nil end
+end
+
+-- takes the crystal that flew away; safe to call twice
+P.Gone = function( p )
+  if p.leaving ~= nil then nObjectManager.RemoveObjectById( p.leaving ) p.leaving = nil end
 end
 
 -- takes the pillar away; safe to call twice
@@ -247,5 +262,6 @@ end
 
 P[ nAbilityFns.Deactivate ] = function( p )
   modifier_Beryl_Q_Pillar.Clear( p )
+  modifier_Beryl_Q_Pillar.Gone( p )
   wipe( p.boom )
 end

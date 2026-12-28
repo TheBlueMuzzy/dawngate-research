@@ -26,7 +26,7 @@ S[0]=function()
   local r=nModifier.RequestModifier(T.m,T.m,nUtil.SPID('modifier_Beryl_Passive'),kObjIDNone,1,kZeroVector,nil) p('passive -> %s',tostring(r)) return 1 end
 local function fx() local l={} for _,n in pairs(T.fx) do l[#l+1]=n end table.sort(l) return table.concat(l,' ') end
 S[1]=function()
-  local names={} for _,n in ipairs{'warning_7m','ring_speed_7m_100','glow_speed','glow_attack','break_7m'} do local a=nUtil.GetAsset('beryl_'..n..'.ServerEventDef') names[tostring(a)]=n p('effect %s = %s',n,tostring(a)) end
+  local names={} for _,n in ipairs{'warning_7m','rune_speed_10m','flames_speed','cracks','jets','glow_speed','glow_attack','break_7m'} do local a=nUtil.GetAsset('beryl_'..n..'.ServerEventDef') names[tostring(a)]=n p('effect %s = %s',n,tostring(a)) end
   ability_Beryl_Q_Pillar.lifespan={1,1,1,1,8} -- short, so the test ends within a minute
   T.fx={} local c,d=nEffect.CreateEffect,nEffect.DestroyEffect
   T.hits=0 nEffect.CreateEffect=function(stays,a,...) for _,n in ipairs{'sculptor_basic_impact_effect','beryl_slam_60','beryl_rocks_60','sculptor_earthShock_impact_effect'} do if a==nUtil.GetAsset(n..'.ServerEventDef') then T.seen=T.seen or {} T.seen[n]=(T.seen[n] or 0)+1 end end local e=c(stays,a,...) if stays and e then T.fx[tostring(e)]=names[tostring(a)] or 'other' end return e end

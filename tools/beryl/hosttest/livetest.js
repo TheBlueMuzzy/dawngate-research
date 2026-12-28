@@ -12,9 +12,9 @@ const f=fs.readFileSync(path.join(__dirname,'fall.lua'),'utf8').replace(/\r\n/g,
 fs.writeFileSync(path.join(run,'livetest.lua'),f.slice(0,i)+`local good,bad=${good},${bad}
 S[1]=function()
   local names={} for _,r in ipairs{7,8,10} do for _,n in ipairs{'warning_'..r..'m','break_'..r..'m'} do names[tostring(nUtil.GetAsset('beryl_'..n..'.ServerEventDef'))]=n end
-    for _,k in ipairs{'speed','heal','attack'} do for _,a in ipairs{50,75,100} do local n='ring_'..k..'_'..r..'m_'..a names[tostring(nUtil.GetAsset('beryl_'..n..'.ServerEventDef'))]=n end end end
+    for _,k in ipairs{'speed','heal','attack'} do local u='rune_'..k..'_'..r..'m' names[tostring(nUtil.GetAsset('beryl_'..u..'.ServerEventDef'))]=u for _,a in ipairs{50,75,100} do local n='ring_'..k..'_'..r..'m_'..a names[tostring(nUtil.GetAsset('beryl_'..n..'.ServerEventDef'))]=n end end end
   for _,n in ipairs{'glow_speed','glow_attack'} do names[tostring(nUtil.GetAsset('beryl_'..n..'.ServerEventDef'))]=n end
-  local k=0 for _ in pairs(names) do k=k+1 end p('different effects %d (must be 35)',k)
+  local k=0 for _ in pairs(names) do k=k+1 end p('different effects %d (must be 44)',k)
   T.fx={} local c,d=nEffect.CreateEffect,nEffect.DestroyEffect
   nEffect.CreateEffect=function(stays,a,...) local e=c(stays,a,...) if stays and e then T.fx[tostring(e)]=names[tostring(a)] or 'other' end return e end
   nEffect.DestroyEffect=function(o,x,e) T.fx[tostring(e)]=nil return d(o,x,e) end

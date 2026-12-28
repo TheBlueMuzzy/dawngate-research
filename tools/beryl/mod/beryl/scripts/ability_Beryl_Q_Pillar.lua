@@ -23,8 +23,8 @@ Q.castTime = 0.25
 Q.fallTime = 0.25             -- the warning: the ring shows and the pillar falls this long, then it hits
 Q.fallHeight = 14             -- it starts this high up; higher is above the screen and only makes it faster
 Q.lifespan = { 5, 8, 10, 12, 15 } -- seconds a pillar stands (DECIDED)
-Q.warnTime = 3                -- its last seconds: the flame shrinks away and the ring blinks (0 = no warning)
-Q.warnBlinks = 3              -- blinks per second, one steady pace (DECIDED). Over 3 is risky for people with photosensitive epilepsy
+Q.warnTime = 3                -- its last seconds: the crystal shakes harder and harder, the boosters burn, the flame shrinks. 0 = no warning, 3 at most (the animation's length: art/anims.js)
+Q.launchTime = 0.7            -- then it flies up and away: the seconds until it is out of sight (the animation's length)
 Q.flameStep = 0.4             -- the flame gets one size smaller this often
 Q.flameEnd = 0.15             -- its size at the very end, 1 = as always
 Q.crystalRadius = 2.25        -- how wide it looks (DECIDED)

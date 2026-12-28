@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..f3add689e6f6f588c547f6df60a47cd920ee2679
+index 0000000000000000000000000000000000000000..134d2ca17db03be6427fcf8f119de1e3e68410cf
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,316 @@
+@@ -0,0 +1,324 @@
 +package content
 +
 +import (
@@ -54,6 +54,8 @@ index 0000000000000000000000000000000000000000..f3add689e6f6f588c547f6df60a47cd9
 +	Diffuse  string `json:"diffuse"`  // PNGs: the colours (alpha: how much a place glows)
 +	Normal   string `json:"normal"`   // the bumps
 +	Specular string `json:"specular"` // the shine
++	// Animations of its one bone, a .json: how it stands (idle) and what scripts play. Without it: From's.
++	Animations string `json:"animations,omitempty"`
 +	// Material are values of the shader by name that differ from From's (GlowLevel, ReflectTint ...).
 +	Material map[string][]float32 `json:"material,omitempty"`
 +}
@@ -221,6 +223,9 @@ index 0000000000000000000000000000000000000000..f3add689e6f6f588c547f6df60a47cd9
 +		if !newShaperEffect.MatchString(k) || !newShaperEffect.MatchString(v.From) || !newShaperArt.MatchString(v.Mesh) || !strings.HasSuffix(v.Mesh, ".json") {
 +			return fmt.Sprintf("models.%s: names of letters, digits and _, and a mesh .json of the art folder", k)
 +		}
++		if v.Animations != "" && (!newShaperArt.MatchString(v.Animations) || !strings.HasSuffix(v.Animations, ".json")) {
++			return fmt.Sprintf("models.%s: animations: a .json of the art folder", k)
++		}
 +		for _, p := range []string{v.Diffuse, v.Normal, v.Specular} {
 +			if !newShaperArt.MatchString(p) || !strings.HasSuffix(p, ".png") {
 +				return fmt.Sprintf("models.%s: diffuse, normal and specular: a .png of the art folder each", k)
@@ -273,6 +278,9 @@ index 0000000000000000000000000000000000000000..f3add689e6f6f588c547f6df60a47cd9
 +	}
 +	for _, m := range n.Models {
 +		add(m.Mesh, m.Diffuse, m.Normal, m.Specular)
++		if m.Animations != "" {
++			add(m.Animations)
++		}
 +	}
 +	for _, p := range n.Pictures {
 +		add(p)
@@ -912,6 +920,269 @@ index 57aafe3e85acbcb491670c6137b58cb8dad50c47..e68cd24ea949db139819ff66202eb36e
  	color = r.p
  	r.vec(12)                 // +0xD8, the colour curve
  	r.skip(12)                // +0xE8
+diff --git a/server/internal/setup/skins/newanims.go b/server/internal/setup/skins/newanims.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..3c06dc7ff47bdf969c2c4c8e1473708c2b81eb20
+--- /dev/null
++++ b/server/internal/setup/skins/newanims.go
+@@ -0,0 +1,191 @@
++package skins
++
++// A new model's own animations (content.NewModel.Animations; Beryl-Dev, not in OpenDawngate): one bone that moves and
++// tilts. The game reads a list of animation names as plain text (.animstate) from the folder a CharacterAnimation names,
++// and each animation from its own .banim. The names a script plays (nGameObject.SetAnimationState) are <model>_<name>.
++
++import (
++	"encoding/binary"
++	"encoding/json"
++	"fmt"
++	"math"
++	"regexp"
++	"strings"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/assetdata"
++	"dawngate/server/internal/setup/bmdl"
++	"dawngate/server/internal/setup/botprofiles"
++	"dawngate/server/internal/setup/snap"
++)
++
++// ownAnim is one animation. A key of Move is the time and x, y, z in metres, one of Tilt the time and the degrees about
++// x and y. Without keys it stands still.
++type ownAnim struct {
++	Length float64      `json:"length"`
++	Loop   bool         `json:"loop"` // else it holds its last moment
++	Move   [][4]float64 `json:"move"`
++	Tilt   [][3]float64 `json:"tilt"`
++}
++
++var ownAnimName = regexp.MustCompile(`^[a-z][a-z0-9_]{0,31}$`)
++
++func readOwnAnims(b []byte) (map[string]ownAnim, error) {
++	var m map[string]ownAnim
++	if err := json.Unmarshal(b, &m); err != nil {
++		return nil, err
++	}
++	if _, ok := m["idle"]; !ok || len(m) > 16 {
++		return nil, fmt.Errorf("it needs an animation named idle, and has 16 at most")
++	}
++	for k, a := range m {
++		if !ownAnimName.MatchString(k) || !(a.Length >= 0.1 && a.Length <= 60) || len(a.Move) > 2000 || len(a.Tilt) > 2000 {
++			return nil, fmt.Errorf("%s: a name of small letters, 0.1 to 60 seconds, 2000 keys at most", k)
++		}
++		var ts [][]float64
++		for _, v := range a.Move {
++			ts = append(ts, v[:])
++		}
++		ts = append(ts, nil)
++		for _, v := range a.Tilt {
++			ts = append(ts, v[:])
++		}
++		last := -1.0
++		for _, v := range ts {
++			if v == nil {
++				last = -1
++				continue
++			}
++			if !(v[0] > last && v[0] >= 0 && v[0] <= a.Length) {
++				return nil, fmt.Errorf("%s: its keys' times don't rise from 0 to its length", k)
++			}
++			last = v[0]
++			for _, x := range v[1:] {
++				if !(math.Abs(x) <= 200) {
++					return nil, fmt.Errorf("%s: a key is out of bounds", k)
++				}
++			}
++		}
++	}
++	return m, nil
++}
++
++// setChannel writes a channel's keys, each value as 16 bits between the smallest and the largest.
++func setChannel(c *bmdl.Node, length float64, times []float64, vals [][]float64) {
++	lo, hi := math.Inf(1), math.Inf(-1)
++	for _, v := range vals {
++		for _, x := range v {
++			lo, hi = min(lo, x), max(hi, x)
++		}
++	}
++	step := max((hi-lo)/65535, 1e-9)
++	var tb, vb []byte
++	for i, v := range vals {
++		tb = binary.LittleEndian.AppendUint16(tb, uint16(math.Round(times[i]/length*65535)))
++		for _, x := range v {
++			vb = binary.LittleEndian.AppendUint16(vb, uint16(math.Round((x-lo)/step)))
++		}
++	}
++	c.F["frame_time"], c.F["offset"], c.F["scale"] = float32(length), float32(lo), float32(step)
++	c.F["key_count"], c.F["times"], c.F["values"] = uint32(len(vals)), tb, vb
++}
++
++// ownBanim is like (a shipped .banim that moves and turns the one bone) with our keys.
++func ownBanim(like []byte, name string, a ownAnim) ([]byte, error) {
++	t, err := bmdl.Parse(like)
++	if err != nil {
++		return nil, err
++	}
++	anims, _ := t.Root.F["anims"].([]*bmdl.Node)
++	if len(anims) != 1 {
++		return nil, fmt.Errorf("%d animations, not 1", len(anims))
++	}
++	an := anims[0]
++	an.F["name"], an.F["name_hash"], an.F["frame_time"] = name, bmdl.FNV1(name), float32(a.Length)
++	if ev, _ := an.F["events"].([]*bmdl.Node); len(ev) > 0 {
++		return nil, fmt.Errorf("it plays effects of its own")
++	}
++	move, tilt := a.Move, a.Tilt
++	if len(move) == 0 {
++		move = [][4]float64{{0}, {a.Length}}
++	}
++	if len(tilt) == 0 {
++		tilt = [][3]float64{{0}, {a.Length}}
++	}
++	chs, _ := an.F["channels"].([]*bmdl.Node)
++	set := map[string]bool{}
++	for _, c := range chs {
++		n, _ := c.F["name"].(string)
++		var times []float64
++		var vals [][]float64
++		kind := n[strings.LastIndex(n, ".")+1:]
++		switch kind {
++		case "translate":
++			for _, k := range move {
++				times, vals = append(times, k[0]), append(vals, []float64{k[1], k[2], k[3]})
++			}
++		case "rotate":
++			for _, k := range tilt {
++				sx, cx := math.Sincos(k[1] * math.Pi / 360)
++				sy, cy := math.Sincos(k[2] * math.Pi / 360)
++				times, vals = append(times, k[0]), append(vals, []float64{sx * cy, cx * sy, sx * sy, cx * cy})
++			}
++		default:
++			return nil, fmt.Errorf("a channel %s", n)
++		}
++		if set[kind] {
++			return nil, fmt.Errorf("more than one bone moves in it")
++		}
++		set[kind] = true
++		setChannel(c, a.Length, times, vals)
++	}
++	if len(set) != 2 {
++		return nil, fmt.Errorf("it doesn't both move and turn its bone")
++	}
++	return bmdl.Write(t)
++}
++
++// newAnims adds a new model's animations and makes its noun play them.
++func (g *game) newAnims(n content.NewShaper, name string, m content.NewModel, own string, ha *heroArchive, noun *assetdata.Object,
++	src *botprofiles.CatalogSource, put func(string, *assetdata.Type, *assetdata.Object, []byte, ...string) error) error {
++	list, err := readOwnAnims(n.Art[m.Animations])
++	if err != nil {
++		return err
++	}
++	v, _ := noun.Get("characterAnimationData")
++	from, _ := v.(string)
++	at, ca, like, err := g.parse("CharacterAnimation", from)
++	if err != nil {
++		return err
++	}
++	dv, _ := ca.Get("animResourceDirectory")
++	iv, _ := ca.Get("idleAnimState")
++	dir, _ := dv.(string)
++	idle, _ := iv.(string)
++	base, err := ha.read(dir + idle + ".banim")
++	if err != nil {
++		return err
++	}
++	to, group := own+"/"+name+"/animations/", "BGAnimStates_"+name
++	var s strings.Builder
++	s.WriteString("animStateGroup " + group + "\r\n")
++	for _, k := range sortedKeys(list) {
++		b, err := ownBanim(base, name+"_"+k, list[k])
++		if err != nil {
++			return fmt.Errorf("%s: %w", k, err)
++		}
++		file, how := to+name+"_"+k+".banim", "-hold"
++		if list[k].Loop {
++			how = "-loop"
++		}
++		src.Files = append(src.Files, snap.File{Name: file, Data: b})
++		fmt.Fprintf(&s, "    animstate %s_%s\r\n      anim -path \"%s\" %s\r\n      shouldInterruptOthers true\r\n    end\r\n\r\n", name, k, file, how)
++	}
++	s.WriteString("end\r\n## end animStateGroup\r\n")
++	src.Files = append(src.Files, snap.File{Name: to + group + ".animstate", Data: []byte(s.String())})
++	ca.Set("animResourceDirectory", to)
++	ca.Set("animStateGroup", group)
++	ca.Set("idleAnimState", name+"_idle")
++	noun.Set("characterAnimationData", name+".CharacterAnimation")
++	return put(name+".CharacterAnimation", at, ca, like)
++}
+diff --git a/server/internal/setup/skins/newanims_test.go b/server/internal/setup/skins/newanims_test.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..a1bf19d2dc413c4f1535fdf079319d54ea1f5d82
+--- /dev/null
++++ b/server/internal/setup/skins/newanims_test.go
+@@ -0,0 +1,60 @@
++package skins
++
++import (
++	"math"
++	"os"
++	"strings"
++	"testing"
++)
++
++// A list of our own, written into Sakari's crystal's idle and read back by the reader of the shipped ones.
++func TestOwnAnims(t *testing.T) {
++	copyDir := os.Getenv("BERYL_COPY")
++	if copyDir == "" {
++		t.Skip("needs BERYL_COPY")
++	}
++	raw, err := os.ReadFile(copyDir + "/game/Data/SnowQueen.snap")
++	if err != nil {
++		t.Fatal(err)
++	}
++	ha, err := openHero(raw)
++	if err != nil {
++		t.Fatal(err)
++	}
++	like, err := ha.read("Heroes/SnowQueen/shared/animations/snowQueen_crystalTop_idle.banim")
++	if err != nil {
++		t.Fatal(err)
++	}
++	list, err := readOwnAnims([]byte(`{"idle":{"length":1,"loop":true},"up":{"length":0.6,"move":[[0,0,0,0],[0.1,0,0,-0.2],[0.6,0,0,45]],"tilt":[[0,0,0],[0.3,2,-1]]}}`))
++	if err != nil {
++		t.Fatal(err)
++	}
++	for k, a := range list {
++		b, err := ownBanim(like, "x_"+k, a)
++		if err != nil {
++			t.Fatal(err)
++		}
++		got, err := ReadAnim(b, k)
++		if err != nil || got.Name != "x_"+k || math.Abs(got.Length-a.Length) > 1e-6 || len(got.Tracks) != 2 {
++			t.Fatalf("%s: %+v %v", k, got, err)
++		}
++		for n, tr := range got.Tracks {
++			first, end := tr.sample(0), tr.sample(a.Length)
++			if strings.HasSuffix(n, ".rotate") {
++				if math.Abs(first[3]-1) > 1e-4 || k == "idle" && math.Abs(end[3]-1) > 1e-4 {
++					t.Errorf("%s %s: it doesn't start (and idle stay) upright: %v %v", k, n, first, end)
++				}
++				if k == "up" && math.Abs(math.Asin(end[0])*360/math.Pi-2) > 0.05 {
++					t.Errorf("tilt %v", end)
++				}
++			} else if want := map[string]float64{"idle": 0, "up": 45}[k]; math.Abs(end[2]-want) > 0.01 || math.Abs(first[2]) > 0.01 {
++				t.Errorf("%s %s: %v to %v", k, n, first, end)
++			}
++		}
++	}
++	for _, bad := range []string{`{}`, `{"idle":{"length":0}}`, `{"idle":{"length":1,"move":[[0.5,0,0,0],[0.2,0,0,0]]}}`, `{"idle":{"length":1,"tilt":[[2,0,0]]}}`, `{"idle":{"length":1},"B d":{"length":1}}`} {
++		if _, err := readOwnAnims([]byte(bad)); err == nil {
++			t.Errorf("%s was taken", bad)
++		}
++	}
++}
 diff --git a/server/internal/setup/skins/neweffects.go b/server/internal/setup/skins/neweffects.go
 new file mode 100644
 index 0000000000000000000000000000000000000000..01901e2343ac16077afff3ba7bf4f2f27413bc68
@@ -1640,10 +1911,10 @@ index 0000000000000000000000000000000000000000..4294f10da10ef318c286a564d0505522
 +}
 diff --git a/server/internal/setup/skins/newmodels.go b/server/internal/setup/skins/newmodels.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..a663cf57752e624c30076ca2cd1246620389639a
+index 0000000000000000000000000000000000000000..20d154ae26a19e1b5f18d1769721fdf89567ffba
 --- /dev/null
 +++ b/server/internal/setup/skins/newmodels.go
-@@ -0,0 +1,269 @@
+@@ -0,0 +1,274 @@
 +package skins
 +
 +// The new shapers' own models and pictures (content.NewModel; Beryl-Dev, not in OpenDawngate). A model is a copy of a
@@ -1911,6 +2182,11 @@ index 0000000000000000000000000000000000000000..a663cf57752e624c30076ca2cd124662
 +	noun.Set("modelPath", own+"/models/"+file)
 +	noun.Set("modelKey", "models!"+file)
 +	noun.Set("skin", []any{name + ".Noun"})
++	if m.Animations != "" {
++		if err := g.newAnims(n, name, m, own, ha, noun, src, put); err != nil {
++			return fmt.Errorf("%s: %w", m.Animations, err)
++		}
++	}
 +	return put(name+".Noun", nt, noun, like, "creature")
 +}
 diff --git a/server/internal/setup/skins/newring_test.go b/server/internal/setup/skins/newring_test.go

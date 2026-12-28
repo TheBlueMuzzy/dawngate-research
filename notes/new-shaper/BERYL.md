@@ -414,3 +414,10 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Aura colours stay: blue / green / purple rings and flames; the crystal is always teal. The small blue ring (the true blast) is unchanged.
 - To check in the game: the side it shows, the flames' size and strength, jets at the nozzles, the glow, frame rate with several pillars, the ring at R (14 m).
 - NEXT: her gauntlets and body.
+
+### He saw it in the game (2026-12-27 evening): the art works; standing and leaving changed
+- [M] "the crystal is not at the right angle. it should be pointing straight up like the shapers are. it also shouldn't wiggle around like it is. just static." Cause: it played Sakari's crystal's idle animation, tipped 37 degrees and swaying. Now it has animations of its own: art/anims.js -> pillar_moves.json (idle = still and upright, shake, launch).
+- [M] "Instead of flashing the circle, let's vibrate the crystal like it's gearing up to take off, then it actually quickly flies up into the sky again." = DECIDED, replaces the blinking ring (Q.warnBlinks is gone). Last 3 s (Q.warnTime): it shakes harder and harder, the boosters burn (beryl_jets_hot), the flame still shrinks, the rings stay. Then 0.7 s take-off (Q.launchTime, beryl_liftoff); the wall opens as it leaves.
+- Claude's calls: over the limit and her R also make it fly off, at once and without the shake; Shatter still blows it up where it stands (pillar.blown).
+- How animations work: a CharacterAnimation names a folder and a group; the folder holds a plain text list (.animstate: animstate <name>, anim -path "..." -loop or -hold) and .banim files. Scripts play one with nGameObject.SetAnimationState( object, nUtil.SPID( name ) ). The launcher makes them for a model of ours (models.<name>.animations, skins/newanims.go). The same way can carry animations for her own body.
+- Not seen by him yet: upright, the shake's strength, the take-off.

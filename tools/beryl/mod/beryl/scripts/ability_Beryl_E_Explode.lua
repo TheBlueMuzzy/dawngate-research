@@ -83,7 +83,7 @@ E[ nAbilityFns.Tick ] = function( p )
   local dx, dy = p.targetPosition.x - me.x, p.targetPosition.y - me.y
   if math.sqrt( dx * dx + dy * dy ) > e.range[ 1 ] + 0.5 then return false end
   if not nAbility.PayCooldownAndMana( false, true ) then return false end
-  pillar.over = true  -- the pillar clears itself away (modifier_Beryl_Q_Pillar)
+  pillar.over, pillar.blown = true, true  -- the pillar clears itself away (modifier_Beryl_Q_Pillar), without flying off
   local at = pillar.pos
   local function play( effect, spot )
     nEffect.CreateEffect( false, effect, kObjIDNone, spot, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )

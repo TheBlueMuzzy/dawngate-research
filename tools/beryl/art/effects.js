@@ -24,7 +24,7 @@ made.beryl_cracks = { from: form, layers: [
   { picture: 'cracks', ground: true, life: [60, 60], size: [14], alpha: [1], sort: 1 },
 ] }
 // the four boosters: where their nozzles end (pillar.py, drawn at 0.95), a jet, a glow and the smoke it kicks up
-const jets = []
+const jets = [], hot = [], lift = []
 for (let i = 0; i < 4; i++) {
   const a = Math.PI / 4 + i * Math.PI / 2, x = Math.cos(a), y = Math.sin(a), r = 2.6, out = [0.8 * x, 0.8 * y, -0.12].map(v => +v.toFixed(3))
   const at = [+(x * r).toFixed(3), +(y * r).toFixed(3), 0.55]
@@ -34,6 +34,20 @@ for (let i = 0; i < 4; i++) {
     speed: [0.6, 1.6], drag: 1, size: [0.5, 1.3, 1.9], sizeVary: 0.3, alpha: [0, 0.3, 0.16, 0], color: [[0.95, 0.9, 0.85]], turnVary: 1, turn: [0, 0.1] })
 }
 made.beryl_jets = { from: form, layers: jets }
+// gearing up: the same boosters at full power
+for (const j of jets) hot.push(j.picture === 'spark'
+  ? { ...j, rate: [90], speed: [6, 11], size: [1.3, 1.9, 0.7], alpha: [0.95, 0.75, 0] }
+  : { ...j, rate: [12], speed: [1.5, 3.5], size: [0.7, 1.9, 2.8], alpha: [0, 0.45, 0.25, 0] })
+made.beryl_jets_hot = { from: form, layers: hot }
+// take-off: a push of smoke outwards, and fire and sparks that follow it up
+made.beryl_liftoff = { from: form, layers: [
+  { picture: 'smoke', burst: true, tiles: [2, 2], anyFrame: true, life: [0.8, 1.6], rate: [30], ring: 2, ringWidth: 0.3, at: [0, 0, 0.5], dirMin: [-1, -1, 0.05], dirMax: [1, 1, 0.35], speed: [4, 9],
+    drag: 2.5, size: [1.4, 3.4, 4.4], sizeVary: 0.3, alpha: [0.6, 0.4, 0], color: [[0.86, 0.8, 0.74]], turnVary: 1, turn: [0, 0.12] },
+  { picture: 'flame', light: true, for: 0.45, tiles: [4, 4], fps: 24, anyFrame: true, life: [0.25, 0.5], rate: [70], ring: 1.2, ringWidth: 0.6, at: [0, 0, 1.6], dirMin: [-0.05, -0.05, 1], dirMax: [0.05, 0.05, 1], speed: [14, 34],
+    size: [2.6, 3.2, 1.2], sizeVary: 0.3, aspect: [1.2], alpha: [0.7, 0.55, 0], color: [[0.3, 0.55, 1], [0.6, 0.45, 0.6], [1, 0.34, 0.05]] },
+  { picture: 'spark', light: true, burst: true, life: [0.5, 1.1], rate: [40], ring: 2, ringWidth: 0.4, at: [0, 0, 0.4], dirMin: [-0.6, -0.6, 0.6], dirMax: [0.6, 0.6, 1.6], speed: [6, 16],
+    force: [0, 0, -14], drag: 1, size: [0.45, 0.3, 0], sizeVary: 0.4, alpha: [1, 1, 0], color: [[1, 0.75, 0.4]], stretch: 1.5 },
+] }
 // the landing: a flash of light on the ground, a crown of flames, sparks and dust thrown outwards
 made.beryl_landing = { from: form, layers: [
   { picture: 'ring_edge', ground: true, burst: true, life: [0.45, 0.45], size: [4, 11, 14.5, 15.2], alpha: [1, 0.8, 0.35, 0], color: [[0.6, 1, 0.88]] },
@@ -46,7 +60,7 @@ made.beryl_landing = { from: form, layers: [
 ] }
 module.exports = made
 if (require.main === module) {
-  const own = /^beryl_(rune|flames)_|^beryl_(cracks|jets|landing)$/
+  const own = /^beryl_(rune|flames)_|^beryl_(cracks|jets|jets_hot|liftoff|landing)$/
   let s = fs.readFileSync(file, 'utf8').split(String.fromCharCode(10)).filter(l => !own.test((l.match(/^ {6}"(\w+)"/) || [])[1] || ''))
   const at = s.findIndex(l => /^ {4}"effects": \{/.test(l))
   s.splice(at + 1, 0, ...Object.entries(made).map(([k, v]) => '      ' + JSON.stringify(k) + ': ' + JSON.stringify(v) + ','))
