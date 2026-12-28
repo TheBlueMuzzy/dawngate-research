@@ -77,7 +77,6 @@ Q[ nAbilityFns.Tick ] = function( p )
   if far < 0.1 then local f = nGameObject.GetFacing( me ) dx, dy, far = f.x, f.y, 1 end
   dx, dy = dx / far, dy / far
   far = math.max( q.nearest, math.min( q.range[ 1 ], far ) )
-  if not nAbility.PayCooldownAndMana( false, true ) then return false end
   s.throwing = true
   nGameObject.SetAnimationState( me, q.animationState )
   nThread.WaitForXSeconds( q.windup, p.snapshot )

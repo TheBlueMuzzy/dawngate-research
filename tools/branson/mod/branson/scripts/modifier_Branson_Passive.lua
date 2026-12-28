@@ -1,12 +1,13 @@
 -- Branson's passive, Vanguard's Resolve: all bonus Armor and Magic Resistance on the held shield, charge from blocking its damage type.
 -- It is also his engine room: it runs the thrown shield, Bulwark and the spin, 20 times a second. One table per Branson: branson[ id ].
---   held 1 = Sentinel (physical, orange), 2 = Sanctum (magical, purple) · charge 0-100
---   shield = the thrown one { phase = out / planted / back } · bulwark, spin = while they last · w, r = is the key down
+--   held 1 = Sentinel (physical, orange), 2 = Sanctum (magical, purple) - charge 0-100
+--   shield = the thrown one { phase = out / planted / back } - bulwark, spin = while they last - w, r = is the key down
 require( "Abilities!ability_Branson_Q_Slam.lua" )
 require( "Abilities!ability_Branson_E_Pull.lua" )
 require( "Abilities!ability_Branson_W_Shields.lua" )
 require( "Abilities!ability_Branson_R_Spin.lua" )
 require( "Modifiers!modifier_Branson_Taunt.lua" )
+require( "Modifiers!modifier_Branson_Hook.lua" )
 modifier_Branson_Passive = nAbility.create()
 local M = modifier_Branson_Passive
 
@@ -29,6 +30,7 @@ M.descriptors = nDescriptors.IsPassive
 M.every = 0.05
 M.me = nUtil.SPID( "modifier_Branson_Passive" )
 M.screen = nUtil.SPID( "modifier_Branson_Screen" )
+M.hookMod = nUtil.SPID( "modifier_Branson_Hook" )
 M.tauntMod = nUtil.SPID( "modifier_Branson_Taunt" )
 M.types = { nDescriptors.IsPhysicalDamage, nDescriptors.IsMagicalDamage }
 M.resists = { "PhysicalDamageReduction", "MagicalDamageReduction" }
@@ -36,7 +38,7 @@ M.shreds = { "ArmorReductionPercentDecrease", "MagicResistReductionPercentDecrea
 M.nouns = { nUtil.GetAsset( "branson_sentinel.Noun" ), nUtil.GetAsset( "branson_sanctum.Noun" ) }
 M.carrier = nUtil.GetAsset( "Ability_Fireball.Noun" )   -- the unseen thing a flying shield hangs on
 local function fx( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
-M.chainFx = fx( "branson_chain" )
+M.chainFx = fx( "raider_R_chainLink_effect" )  -- Kahgen's chain
 M.colours = { "sentinel", "sanctum" }
 M.foes = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs )
 nAbility.RegisterAbility( "modifier_Branson_Passive" )
@@ -118,8 +120,9 @@ M.Hook = function( s, who, speed )
   local want = nVector.create( me.x + ( at.x - me.x ) * part, me.y + ( at.y - me.y ) * part, me.z )
   local found, free = nLocomotion.GetClosestPosition( who, want )
   if found and free ~= nil then want = free end
-  local way = nVector.create( ( me.x - at.x ) / far, ( me.y - at.y ) / far, 0 )
-  nLocomotion.JumpToPoint( who, want, math.max( 0.12, flat( at, want ) / speed ), way, 0, 0.6, flat( at, want ) / 2, false, true, 0, nJumpPriority.Normal )
+  local params = nTable.CreateTable()
+  for name, value in pairs( { x = want.x, y = want.y, z = want.z, time = math.min( 0.5, math.max( 0.12, flat( at, want ) / speed ) ) } ) do nTable.SetTableValue( params, name, value ) end
+  nModifier.RequestModifier( who, s.id, m.hookMod, s.p.snapshot, 1, kZeroVector, params )
   show( s, "branson_hooked", nil, who )
   return true
 end
@@ -392,7 +395,7 @@ M[ nAbilityFns.ModifyDamageIncoming ] = function( p )
   local s = branson[ tostring( p.myObjectID ) ]
   if s == nil then return p.modifyDamage end
   local m, much = modifier_Branson_Passive, p.modifyDamage
-  if nBit.And( p.modifyDamageDescriptors, m.types[ s.held ] ) ~= m.types[ s.held ] and nBit.And( p.modifyDamageDescriptors, m.types[ s.held ] ) == nBit.And( 0, 0 ) then return much end
+  if much <= 0 or not nAbility.CheckDescriptors_AnyMatch( m.types[ s.held ], p.modifyDamageDescriptors ) then return much end
   if s.spin == nil and alive( s.id ) then
     local who, counts = p.modifyDamageAttacker, 1
     if who ~= nil and who ~= kObjIDNone and nObjectManager.IsValidObject( who ) and not nPlayer.IsPlayerControlledObject( who ) and not nGameObject.IsStructure( who ) then

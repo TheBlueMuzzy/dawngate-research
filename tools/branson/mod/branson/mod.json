@@ -1,0 +1,1396 @@
+{
+  "format": 1,
+  "id": "branson",
+  "title": "Branson",
+  "description": "Adds Branson, a new shaper. Changes nothing else.",
+  "newShaper": {
+    "key": "branson",
+    "name": "Branson",
+    "about": "Branson held the gate alone for a night with two shields: Sentinel, forged to stop steel, and Sanctum, blessed to stop sorcery. Chained to both, he has learned that a wall can also be thrown. Whatever strikes him makes him stronger, and he gives all of it back.",
+    "from": "sculptor",
+    "white": true,
+    "stats": {
+      "resourceChunks": 1,
+      "baseHealth": 530,
+      "healthPerLevel": 78,
+      "baseHealthRegen": 8,
+      "healthRegenPerLevel": 0.75,
+      "basePhysicalDamageReduction": 20,
+      "physicalDamageReductionPerLevel": 3.1,
+      "baseMagicalDamageReduction": 33,
+      "magicalDamageReductionPerLevel": 1,
+      "basicAttackDamagePerLevel": 2.85,
+      "attackSpeedPercentPerLevel": 0.024
+    },
+    "abilities": {
+      "passiveAbility": "modifier_Branson_Passive",
+      "basicAbility": "ability_Branson_Basic",
+      "specialAbility1": "ability_Branson_Q_Slam",
+      "specialAbility2": "ability_Branson_W_Shields",
+      "specialAbility3": "ability_Branson_E_Pull",
+      "specialAbility4": "ability_Branson_R_Spin"
+    },
+    "tintedIcons": {
+      "branson_w_sentinel": {
+        "from": "Heroes/Sculptor/shared/ui/textures/sculptor_w_active_full.dds",
+        "hue": 28
+      },
+      "branson_w_sanctum": {
+        "from": "Heroes/Sculptor/shared/ui/textures/sculptor_w_active_full.dds",
+        "hue": 280
+      },
+      "branson_q_out": {
+        "from": "Heroes/Sculptor/shared/ui/textures/sculptor_q_active_full.dds",
+        "hue": 28
+      },
+      "branson_q_back": {
+        "from": "Heroes/Sculptor/shared/ui/textures/sculptor_q_active_full.dds",
+        "hue": 125
+      }
+    },
+    "darkIcons": {
+      "branson_e_dark": "Heroes/Sculptor/shared/ui/textures/sculptor_e_active_full.dds",
+      "branson_r_dark": "Heroes/Sculptor/shared/ui/textures/sculptor_r_active_full.dds"
+    },
+    "pictures": {
+      "ring_edge": "ring_edge.png",
+      "spark": "spark.png",
+      "smoke": "smoke.png"
+    },
+    "quietMoves": [
+      "sculptor_q_attack",
+      "sculptor_e_attack"
+    ],
+    "models": {
+      "branson_sentinel": {
+        "from": "snowQueen_crystala",
+        "mesh": "shield.json",
+        "animations": "shield_moves.json",
+        "diffuse": "shield_sentinel_d.png",
+        "normal": "shield_n.png",
+        "specular": "shield_s.png",
+        "material": {
+          "DiffuseTint": [
+            1,
+            1,
+            1
+          ],
+          "SpecularTint": [
+            1,
+            1,
+            1
+          ],
+          "ReflectTint": [
+            0.12,
+            0.14,
+            0.18
+          ],
+          "EmissiveLevel": [
+            0.6
+          ],
+          "GlowLevel": [
+            0.25
+          ]
+        }
+      },
+      "branson_sanctum": {
+        "from": "snowQueen_crystala",
+        "mesh": "shield.json",
+        "animations": "shield_moves.json",
+        "diffuse": "shield_sanctum_d.png",
+        "normal": "shield_n.png",
+        "specular": "shield_s.png",
+        "material": {
+          "DiffuseTint": [
+            1,
+            1,
+            1
+          ],
+          "SpecularTint": [
+            1,
+            1,
+            1
+          ],
+          "ReflectTint": [
+            0.12,
+            0.14,
+            0.18
+          ],
+          "EmissiveLevel": [
+            0.6
+          ],
+          "GlowLevel": [
+            0.25
+          ]
+        }
+      }
+    },
+    "effects": {
+      "branson_plant": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "smoke",
+            "burst": true,
+            "tiles": [
+              2,
+              2
+            ],
+            "anyFrame": true,
+            "life": [
+              0.6,
+              1.2
+            ],
+            "rate": [
+              14
+            ],
+            "ring": 1,
+            "ringWidth": 0.3,
+            "at": [
+              0,
+              0,
+              0.4
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              0.05
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.3
+            ],
+            "speed": [
+              2,
+              5
+            ],
+            "drag": 2.5,
+            "size": [
+              0.9,
+              2.2,
+              3
+            ],
+            "sizeVary": 0.3,
+            "alpha": [
+              0.5,
+              0.3,
+              0
+            ],
+            "color": [
+              [
+                0.86,
+                0.8,
+                0.74
+              ]
+            ],
+            "turnVary": 1,
+            "turn": [
+              0,
+              0.12
+            ]
+          },
+          {
+            "picture": "spark",
+            "light": true,
+            "burst": true,
+            "life": [
+              0.25,
+              0.7
+            ],
+            "rate": [
+              16
+            ],
+            "at": [
+              0,
+              0,
+              1.3
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              -0.1
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.9
+            ],
+            "speed": [
+              4,
+              9
+            ],
+            "force": [
+              0,
+              0,
+              -14
+            ],
+            "drag": 1,
+            "size": [
+              0.4,
+              0.28,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              1,
+              1,
+              0
+            ],
+            "color": [
+              [
+                0.935,
+                0.87,
+                0.805
+              ],
+              [
+                0.9,
+                0.8,
+                0.7
+              ]
+            ],
+            "stretch": 1.5
+          },
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "burst": true,
+            "life": [
+              0.35,
+              0.35
+            ],
+            "size": [
+              1.74,
+              3.26,
+              4.13,
+              4.35
+            ],
+            "alpha": [
+              0.8,
+              0.5,
+              0
+            ],
+            "color": [
+              [
+                0.86,
+                0.79,
+                0.72
+              ]
+            ]
+          }
+        ],
+        "sound": "Play_Sculptor_E_hit"
+      },
+      "branson_smash": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "burst": true,
+            "life": [
+              0.45,
+              0.45
+            ],
+            "size": [
+              4.78,
+              8.97,
+              11.36,
+              11.96
+            ],
+            "alpha": [
+              1,
+              0.8,
+              0.35,
+              0
+            ],
+            "color": [
+              [
+                0.965,
+                0.825,
+                0.65
+              ]
+            ]
+          },
+          {
+            "picture": "smoke",
+            "burst": true,
+            "tiles": [
+              2,
+              2
+            ],
+            "anyFrame": true,
+            "life": [
+              0.6,
+              1.2
+            ],
+            "rate": [
+              24
+            ],
+            "ring": 2.5,
+            "ringWidth": 0.3,
+            "at": [
+              0,
+              0,
+              0.4
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              0.05
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.3
+            ],
+            "speed": [
+              4,
+              8
+            ],
+            "drag": 2.5,
+            "size": [
+              0.9,
+              2.2,
+              3
+            ],
+            "sizeVary": 0.3,
+            "alpha": [
+              0.5,
+              0.3,
+              0
+            ],
+            "color": [
+              [
+                0.86,
+                0.8,
+                0.74
+              ]
+            ],
+            "turnVary": 1,
+            "turn": [
+              0,
+              0.12
+            ]
+          },
+          {
+            "picture": "spark",
+            "light": true,
+            "burst": true,
+            "life": [
+              0.25,
+              0.7
+            ],
+            "rate": [
+              34
+            ],
+            "at": [
+              0,
+              0,
+              1.3
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              -0.1
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.9
+            ],
+            "speed": [
+              6,
+              13
+            ],
+            "force": [
+              0,
+              0,
+              -14
+            ],
+            "drag": 1,
+            "size": [
+              0.4,
+              0.28,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              1,
+              1,
+              0
+            ],
+            "color": [
+              [
+                0.968,
+                0.805,
+                0.643
+              ],
+              [
+                0.95,
+                0.7,
+                0.45
+              ]
+            ],
+            "stretch": 1.5
+          }
+        ],
+        "sound": "Play_Sculptor_E_hit"
+      },
+      "branson_hooked": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "spark",
+            "light": true,
+            "burst": true,
+            "life": [
+              0.25,
+              0.7
+            ],
+            "rate": [
+              8
+            ],
+            "at": [
+              0,
+              0,
+              1.3
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              -0.1
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.9
+            ],
+            "speed": [
+              2,
+              5
+            ],
+            "force": [
+              0,
+              0,
+              -14
+            ],
+            "drag": 1,
+            "size": [
+              0.3,
+              0.21,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              1,
+              1,
+              0
+            ],
+            "color": [
+              [
+                0.902,
+                0.902,
+                0.935
+              ],
+              [
+                0.85,
+                0.85,
+                0.9
+              ]
+            ],
+            "stretch": 1.5
+          }
+        ]
+      },
+      "branson_roar": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "burst": true,
+            "life": [
+              0.4,
+              0.4
+            ],
+            "size": [
+              2.61,
+              13.04,
+              16.52,
+              17.39
+            ],
+            "alpha": [
+              0.9,
+              0.7,
+              0.3,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.475,
+                0.405
+              ]
+            ]
+          }
+        ]
+      },
+      "branson_blast": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "burst": true,
+            "life": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              3.26,
+              12.23,
+              15.49,
+              16.3
+            ],
+            "alpha": [
+              1,
+              0.9,
+              0.4,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.65,
+                0.37
+              ]
+            ]
+          },
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "burst": true,
+            "life": [
+              0.7,
+              0.7
+            ],
+            "size": [
+              1.63,
+              12.23,
+              15.49,
+              16.3
+            ],
+            "alpha": [
+              1,
+              0.9,
+              0.4,
+              0
+            ],
+            "color": [
+              [
+                0.762,
+                0.496,
+                1
+              ]
+            ]
+          },
+          {
+            "picture": "smoke",
+            "burst": true,
+            "tiles": [
+              2,
+              2
+            ],
+            "anyFrame": true,
+            "life": [
+              0.6,
+              1.2
+            ],
+            "rate": [
+              26
+            ],
+            "ring": 3,
+            "ringWidth": 0.3,
+            "at": [
+              0,
+              0,
+              0.4
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              0.05
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.3
+            ],
+            "speed": [
+              5,
+              11
+            ],
+            "drag": 2.5,
+            "size": [
+              0.9,
+              2.2,
+              3
+            ],
+            "sizeVary": 0.3,
+            "alpha": [
+              0.5,
+              0.3,
+              0
+            ],
+            "color": [
+              [
+                0.86,
+                0.8,
+                0.74
+              ]
+            ],
+            "turnVary": 1,
+            "turn": [
+              0,
+              0.12
+            ]
+          },
+          {
+            "picture": "spark",
+            "light": true,
+            "burst": true,
+            "life": [
+              0.25,
+              0.7
+            ],
+            "rate": [
+              40
+            ],
+            "at": [
+              0,
+              0,
+              1.3
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              -0.1
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.9
+            ],
+            "speed": [
+              8,
+              17
+            ],
+            "force": [
+              0,
+              0,
+              -14
+            ],
+            "drag": 1,
+            "size": [
+              0.5,
+              0.35,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              1,
+              1,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.675,
+                0.415
+              ],
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "stretch": 1.5
+          },
+          {
+            "picture": "spark",
+            "light": true,
+            "burst": true,
+            "life": [
+              0.25,
+              0.7
+            ],
+            "rate": [
+              40
+            ],
+            "at": [
+              0,
+              0,
+              1.3
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              -0.1
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.9
+            ],
+            "speed": [
+              8,
+              17
+            ],
+            "force": [
+              0,
+              0,
+              -14
+            ],
+            "drag": 1,
+            "size": [
+              0.5,
+              0.35,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              1,
+              1,
+              0
+            ],
+            "color": [
+              [
+                0.779,
+                0.532,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "stretch": 1.5
+          }
+        ],
+        "sound": "Play_KOM_E_big_pod_land"
+      },
+      "branson_spin": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "life": [
+              2,
+              2
+            ],
+            "size": [
+              14.13
+            ],
+            "turn": [
+              0,
+              1
+            ],
+            "alpha": [
+              0.45
+            ],
+            "color": [
+              [
+                0.85,
+                0.4,
+                0.55
+              ]
+            ]
+          },
+          {
+            "picture": "spark",
+            "light": true,
+            "life": [
+              0.2,
+              0.45
+            ],
+            "rate": [
+              40
+            ],
+            "ring": 6.5,
+            "ringWidth": 0.06,
+            "at": [
+              0,
+              0,
+              1.4
+            ],
+            "speed": [
+              1,
+              3
+            ],
+            "size": [
+              0.5,
+              0.4,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              0.8,
+              0.6,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ]
+          },
+          {
+            "picture": "spark",
+            "light": true,
+            "life": [
+              0.2,
+              0.45
+            ],
+            "rate": [
+              40
+            ],
+            "ring": 6.5,
+            "ringWidth": 0.06,
+            "at": [
+              0,
+              0,
+              1.4
+            ],
+            "speed": [
+              1,
+              3
+            ],
+            "size": [
+              0.5,
+              0.4,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              0.8,
+              0.6,
+              0
+            ],
+            "color": [
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "branson_hit_sentinel": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "spark",
+            "light": true,
+            "burst": true,
+            "life": [
+              0.25,
+              0.7
+            ],
+            "rate": [
+              18
+            ],
+            "at": [
+              0,
+              0,
+              1.3
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              -0.1
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.9
+            ],
+            "speed": [
+              4,
+              9
+            ],
+            "force": [
+              0,
+              0,
+              -14
+            ],
+            "drag": 1,
+            "size": [
+              0.5,
+              0.35,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              1,
+              1,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.675,
+                0.415
+              ],
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "stretch": 1.5
+          }
+        ]
+      },
+      "branson_swap_sentinel": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "spark",
+            "light": true,
+            "burst": true,
+            "life": [
+              0.25,
+              0.7
+            ],
+            "rate": [
+              14
+            ],
+            "at": [
+              0,
+              0,
+              1.3
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              -0.1
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.9
+            ],
+            "speed": [
+              2,
+              5
+            ],
+            "force": [
+              0,
+              0,
+              -14
+            ],
+            "drag": 1,
+            "size": [
+              0.4,
+              0.28,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              1,
+              1,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.675,
+                0.415
+              ],
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "stretch": 1.5
+          },
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "burst": true,
+            "life": [
+              0.3,
+              0.3
+            ],
+            "size": [
+              1.57,
+              2.93,
+              3.72,
+              3.91
+            ],
+            "alpha": [
+              0.9,
+              0.6,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.65,
+                0.37
+              ]
+            ]
+          }
+        ]
+      },
+      "branson_bulwark_sentinel": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              4.13
+            ],
+            "turn": [
+              0,
+              1
+            ],
+            "alpha": [
+              0.8
+            ],
+            "color": [
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ]
+          },
+          {
+            "picture": "spark",
+            "light": true,
+            "life": [
+              0.5,
+              0.9
+            ],
+            "rate": [
+              26
+            ],
+            "ring": 1.8,
+            "ringWidth": 0.1,
+            "at": [
+              0,
+              0,
+              0.3
+            ],
+            "speed": [
+              2,
+              4
+            ],
+            "size": [
+              0.2,
+              0.5,
+              0
+            ],
+            "alpha": [
+              0,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.5,
+                0.1
+              ]
+            ],
+            "dirMin": [
+              -0.1,
+              -0.1,
+              1
+            ],
+            "dirMax": [
+              0.1,
+              0.1,
+              1
+            ]
+          }
+        ]
+      },
+      "branson_hit_sanctum": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "spark",
+            "light": true,
+            "burst": true,
+            "life": [
+              0.25,
+              0.7
+            ],
+            "rate": [
+              18
+            ],
+            "at": [
+              0,
+              0,
+              1.3
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              -0.1
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.9
+            ],
+            "speed": [
+              4,
+              9
+            ],
+            "force": [
+              0,
+              0,
+              -14
+            ],
+            "drag": 1,
+            "size": [
+              0.5,
+              0.35,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              1,
+              1,
+              0
+            ],
+            "color": [
+              [
+                0.779,
+                0.532,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "stretch": 1.5
+          }
+        ]
+      },
+      "branson_swap_sanctum": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "spark",
+            "light": true,
+            "burst": true,
+            "life": [
+              0.25,
+              0.7
+            ],
+            "rate": [
+              14
+            ],
+            "at": [
+              0,
+              0,
+              1.3
+            ],
+            "dirMin": [
+              -1,
+              -1,
+              -0.1
+            ],
+            "dirMax": [
+              1,
+              1,
+              0.9
+            ],
+            "speed": [
+              2,
+              5
+            ],
+            "force": [
+              0,
+              0,
+              -14
+            ],
+            "drag": 1,
+            "size": [
+              0.4,
+              0.28,
+              0
+            ],
+            "sizeVary": 0.4,
+            "alpha": [
+              1,
+              1,
+              0
+            ],
+            "color": [
+              [
+                0.779,
+                0.532,
+                1
+              ],
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "stretch": 1.5
+          },
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "burst": true,
+            "life": [
+              0.3,
+              0.3
+            ],
+            "size": [
+              1.57,
+              2.93,
+              3.72,
+              3.91
+            ],
+            "alpha": [
+              0.9,
+              0.6,
+              0
+            ],
+            "color": [
+              [
+                0.762,
+                0.496,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "branson_bulwark_sanctum": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              4.13
+            ],
+            "turn": [
+              0,
+              1
+            ],
+            "alpha": [
+              0.8
+            ],
+            "color": [
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ]
+          },
+          {
+            "picture": "spark",
+            "light": true,
+            "life": [
+              0.5,
+              0.9
+            ],
+            "rate": [
+              26
+            ],
+            "ring": 1.8,
+            "ringWidth": 0.1,
+            "at": [
+              0,
+              0,
+              0.3
+            ],
+            "speed": [
+              2,
+              4
+            ],
+            "size": [
+              0.2,
+              0.5,
+              0
+            ],
+            "alpha": [
+              0,
+              0.8,
+              0
+            ],
+            "color": [
+              [
+                0.66,
+                0.28,
+                1
+              ]
+            ],
+            "dirMin": [
+              -0.1,
+              -0.1,
+              1
+            ],
+            "dirMax": [
+              0.1,
+              0.1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "texts": {
+      "0x1114957a": "Branson",
+      "0x612acf79": "Branson",
+      "0x0e5354e1": "<font size=\"20\"><b>Branson, Dual Shield Master</b><br></font><font size=\"14\">Branson held the gate alone for a night with two shields: Sentinel, forged to stop steel, and Sanctum, blessed to stop sorcery. Chained to both, he has learned that a wall can also be thrown. Whatever strikes him makes him stronger, and he gives all of it back.</font>",
+      "0x4d5b0001": "Chain Slam",
+      "0x4d5b0002": "Branson slams the shield he isn't holding out in a line, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted on its chain for ~planted~ seconds.<br><br>Press again, or let the time run out, to pull it back: enemies next to it on Branson's side and in its path are hooked to him.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
+      "0x4d5b0003": "Slam a shield out on a chain. It stays planted; press again to pull it back and hook enemies to you.",
+      "0x4d5b0004": "Chain Shield",
+      "0x4d5b0005": "Only while a shield is planted. Branson pulls himself to it and smashes the ground where he lands, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
+      "0x4d5b0006": "Pull yourself to your planted shield and smash the ground where you land.",
+      "0x4d5b0007": "Sentinel & Sanctum",
+      "0x4d5b0008": "<b>Tap:</b> swap shields. Not while one is planted. <font color=\"#FF9933\">Sentinel</font> blocks physical damage, <font color=\"#BB66FF\">Sanctum</font> magical damage.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for ~taunt~ seconds. While holding, up to ~longest~ seconds, Branson takes <font color=\"#FFFF99\">~block~%</font> less damage of the held shield's type and is healed for <font color=\"#55FF55\">~heal~%</font> of what he blocks. He is slowed and can't attack or use his other abilities.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.",
+      "0x4d5b0009": "Tap to swap shields. Hold to taunt nearby enemies and block, healing for part of the damage.",
+      "0x4d5b000a": "Ironclad Retribution",
+      "0x4d5b000b": "Needs ~needs~ charge. <b>Hold:</b> Branson spins with both shields, moving faster, and can't be stunned or knocked up. His charge drains; every <font color=\"#FFFF99\">100</font> charge deals <font color=\"#FFFF99\">~perCharge~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical and as much magical damage to enemies around him and lowers their Armor and Magic Resistance by up to ~shred~%. His bonus Armor and Magic Resistance are shared evenly.<br><br><b>Release:</b> both shields hook enemies in, then all remaining charge blasts outward, dealing ~blast~% more per charge. If the charge runs dry there is no blast.",
+      "0x4d5b000c": "Hold to spin with both shields, burning charge. Release to hook enemies in and blast them with what is left.",
+      "0x4d5b000d": "Vanguard's Resolve",
+      "0x4d5b000e": "All of Branson's bonus Armor and Magic Resistance go to the shield he holds: Armor with <font color=\"#FF9933\">Sentinel</font>, Magic Resistance with <font color=\"#BB66FF\">Sanctum</font>. Being hit by the damage type it blocks builds charge, up to 100. Charge never fades; dying costs him half.<br><br>Charge gives up to <font color=\"#FFFF99\">~haste~</font> Haste and makes Chain Slam and Chain Shield stronger.",
+      "0x4d5b000f": "All bonus Armor and Magic Resistance go to the held shield. Blocking its damage type builds charge.",
+      "0x4d5b0010": "Taunted",
+      "0x4d5b0011": "Forced to attack Branson.",
+      "0x4d5b0012": "Hooked",
+      "0x4d5b0013": "Pulled in by one of Branson's shields."
+    }
+  }
+}
