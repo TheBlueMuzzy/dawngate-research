@@ -8,9 +8,9 @@ unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 # ---- her head itself: Mikella's loops, moved onto Muzzy's turnaround (work/headturn.png), measured on its wireframe ----
 # game units: across (0 = middle), forward, height. Mikella's are after scaling 1.15 with her chin at 6.30.
 PROFILE = [((.284, 7.098), (.22, 7.19)), ((.367, 7.093), (.33, 7.14)), ((.074, 7.07), (0, 7.21)), ((-.025, 6.997), (-.18, 7.10)), ((-.064, 6.898), (-.29, 6.95)), ((-.078, 6.833), (-.32, 6.86)), ((-.234, 6.694), (-.29, 6.66)), ((-.117, 6.475), (-.23, 6.49)), ((-.097, 6.335), (-.24, 6.33)),
-           ((.443, 6.95), (.449, 6.95)), ((.468, 6.85), (.449, 6.85)), ((.468, 6.754), (.432, 6.76)), ((.537, 6.593), (.517, 6.593)), ((.466, 6.554), (.445, 6.559)), ((.475, 6.494), (.463, 6.504)), ((.458, 6.467), (.440, 6.475)), ((.460, 6.431), (.449, 6.444)),
-           ((.432, 6.401), (.409, 6.401)), ((.426, 6.359), (.418, 6.359)), ((.383, 6.300), (.376, 6.304)), ((.199, 6.315), (.205, 6.304)), ((.172, 6.26), (.146, 6.26))]  # middle line (forward, height)
-FRONT = [((.133, 6.756), (.157, 6.756), .37), ((.071, 6.747), (.084, 6.747), None), ((.203, 6.764), (.232, 6.763), .30), ((.133, 6.800), (.157, 6.782), None), ((.133, 6.705), (.157, 6.727), None), ((.062, 6.79), (.055, 6.80), None), ((.199, 6.852), (.222, 6.862), None),  # eye, brow
+           ((.443, 6.95), (.434, 6.95)), ((.468, 6.85), (.440, 6.85)), ((.468, 6.754), (.432, 6.76)), ((.537, 6.593), (.508, 6.593)), ((.466, 6.554), (.445, 6.559)), ((.475, 6.494), (.463, 6.504)), ((.458, 6.467), (.440, 6.475)), ((.460, 6.431), (.449, 6.444)),
+           ((.432, 6.401), (.409, 6.401)), ((.426, 6.359), (.418, 6.359)), ((.383, 6.300), (.384, 6.300)), ((.199, 6.315), (.205, 6.304)), ((.172, 6.26), (.146, 6.26))]  # middle line (forward, height)
+FRONT = [((.133, 6.756), (.157, 6.756), .37), ((.071, 6.747), (.084, 6.747), .350), ((.203, 6.764), (.232, 6.763), .295), ((.133, 6.800), (.157, 6.782), .382), ((.133, 6.705), (.157, 6.727), .372), ((.062, 6.79), (.055, 6.80), None), ((.199, 6.852), (.222, 6.862), None),  # eye, brow
          ((.067, 6.593), (.075, 6.583), .416), ((.093, 6.48), (.120, 6.475), .374), ((.071, 6.438), (.090, 6.418), None),  # nose wing, corner of the mouth, lower lip
          ((.287, 6.846), (.322, 6.85), None), ((.27, 6.997), (.30, 7.0), None), ((.24, 7.07), (.255, 7.10), None), ((.268, 6.648), (.294, 6.648), None), ((.242, 6.543), (.275, 6.543), None), ((.209, 6.464), (.255, 6.464), None), ((.176, 6.398), (.222, 6.398), None), ((.124, 6.346), (.170, 6.346), None), ((.071, 6.306), (.104, 6.313), None),  # temple, cheekbone, jaw, chin
          ((.19, 6.24), (.222, 6.24), None), ((.19, 6.12), (.232, 6.12), None)]  # neck. (across, height), (across, height), forward where the side view shows it
@@ -31,7 +31,11 @@ def onto_turn(P):  # P: Mikella's points -> the function that carries any point 
     A, B = np.array(A), np.array(B); s = A[:, 0] > .005; A = np.r_[A, A[s] * [-1, 1, 1]]; B = np.r_[B, B[s] * [-1, 1, 1]]; keep = np.unique(np.round(A, 4), axis=0, return_index=True)[1]; A, B = A[keep], B[keep]; n = len(A)
     far = lambda a: np.linalg.norm(a[:, None] - A[None], axis=2); M = np.zeros((n + 4, n + 4)); M[:n, :n] = far(A) - .004 * np.eye(n); M[:n, n:] = np.c_[np.ones(n), A]; M[n:, :n] = M[:n, n:].T; w = np.linalg.solve(M, np.r_[B - A, np.zeros((4, 3))])
     def f(q): q = np.atleast_2d(q); return q + far(q) @ w[:n] + np.c_[np.ones(len(q)), q] @ w[n:]
-    e = np.linalg.norm(f(A) - B, axis=1); print('head: %d matching points, off by %.4f on average, %.4f at worst' % (n, e.mean(), e.max())); return f
+    e = np.linalg.norm(f(A) - B, axis=1); print('head: %d matching points, off by %.4f on average, %.4f at worst' % (n, e.mean(), e.max()))
+    def g(q):  # the upper lip leads, the lower lip and the jaw stay behind it
+        r = f(q); z, w = r[:, 2], ss(.10, .28, r[:, 1]); nose = 1 - ss(.015, .065, np.abs(r[:, 0])); hump = lambda m, s: np.exp(-((z - m) / s) ** 2)
+        r[:, 1] += w * (-.006 * ss(6.474, 6.484, z) * ss(6.540, 6.510, z) - .012 * ss(6.480, 6.466, z) * ss(6.34, 6.41, z) + nose * (.021 * hump(6.650, .036) - .009 * hump(6.590, .016))); return r
+    return g
 
 
 # ---- her eyelids: their edge lies on the edge of the eye Muzzy's turnaround shows, and all of the lid lies in front of the eyeball. (across, height) ----
@@ -40,7 +44,8 @@ LOWER = [(.086, 6.737), (.097, 6.7345), (.119, 6.7318), (.135, 6.7292), (.150, 6
 LIDS = [((.095, 6.734), (.088, 6.7375)), ((.109, 6.752), (.104, 6.7605)), ((.136, 6.763), (.134, 6.7785)), ((.172, 6.769), (.170, 6.7785)), ((.213, 6.774), (.200, 6.7655)), ((.229, 6.772), (.214, 6.7555)), ((.238, 6.766), (.222, 6.7505)),
         ((.097, 6.727), (.097, 6.7345)), ((.119, 6.733), (.119, 6.7318)), ((.152, 6.733), (.150, 6.7285)), ((.175, 6.732), (.174, 6.7318)), ((.196, 6.737), (.195, 6.7400)), ((.224, 6.744), (.213, 6.7468))]
 CLEAR = .012  # how far the lids stay in front of the eyeball
-def ball(q): s = np.sign(q[..., :1]); return np.concatenate([s * (.150 + (np.abs(q[..., :1]) - .150) * .93), q[..., 1:2] - .008, q[..., 2:]], -1)  # the eyeball sits a little deeper and narrower than Mikella's: its sides stay under the lids
+def bulge(x, z): d = np.abs(x) - .142; return .374 - np.where(d > 0, 10, 7) * d ** 2 - 9 * (z - 6.756) ** 2  # how far forward the eyeball reaches: round, its outer side turned back, as the side views show it
+def ball(q): x = np.sign(q[..., :1]) * (.150 + (np.abs(q[..., :1]) - .150) * .93); z = q[..., 2:]; return np.concatenate([x, np.where(q[..., 1:2] > .24, np.maximum(bulge(x, z), .20), q[..., 1:2] - .008), z], -1)
 def in_eye(P, grow=0):  # is a place inside the eye's outline, seen from the front?
     x, z = np.abs(P[..., 0]), P[..., 2]; u, l = np.array(UPPER), np.array(LOWER); return (x > u[0, 0] - grow) & (x < u[-1, 0] + grow) & (z < np.interp(x, *u.T) + grow) & (z > np.interp(x, *l.T) - grow)
 def lids(U, ball):  # U: the head's points on the turnaround, ball: the eyeball's triangles there -> moves any point of the head so that the lids open as they should
@@ -50,7 +55,8 @@ def lids(U, ball):  # U: the head's points on the turnaround, ball: the eyeball'
         return (a[k, 1] + s[k] * (b[k, 1] - a[k, 1]) + t[k] * (c[k, 1] - a[k, 1])).max() if k.any() else -9
     U = U[(U[:, 0] > .03) & (U[:, 1] > .1)]; ring = lambda p: np.hypot((p[..., 0] - .155) / .115, (p[..., 2] - 6.756) / .060); A, B = [], []
     for (x, z), (x2, z2) in LIDS:
-        d = np.hypot(U[:, 0] - x, U[:, 2] - z); near = np.where(d < d.min() + .0025)[0]; p = U[near[U[near, 1].argmax()]]; A.append(p); B.append([x2, max(p[1], front(x2, z2) + CLEAR), z2])
+        d = np.hypot(U[:, 0] - x, U[:, 2] - z); near = np.where(d < d.min() + .0025)[0]; p = U[near[U[near, 1].argmax()]]; A.append(p); B.append([x2, max(float(bulge(x2, z2)), front(x2, z2)) + CLEAR, z2])
+    off = lambda q: max(0, np.interp(q[0], *np.array(LOWER).T) - q[2], q[2] - np.interp(q[0], *np.array(UPPER).T), UPPER[0][0] - q[0], q[0] - UPPER[-1][0])  # how far outside the opening: the lids hug the ball, then rise to brow, nose and cheek
     e = ring(U); still = U[(e > 1) & (e < 2.2)]; A, B = np.r_[A, still], np.r_[B, still]; far = lambda a, A: np.linalg.norm(a[:, None] - A[None], axis=2)
     def solve(A, B): k = np.unique(np.round(A, 4), axis=0, return_index=True)[1]; A, B = A[k], B[k]; w = np.linalg.solve(far(A, A) - .00002 * np.eye(len(A)), B - A); return lambda r: r + far(r, A) @ w
     f1 = solve(A, B); zone = U[e < 1.5]; new = f1(zone); add = []  # then: every point of the lids' outside in front of the eyeball. the fold and the lining behind the edge go behind it
@@ -61,7 +67,7 @@ def lids(U, ball):  # U: the head's points on the turnaround, ball: the eyeball'
         if deep and in_eye(q, .004) and not in_eye(q, -.013):  # the fold goes straight back from the edge
             u, l = np.interp(q[0], *np.array(UPPER).T), np.interp(q[0], *np.array(LOWER).T); q = np.array([q[0], q[1], u + .001 if u - q[2] < q[2] - l else l - .001])
         if deep and q[0] > .203: q = np.array([max(q[0], .2235), min(q[1], .285), q[2]])  # at the outer corner it goes out of sight sideways
-        y = front(q[0], q[2]); add.append((p, [q[0], q[1] if y < 0 else min(q[1], y - .012) if deep else max(q[1], y + CLEAR), q[2]]))
+        y = front(q[0], q[2]); add.append((p, [q[0], q[1] if y < 0 else min(q[1], y - .012) if deep else float(np.clip(q[1], y + CLEAR, y + CLEAR + 1.1 * off(q))), q[2]]))
     a, b = np.array([x for x, _ in add]), np.array([x for _, x in add]); f2 = solve(np.r_[a, A[ring(A) >= 1.5]], np.r_[b, B[ring(A) >= 1.5]])
     def f(q):
         q = np.atleast_2d(np.asarray(q, float)); s = np.where(q[:, :1] < 0, -1, 1) * [1, 0, 0] + [0, 1, 1]; r = q * s; return (r + (f2(r) - r) * ((1 - ss(1.5, 2.1, ring(r))) * ss(.1, .2, r[:, 1]))[:, None]) * s
@@ -110,8 +116,9 @@ def hair_paint(work, views, P, N):  # colour and trust from the eight views of t
     tail = P[:, 1] < -.40; num = np.zeros((len(P), 3)); den = np.zeros(len(P))
     for cx, th in ((87.8, 0), (251.5, .5), (428.3, np.pi / 2), (588, 2.642), (756, np.pi), (924, -2.642), (1083, -np.pi / 2), (1258, -.5)):
         c, s = np.cos(th), np.sin(th); u = -P[:, 0] * c - P[:, 1] * s; b = views.look_up(sharp, (cx + u * K) * 3, (CHIN_ROW - (P[:, 2] - 6.30) * K) * 3); face = N @ np.array([-s, c, 0])
-        red = ss(.18, .28, b[:, 0] - b[:, 2]) * (1 - ss(.50, .58, b[:, 1] / (b[:, 0] + .01))); w = np.clip((face - .10) / .90, 0, 1) ** 9 * red * np.where(tail & (np.abs(th) < 2), 0, 1) + (.002 * red * tail if th == np.pi else 0); num += b * w[:, None]; den += w
-    return num / np.maximum(den, 1e-5)[:, None], np.clip(den / .0015, 0, 1)
+        red = ss(.18, .28, b[:, 0] - b[:, 2]) * (1 - ss(.50, .58, b[:, 1] / (b[:, 0] + .01))); w = np.clip((face - .10) / .90, 0, 1) ** 9 * red * np.where(tail & (np.abs(th) < 2), 0, 1); num += b * w[:, None]; den += w
+    b = views.look_up(sharp, (756 + np.clip(P[:, 0], -.12, .12) * .85 * K) * 3, (CHIN_ROW - (np.minimum(P[:, 2], 7.20) - 6.30) * K) * 3); num += b * (.004 * tail)[:, None]; den += .004 * tail  # what no view shows of the tail borrows the middle of its back
+    return num / np.maximum(den, 1e-5)[:, None], np.clip(den / .003, 0, 1)
 
 
 FOUND = {}  # the three-quarter views' middle and angle, found on the face, used again for the neck

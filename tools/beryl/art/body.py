@@ -308,7 +308,7 @@ for j in range(NV):
         d = unit((np.sin((1 - u) * th) * d0 + np.sin(u * th) * d1) / max(np.sin(th), 1e-6)); q = C0 + d * hd_.hair_edge(C0, d) * (1 + (.022 if j % 2 else -.002) * np.sin(np.pi * min(u * 1.6, 1)))
         r = np.hypot(q[0], q[1] + .05); b = np.degrees(np.arctan2(q[0], q[1] + .05)); need = skull.out(b, q[2], 0) + .016 if q[2] > 6.88 and r > .02 else 0; q[:2] = np.array([0, -.05]) + (q[:2] - [0, -.05]) * max(1, need / max(r, 1e-3)); rows[i].append(q)
     e = d0 - d1 * (d0 @ d1); rows[6].append(RT + unit(e) * .07)
-put(grid(rows, 'hair', closed=True, out=C0), HEAD); hairy = hd_.Skull(np.concatenate([HQ, np.array([f['p'] for f in m.faces[AT['hair']:]])])); finals(AT['hair'])
+put(grid(rows, 'hair', closed=True, out=C0), HEAD); hair_only = hd_.Skull(np.array([f['p'] for f in m.faces[AT['hair']:]])); hairy = hd_.Skull(np.concatenate([HQ, np.array([f['p'] for f in m.faces[AT['hair']:]])])); finals(AT['hair'])
 AT['lock'] = len(m.faces)
 def lock(path, r0, sides=4, flat=.45, n=7, share=None, rig=HEAD, mat='lock'):  # a strand that ends in a point
     q = np.array(path, float); t = np.linspace(0, len(q) - 1, n); i = np.clip(t.astype(int), 0, len(q) - 2); fr = (t - i)[:, None]; a_, b_ = q[np.maximum(i - 1, 0)], q[np.minimum(i + 2, len(q) - 1)]
@@ -317,7 +317,7 @@ def loose(path, r, both=True, sides=3, n=6):
     for s_ in ((1, -1) if both else (1,)): a = len(m.faces); lock([(x * s_, y, z) for x, y, z in path], r, sides=sides, n=n); finals(a)
 def brow(x, z, off): a = min(np.linspace(-60, 60, 121), key=lambda a: abs(skull.at(a, z)[0] - x)); return tuple(skull.at(a, z, off))
 loose([brow(.158, 7.03, .03), brow(.150, 6.96, .022), brow(.128, 6.905, .018), brow(.100, 6.862, .016)], .016, both=False, sides=4)  # the curl on her forehead
-loose([(.31, .12, 6.86), (.350, .125, 6.75), (.40, .13, 6.665), (.465, .13, 6.615)], .017); loose([(.29, .14, 7.05), (.355, .14, 7.03), (.42, .13, 6.985), (.47, .12, 6.955)], .016)  # flicks at the cheeks and at the strap
+loose([(.31, .12, 6.86), (.350, .125, 6.75), (.40, .13, 6.665), (.465, .13, 6.615)], .017); loose([(.315, .12, 6.93), (.370, .125, 6.955), (.43, .125, 6.945), (.475, .12, 6.915)], .016)  # flicks at the cheeks and at the strap
 loose([(.055, .06, 7.25), (.085, .09, 7.325), (.14, .11, 7.355), (.21, .13, 7.335), (.31, .15, 7.255)], .027, both=False, sides=4); loose([(-.085, .06, 7.25), (-.115, .08, 7.315), (-.155, .10, 7.345), (-.180, .12, 7.32), (-.195, .13, 7.27)], .024, both=False, sides=4)  # and the two that stand up behind the goggles
 # the hair before her ears, from his side view: (forward, height) from under the strap to the tip, half width, how far off the skin, how far it flies out below the cheek
 SIDE = [([(.170, 7.02), (.130, 6.86), (.085, 6.70), (.062, 6.55), (.075, 6.42), (.110, 6.30), (.150, 6.215)], .052, .026, .012), ([(.245, 7.04), (.220, 6.90), (.192, 6.75), (.190, 6.64), (.205, 6.545)], .042, .022, .004),
@@ -370,7 +370,7 @@ for a, b, fn in (('hair', 'lock', behind_ear), ('lock', 'tail', lock_in), ('tail
     for f in m.faces[AT[a]:AT[b]]: f['fn'] = fn
 band = []
 for a in np.linspace(0, 360, 28, endpoint=False):
-    b = a if a <= 180 else a - 360; z = float(ip(abs(b), [0, 35, 60, 90, 120, 150, 180], [7.075, 7.045, 6.980, 6.893, 6.813, 6.770, 6.760])); r = max(hairy.out(b, z + d) for d in (-.035, 0, .035)); band.append((b, z, r))
+    b = a if a <= 180 else a - 360; z = float(ip(abs(b), [0, 35, 60, 90, 120, 150, 180], [7.075, 7.045, 6.980, 6.893, 6.813, 6.770, 6.760])); r = max((hairy if abs(b) < 70 else hair_only).out(b, z + d, .2) for d in (-.035, 0, .035)); band.append((b, z, r))
 R_ = np.array([r for *_, r in band]); R_ = np.maximum(R_, (np.roll(R_, 1) + 2 * R_ + np.roll(R_, -1)) / 4)
 gb = [[[(r + d) * np.sin(np.radians(b)), -.05 + (r + d) * np.cos(np.radians(b)), z + dz] for (b, z, _), r in zip(band, R_)] for dz, d in ((-.042, -.02), (-.036, .014), (.036, .014), (.042, -.02))]
 st_ = grid(gb, 'leather', closed=True, out=[0, -.05, 6.97]).faces; a_ = m.faces[AT['strap']:AT['goggles']]; assert len(st_) == len(a_), (len(st_), len(a_))
@@ -464,7 +464,7 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
     trust[p.on_('leather') & (p.ZZ > 6.55)] = 0  # the strap and the tie: my own brush, they moved
     # all her hair: from his turnaround with hair
     zf_ = np.linspace(4.0, 7.6, 900); zs_ = np.array([small(np.array([0, 0, z]))[2] for z in zf_]); g = p.on_('hair') | p.on_('lock'); z_ = np.interp(p.ZZ[g], zs_, zf_); r_ = 1 + (1 / HEAD_SIZE - 1) * ss(6.0, 6.28, z_); a, b = hd_.hair_paint(work, views, np.c_[p.P[g, 0] / r_, (p.P[g, 1] + .08 * (1 - r_)) / r_, z_].astype(float), p.N[g].astype(float))
-    a = np.clip(a ** .90 * 1.06, 0, 1); k_ = b > .8; o_ = p.D[g]; o_ = np.clip((o_ - o_.mean(0)) * np.clip(a[k_].std(0) / (o_.std(0) + .02), .5, 1.3) + a[k_].mean(0) * .92, 0, 1); p.D[g] = o_; col[g] = a; trust[g] = b; print('  hair from the turnaround: %.0f%%' % (100 * b.mean()))
+    a = np.clip(a ** .90 * 1.06, 0, 1); k_ = b > .8; o_ = p.D[g]; o_ = np.clip((o_ - o_.mean(0)) * np.clip(a[k_].std(0) / (o_.std(0) + .02), .5, 1.3) + a[k_].mean(0) * .92, 0, 1); p.D[g] = o_; col[g] = a; trust[g] = b; trust[p.on_('lock')] = 0; print('  hair from the turnaround: %.0f%%' % (100 * b.mean()))
     p.D = mix(p.D, col, trust); done = trust; w = trust > .5
     p.D[inner_] *= .62; g, k_ = p.on_('lock'), p.on_('hair') & (p.ZZ > 6.4); a, b = p.D[g], p.D[k_]; p.D[g] = np.clip((a - a.mean(0)) * np.clip(b.std(0) / (a.std(0) + .02), .6, 1.4) + b.mean(0) * [1.08, 1.05, 1.02], 0, 1)
     # her skin: from the turnaround; its shaved scalp becomes the red of her hair, so that the hairline is painted
