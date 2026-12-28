@@ -453,4 +453,11 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - `tools/beryl/art/hero.html` = body + gauntlets on Renzo's skeleton: `sheet([['pic',x,y,width], [animation or '', 0..1, angle, height, distance, y, x], ...])`.
 - Triangles: body about 9,500, gauntlets 6,900; must come down to about 15,000 together before the game.
 - The finished texture holds pieces of his concept picture: ask him before it goes into the public repo.
-- Still to do: close-up fixes, check in Renzo's animations, launcher path for 4 weights a corner and two meshes, icons and portrait.
+- Still to do: paint-over turns (below), close-up fixes, check in Renzo's animations, launcher path for 4 weights a corner and two meshes, icons and portrait.
+
+### Turns for a paint-over (2026-12-27 ~21:06)
+- [M] "everything is looking a little low resolution and the chest to neck texture doesn't look like it lines up... take orthographic turns and give them to me, and I'll run them through there [gemini / nano banana] to come out with what it could look like high quality. it may help you refine"
+- Made: C:/Games/Beryl-Dev/art/turns/ turn-1-front, 2-back, 3-her-right, 4-her-left, 5-head-front (1536x2048) and PROMPT.txt. WAITING for his painted versions.
+- Cameras (hero.html `turn(angle, middle height, height shown, 1536, 2048)`, no perspective): front 180, back 0, her right 90, her left 270, all with 3.8, 8.0; head 180, 6.6, 2.4. So a painted turn maps straight onto the model: front, x = 768 - 256 * game x; y = 1024 - 256 * (game z - 3.8). Head: 853.33 px a unit, middle 6.6.
+- Plan: check each painted turn still lines up (outline against mine), use it as `src` by the direction each surface faces, the head from the head turn; what no view sees keeps the brushes.
+- Known faults to mend in the model: neck and forehead join still faintly visible, loose hair strands look like horns, hair top too pointed, crossed belts stand off the hips, sole is a flat slab, pouch and cuff edges, straps cross the armpits, coat hem zigzag too regular.

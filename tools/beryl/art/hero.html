@@ -18,5 +18,7 @@ window.sheet = V => { const W = 1500 / V.length, g = document.getElementById('o'
   const [n, f, a, e, d, y, x = 0] = v; k.skeleton.bones.forEach((b, q) => { b.position.copy(rest[q][0]); b.quaternion.copy(rest[q][1]); b.scale.copy(rest[q][2]) })
   if (n) { const A = P.animations.find(q => q.name === 'sculptor_' + n), z = A.frames[Math.round(f * (A.frames.length - 1))]; z.bones.forEach((t, q) => { if (B[q]) { B[q].position.set(t[0], t[1], t[2]); B[q].quaternion.set(t[3], t[4], t[5], t[6]); B[q].scale.set(t[7], t[8], t[9]) } }) }
   s.updateMatrixWorld(true); r.setSize(W, 844); c.aspect = W / 844; c.updateProjectionMatrix(); const q = a * Math.PI / 180, u = e * Math.PI / 180; c.position.set(x + d * Math.sin(q) * Math.cos(u), y + d * Math.sin(u), d * Math.cos(q) * Math.cos(u)); c.lookAt(x, y, 0); r.render(s, c); g.drawImage(r.domElement, i * W, 0) }); return 1 }
+window.turn = (a, y, high, W, H, x = 0) => { k.skeleton.bones.forEach((b, q) => { b.position.copy(rest[q][0]); b.quaternion.copy(rest[q][1]); b.scale.copy(rest[q][2]) }); s.updateMatrixWorld(true)  // a flat view without perspective, the whole window
+  const w = high * W / H / 2, q = new T.OrthographicCamera(-w, w, high / 2, -high / 2, .1, 100), A = a * Math.PI / 180, e = document.getElementById('o'), X = [x * -Math.cos(A), x * Math.sin(A)]; q.position.set(X[0] + 30 * Math.sin(A), y, X[1] + 30 * Math.cos(A)); q.lookAt(X[0], y, X[1]); r.setSize(W, H); r.render(s, q); e.width = W; e.height = H; e.getContext('2d').drawImage(r.domElement, 0, 0); return 1 }
 window.ready = 1
 </script>
