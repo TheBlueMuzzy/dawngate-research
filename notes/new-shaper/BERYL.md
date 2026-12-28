@@ -461,3 +461,10 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Cameras (hero.html `turn(angle, middle height, height shown, 1536, 2048)`, no perspective): front 180, back 0, her right 90, her left 270, all with 3.8, 8.0; head 180, 6.6, 2.4. So a painted turn maps straight onto the model: front, x = 768 - 256 * game x; y = 1024 - 256 * (game z - 3.8). Head: 853.33 px a unit, middle 6.6.
 - Plan: check each painted turn still lines up (outline against mine), use it as `src` by the direction each surface faces, the head from the head turn; what no view sees keeps the brushes.
 - Known faults to mend in the model: neck and forehead join still faintly visible, loose hair strands look like horns, hair top too pointed, crossed belts stand off the hips, sole is a flat slab, pouch and cuff edges, straps cross the armpits, coat hem zigzag too regular.
+
+### THE TARGET (2026-12-27, his high-fidelity render): C:/Games/Beryl-Dev/art/beryl-target.png
+- [M] "this is the high-res hi fidelity render of what this character could look like. let's try to get to this, but with your poly count restrictions. you may need to tweak the models to achieve this. a good way to check is to put your version right over this one and see how far off it is."
+- Four views: front, her left side, back, her right side. It replaces the earlier sheet (turns/CleanedUpView.webp: "here's the cleaned up view for you to mimic. more closely").
+- New in it: a HIGH PONYTAIL tied at the crown that turns into one braid down the middle of her back; smooth full hair, no horn strands; flat crossed belts; banded leather on the boot shafts; rounder boots with thin soles; stitched back panels.
+- Work folder kept for good: C:/Games/Beryl-Dev/art/work (src, bodies, art, viewer pages, serve.js, dump.js) = the `<work folder>` for body.py.
+- OPEN question to him: may her texture (made from pieces of his pictures) go into the public repo?
