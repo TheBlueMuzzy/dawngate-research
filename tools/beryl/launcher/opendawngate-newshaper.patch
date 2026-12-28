@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..00d8dff
+index 0000000..657e690
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,359 @@
+@@ -0,0 +1,366 @@
 +package content
 +
 +import (
@@ -42,6 +42,8 @@ index 0000000..00d8dff
 +	// Body is its own body in From's place: weighted meshes on From's skeleton. Without their files in the art folder (they
 +	// may be private) the shaper keeps the White look.
 +	Body []NewBodyPiece `json:"body,omitempty"`
++	// QuietMoves are From's animations it plays without what they set off themselves (effects, things held): their names.
++	QuietMoves []string `json:"quietMoves,omitempty"`
 +	// Pictures are new effect textures by name: a PNG of the mod's art folder, for NewEffect.Textures.
 +	Pictures map[string]string `json:"pictures,omitempty"`
 +	// Art is the mod's art/<file> by file name (modc.NewShapersIn reads them).
@@ -252,6 +254,11 @@ index 0000000..00d8dff
 +			if !newShaperArt.MatchString(p) || !strings.HasSuffix(p, ".png") {
 +				return fmt.Sprintf("models.%s: diffuse, normal and specular: a .png of the art folder each", k)
 +			}
++		}
++	}
++	for _, v := range n.QuietMoves {
++		if !newShaperEffect.MatchString(v) {
++			return fmt.Sprintf("quietMoves: %q is no animation's name", v)
 +		}
 +	}
 +	if len(n.Body) > 4 || len(n.Body) > 0 && !n.White {
@@ -599,6 +606,72 @@ index 0000000..b97ba28
 +		if !found {
 +			t.Fatal("no model")
 +		}
++	}
++}
+diff --git a/server/internal/setup/modc/newquiet_test.go b/server/internal/setup/modc/newquiet_test.go
+new file mode 100644
+index 0000000..dc3ae8c
+--- /dev/null
++++ b/server/internal/setup/modc/newquiet_test.go
+@@ -0,0 +1,60 @@
++package modc
++
++import (
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/bmdl"
++	"dawngate/server/internal/setup/skins"
++)
++
++// TestBerylQuiet: her Q is the shipped one without what it sets off, in a list of her own that names every move.
++func TestBerylQuiet(t *testing.T) {
++	copy, mod := os.Getenv("BERYL_COPY"), os.Getenv("BERYL_MOD")
++	if copy == "" || mod == "" {
++		t.Skip("BERYL_COPY or BERYL_MOD not set")
++	}
++	read := func(n string) ([]byte, error) { return os.ReadFile(filepath.Join(copy, "game", "Data", n)) }
++	ad, err := read("AssetData.snap")
++	if err != nil {
++		t.Fatal(err)
++	}
++	list := NewShapersIn(filepath.Dir(filepath.Dir(mod)))
++	if len(list) != 1 {
++		t.Fatal(len(list), "shapers")
++	}
++	out, err := skins.BuildNewShapers(ad, []content.NewShaper{list[0]}, read)
++	if err != nil {
++		t.Fatal(err)
++	}
++	quiet, moves, record := false, 0, false
++	for _, f := range out.Files {
++		switch {
++		case strings.HasSuffix(f.Name, "beryl/animations/sculptor_q_attack.banim"):
++			tr, err := bmdl.Parse(f.Data)
++			if err != nil {
++				t.Fatal(err)
++			}
++			a := tr.Root.F["anims"].([]*bmdl.Node)[0]
++			ev, _ := a.F["events"].([]*bmdl.Node)
++			quiet = len(ev) == 0 && a.F["name"] == "sculptor_q_attack" && bmdl.U32(a.F["channel_count"]) == 106
++			t.Log("q", len(f.Data), "bytes, events", len(ev))
++		case strings.HasSuffix(f.Name, "BGAnimStates_beryl.animstate"):
++			moves = strings.Count(string(f.Data), "anim -path")
++			if strings.Count(string(f.Data), "/beryl/animations/") != 1 {
++				t.Fatal("not one own move")
++			}
++			t.Log(f.Name, moves, "moves;", strings.SplitN(string(f.Data), "\n", 3)[0])
++		case strings.Contains(f.Name, "PC_beryl.CharacterAnimation"):
++			record = true
++		case strings.Contains(f.Name, "pillar") && strings.HasSuffix(strings.ToLower(f.Name), ".dds"):
++			t.Log(f.Name)
++		}
++	}
++	if !quiet || moves < 30 || !record {
++		t.Fatal(quiet, moves, record)
 +	}
 +}
 diff --git a/server/internal/setup/modc/newshaper.go b/server/internal/setup/modc/newshaper.go
@@ -2626,6 +2699,103 @@ index 0000000..20d154a
 +	}
 +	return put(name+".Noun", nt, noun, like, "creature")
 +}
+diff --git a/server/internal/setup/skins/newquiet.go b/server/internal/setup/skins/newquiet.go
+new file mode 100644
+index 0000000..a1bc3a3
+--- /dev/null
++++ b/server/internal/setup/skins/newquiet.go
+@@ -0,0 +1,91 @@
++package skins
++
++// A new shaper's quiet moves (content.NewShaper.QuietMoves; Beryl-Dev, not in OpenDawngate): its own copies of the base
++// shaper's animations without what they set off themselves (Renzo's Q holds a mace that way). It gets its own list of
++// animations for that, as the shipped skins with moves of their own do; every other move stays the shipped file.
++
++import (
++	"fmt"
++	"regexp"
++	"strings"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/assetdata"
++	"dawngate/server/internal/setup/bmdl"
++	"dawngate/server/internal/setup/botprofiles"
++	"dawngate/server/internal/setup/snap"
++)
++
++// quietBanim is the animation without its events.
++func quietBanim(raw []byte) ([]byte, error) {
++	t, err := bmdl.Parse(raw)
++	if err != nil {
++		return nil, err
++	}
++	anims, _ := t.Root.F["anims"].([]*bmdl.Node)
++	if len(anims) != 1 {
++		return nil, fmt.Errorf("%d animations, not 1", len(anims))
++	}
++	if ev, _ := anims[0].F["events"].([]*bmdl.Node); len(ev) == 0 {
++		return nil, fmt.Errorf("it sets nothing off")
++	}
++	anims[0].F["events"], anims[0].F["event_count"] = []*bmdl.Node(nil), uint32(0)
++	return bmdl.Write(t)
++}
++
++func (g *game) quietMoves(n content.NewShaper, hero string, archive func(string) ([]byte, error), src *botprofiles.CatalogSource,
++	put func(string, *assetdata.Type, *assetdata.Object, []byte, ...string) error, nouns ...*assetdata.Object) error {
++	if len(n.QuietMoves) == 0 {
++		return nil
++	}
++	v, _ := nouns[0].Get("characterAnimationData")
++	from, _ := v.(string)
++	at, ca, like, err := g.parse("CharacterAnimation", from)
++	if err != nil {
++		return err
++	}
++	dv, _ := ca.Get("animResourceDirectory")
++	gv, _ := ca.Get("animStateGroup")
++	dir, _ := dv.(string)
++	group, _ := gv.(string)
++	raw, err := archive(strings.TrimPrefix(hero, "Heroes/") + ".snap")
++	if err != nil {
++		return err
++	}
++	ha, err := openHero(raw)
++	if err != nil {
++		return err
++	}
++	b, err := ha.read(dir + group + ".animstate")
++	if err != nil {
++		return err
++	}
++	to, own, list := hero+"/"+n.Key+"/animations/", "BGAnimStates_"+n.Key, string(b)
++	head := regexp.MustCompile(`(?im)^(\s*animStateGroup\s+)` + regexp.QuoteMeta(group) + `\b`)
++	if len(head.FindAllString(list, -1)) != 1 {
++		return fmt.Errorf("%s: no one group %s", from, group)
++	}
++	list = head.ReplaceAllString(list, "${1}"+own)
++	for _, m := range n.QuietMoves {
++		old := dir + m + ".banim"
++		if strings.Count(strings.ToLower(list), strings.ToLower(`"`+old+`"`)) != 1 {
++			return fmt.Errorf("%s: %s isn't played by one move of %s", m, old, group)
++		}
++		if raw, err = ha.read(old); err != nil {
++			return err
++		}
++		if b, err = quietBanim(raw); err != nil {
++			return fmt.Errorf("%s: %w", m, err)
++		}
++		i := strings.Index(strings.ToLower(list), strings.ToLower(`"`+old+`"`))
++		list = list[:i] + `"` + to + m + `.banim"` + list[i+len(old)+2:]
++		src.Files = append(src.Files, snap.File{Name: to + m + ".banim", Data: b})
++	}
++	src.Files = append(src.Files, snap.File{Name: to + own + ".animstate", Data: []byte(list)})
++	ca.Set("animResourceDirectory", to)
++	ca.Set("animStateGroup", own)
++	for _, o := range nouns {
++		o.Set("characterAnimationData", n.Class()+".CharacterAnimation")
++	}
++	return put(n.Class()+".CharacterAnimation", at, ca, like)
++}
 diff --git a/server/internal/setup/skins/newring_test.go b/server/internal/setup/skins/newring_test.go
 new file mode 100644
 index 0000000..52e79c8
@@ -2741,10 +2911,10 @@ index 0000000..52e79c8
 +}
 diff --git a/server/internal/setup/skins/newshaper.go b/server/internal/setup/skins/newshaper.go
 new file mode 100644
-index 0000000..bb624d0
+index 0000000..11a7078
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper.go
-@@ -0,0 +1,464 @@
+@@ -0,0 +1,469 @@
 +package skins
 +
 +// The new shapers (content.NewShaper, a mod's newShaper block; Beryl-Dev, not in OpenDawngate): new records beside
@@ -2904,6 +3074,15 @@ index 0000000..bb624d0
 +		}
 +	}
 +
++	// the parent is needed here already: both name the moves
++	pt, parent, parentLike, err := g.parse("Noun", oldClass+".Noun")
++	if err != nil {
++		return err
++	}
++	if err := g.quietMoves(n, hero, archive, src, put, noun, parent); err != nil {
++		return fmt.Errorf("quietMoves: %w", err)
++	}
++
 +	// the body
 +	set(noun, "playerClassData", class+".PlayerClass", "classAttributeData", class+".ClassAttributes",
 +		"collectionItem", n.Key+".CollectionItem", "parentNoun", class+".Noun")
@@ -2911,10 +3090,6 @@ index 0000000..bb624d0
 +		return err
 +	}
 +	// the parent
-+	pt, parent, parentLike, err := g.parse("Noun", oldClass+".Noun")
-+	if err != nil {
-+		return err
-+	}
 +	set(parent, "playerClassData", class+".PlayerClass", "classAttributeData", class+".ClassAttributes",
 +		"skin", []any{n.Noun()})
 +	if n.White {

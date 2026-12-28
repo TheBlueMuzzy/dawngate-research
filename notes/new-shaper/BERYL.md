@@ -572,3 +572,4 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
   3. Fainter: rune rings, flames, small blue ring, glow on the crystal (art/effects.js and the ring/glow lines of mod.json). NOT the cracks, dust, stones.
   4. Her own aura: the pillars' flames, very faint, following her.
   5. Shake about 3x stronger (art/anims.js). 6. E: E.minionTimes, my pick 2.
+- All six BUILT 2026-12-28, needs Restart Beryl (do NOT run live.js into a match started before it: the new pillar models are not in there). Not yet run in the match engine (his game was open): run hosttest warn, explode, stun, own, w. New values: flames 30% of before, rings about 30%, small ring 25, glow 35%, hers 14% (art/effects.js); shake x3; E.minionTimes 2. Pictures: C:/Games/Beryl-Dev/art/pillar-colours.png.

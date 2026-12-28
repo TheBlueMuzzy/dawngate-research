@@ -6,9 +6,11 @@ local P = modifier_Beryl_Q_Pillar
 P.deactivationType = nDeactivationType.OnAgentDestroyed
 P.wall = nUtil.GetAsset( "Ability_SnowQueen_Forcefield.Noun" )
 P.wallOwnRadius = 3.8      -- Sakari's wall at size 1
-P.crystal = nUtil.GetAsset( "beryl_pillar.Noun" )  -- our own model (mod.json, models)
-P.shake = nUtil.SPID( "beryl_pillar_shake" )    -- its own animations (art/anims.js); standing still is its idle
-P.launch = nUtil.SPID( "beryl_pillar_launch" )
+-- our own model, one per aura in its colour (mod.json, models), and its own animations (art/anims.js); standing still is its idle
+P.crystals = {}
+for _, aura in ipairs( { "speed", "heal", "attack" } ) do
+  P.crystals[ aura ] = { noun = nUtil.GetAsset( "beryl_pillar_" .. aura .. ".Noun" ), shake = nUtil.SPID( "beryl_pillar_" .. aura .. "_shake" ), launch = nUtil.SPID( "beryl_pillar_" .. aura .. "_launch" ) }
+end
 P.crystalOwnRadius = 2.37  -- so that its boosters reach the wall's edge
 P.aimMod = nUtil.SPID( "modifier_Beryl_Q_Aim" )
 P.landEffect = nUtil.GetAsset( "SnowQueen_passive_crystal_respawn_effect.ServerEventDef" )
@@ -31,7 +33,7 @@ end
 -- what a standing pillar shows, by its aura: our own ring and the flames around it (mod.json, art/effects.js), a small blue ring for the blast and,
 -- if Q.glow, the healing glow on the crystal. ring = it stays as it is to the end; the glow shrinks.
 -- every = seconds between replays (they are short); under = seconds the last one stays below the new one
-P.glows = { speed = "beryl_glow_speed", heal = "heal_sustained_status_effect", attack = "beryl_glow_attack" }
+P.glows = { speed = "beryl_glow_speed", heal = "beryl_glow_heal", attack = "beryl_glow_attack" }
 P.Looks = function( aura, circle, blast )
   local looks = {
     { ring = true, effect = own( "beryl_rune_" .. aura .. "_" .. circle .. "m" ), every = 99, under = 0.5 },
@@ -88,7 +90,7 @@ local function fall( p )
   p.spot = { caster = p.myObjectID, pos = to }
   beryl_spots[ #beryl_spots + 1 ] = p.spot  -- keeps the next one away
   p.warning = ground( sized( "beryl_warning", p.air ~= nil and ability_Beryl_R_Slam.blast or q.blastRadius ), p )  -- the ring of Desecrator's E
-  p.fallingID = nObjectManager.CreateObject( m.crystal, p.myTeam, nVector.create( to.x, to.y, to.z + q.fallHeight ), p.turn,
+  p.fallingID = nObjectManager.CreateObject( p.look.noun, p.myTeam, nVector.create( to.x, to.y, to.z + q.fallHeight ), p.turn,
     q.crystalRadius / m.crystalOwnRadius )
   p.aimKey = p.fallingID
   tellAim( p, "forcefield_add" )
@@ -137,9 +139,12 @@ P[ nAbilityFns.Tick ] = function( p )
   local q, m = ability_Beryl_Q_Pillar, modifier_Beryl_Q_Pillar
   local face = math.rad( q.face )  -- always the same side to the camera: the gear, the tube and the fork, and the jets fit the boosters
   p.turn = nMathUtil.GetQuaternionFromFacingAndPosition( nVector.create( -math.sin( face ), math.cos( face ), 0 ), nGameObject.GetPosition( p.myObjectID ) )
+  p.stance = p.stance or 1
+  local aura = ability_Beryl_W_Aura.order[ p.stance ]
+  p.look = m.crystals[ aura ]
   fall( p )
   p.wallID = nObjectManager.CreateObject( m.wall, p.myTeam, p.pillarPosition, p.turn, q.wallRadius / m.wallOwnRadius )
-  p.crystalID = nObjectManager.CreateObject( m.crystal, p.myTeam, p.pillarPosition, p.turn, q.crystalRadius / m.crystalOwnRadius )
+  p.crystalID = nObjectManager.CreateObject( p.look.noun, p.myTeam, p.pillarPosition, p.turn, q.crystalRadius / m.crystalOwnRadius )
   nEffect.CreateEffect( false, m.landEffect, kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   if p.air == nil then nEffect.CreateEffect( false, own( q.landSound == 4 and "sculptor_basic_impact_effect" or "beryl_thud_" .. q.landSound ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 ) end
   nEffect.CreateEffect( false, percent( "beryl_slam", p.air ~= nil and ability_Beryl_R_Slam.slamSize or q.slamSize ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
@@ -152,8 +157,6 @@ P[ nAbilityFns.Tick ] = function( p )
   p.jets = ground( own( "beryl_jets" ), p )
   nEffect.CreateEffect( false, own( "beryl_landing" ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   local circle, stronger, blast = m.Circle( p.myObjectID )
-  p.stance = p.stance or 1
-  local aura = ability_Beryl_W_Aura.order[ p.stance ]
   if p.key == nil then  -- a number of its own; her R hands the old one on, so a moved pillar counts once for the passive
     beryl_keys = ( beryl_keys or 0 ) + 1
     p.key = beryl_keys
@@ -184,7 +187,7 @@ P[ nAbilityFns.Tick ] = function( p )
       -- about to go: it gears up to take off, the flame shrinks away. The rings stay
       if not p.gearing then
         p.gearing = true
-        nGameObject.SetAnimationState( p.crystalID, m.shake )
+        nGameObject.SetAnimationState( p.crystalID, p.look.shake )
         wipe( p.jets )
         p.jets = ground( own( "beryl_jets_hot" ), p )
       end
@@ -216,7 +219,7 @@ P[ nAbilityFns.Tick ] = function( p )
   -- time ran out, over the limit or called by her R: it flies away. Only E blows it up where it stands
   if not p.entry.blown then
     p.leaving, p.crystalID = p.crystalID, nil
-    nGameObject.SetAnimationState( p.leaving, m.launch )
+    nGameObject.SetAnimationState( p.leaving, p.look.launch )
     nEffect.CreateEffect( false, own( "beryl_liftoff" ), kObjIDNone, p.pillarPosition, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   end
   modifier_Beryl_Q_Pillar.Clear( p )

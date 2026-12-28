@@ -10,14 +10,15 @@ const made = {}, form = 'desecrator_default_ult_zombie_AOE_effect' // any shippe
 const edge = 2 / 0.92 // the ring's picture is this many times its radius wide
 for (const [name, c] of Object.entries(auras)) {
   for (let m = 5; m <= 14; m++) made['beryl_rune_' + name + '_' + m + 'm'] = { from: form, layers: [
-    { picture: 'ring_edge', ground: true, life: [6, 6], size: [m * edge], turn: [0, 1], alpha: [0.95, 0.75, 0.95], color: [c.line] },
-    { picture: 'ring_runes', ground: true, life: [48, 48], size: [m * edge], turn: [0, -1], alpha: [0.8], color: [c.line] },
+    { picture: 'ring_edge', ground: true, life: [6, 6], size: [m * edge], turn: [0, 1], alpha: [0.32, 0.24, 0.32], color: [c.line] },
+    { picture: 'ring_runes', ground: true, life: [48, 48], size: [m * edge], turn: [0, -1], alpha: [0.22], color: [c.line] },
   ] }
-  made['beryl_flames_' + name] = { from: form, layers: [ // for a ring of 10 m; the script scales it
-    { picture: 'flame', light: true, tiles: [4, 4], fps: 16, anyFrame: true, life: [0.9, 1.6], rate: [44], ring: 10, ringWidth: 0.02, at: [0, 0, 1.6],
-      size: [1.8, 3.2, 2.9], sizeVary: 0.4, aspect: [1.2], alpha: [0, 0.7, 0.5, 0], alphaVary: 0.3, color: c.flame, speed: [0.1, 0.6] },
-    { picture: 'spark', light: true, life: [1.2, 2.4], rate: [9], ring: 9.6, ringWidth: 0.12, at: [0, 0, 0.3],
-      size: [0.1, 0.34, 0.2, 0], sizeVary: 0.5, alpha: [0, 1, 0.8, 0], color: [c.line], speed: [0.8, 2.2], dirMin: [-0.3, -0.3, 1], dirMax: [0.3, 0.3, 1] },
+  // [M] 2026-12-28: "much more faint", and hers "very faint". strong = how much of the first, bright look
+  for (const [kind, strong, few] of [['flames', 0.3, 1], ['own', 0.14, 0.7]]) made['beryl_' + kind + '_' + name] = { from: form, layers: [ // for a ring of 10 m; the script scales it
+    { picture: 'flame', light: true, tiles: [4, 4], fps: 16, anyFrame: true, life: [0.9, 1.6], rate: [Math.round(44 * few)], ring: 10, ringWidth: 0.02, at: [0, 0, 1.6],
+      size: [1.8, 3.2, 2.9], sizeVary: 0.4, aspect: [1.2], alpha: [0, 0.7 * strong, 0.5 * strong, 0].map(v => +v.toFixed(3)), alphaVary: 0.3, color: c.flame, speed: [0.1, 0.6] },
+    { picture: 'spark', light: true, life: [1.2, 2.4], rate: [Math.round(9 * few)], ring: 9.6, ringWidth: 0.12, at: [0, 0, 0.3],
+      size: [0.1, 0.34, 0.2, 0], sizeVary: 0.5, alpha: [0, strong, 0.8 * strong, 0].map(v => +v.toFixed(3)), color: [c.line], speed: [0.8, 2.2], dirMin: [-0.3, -0.3, 1], dirMax: [0.3, 0.3, 1] },
   ] }
 }
 made.beryl_cracks = { from: form, layers: [
@@ -60,7 +61,7 @@ made.beryl_landing = { from: form, layers: [
 ] }
 module.exports = made
 if (require.main === module) {
-  const own = /^beryl_(rune|flames)_|^beryl_(cracks|jets|jets_hot|liftoff|landing)$/
+  const own = /^beryl_(rune|flames|own)_|^beryl_(cracks|jets|jets_hot|liftoff|landing)$/
   let s = fs.readFileSync(file, 'utf8').split(String.fromCharCode(10)).filter(l => !own.test((l.match(/^ {6}"(\w+)"/) || [])[1] || ''))
   const at = s.findIndex(l => /^ {4}"effects": \{/.test(l))
   s.splice(at + 1, 0, ...Object.entries(made).map(([k, v]) => '      ' + JSON.stringify(k) + ': ' + JSON.stringify(v) + ','))

@@ -124,8 +124,12 @@ local function ownAura( p, t )
   local look = aura and "beryl_ring_" .. aura .. "_" .. w.ownRadius .. "m_" .. q.ringStrength or nil
   local function wipe( e ) if e ~= nil then nEffect.DestroyEffect( me, false, e ) end end
   if look ~= r.look then
-    wipe( r.now ) wipe( r.old )
-    r.look, r.now, r.old, r.next = look, nil, nil, t
+    wipe( r.now ) wipe( r.old ) wipe( r.flames )
+    r.look, r.now, r.old, r.flames, r.next = look, nil, nil, nil, t
+    if look ~= nil then  -- the pillars' flames, very faint (mod.json effects, art/effects.js: drawn for 10 m)
+      r.flames = nEffect.CreateEffect( true, nUtil.GetAsset( "beryl_own_" .. aura .. ".ServerEventDef" ), me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+      if r.flames ~= nil then nGameObject.SetScale( r.flames, w.ownRadius / 10 ) end
+    end
   end
   if r.old ~= nil and t >= r.drop then wipe( r.old ) r.old = nil end
   if look ~= nil and t >= r.next then

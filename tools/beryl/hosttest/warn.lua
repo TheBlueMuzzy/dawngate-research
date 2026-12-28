@@ -28,10 +28,10 @@ local function fx() local l={} for _,n in pairs(T.fx) do l[#l+1]=n end table.sor
 -- the last seconds: rank 5 pillar set to 6 s: the rings stay to the end, it shakes from 3 s on, flies off, and is taken away
 S[1]=function() ability_Beryl_Q_Pillar.lifespan={1,1,1,1,6} T.look={} T.w={} T.t1=nil
   local c,d=nEffect.CreateEffect,nEffect.DestroyEffect
-  nEffect.CreateEffect=function(stays,a,...) local e=c(stays,a,...) if stays and e then T.look[tostring(e)]=a==nUtil.GetAsset('beryl_ring_speed_9m_100.ServerEventDef') and 'his own' or a==nUtil.GetAsset('beryl_ring_speed_7m_75.ServerEventDef') and 'small' or a==nUtil.GetAsset('beryl_rune_speed_10m.ServerEventDef') and 'ring' or a==nUtil.GetAsset('beryl_glow_speed.ServerEventDef') and 'glow' or 'other' end return e end
+  nEffect.CreateEffect=function(stays,a,...) local e=c(stays,a,...) if stays and e then T.look[tostring(e)]=a==nUtil.GetAsset('beryl_ring_speed_9m_100.ServerEventDef') and 'his own' or a==nUtil.GetAsset('beryl_ring_speed_7m_25.ServerEventDef') and 'small' or a==nUtil.GetAsset('beryl_rune_speed_10m.ServerEventDef') and 'ring' or a==nUtil.GetAsset('beryl_glow_speed.ServerEventDef') and 'glow' or 'other' end return e end
   nEffect.DestroyEffect=function(o,x,e) T.look[tostring(e)]=nil return d(o,x,e) end
   local sa=nGameObject.SetAnimationState T.an={}
-  nGameObject.SetAnimationState=function(o,s,...) local w=s==nUtil.SPID('beryl_pillar_shake') and 'shake' or s==nUtil.SPID('beryl_pillar_launch') and 'launch' if w then T.an[#T.an+1]=string.format('%s at %.1f',w,nGameSimulator.GetGameTime()-(T.t1 or 0)) T.rock=o end return sa(o,s,...) end
+  nGameObject.SetAnimationState=function(o,s,...) local w=s==nUtil.SPID('beryl_pillar_speed_shake') and 'shake' or s==nUtil.SPID('beryl_pillar_speed_launch') and 'launch' if w then T.an[#T.an+1]=string.format('%s at %.1f',w,nGameSimulator.GetGameTime()-(T.t1 or 0)) T.rock=o end return sa(o,s,...) end
   put(T.m,at(-9,-9)) put(T.e,at(0,18)) cast(at(0,0)) return .3 end
 S[2]=function() if #beryl_pillars==0 and not T.t1 then return end T.t1=T.t1 or now
   local r,g,b=0,0,0 for _,k in pairs(T.look) do if k=='small' then b=b+1 elseif k=='ring' then r=r+1 elseif k=='glow' then g=g+1 end end
