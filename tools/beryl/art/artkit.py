@@ -146,7 +146,7 @@ def cells(p, scale, seed=0):
 def raster(m, size):
     # per texel: place, normal, distance to a sharp edge, material, the face's seed
     P = np.zeros((size, size, 3)); N = np.zeros((size, size, 3)); E = np.full((size, size), 9.0); M = np.full((size, size), -1); S = np.zeros((size, size), int)
-    C = np.zeros((size, size, 2)); mats = sorted({f['mat'] for f in m.faces}); D = np.full((size, size), 9.0)
+    C = np.zeros((size, size, 2)); mats = sorted({f['mat'] for f in m.faces}); D = np.full((size, size), 9.0); X_ = np.zeros((size, size, 3))
     for f in m.faces:
         if f.get('copy'): continue
         q = f['px']; k = len(q); lo = np.maximum(np.floor(q.min(0)).astype(int) - 2, 0); hi = np.minimum(np.ceil(q.max(0)).astype(int) + 3, size)
@@ -162,9 +162,11 @@ def raster(m, size):
         # place: a flat map from texture to 3-D (least squares), normals blended the same way
         A = np.c_[q, np.ones(k)]; G = np.concatenate([g, np.ones(X.shape + (1,))], -1)
         P[s][w] = (G @ np.linalg.lstsq(A, f['p'], rcond=None)[0])[w]; N[s][w] = unit(G @ np.linalg.lstsq(A, f['n'], rcond=None)[0])[w]
+        if f.get('src') is not None: X_[s][w] = (G @ np.linalg.lstsq(A, f['src'], rcond=None)[0])[w]  # a place on a picture, and how strongly it shows
+        else: X_[s][w] = 0
         E[s] = np.where(w, e, E[s]); M[s] = np.where(w, mats.index(f['mat']), M[s]); S[s] = np.where(w, f['seed'], S[s]); D[s] = np.where(w, out, D[s])
         C[s][w] = (g[w] - q.min(0)) / np.maximum(q.max(0) - q.min(0), 1)
-    return dict(P=P, N=N, E=E, M=M, S=S, C=C, mats=mats, on=M >= 0, size=size)
+    return dict(P=P, N=N, E=E, M=M, S=S, C=C, X=X_, mats=mats, on=M >= 0, size=size)
 
 def shade(m, r, step=5, rays=48, far=3.0, ground=None, seed=1):
     # how open each place is to the sky, from rays against the mesh, at every step-th texel, then spread out

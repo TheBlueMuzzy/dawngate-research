@@ -1,0 +1,354 @@
+# Beryl herself, on Renzo's bones: mayapy body.py <work folder> <concept picture> [draft]
+# Her skin is Renzo's own body reshaped, her head is Raina's; hair, clothes and gear are made here. A corner's 'src' is a place
+# on the concept picture, so every part is painted from the same part of the picture; the rest is painted by brushes.
+import sys, os, time, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paint import *
+from PySide6.QtGui import QImage
+work, concept = sys.argv[1:3]; SIZE = 512 if 'draft' in sys.argv else 1024; t0 = time.time(); g_ = np.random.default_rng(4)
+def picture(path):
+    q = QImage(path).convertToFormat(QImage.Format_RGB888); a = np.frombuffer(q.constBits(), np.uint8).reshape(q.height(), q.bytesPerLine())[:, :q.width() * 3]; return a.reshape(q.height(), q.width(), 3) / 255.0
+def look_up(img, x, y):
+    h, w = img.shape[:2]; x = np.clip(x - .5, 0, w - 1.001); y = np.clip(y - .5, 0, h - 1.001); i, j = x.astype(int), y.astype(int); a, b = (x - i)[:, None], (y - j)[:, None]
+    return (img[j, i] * (1 - a) + img[j, i + 1] * a) * (1 - b) + (img[j + 1, i] * (1 - a) + img[j + 1, i + 1] * a) * b
+CON, REN, RAI = picture(concept), picture(work + '/src/sculptor_rgb.png'), picture(work + '/src/guardian_rgb.png')
+load = lambda f: {k: (v if k == 'bones' else np.array(v)) for k, v in json.load(open(work + '/src/' + f + '.json')).items()}
+R, G = load('sculptor'), load('guardian'); BI = {b: i for i, b in enumerate(R['bones'])}; NB = len(R['bones'])
+full = np.zeros((len(R['P']), NB)); np.add.at(full, (np.arange(len(full))[:, None], R['J'].astype(int)), R['W'])  # every corner's hold on every bone
+ip = lambda x, xs, ys: np.interp(x, xs, ys)
+# ---- where things follow the bones ----
+def near(ids):
+    ids = np.unique(ids); P, W = R['P'][ids], full[ids]
+    def f(q):
+        d = np.linalg.norm(P - q, axis=1); k = np.argsort(d)[:6]; w = 1 / (d[k] + .02) ** 2; return (W[k] * w[:, None]).sum(0) / w.sum()
+    return f
+def only(**k): v = np.zeros(NB); [v.__setitem__(BI[b], w) for b, w in k.items()]; return lambda q: v
+headb = [i for b, i in BI.items() if b.startswith(('head', 'jaw', 'eye', 'lid', 'earring'))]; armb = [i for b, i in BI.items() if b.startswith(('arm_2', 'arm_3', 'finger'))]
+t_ = R['T'][R['G'] == 0]; hw, aw = full[:, headb].sum(1), full[:, armb].sum(1); trunk = near(t_[(hw[t_].max(1) < .5) & (aw[t_].max(1) < .3)]); robe = near(R['T'][R['G'] == 1]); feet = near(R['T'][(R['G'] == 4) | (R['G'] == 5)])
+HEAD = only(head_2_C_1=1); HIPS = only(spine_1_C_1=1)
+def leg(q):
+    s = 'R' if q[0] > 0 else 'L'; v = np.zeros(NB); z = q[2]
+    if z < 1.3: return feet(q)
+    a = ss(4.15, 3.5, z) if False else float(np.clip((4.15 - z) / .65, 0, 1)); k = float(np.clip((2.68 - z) / .45, 0, 1)); v[BI['spine_1_C_1']] = 1 - a; v[BI['leg_1_%s_1' % s]] = a * (1 - k); v[BI['leg_2_%s_1' % s]] = a * k
+    if z < 1.7: t = (1.7 - z) / .4; v = v * (1 - t) + feet(q) * t
+    return v
+# ---- shapes ----
+m = Mesh()
+def put(o, rig, R_=np.eye(3), t=(0, 0, 0), share=None, rigid=None):
+    a = len(m.faces); m.add(o, R_, t, share)
+    for f in m.faces[a:]: f['w'] = [rig(rigid)] * len(f['p']) if rigid is not None else [rig(p) for p in f['p']]
+def grid(P, mat, src=None, closed=False, out=None, shade_seed=0, uvs=1.0):
+    # a sheet of points (rows, columns), smooth; out: a place inside, so that the outside is known
+    P = np.asarray(P, float); r, k = P.shape[:2]; o = Mesh(); ch = o.chart(); Q = np.concatenate([P, P[:, :1]], 1) if closed else P; kk = Q.shape[1]
+    if closed: W_ = np.concatenate([P[:, -1:], P, P[:, :1]], 1); du = ((W_[:, 2:] - W_[:, :-2]) / 2); du = np.concatenate([du, du[:, :1]], 1)
+    else: du = np.gradient(Q, axis=1)
+    N = np.cross(du, np.gradient(Q, axis=0)); N = unit(N); c0 = Q.mean((0, 1)) if out is None else np.asarray(out, float)
+    flip = np.sum(N * (Q - c0)) < 0; N = -N if flip else N
+    ul = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=1), axis=2).max(0))]; vl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=2).mean(1))]
+    if src is not None:
+        src = np.asarray(src, float); src = src if src.shape[-1] == 3 else np.concatenate([src, np.ones(src.shape[:-1] + (1,))], -1)
+        if closed: src = np.concatenate([src, src[:, :1]], 1)
+    for i in range(r - 1):
+        for j in range(kk - 1):
+            q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]; hard = [i == 0, not closed and j == kk - 2, i == r - 2, not closed and j == 0]
+            for t in ((0, 1, 2), (0, 2, 3)):
+                p = [Q[q[x]] for x in t]
+                if np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0])) < 1e-7: continue
+                h = [hard[0], hard[1], False] if t[1] == 1 else [False, hard[2], hard[3]]; n = [N[q[x]] for x in t]; u = [[ul[q[x][1]] * uvs, vl[q[x][0]] * uvs] for x in t]; s_ = None if src is None else np.array([src[q[x]] for x in t])
+                if flip: p, n, u = p[::-1], n[::-1], u[::-1]; h = [h[1], h[0], h[2]]; s_ = None if s_ is None else s_[::-1]
+                o.face(p, mat, n, u, h, ch, seed=shade_seed); o.faces[-1]['src'] = s_
+    return o
+def mirror(o):
+    k = Mesh(); k.charts = o.charts
+    for f in o.faces: k.faces.append(dict(f, p=(f['p'] * [-1, 1, 1])[::-1], n=(f['n'] * [-1, 1, 1])[::-1], uv=f['uv'][::-1], hard=(lambda v: v[1:] + v[:1])(list(f['hard'])[::-1]), src=None if f.get('src') is None else f['src'][::-1]))
+    return k
+def both(o, rig, rigid=None): sh = {}; put(o, rig, share=sh, rigid=rigid); put(mirror(o), rig, share=sh, rigid=None if rigid is None else np.asarray(rigid) * [-1, 1, 1])
+def back(o):  # the same sheet seen from behind
+    k = Mesh(); k.charts = o.charts
+    for f in o.faces: k.faces.append(dict(f, p=f['p'][::-1], n=-f['n'][::-1], uv=f['uv'][::-1], hard=(lambda v: v[1:] + v[:1])(list(f['hard'])[::-1]), src=None if f.get('src') is None else f['src'][::-1]))
+    return k
+def soup(D, use):  # triangles of a shipped body: places, normals, picture places, holds
+    T = D['T'][use]; return [dict(p=D['P'][t].copy(), n=D['N'][t].copy(), uv=D['UV'][t] * 1024, w=None if D is not R else full[t]) for t in T]
+def cut(tr, f):  # keep where f(place) > 0, cutting triangles along the line
+    out = []
+    for t in tr:
+        s = [f(p) for p in t['p']]
+        if min(s) >= 0: out.append(t); continue
+        if max(s) <= 0: continue
+        poly = []
+        for i in range(3):
+            j = (i + 1) % 3
+            if s[i] >= 0: poly.append({k: t[k][i] for k in t if t[k] is not None})
+            if (s[i] >= 0) != (s[j] >= 0): a = s[i] / (s[i] - s[j]); poly.append({k: t[k][i] * (1 - a) + t[k][j] * a for k in t if t[k] is not None})
+        for i in range(1, len(poly) - 1): out.append({k: np.array([poly[0][k], poly[i][k], poly[i + 1][k]]) for k in poly[0]} | ({'w': None} if t['w'] is None else {}))
+    return [t for t in out if np.linalg.norm(np.cross(t['p'][1] - t['p'][0], t['p'][2] - t['p'][0])) > 1e-6]
+def lay(tr, mat, uv, chart, src=None, rig=None):
+    for t in tr:
+        m.face(t['p'], mat, [unit(n) for n in t['n']], np.array([uv(t, i) for i in range(3)]), [False] * 3, chart, seed=0); f = m.faces[-1]
+        f['src'] = None if src is None else np.array([src(t, i) for i in range(3)], float); f['w'] = [rig(p) for p in t['p']] if rig else list(t['w'])
+# ---- her trunk: Renzo's, waist in, bust out, neck slimmer ----
+def shape(p):
+    x, y, z = p; k = ip(z, [4.4, 4.7, 5.1, 5.6, 6.0], [1.10, .97, .95, 1, 1]); x = x * k
+    if y > 0: y += .15 * np.exp(-((abs(x) - .30) / .25) ** 2 - ((z - 5.33) / .27) ** 2) * min(1, y / .3)
+    return np.array([x, y, z])
+raw = soup(R, R['G'] == 0); vh = hw[R['T'][R['G'] == 0]].max(1); raw = [t for t, h in zip(raw, vh) if h < .97 and t['p'][:, 2].min() < 6.45]
+trk = [dict(t, p=np.array([shape(p) if abs(p[0]) < 1.0 else p for p in t['p']])) for t in raw]
+TT = np.array([t['p'] for t in trk]); mid = TT.mean(1); TT = TT[(np.abs(mid[:, 0]) < 1.1)]
+def skin(x, z, side=1):  # the surface of the trunk seen from the front (or the back): its y
+    a, b, c_ = TT[:, 0][:, [0, 2]], TT[:, 1][:, [0, 2]], TT[:, 2][:, [0, 2]]; q = np.array([x, z]); d = (b[:, 0] - a[:, 0]) * (c_[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c_[:, 0] - a[:, 0]); d = np.where(np.abs(d) < 1e-9, 1e-9, d)
+    u = ((q[0] - a[:, 0]) * (c_[:, 1] - a[:, 1]) - (q[1] - a[:, 1]) * (c_[:, 0] - a[:, 0])) / d; v = ((b[:, 0] - a[:, 0]) * (q[1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (q[0] - a[:, 0])) / d; k = (u >= -1e-3) & (v >= -1e-3) & (u + v <= 1.001)
+    if not k.any(): return None
+    y = TT[k, 0, 1] + u[k] * (TT[k, 1, 1] - TT[k, 0, 1]) + v[k] * (TT[k, 2, 1] - TT[k, 0, 1]); return y.max() if side > 0 else y.min()
+opening = lambda z: ip(z, [4.3, 5.36, 5.61, 5.87, 6.1, 6.4], [.32, .32, .35, .41, .46, .40]); neckline = lambda x: ip(abs(x), [0, .07, .35, .6], [5.65, 5.80, 5.92, 6.0])
+py = lambda z: 505 - (z - 4.4) * 135; cx = lambda z: ip(z, [4.4, 5.1, 5.65, 6.0], [480, 482, 468, 466])
+armhole = lambda p: (.84 + .30 * max(p[2] - 5.5, -.15)) - abs(p[0])
+# skin: arms down into the gauntlets, neck and chest above the shirt
+Lel, Lwr = np.array([-1.34, -.24, 5.06]), np.array([-1.94, -.03, 4.26]); ax = unit(Lwr - Lel); fore = lambda p: .42 - (np.array([-abs(p[0]), p[1], p[2]]) - Lel) @ ax
+arms = cut(cut([t for t in trk], lambda p: -armhole(p) + .10), fore); ca = m.chart()
+for sgn in (1, -1):
+    part = [t for t in arms if np.sign(t['p'][:, 0].mean()) == sgn]; a = len(m.faces); lay(part, 'skin', lambda t, i: t['uv'][i] / 190, ca, lambda t, i: [*t['uv'][i], 1])
+    if sgn < 0: [f.__setitem__('copy', True) for f in m.faces[a:]]
+chest = cut(cut(cut(trk, lambda p: p[2] - neckline(p[0]) + .02), lambda p: .62 - abs(p[0])), lambda p: 6.20 - p[2]); cn = m.chart(); lay(chest, 'skin', lambda t, i: t['uv'][i] / 190, cn, lambda t, i: [465 - abs(t['uv'][i][0] - 465) if t['p'][:, 1].mean() > 0 else t['uv'][i][0], t['uv'][i][1], 1])
+off = lambda tr, d: [dict(t, p=t['p'] + unit(t['n']) * d) for t in tr]
+shirt = cut(cut(cut(off(trk, .015), lambda p: neckline(p[0]) - p[2]), lambda p: opening(p[2]) + .07 - abs(p[0])), lambda p: p[1] - .05)
+lay(shirt, 'shirt', lambda t, i: [-t['p'][i][0], t['p'][i][2]], m.chart(), lambda t, i: (lambda x, z: [cx(z) - x * (150 if x > 0 else 132), py(z), 1])(t['p'][i][0], t['p'][i][2]))
+# the vest: the trunk, a little bigger, open in front
+vest = cut(cut(cut(off([dict(t, p=t['p'] * [1.05, 1, 1]) for t in trk], .075), armhole), lambda p: abs(p[0]) - opening(p[2]) + (9 if p[1] < 0 else 0)), lambda p: np.hypot(p[0], p[1] + .2) - .33 if p[2] > 6.15 else 1)
+fr, bk = [t for t in vest if t['n'].mean(0)[1] > -.05], [t for t in vest if t['n'].mean(0)[1] <= -.05]
+ch = m.chart(); s0 = [t for t in fr if t['p'][:, 0].mean() > 0]; lay(s0, 'coat', lambda t, i: [-t['p'][i][0] + .25 * t['p'][i][1], t['p'][i][2]], ch)
+a = len(m.faces); lay([t for t in fr if t['p'][:, 0].mean() <= 0], 'coat', lambda t, i: [t['p'][i][0] + .25 * t['p'][i][1], t['p'][i][2]], ch); [f.__setitem__('copy', True) for f in m.faces[a:]]
+lay(bk, 'coat', lambda t, i: [t['p'][i][0], t['p'][i][2]], m.chart())
+# torn fleece around the armholes
+E_ = {}
+for t in vest:
+    for i in range(3):
+        a, b = t['p'][i], t['p'][(i + 1) % 3]
+        if abs(armhole(a / 1)) < .012 and abs(armhole(b)) < .012: E_[tuple(np.round(np.r_[a, b], 3))] = (a, b)
+tuft = Mesh(); tc = tuft.chart()
+for a, b in E_.values():
+    n = max(1, int(round(np.linalg.norm(b - a) / .085))); s_ = np.sign(a[0]); hub = np.array([s_ * .8, -.15, 5.8])
+    for k in range(n):
+        for lay_ in (0, 1):
+            p, q = a + (b - a) * (k - .35 + .4 * lay_) / n, a + (b - a) * (k + 1.35 + .4 * lay_) / n; hh = unit((p + q) / 2 - hub); L = g_.uniform(.07, .12) - .02 * lay_; tip = (p + q) / 2 + np.array([s_ * L, 0, g_.uniform(-.04, .02)]) - hh * (.015 + .03 * lay_)
+            base = np.array([-s_ * .09, 0, 0]) + hh * (.03 + .02 * lay_); o_ = [p + base, q + base, tip + (q - p) * .22, tip - (q - p) * .22]; nn = np.cross(o_[1] - o_[0], o_[2] - o_[0]); r_ = g_.integers(0, 4) * .14
+            if nn @ hh < 0: o_ = [o_[1], o_[0], o_[3], o_[2]]
+            tuft.face(o_, 'fleece', [hh] * 4, [[r_, 0], [r_ + .2, 0], [r_ + .15, .2], [r_ + .05, .2]], [False] * 4, tc, seed=1)
+put(tuft, trunk)
+# the collar: fleece, from behind the neck over the shoulders and down the opening. inner, outer edge; places on the picture
+f_ = lambda x, z, d: [x, skin(min(x, .78), z) + d, z]
+col = [([0, -.60, 6.50], [0, -.90, 6.10], (386, 232), (352, 236)), ([.27, -.48, 6.52], [.50, -.82, 6.20], (387, 224), (360, 230)), ([.37, -.18, 6.50], [.76, -.34, 6.42], (388, 212), (366, 218)), ([.37, .06, 6.32], [.84, .02, 6.34], (386, 239), (348, 239)),
+    (f_(.44, 6.05, .10), f_(.86, 6.02, .17), (398, 276), (334, 281)), (f_(.41, 5.87, .10), f_(.88, 5.74, .20), (410, 306), (345, 322)), (f_(.34, 5.61, .10), f_(.68, 5.56, .15), (421, 341), (373, 351)), (f_(.31, 5.36, .10), f_(.46, 5.33, .13), (425, 376), (402, 378)), (f_(.31, 4.95, .09), f_(.36, 4.95, .10), (424, 431), (418, 431))]
+cp, cs = [], []
+for i, o_, si, so in col:
+    i, o_ = np.array(i, float), np.array(o_, float); row, rs = [], []
+    for k in np.linspace(0, 1, 5): up = np.array([0, .45, .6]) if i[2] < 6.3 else np.array([0, 0, 1.0]); row.append(i + (o_ - i) * k + up * .09 * np.sin(np.pi * k) ** .7); rs.append([si[0] + (so[0] - si[0]) * k, si[1] + (so[1] - si[1]) * k])
+    row.append(o_ + unit(np.array([0, -.10, -.03]) if i[2] < 6.3 else np.array([0, 0, -1])) * .10); rs.append(rs[-1]); cp.append(row); cs.append([[*q[:2], float(i[1] > -.1)] for q in rs])
+both(grid(cp, 'fleece', cs, out=[.3, -.6, 5.6]), trunk)
+# ---- the coat's tails, open in front, split behind ----
+rows, srcs = [], []; NC = 11
+for z in (4.62, 4.40, 4.10, 3.70, 3.25, 2.85, 2.30):
+    rx, ry = ip(z, [2.3, 3.2, 4.0, 4.4, 4.62], [1.30, 1.10, .90, .74, .66]), ip(z, [2.3, 3.2, 4.0, 4.4, 4.62], [1.00, .86, .74, .62, .55]); a0 = ip(z, [2.3, 3.2, 4.4, 4.62], [36, 33, 27, 30]); a1 = 180 - ip(z, [2.3, 3.4, 3.6], [9, 2, 0]); row, rs = [], []
+    for j in range(NC):
+        k = j / (NC - 1); a = np.radians(a0 + (a1 - a0) * k); fold = 1 + .035 * np.cos(j * 2.4) * ip(z, [2.3, 4.0], [1, 0]); q = np.array([rx * np.sin(a) * fold, .10 + ry * np.cos(a) * fold, z])
+        if z == 2.30: q[2] += (.13 if j % 2 else -.10) * (1 if j else -.6) + .22 * k
+        row.append(q); v = ip(z, [2.3, 3.0], [1, 0]); u_ = min(k / .42, 1); rs.append([(338 + 19 * (1 - v)) + ((230 + 11 * (1 - v)) - (338 + 19 * (1 - v))) * u_, (722 + (793 - 722) * v) - 33 * v * u_, float(z < 3.1) * (1 - ss(.7, 1.0, np.float64(k / .42)))])
+    rows.append(row); srcs.append(rs)
+tail = grid(rows, 'coat', srcs, out=[0, .1, 3.4]); lin = grid(np.array(rows) * [.975, .975, 1], 'lining', out=[0, .1, 3.4]); both(tail, robe); both(back(lin), robe)
+# ---- trousers: one leg, painted from her left thigh, the back the same turned round ----
+LEG = [(4.05, .40, .10, .44, .52), (3.70, .47, .09, .46, .50), (3.30, .55, .08, .45, .47), (2.95, .62, .07, .43, .45), (2.68, .68, .06, .42, .45), (2.45, .71, .04, .41, .44), (2.22, .74, .00, .43, .44), (2.00, .76, -.06, .38, .40), (1.85, .77, -.08, .34, .36)]
+LS = [((880, 215), (1085, 215)), ((872, 320), (1088, 320)), ((835, 440), (1090, 440)), ((835, 540), (1200, 520)), ((850, 640), (1205, 640)), ((872, 720), (1200, 660)), ((880, 790), (1030, 790)), ((880, 800), (1030, 800)), ((880, 820), (1030, 820))]
+def leg_at(z): return [ip(z, [r[0] for r in LEG[::-1]], [r[k] for r in LEG[::-1]]) for k in (1, 2, 3, 4)]
+rows, srcs = [], []; NL = 14
+for (z, x0, y0, rx, ry), ((lx, ly), (hx, hy)) in zip(LEG, LS):
+    row, rs = [], []
+    for j in range(NL):
+        a = 2 * np.pi * j / NL; w = 1 + (.03 * np.cos(3 * a + z * 5) if z < 3.6 else 0); row.append([x0 + rx * np.sin(a) * w, y0 + ry * np.cos(a) * w, z]); k = abs(((np.degrees(a) + 90) % 360) - 180) / 180; k = .06 + .88 * k; rs.append([180 + (hx + (lx - hx) * k) / 3 if False else 180 + (lx + (hx - lx) * (1 - k)) / 3, 520 + (ly + (hy - ly) * (1 - k)) / 3])
+    rows.append(row); srcs.append(rs)
+both(grid(rows, 'cloth', srcs, closed=True, out=[.62, .05, 3.0]), leg)
+pel = [[[rx * np.sin(a), .12 + ry * np.cos(a), z] for a in np.radians(np.arange(0, 360, 30))] for z, rx, ry in ((4.55, .56, .46), (4.2, .66, .54), (3.9, .72, .56), (3.62, .50, .46), (3.42, .16, .30))]
+put(grid(pel, 'cloth', closed=True, out=[0, .1, 4]), HIPS)
+# ---- boots ----
+SH_ = [(2.02, .76, -.07, .42, .43), (1.62, .80, -.13, .40, .42), (1.22, .85, -.20, .37, .40), (.88, .92, -.26, .34, .37), (.55, .99, -.24, .35, .40), (.38, 1.0, -.22, .35, .42)]
+def boot_at(z): return [ip(z, [r[0] for r in SH_[::-1]], [r[k] for r in SH_[::-1]]) for k in (1, 2, 3, 4)]
+ring = lambda z, d, a: (lambda c_: [c_[0] + (c_[2] + d) * np.sin(np.radians(a)), c_[1] + (c_[3] + d) * np.cos(np.radians(a)), z])(boot_at(z))
+both(grid([[ring(z, 0, a) for a in range(0, 360, 36)] for z, *_ in SH_], 'leather', closed=True, out=[.85, -.2, 1.2]), feet)
+pp = lambda a: abs(((a + 90) % 360) - 180) / 180
+cuff = [[ring(z, d, a) if z < 2.0 else [*(np.array(ring(2.0, d, a))[:2]), z] for a in np.linspace(62, 298, 11)] for z, d in ((2.10, .04), (2.06, .11), (1.86, .13), (1.62, .15))]
+for j in range(11): cuff[3][j][2] += (.07 if j % 2 else -.03)
+cus = [[[180 + (x0 + (x1 - x0) * k) / 3, 740 + (y0 + (y1 - y0) * k) / 3] for k in [abs(1 - 2 * ((j / 10 * 2) % 1)) * .9 + .05 for j in range(11)]] for x0, y0, x1, y1 in ((900, 262, 1030, 292), (895, 275, 1025, 305), (885, 330, 1012, 370), (868, 380, 1000, 435))]
+both(grid(cuff, 'leather', cus, out=[.76, -.07, 1.9]), leg)
+SP = [((238, 306), (468, 366)), ((222, 400), (452, 425)), ((206, 490), (432, 520)), ((203, 575), (404, 610)), ((188, 640), (388, 680)), ((168, 706), (362, 744))]
+rows, srcs = [], []
+for i, z in enumerate((2.06, 1.78, 1.45, 1.12, .84, .60)):
+    row, rs = [], []; wd = (66, 62, 60, 60, 62, 72)[i]
+    for j in range(7):
+        k = j / 6; row.append(ring(z + ((-.05, .07, 0, .05, .0, .06, -.04)[j] if i == 0 else (-.06, .05, -.02, .04, -.02, .05, -.07)[j] if i == 5 else 0), .085 + (.03 if i in (0, 5) else 0), wd - 2 * wd * k)); (l0, l1), (h0, h1) = SP[i]; k = .04 + .92 * k; rs.append([180 + (l0 + (h0 - l0) * k) / 3, 740 + (l1 + (h1 - l1) * k) / 3])
+    e = [ring(z, -.03, wd + 6)], [ring(z, -.03, -wd - 6)]; rows.append(e[0] + row + e[1]); srcs.append([rs[0]] + rs + [rs[-1]])
+both(grid(rows, 'bark', srcs, out=[.85, -.3, 1.3]), leg)
+FT = [(-.70, .99, .05, .16), (-.66, .99, .20, .36), (-.52, .99, .30, .50), (-.25, 1.02, .35, .62), (.08, 1.06, .36, .60), (.32, 1.10, .37, .50), (.52, 1.14, .40, .45), (.74, 1.17, .38, .39), (.90, 1.19, .29, .28), (.97, 1.20, .16, .16)]
+def arc(y, x0, hw_, h, n=9, up=.10): return [[x0 + hw_ * np.sign(np.cos(a)) * abs(np.cos(a)) ** .75, y, up + (h - up) * np.sin(a) ** .85] for a in np.linspace(0, np.pi, n)]
+both(grid([arc(*r) for r in FT[:7]], 'leather', out=[1.06, .1, .1]), feet)
+cap = [arc(y, x0, w + .025, h + .025) for y, x0, w, h in FT[6:] + [(1.0, 1.2, .03, .12)]]; both(grid(cap, 'gold', [[[253 - (q[0] - 1.16) * 100, ip(y, [.5, .97], [1020, 1058]) + (1 - np.sin(np.pi * j / 8)) * 14] for j, q in enumerate(r)] for r, (y, *_) in zip(cap, FT[6:] + [(1.0, 1.2, .03, .12)])], out=[1.17, .6, .05]), feet)
+st = [arc(y, x0, w + d, h + d) for y, x0, w, h, d in ((.02, 1.055, .36, .61, -.02), (.03, 1.055, .36, .61, .05), (.27, 1.09, .37, .52, .05), (.28, 1.09, .37, .52, -.02))]
+both(grid(st, 'gold', [[[230 + 68 * j / 8, v + (abs(j - 4) / 4) ** 2 * 12] for j in range(9)] for v in (980, 981, 995, 996)], out=[1.07, .15, .1]), feet)
+so = [(y, x0 + s_ * (w + .05)) for s_ in (1,) for y, x0, w, h in FT[1:]] + [(1.03, 1.20)] + [(y, x0 - (w + .05)) for y, x0, w, h in FT[:0:-1]] + [(-.72, .99)]
+sole = [[[x, y, z] for y, x in so] for z in (.0, .15)]; both(grid(sole + [[[1.1 + (x - 1.1) * .8, y * .85, .15] for y, x in so]], 'sole', closed=True, out=[1.1, .1, 0]), feet)
+# knee plates: her left one in the picture
+rows, srcs = [], []
+for z, hw_, l, h in ((2.78, .20, (1078, 66), (1194, 50)), (2.70, .27, (1048, 105), (1206, 88)), (2.45, .29, (1048, 170), (1212, 160)), (2.28, .27, (1056, 220), (1208, 215)), (2.16, .17, (1108, 268), (1190, 262))):
+    x0, y0, rx, ry = leg_at(z); row, rs = [], []
+    for k in np.linspace(0, 1, 6): x = hw_ * (1 - 2 * k); row.append([x0 + x, y0 + ry * np.sqrt(max(0, 1 - (x / rx) ** 2)) + (.10 if 0 < k < 1 and 2.2 < z < 2.75 else .045), z]); rs.append([180 + (l[0] + (h[0] - l[0]) * k) / 3, 740 + (l[1] + (h[1] - l[1]) * k) / 3])
+    row = [[row[0][0] + .01, row[0][1] - .09, z]] + row + [[row[-1][0] - .01, row[-1][1] - .09, z]]; rs = [rs[0]] + rs + [rs[-1]]; rows.append(row); srcs.append(rs)
+both(grid(rows, 'gold', srcs, out=[.71, -.2, 2.45]), leg)
+# ---- belts ----
+def belt(z0, h, tilt, rx, ry, src=None, thick=.05, n=20, turn=0):
+    row = []
+    for dz, d in ((-h / 2, 0), (-h / 2, thick), (h / 2, thick), (h / 2, 0)): row.append([[(rx + d) * np.sin(a), .11 + (ry + d) * np.cos(a), z0 + dz + tilt * np.sin(a + turn)] for a in np.linspace(0, 2 * np.pi, n, endpoint=False)])
+    return grid(row, 'leather', None if src is None else [[src(a, i) for a in np.linspace(0, 2 * np.pi, n, endpoint=False)] for i in range(4)], closed=True, out=[0, .11, z0])
+def bsrc(a, i):
+    d = (np.degrees(a) + 180) % 360 - 180; x = np.sin(np.radians(d)) * .8; px = 482 - x * 140; return [px, (546, 546, 508, 508)[i] - (px - 482) * (-.02), float(-32 <= d <= 58)]
+put(belt(4.30, .27, 0, .76, .64, bsrc), HIPS); def cross(s_):
+    def f(a, i):
+        d = (np.degrees(a) + 180) % 360 - 180; k = d / 80 * s_; q = (885 + (385 - 885) * k, 122 + (262 - 122) * k, 34) if s_ > 0 else (905 + (1110 - 905) * k, 145 + (208 - 145) * k, 30); return [180 + q[0] / 3, 520 + (q[1] + (q[2] if i < 2 else -q[2])) / 3, float(-2 <= d * s_ <= 80)]
+    return f
+put(belt(4.03, .17, -.30, .90, .74, cross(1), .045), HIPS); put(belt(4.02, .17, .30, .885, .725, cross(-1), .045), HIPS)
+def plaque(c0, w, h, d, px, mat, bulge=0, n=2, quad=None):  # a raised plate facing forward, painted from a rectangle of the picture (x0, y0, x1, y1)
+    X, Z = np.linspace(-1, 1, n + 1), np.linspace(1, -1, n + 1); P = [[[c0[0] - x * w / 2, c0[1] + d + bulge * (1 - x * x) * (1 - z * z), c0[2] + z * h / 2] for x in X] for z in Z]; S_ = [[[px[0] + (x + 1) / 2 * (px[2] - px[0]), px[1] + (1 - z) / 2 * (px[3] - px[1])] for x in X] for z in Z]
+    if quad: q = np.array(quad, float); S_ = [[list((q[0] * (1 - (x + 1) / 2) + q[1] * (x + 1) / 2) * (z + 1) / 2 + (q[3] * (1 - (x + 1) / 2) + q[2] * (x + 1) / 2) * (1 - z) / 2) for x in X] for z in Z]
+    P = [[[p[0], p[1] - d, p[2]] for p in P[0]]] + P + [[[p[0], p[1] - d, p[2]] for p in P[-1]]]; S_ = [S_[0]] + S_ + [S_[-1]]; P = [[[r[0][0], r[0][1] - d, r[0][2]]] + r + [[r[-1][0], r[-1][1] - d, r[-1][2]]] for r in P]; S_ = [[r[0]] + r + [r[-1]] for r in S_]
+    return grid(P, mat, S_, out=[c0[0], c0[1] - 1, c0[2]])
+put(plaque([0, .79, 4.30], .42, .36, .05, (453.5, 507, 511.5, 557), 'gold'), HIPS)
+turn = lambda a: rot([0, 0, 1], a)
+po = plaque([0, 0, 0], .46, .62, .20, None or (0, 0, 1, 1), 'leather', .06, 2, [(306, 491), (354, 502), (345, 577), (287, 563)]); pr = np.array([.86, .30, 4.02]); put(po, HIPS, turn(-62), pr, share=(ps := {})); put(mirror(po), HIPS, turn(62), pr * [-1, 1, 1], share=ps)
+# ---- hanging crystals, painted from the picture ----
+def hang(r, h, px, cap=.10, flat=.62, seed=0):
+    # px: x middle, y top, half width, height on the picture. The point hangs down; z = 0 is its top
+    pl = [(np.array([np.cos(a), np.sin(a) / flat, 0]), r) for a in np.radians((0, 180))] + [(np.array([np.cos(a), np.sin(a), 0]), r * (.80 if abs(np.sin(a)) < .95 else flat)) for a in np.radians((50, 90, 130, 230, 270, 310))]
+    for a in np.radians((0, 60, 120, 180, 240, 300)): pl += [(np.array([np.cos(a) * h * .30, np.sin(a) * h * .30, -r]), r * h * 1.0), (np.array([np.cos(a) * h * .22, np.sin(a) * h * .22, r * .7]), r * .75 * h * .22 / 1.0)]
+    pl = [(n, d / np.linalg.norm(n)) for n, d in pl]; o = polytope(pl, 'hung')
+    for f in o.faces:
+        f['src'] = np.array([[px[0] - p[0] / r * px[2], px[1] - p[2] / h * px[3], 1] for p in f['p']]); f['uv'] = np.array([[p[0] * np.sign(f['n'][0][1] or 1), p[2]] for p in f['p']]) if abs(f['n'][0][1]) > .35 else f['uv']
+    o.add(lathe([(cap * .85, -.05), (cap * .95, .02), (cap * .7, .04), (cap * .72, .09), (0, .11)], 6, 'gold')); o.add(tube([[np.cos(a) * .05, 0, .155 + np.sin(a) * .05] for a in np.linspace(0, 2 * np.pi, 6)], .017, 3, 'gold')); return o
+H = lambda x, y: (180 + x / 3, 520 + y / 3)
+def hung(o, x, z, rig, d=.12, share=None, y=None):
+    a = np.arctan2(x, 1); rx, ry = ip(z, [3.2, 4.0, 4.4], [1.10, .92, .76]), ip(z, [3.2, 4.0, 4.4], [.86, .76, .64]); yy = y if y is not None else .10 + ry * np.sqrt(max(0, 1 - (x / rx) ** 2)); p = np.array([x, yy + d, z]); put(o, rig, turn(-np.degrees(np.arcsin(np.clip(x / rx, -1, 1))) * .7), p, share, rigid=p)
+big = hang(.215, .80, (*H(557, 290), 25.5, 97)); sm = hang(.17, .57, (*H(400, 385), 22, 72)); s2 = hang(.13, .47, (*H(681, 290), 17, 59)); q1, q2, q3 = {}, {}, {}
+hung(big, .70, 3.66, robe, .14, q1); hung(sm, 1.00, 3.42, robe, .12, q2); hung(s2, .43, 3.68, robe, .14, q3); hung(sm, -.46, 3.56, robe, .14, q2); hung(big, -.78, 3.74, robe, .12, q1); hung(s2, -1.02, 3.80, robe, .10, q3)
+Z2 = lambda x, y: (210 + .32 * x, 290 + .32 * y); c1 = hang(.125, .43, (*Z2(527, 385), 15.5, 53), .10); c2 = hang(.125, .45, (*Z2(430, 465), 14.5, 51), .10); q4, q5 = {}, {}
+for o, x, z, sh in ((c1, .57, 5.10, q4), (c2, .73, 4.92, q5), (c1, -.66, 5.05, q4)): hung(o, x, z, trunk, .12, sh, y=(skin(min(abs(x), .55), z + .1) or .4) + .05)
+for x, z0, z1 in ((.57, 5.30, 5.72), (.73, 5.12, 5.62), (-.66, 5.25, 5.66)): put(tube([[x, (skin(min(abs(x), .55), z) or .4) + .15, z] for z in (z0, (z0 + z1) / 2, z1)], .022, 4, 'leather'), trunk)
+# the strap with its buckle, down her right side
+rows, srcs = [], []
+for z, x, (a, b), v in ((6.18, .72, (395, 480), 5), (5.95, .74, (400, 480), 60), (5.72, .75, (398, 478), 165), (5.50, .74, (395, 475), 250), (5.32, .73, (386, 440), 330)):
+    y = (skin(.70 if z < 6 else .62, z) or .2) + .13; rows.append([[x + .09, y - .10, z], [x + .085, y - .02, z], [x - .085, y + .03, z], [x - .09, y - .06, z]]); srcs.append([Z2(a, v), Z2(a + 3, v), Z2(b - 3, v), Z2(b, v)])
+put(grid(rows, 'leather', srcs, out=[.72, -.4, 5.7]), trunk)
+# ---- her head: Raina's, a quarter bigger, a stronger jaw and neck ----
+HS = 1.25; hz = lambda p: (lambda q: q)(np.array([p[0] * HS * (1 + .42 * ip(p[2], [5.62, 5.76], [1, 0]) + .05), (p[1] * (1 + .30 * ip(p[2], [5.62, 5.76], [1, 0]))) * HS - .04, 6.33 + (p[2] - 5.73) * HS]))
+hd = [dict(t, p=np.array([hz(p) for p in t['p']])) for t in cut(cut(soup(G, G['G'] == 1), lambda p: p[2] - 5.50), lambda p: .215 - abs(p[0]) if p[2] < 5.70 else 1)]
+sg = lambda t: 1 if t['p'][:, 0].mean() > 0 else -1
+lay([t for t in hd if t['uv'][:, 0].max() < 232], 'face', lambda t, i: [-sg(t) * (t['uv'][i][0] - 10) / 200, -t['uv'][i][1] / 200], m.chart(), lambda t, i: [sg(t) * (t['uv'][i][0] - 10), t['uv'][i][1], 1], HEAD)
+lay([t for t in hd if t['uv'][:, 0].max() >= 232], 'neck', lambda t, i: [t['p'][i][0] + t['p'][i][1], t['p'][i][2]], m.chart(), None, lambda q: (lambda k: HEAD(q) * k + trunk(q) * (1 - k))(float(np.clip((q[2] - 6.1) / .22, 0, 1))))
+for g, sh in ((30, 0), (31, 0), (15, 1)):
+    c_ = m.chart(); lay([dict(t, p=np.array([hz(p) for p in t['p']])) for t in soup(G, G['G'] == g)], 'eye', lambda t, i: t['uv'][i] / 420, c_, lambda t, i: [*t['uv'][i], 1], HEAD)
+# the forehead above her face (Raina's stops at the helmet), a full neck
+put(grid([[[rx * np.sin(np.radians(a)), y0 + ry * np.cos(np.radians(a)), z] for a in np.linspace(-120, 120, 13)] for z, rx, ry, y0 in ((6.92, .300, .36, .02), (7.04, .300, .375, .01), (7.18, .285, .37, -.01), (7.32, .23, .31, -.03))], 'skinflat', out=[0, 0, 7]), HEAD)
+put(grid([[[rx * np.sin(a), y0 + ry * np.cos(a), z] for a in np.linspace(0, 2 * np.pi, 10, endpoint=False)] for z, rx, ry, y0 in ((6.85, .22, .26, -.12), (6.40, .235, .24, -.12), (6.12, .27, .27, -.14), (5.95, .34, .30, -.16))], 'skinflat', closed=True, out=[0, -.12, 6.4]), lambda q: (lambda k: HEAD(q) * k + trunk(q) * (1 - k))(float(np.clip((q[2] - 6.1) / .3, 0, 1))))
+# ear
+for s_ in (1, -1):
+    er = grid([[[s_ * (.345 + d), -.02 + r * np.cos(a) * .62, 6.80 + r * np.sin(a) - .02 * np.cos(a)] for a in np.linspace(0, 2 * np.pi, 9)[:-1]] for r, d in ((.10, .0), (.125, .045), (.08, .05), (.03, .02))], 'skinflat', [[[390 + 7 * np.cos(a) * r / .125, 171.5 - 14 * np.sin(a) * r / .125] for a in np.linspace(0, 2 * np.pi, 9)[:-1]] for r in (.10, .118, .08, .03)], closed=True, out=[0, 0, 6.8]); put(er, HEAD)
+# ---- hair: swept back from the forehead to the root of the braid ----
+C0, RT = np.array([0, -.06, 6.86]), np.array([0, -.56, 6.62]); el = np.array([.385, .50, .63]); rad = lambda d: 1 / np.linalg.norm(d / el)
+HL = [(0, (0, .375, 7.16)), (22, (.12, .36, 7.12)), (45, (.235, .29, 7.02)), (68, (.315, .14, 6.93)), (90, (.335, .02, 6.95)), (112, (.35, -.12, 6.86)), (135, (.33, -.20, 6.62)), (158, (.22, -.32, 6.42)), (180, (0, -.40, 6.34))]
+hl = lambda v: np.array([np.sign(180 - v % 360 if v % 360 else 0) * ip(min(v % 360, 360 - v % 360), [a for a, _ in HL], [p[0] for _, p in HL]), *[ip(min(v % 360, 360 - v % 360), [a for a, _ in HL], [p[k] for _, p in HL]) for k in (1, 2)]])
+rows = []; NV = 24; d1 = unit(RT - C0)
+for u in (0, .10, .28, .5, .72, .9, 1.0):
+    row = []
+    for j in range(NV):
+        h0 = hl(360 * j / NV) - C0; d0 = unit(h0); th = np.arccos(np.clip(d0 @ d1, -1, 1)); d = unit((np.sin((1 - u) * th) * d0 + np.sin(u * th) * d1) / max(np.sin(th), 1e-6)); r = np.linalg.norm(h0) * (1 - min(u * 5, 1)) * 1.0 + min(u * 5, 1) * rad(d) * (1.0 + .06 * np.sin(np.pi * u) + (.028 if j % 2 else -.012) * np.sin(np.pi * min(u * 1.6, 1)))
+        row.append(C0 + d * r if u < 1 else RT + unit(C0 + d0 * .1 - C0) * .09)
+    rows.append(row)
+put(grid(rows, 'hair', closed=True, out=C0), HEAD)
+def lock(path, r0, sides=4, flat=.45, n=7, share=None, rig=HEAD, mat='lock'):  # a strand that ends in a point
+    q = np.array(path, float); t = np.linspace(0, len(q) - 1, n); i = np.clip(t.astype(int), 0, len(q) - 2); fr = (t - i)[:, None]; a_, b_ = q[np.maximum(i - 1, 0)], q[np.minimum(i + 2, len(q) - 1)]
+    sm = .5 * (2 * q[i] + (q[i + 1] - a_) * fr + (2 * a_ - 5 * q[i] + 4 * q[i + 1] - b_) * fr ** 2 + (3 * q[i] - a_ - 3 * q[i + 1] + b_) * fr ** 3); k = np.linspace(0, 1, n); o = tube(sm, r0 * np.maximum(.04, (1 - k) ** .7 * (.6 + .9 * np.minimum(k * 3, 1))), sides, mat); hi = np.max([f['uv'].max(0) for f in o.faces], 0); [f.__setitem__('uv', f['uv'] / hi * [.24, .8]) for f in o.faces]; put(o, rig, share=share)
+lk = {}
+FR = [[(.24, .30, 7.08), (.33, .30, 6.94), (.37, .22, 6.72), (.35, .24, 6.48), (.40, .27, 6.28)], [(.27, .24, 7.04), (.36, .20, 6.86), (.41, .10, 6.62), (.38, .13, 6.38), (.36, .22, 6.16)], [(.14, .37, 7.11), (.17, .45, 7.02), (.13, .45, 6.93), (.10, .44, 6.88)]]
+for p, r in zip(FR, (.036, .05, .018)): lock(p, r, share=lk)
+for p, r in zip([FR[0], FR[1]], (.045, .034)): lock([(-x, y, z) for x, y, z in p], r, share=lk)
+for p, r in (([(.05, .22, 7.38), (.13, .10, 7.50), (.24, -.08, 7.50), (.33, -.22, 7.40), (.40, -.30, 7.42)], .026), ([(-.10, .24, 7.36), (-.17, .12, 7.48), (-.20, -.06, 7.50), (-.17, -.20, 7.52)], .024), ([(.30, -.05, 7.20), (.38, -.22, 7.14), (.46, -.38, 7.04), (.55, -.46, 7.06)], .026), ([(.33, -.12, 6.92), (.40, -.30, 6.82), (.48, -.42, 6.66), (.58, -.46, 6.64)], .026),
+    ([(-.31, -.05, 7.18), (-.39, -.22, 7.08), (-.45, -.36, 6.94), (-.52, -.42, 6.95)], .025), ([(-.33, -.14, 6.86), (-.39, -.30, 6.72), (-.45, -.38, 6.54), (-.53, -.38, 6.48)], .025)): lock(p, r, share=lk)
+# the braid: down her back, a little to her right, bound at the end
+BR = np.array([(0, -.54, 6.62), (.10, -.80, 6.52), (.24, -.98, 6.28), (.36, -1.04, 5.98), (.44, -1.04, 5.66), (.48, -1.00, 5.34), (.50, -.97, 5.06), (.52, -.95, 4.82)]); bt = np.linspace(0, 7, 20)
+bp = np.stack([np.interp(bt, range(8), BR[:, k]) for k in range(3)], 1); braidrig = lambda q: (lambda k: HEAD(q) * k + only(spine_3_C_1=1)(q) * (1 - k))(float(np.clip((q[2] - 5.9) / .65, 0, 1))); pl = Mesh(); T_ = unit(np.gradient(bp, axis=0)); bs = {}
+plait = lathe([(0, -.17), (.075, -.12), (.105, -.02), (.09, .08), (0, .17)], 7, 'lock')
+for i in range(17):
+    z_ = T_[i]; x_ = unit(np.cross(z_, [0, 1.0, 0])); y_ = np.cross(z_, x_); s_ = 1 if i % 2 else -1; sc = ip(i, [0, 4, 16], [1.25, 1.35, .85]); F_ = np.stack([x_, y_, z_], 1); put(plait, braidrig, F_ @ rot([0, 1, 0], 38 * s_) @ np.diag([1, .85, 1.0]) * sc, bp[i] + x_ * s_ * .062 * sc, share=bs)
+e = bp[17]; z_ = T_[17]; x_ = unit(np.cross(z_, [0, 1.0, 0])); F_ = np.stack([x_, np.cross(z_, x_), z_], 1); put(lathe([(.075, -.07), (.09, -.06), (.09, .06), (.075, .07)], 8, 'leather'), braidrig, F_, e)
+for dx, dy, L in ((0, 0, .62), (.09, -.03, .5), (-.08, .02, .5), (.03, -.07, .44), (.15, .0, .36)): lock([e, e + z_ * L * .4 + [dx * .8, dy, 0], e + z_ * L * .8 + [dx * 1.2, dy, 0], e + z_ * L + [dx * 2.1, dy * 2, 0]], .07, share=lk, rig=braidrig, n=5)
+# ---- goggles, pushed up on the forehead ----
+gb = [[[x * (1 + d), -.05 + y * (1 + d), z + dz] for x, y, z in [(.385 * np.sin(a), .475 * np.cos(a), 7.14 - .15 * (1 - np.cos(a)) / 2 * 2) for a in np.linspace(0, 2 * np.pi, 20, endpoint=False)]] for dz, d in ((-.055, -.02), (-.05, .035), (.05, .035), (.055, -.02))]
+put(grid(gb, 'leather', closed=True, out=[0, -.05, 7.05]), HEAD); gs = {}
+for s_ in (1, -1):
+    A = rot([0, 0, 1], -s_ * 17) @ rot([1, 0, 0], -90 + 20); A = A * .86; o = lathe([(.165, -.10), (.175, -.03), (.172, .06), (.160, .085), (.128, .085), (.122, .055)], 12, 'gold'); p0 = np.array([s_ * .168, .405, 7.19]); put(o, HEAD, A, p0, share=gs)
+    ln = Mesh(); q = [np.array([.125 * np.cos(a), .125 * np.sin(a), .058]) for a in np.linspace(0, 2 * np.pi, 12, endpoint=False)]; top = np.array([0, 0, .085]); c_ = ln.chart()
+    for k in range(12): tri = [top, q[k], q[(k + 1) % 12]]; ln.face(tri, 'hung', [[0, 0, 1], unit(q[k] + [0, 0, .2]), unit(q[(k + 1) % 12] + [0, 0, .2])], [t[:2] for t in tri], [False] * 3, c_, seed=0); ln.faces[-1]['src'] = np.array([[438.5 + t[0] / .125 * 15.5, 111.5 + t[1] / .125 * 12.5 * (1 if True else 1), 1] for t in tri])
+    put(ln, HEAD, A, p0, share=(ls_ := gs.setdefault('lens', {})) if False else None)
+put(grid([[[x, .44 + d, 7.18 + z] for x in (.05, -.05)] for z, d in ((.05, -.03), (.045, .02), (-.045, .02), (-.05, -.03))], 'gold', out=[0, 0, 7.14]), HEAD)
+# ---- the texture ----
+print('tris', m.tris(), '%.0f s' % (time.time() - t0)); cnt = {}
+for f in m.faces: cnt[f['mat']] = cnt.get(f['mat'], 0) + len(f['p']) - 2
+print(cnt)
+k = pack(m, SIZE, 2 if SIZE < 1024 else 3, {'face': 2.2, 'neck': 1.0, 'eye': 1.6, 'skin': 1.0, 'skinflat': 1.3, 'shirt': 1.35, 'hung': 1.35, 'lining': .5, 'sole': .6, 'hair': 1.15, 'lock': 1.5, 'fleece': 1.1, 'cloth': .95, 'coat': 1.0, 'gold': 1.2, 'leather': .95, 'copper': 1.0, 'bark': 1.2})
+p = Paint(m, SIZE, 1.6, 1.4); print('texels a unit %.0f' % k, 'filled %.2f' % p.on.mean(), '%.0f s' % (time.time() - t0))
+lum = lambda a: a @ np.array([.3, .55, .15])
+def ramp(v, stops): xs = [s[0] for s in stops]; return np.stack([np.interp(v, xs, [s[1][k] / 255 for s in stops]) for k in range(3)], 1)
+SKIN = [(0, (92, 44, 32)), (.18, (134, 74, 52)), (.40, (186, 118, 86)), (.62, (219, 154, 118)), (.85, (240, 190, 154)), (1, (250, 214, 184))]
+LX = p.light * .5 + .5; p.up = np.where(p.on_('fleece'), p.up, p.up)
+def brush(q, stops, v, spec=.12): w = p.on_(q); a = ramp(np.clip(v, 0, 1), stops); p.D[w] = a[w]; p.Sp[w] = (a * spec)[w]
+grain = .5 * (p.wob - .5) + .25 * (p.fine - .5)
+brush('coat', [(0, (30, 17, 12)), (.3, (70, 41, 27)), (.55, (110, 68, 45)), (.8, (145, 96, 65)), (1, (180, 128, 92))], .16 + .46 * LX + 1.0 * grain + .20 * (noise(np.stack([p.P[:, 0] * 5 + p.wob * 1.5, p.P[:, 1] * 5, p.ZZ * .9], 1), 1.0, 44) - .5), .14)
+brush('lining', [(0, (26, 24, 20)), (.5, (70, 66, 54)), (1, (112, 106, 88))], .2 + .4 * LX + grain, .05)
+brush('cloth', [(0, (28, 24, 17)), (.4, (66, 57, 41)), (.7, (98, 86, 62)), (1, (132, 118, 88))], .10 + .5 * LX + .9 * grain, .05); brush('shirt', [(0, (70, 56, 36)), (.5, (134, 112, 76)), (1, (184, 160, 116))], .15 + .5 * LX + grain, .06)
+brush('sole', [(0, (20, 18, 17)), (1, (84, 78, 72))], .1 + .5 * LX + grain, .08); p.gold(); p.leather(); p.copper(); p.bark()
+d1, d2, ci = cells(p.Q * 1.0, 4.2, 5); brush('fleece', [(0, (44, 50, 24)), (.35, (92, 102, 50)), (.65, (138, 148, 80)), (1, (194, 200, 136))], .14 + .42 * LX + .45 * (d2 - d1) + .35 * (ci - .5) + .4 * (p.fine - .5), .03)
+def strands(q, wide, k_, sheen):
+    su = p.C[:, 0] * k_ + p.wob * wide; hs = noise(np.stack([su, p.C[:, 1] * 1.6, su * 0], 1), 1.0, 3); h2 = noise(np.stack([su * 2.7, p.C[:, 1] * 2, su * 0], 1), 1.0, 8); b_ = np.exp(-((p.C[:, 1] - .42) / .22) ** 2)
+    brush(q, [(0, (50, 18, 10)), (.25, (98, 39, 18)), (.5, (154, 69, 31)), (.75, (202, 108, 54)), (1, (238, 162, 96))], .04 + .30 * LX + .52 * (hs - .3) + .24 * (h2 - .5) + sheen * b_, .2)
+# hair runs along v: fine lines, light bands
+su = p.C[:, 0] * 46 + p.wob * 2.2; hs = noise(np.stack([su, p.C[:, 1] * 2.2, su * 0], 1), 1.0, 3); h2 = noise(np.stack([su * 3.1, p.C[:, 1] * 3, su * 0], 1), 1.0, 8); band_ = np.exp(-((p.C[:, 1] - .38 + .1 * (hs - .5)) / .2) ** 2)
+brush('hair', [(0, (44, 16, 9)), (.25, (92, 36, 16)), (.5, (150, 66, 29)), (.75, (199, 104, 50)), (1, (238, 160, 92))], .02 + .34 * LX + .55 * (hs - .3) + .28 * (h2 - .5) + .26 * band_, .22)
+strands('lock', .5, 9, .30)
+X = p.X; w = p.on_('skin'); a = look_up(REN, X[w, 0], X[w, 1]); v = lum(a); p.D[w] = ramp(np.clip((v - .07) / .36, 0, 1) * .86 + .10 + .12 * (LX[w] - .5), SKIN); p.Sp[w] = .10
+brush('neck', SKIN, .36 + .40 * LX + .12 * grain, .1); brush('skinflat', SKIN, .36 + .36 * LX + .1 * grain, .1)
+w = p.on_('eye'); a = look_up(RAI, X[w, 0], X[w, 1]); gy = lum(a)[:, None]; blue = np.clip((a[:, 2] - a[:, 0]) * 4, 0, 1)[:, None]; p.D[w] = a * (1 - blue) + (gy * np.array([.86, 1.0, .84]) * 1.25) * blue; p.Sp[w] = .5
+# ---- her face, on Raina's: the black under the helmet becomes forehead, then brows, lids, lips, scars and freckles ----
+w = p.on_('face'); fx, fy = np.abs(X[w, 0]), X[w, 1]; sx = X[w, 0]; a = look_up(RAI, fx + 10, fy); v = lum(a)
+def stroke(pts, width, soft=2.0, side=None):  # how close to a line; width along it
+    pts = np.array(pts, float); wd = np.broadcast_to(np.array(width, float), len(pts)); best = np.full(len(fx), -99.0); xx = sx if side else fx
+    for i in range(len(pts) - 1): d = pts[i + 1] - pts[i]; t = np.clip(((xx - pts[i][0]) * d[0] + (fy - pts[i][1]) * d[1]) / (d @ d), 0, 1); best = np.maximum(best, wd[i] + (wd[i + 1] - wd[i]) * t - np.hypot(xx - pts[i][0] - d[0] * t, fy - pts[i][1] - d[1] * t))
+    return ss(-soft, soft, best)
+base = np.clip(.60 + .10 * np.exp(-((fx - 5) / 45) ** 2 - ((fy - 60) / 45) ** 2) - .30 * ss(95, 190, fx) + .05 * (p.wob[w] - .5), 0, 1); hid = np.maximum.reduce([ss(100, 122, fx), 1 - ss(88, 96, fy) * 1.0, 1 - ss(-6, 14, fy - (118 - 1.15 * fx))]); hid = np.where((fx > 30) & (fx < 122) & (fy > 90), ss(108, 124, fx), hid)
+v2 = np.clip(.10 + v * 1.08, 0, 1); v2 = v2 * (1 - hid) + base * hid; red = np.clip((a[:, 0] - a[:, 1]) * 1.6 - .32, 0, 1) * (1 - hid); col_ = ramp(v2, SKIN); col_ = mix(col_, c(196, 104, 82), red * .35)
+lid = stroke([(46, 108), (56, 96), (74, 91), (95, 94), (114, 101)], [3, 6, 7, 6, 3], 4); col_ = mix(col_, c(150, 88, 64), lid * .55); inn = (fx > 45) & (fx < 112) & (fy > 95) & (fy < 118) & (v < .32); col_ = np.where(inn[:, None], mix(a * .9, np.tile(c(136, 78, 58), (len(a), 1)), .25 + .6 * ss(96, 108, fx)), col_); col_ = mix(col_, c(48, 24, 18), stroke([(46, 114), (52, 102), (66, 95.5), (84, 95), (102, 99.5), (117, 101)], [1, 1.8, 2.4, 2.5, 2.2, .6], 1.3) * .95)
+col_ = mix(col_, c(150, 92, 70), stroke([(56, 119), (74, 123), (96, 118)], .8, 2) * .4); brow = stroke([(20, 92), (36, 87), (58, 78), (82, 69), (102, 70), (120, 80)], [6, 7.2, 7, 5.8, 3.8, .8], 1.6); col_ = mix(col_, mix(c(74, 32, 17), c(126, 60, 30), np.clip(noise(np.stack([fx * .5 + fy * .3, fy * .1, fx * 0], 1), 1.0, 2), 0, 1)), brow * .95)
+lips = np.maximum(stroke([(0, 184), (18, 183), (40, 188)], [6, 7, 1], 3), stroke([(0, 203), (18, 204), (38, 196)], [8, 7, 1], 3)); col_ = mix(col_, mix(c(150, 76, 62), c(206, 124, 102), ss(190, 206, fy)), lips * .55); col_ = mix(col_, c(90, 38, 30), stroke([(0, 197), (20, 196), (36, 199), (50, 200)], [1.0, 1.2, 1.1, .7], 1.0) * .85)
+for q, wd in (([(-30, 128), (-8, 122), (12, 126), (34, 121), (52, 128)], 1.2), ([(94, 128), (78, 148), (60, 172)], 1.2), ([(108, 170), (92, 190), (84, 206)], .9), ([(-80, 150), (-70, 172), (-66, 186)], .9), ([(4, 58), (-6, 74), (-3, 84)], .8)): col_ = mix(col_, c(236, 176, 150), stroke(q, wd + 1.1, 1.0, True) * .5); col_ = mix(col_, c(148, 74, 58), stroke(q, wd, .9, True) * .8)
+fr_ = ss(.72, .82, noise(np.stack([sx, fy, sx * 0], 1), .33, 12)) * np.exp(-((fy - 132) / 24) ** 2) * ss(6, 20, fx); col_ = mix(col_, c(166, 92, 64), fr_ * .4); col_ = mix(col_, c(120, 62, 44), hid * ss(-.2, .8, (150 - fx) * 0 + ss(120, 190, fx)) * .35); p.D[w] = col_; p.Sp[w] = .12
+# scars on the arms
+w = p.on_('skin'); n_ = p.P[w] @ rot([1, .4, .2], 35).T; sc_ = ss(.93, .97, noise(n_ * [9, 1.2, 1.2], 1.0, 33)); p.D[w] = mix(p.D[w], c(236, 178, 150), sc_ * .5)
+# the picture itself, where a part knows its place on it
+w = (X[:, 2] > .01) & ~p.on_('skin') & ~p.on_('face') & ~p.on_('eye'); pic = look_up(CON, X[w, 0], X[w, 1]); t = np.clip(X[w, 2], 0, 1); p.D[w] = mix(p.D[w], pic, t); metal = np.isin(p.M[w], [p.mats.index(q) for q in ('gold', 'copper') if q in p.mats]); p.Sp[w] = mix(p.Sp[w], pic * np.where(metal, .7, .10)[:, None], t); p.H[w] = lum(pic) * 1.2
+w = p.on_('hung'); p.D[w] = np.clip(p.D[w] * 1.08, 0, 1); p.G[w] = ss(.25, .75, lum(p.D[w])) * .55; p.Sp[w] = p.D[w] * .8
+# seams and wear on the coat
+w = p.on_('coat') & (X[:, 2] < .5); e = p.E / (1.6 * 1.9); hem = ss(.045, .055, e) * (1 - ss(.06, .072, e)); p.D[w] = mix(p.D, c(28, 15, 10), hem * .8)[w]; p.D[w] = mix(p.D, c(176, 122, 84), (1 - ss(.0, .02, e)) * .6)[w]; seam = lambda d: (1 - ss(.008, .016, np.abs(d))) * .8; bk_ = p.P[:, 1] < -.1; sm_ = np.maximum(np.where(bk_, np.maximum(seam(p.P[:, 0]) * (p.ZZ > 3.5), np.maximum(seam(p.ZZ - 5.72 + .1 * np.abs(p.P[:, 0])), seam(np.abs(p.P[:, 0]) - .45 + .05 * np.sin(p.ZZ * 3)) * (p.ZZ < 5.7))), 0), 0); p.D[w] = mix(p.D, c(30, 16, 11), sm_)[w]; ms = ss(.60, .70, fbm(p.Q, .9, 71) + .16 * np.clip(2.95 - p.ZZ, 0, 1)); p.D[w] = mix(p.D, mix(c(48, 60, 24), c(112, 128, 58), p.fine), ms * .75)[w]
+ao = p.ao.copy(); soft = p.on_('face') | p.on_('neck') | p.on_('eye') | p.on_('skin') | p.on_('skinflat'); p.ao = np.where(p.on_('hung'), 1, np.where(soft, .45 + .55 * ao, np.where(X[:, 2] > .5, .35 + .65 * ao, ao))); p.finish(work + '/art/body', ('hung',), .34)
+# ---- out ----
+V, I, seen = [], [], {}
+for f in m.faces:
+    ids = []
+    for q, n, x, wt in zip(f['p'], f['n'], f['px'], f['w']):
+        k = tuple(np.round(np.r_[q, n, x / SIZE], 5))
+        if k not in seen: b = np.argsort(-wt)[:4]; ww = wt[b] / wt[b].sum(); seen[k] = len(V); V.append([*map(float, k), [int(z) for z in b], [round(float(z), 4) for z in ww]])
+        ids.append(seen[k])
+    for i in range(1, len(ids) - 1): I.append([ids[0], ids[i], ids[i + 1]])
+json.dump(dict(vertices=V, triangles=I), open(work + '/art/body.json', 'w')); print('verts, tris', len(V), len(I), '%.0f s' % (time.time() - t0))

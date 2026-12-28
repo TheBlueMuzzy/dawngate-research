@@ -9,7 +9,7 @@ class Paint:
     def __init__(s, m, size, z=1.0, far=2.2, step=6, light=(-.45, .6, .66)):
         r = raster(m, size); on = s.on = r['on']; s.size = size; s.mats, s.M = r['mats'], r['M'][on]
         s.ao = np.clip(shade(m, r, max(2, step * size // 1024), 40, far), 0, 1)[on]
-        s.P, s.N, s.E, s.C = (r[k][on].astype(np.float32) for k in 'PNEC'); s.E = s.E * z * 1.9; s.Q = s.P * z; s.ZZ = s.P[:, 2]; S = r['S'][on]; n = len(S)
+        s.P, s.N, s.E, s.C, s.X = (r[k][on].astype(np.float32) for k in "PNECX"); s.E = s.E * z * 1.9; s.Q = s.P * z; s.ZZ = s.P[:, 2]; S = r['S'][on]; n = len(S)
         s.D, s.G, s.Sp, s.H = np.zeros((n, 3)), np.zeros(n), np.zeros((n, 3)), np.zeros(n)
         s.facet, s.facet2 = (np.random.default_rng(k).random(4000)[S % 4000] for k in (5, 6))
         s.light = s.N @ unit(light); s.up = ss(-.6, .5, s.light); s.wob = fbm(s.Q, 1.6, 3); s.fine = fbm(s.Q, 7, 9, 3); s.dirt = ss(.55, .75, fbm(s.Q, 2.7, 31))

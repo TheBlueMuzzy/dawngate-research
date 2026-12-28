@@ -124,9 +124,9 @@ def arm(kind):
     h.add(SH['fist'], share=SH.setdefault('hand', {}))
     f.add(lathe([(.33, .94), (.35, 1.0), (.35, 1.14)], 12, 'scale'), share=SH.setdefault('wrist', {}))
     # ---- the strap on the upper arm, in the upper arm's frame (z down to the elbow) ----
-    s = Mesh(); s.add(lathe([(.40, 0), (.435, .01), (.425, .14), (.38, .15)], 12, 'leather'))
-    for yy in (-.085, .085): s.add(box((.03, .035, .19), 'gold'), t=[.435, yy, -.02])
-    for zz in (-.025, .145): s.add(box((.03, .20, .03), 'gold'), t=[.435, 0, zz])
+    s = Mesh(); s.add(lathe([(.33, 0), (.365, .01), (.365, .14), (.33, .15)], 12, 'leather'))
+    for yy in (-.085, .085): s.add(box((.03, .035, .19), 'gold'), t=[.365, yy, -.02])
+    for zz in (-.025, .145): s.add(box((.03, .20, .03), 'gold'), t=[.365, 0, zz])
     u.add(s, share=SH.setdefault('strap', {})); return f, h, u
 # ---- onto the arms: her left (x < 0) as it is, her right mirrored ----
 Sh, El, Wr = np.array([-.73, -.25, 5.89]), np.array([-1.34, -.24, 5.06]), np.array([-1.94, -.03, 4.26])
@@ -148,11 +148,11 @@ def side(kind, right):
     # charts that both arms have are painted once: the second arm's copies point at the first one's
     f, h, u = arm(kind)
     if kind == 'big':  # the hose from the strap to the plate: it hangs on both parts of the arm
-        p0, p1 = Sh + (El - Sh) * .42 + F1 @ np.array([.42, .16, .07]), El + F2 @ polar(.50, 48, .22); up = F1[:, 0] * .30
+        p0, p1 = Sh + (El - Sh) * .36 + F1 @ np.array([.35, .14, .07]), El + F2 @ polar(.50, 48, .22); up = F1[:, 0] * .30
         q = [p0, p0 + up * .8 + (p1 - p0) * .05, p0 + up * 1.25 + (p1 - p0) * .35, p0 + up * 1.05 + (p1 - p0) * .7, p1 + F2[:, 0] * .12, p1]; hose = tube(q, .05, 6, 'copper')
         for e in hose.faces: e['ends'] = ['arm_1' if np.argmin([np.linalg.norm(v - w) for w in q]) < 3 else 'arm_2' for v in e['p']]
         o = Side(); o.add(hose); put(o, ('ends',), right, np.eye(3), np.zeros(3))
-    for o, bone, R, t in ((f, 'arm_2', F2, El), (h, 'arm_3', F2, El), (u, 'arm_1', F1, Sh + (El - Sh) * .42)): put(o, bone, right, R, t)
+    for o, bone, R, t in ((f, 'arm_2', F2, El), (h, 'arm_3', F2, El), (u, 'arm_1', F1, Sh + (El - Sh) * .36)): put(o, bone, right, R, t)
 side('big', 1); side('small', 0)
 print('charts', Side.count, 'tris both', m.tris())
 k = pack(m, SIZE, 2 if SIZE < 512 else 3, {'crystal': 1.0, 'scale': .8, 'copper': .8, 'gold': 1.0, 'bark': 1.2, 'leather': 1.0, 'steel': .8, 'teal': 1.1})

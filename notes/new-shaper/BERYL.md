@@ -442,3 +442,15 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Checked on Renzo's own animations (40; elbows bend up to ~152 degrees): preview `?pose=1&nohand=1`, stills only. The upper arm stays clear of the gauntlet in the sharpest bends looked at; the hose follows.
 - Open: the strap touches the top band in a full fold (set it higher and tighter on HER arm); crystals less green than his. 6,882 triangles for both arms. Not in the game yet.
 - Pictures: C:/Games/Beryl-Dev/art/gauntlet-made-3.png (beside his), gauntlet-made-3-bends.png.
+
+### Her body (started 2026-12-27 ~20:50)
+- [M] on gauntlets version 3: "good enough. develop the body. i think you can start with renzo's body and alter it as the base, and attach the head of raina, and then make the hair style in my image, and then the clothing"
+- [M] "think really hard. make it REALLLY close to my image"
+- [M] "i trust that you're able to make a top tier texture, mapped well to the UVs so that lip texture line up with lips and so on."
+- Which file is who: Renzo = `sculptor`, Raina = `guardian` (NOT enforcer, survivor or skycaptain).
+- `tools/beryl/art/body.py <work folder> <concept picture> [draft]` makes body.json + body_D/_N/_S.png (1024, draft 512). Work folder needs src/sculptor.json, src/guardian.json and *_rgb.png (unpacked from the skinc-exported .glb by scratchpad dump.js). Every corner has 4 bone weights on Renzo's 50 bones.
+- Skin = Renzo's trunk and arms cut and reshaped; head = Raina's piece 1, scaled 1.25, face repainted in her texture layout; hair, braid, goggles, clothes, boots, belts, crystals are made in code. Corner value `src` = a place on the concept picture (864x1152; about 140 px a unit), so each part is painted from the same part of the picture; backs are painted by brushes.
+- `tools/beryl/art/hero.html` = body + gauntlets on Renzo's skeleton: `sheet([['pic',x,y,width], [animation or '', 0..1, angle, height, distance, y, x], ...])`.
+- Triangles: body about 9,500, gauntlets 6,900; must come down to about 15,000 together before the game.
+- The finished texture holds pieces of his concept picture: ask him before it goes into the public repo.
+- Still to do: close-up fixes, check in Renzo's animations, launcher path for 4 weights a corner and two meshes, icons and portrait.
