@@ -170,7 +170,9 @@ Sources: data/shapers_*.json, the game's scripts, `node notes/new-shaper/branson
 
 ### State, 2026-12-28 ~14:45 (dev/branson)
 - Built after his newest notes: shields never grow (tomod.js BIG = 1); R needs all 100; E shows Salous's dash, the Q pull Kahgen's hook trail and hit, R Petrus's sweep (scale 3) and hits (make.js effects).
-- W keys: the game thins repeated log lines (counts 1-10, 20, 40 ... 100, 200), for every kind of line, so the match can NOT answer the launcher through the log. Now: one press down, two presses on key-up 30 ms apart, no answers (M.Key, heldkeys.go).
+- W keys: the game thins repeated log lines (counts 1-10, 20, 40 ... 100, 200), so the match can NOT answer the launcher through the log. Measured in the real client: presses are handled one by one, ~130 ms each, and some closer than ~60 ms are lost (that turned taps into holds). Now: one press on key-up, 80 ms apart from the last; a hold ends after 3.5 s (W) / 9 s (R) on both sides, so a lost press heals (M.Key, heldkeys.go).
 - Seen in the real client: the shaper select preview (normal shields), Petrus's sweep in R. Not seen yet: stance, hook, dash, W by real key after the fix.
 - Real client check: `C:/Games/Branson-Test/match.sh` (background, ~3 min), then wtest.sh, ask.sh, d.sh. It closes itself after ~7 min.
 - Waiting for his aura files (Sentinel, Sanctum): on for the held shield, both on during R. Proposal above waits for his OK.
+- ▶ 14:53: his AURAS ARRIVED: Downloads/ShieldBarriers_GamePack.zip, unpacked in C:/Games/Branson-Art/barriers (README there; Sentinel_Barrier.fbx 216 tris, Sanctum_Barrier.fbx 712 tris in 4 layers Dome, Ring, FrontRing, Orbits; pivot = the shield's; colour + mask textures, meant to glow, additive). His rule [M]: aura on for the held shield, both on during the ult spin; shields never change size.
+  Plan: 8 body pieces = outfit, head, 2 shields, 2 chains, 2 barriers (the lit / dim doubles go). A barrier mesh holds two copies: on the arm (folded away in R) and at the chain's end (only in R).

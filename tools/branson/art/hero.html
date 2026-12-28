@@ -13,7 +13,7 @@ const part = async (name, pic, D = '_D') => { const j = await (await fetch('/bra
   m.onBeforeCompile = h => { h.fragmentShader = h.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n float glow = diffuseColor.a; vec3 own = diffuseColor.rgb; diffuseColor.a = 1.;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += own * glow * .9;') }
   const w = new T.SkinnedMesh(g, m); w.frustumCulled = false; w.bind(k.skeleton, k.bindMatrix); s.add(w); return w }
 await part('outfit', 'outfit'); await part('head', 'head'); const arm = []
-for (const n of ['sentinel', 'sanctum']) arm.push(await part('arm_' + n + '_big', 'shield_' + n), await part('arm_' + n, 'shield_' + n, '_dim_D'))
+for (const n of ['sentinel', 'sanctum']) arm.push(await part("aura_" + n, "aura_" + n), await part("arm_" + n, "shield_" + n))
 for (const n of ['sentinel', 'sanctum']) arm.push(await part('chain_' + n, 'orbit_' + n))   // 4, 5: R's chains, folded away by every other move of moves.json
 window.arm = arm; window.held = h => { arm[0].visible = h === 1; arm[1].visible = h === 2; arm[2].visible = h === 2; arm[3].visible = h === 1; if (h === 3) arm.forEach(a => a.visible = true); if (!h) arm.forEach(a => a.visible = false) }
 window.sheet = (V, h = 1) => { held(h); const W = 1500 / V.length, g = document.getElementById('o').getContext('2d'); g.clearRect(0, 0, 1500, 844); V.forEach((v, i) => {

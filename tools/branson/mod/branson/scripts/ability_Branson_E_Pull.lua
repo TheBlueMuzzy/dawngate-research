@@ -30,7 +30,8 @@ E.localizedDescription = nUtil.ToGUID( "0x4d5b0005" )
 E.localizedShortDescription = nUtil.ToGUID( "0x4d5b0006" )
 E.animationState = nUtil.SPID( "sculptor_e_attack" )
 E.me = nUtil.SPID( "ability_Branson_E_Pull" )
-E.dashes = { nUtil.GetAsset( "branson_dash_sentinel.ServerEventDef" ), nUtil.GetAsset( "branson_dash_sanctum.ServerEventDef" ) }   -- Salous's dash
+-- Salous's dash (glow and ring). His whole one, without "sans_speed", paints the screen white on Branson
+E.dashEffect = nUtil.GetAsset( "salous_default_echo_dash_effect_sans_speed.ServerEventDef" )
 nAbility.RegisterAbility( "ability_Branson_E_Pull" )
 E.Undash = function( p )
   if p.dash ~= nil then nEffect.DestroyEffect( p.myObjectID, false, p.dash ) p.dash = nil end
@@ -68,7 +69,7 @@ E[ nAbilityFns.Tick ] = function( p )
     local part = ( far - e.stopsShort ) / far
     local spot = nVector.create( from.x + dx * part, from.y + dy * part, to.z )
     local found, free = nLocomotion.GetClosestPosition( me, spot )
-    p.dash = nEffect.CreateEffect( true, e.dashes[ s.held ], me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+    p.dash = nEffect.CreateEffect( true, e.dashEffect, me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
     p.charge = nCharge.ChargeToPosition( e, me, kZeroVector, found and free or spot, e.speed, true )
     nCharge.WaitForChargeComplete( me )
     e.Undash( p )

@@ -35,8 +35,9 @@ The files are built into the game copy whether or not a game picks the mod: the 
 ## Held keys
 
 The game tells the match that an ability key went down, never that it came up. For an ability that lasts as long as its
-key is held (Branson's W and R), `launcher/heldkeys.go` presses the key twice when it comes up (one may get lost), and the script takes
-the first of them as "let go" (the second is a spare, in case one gets lost). It starts only when the shaper's own script writes `[branson_keys_on]` into the game's
+key is held (Branson's W and R), `launcher/heldkeys.go` presses the key once more when it comes up, and the script takes
+every second press as "let go". The game loses presses less than about 60 ms apart, so ours keeps 80 ms; and a hold counts
+as over after 3.5 s (W) or 9 s (R) on both sides, so one lost press can't leave them the wrong way round. It starts only when the shaper's own script writes `[branson_keys_on]` into the game's
 log, and stops when the match ends. Limits: the keys are W and R, so a player who moved those abilities to other keys
 has to press again to let go; the word is Branson's own.
 
@@ -54,8 +55,8 @@ has to press again to let go; the word is Branson's own.
 | `silentEffects` | Copies without their sounds, nothing else changed |
 | `models` | New things by Noun name: a copy of a shipped one (`from`, one mesh) with a mesh (.json) and three textures (.png) from the mod's `art` folder; `animations` (.json) gives it moves of its own, played by scripts as `<model>_<name>` |
 | `moves` | Other shapers' animations on `from`'s skeleton (`newmoves.go`): `{ "slam_left": { "from": "guardian", "anim": "guardian_basic_attack1", "mirror": true, "loop": false, "blendIn": 0.1 } }`; scripts play them as `<key>_slam_left`. Also: `still` (only its first moment), `length` (seconds), `round` (whole turns around the shaper in that time), `point` (bones that point another way: `{ "arm_1_L_1": [-1, 0, 0] }`; x = its right, y = forward, z = up) |
-| `riders` | Bones nothing else hangs on (Renzo's fingers) that go along with another bone (`newriders.go`): `{ "finger_1_R_1": { "on": "arm_2_R_1", "fold": ["selected"] } }`. A body piece on such a bone is out of sight in the moves named in `fold`, or shows only in the shaper's own moves named in `only`. For what must not show where no script runs: shaper select, cards, the end of a match. `level: true` lays it flat the way the bone points (a chain) |
-| `body` | Its own body: up to 8 weighted meshes (.mesh, format in `newbody.go`) with their textures, on `from`'s skeleton and animations. Needs `white`, which stays its look when the files are missing. A piece's `name` lets a script hide or show it: `nGameObject.SetMaterialOnOrOff( id, nUtil.SPID( name ), false )` |
+| `riders` | Bones nothing else hangs on (Renzo's fingers) that go along with another bone (`newriders.go`): `{ "finger_1_R_1": { "on": "arm_2_R_1", "fold": ["selected"] } }`. A body piece on such a bone is out of sight in the moves named in `fold` (the base's or its own), or shows only in the shaper's own moves named in `only`. For what must not show where no script runs: shaper select, cards, the end of a match. `level: true` lays it flat the way the bone points (a chain) |
+| `body` | Its own body: up to 8 weighted meshes (.mesh, format in `newbody.go`) with their textures, on `from`'s skeleton and animations. Needs `white`, which stays its look when the files are missing. `glow: true` draws a piece as light added to what is behind it (black is clear; diffuse only): an aura. A piece's `name` lets a script hide or show it: `nGameObject.SetMaterialOnOrOff( id, nUtil.SPID( name ), false )` |
 | `quietMoves` | Names of `from`'s animations it plays without what they set off themselves (Renzo's Q holds a mace that way) |
 | `pictures` | New effect pictures by name: a .png of the `art` folder |
 | `effects` with `layers` | An effect drawn from scratch with those pictures: particles (flipbook sheets, rings, forces) or a picture on the ground. Fields: `EffectLayer` in `internal/content/newshaper.go` |

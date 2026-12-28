@@ -39,8 +39,8 @@ M.types = { nDescriptors.IsPhysicalDamage, nDescriptors.IsMagicalDamage }
 M.resists = { "PhysicalDamageReduction", "MagicalDamageReduction" }
 M.shreds = { "ArmorReductionPercentDecrease", "MagicResistReductionPercentDecrease" }
 M.nouns = { nUtil.GetAsset( "branson_sentinel.Noun" ), nUtil.GetAsset( "branson_sanctum.Noun" ) }
-M.lit = { nUtil.SPID( "branson_sentinel_lit" ), nUtil.SPID( "branson_sanctum_lit" ) }   -- the materials of the shields on his arms
-M.dim = { nUtil.SPID( "branson_sentinel_dim" ), nUtil.SPID( "branson_sanctum_dim" ) }
+M.arms = { nUtil.SPID( "branson_sentinel_arm" ), nUtil.SPID( "branson_sanctum_arm" ) }    -- the materials of the shields on his arms
+M.auras = { nUtil.SPID( "branson_sentinel_aura" ), nUtil.SPID( "branson_sanctum_aura" ) } -- and of their auras
 -- Raina's moves (mod.json moves), one set per held shield: that side stands forward, the other arm slams
 M.stands = { nUtil.SPID( "branson_stand_sentinel" ), nUtil.SPID( "branson_stand_sanctum" ) }
 M.runs = { nUtil.SPID( "branson_run_sentinel" ), nUtil.SPID( "branson_run_sanctum" ) }
@@ -423,15 +423,14 @@ local function runKeys( s, t )
   if s.bulwark ~= nil and ( t >= s.bulwark.ends or m.Stunned( s.id ) ) then endBulwark( s ) end
 end
 
--- ---- the keys. The match hears only presses: the real one when the key goes down, and two from the launcher (30 ms apart)
--- when it comes up. A press while "down" is the end, the one right behind it only its twin: one of the three may get lost ----
-M.twin = 0.09                -- a second press this soon after the key came up belongs to it
-M.stale = 10                 -- nobody holds that long: then both presses of a key-up got lost, and this one is a new "down"
+-- ---- the keys: every press of W or R turns "down" into "up" and back; the launcher sends the one when the key comes up ----
+-- After this many seconds the key counts as up by itself, and the launcher (heldkeys.go, heldKeysMost) doesn't tell it came
+-- up: so if a press ever gets lost, down and up are right again by then
+M.holds = { w = 3.5, r = 9 }
 M.Key = function( s, name, abilityRank )
   local t, key, m = now(), s[ name ], modifier_Branson_Passive
   key.rank, key.heard = abilityRank, ( key.heard or 0 ) + 1
-  if not key.down and key.twin and t - key.up < m.twin then key.twin = false return end
-  if not key.down or t - key.since > m.stale then
+  if not key.down or t - key.since > m.holds[ name ] then
     key.down, key.since, key.used = true, t, false
     if name == "r" and s.spin == nil and s.charge >= ability_Branson_R_Spin.needs and alive( s.id ) and not m.Stunned( s.id ) and not s.pulling then
       key.used = true
@@ -439,7 +438,7 @@ M.Key = function( s, name, abilityRank )
     end
     return
   end
-  key.down, key.up, key.twin = false, t, true
+  key.down = false
   if name == "r" then
     if key.used then endSpin( s, t, true ) end
   elseif s.bulwark ~= nil then
@@ -500,17 +499,17 @@ end
 -- flies, stands or spins isn't on his arm (nGameObject.SetMaterialOnOrOff, as Moya's boomerang leaves her hand)
 local function worn( s, t )
   local m, word = modifier_Branson_Passive, ""
-  local on = {}
+  local arm, aura = {}, {}
   for kind = 1, 2 do
-    local here = s.spin == nil and not ( s.shield ~= nil and s.shield.kind == kind )
-    on[ kind ] = here and ( s.held == kind and "lit" or "dim" ) or "none"
-    word = word .. on[ kind ]
+    arm[ kind ] = s.spin == nil and not ( s.shield ~= nil and s.shield.kind == kind )
+    aura[ kind ] = s.spin ~= nil or arm[ kind ] and s.held == kind         -- in R they are out on the chains
+    word = word .. tostring( arm[ kind ] ) .. tostring( aura[ kind ] )
   end
   if word == s.wornAs and t - ( s.wornAt or 0 ) < 3 then return end   -- again now and then: his game may still have been loading
   s.wornAs, s.wornAt = word, t
   for kind = 1, 2 do
-    nGameObject.SetMaterialOnOrOff( s.id, m.lit[ kind ], on[ kind ] == "lit" )
-    nGameObject.SetMaterialOnOrOff( s.id, m.dim[ kind ], on[ kind ] == "dim" )
+    nGameObject.SetMaterialOnOrOff( s.id, m.arms[ kind ], arm[ kind ] )
+    nGameObject.SetMaterialOnOrOff( s.id, m.auras[ kind ], aura[ kind ] )
   end
 end
 -- he slams with the shield he isn't holding; while that one is planted, with the held one

@@ -7,7 +7,7 @@ nAbility.RegisterAbility( "modifier_Branson_Screen" )
 
 A[ nAbilityFns.Tick ] = function( p ) nThread.WaitForever() end
 A[ nAbilityFns.ClientActivate ] = function( p ) p.told = false end
--- The launcher on his PC has to know that he plays Branson: then it presses W and R twice when they come up (heldkeys.go).
+-- The launcher on his PC has to know that he plays Branson: then it presses W and R once more when they come up (heldkeys.go).
 -- An unknown ability name is harmless and lands in the game's own log, which the launcher reads.
 A[ nAbilityFns.ClientTick ] = function( p )
   nThread.WaitForXSeconds( 1, kObjIDNone )

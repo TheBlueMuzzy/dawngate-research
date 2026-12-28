@@ -30,16 +30,8 @@ S[25]=function() cast(W) return .1 end
 S[26]=function() cast(W) return .1 end
 S[27]=function() ok(s().held==T.k and s().swap and s().shield~=nil,'tap while the shield is planted: waits') cast(Q) return .9 end
 S[28]=function() ok(s().shield==nil and s().held==3-T.k and not s().swap,'shield back: swapped') p('the match heard W %d times',s().w.heard) end
--- the launcher's three presses: down, up, its twin; and each of them lost once
-S[29]=function() T.k=s().held cast(W) return .1 end
-S[30]=function() cast(W) return .03 end
-S[31]=function() cast(W) return .2 end
-S[32]=function() ok(s().held==3-T.k and not s().w.down,'down, up, twin: one swap') cast(W) return .03 end
-S[33]=function() cast(W) return .2 end
-S[34]=function() ok(s().held==T.k and not s().w.down,'the down got lost: still one swap') cast(W) return .1 end
-S[35]=function() cast(W) return .2 end
-S[36]=function() ok(s().held==3-T.k and not s().w.down,'the twin got lost: one swap') cast(W) return .1 end
-S[37]=function() s().w.since=s().w.since-11 cast(W) return .1 end
-S[38]=function() ok(s().w.down,'both ups lost: the next press is a down again') cast(W) return .03 end
-S[39]=function() cast(W) return .2 end
-S[40]=function() ok(s().held==T.k and not s().w.down,'and its tap swaps') end
+-- one press got lost, so the match thinks "down": 3.5 s later the next press is a down again, and its tap swaps
+S[29]=function() T.k=s().held cast(W) return 3.7 end
+S[30]=function() ok(s().w.down and s().bulwark==nil,'a key-up got lost') cast(W) return .1 end
+S[31]=function() cast(W) return .1 end
+S[32]=function() ok(s().held==3-T.k and not s().w.down,'right again: the tap swaps') end

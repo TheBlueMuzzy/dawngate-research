@@ -92,6 +92,15 @@ for kind, side in (('Sentinel', 'Right'), ('Sanctum', 'Left')):
     W = stiff[side]; full = W[:3, :3] @ H; q = ((p - ca) @ H.T + cb) @ W[:3, :3].T + W[:3, 3]; bone = [[BONES.index('arm_2_%s_1' % side[0]), 0, 0, 0], [1, 0, 0, 0]]
     save('arm_' + kind.lower(), *corners(o, lambda i: q[i], lambda i, n: full @ rot @ n, lambda i: bone))
     mid = (p.min(0) + p.max(0)) / 2; z = (p - mid) @ quarter.T; save('shield_' + kind.lower(), *corners(o, lambda i: z[i], lambda i, n: quarter @ rot @ n, lambda i: [0]))
+    # his barrier (ShieldBarriers pack): the shield's own pivot, so the same way to the arm and to the thrown shield. Sanctum: dome left, rings right on one picture
+    load('/barriers/ShieldBarriers/%s_Barrier.fbx' % kind); far, near_, tri, half = [], [], [], kind == 'Sanctum'
+    for o in [o for o in bpy.data.objects if o.type == 'MESH']:
+        p = at(o); q = ((p - ca) @ H.T + cb) @ W[:3, :3].T + W[:3, 3]; z = (p - mid) @ quarter.T; rot = np.array(o.matrix_world.to_3x3().normalized())
+        a, t = corners(o, lambda i: q[i], lambda i, n: full @ rot @ n, lambda i: bone); b, _ = corners(o, lambda i: z[i], lambda i, n: quarter @ rot @ n, lambda i: [0])
+        for v in a + b:
+            if half: v[6] = v[6] / 2 + (0 if 'Dome' in o.name else .5)
+        tri += [[k + len(near_) for k in c] for c in t]; near_ += a; far += b
+    save('aura_arm_' + kind.lower(), near_, tri); save('aura_far_' + kind.lower(), far, tri)
 
 # ---- textures: the game wants colour + glow (alpha), normals with green down, and a shine colour ----
 def png(path, a):
@@ -142,3 +151,6 @@ for name, src, size in (('outfit', CH + 'Outfit', 2048), ('head', CH + 'Head', 1
     if name[:6] == 'shield':   # a plain spot of dark metal, for the chain links that spin with it
         g = np.concatenate([col, glow], 2)[:1024 // 16 * 16].reshape(64, 16, 64, 16, 4); m_, v_ = g.mean((1, 3)), g.std((1, 3)).sum(-1); bad = v_ + abs(m_[..., :3].mean(-1) - .33) + 2 * np.ptp(m_[..., :3], axis=-1) + 9 * m_[..., 3]; y_, x_ = np.unravel_index(bad.argmin(), bad.shape)
         json.dump([(x_ + .5) / 64, (y_ + .5) / 64], open('%s/%s_steel.json' % (OUT, name), 'w')); print('steel', m_[y_, x_].round(2)); png('%s/%s_dim_D.png' % (OUT, name), np.concatenate([col * (1 - .55 * np.clip(glow * 1.6, 0, 1)), glow * .1], 2))   # the shield he isn't holding: its light is out
+# the barriers' pictures: light on black
+B_ = A + '/barriers/ShieldBarriers/textures/'; whole = lambda a: np.concatenate([a, np.ones((*a.shape[:2], 1))], 2)
+png(OUT + '/aura_sentinel_D.png', whole(pic(B_ + 'Sentinel_Barrier.png', 1024))); png(OUT + '/aura_sanctum_D.png', whole(np.concatenate([pic(B_ + 'Sanctum_Dome.png', 1024), pic(B_ + 'Sanctum_Ring.png', 1024)], 1)))

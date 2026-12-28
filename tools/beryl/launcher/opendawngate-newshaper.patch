@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..17765ee
+index 0000000..803d777
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,469 @@
+@@ -0,0 +1,478 @@
 +package content
 +
 +import (
@@ -80,7 +80,7 @@ index 0000000..17765ee
 +type NewRider struct {
 +	On    string   `json:"on"`              // the bone it goes along with
 +	Level bool     `json:"level,omitempty"` // it only starts there and lies flat the way that bone points: a chain. Its mesh runs along x from 0
-+	Fold  []string `json:"fold,omitempty"`  // From's moves (animstate names) in which it is out of sight
++	Fold  []string `json:"fold,omitempty"`  // moves in which it is out of sight: From's (animstate names) and the shaper's own (names of Moves)
 +	Only  []string `json:"only,omitempty"`  // the shaper's own moves (names of Moves) that show it, and nothing else does
 +}
 +
@@ -105,6 +105,8 @@ index 0000000..17765ee
 +	Normal   string               `json:"normal"`
 +	Specular string               `json:"specular"`
 +	Material map[string][]float32 `json:"material,omitempty"`
++	// Glow draws it as light added to what is behind it, black is clear: an aura. It takes only a diffuse picture.
++	Glow bool `json:"glow,omitempty"`
 +	// Name is what a script calls it by, to hide or show it: nGameObject.SetMaterialOnOrOff( id, nUtil.SPID( name ), false )
 +	Name string `json:"name,omitempty"`
 +}
@@ -113,7 +115,10 @@ index 0000000..17765ee
 +func (n NewShaper) BodyFiles() []string {
 +	var out []string
 +	for _, p := range n.Body {
-+		out = append(out, p.Mesh, p.Diffuse, p.Normal, p.Specular)
++		out = append(out, p.Mesh, p.Diffuse)
++		if !p.Glow {
++			out = append(out, p.Normal, p.Specular)
++		}
 +	}
 +	return out
 +}
@@ -351,7 +356,11 @@ index 0000000..17765ee
 +		if v.Name != "" && !newShaperEffect.MatchString(v.Name) {
 +			return fmt.Sprintf("body %d: name: letters, digits and _", i+1)
 +		}
-+		for _, p := range []string{v.Diffuse, v.Normal, v.Specular} {
++		pics := []string{v.Diffuse, v.Normal, v.Specular}
++		if v.Glow {
++			pics = pics[:1]
++		}
++		for _, p := range pics {
 +			if !newShaperArt.MatchString(p) || !strings.HasSuffix(p, ".png") {
 +				return fmt.Sprintf("body %d: diffuse, normal and specular: a .png of the art folder each", i+1)
 +			}
@@ -573,10 +582,10 @@ index a11d45a..43adebe 100644
  func startProcess(exe string, o StartOptions) (*Game, error) {
 diff --git a/server/internal/launcher/heldkeys.go b/server/internal/launcher/heldkeys.go
 new file mode 100644
-index 0000000..42ff054
+index 0000000..a5a8306
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys.go
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,101 @@
 +package launcher
 +
 +import (
@@ -588,8 +597,7 @@ index 0000000..42ff054
 +
 +// Held keys (Beryl-Dev, not in OpenDawngate): a new shaper's ability that lasts as long as its key is down. The game
 +// tells the match only that a key went down, never that it came up. So while the player plays such a shaper, this
-+// presses the key twice when it comes up. The ability's script takes a press while it thinks "down" as "let go" and the
-+// one right behind it as its twin: so a press that gets lost on its way can't leave down and up the wrong way round.
++// presses the key once more when it comes up; the ability's script takes every second press as "let go".
 +//
 +// It does nothing until the shaper's own script says so: that writes heldKeysOn into the game's log (a line the game
 +// logs for an ability name it doesn't know) when the player's shaper is one of these. Leaving the match ends it.
@@ -601,13 +609,18 @@ index 0000000..42ff054
 +	heldKeysLog string
 +)
 +
-+// heldKeys are the keys such abilities are on: W and R.
-+var heldKeys = []byte{'W', 'R'}
++// heldKeys are the keys such abilities are on, W and R, and how long a hold can last. After that the script counts the key
++// as up by itself and its coming up is not told: so if a press ever gets lost, down and up are right again by then.
++var (
++	heldKeys     = []byte{'W', 'R'}
++	heldKeysMost = []time.Duration{3500 * time.Millisecond, 9 * time.Second}
++)
 +
 +const (
 +	heldKeysTick  = 5 * time.Millisecond
 +	heldKeysAfter = 25 * time.Millisecond // the real key-up reaches the game first
-+	heldKeysTwin  = 30 * time.Millisecond // and the second press follows the first
++	// The game takes presses one by one, about 130 ms each, and loses some that come less than about 60 ms apart (measured).
++	heldKeysApart = 80 * time.Millisecond
 +)
 +
 +// heldKeysTail reads what the game adds to its log and keeps whether the last word was on.
@@ -651,32 +664,35 @@ index 0000000..42ff054
 +
 +// heldKey is one key: whether it is down, and whether it went down in the game.
 +type heldKey struct {
-+	down, ours bool
-+	left       int           // presses still to send
-+	at         time.Duration // when the next is due
++	down, ours  bool
++	since, last time.Duration // when it went down; the last press, the player's or ours
++	owed        int           // presses still to send. All presses are the same, so one may also follow the player's next
++	at          time.Duration // not before this
 +}
 +
-+// step says whether to press the key in the game now.
-+func (k *heldKey) step(down, inGame bool, now time.Duration) bool {
++// step says whether to press the key in the game now. most is how long a hold can last.
++func (k *heldKey) step(down, inGame bool, now, most time.Duration) bool {
 +	if down && !k.down {
-+		k.ours, k.left = inGame, 0 // the game gets this one itself
++		if k.ours, k.since = inGame, now; inGame {
++			k.last = now // the game gets this one itself
++		}
 +	}
-+	if !down && k.down && k.ours {
-+		k.left, k.at = 2, now+heldKeysAfter
++	if !down && k.down && k.ours && now-k.since < most {
++		k.owed, k.at = k.owed+1, now+heldKeysAfter
 +	}
 +	k.down = down
-+	if k.left == 0 || now < k.at {
++	if k.owed == 0 || now < k.at || now-k.last < heldKeysApart {
 +		return false
 +	}
-+	k.left, k.at = k.left-1, now+heldKeysTwin
++	k.owed, k.last = k.owed-1, now
 +	return true
 +}
 diff --git a/server/internal/launcher/heldkeys_test.go b/server/internal/launcher/heldkeys_test.go
 new file mode 100644
-index 0000000..fddaabd
+index 0000000..5d3c98b
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_test.go
-@@ -0,0 +1,123 @@
+@@ -0,0 +1,126 @@
 +package launcher
 +
 +import (
@@ -717,27 +733,30 @@ index 0000000..fddaabd
 +	want(true, "a new, shorter log")
 +}
 +
-+// keyMatch plays the match as Branson's script does (modifier_Branson_Passive.lua, M.Key).
++// keyMatch plays the match as Branson's script does (modifier_Branson_Passive.lua, M.Key), behind the game's line of
++// presses: one every 130 ms, and one that comes too soon after another is lost.
 +type keyMatch struct {
-+	down, used, twin bool
-+	swaps, holds     int
-+	since, up        time.Duration
-+	heard            []time.Duration // presses on their way
++	down, used   bool
++	swaps, holds int
++	since, free  time.Duration
++	last         time.Duration
++	line         int
++}
++
++func (m *keyMatch) press(now time.Duration) {
++	if m.last == 0 || now-m.last >= 60*time.Millisecond {
++		m.line++
++	}
++	m.last = now
 +}
 +
 +func (m *keyMatch) step(now time.Duration) {
-+	for len(m.heard) > 0 && now >= m.heard[0] {
-+		m.heard = m.heard[1:]
-+		switch {
-+		case !m.down && m.twin && now-m.up < 90*time.Millisecond:
-+			m.twin = false
-+		case !m.down:
++	if m.line > 0 && now >= m.free {
++		m.line, m.free = m.line-1, now+130*time.Millisecond
++		if !m.down || now-m.since > heldKeysMost[0] {
 +			m.down, m.since, m.used = true, now, false
-+		default:
-+			m.down, m.up, m.twin = false, now, true
-+			if !m.used {
-+				m.swaps++
-+			}
++		} else if m.down = false; !m.used {
++			m.swaps++
 +		}
 +	}
 +	if m.down && !m.used && now-m.since >= 400*time.Millisecond {
@@ -746,15 +765,15 @@ index 0000000..fddaabd
 +	}
 +}
 +
-+// playKey holds the key at the times of holds (from, to); lost says which presses never arrive.
-+func playKey(holds [][2]int, lag time.Duration, lost int) *keyMatch {
++// playKey holds the key at the times of holds (from, to); lost says which press never arrives.
++func playKey(holds [][2]int, lost int) *keyMatch {
 +	m, k, sent, was := &keyMatch{}, &heldKey{}, 0, false
 +	press := func(now time.Duration) {
 +		if sent++; sent != lost {
-+			m.heard = append(m.heard, now+lag)
++			m.press(now)
 +		}
 +	}
-+	for ms := 0; ms <= holds[len(holds)-1][1]+500; ms += 5 {
++	for ms := 0; ms <= holds[len(holds)-1][1]+1500; ms += 5 {
 +		now, down := time.Duration(ms)*time.Millisecond, false
 +		for _, h := range holds {
 +			down = down || ms >= h[0] && ms < h[1]
@@ -763,7 +782,7 @@ index 0000000..fddaabd
 +			press(now) // the real key reaches the game itself
 +		}
 +		was = down
-+		if k.step(down, true, now) {
++		if k.step(down, true, now, heldKeysMost[0]) {
 +			press(now)
 +		}
 +		m.step(now)
@@ -772,37 +791,37 @@ index 0000000..fddaabd
 +}
 +
 +func TestHeldKey(t *testing.T) {
-+	const lag = 40 * time.Millisecond
-+	taps := [][2]int{{100, 180}, {600, 660}, {800, 900}, {1500, 1530}, {1650, 1850}, {1950, 2000}}
-+	if m := playKey(taps, lag, 0); m.swaps != 6 || m.holds != 0 || m.down {
-+		t.Errorf("six taps: %d swaps, %d holds, down %v", m.swaps, m.holds, m.down)
-+	}
-+	if m := playKey([][2]int{{100, 1500}, {2500, 5600}}, lag, 0); m.swaps != 0 || m.holds != 2 || m.down {
-+		t.Errorf("two holds: %d swaps, %d holds, down %v", m.swaps, m.holds, m.down)
-+	}
-+	// any one press gets lost: every tap still swaps, and what comes after is the right way round
-+	for n := 1; n <= 15; n++ {
-+		if m := playKey([][2]int{{100, 180}, {1100, 1180}, {2100, 2180}, {3100, 3180}, {4100, 4180}}, lag, n); m.swaps != 5 || m.holds != 0 || m.down {
-+			t.Errorf("press %d lost: %d swaps, %d holds, down %v", n, m.swaps, m.holds, m.down)
++	want := func(what string, m *keyMatch, swaps, holds int) {
++		t.Helper()
++		if m.swaps != swaps || m.holds != holds {
++			t.Errorf("%s: %d swaps, %d holds, want %d and %d", what, m.swaps, m.holds, swaps, holds)
 +		}
 +	}
-+	// one of a hold's: it still ends, and the tap after it swaps
-+	for n := 2; n <= 3; n++ {
-+		if m := playKey([][2]int{{100, 1500}, {2500, 2580}}, lag, n); m.swaps != 1 || m.holds != 1 || m.down {
-+			t.Errorf("hold, press %d lost: %d swaps, %d holds, down %v", n, m.swaps, m.holds, m.down)
-+		}
++	want("taps", playKey([][2]int{{100, 180}, {600, 660}, {800, 900}, {1500, 1530}, {1850, 2050}}, 0), 5, 0)
++	want("very short taps", playKey([][2]int{{100, 115}, {400, 420}, {700, 710}}, 0), 3, 0)
++	var fast [][2]int
++	for i := range 8 {
++		fast = append(fast, [2]int{100 + 180*i, 150 + 180*i})
++	}
++	want("eight fast taps, then a calm one", playKey(append(fast, [2]int{3000, 3080}), 0), 9, 0)
++	want("a hold, a long one, a tap", playKey([][2]int{{100, 1500}, {2500, 7600}, {8500, 8580}}, 0), 1, 2)
++	// any press gets lost: a while later all is right again
++	for n := 1; n <= 4; n++ {
++		calm := playKey([][2]int{{100, 180}, {600, 680}}, n)
++		m := playKey([][2]int{{100, 180}, {600, 680}, {6000, 6080}, {7000, 7080}, {8000, 9000}}, n)
++		want("one lost", m, calm.swaps+2, calm.holds+1)
 +	}
 +	// down in another window: not ours
 +	k := &heldKey{}
 +	for i, s := range []struct{ down, front bool }{{true, false}, {true, true}, {false, true}, {false, true}} {
-+		if k.step(s.down, s.front, time.Duration(i)*100*time.Millisecond) {
++		if k.step(s.down, s.front, time.Duration(i)*100*time.Millisecond, time.Hour) {
 +			t.Error("pressed for a key that went down in another window")
 +		}
 +	}
 +}
 diff --git a/server/internal/launcher/heldkeys_windows.go b/server/internal/launcher/heldkeys_windows.go
 new file mode 100644
-index 0000000..defd3d7
+index 0000000..066be29
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_windows.go
 @@ -0,0 +1,76 @@
@@ -863,7 +882,7 @@ index 0000000..defd3d7
 +				s, _, _ := procGetAsyncKeyState.Call(uintptr(vk))
 +				down = s&0x8000 != 0
 +			}
-+			if keys[i].step(down, front, time.Since(began)) {
++			if keys[i].step(down, front, time.Since(began), heldKeysMost[i]) {
 +				pressKey(pid, vk)
 +			}
 +		}
@@ -1133,7 +1152,7 @@ index 0000000..ff9136d
 +}
 diff --git a/server/internal/setup/modc/newmoves_test.go b/server/internal/setup/modc/newmoves_test.go
 new file mode 100644
-index 0000000..f12cc7a
+index 0000000..2b53fe2
 --- /dev/null
 +++ b/server/internal/setup/modc/newmoves_test.go
 @@ -0,0 +1,93 @@
@@ -1211,8 +1230,8 @@ index 0000000..f12cc7a
 +	}
 +	for bone, r := range list[0].Riders {
 +		for _, state := range []string{"selected", "sculptor_idle_lobby", "sculptor_death", "flail", "branson_stand_sentinel", "branson_slam_sanctum", "branson_spin_round"} {
-+			want := 1.0
-+			if slices.Contains(r.Fold, state) || len(r.Only) > 0 && !slices.Contains(r.Only, strings.TrimPrefix(state, "branson_")) {
++			want, own := 1.0, strings.TrimPrefix(state, "branson_")
++			if slices.Contains(r.Fold, state) || slices.Contains(r.Fold, own) || len(r.Only) > 0 && !slices.Contains(r.Only, own) {
 +				want = 0.001
 +			}
 +			if got := size(state, bone); math.Abs(got-want) > 1e-4 {
@@ -2124,10 +2143,10 @@ index 0000000..eae478d
 +}
 diff --git a/server/internal/setup/skins/newbody.go b/server/internal/setup/skins/newbody.go
 new file mode 100644
-index 0000000..ada761a
+index 0000000..d2e0c81
 --- /dev/null
 +++ b/server/internal/setup/skins/newbody.go
-@@ -0,0 +1,244 @@
+@@ -0,0 +1,285 @@
 +package skins
 +
 +// A new shaper's own body (content.NewBodyPiece; Beryl-Dev, not in OpenDawngate): weighted meshes of ours on the base
@@ -2230,6 +2249,44 @@ index 0000000..ada761a
 +	return m, nil
 +}
 +
++// glowMaterial makes a body's material one that adds light: shader labsUnlitAdditive as Basko's burning axe has it
++// (heroes/Enforcer/shared/models/speedaxe.bmdl). Shipped shapers mix such a material with labsHero on one body too.
++func glowMaterial(mat *bmdl.Node) {
++	named := func(field, name string, more map[string]any) *bmdl.Node {
++		f := map[string]any{field: name, field + "_hash": bmdl.FNV1(name)}
++		for k, v := range more {
++			f[k] = v
++		}
++		return &bmdl.Node{F: f}
++	}
++	like := func(list string, made []*bmdl.Node) { // the node kind the reader gave this list
++		old, _ := mat.F[list].([]*bmdl.Node)
++		for i, m := range made {
++			c := old[0].Clone()
++			c.F = m.F
++			made[i] = c
++		}
++		mat.F[list] = made
++	}
++	var params, streams []*bmdl.Node
++	for _, p := range []struct {
++		name     string
++		at, size uint32
++	}{{"DiffuseTint", 0, 4}, {"OffsetUV", 4, 2}, {"TileUV", 6, 2}, {"EmissiveLevel", 8, 1}, {"GlowLevel", 11, 1}} {
++		params = append(params, named("name", p.name, map[string]any{"offset": p.at, "size": p.size}))
++	}
++	for _, s := range [][2]string{{"Position", "position"}, {"UV0", "uv:map1"}} {
++		streams = append(streams, named("name", s[0], map[string]any{"source": s[1], "source_hash": bmdl.FNV1(s[1])}))
++	}
++	like("params", params)
++	like("streams", streams)
++	like("textures", []*bmdl.Node{named("slot", "diffuseMap", map[string]any{"path": "", "path_hash": uint32(0)})})
++	mat.F["shader"], mat.F["shader_hash"] = "labsUnlitAdditive", bmdl.FNV1("labsUnlitAdditive")
++	mat.F["flags"], mat.F["values"] = uint32(1), []float32{1, 1, 1, 1, 0, 0, 1, 1, .15, 0, 0, .12}
++	mat.F["param_count"], mat.F["stream_count"] = uint32(len(params)), uint32(len(streams))
++	mat.F["texture_count"], mat.F["value_count"] = uint32(1), uint32(12)
++}
++
 +// ownBody puts the pieces into made, the shaper's copy of the base's model and textures.
 +func ownBody(n content.NewShaper, hero string, made *art) error {
 +	at := -1
@@ -2277,7 +2334,6 @@ index 0000000..ada761a
 +		}
 +		var vb, ib []byte
 +		tan := mesh.tangents()
-+		own := len(n.Riders[dm.BoneNames[int(mesh.Vertices[0][8])]].Only) > 0
 +		far := float32(0)
 +		for q, v := range mesh.Vertices {
 +			t := tan[q]
@@ -2285,6 +2341,7 @@ index 0000000..ada761a
 +			encodePartVertex([]float64{v[0], v[1], v[2], v[3], v[4], v[5], t[0], t[1], t[2], t[3], v[6], v[7], 0, 0, 0, 0,
 +				v[12], v[13], v[14], v[15]}, [4]int{int(v[8]), int(v[9]), int(v[10]), int(v[11])}, out)
 +			vb = append(vb, out...)
++			own := len(n.Riders[dm.BoneNames[int(v[8])]].Only) > 0
 +			for k := 0; k < 3; k++ {
 +				if own {
 +					far = max(far, float32(math.Abs(v[k])))
@@ -2293,7 +2350,7 @@ index 0000000..ada761a
 +				lo[k], hi[k] = min(lo[k], float32(v[k])), max(hi[k], float32(v[k]))
 +			}
 +		}
-+		if own {
++		if far > 0 {
 +			far += 10 // it turns around him, from his hand
 +			reach[i] = boundsOf([3]float32{-far, -far, -far}, [3]float32{far, far, far})
 +		}
@@ -2303,6 +2360,9 @@ index 0000000..ada761a
 +			}
 +		}
 +		me, part, mat := me0.Clone(), part0.Clone(), mat0.Clone()
++		if p.Glow {
++			glowMaterial(mat)
++		}
 +		me.F["name"], me.F["name_hash"], me.F["material"] = name, bmdl.FNV1(name), uint32(i)
 +		me.F["vertices"], me.F["indices"] = vb, ib
 +		me.F["vertex_count"], me.F["index_count"] = uint32(len(mesh.Vertices)), uint32(len(ib)/2)
@@ -2335,7 +2395,7 @@ index 0000000..ada761a
 +			pics = append(pics, snap.File{Name: to, Data: b})
 +			set++
 +		}
-+		if set != 3 {
++		if set != 3 && !(p.Glow && set == 1) {
 +			return fmt.Errorf("%s has %d of the diffuse, normal and specular maps", n.From, set)
 +		}
 +		meshes, parts, mats = append(meshes, me), append(parts, part), append(mats, mat)
@@ -3559,7 +3619,7 @@ index 0000000..1cc8b11
 +}
 diff --git a/server/internal/setup/skins/newmoves.go b/server/internal/setup/skins/newmoves.go
 new file mode 100644
-index 0000000..5a56531
+index 0000000..60183dd
 --- /dev/null
 +++ b/server/internal/setup/skins/newmoves.go
 @@ -0,0 +1,393 @@
@@ -3935,7 +3995,7 @@ index 0000000..5a56531
 +		}
 +		folded := func(r string) bool { // a rider that belongs to some moves shows only in those
 +			o := n.Riders[r].Only
-+			return len(o) > 0 && !slices.Contains(o, k)
++			return len(o) > 0 && !slices.Contains(o, k) || slices.Contains(n.Riders[r].Fold, k)
 +		}
 +		if b, err = movers[v.From].movedBanim(like, name, a, v, riders, folded); err != nil {
 +			return nil, "", fmt.Errorf("%s: %w", k, err)

@@ -67,9 +67,9 @@ const effects = {
   branson_plant: { ...drawn(ring(5, [.95, .75, .5], .4, [1, .8, .35, 0]), dust(26, 2.2, [4, 9]), sparks(30, [.95, .75, .5], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   branson_smash: { ...drawn(ring(5.5, [.95, .75, .5], .45, [1, .8, .35, 0]), dust(24, 2.5, [4, 8]), sparks(34, [.95, .7, .45], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   branson_hooked: drawn(sparks(8, [.85, .85, .9], [2, 5], .3)),
-  // borrowed from shapers who do the same thing [M]: Kahgen's hook, Petrus's spin; Salous's dash is below
+  // borrowed from shapers who do the same thing [M]: Kahgen's hook, Petrus's spin
   branson_pull_hit: { from: 'raider_default_R_pull_hit_effect', sound: 'Play_Raider_Ult_hit' },
-  branson_spin_arms: { from: 'artificer_default_spin_armGlow', scale: 3 },
+  branson_spin_arms: { from: 'artificer_default_spin_armGlow', scale: 2.6 },
   branson_spin_hit: { from: 'artificer_default_spin_impact', sound: 'Play_Artificer_E_hit' },
   branson_roar: drawn(ring(8, [1, .25, .15], .4, [.9, .7, .3, 0], .15)),
   branson_blast: { ...drawn(ring(SPIN, ORANGE, .5, [1, .9, .4, 0], .1), ring(SPIN, PURPLE, .7, [1, .9, .4, 0], .05), dust(40, 3, [12, 30]), sparks(60, ORANGE, [16, 42], .7), sparks(60, PURPLE, [16, 42], .7)), sound: 'Play_KOM_E_big_pod_land' },
@@ -77,7 +77,6 @@ const effects = {
 }
 for (const [name, c] of Object.entries(KINDS)) {
   const hue = name === 'sentinel' ? 28 : 272
-  effects['branson_dash_' + name] = { from: 'salous_default_echo_dash_effect', hue, sound: 'Play_Salous_Q_dash' }
   effects['branson_hook_' + name] = { from: 'raider_default_R_return_hook_effect', hue }
   effects['branson_hit_' + name] = drawn(sparks(18, c, [4, 9], .5))
   effects['branson_swap_' + name] = drawn(sparks(14, c, [2, 5]), ring(1.8, c, .3, [.9, .6, 0]))
@@ -110,16 +109,17 @@ const SHINE = { DiffuseTint: [1, 1, 1], SpecularTint: [1, 1, 1], ReflectTint: [.
 const look = (p, dim = '') => ({ diffuse: `branson_${p}${dim}_d.png`, normal: `branson_${p}_n.png`, specular: `branson_${p}_s.png` })
 const model = kind => ({ from: 'snowQueen_crystala', mesh: REAL ? `branson_shield_${kind}.json` : 'shield.json', animations: 'shield_moves.json',
   ...(REAL ? look('shield_' + kind) : { diffuse: `shield_${kind}_d.png`, normal: 'shield_n.png', specular: 'shield_s.png' }), material: SHINE })
-// his body: the shields on his arms are there twice, lit (the held one) and dark; the scripts show one of the two or none. The lit one is the big one and rides on a bone of its own (riders)
+// his body. A shield on his arm shows unless it is thrown; its aura shows while he holds it, and both show in R (modifier_Branson_Passive.lua, worn)
 const GLOW = { EmissiveLevel: [.8], GlowLevel: [.3] }
 const body = [{ mesh: 'branson_outfit.mesh', ...look('outfit'), material: GLOW }, { mesh: 'branson_head.mesh', ...look('head'), material: { EmissiveLevel: [0], GlowLevel: [0] } },
-  ...Object.keys(KINDS).flatMap(k => ['dim', 'lit'].map(l => ({ mesh: `branson_arm_${k}${l === 'lit' ? '_big' : ''}.mesh`, ...look('shield_' + k, l === 'dim' ? '_dim' : ''), material: GLOW, name: `branson_${k}_${l}` }))),
+  ...Object.keys(KINDS).map(k => ({ mesh: `branson_arm_${k}.mesh`, ...look('shield_' + k), material: GLOW, name: `branson_${k}_arm` })),
+  ...Object.keys(KINDS).map(k => ({ mesh: `branson_aura_${k}.mesh`, diffuse: `branson_aura_${k}_d.png`, glow: true, name: `branson_${k}_aura` })),
   ...Object.keys(KINDS).map(k => ({ mesh: `branson_chain_${k}.mesh`, ...look('orbit_' + k), material: GLOW, name: `branson_${k}_chain` }))]
 fs.writeFileSync(path.join(art, 'shield_moves.json'), JSON.stringify({ idle: { length: 1, loop: true }, death: { length: 1, loop: false } }))
 // bones nothing else hangs on (Renzo's fingers; his hands are fists): the big shields ride along with his forearms, out of sight in every move
 // that also plays where no script runs (shaper select, cards, end of a match), so the normal ones show there. The chains of R only show in R
 const NO_SCRIPT = ['sculptor_idle_only', 'sculptor_idle', 'sculptor_idle_lobby', 'idle_lobby_test', 'selected', 'hover_collectioncard', 'bake_collectioncard', 'collectioncard', 'victory_idle1', 'victory_idle2', 'defeat_idle1', 'defeat_idle2']
-const riders = { finger_1_R_1: { on: 'arm_2_R_1', fold: NO_SCRIPT }, finger_1_L_1: { on: 'arm_2_L_1', fold: NO_SCRIPT },
+const riders = { finger_1_R_1: { on: 'arm_2_R_1', fold: [...NO_SCRIPT, 'spin_round'] }, finger_1_L_1: { on: 'arm_2_L_1', fold: [...NO_SCRIPT, 'spin_round'] },
   finger_1_R_2: { on: 'arm_3_R_1', level: true, only: ['spin_round'] }, finger_1_L_2: { on: 'arm_3_L_1', level: true, only: ['spin_round'] } }
 // the arm with the held shield hangs lower than Raina's, so his face shows over it [M]: which way upper arm and forearm point (x = to that arm's side, y = forward, z = up)
 const LOW = Object.fromEntries(['stand', 'run', 'stop'].map(n => [n, [[.45, .62, -.8], [-.75, .5, -.35]]]))

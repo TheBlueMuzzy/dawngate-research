@@ -40,21 +40,6 @@
       },
       {
         "mesh": "branson_arm_sentinel.mesh",
-        "diffuse": "branson_shield_sentinel_dim_d.png",
-        "normal": "branson_shield_sentinel_n.png",
-        "specular": "branson_shield_sentinel_s.png",
-        "material": {
-          "EmissiveLevel": [
-            0.8
-          ],
-          "GlowLevel": [
-            0.3
-          ]
-        },
-        "name": "branson_sentinel_dim"
-      },
-      {
-        "mesh": "branson_arm_sentinel_big.mesh",
         "diffuse": "branson_shield_sentinel_d.png",
         "normal": "branson_shield_sentinel_n.png",
         "specular": "branson_shield_sentinel_s.png",
@@ -66,25 +51,10 @@
             0.3
           ]
         },
-        "name": "branson_sentinel_lit"
+        "name": "branson_sentinel_arm"
       },
       {
         "mesh": "branson_arm_sanctum.mesh",
-        "diffuse": "branson_shield_sanctum_dim_d.png",
-        "normal": "branson_shield_sanctum_n.png",
-        "specular": "branson_shield_sanctum_s.png",
-        "material": {
-          "EmissiveLevel": [
-            0.8
-          ],
-          "GlowLevel": [
-            0.3
-          ]
-        },
-        "name": "branson_sanctum_dim"
-      },
-      {
-        "mesh": "branson_arm_sanctum_big.mesh",
         "diffuse": "branson_shield_sanctum_d.png",
         "normal": "branson_shield_sanctum_n.png",
         "specular": "branson_shield_sanctum_s.png",
@@ -96,7 +66,19 @@
             0.3
           ]
         },
-        "name": "branson_sanctum_lit"
+        "name": "branson_sanctum_arm"
+      },
+      {
+        "mesh": "branson_aura_sentinel.mesh",
+        "diffuse": "branson_aura_sentinel_d.png",
+        "glow": true,
+        "name": "branson_sentinel_aura"
+      },
+      {
+        "mesh": "branson_aura_sanctum.mesh",
+        "diffuse": "branson_aura_sanctum_d.png",
+        "glow": true,
+        "name": "branson_sanctum_aura"
       },
       {
         "mesh": "branson_chain_sentinel.mesh",
@@ -379,7 +361,8 @@
           "victory_idle1",
           "victory_idle2",
           "defeat_idle1",
-          "defeat_idle2"
+          "defeat_idle2",
+          "spin_round"
         ]
       },
       "finger_1_L_1": {
@@ -396,7 +379,8 @@
           "victory_idle1",
           "victory_idle2",
           "defeat_idle1",
-          "defeat_idle2"
+          "defeat_idle2",
+          "spin_round"
         ]
       },
       "finger_1_R_2": {
@@ -871,7 +855,7 @@
       },
       "branson_spin_arms": {
         "from": "artificer_default_spin_armGlow",
-        "scale": 3
+        "scale": 2.6
       },
       "branson_spin_hit": {
         "from": "artificer_default_spin_impact",
@@ -1265,11 +1249,6 @@
           }
         ]
       },
-      "branson_dash_sentinel": {
-        "from": "salous_default_echo_dash_effect",
-        "hue": 28,
-        "sound": "Play_Salous_Q_dash"
-      },
       "branson_hook_sentinel": {
         "from": "raider_default_R_return_hook_effect",
         "hue": 28
@@ -1511,11 +1490,6 @@
             ]
           }
         ]
-      },
-      "branson_dash_sanctum": {
-        "from": "salous_default_echo_dash_effect",
-        "hue": 272,
-        "sound": "Play_Salous_Q_dash"
       },
       "branson_hook_sanctum": {
         "from": "raider_default_R_return_hook_effect",

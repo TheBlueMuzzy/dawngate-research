@@ -1,5 +1,5 @@
 -- Branson W, Sentinel & Sanctum. A tap swaps shields, holding is Bulwark. The match never sees a key come up, so the launcher
--- sends two more W when the held key is let go (modifier_Branson_Passive, M.Key). (No launcher help: press again to let go.)
+-- sends one more W when the held key is let go (modifier_Branson_Passive, M.Key). (No launcher help: press again to let go.)
 -- It must arrive also while he is stunned, or down and up would swap places: requiresAgent = false, no CanUse.
 ability_Branson_W_Shields = nAbility.create()
 local W = ability_Branson_W_Shields
