@@ -38,8 +38,15 @@ W[ nAbilityFns.TranslateToken ] = function( p )
   local w = ability_Branson_W_Shields
   p.translatedToken = 0
   if p.token == "block" or p.token == "heal" then p.translatedToken = nAbility.GetRankedValue( w[ p.token ], p.rank ) * 100
-  elseif p.token == "taunt" then p.translatedToken = nAbility.GetRankedValue( w.taunt, p.rank )
-  elseif p.token == "longest" or p.token == "immune" then p.translatedToken = w[ p.token ] end
+  elseif p.token == "immune" then p.translatedToken = w.immune
+  else  -- the game rounds a number in a text, so 1.8 is written as 1 and 8
+    local tenths = string.sub( p.token, -6 ) == "Tenths"
+    local name = tenths and string.sub( p.token, 1, -7 ) or p.token
+    local v = name == "taunt" and nAbility.GetRankedValue( w.taunt, p.rank ) or name == "longest" and w.longest
+    if not v then return 0 end
+    local all = math.floor( v * 10 + 0.5 )
+    p.translatedToken = tenths and all % 10 or math.floor( all / 10 )
+  end
   return p.translatedToken
 end
 W[ nAbilityFns.GetIcon ] = function( p )

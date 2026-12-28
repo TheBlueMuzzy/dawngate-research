@@ -6,7 +6,7 @@ S[4]=function() local x=s().shield ok(x and x.phase=='planted' and near(dist(pos
 S[5]=function() cast(W) return .1 end
 S[6]=function() p('can E, F be moved: %s %s, kind %s %s, immune %s',tostring(modifier_Branson_Passive.CanMove(T.e)),tostring(modifier_Branson_Passive.CanMove(T.f)),tostring(nGameObject.GetNPCType(T.e)),tostring(nGameObject.IsStructure(T.e)),tostring(val(T.e,'ImmuneToKnockback'))) ok(s().held==1,'swap is locked while planted') put(T.e,10,1.5) cast(Q) return .5 end
 S[7]=function() ok(gap(T.b,T.e)<3.6,'E hooked to %.1f m',gap(T.b,T.e)) ok(near(dist(pos(T.f),at(14,0)),0,.6),'F behind the shield stayed (moved %.1f)',dist(pos(T.f),at(14,0))) ok(s().shield==nil,'shield home') local a=hp(T.e) T.h=a
-  p('Q cooldown left %.1f (rank 5: 10)',nAbility.GetCooldownRemaining(T.b,Q) or -1) ok(cast(Q,at(12,0))~=nil and true,'asked during cooldown') return .5 end
+  p('Q cooldown left %.1f (rank 5: 8)',nAbility.GetCooldownRemaining(T.b,Q) or -1) ok(cast(Q,at(12,0))~=nil and true,'asked during cooldown') return .5 end
 S[8]=function() ok(s().shield==nil,'cooldown holds') nAbility.SetCooldownRemaining(T.b,0,Q) put(T.e,0,8) put(T.f,6,8) return .2 end
 S[9]=function() cast(Q,at(12,0)) return .8 end
 S[10]=function() ok(s().shield and s().shield.phase=='planted','second one planted') cast(E) return .15 end
