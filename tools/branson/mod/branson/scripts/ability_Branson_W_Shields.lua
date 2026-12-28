@@ -6,17 +6,16 @@ local W = ability_Branson_W_Shields
 
 -- ===== values to play with =====
 W.tap = 0.35                                 -- let go sooner than this = a tap
-W.longest = 2.5                              -- Bulwark ends by itself after this many seconds
 W.block = { 0.50, 0.55, 0.60, 0.65, 0.70 }   -- of the held shield's damage type
 W.heal = { 0.20, 0.225, 0.25, 0.275, 0.30 }  -- of what Bulwark blocked, as Health
-W.taunt = { 1, 1.2, 1.4, 1.6, 1.8 }          -- seconds
+W.taunt = { 1, 1.2, 1.4, 1.6, 1.8 }          -- seconds the taunt lasts, and so how long he can hold it: letting go or a stun ends both [M]
 W.radius = { 8 }                             -- the taunt's reach
 W.immune = 6                                 -- seconds after a taunt ended until the same enemy can be taunted again
 W.burst = { 40, 65, 90, 115, 140 }           -- letting go hits everyone in the taunt's reach, the held shield's type ...
 W.damageCoefficient = 0.4                    -- ... + this much of his Power
 W.burstBlocked = 0.25                        -- ... + this part of what Bulwark blocked
 W.burstAgain = 6                             -- seconds until the same enemy can be hit by it again (W has no cooldown)
-W.slow = 0.4                                 -- he walks this much slower
+W.slow = 0.15                                -- he walks this much slower
 -- ===============================
 
 W.cooldown = { 0 }
@@ -50,7 +49,7 @@ W[ nAbilityFns.TranslateToken ] = function( p )
   else  -- the game rounds a number in a text, so 1.8 is written as 1 and 8
     local tenths = string.sub( p.token, -6 ) == "Tenths"
     local name = tenths and string.sub( p.token, 1, -7 ) or p.token
-    local v = name == "taunt" and nAbility.GetRankedValue( w.taunt, p.rank ) or name == "longest" and w.longest
+    local v = name == "taunt" and nAbility.GetRankedValue( w.taunt, p.rank )
     if not v then return 0 end
     local all = math.floor( v * 10 + 0.5 )
     p.translatedToken = tenths and all % 10 or math.floor( all / 10 )

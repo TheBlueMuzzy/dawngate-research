@@ -206,3 +206,9 @@ Tools: `free_stats.js` (vim of free stats, his match 2026-12-28 13:46 replayed: 
 - Not a bug: Q refused after W in a test = Desecrator's passive (his basic attack silences 0.75 s). While he is SILENCED the match hears no W either: a key let go then isn't heard, Bulwark runs to its end (2.5 s) and down/up are right again after 3.5 s (M.holds).
 - Real client 16:50: auras, W calm 6/6, walking 6/6, holds right; 8 very fast taps: 4 swaps and a false Bulwark (seen in 2 of 4 runs that afternoon), OPEN.
 - Not answered yet: particles bigger and brighter, or subtle.
+
+### [M] 2026-12-28 ~18:35, W's hold, after reading Galio's numbers
+- "it's not a charge up taunt like galeo ... but the duration of the taunt is how long the W should be able to be held for"; self-slow 15%; "if he is stunned, he stops the ability as per usual"; Claude makes the first version of the ring picture.
+- BUILT: the hold lasts as long as the taunt (1/1.2/1.4/1.6/1.8 s, W.taunt); letting go, a stun or death ends the taunt at once (nModifier.SetRemainingDuration; MarkForDelete does nothing from outside); 6 s of immunity from that moment. Waves: art/wave.js, branson_bulwark_<kind>. Test: hosttest/hold.lua.
+- Galio (LoL wiki, 26.23), for later: radius 175-350 units over 1.25 s (5-10 m here at 34 units a metre), taunt 0.5-1.5 s on RELEASE, self-slow 15%. Our radius stays 8 m until he says otherwise.
+- Q flies at 80% (80 out, 60 back) [M]. He hasn't played this version yet.

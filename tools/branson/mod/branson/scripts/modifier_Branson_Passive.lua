@@ -293,6 +293,11 @@ local function endBulwark( s, burst )
   if b == nil then return end
   if b.look ~= nil then nEffect.DestroyEffect( s.id, false, b.look ) end
   s.bulwark = nil
+  for key, who in pairs( b.taunted ) do                   -- the taunt ends with the hold
+    s.immune[ key ] = now() + w.immune
+    local one = nObjectManager.IsValidObject( who ) and nModifier.GetFirstModifierByGUIDAndCaster( who, m.tauntMod, s.id )
+    if one and one ~= kObjIDNone then nModifier.SetRemainingDuration( one, 0.01 ) end
+  end
   if not burst or not alive( s.id ) then return end
   s.burstAt = s.burstAt or {}
   show( s, "branson_burst_" .. m.colours[ s.held ], nil, s.id )
@@ -307,13 +312,13 @@ local function endBulwark( s, burst )
 end
 local function startBulwark( s, t )
   local w, m = ability_Branson_W_Shields, modifier_Branson_Passive
-  s.bulwark = { blocked = 0, ends = t + w.longest, rank = s.w.rank or 1, look = keepShowing( s, "branson_bulwark_" .. m.colours[ s.held ], s.id ) }
-  show( s, "branson_roar", nil, s.id )
+  s.bulwark = { blocked = 0, taunted = {}, ends = t + nAbility.GetRankedValue( w.taunt, s.w.rank or 1 ), rank = s.w.rank or 1, look = keepShowing( s, "branson_bulwark_" .. m.colours[ s.held ], s.id ) }
   local long = nAbility.GetRankedValue( w.taunt, s.bulwark.rank )
   for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), w.radius[ 1 ] ) ) do
     local key = tostring( who )
     if not nGameObject.IsStructure( who ) and m.CanMove( who ) and t >= ( s.immune[ key ] or 0 ) then
       s.immune[ key ] = t + long + w.immune
+      s.bulwark.taunted[ key ] = who
       local params = nTable.CreateTable()
       nTable.SetTableValue( params, "duration", long )
       nModifier.RequestModifier( who, s.id, m.tauntMod, s.p.snapshot, 1, kZeroVector, params )

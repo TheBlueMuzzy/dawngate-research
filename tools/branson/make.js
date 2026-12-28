@@ -57,6 +57,9 @@ const mix = (c, k) => c.map(v => +(v + (1 - v) * k).toFixed(3))
 const ring = (r, c, life, alpha, from = .4) => ({ picture: 'ring_edge', ground: true, burst: true, life: [life, life], size: [from, .75, .95, 1].map(k => +(k * r * W).toFixed(2)), alpha, color: [mix(c, .3)] })
 const sparks = (n, c, speed, size = .4) => ({ picture: 'spark', light: true, burst: true, life: [.25, .7], rate: [n], at: [0, 0, 1.3], dirMin: [-1, -1, -.1], dirMax: [1, 1, .9], speed, force: [0, 0, -14], drag: 1, size: [size, +(size * .7).toFixed(2), 0], sizeVary: .4, alpha: [1, 1, 0], color: [mix(c, .35), c], stretch: 1.5 })
 const dust = (n, ringR, speed) => ({ picture: 'smoke', burst: true, tiles: [2, 2], anyFrame: true, life: [.6, 1.2], rate: [n], ring: ringR, ringWidth: .3, at: [0, 0, .4], dirMin: [-1, -1, .05], dirMax: [1, 1, .3], speed, drag: 2.5, size: [.9, 2.2, 3], sizeVary: .3, alpha: [.5, .3, 0], color: [[.86, .8, .74]], turnVary: 1, turn: [0, .12] })
+// the taunt while he holds W: see-through waves that shrink from its edge to him, one after the other [M: as he remembers Galio's]. TAUNT = W.radius
+const TAUNT = 8, wave = (c, late) => { const at = Array.from({ length: 13 }, (_, i) => (i / 12 + late) % 1)
+  return { picture: 'taunt_wave', ground: true, life: [1, 1], size: at.map(k => +((TAUNT - (TAUNT - 1) * k) * W).toFixed(2)), alpha: at.map(k => +(.75 * Math.min(1, k * 5, (1 - k) * 2.5)).toFixed(2)), color: [mix(c, .15)] } }
 const drawn = (...layers) => ({ from: FROM, layers })
 const BOTH = [.85, .4, .55]
 const rim = c => ({ picture: 'spark', light: true, life: [.2, .45], rate: [110], ring: SPIN, ringWidth: .06, at: [0, 0, 1.4], speed: [1, 3], size: [.5, .4, 0], sizeVary: .4, alpha: [.8, .6, 0], color: [c] })
@@ -72,7 +75,6 @@ const effects = {
   branson_spin_arms: { from: 'artificer_default_spin_armGlow', scale: 2.6 },
   branson_spin_hit: { from: 'artificer_default_spin_impact', sound: 'Play_Artificer_E_hit' },
   ...Object.fromEntries(Object.entries(KINDS).map(([k, c]) => ['branson_burst_' + k, { ...drawn(ring(8, c, .4, [1, .9, .4, 0], .15), dust(20, 2, [6, 14]), sparks(36, c, [10, 22], .5)), sound: 'Play_Sculptor_E_hit' }])),
-  branson_roar: drawn(ring(8, [1, .25, .15], .4, [.9, .7, .3, 0], .15)),
   branson_blast: { ...drawn(ring(SPIN, ORANGE, .5, [1, .9, .4, 0], .1), ring(SPIN, PURPLE, .7, [1, .9, .4, 0], .05), dust(40, 3, [12, 30]), sparks(60, ORANGE, [16, 42], .7), sparks(60, PURPLE, [16, 42], .7)), sound: 'Play_KOM_E_big_pod_land' },
   branson_spin: drawn({ picture: 'ring_edge', ground: true, life: [2, 2], size: [+(SPIN * W).toFixed(2)], turn: [0, 1], alpha: [.22], color: [BOTH] }, rim(ORANGE), rim(PURPLE)),
 }
@@ -81,7 +83,7 @@ for (const [name, c] of Object.entries(KINDS)) {
   effects['branson_hook_' + name] = { from: 'raider_default_R_return_hook_effect', hue }
   effects['branson_hit_' + name] = drawn(sparks(18, c, [4, 9], .5))
   effects['branson_swap_' + name] = drawn(sparks(14, c, [2, 5]), ring(1.8, c, .3, [.9, .6, 0]))
-  effects['branson_bulwark_' + name] = drawn({ picture: 'ring_edge', ground: true, life: [3, 3], size: [+(1.9 * W).toFixed(2)], turn: [0, 1], alpha: [.8], color: [c] },
+  effects['branson_bulwark_' + name] = drawn({ picture: 'ring_edge', ground: true, life: [6, 6], size: [+(TAUNT * W).toFixed(2)], turn: [0, 1], alpha: [.45], color: [c] }, wave(c, 0), wave(c, .5),
     { picture: 'spark', light: true, life: [.5, .9], rate: [26], ring: 1.8, ringWidth: .1, at: [0, 0, .3], speed: [2, 4], size: [.2, .5, 0], alpha: [0, .8, 0], color: [c], dirMin: [-.1, -.1, 1], dirMax: [.1, .1, 1] })
 }
 
@@ -94,7 +96,7 @@ const lines = [
   'Slam a shield into the ground on its chain, hitting everyone around it. It stays planted; press again to pull it back and hook enemies to you.',
   'Chain Shield', `Branson pulls himself to his planted shield and smashes the ground where he lands. With no shield planted, he smashes the ground where he stands. Deals ${dmg} damage to enemies around him, up to ${y('~charge~%')} more with charge. The shield stays planted.<br><br>The damage is physical while he holds ${S}, magical while he holds ${M}.`,
   'Smash the ground around you. If a shield is planted, pull yourself to it first.',
-  'Sentinel & Sanctum', `<b>Tap:</b> swap shields. While one is planted, the swap waits until it is back. ${S} blocks physical damage, ${M} magical damage.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for ~taunt~.~tauntTenths~ seconds. While holding, up to ~longest~.~longestTenths~ seconds, Branson takes ${y('~block~%')} less damage of the held shield's type and is healed for ${g('~heal~%')} of what he blocks. He is slowed and can't attack or use his other abilities.<br><br><b>Let go:</b> deals ${y('~burst~')} (${g('+~addDamage~')}) damage plus ${y('~blocked~%')} of what he blocked to enemies around him, once every ~again~ seconds for each enemy.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.`,
+  'Sentinel & Sanctum', `<b>Tap:</b> swap shields. While one is planted, the swap waits until it is back. ${S} blocks physical damage, ${M} magical damage.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for as long as he holds, up to ~taunt~.~tauntTenths~ seconds. Meanwhile Branson takes ${y('~block~%')} less damage of the held shield's type and is healed for ${g('~heal~%')} of what he blocks. He is slowed and can't attack or use his other abilities.<br><br><b>Let go:</b> deals ${y('~burst~')} (${g('+~addDamage~')}) damage plus ${y('~blocked~%')} of what he blocked to enemies around him, once every ~again~ seconds for each enemy.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.`,
   'Tap to swap shields. Hold to taunt nearby enemies and block, healing for part of the damage; let go to strike everyone around you.',
   'Ironclad Retribution', `Needs ~needs~ charge. <b>Hold:</b> Branson spins with both shields out on their chains, moving faster, and can't be stunned or knocked up. His charge drains; every ${y('100')} charge deals ${y('~perCharge~')} (${g('+~addDamage~')}) physical and as much magical damage to enemies around him and lowers their Armor and Magic Resistance by up to ~shred~%. His bonus Armor and Magic Resistance are shared evenly.<br><br><b>Release:</b> both shields hook enemies in, then all remaining charge blasts outward, dealing ~blast~% more per charge. If the charge runs dry there is no blast.`,
   'Hold to spin with both shields, burning charge. Release to hook enemies in and blast them with what is left.',
@@ -142,7 +144,7 @@ const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Bra
   abilities: { passiveAbility: 'modifier_Branson_Passive', basicAbility: 'ability_Branson_Basic', specialAbility1: 'ability_Branson_Q_Slam', specialAbility2: 'ability_Branson_W_Shields', specialAbility3: 'ability_Branson_E_Pull', specialAbility4: 'ability_Branson_R_Spin', alternateAbility1: 'ability_Branson_Q_Back' },
   icons: Object.fromEntries(['q', 'q_back', 'w_sentinel', 'w_sanctum', 'e', 'e_dark', 'r', 'r_dark', 'p', 'taunt'].map(k => ['branson_' + k, `icon_${k}.png`])),   // drawn by ../shaper-icons
   faces: { portrait: 'icon_portrait.png', card: 'icon_card.png', minimap: 'icon_minimap.png' },
-  pictures: { ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}), mote_sentinel: 'branson_mote_sentinel_d.png', mote_sanctum: 'branson_mote_sanctum_d.png' },
+  pictures: { ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}), taunt_wave: 'taunt_wave.png', mote_sentinel: 'branson_mote_sentinel_d.png', mote_sanctum: 'branson_mote_sanctum_d.png' },
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
   // Raina's stance behind her shield, her run in it and her overhead slam [M]. As she does it = Sanctum held (left arm forward, the right one slams); mirrored = Sentinel held. pull = Kahgen's heave on the chain
   moves: Object.fromEntries(['sanctum', 'sentinel'].flatMap(k => [['stand', 'w_idle1', true], ['run', 'w_forward_run', true], ['stop', 'w_walkstop', false, .1], ['slam', 'basic_attack1', false, .1], ['pull', 'r_yank_outtro', false, .05, 'raider']]
