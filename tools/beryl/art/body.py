@@ -200,7 +200,8 @@ cap = [arc(y, x0, w + .025, h + .025) for y, x0, w, h in FT[6:] + [(1.0, 1.2, .0
 st = [arc(y, x0, w + d, h + d) for y, x0, w, h, d in ((.02, 1.055, .36, .61, -.02), (.03, 1.055, .36, .61, .05), (.27, 1.09, .37, .52, .05), (.28, 1.09, .37, .52, -.02))]
 both(grid(st, 'gold', [[[230 + 68 * j / 8, v + (abs(j - 4) / 4) ** 2 * 12] for j in range(9)] for v in (980, 981, 995, 996)], out=[1.07, .15, .1]), feet)
 so = [(y, x0 + s_ * (w + .05)) for s_ in (1,) for y, x0, w, h in FT[1:]] + [(1.03, 1.20)] + [(y, x0 - (w + .05)) for y, x0, w, h in FT[:0:-1]] + [(-.72, .99)]
-mid_ = lambda q, k, z: [1.1 + (q[1] - 1.1) * k, .12 + (q[0] - .12) * k, z]; sole = [[mid_(q, k, z) for q in so] for z, k in ((.0, .95), (.03, 1.0), (.10, 1.0), (.13, .93))]; both(grid(sole, 'sole', closed=True, out=[1.1, .1, .05]), feet)
+mid_ = lambda q, k, z: [1.1 + (q[1] - 1.1) * k, .12 + (q[0] - .12) * k, z]; sole = [[mid_(q, k, z) for q in so] for z, k in ((.0, .95), (.03, 1.0), (.10, 1.0), (.13, .93), (.135, .72))]; both(grid(sole, 'sole', closed=True, out=[1.1, .1, .05]), feet)
+low_ = sole[0]; n_ = len(low_); under_ = [[np.array(low_[-1]) + [.03, 0, 0], np.array(low_[-1]) - [.03, 0, 0]]] + [[low_[i], low_[n_ - 2 - i]] for i in range(9)] + [[np.array(low_[9]) + [.02, 0, 0], np.array(low_[9]) - [.02, 0, 0]]]; both(grid(under_, 'sole', out=[1.1, .1, .5]), feet)  # closed underneath: a running foot shows it
 # knee plates: her left one in the picture
 rows, srcs = [], []
 for z, hw_, l, h in ((2.78, .20, (1078, 66), (1194, 50)), (2.70, .27, (1048, 105), (1206, 88)), (2.45, .29, (1048, 170), (1212, 160)), (2.28, .27, (1056, 220), (1208, 215)), (2.16, .17, (1108, 268), (1190, 262))):
