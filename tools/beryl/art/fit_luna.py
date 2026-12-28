@@ -71,6 +71,67 @@ for i in range(468):
         if y is not None: s2.append([T[i, 0], y, T[i, 2]]); d2.append(np.clip(T[i, 1] - y, -.04, .04))
 d2 = np.array(d2); print('cheek and forehead spots %d, depth added: mean %.3f, most %.3f' % (len(d2), d2.mean(), abs(d2).max()))
 two = warp(np.r_[base, s2], np.r_[np.zeros((len(base), 3)), np.c_[0 * d2, d2, 0 * d2]], .05); N = two(N); move = lambda q: two(one(q)); E = []
+
+# pass 3: chin, jaw, cheekbones, nose bridge and ears, from outlines traced on his pictures (across, height)
+FRONT = np.array([(0, 6.304), (.05, 6.312), (.10, 6.336), (.15, 6.375), (.19, 6.415), (.23, 6.44)])  # chin and jaw against the neck
+NEAR = np.array([(.161, 6.299), (.086, 6.299), (.022, 6.314), (-.074, 6.359), (-.159, 6.418), (-.207, 6.471), (-.239, 6.535)])  # the same edge in his 3/4 view
+FAR = np.array([(.340, 6.599), (.3265, 6.556), (.305, 6.503), (.284, 6.439), (.262, 6.386), (.236, 6.332), (.198, 6.306), (.161, 6.295)])  # far cheek and chin in his 3/4 view
+def turned(P, a): c, s = np.cos(a), np.sin(a); return np.c_[P[:, 0] * c + P[:, 1] * s, P[:, 1] * c - P[:, 0] * s, P[:, 2]]
+def nearest(p, line):  # closest place on a traced line
+    a, d = line[:-1], np.diff(line, axis=0); k = np.clip(((p - a) * d).sum(1) / (d * d).sum(1), 0, 1); q = a + d * k[:, None]; return q[np.linalg.norm(q - p, axis=1).argmin()]
+def edge(N, a, line, across):  # going down each column: where the jaw ends and the neck shows behind it
+    P = turned(N, a); out = []
+    for u in across:
+        last = None
+        mid_ = np.interp(u, *(line if line[0, 0] < line[-1, 0] else line[::-1]).T)
+        for z in np.arange(mid_ + .055, 6.24, -.004):
+            y = front(P, u, z)
+            if last is not None and (y is None or y < last[1] - .02): out.append(last); break
+            if y is not None: last = (u, y, z)
+    return np.array(out)
+held = np.isin(tag, ['middle']) & (S_[:, 2] > 6.43)  # nose and lips on the middle line stay too
+anchor = move(S_[held | np.isin(tag, ['upper lid', 'lower lid', 'upper lip', 'lower lip', 'mouth line', 'nose wing', 'nose tip', 'brow top', 'brow low', 'skull'])]); mirror = lambda p, d: ([p, p * [-1, 1, 1]], [d, d * [-1, 1, 1]])
+for turn_ in range(5):
+    ps, ds = [], []
+    for a, line, across in ((0, FRONT, np.arange(.0, .20, .025)), (np.radians(27.4), NEAR, np.arange(.14, -.22, -.03))):
+        c, s = np.cos(a), np.sin(a); e = edge(N, a, line, across); miss = []
+        for u, y, z in e:
+            q = nearest(np.array([u, z]), line); du = q[0] - u; miss.append(np.hypot(du, q[1] - z)); p = np.array([u * c - y * s, u * s + y * c, z]); i, j = mirror(p, np.array([du, 0, q[1] - z]) if a == 0 else np.array([0, np.clip(du / s, -.05, .05), q[1] - z]) * .7); ps += i; ds += j  # the 3/4 view never changes the width
+        print('round %d, view %2.0f: jaw edge off by %.4f, most %.4f' % (turn_, np.degrees(a), np.mean(miss), np.max(miss)))
+    a = np.radians(27.4); c, s = np.cos(a), np.sin(a); P = turned(N, a); miss = []
+    for z in np.arange(6.32, 6.60, .03):
+        k = np.where(abs(P[:, 2] - z) < .016)[0]; i = k[P[k, 0].argmax()]; du = np.interp(P[i, 2], FAR[::-1, 1], FAR[::-1, 0]) - P[i, 0]; miss.append(abs(du)); i, j = mirror(N[i], np.array([du * c, du * s, 0])); ps += i; ds += j
+    print('         far cheek and chin off by %.4f' % np.mean(miss))
+    for z, w in ((6.46, .250), (6.50, .268), (6.555, .285)):  # width at the jaw corner
+        k = np.where((abs(N[:, 2] - z) < .02) & (N[:, 1] < .30))[0]; i = k[N[k, 0].argmax()]; i, j = mirror(N[i], np.array([w + (N[i, 2] - z) * .37 - N[i, 0], 0, 0])); ps += i; ds += j
+    for y, z in ((.34, 6.299), (.30, 6.301), (.26, 6.303), (.22, 6.305), (.19, 6.306)):  # flat underneath, well back to the neck
+        k = np.where((abs(N[:, 1] - y) < .03) & (abs(N[:, 0]) < .004) & (N[:, 2] < 6.36) & (N[:, 2] > 6.24))[0]
+        if len(k): i = k[abs(N[k, 1] - y).argmin()]; ps.append(N[i]); ds.append(np.array([0, 0, z - N[i, 2]]))
+    for z, y in ((6.22, .149), (6.15, .128)): o = front(N, 0, z); ps.append(np.array([0, o, z])); ds.append(np.array([0, y - o, 0]))
+    for x, z, y in ((0, 6.375, .420), (0, 6.350, .423), (0, 6.330, .416), (0, 6.314, .402), (.05, 6.360, .417), (.05, 6.335, .409), (.05, 6.322, .396), (.09, 6.370, .392), (.09, 6.350, .378)):  # the chin rolls under, round and broad
+        o = front(N, x, z)
+        if o is not None and abs(y - o) < .06: i, j = mirror(np.array([x, o, z]), np.array([0, y - o, 0])); ps += i; ds += j
+    N = warp(np.r_[anchor, ps], np.r_[0 * anchor, ds], .02)(N)
+ps, ds = [], []
+def push(x, z, d):  # a thumb on the clay
+    while front(N, x, z) is None: x -= .004
+    p = np.array([x, front(N, x, z), z]); i, j = mirror(p, np.array(d, float)); ps.extend(i); ds.extend(j)
+push(.225, 6.675, (.010, .008, .002)); push(.262, 6.675, (.009, .002, 0)); push(.195, 6.555, (0, .002, 0)); push(.245, 6.555, (.003, .002, 0))  # cheekbone; the cheek below stays full, like his
+push(.262, 6.475, (.004, 0, -.002)); push(.05, 6.350, (0, 0, 0)); push(0, 6.340, (0, 0, 0)); push(.09, 6.365, (0, 0, 0))  # jaw corner; the chin stays
+for x, z, d in ((.055, 6.812, .013), (.10, 6.826, .017), (.15, 6.836, .017), (.20, 6.836, .013), (.235, 6.825, .008)): push(x, z, (0, d, 0))  # brow bone, stronger
+for x, z in ((.07, 6.782), (.10, 6.792), (.15, 6.796), (.20, 6.785), (.05, 6.92), (.13, 6.93), (.21, 6.92)): push(x, z, (0, 0, 0))  # sockets and forehead stay
+for z, x, wide in ((6.775, .030, .006), (6.74, .022, .010), (6.70, .022, .012), (6.66, .024, .012), (6.63, .028, .010), (6.74, .050, .007), (6.70, .050, .011), (6.66, .055, .011)): push(x, z, (wide, 0, 0))  # nose bridge
+for z in (6.78, 6.74, 6.70, 6.66, 6.61): ps.append(np.array([0, front(N, 0, z), z])); ds.append(np.zeros(3))
+ps.append(np.array([0, front(N, 0, 6.822), 6.822])); ds.append(np.array([0, .007, 0]))
+anchor = move(S_[(held & (S_[:, 2] < 6.80)) | np.isin(tag, ['upper lid', 'lower lid', 'upper lip', 'lower lip', 'mouth line', 'nose wing', 'nose tip', 'skull'])])
+N = warp(np.r_[anchor, ps], np.r_[0 * anchor, ds], .01)(N)
+k = np.clip((abs(N[:, 0]) - .312) / .020, 0, 1) * (N[:, 2] > 6.54) * (N[:, 2] < 6.84) * (abs(N[:, 1] + .02) < .10); k = (k * k * (3 - 2 * k))[:, None]
+ring_ = [set() for _ in N]
+for q in H['F']:
+    for a_, b_ in zip(q, q[1:] + q[:1]): ring_[a_].add(b_); ring_[b_].add(a_)
+soften = np.clip((6.405 - N[:, 2]) / .03, 0, 1) * np.clip((N[:, 2] - 6.26) / .02, 0, 1) * (N[:, 1] > .10)
+for _ in range(4): N = N + (soften * .5)[:, None] * (np.array([N[list(s)].mean(0) for s in ring_]) - N)  # smooth the roll of the chin
+N = N + k * (np.c_[N[:, 0], -.025 + (N[:, 1] + .02) * 1.25, 6.6885 + (N[:, 2] - 6.6925) * 1.09] - N)  # ears as big as his
 rim = move(S_[np.char.endswith(tag, 'lid')])
 for side in (1, -1):  # eyeballs stay round: sized with the eye opening, then set back until every bit of eyelid lies in front of them
     pair = [np.array(e['V']) for e in H['E'] if np.mean([p[0] for p in e['V']]) * side > 0]; F = [e['F'] for e in H['E'] if np.mean([p[0] for p in e['V']]) * side > 0]
