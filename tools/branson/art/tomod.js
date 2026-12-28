@@ -18,7 +18,8 @@ const aura = kind => { const a = riding(read('aura_arm_' + kind), `finger_1_${SI
   const { ring } = read(`aura_${kind}_marks`); for (const [part, bone] of [[a, 'finger_1_L_3'], [b, 'finger_1_R_3']]) part.vertices.forEach((v, i) => { if (ring[i]) v[8] = [bones.indexOf(bone), 0, 0, 0] })
   b.vertices.forEach(v => { v[0] += FAR }); return { vertices: [...a.vertices, ...b.vertices], triangles: [...a.triangles, ...b.triangles.map(t => t.map(k => k + n))] } }
 // where the auras' middles, axles and rims are, for make.js: as the mesh has them (at, axis) and in the bone the particles hang on (rim, out)
-const ib = JSON.parse(fs.readFileSync('C:/Games/Beryl-Dev/art/work/src/sculptor.json')).ib, by = (p, b, w) => [0, 1, 2].map(k => +(p[0] * ib[b][k] + p[1] * ib[b][4 + k] + p[2] * ib[b][8 + k] + w * ib[b][12 + k]).toFixed(3))
+// (that file's bones have y up: x, z, -y)
+const ib = JSON.parse(fs.readFileSync('C:/Games/Beryl-Dev/art/work/src/sculptor.json')).ib, by = (p, b, w) => [0, 1, 2].map(k => +(p[0] * ib[b][k] + p[2] * ib[b][4 + k] - p[1] * ib[b][8 + k] + w * ib[b][12 + k]).toFixed(3))
 fs.writeFileSync(`${to}/branson_aura_marks.json`, JSON.stringify(Object.fromEntries(Object.keys(SIDE).map(kind => [kind, Object.fromEntries(['arm', 'far'].map((part, n) => {
   const m = read(`aura_${kind}_marks`)[part].map(p => [p[0] + n * FAR, p[1], p[2]]), bone = `finger_1_${SIDE[kind]}_${n + 1}`, b = bones.indexOf(bone), less = p => p.map((x, k) => x - m[0][k])
   return [part, { bone, at: m[0], axis: less(m[1]), rim: m.slice(2).map(p => by(p, b, 1)), out: m.slice(2).map(p => by(less(p), b, 0)), front: by(less(m[1]), b, 0) }] }))]))))

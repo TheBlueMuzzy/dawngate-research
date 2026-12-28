@@ -124,8 +124,8 @@ const MARKS = JSON.parse(fs.readFileSync(path.join(mod, 'art/branson_aura_marks.
 const axle = m => ({ at: m.at.map(x => +x.toFixed(3)), axis: m.axis.map(x => +x.toFixed(4)), every: 6, same: 4 })
 const unit = v => v.map(x => x / Math.hypot(...v)), away = (v, wide) => [v.map(x => +(x - wide).toFixed(3)), v.map(x => +(x + wide).toFixed(3))]
 const MOTE = {
-  sentinel: (at, out) => { const [dirMin, dirMax] = away(unit(out), .25); return { picture: 'mote_sentinel', light: true, life: [.35, .7], rate: [5], at, dirMin, dirMax, speed: [2, 4.5], drag: 1.5, size: [.9, .7, 0], sizeVary: .4, alpha: [0, 1, .7, 0], color: [[1, .75, .4], ORANGE], stretch: 1.5 } },
-  sanctum: (at, out) => { const [dirMin, dirMax] = away(unit(out), .8); return { picture: 'mote_sanctum', light: true, life: [1, 2], rate: [1.6], at, dirMin, dirMax, speed: [.2, .7], size: [.2, .9, .7, 0], sizeVary: .5, alpha: [0, 1, .8, 0], color: [[.9, .75, 1], PURPLE], turnVary: .1 } } }
+  sentinel: (at, out) => { const [dirMin, dirMax] = away(unit(out), .25); return { picture: 'mote_sentinel', light: true, life: [.35, .7], rate: [6], at, dirMin, dirMax, speed: [2, 4.5], drag: 1.5, size: [1.5, 1.1, 0], sizeVary: .4, alpha: [0, 1, .7, 0], color: [[1, .75, .4], ORANGE], stretch: 1.5 } },
+  sanctum: (at, out) => { const [dirMin, dirMax] = away(unit(out), .8); return { picture: 'mote_sanctum', light: true, life: [1, 2], rate: [2], at, dirMin, dirMax, speed: [.2, .7], size: [.4, 1.7, 1.3, 0], sizeVary: .5, alpha: [0, 1, .8, 0], color: [[.9, .75, 1], PURPLE], turnVary: .1 } } }
 for (const k in MARKS) for (const part in MARKS[k]) { const m = MARKS[k][part]; effects[`branson_motes_${part}_${k}`] = { ...drawn(...m.rim.map((at, i) => MOTE[k](at, m.out[i]))), from: "warlock_knight_passive_glow_sparks_effect_sentinel", bone: m.bone } }
 const riders = { finger_1_R_1: { on: 'arm_2_R_1', fold: [...NO_SCRIPT, 'spin_round'] }, finger_1_L_1: { on: 'arm_2_L_1', fold: [...NO_SCRIPT, 'spin_round'] },
   finger_1_R_2: { on: 'arm_3_R_1', level: true, only: ['spin_round'] }, finger_1_L_2: { on: 'arm_3_L_1', level: true, only: ['spin_round'] },
