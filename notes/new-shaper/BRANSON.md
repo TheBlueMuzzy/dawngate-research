@@ -178,3 +178,15 @@ Sources: data/shapers_*.json, the game's scripts, `node notes/new-shaper/branson
   Plan: 8 body pieces = outfit, head, 2 shields, 2 chains, 2 barriers (the lit / dim doubles go). A barrier mesh holds two copies: on the arm (folded away in R) and at the chain's end (only in R).
 - ▶ 15:13 SEEN in the real client (C:/Games/Branson-Art/show/auras.png): held shield's aura, both auras on the chains in R, hook, Salous's glow in E, preview without auras. W by real key: 6/6 calm taps, 6/6 while walking and clicking, 6/8 very fast ones (the game drops some; down and up stay right), holds and the tap after them right. Match tests q w r passive minion together hook: all done, nothing wrong.
 - Auras, not made yet: rings turning, plates locking in, his particle sheet. OPEN: his OK on the balance proposal (questions 1-4 of the card of 15:14: whole proposal; E without a shield; W tap; aura motion).
+
+### Balance proposal 2 (Claude, 2026-12-28 15:50) - REPLACES the first one, PROPOSED, waits for Muzzy's OK
+[M] "gaining 40 haste at lvl 20 is equivalent to buying 40 haste. that vim value matters"; numbers always as A/B/C/D/E (+scaling).
+Tools: `free_stats.js` (vim of free stats, his match 2026-12-28 13:46 replayed: charge 45% on average alive, 68% in fights), `branson_variants.js` (ability damage with charge counted; the first proposal was 41% over tanks at level 18).
+- Base: Basko's block, as in the first one.
+- Q 60/95/130/165/200 (+50% of Power), cooldown 10/9/8/7/6 from the throw.
+- W tap: next basic within 3 s +10/20/30/40/50 (+20% of Power), once every 5 s. W hold: blocks 50/55/60/65/70%, heals 20/22.5/25/27.5/30% of it (both as now); letting go bursts 40/60/80/100/120 (+30% of Power) +25% of what was blocked, once every 10 s. Taunt every 6 s as now.
+- E 50/85/120/155/190 (+40% of Power), cooldown 14/13/12/11/10; without a planted shield a 10 m dash with the same smash.
+- R as built: per 100 charge 100/160/220 (+60% of Power) of EACH type, blast x1.2.
+- Passive at 100 charge: Haste 10 at level 1 to 30 at level 20 (300 to 900 vim); Q and E +15% (was 30%); regen per 5 s 3% of max Health x missing Health x charge (at half Health 9 to 31 = 160 to 555 vim). In fights on average 257 to 797 vim.
+- Peers, vim: Nissa W 450-1050 always, Raina W 225-625 always, Zeri W 240-720 always, Salous W 600-1800 while on (218-1029 averaged), Voluc E 600-1800 (240-900).
+- Ability damage 30 s: level 6 918 (tanks 1074), 11 1922 (1879), 18 with 40 Power 2764 (2753), with 150 Power 3504 (3519).
