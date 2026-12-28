@@ -33,3 +33,24 @@ R: Ironclad Retribution (no cooldown, needs 50 charge)
 - Run dry: the shields still hook back in, but there's no blast.
 
 Shields: SENTINEL = physical, orange (stone and bronze, lava core). SANCTUM = magical, purple (round, bronze, crystals, runes).
+
+## Art notes
+- 28.png and 30.png are the same man; 28 has an open spool of chain on his back, 30 a closed stone drum with bronze bands. [C] picked 30 (sent last, far fewer triangles). 29.png = the two shields, four views each. Look: big man, short dark hair, stubble, bare arms, leather bracers, gold runed collar over brown and purple cloth, stone mask belt and stone tabard with glowing eyes, long runed coat skirts, stone greaves. Sentinel on his RIGHT arm (left in the picture), Sanctum on his LEFT.
+- Lessons from Beryl (don't repeat): a head = a game or downloaded male head kept WHOLE with its own paint, only recoloured, sized, placed. No picture projected on a face, no moving points by eye, no Meshy. Run cull.py against his movements, not only standing.
+
+## Plan (Claude, autonomous night 2026-12-28)
+1. Entry: own mod tools/branson/mod/branson (key branson, text ids 0x4d5b....), white copy of a shipped shaper. The launcher (BuildNewShapers) takes a LIST of new shapers, so he stands beside Beryl. Decide the base by its moves (Renzo = known path; Raina `guardian` has a shield).
+2. Scripts: Q, E, W, R, passive, basic; numbers at the top of each file. Tests in tools/branson/hosttest (runner copied from tools/beryl/hosttest: ONE host at a time, only when his game is closed).
+3. Shields as models (planted, on the arms, spinning) + chain look, then his body, then effects, icons, texts, bio.
+4. restart.ps1 must install BOTH mods. BLOCKED rule: 3 tries, then note it and go on.
+
+## Rules worked out [C], for the edge cases (numbers follow in the scripts)
+- Bonus = everything above his own base + level numbers (items, runes, buffs). Base and level stay on both sides. Pool = bonus Armor + bonus MR; all of it on the held shield, half on each during R (200 and 100 = 150 each).
+- Charge comes from the damage BEFORE resistances, of the held type only; true damage none; minions and monsters count for less than shapers.
+- Q's shield comes back when: he presses again, the timer ends, he goes further than the chain is long (all three hook), he dies or starts R (both without a hook). The hook does no damage: the kit names none.
+- Things that can't be moved (structures, big bosses) aren't hooked.
+- E can cross walls (he pulls himself along his own chain). A stun or root before the jump stops it.
+- W tapped while planted = nothing. W HELD while planted = Bulwark is allowed, he still holds a shield; the planted one's timer still brings it back.
+- Bulwark's taunt hits once at the start; each enemy has its own 6 s clock that begins when the taunt ends.
+- R: below 50 charge = dark icon. Charge spent spinning is gone; a stun can't stop it, death does (no hook, no blast). Death halves what is left.
+- FIRST RISK to settle: can the match engine tell a tapped key from a held one? Look for a shipped shaper with a hold / charge-up ability.
