@@ -2,6 +2,7 @@
 
 ## ▶ RESUME HERE (laptop, 2026-12-28 ~05:00): BRANSON, the second new shaper. Branch dev/branson
 - Muzzy went to bed: "make it work fully by morning. no stopping. just go. modify the same launcher/client as the Beryl one". Autonomous: numbers and edge cases are Claude's; the ART is NOT ("who cares for now", he has another Claude modelling it). Tonight = the whole kit working on a white body with stand-in shields, in C:/Games/Beryl-Dev. Kit, plan, rules: notes/new-shaper/BRANSON.md (read first). How it is done: BERYL.md.
+- DONE in the night (~06:00): the whole kit works in the match engine and in a real client (Claude's hidden test copy); numbers, how it works and what nobody has seen yet = last section of BRANSON.md. NEXT: he double-clicks Restart Beryl (it now installs BOTH shapers), picks Branson, sends notes. Notes on numbers go in live: node tools/beryl/live.js. His art comes from the other Claude.
 - Beryl still waits for him: Restart Beryl, his look at the head and the six notes, pillar rings good / fainter / stronger; then her icons and portrait.
 
 ## (earlier) (laptop, 2026-12-26 ~23:30): BERYL, his new shaper, in the real game. Branch dev/beryl

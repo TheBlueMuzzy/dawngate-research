@@ -58,8 +58,29 @@ Shields: SENTINEL = physical, orange (stone and bronze, lava core). SANCTUM = ma
 - W tapped while planted = nothing. W HELD while planted = Bulwark is allowed, he still holds a shield; the planted one's timer still brings it back.
 - Bulwark's taunt hits once at the start; each enemy has its own 6 s clock that begins when the taunt ends.
 - R: below 50 charge = dark icon. Charge spent spinning is gone; a stun can't stop it, death does (no hook, no blast). Death halves what is left.
-- HOLDING A KEY (settled on paper 2026-12-28 ~05:15, not tried yet): no shipped shaper has a hold ability and scripts never see a key come up. But the game takes keys as window messages (WM_KEYDOWN / WM_KEYUP, window procedure 0x765B90; re/scripts/launch_monitor.ps1 posts them already), and Start-Client.exe runs on the player's PC beside the game. PLAN: the launcher watches the W and R keys while the game's window is in front; when one that was held comes up, it posts one more press of that key. The match script reads: first press = begin, second press = let go; released within Q-tap time (about 0.2 s) = a tap. Without the launcher part: press again = release, so nothing breaks.
+- HOLDING A KEY (plan; WORKS now, see BUILT below): no shipped shaper has a hold ability and scripts never see a key come up. But the game takes keys as window messages (WM_KEYDOWN / WM_KEYUP, window procedure 0x765B90; re/scripts/launch_monitor.ps1 posts them already), and Start-Client.exe runs on the player's PC beside the game. PLAN: the launcher watches the W and R keys while the game's window is in front; when one that was held comes up, it posts one more press of that key. The match script reads: first press = begin, second press = let go; released within Q-tap time (about 0.2 s) = a tap. Without the launcher part: press again = release, so nothing breaks.
   - To check: does the game send repeated requests while a key is held (Windows key repeat)? Only for Branson's player; key rebinds.
 - Script functions found for the rest (names from Dawngate.exe + shipped scripts): nGameObject.TauntObject (no shipped shaper uses it, UNPROVEN) · nCharge.ChargeToPosition / WaitForChargeComplete (dash; ability_Druid_Q_Hookshot, ability_Golem_E_RecallDash) · nLocomotion.SlideToPoint / JumpToPoint / KnockUp · nAbility.SetReactivationState + nAbilityFns.OnReactivate (recast; Golem E, ShadowAssassin R, Survivor W) · AbsorbDamage, ModifyDamageIncoming, ModifyDamageFinal, OnTookDamage (block) · nAttributeType.ImmuneToStunned / ImmuneToKnockback / AutoAttackDisabled / Silence · chain picture: druid_Q_vine_beam_effect (CreateEffect with a second object as its end).
 - Shipped scripts, readable (make again with lua_dump.js + lua_read.js if gone): the session scratchpad C:/Users/joebr/AppData/Local/Temp/claude/s/579200399300/scratchpad/txt.
 - A real client without his hands: OpenDawngate's re/scripts/play.ps1 -Check logs in, clicks to PRACTICE and keeps the window off the desktop (posts window messages only).
+
+## BUILT (Claude, night 2026-12-28): the whole kit, white body, stand-in shields
+All numbers are [C]; they sit at the top of each file in tools/branson/mod/branson/scripts and go in live (node tools/beryl/live.js pushes both shapers).
+
+- Q Chain Slam: 18 m line, 60/95/130/165/200 + 40% Power, up to +30% at full charge, planted 4 s, cooldown 12/11/10/9/8 s from the moment the shield is back. Hook = everyone within 4 m of the shield on his side + along the way, dropped 2.5 m in front of him. Comes back by itself when he is more than 24 m away.
+- E Chain Shield: 50/85/120/155/190 + 40% Power within 5.5 m of where he lands, cooldown 12 to 8 s.
+- W: a tap is under 0.2 s. Bulwark up to 2.5 s, blocks 50-70% of the held type, heals 20-30% of what it blocks, taunt 1 to 1.8 s within 8 m, he is 40% slower.
+- R: drains 12.5 charge a second (100 charge = 8 s). Every 100 charge = 100/160/220 + 60% Power of EACH type; the blast 20% more per charge. Shred 5% a hit, up to 25%, for 3 s. 25% faster.
+- Passive: 1.5% of his max Health blocked = 1 charge (minions and monsters count 40%), 100 charge = 30 Haste. Death halves it.
+- Damage on paper, level 18, 40 Power, half charge: 5 s about 485, 10 s about 970 (four tanks 633 / 1202). A bit lower on purpose: taunt, hook, block and heal. R comes on top. Paper only, not played.
+
+How it works, for the next Claude:
+- HOLDING A KEY WORKS: launcher/heldkeys.go presses W or R once more when it comes up; the script counts first press = down, second = up. On only after the game's log says [branson_keys_on] (modifier_Branson_Screen), off when the match ends. Tried in a real client: tap swaps, hold = Bulwark until let go, R spins until let go, nothing typed or cast with chat open. LIMIT: W and R only; a player who moved those abilities to other keys presses again to let go.
+- Q's second press: the game's built-in recast (reactivation fields) never took the press after three tries (kept in git stash). Instead the Q slot holds ability_Branson_Q_Back while the shield is planted (alternateAbility1 + nPlayer.EnableAlternateAbility, Dancer's way). No controlsType SmartCastOnly on it: with that the key did nothing in the test window, the icon click did.
+- Tests: tools/branson/hosttest (fill.sh, then run.sh 60 <passive|q|w|r|far|taunt|minion>). One host at a time.
+- C:/Games/Branson-Test = Claude's own copy of the game (about 3 GB) for looking at him in a real client without touching the mouse: start.sh, enter.sh, ask.sh '<lua>', d.sh <picture> <steps>. The game aims with the REAL mouse pointer, so the ground click of an aimed cast can't be tried there. Running heavy launcher tests beside it cut its connection once.
+- Launcher tests: 350 of 351 pass; TestUserIdle fails on this laptop's Windows value ForegroundLockTimeout.
+
+Not seen by anyone yet: Q thrown by a real click (thrown by script it works), how it all FEELS, a full match, other players online.
+
+ASK MUZZY: 1. the feel of W tap against hold (0.2 s) · 2. are the hook and taunt too strong or too weak · 3. is charge filling too fast or too slow.
