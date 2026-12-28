@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..134d2ca17db03be6427fcf8f119de1e3e68410cf
+index 0000000..00d8dff
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,324 @@
+@@ -0,0 +1,359 @@
 +package content
 +
 +import (
@@ -39,6 +39,9 @@ index 0000000000000000000000000000000000000000..134d2ca17db03be6427fcf8f119de1e3
 +	Texts map[string]string `json:"texts,omitempty"`
 +	// Models are new things by Noun name: a shipped one with a mesh and textures of the mod's art folder.
 +	Models map[string]NewModel `json:"models,omitempty"`
++	// Body is its own body in From's place: weighted meshes on From's skeleton. Without their files in the art folder (they
++	// may be private) the shaper keeps the White look.
++	Body []NewBodyPiece `json:"body,omitempty"`
 +	// Pictures are new effect textures by name: a PNG of the mod's art folder, for NewEffect.Textures.
 +	Pictures map[string]string `json:"pictures,omitempty"`
 +	// Art is the mod's art/<file> by file name (modc.NewShapersIn reads them).
@@ -58,6 +61,24 @@ index 0000000000000000000000000000000000000000..134d2ca17db03be6427fcf8f119de1e3
 +	Animations string `json:"animations,omitempty"`
 +	// Material are values of the shader by name that differ from From's (GlowLevel, ReflectTint ...).
 +	Material map[string][]float32 `json:"material,omitempty"`
++}
++
++// NewBodyPiece is one mesh of a new shaper's body with its own textures.
++type NewBodyPiece struct {
++	Mesh     string               `json:"mesh"` // a .mesh of the art folder (setup/skins/newbody.go)
++	Diffuse  string               `json:"diffuse"`
++	Normal   string               `json:"normal"`
++	Specular string               `json:"specular"`
++	Material map[string][]float32 `json:"material,omitempty"`
++}
++
++// BodyFiles are the art folder's files the body needs.
++func (n NewShaper) BodyFiles() []string {
++	var out []string
++	for _, p := range n.Body {
++		out = append(out, p.Mesh, p.Diffuse, p.Normal, p.Specular)
++	}
++	return out
 +}
 +
 +// TintedIcon is one of From's ability icons in one colour (Hue in degrees: 120 green, 210 blue, 280 purple).
@@ -161,6 +182,7 @@ index 0000000000000000000000000000000000000000..134d2ca17db03be6427fcf8f119de1e3
 +var (
 +	newShaperText   = regexp.MustCompile(`^0x[0-9a-f]{8}$`)
 +	newShaperIcon   = regexp.MustCompile(`^Heroes/[A-Za-z0-9_/]{1,160}\.dds$`)
++	newShaperMesh   = regexp.MustCompile(`^[a-z][a-z0-9_]{0,60}\.mesh$`)
 +	newShaperArt    = regexp.MustCompile(`^[a-z][a-z0-9_]{0,60}\.(json|png)$`)
 +	newShaperTex    = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_/]{1,160}\.dds$`)
 +	newShaperEffect = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_]{1,80}$`)
@@ -229,6 +251,19 @@ index 0000000000000000000000000000000000000000..134d2ca17db03be6427fcf8f119de1e3
 +		for _, p := range []string{v.Diffuse, v.Normal, v.Specular} {
 +			if !newShaperArt.MatchString(p) || !strings.HasSuffix(p, ".png") {
 +				return fmt.Sprintf("models.%s: diffuse, normal and specular: a .png of the art folder each", k)
++			}
++		}
++	}
++	if len(n.Body) > 4 || len(n.Body) > 0 && !n.White {
++		return "body: at most 4 pieces, and white: true (its look without them)"
++	}
++	for i, v := range n.Body {
++		if !newShaperMesh.MatchString(v.Mesh) {
++			return fmt.Sprintf("body %d: mesh: a .mesh of the art folder", i+1)
++		}
++		for _, p := range []string{v.Diffuse, v.Normal, v.Specular} {
++			if !newShaperArt.MatchString(p) || !strings.HasSuffix(p, ".png") {
++				return fmt.Sprintf("body %d: diffuse, normal and specular: a .png of the art folder each", i+1)
 +			}
 +		}
 +	}
@@ -329,7 +364,7 @@ index 0000000000000000000000000000000000000000..134d2ca17db03be6427fcf8f119de1e3
 +	return nil
 +}
 diff --git a/server/internal/dgserver/dgserver.go b/server/internal/dgserver/dgserver.go
-index 007d02f28e2bac89f110c6f7637ab0a6ea26b42a..898b056e7a39edaf77cd17882e283bc0c845e5da 100644
+index 007d02f..898b056 100644
 --- a/server/internal/dgserver/dgserver.go
 +++ b/server/internal/dgserver/dgserver.go
 @@ -41,6 +41,7 @@ import (
@@ -353,7 +388,7 @@ index 007d02f28e2bac89f110c6f7637ab0a6ea26b42a..898b056e7a39edaf77cd17882e283bc0
  		info += fmt.Sprintf(", %d custom skin(s)", len(custom))
 diff --git a/server/internal/dgserver/newshaper_test.go b/server/internal/dgserver/newshaper_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..43cdac0cb7f4673906215a49126988c0ad99ba91
+index 0000000..43cdac0
 --- /dev/null
 +++ b/server/internal/dgserver/newshaper_test.go
 @@ -0,0 +1,38 @@
@@ -396,7 +431,7 @@ index 0000000000000000000000000000000000000000..43cdac0cb7f4673906215a49126988c0
 +	t.Logf("%d shapers, last: %+v", len(c.Shapers), last)
 +}
 diff --git a/server/internal/setup/botprofiles.go b/server/internal/setup/botprofiles.go
-index dad64f757ce2c3b5cf706d6fae315ae5888acec5..f27f00c1a01330549ab39838b40eba7cd39ffdbd 100644
+index dad64f7..f27f00c 100644
 --- a/server/internal/setup/botprofiles.go
 +++ b/server/internal/setup/botprofiles.go
 @@ -11,6 +11,7 @@ import (
@@ -421,7 +456,7 @@ index dad64f757ce2c3b5cf706d6fae315ae5888acec5..f27f00c1a01330549ab39838b40eba7c
  	return p, nil
  }
 diff --git a/server/internal/setup/customskins.go b/server/internal/setup/customskins.go
-index 496d2f41ebc8cca96801f415de3b45532e457aeb..01c516395f9e64e4b4620e68d6c555884bdecbdd 100644
+index 496d2f4..01c5163 100644
 --- a/server/internal/setup/customskins.go
 +++ b/server/internal/setup/customskins.go
 @@ -347,6 +347,7 @@ func (s *Setup) stepSkinsFallback(where, copy string) bool {
@@ -444,7 +479,7 @@ index 496d2f41ebc8cca96801f415de3b45532e457aeb..01c516395f9e64e4b4620e68d6c55588
  	line := fmt.Sprintf("%s: %d custom skin effect(s) (%s)", s.show(added), n, hex.EncodeToString(h[:])[:16])
  	return s.addedFile(step, added, want, line, "no custom skin effects")
 diff --git a/server/internal/setup/modc/check.go b/server/internal/setup/modc/check.go
-index ab4a621bb62a23d22d787840388049a97ee716c0..a57b068b4630d509f06d985659bfda6719eac80b 100644
+index ab4a621..a57b068 100644
 --- a/server/internal/setup/modc/check.go
 +++ b/server/internal/setup/modc/check.go
 @@ -108,6 +108,7 @@ var Rules = []Rule{
@@ -472,7 +507,7 @@ index ab4a621bb62a23d22d787840388049a97ee716c0..a57b068b4630d509f06d985659bfda67
  			subs, err := os.ReadDir(filepath.Join(c.dir, n))
  			if err != nil {
 diff --git a/server/internal/setup/modc/format.go b/server/internal/setup/modc/format.go
-index a08f000fb8e68f528cf15e452c665e3dbdfd7c52..fab3e7f86ca63885f61bcd509d3638c8c7729f18 100644
+index a08f000..fab3e7f 100644
 --- a/server/internal/setup/modc/format.go
 +++ b/server/internal/setup/modc/format.go
 @@ -19,6 +19,7 @@ import (
@@ -492,12 +527,86 @@ index a08f000fb8e68f528cf15e452c665e3dbdfd7c52..fab3e7f86ca63885f61bcd509d3638c8
  	// Dir is the package's folder (Load sets it); Bundled the packages found in it (Load lists them).
  	Dir     string  `json:"-"`
  	Bundled Bundled `json:"-"`
+diff --git a/server/internal/setup/modc/newbody_test.go b/server/internal/setup/modc/newbody_test.go
+new file mode 100644
+index 0000000..b97ba28
+--- /dev/null
++++ b/server/internal/setup/modc/newbody_test.go
+@@ -0,0 +1,68 @@
++package modc
++
++import (
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/bmdl"
++	"dawngate/server/internal/setup/skins"
++)
++
++// TestBerylWhole makes the real mod (BERYL_MOD) from a real copy's files as the launcher does, with her body's files and
++// without them (they are private: a clone of the mod doesn't have them).
++func TestBerylWhole(t *testing.T) {
++	copy, mod := os.Getenv("BERYL_COPY"), os.Getenv("BERYL_MOD")
++	if copy == "" || mod == "" {
++		t.Skip("BERYL_COPY or BERYL_MOD not set")
++	}
++	read := func(n string) ([]byte, error) { return os.ReadFile(filepath.Join(copy, "game", "Data", n)) }
++	ad, err := read("AssetData.snap")
++	if err != nil {
++		t.Fatal(err)
++	}
++	for _, private := range []bool{true, false} {
++		dir := t.TempDir()
++		if err := os.CopyFS(filepath.Join(dir, "beryl"), os.DirFS(filepath.Dir(mod))); err != nil {
++			t.Fatal(err)
++		}
++		if !private {
++			for _, p := range []string{"beryl_body", "beryl_gauntlet"} {
++				list, _ := filepath.Glob(filepath.Join(dir, "beryl", ArtDir, p+"*"))
++				for _, f := range list {
++					os.Remove(f)
++				}
++			}
++		}
++		list := NewShapersIn(dir)
++		if len(list) != 1 {
++			t.Fatalf("private %v: %d shapers", private, len(list))
++		}
++		out, err := skins.BuildNewShapers(ad, []content.NewShaper{list[0]}, read)
++		if err != nil {
++			t.Fatal(err)
++		}
++		want := 1
++		if private {
++			want = 2
++		}
++		found := false
++		for _, f := range out.Files {
++			if strings.HasSuffix(f.Name, "/beryl.bmdl") {
++				d, err := bmdl.Decode(f.Data)
++				if err != nil || len(d.Meshes) != want {
++					t.Fatalf("private %v: %v", private, err)
++				}
++				for _, m := range d.Meshes {
++					t.Log("private", private, f.Name, len(m.Indices)/3, "triangles")
++				}
++				found = true
++			}
++		}
++		if !found {
++			t.Fatal("no model")
++		}
++	}
++}
 diff --git a/server/internal/setup/modc/newshaper.go b/server/internal/setup/modc/newshaper.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..7b07cedf4d17ad5158f83d495c55e69c4a61b4d9
+index 0000000..f5f2617
 --- /dev/null
 +++ b/server/internal/setup/modc/newshaper.go
-@@ -0,0 +1,119 @@
+@@ -0,0 +1,135 @@
 +package modc
 +
 +import (
@@ -566,6 +675,22 @@ index 0000000000000000000000000000000000000000..7b07cedf4d17ad5158f83d495c55e69c
 +			return nil, err
 +		}
 +	}
++	for _, f := range n.BodyFiles() { // all of them or none: they may be private
++		p := filepath.Join(dir, ArtDir, f)
++		st, err := os.Lstat(p)
++		if os.IsNotExist(err) {
++			for _, g := range n.BodyFiles() {
++				delete(out, g)
++			}
++			break
++		}
++		if err != nil || !st.Mode().IsRegular() || st.Size() > artFileMax {
++			return nil, fmt.Errorf("%s: no plain file, or over %d MB", f, artFileMax>>20)
++		}
++		if out[f], err = os.ReadFile(p); err != nil {
++			return nil, err
++		}
++	}
 +	return out, nil
 +}
 +
@@ -618,7 +743,7 @@ index 0000000000000000000000000000000000000000..7b07cedf4d17ad5158f83d495c55e69c
 +	return out
 +}
 diff --git a/server/internal/setup/mods.go b/server/internal/setup/mods.go
-index e3179ba2bb8211bed362f55d73f114f993c0d4ea..416bcb9722cdbf8baa600ca88fae284a3a58784d 100644
+index e3179ba..416bcb9 100644
 --- a/server/internal/setup/mods.go
 +++ b/server/internal/setup/mods.go
 @@ -407,6 +407,7 @@ func (s *Setup) stepModsSet(where, copy string) bool {
@@ -631,7 +756,7 @@ index e3179ba2bb8211bed362f55d73f114f993c0d4ea..416bcb9722cdbf8baa600ca88fae284a
  	if b.err != nil {
 diff --git a/server/internal/setup/newshapers.go b/server/internal/setup/newshapers.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..78cda1f6fcf11aa5e57beb4d559733911ca6e0f4
+index 0000000..78cda1f
 --- /dev/null
 +++ b/server/internal/setup/newshapers.go
 @@ -0,0 +1,69 @@
@@ -706,7 +831,7 @@ index 0000000000000000000000000000000000000000..78cda1f6fcf11aa5e57beb4d55973391
 +}
 diff --git a/server/internal/setup/skins/berylmod_test.go b/server/internal/setup/skins/berylmod_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..8c359e0bfdbac98cb42154caa5baf7d97b969442
+index 0000000..8c359e0
 --- /dev/null
 +++ b/server/internal/setup/skins/berylmod_test.go
 @@ -0,0 +1,96 @@
@@ -807,7 +932,7 @@ index 0000000000000000000000000000000000000000..8c359e0bfdbac98cb42154caa5baf7d9
 +	}
 +}
 diff --git a/server/internal/setup/skins/fire.go b/server/internal/setup/skins/fire.go
-index f03f3b1169ed50573ec34dd83ac8b32400fb3820..d766460901b9ead6311a6c7d476e1f495e0f426e 100644
+index f03f3b1..d766460 100644
 --- a/server/internal/setup/skins/fire.go
 +++ b/server/internal/setup/skins/fire.go
 @@ -586,6 +586,7 @@ const (
@@ -896,7 +1021,7 @@ index f03f3b1169ed50573ec34dd83ac8b32400fb3820..d766460901b9ead6311a6c7d476e1f49
  	}
  	grow(l.matSizeAt, l.matCountAt, l.matEnd, c.mats)
 diff --git a/server/internal/setup/skins/fxown.go b/server/internal/setup/skins/fxown.go
-index 57aafe3e85acbcb491670c6137b58cb8dad50c47..e68cd24ea949db139819ff66202eb36e30e3fb5c 100644
+index 57aafe3..e68cd24 100644
 --- a/server/internal/setup/skins/fxown.go
 +++ b/server/internal/setup/skins/fxown.go
 @@ -91,6 +91,8 @@ type reader struct {
@@ -922,7 +1047,7 @@ index 57aafe3e85acbcb491670c6137b58cb8dad50c47..e68cd24ea949db139819ff66202eb36e
  	r.skip(12)                // +0xE8
 diff --git a/server/internal/setup/skins/newanims.go b/server/internal/setup/skins/newanims.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..3c06dc7ff47bdf969c2c4c8e1473708c2b81eb20
+index 0000000..3c06dc7
 --- /dev/null
 +++ b/server/internal/setup/skins/newanims.go
 @@ -0,0 +1,191 @@
@@ -1119,7 +1244,7 @@ index 0000000000000000000000000000000000000000..3c06dc7ff47bdf969c2c4c8e1473708c
 +}
 diff --git a/server/internal/setup/skins/newanims_test.go b/server/internal/setup/skins/newanims_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..a1bf19d2dc413c4f1535fdf079319d54ea1f5d82
+index 0000000..a1bf19d
 --- /dev/null
 +++ b/server/internal/setup/skins/newanims_test.go
 @@ -0,0 +1,60 @@
@@ -1183,9 +1308,321 @@ index 0000000000000000000000000000000000000000..a1bf19d2dc413c4f1535fdf079319d54
 +		}
 +	}
 +}
+diff --git a/server/internal/setup/skins/newbody.go b/server/internal/setup/skins/newbody.go
+new file mode 100644
+index 0000000..2a7359c
+--- /dev/null
++++ b/server/internal/setup/skins/newbody.go
+@@ -0,0 +1,226 @@
++package skins
++
++// A new shaper's own body (content.NewBodyPiece; Beryl-Dev, not in OpenDawngate): weighted meshes of ours on the base
++// shaper's skeleton in place of its one mesh. The base's animations, bones and shader stay.
++
++import (
++	"bytes"
++	"compress/flate"
++	"encoding/binary"
++	"fmt"
++	"io"
++	"math"
++	"strings"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/bmdl"
++	"dawngate/server/internal/setup/snap"
++)
++
++// ownBodyMagic starts a body file: then, deflated, the bones' names (a count byte, each a length byte and its letters),
++// the vertex and triangle counts (uint32), per vertex eight float32 (place, normal, texture place) and four bone and
++// four weight bytes, per triangle three uint16.
++const (
++	ownBodyMagic = "BBM1"
++	ownBodyBytes = 8 << 20
++)
++
++// readOwnBody reads a body file for a skeleton: vertices as ownMesh has them, then four bones and four weights.
++func readOwnBody(b []byte, bones []string) (*ownMesh, error) {
++	if !bytes.HasPrefix(b, []byte(ownBodyMagic)) {
++		return nil, fmt.Errorf("no body file")
++	}
++	raw, err := io.ReadAll(io.LimitReader(flate.NewReader(bytes.NewReader(b[4:])), ownBodyBytes+1))
++	if err != nil || len(raw) == 0 || len(raw) > ownBodyBytes {
++		return nil, fmt.Errorf("a broken body file")
++	}
++	at := 0
++	take := func(n int) []byte {
++		if at+n > len(raw) {
++			at = len(raw) + 1
++			return make([]byte, n)
++		}
++		at += n
++		return raw[at-n : at]
++	}
++	index := map[string]int{}
++	for i, n := range bones {
++		index[n] = i
++	}
++	own := make([]int, int(take(1)[0]))
++	for i := range own {
++		name := string(take(int(take(1)[0])))
++		k, ok := index[name]
++		if !ok {
++			return nil, fmt.Errorf("the shaper has no bone %q", name)
++		}
++		own[i] = k
++	}
++	le := binary.LittleEndian
++	nv, nt := int(le.Uint32(take(4))), int(le.Uint32(take(4)))
++	if nv < 1 || nv > ownMeshMax || nt < 1 || nt > ownMeshMax || at+nv*40+nt*6 != len(raw) {
++		return nil, fmt.Errorf("%d vertices and %d triangles in %d bytes", nv, nt, len(raw))
++	}
++	m := &ownMesh{}
++	for i := 0; i < nv; i++ {
++		v := make([]float64, 0, 16)
++		for k := 0; k < 8; k++ {
++			x := float64(math.Float32frombits(le.Uint32(take(4))))
++			if math.IsNaN(x) || math.Abs(x) > 100 || k > 5 && (x < 0 || x > 1) {
++				return nil, fmt.Errorf("vertex %d is out of bounds", i)
++			}
++			v = append(v, x)
++		}
++		j, w := take(4), take(4)
++		sum := 0
++		for k := 0; k < 4; k++ {
++			if int(j[k]) >= len(own) {
++				return nil, fmt.Errorf("vertex %d: no bone %d", i, j[k])
++			}
++			v = append(v, float64(own[j[k]]))
++			sum += int(w[k])
++		}
++		if sum == 0 {
++			return nil, fmt.Errorf("vertex %d holds on to nothing", i)
++		}
++		for k := 0; k < 4; k++ {
++			v = append(v, float64(w[k])/float64(sum))
++		}
++		m.Vertices = append(m.Vertices, v)
++	}
++	for i := 0; i < nt; i++ {
++		var t [3]int
++		for k := range t {
++			if t[k] = int(le.Uint16(take(2))); t[k] >= nv {
++				return nil, fmt.Errorf("triangle %d names no vertex", i)
++			}
++		}
++		m.Triangles = append(m.Triangles, t)
++	}
++	return m, nil
++}
++
++// ownBody puts the pieces into made, the shaper's copy of the base's model and textures.
++func ownBody(n content.NewShaper, hero string, made *art) error {
++	at := -1
++	for i, f := range made.files {
++		if f.Name == made.modelPath {
++			at = i
++		}
++	}
++	if at < 0 {
++		return fmt.Errorf("no model")
++	}
++	tree, err := bmdl.Parse(made.files[at].Data)
++	if err != nil {
++		return err
++	}
++	dm, err := bmdl.Decode(made.files[at].Data)
++	if err != nil {
++		return err
++	}
++	model, _ := tree.Root.F["model"].(*bmdl.Node)
++	if model == nil || len(dm.Meshes) != 1 || len(dm.Parts) != 1 || len(dm.Parts[0].Submeshes) != 1 || len(dm.Materials) != 1 || len(dm.BoneNames) == 0 || len(dm.BoneNames) > 64 {
++		return fmt.Errorf("%s's model isn't one mesh of one material on at most 64 bones", n.From)
++	}
++	me0, part0, mat0 := model.F["meshes"].([]*bmdl.Node)[0], model.F["parts"].([]*bmdl.Node)[0], model.F["materials"].([]*bmdl.Node)[0]
++	decl, _ := me0.F["decl"].([]byte)
++	stride := declStride(decl)
++	if stride == 0 {
++		return fmt.Errorf("%s's vertices aren't a shaper's", n.From)
++	}
++	lo := [3]float32{math.MaxFloat32, math.MaxFloat32, math.MaxFloat32}
++	hi := [3]float32{-math.MaxFloat32, -math.MaxFloat32, -math.MaxFloat32}
++	if mb, _ := model.F["bounds"].([]float32); len(mb) == 8 { // never smaller than the base's
++		for k := 0; k < 3; k++ {
++			lo[k], hi[k] = mb[k]-mb[4+k], mb[k]+mb[4+k]
++		}
++	}
++	var meshes, parts, mats []*bmdl.Node
++	var pics []snap.File
++	for i, p := range n.Body {
++		name := fmt.Sprintf("%s_body%d", n.Key, i+1)
++		mesh, err := readOwnBody(n.Art[p.Mesh], dm.BoneNames)
++		if err != nil {
++			return fmt.Errorf("%s: %w", p.Mesh, err)
++		}
++		var vb, ib []byte
++		tan := mesh.tangents()
++		for q, v := range mesh.Vertices {
++			t := tan[q]
++			out := make([]byte, stride)
++			encodePartVertex([]float64{v[0], v[1], v[2], v[3], v[4], v[5], t[0], t[1], t[2], t[3], v[6], v[7], 0, 0, 0, 0,
++				v[12], v[13], v[14], v[15]}, [4]int{int(v[8]), int(v[9]), int(v[10]), int(v[11])}, out)
++			vb = append(vb, out...)
++			for k := 0; k < 3; k++ {
++				lo[k], hi[k] = min(lo[k], float32(v[k])), max(hi[k], float32(v[k]))
++			}
++		}
++		for _, t := range mesh.Triangles {
++			for _, x := range t {
++				ib = binary.LittleEndian.AppendUint16(ib, uint16(x))
++			}
++		}
++		me, part, mat := me0.Clone(), part0.Clone(), mat0.Clone()
++		me.F["name"], me.F["name_hash"], me.F["material"] = name, bmdl.FNV1(name), uint32(i)
++		me.F["vertices"], me.F["indices"] = vb, ib
++		me.F["vertex_count"], me.F["index_count"] = uint32(len(mesh.Vertices)), uint32(len(ib)/2)
++		if _, ok := me.F["target_count"]; ok {
++			me.F["target_count"], me.F["targets"] = uint32(0), nil
++		}
++		part.F["mesh"] = uint32(i)
++		sub := part.F["submeshes"].([]*bmdl.Node)[0]
++		sub.F["index_start"], sub.F["index_count"], sub.F["material"] = uint32(0), uint32(len(ib)/2), uint32(i)
++		if err := setParams(mat, p.Material, name); err != nil {
++			return err
++		}
++		set := 0
++		texs, _ := mat.F["textures"].([]*bmdl.Node)
++		for _, t := range texs {
++			slot, _ := t.F["slot"].(string)
++			from := map[string][2]string{"diffuseMap": {p.Diffuse, "_D"}, "normalMap": {p.Normal, "_N"}, "specularMap": {p.Specular, "_S"}}[slot]
++			if from[0] == "" {
++				continue // the environment map stays
++			}
++			b, err := ownPicture(n.Art[from[0]])
++			if err != nil {
++				return fmt.Errorf("%s: %w", from[0], err)
++			}
++			to := hero + "/" + n.Key + "/textures/" + name + from[1] + ".dds"
++			t.F["path"], t.F["path_hash"] = to, bmdl.FNV1(to)
++			pics = append(pics, snap.File{Name: to, Data: b})
++			set++
++		}
++		if set != 3 {
++			return fmt.Errorf("%s has %d of the diffuse, normal and specular maps", n.From, set)
++		}
++		meshes, parts, mats = append(meshes, me), append(parts, part), append(mats, mat)
++	}
++	box := boundsOf(lo, hi)
++	for i := range meshes {
++		meshes[i].F["bounds"], parts[i].F["bounds"] = box, box
++		parts[i].F["submeshes"].([]*bmdl.Node)[0].F["bounds"] = box
++	}
++	model.F["bounds"] = box
++	model.F["meshes"], model.F["mesh_count"] = meshes, uint32(len(meshes))
++	model.F["parts"], model.F["part_count"] = parts, uint32(len(parts))
++	model.F["materials"], model.F["material_count"] = mats, uint32(len(mats))
++	b, err := bmdl.Write(tree)
++	if err != nil {
++		return err
++	}
++	made.files[at].Data = b
++	// the base's own textures aren't drawn any more; its pictures stay
++	icon := map[string]bool{}
++	for _, p := range made.icons {
++		icon[strings.ToLower(p)] = true
++	}
++	kept := made.files[:0:0]
++	for _, f := range made.files {
++		if low := strings.ToLower(f.Name); !strings.HasSuffix(low, ".dds") || icon[low] {
++			kept = append(kept, f)
++		}
++	}
++	made.files = append(kept, pics...)
++	return nil
++}
+diff --git a/server/internal/setup/skins/newbody_test.go b/server/internal/setup/skins/newbody_test.go
+new file mode 100644
+index 0000000..e4cd758
+--- /dev/null
++++ b/server/internal/setup/skins/newbody_test.go
+@@ -0,0 +1,74 @@
++package skins
++
++import (
++	"encoding/json"
++	"os"
++	"path/filepath"
++	"testing"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/bmdl"
++)
++
++// TestBerylBody puts the real body on the real skeleton and reads the written model again.
++func TestBerylBody(t *testing.T) {
++	copy, mod := os.Getenv("BERYL_COPY"), os.Getenv("BERYL_MOD")
++	if copy == "" || mod == "" {
++		t.Skip("BERYL_COPY or BERYL_MOD not set")
++	}
++	b, err := os.ReadFile(mod)
++	if err != nil {
++		t.Fatal(err)
++	}
++	var m struct {
++		NewShaper content.NewShaper `json:"newShaper"`
++	}
++	if err := json.Unmarshal(b, &m); err != nil {
++		t.Fatal(err)
++	}
++	n := m.NewShaper
++	if len(n.Body) == 0 {
++		t.Skip("no body")
++	}
++	n.Art = map[string][]byte{}
++	for _, f := range n.BodyFiles() {
++		if n.Art[f], err = os.ReadFile(filepath.Join(filepath.Dir(mod), "art", f)); err != nil {
++			t.Skip(err)
++		}
++	}
++	raw, err := os.ReadFile(filepath.Join(copy, "game", "Data", "Sculptor.snap"))
++	if err != nil {
++		t.Fatal(err)
++	}
++	h, err := openHero(raw)
++	if err != nil {
++		t.Fatal(err)
++	}
++	made, err := makeArt(content.CustomSkin{Name: n.Key, Art: &content.SkinArt{Folder: n.Key, Model: n.Key + ".bmdl", Plain: true}},
++		h, "Heroes/Sculptor/default/models/sculptor.bmdl", nil)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err := ownBody(n, "Heroes/Sculptor", made); err != nil {
++		t.Fatal(err)
++	}
++	for _, f := range made.files {
++		t.Log(f.Name, len(f.Data))
++		if f.Name != made.modelPath {
++			continue
++		}
++		d, err := bmdl.Decode(f.Data)
++		if err != nil {
++			t.Fatal(err)
++		}
++		if len(d.Meshes) != len(n.Body) || len(d.Parts) != len(n.Body) || len(d.BoneNames) != 50 {
++			t.Fatalf("%d meshes, %d parts, %d bones", len(d.Meshes), len(d.Parts), len(d.BoneNames))
++		}
++		for i, me := range d.Meshes {
++			t.Log("mesh", i, "vertices", len(me.Joints), "indices", len(me.Indices), "first joints", me.Joints[0], me.Weights[0])
++		}
++	}
++	if _, err := readOwnBody([]byte("BBM1nonsense"), []string{"a"}); err == nil {
++		t.Fatal("a broken file was taken")
++	}
++}
 diff --git a/server/internal/setup/skins/neweffects.go b/server/internal/setup/skins/neweffects.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..01901e2343ac16077afff3ba7bf4f2f27413bc68
+index 0000000..01901e2
 --- /dev/null
 +++ b/server/internal/setup/skins/neweffects.go
 @@ -0,0 +1,297 @@
@@ -1488,7 +1925,7 @@ index 0000000000000000000000000000000000000000..01901e2343ac16077afff3ba7bf4f2f2
 +}
 diff --git a/server/internal/setup/skins/neweffects_test.go b/server/internal/setup/skins/neweffects_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..1701e68dbc6bcb843e7488a271ed2ff36e5b2b9b
+index 0000000..1701e68
 --- /dev/null
 +++ b/server/internal/setup/skins/neweffects_test.go
 @@ -0,0 +1,134 @@
@@ -1628,7 +2065,7 @@ index 0000000000000000000000000000000000000000..1701e68dbc6bcb843e7488a271ed2ff3
 +}
 diff --git a/server/internal/setup/skins/newlayers.go b/server/internal/setup/skins/newlayers.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..f65e2402b6f39ffa372a4fb60ab22ded7ec527c9
+index 0000000..f65e240
 --- /dev/null
 +++ b/server/internal/setup/skins/newlayers.go
 @@ -0,0 +1,225 @@
@@ -1859,7 +2296,7 @@ index 0000000000000000000000000000000000000000..f65e2402b6f39ffa372a4fb60ab22ded
 +}
 diff --git a/server/internal/setup/skins/newlayers_test.go b/server/internal/setup/skins/newlayers_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..4294f10da10ef318c286a564d0505522fffa18fd
+index 0000000..4294f10
 --- /dev/null
 +++ b/server/internal/setup/skins/newlayers_test.go
 @@ -0,0 +1,46 @@
@@ -1911,7 +2348,7 @@ index 0000000000000000000000000000000000000000..4294f10da10ef318c286a564d0505522
 +}
 diff --git a/server/internal/setup/skins/newmodels.go b/server/internal/setup/skins/newmodels.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..20d154ae26a19e1b5f18d1769721fdf89567ffba
+index 0000000..20d154a
 --- /dev/null
 +++ b/server/internal/setup/skins/newmodels.go
 @@ -0,0 +1,274 @@
@@ -2191,7 +2628,7 @@ index 0000000000000000000000000000000000000000..20d154ae26a19e1b5f18d1769721fdf8
 +}
 diff --git a/server/internal/setup/skins/newring_test.go b/server/internal/setup/skins/newring_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..52e79c833313ef73c013dbda6d705006f01a2732
+index 0000000..52e79c8
 --- /dev/null
 +++ b/server/internal/setup/skins/newring_test.go
 @@ -0,0 +1,107 @@
@@ -2304,10 +2741,10 @@ index 0000000000000000000000000000000000000000..52e79c833313ef73c013dbda6d705006
 +}
 diff --git a/server/internal/setup/skins/newshaper.go b/server/internal/setup/skins/newshaper.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..93f81c796f8f0d8a2c4dd4b0cf47c52ff35c943d
+index 0000000..bb624d0
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper.go
-@@ -0,0 +1,459 @@
+@@ -0,0 +1,464 @@
 +package skins
 +
 +// The new shapers (content.NewShaper, a mod's newShaper block; Beryl-Dev, not in OpenDawngate): new records beside
@@ -2449,6 +2886,11 @@ index 0000000000000000000000000000000000000000..93f81c796f8f0d8a2c4dd4b0cf47c52f
 +		}
 +		if err := whiten(made); err != nil {
 +			return err
++		}
++		if len(n.Body) > 0 && n.Art[n.Body[0].Mesh] != nil {
++			if err := ownBody(n, hero, made); err != nil {
++				return fmt.Errorf("body: %w", err)
++			}
 +		}
 +		src.Files = append(src.Files, made.files...)
 +		set(noun, "modelPath", made.modelPath, "modelKey", made.modelKey)
@@ -2769,7 +3211,7 @@ index 0000000000000000000000000000000000000000..93f81c796f8f0d8a2c4dd4b0cf47c52f
 +}
 diff --git a/server/internal/setup/skins/newshaper_test.go b/server/internal/setup/skins/newshaper_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..2cabf6c88155f4186298de773c336100f404dad5
+index 0000000..2cabf6c
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper_test.go
 @@ -0,0 +1,63 @@
@@ -2838,7 +3280,7 @@ index 0000000000000000000000000000000000000000..2cabf6c88155f4186298de773c336100
 +}
 diff --git a/server/internal/setup/skins/newsound_test.go b/server/internal/setup/skins/newsound_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..04838110fd66a869b003c42022c55a7613ff8914
+index 0000000..0483811
 --- /dev/null
 +++ b/server/internal/setup/skins/newsound_test.go
 @@ -0,0 +1,105 @@
@@ -2949,7 +3391,7 @@ index 0000000000000000000000000000000000000000..04838110fd66a869b003c42022c55a76
 +}
 diff --git a/server/testdata/mods/bad/newshaper/tm_bad/mod.json b/server/testdata/mods/bad/newshaper/tm_bad/mod.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..ea51affc1386a0b45c710bfde8b7c4894804c6ec
+index 0000000..ea51aff
 --- /dev/null
 +++ b/server/testdata/mods/bad/newshaper/tm_bad/mod.json
 @@ -0,0 +1,7 @@
@@ -2962,7 +3404,7 @@ index 0000000000000000000000000000000000000000..ea51affc1386a0b45c710bfde8b7c489
 +}
 diff --git a/server/tools/showasset/main.go b/server/tools/showasset/main.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..98de0c9a5597c96f9783221c1de2f0eec4d1951d
+index 0000000..98de0c9
 --- /dev/null
 +++ b/server/tools/showasset/main.go
 @@ -0,0 +1,42 @@

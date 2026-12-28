@@ -454,6 +454,12 @@ if 'plain' not in sys.argv:
     for q, a, b in (('hair', .22, .04), ('lock', .30, .05), ('leather', .5, .30), ('coat', .55, .32), ('lining', .5, .3), ('cloth', .55, .38), ('shirt', .45, .28), ('fleece', .75, .25), ('bark', .5, .25), ('gold', .35, .16), ('sole', .4, .3), ('skin', .10, .05), ('neck', .1, .05), ('skinflat', .1, .05), ('face', 0, .04), ('brow', 0, .05)): w = p.on_(q); gain[w] = a; grit[w] = b
     gain = np.where(p.on_('hair') & (p.P[:, 1] < -.42) & (p.ZZ < 6.6), .25, gain)  # the plait keeps its painted pattern
     p.D = np.clip(p.D * (1 + gain * up_ + grit * gr_)[:, None], 0, 1); p.H = p.H + .8 * gain * up_ + .5 * grit * gr_
+    # the belts behind: one brown all the way (where his picture's plait was left out, my own brush was darker)
+    for lo_, hi_ in ((3.80, 4.20), (4.20, 4.50)):
+        g = np.where(p.on_('leather') & (p.P[:, 1] < -.12) & (np.abs(p.P[:, 0]) < .66) & (p.ZZ > lo_) & (p.ZZ <= hi_))[0]
+        if len(g) < 200: continue
+        at_ = np.clip(((p.P[g, 0] + .66) / .04).astype(int), 0, 32); n_ = np.bincount(at_, minlength=33); mean_ = np.bincount(at_, lum(p.D[g]), 33) / np.maximum(n_, 1); want = np.percentile(mean_[n_ > 20], 65)
+        print('  belt behind, brightness', mean_.round(2)[::4], '->', round(float(want), 2)); p.D[g] = np.clip(p.D[g] * np.clip(want / (mean_[at_] + .01), .7, 2.2)[:, None], 0, 1)
 p.ao = np.where(p.on_('lock'), .62 + .38 * p.ao, p.ao); ao = p.ao.copy(); soft = p.on_('face') | p.on_('neck') | p.on_('skin') | p.on_('skinflat') | p.on_('brow'); p.ao = np.where(p.on_('hung'), 1, np.where(soft, .45 + .55 * ao, np.where(X[:, 2] > .5, .35 + .65 * ao, ao))); open_ = np.maximum(nk, np.maximum(p.on_('brow') * 1.0, p.on_('face') * ss(6.86, 6.98, p.ZZ))); p.ao = p.ao * (1 - open_) + .93 * open_; p.ao = p.ao * (1 - done) + .97 * done; front_ = p.on_('hair') * (1 - ss(.24, .50, X[:, 1])) * ss(-.12, .12, p.P[:, 1]) * ss(6.62, 6.80, p.ZZ); p.ao = np.maximum(p.ao, .80) * front_ + p.ao * (1 - front_); p.ao = np.where(p.on_('face') | p.on_('neck') | p.on_('eye') | (p.on_('skin') & (np.abs(p.P[:, 0]) < .66) & (p.ZZ > 5.5)), .97, p.ao); p.finish(work + '/art/body', ('hung', 'crystal'), .34)
 # ---- out ----
 # her head against her body: size (1 = Raina's a quarter bigger), how far it is lifted, how wide the neck is (1 = as painted)

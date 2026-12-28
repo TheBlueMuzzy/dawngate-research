@@ -554,3 +554,10 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - `body.py` / `head.py`: reads both (private `head_low.json`, `hair_low.json` in the work folder, NEVER in the repo). Neck 17% wider and 10% deeper below the jaw (`strong_neck`), trapezius higher and wider (`RAYS`). Goggles x1.15.
 - Paint: old plait on the coat back is no longer copied from his picture; ears shaded by my own brush; one even shadow under the jaw.
 - Look: `bust.html` (his on top, hers below), `close.html`, `locks.html` (every lock numbered); copies in C:/Games/Beryl-Dev/art/work.
+
+### Round chin, movement, into the mod (2026-12-28)
+- [M] "it looks great. teh chin is still super pointy from teh side view, if you canfix that. it's good to go". `round_chin` in luna_low.py: round front, level back to the throat; measured within .004 of his side view.
+- The tear under her arm (attacks) was NOT the vest: `cull.py` had cut away what is hidden while she stands still. It now also looks at 16 moments of her movements (186 looks, 23 s on 6 cores). The coat in the run looks whole with nothing culled away.
+- The dark patch on the belt behind: my brush where the old plait was left out of the paint. Evened out in body.py.
+- Into the game: `tomod.js` packs body + gauntlets into .mesh files (BBM1: bone names, corners with 4 bones, triangles, deflated) with their textures; mod.json `body`; launcher `setup/skins/newbody.go` puts them on Renzo's skeleton in place of his mesh. Files missing = the white Renzo stays (tested both ways).
+- About 18,800 triangles with gauntlets; the game's biggest shaper has about 15,500. Kept: cutting more would cost her face or hair. Thin her only if the game stutters.
