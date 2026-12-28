@@ -54,7 +54,7 @@
         "name": "branson_sentinel_dim"
       },
       {
-        "mesh": "branson_arm_sentinel.mesh",
+        "mesh": "branson_arm_sentinel_big.mesh",
         "diffuse": "branson_shield_sentinel_d.png",
         "normal": "branson_shield_sentinel_n.png",
         "specular": "branson_shield_sentinel_s.png",
@@ -84,7 +84,7 @@
         "name": "branson_sanctum_dim"
       },
       {
-        "mesh": "branson_arm_sanctum.mesh",
+        "mesh": "branson_arm_sanctum_big.mesh",
         "diffuse": "branson_shield_sanctum_d.png",
         "normal": "branson_shield_sanctum_n.png",
         "specular": "branson_shield_sanctum_s.png",
@@ -154,6 +154,78 @@
       "sculptor_q_attack",
       "sculptor_e_attack"
     ],
+    "moves": {
+      "stand_sanctum": {
+        "from": "guardian",
+        "anim": "guardian_w_idle1",
+        "mirror": false,
+        "loop": true,
+        "blendIn": 0
+      },
+      "run_sanctum": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": false,
+        "loop": true,
+        "blendIn": 0
+      },
+      "stop_sanctum": {
+        "from": "guardian",
+        "anim": "guardian_w_walkstop",
+        "mirror": false,
+        "loop": false,
+        "blendIn": 0.1
+      },
+      "slam_sanctum": {
+        "from": "guardian",
+        "anim": "guardian_basic_attack1",
+        "mirror": false,
+        "loop": false,
+        "blendIn": 0.1
+      },
+      "pull_sanctum": {
+        "from": "raider",
+        "anim": "raider_r_yank_outtro",
+        "mirror": false,
+        "loop": false,
+        "blendIn": 0.05
+      },
+      "stand_sentinel": {
+        "from": "guardian",
+        "anim": "guardian_w_idle1",
+        "mirror": true,
+        "loop": true,
+        "blendIn": 0
+      },
+      "run_sentinel": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": true,
+        "loop": true,
+        "blendIn": 0
+      },
+      "stop_sentinel": {
+        "from": "guardian",
+        "anim": "guardian_w_walkstop",
+        "mirror": true,
+        "loop": false,
+        "blendIn": 0.1
+      },
+      "slam_sentinel": {
+        "from": "guardian",
+        "anim": "guardian_basic_attack1",
+        "mirror": true,
+        "loop": false,
+        "blendIn": 0.1
+      },
+      "pull_sentinel": {
+        "from": "raider",
+        "anim": "raider_r_yank_outtro",
+        "mirror": true,
+        "loop": false,
+        "blendIn": 0.05
+      }
+    },
     "models": {
       "branson_sentinel": {
         "from": "snowQueen_crystala",
@@ -282,6 +354,7 @@
     },
     "effects": {
       "branson_chain": {
+        "width": 3,
         "from": "raider_default_R_chainLink_return_effect",
         "textures": {
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"

@@ -4,7 +4,7 @@ import * as T from 'three'
 import { GLTFLoader } from '/bodies/jsm/loaders/GLTFLoader.js'
 const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }), s = new T.Scene(), c = new T.PerspectiveCamera(24, 1, .1, 200), L = new T.TextureLoader(); s.background = new T.Color(0x8d8c88)
 s.add(new T.HemisphereLight(0xffffff, 0x9a8f84, 2.5)); const l = new T.DirectionalLight(0xfff4e0, 1.6); l.position.set(4, 8, -6); s.add(l); const l2 = new T.DirectionalLight(0xffffff, .6); l2.position.set(-3, 5, 7); s.add(l2)
-const o = (await new GLTFLoader().loadAsync('/bodies/sculptor.glb')).scene; s.add(o); let k; o.traverse(m => { if (m.isSkinnedMesh) k = m }); k.visible = false; const P = await (await fetch('/art/poses.json')).json(), B = P.bones.map(n => k.skeleton.bones.find(b => b.name === n)), rest = k.skeleton.bones.map(b => [b.position.clone(), b.quaternion.clone(), b.scale.clone()])
+const o = (await new GLTFLoader().loadAsync('/bodies/sculptor.glb')).scene; s.add(o); let k; o.traverse(m => { if (m.isSkinnedMesh) k = m }); k.visible = false; const P = await (await fetch(new URLSearchParams(location.search).get('moves') || '/art/poses.json')).json(), B = P.bones.map(n => k.skeleton.bones.find(b => b.name === n)), rest = k.skeleton.bones.map(b => [b.position.clone(), b.quaternion.clone(), b.scale.clone()])
 const part = async (name, pic, D = '_D') => { const j = await (await fetch('/branson/' + name + '.json')).json(), V = j.vertices, g = new T.BufferGeometry(), F = (n, f) => new T.Float32BufferAttribute(V.flatMap(f), n)
   const tx = async (n, q) => { const t = await L.loadAsync('/branson/' + pic + n + '.png'); t.flipY = false; t.anisotropy = 8; if (q) t.colorSpace = T.SRGBColorSpace; return t }
   g.setAttribute('position', F(3, v => [v[0], v[2], -v[1]])); g.setAttribute('normal', F(3, v => [v[3], v[5], -v[4]])); g.setAttribute('uv', F(2, v => [v[6], v[7]])); g.setIndex(j.triangles.flat())
@@ -13,11 +13,11 @@ const part = async (name, pic, D = '_D') => { const j = await (await fetch('/bra
   m.onBeforeCompile = h => { h.fragmentShader = h.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n float glow = diffuseColor.a; vec3 own = diffuseColor.rgb; diffuseColor.a = 1.;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += own * glow * .9;') }
   const w = new T.SkinnedMesh(g, m); w.frustumCulled = false; w.bind(k.skeleton, k.bindMatrix); s.add(w); return w }
 await part('outfit', 'outfit'); await part('head', 'head'); const arm = []
-for (const n of ['sentinel', 'sanctum']) arm.push(await part('arm_' + n, 'shield_' + n), await part('arm_' + n, 'shield_' + n, '_dim_D'))
+for (const n of ['sentinel', 'sanctum']) arm.push(await part('arm_' + n + '_big', 'shield_' + n), await part('arm_' + n, 'shield_' + n, '_dim_D'))
 window.arm = arm; window.held = h => { arm[0].visible = h === 1; arm[1].visible = h === 2; arm[2].visible = h === 2; arm[3].visible = h === 1; if (!h) arm.forEach(a => a.visible = false) }
 window.sheet = (V, h = 1) => { held(h); const W = 1500 / V.length, g = document.getElementById('o').getContext('2d'); g.clearRect(0, 0, 1500, 844); V.forEach((v, i) => {
   const [n, f, a, e, d, y, x = 0] = v; k.skeleton.bones.forEach((b, q) => { b.position.copy(rest[q][0]); b.quaternion.copy(rest[q][1]); b.scale.copy(rest[q][2]) })
-  if (n) { const A = P.animations.find(q => q.name === 'sculptor_' + n), z = A.frames[Math.round(f * (A.frames.length - 1))]; z.bones.forEach((t, q) => { if (B[q]) { B[q].position.set(t[0], t[1], t[2]); B[q].quaternion.set(t[3], t[4], t[5], t[6]); B[q].scale.set(t[7], t[8], t[9]) } }) }
+  if (n) { const A = P.animations.find(q => q.name === 'sculptor_' + n || q.name === n), z = A.frames[Math.round(f * (A.frames.length - 1))]; z.bones.forEach((t, q) => { if (B[q]) { B[q].position.set(t[0], t[1], t[2]); B[q].quaternion.set(t[3], t[4], t[5], t[6]); B[q].scale.set(t[7], t[8], t[9]) } }) }
   s.updateMatrixWorld(true); r.setSize(W, 844); c.aspect = W / 844; c.updateProjectionMatrix(); const q = a * Math.PI / 180, u = e * Math.PI / 180; c.position.set(x + d * Math.sin(q) * Math.cos(u), y + d * Math.sin(u), d * Math.cos(q) * Math.cos(u)); c.lookAt(x, y, 0); r.render(s, c); g.drawImage(r.domElement, i * W, 0) }); return 1 }
 window.names = P.animations.map(a => a.name); window.ready = 1
 </script>

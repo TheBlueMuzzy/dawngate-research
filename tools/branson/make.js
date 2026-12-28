@@ -85,7 +85,7 @@ const drawn = (...layers) => ({ from: FROM, layers })
 const BOTH = [.85, .4, .55]
 const rim = c => ({ picture: 'spark', light: true, life: [.2, .45], rate: [40], ring: 6.5, ringWidth: .06, at: [0, 0, 1.4], speed: [1, 3], size: [.5, .4, 0], sizeVary: .4, alpha: [.8, .6, 0], color: [c] })
 const effects = {
-  branson_chain: { from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
+  branson_chain: { width: 3, from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
     ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) },
   branson_plant: { ...drawn(ring(5, [.95, .75, .5], .4, [1, .8, .35, 0]), dust(26, 2.2, [4, 9]), sparks(30, [.95, .75, .5], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   branson_smash: { ...drawn(ring(5.5, [.95, .75, .5], .45, [1, .8, .35, 0]), dust(24, 2.5, [4, 8]), sparks(34, [.95, .7, .45], [6, 13])), sound: 'Play_Sculptor_E_hit' },
@@ -129,7 +129,7 @@ const model = kind => ({ from: 'snowQueen_crystala', mesh: REAL ? `branson_shiel
 // his body: the shields on his arms are there twice, lit (the held one) and dark; the scripts show one of the two or none. Lit last: that one shows where no script runs (shaper select)
 const GLOW = { EmissiveLevel: [.8], GlowLevel: [.3] }
 const body = [{ mesh: 'branson_outfit.mesh', ...look('outfit'), material: GLOW }, { mesh: 'branson_head.mesh', ...look('head'), material: { EmissiveLevel: [0], GlowLevel: [0] } },
-  ...Object.keys(KINDS).flatMap(k => ['dim', 'lit'].map(l => ({ mesh: `branson_arm_${k}.mesh`, ...look('shield_' + k, l === 'dim' ? '_dim' : ''), material: GLOW, name: `branson_${k}_${l}` })))]
+  ...Object.keys(KINDS).flatMap(k => ['dim', 'lit'].map(l => ({ mesh: `branson_arm_${k}${l === 'lit' ? '_big' : ''}.mesh`, ...look('shield_' + k, l === 'dim' ? '_dim' : ''), material: GLOW, name: `branson_${k}_${l}` })))]
 fs.writeFileSync(path.join(art, 'shield_moves.json'), JSON.stringify({ idle: { length: 1, loop: true }, death: { length: 1, loop: false } }))
 const round = [...Array(13)].map((_, i) => [+(i / 12 * .65).toFixed(4), i * 30])   // a round in 0.65 s
 fs.writeFileSync(path.join(art, 'orbit_moves.json'), JSON.stringify({ idle: { length: .65, loop: true, turn: round }, death: { length: 1, loop: false } }))
@@ -142,6 +142,9 @@ const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Bra
   darkIcons: { branson_e_dark: ico + 'e_active_full.dds', branson_r_dark: ico + 'r_active_full.dds' },
   pictures: { ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}) },
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
+  // Raina's stance behind her shield, her run in it and her overhead slam [M]. As she does it = Sanctum held (left arm forward, the right one slams); mirrored = Sentinel held. pull = Kahgen's heave on the chain
+  moves: Object.fromEntries(['sanctum', 'sentinel'].flatMap(k => [['stand', 'w_idle1', true], ['run', 'w_forward_run', true], ['stop', 'w_walkstop', false, .1], ['slam', 'basic_attack1', false, .1], ['pull', 'r_yank_outtro', false, .05, 'raider']]
+    .map(([n, anim, loop, blendIn = 0, from = 'guardian']) => [n + '_' + k, { from, anim: from + '_' + anim, mirror: k === 'sentinel', loop, blendIn }]))),
   models: { branson_sentinel: model('sentinel'), branson_sanctum: model('sanctum'), branson_orbit_sentinel: orbit('sentinel'), branson_orbit_sanctum: orbit('sanctum') }, effects, texts } }
 fs.writeFileSync(path.join(mod, 'mod.json'), JSON.stringify(out, null, 2) + '\n')
 console.log('about', about.length, 'characters,', Object.keys(effects).length, 'effects')

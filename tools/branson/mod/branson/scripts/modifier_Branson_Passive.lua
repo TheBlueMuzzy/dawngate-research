@@ -41,6 +41,12 @@ M.shreds = { "ArmorReductionPercentDecrease", "MagicResistReductionPercentDecrea
 M.nouns = { nUtil.GetAsset( "branson_sentinel.Noun" ), nUtil.GetAsset( "branson_sanctum.Noun" ) }
 M.lit = { nUtil.SPID( "branson_sentinel_lit" ), nUtil.SPID( "branson_sanctum_lit" ) }   -- the materials of the shields on his arms
 M.dim = { nUtil.SPID( "branson_sentinel_dim" ), nUtil.SPID( "branson_sanctum_dim" ) }
+-- Raina's moves (mod.json moves), one set per held shield: that side stands forward, the other arm slams
+M.stands = { nUtil.SPID( "branson_stand_sentinel" ), nUtil.SPID( "branson_stand_sanctum" ) }
+M.runs = { nUtil.SPID( "branson_run_sentinel" ), nUtil.SPID( "branson_run_sanctum" ) }
+M.stops = { nUtil.SPID( "branson_stop_sentinel" ), nUtil.SPID( "branson_stop_sanctum" ) }
+M.slams = { nUtil.SPID( "branson_slam_sentinel" ), nUtil.SPID( "branson_slam_sanctum" ) }
+M.pulls = { nUtil.SPID( "branson_pull_sentinel" ), nUtil.SPID( "branson_pull_sanctum" ) }   -- Kahgen's heave: over his legs' own move
 M.orbits = { nUtil.GetAsset( "branson_orbit_sentinel.Noun" ), nUtil.GetAsset( "branson_orbit_sanctum.Noun" ) }  -- they turn by themselves
 M.carrier = nUtil.GetAsset( "Ability_Fireball.Noun" )   -- the unseen thing a flying shield hangs on
 local function fx( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
@@ -201,6 +207,7 @@ M.Recall = function( s, hook )
       modifier_Branson_Passive.Hook( s, who, q.returnSpeed )
     end
     x.long = fly( s, x, x.from, x.to, q.returnSpeed )
+    if alive( s.id ) then nGameObject.SetOverlayAnimationState( s.id, modifier_Branson_Passive.pulls[ s.held ] ) end
   end
   local wait = nAbility.GetRankedValue( q.cooldown, rank( s, q.me ) ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
   nAbility.SetCooldownRemaining( s.id, wait, q.me )
@@ -471,7 +478,23 @@ local function worn( s, t )
     nGameObject.SetMaterialOnOrOff( s.id, m.dim[ kind ], on[ kind ] == "dim" )
   end
 end
+-- he slams with the shield he isn't holding; while that one is planted, with the held one
+M.SlamMove = function( id )
+  local m = modifier_Branson_Passive
+  local s = m.State( id )
+  return m.slams[ s.shield ~= nil and 3 - s.held or s.held ]
+end
+-- which side stands forward
+local function stance( s )
+  local m, index = modifier_Branson_Passive, nOverrideAnimationIndex
+  if s.stands == s.held then return end
+  s.stands = s.held
+  nGameObject.SetOverrideAnimationState( s.id, index.Idle, m.stands[ s.held ] )
+  nGameObject.SetOverrideAnimationState( s.id, index.Move, m.runs[ s.held ] )
+  nGameObject.SetOverrideAnimationState( s.id, index.MoveStop, m.stops[ s.held ] )
+end
 M.Tidy = function( s )
+  s.stands = nil                                          -- set again when he is back
   wipeShield( s ) endBulwark( s ) dropSpin( s )
   s.w.down, s.r.down, s.throwing, s.pulling, s.toHeal = false, false, nil, nil, nil
 end
@@ -516,6 +539,7 @@ M.Step = function( s, t )
   unshred( s, t )
   stats( s )
   worn( s, t )
+  if alive( s.id ) then stance( s ) end
   slotQ( s )
   tell( s, t )
 end

@@ -5,7 +5,7 @@ ability_Branson_Q_Slam = nAbility.create()
 local Q = ability_Branson_Q_Slam
 
 -- ===== values to play with =====
-Q.range = { 25 }                      -- the farthest it lands; it goes to the cursor (the game's other slams: 21 to 26)
+Q.range = { 26.5 }                    -- the farthest it lands, as far as Kahgen's hook; it goes to the cursor
 Q.nearest = 2.5                       -- and never lands closer than this
 Q.radius = { 5 }                      -- the slam: everyone this close to where it lands is hit
 Q.damage = { 60, 95, 130, 165, 200 }  -- the slam, the held shield's type
@@ -17,7 +17,7 @@ Q.speed = 100                         -- out: the farthest slam lands 0.25 s aft
 Q.returnSpeed = 75                    -- back, as Kahgen's hook; the hooked travel with it
 Q.planted = 10                        -- seconds until it comes back by itself
 Q.recastAfter = 0.3                   -- pressed again sooner after it planted: it comes back at this moment
-Q.chain = 34                          -- walking farther away than this pulls it back
+Q.chain = 36                          -- walking farther away than this pulls it back
 -- the hook: a box, one shaper big, that starts at the shield and points at him. It rides home with the shield. Bodies count: touching it is enough
 Q.hookLong = 3                        -- from the shield towards him
 Q.hookBack = 0.5                      -- and this much behind it
@@ -42,7 +42,6 @@ Q.localizedGroup = nUtil.SPID( "branson" )
 Q.localizedName = nUtil.ToGUID( "0x4d5b0001" )
 Q.localizedDescription = nUtil.ToGUID( "0x4d5b0002" )
 Q.localizedShortDescription = nUtil.ToGUID( "0x4d5b0003" )
-Q.animationState = nUtil.SPID( "sculptor_q_attack" )
 Q.me = nUtil.SPID( "ability_Branson_Q_Slam" )
 nAbility.RegisterAbility( "ability_Branson_Q_Slam" )
 
@@ -80,7 +79,7 @@ Q[ nAbilityFns.Tick ] = function( p )
   dx, dy = dx / far, dy / far
   far = math.max( q.nearest, math.min( q.range[ 1 ], far ) )
   s.throwing = true
-  nGameObject.SetAnimationState( me, q.animationState )
+  nGameObject.SetAnimationState( me, m.SlamMove( me ) )
   nThread.WaitForXSeconds( q.windup, p.snapshot )
   s.throwing = nil
   if not nGameObject.IsAlive( me ) or m.Stunned( me ) or s.bulwark ~= nil or s.spin ~= nil then  -- stopped before it left his arm
