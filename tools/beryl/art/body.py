@@ -453,7 +453,7 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
     under = ss(.12, .50, -p.N[w][:, 2]) * (1 - ss(6.40, 6.46, q[:, 2])); a = mix(a, tone0 * [.80, .74, .71], under)  # under the jaw one even shadow
     p.D[w] = a; p.Sp[w] = .12
     bust = (p.on_('neck') | p.on_('skinflat') | p.on_('skin')) & (p.ZZ < 6.0) & (np.abs(p.P[:, 0]) < .64) & (p.ZZ > 5.6); arm_ = p.on_('skin') & ~bust; plain_ = lambda g: np.median(p.D[g & (lum(p.D) > .34)], 0)
-    ref = tone0 = tone0 * (np.array([.92, 1.0, 1.14]) if own_tex else 1)  # neck, chest and arms: less orange than her cheeks, as his turnaround has it
+    ref = tone0 = tone0 * (np.array([.955, 1.04, 1.05]) if own_tex else 1)  # neck, chest and arms: less orange than her cheeks, as his turnaround has it
     for g in (bust, arm_): r_ = np.clip(ref / plain_(g), .7, 1.45); print('  skin tone x', r_.round(2)); p.D[g] = np.clip(p.D[g] * r_, 0, 1)
     p.D[arm_] = p.D[arm_] * [.94, .86, .80]  # the arms lie in the light: as warm as her chest
     w = p.on_('neck') | (p.on_('skin') & (np.abs(p.P[:, 0]) < .66) & (p.ZZ > 5.5)); q = AT_[w]; a, t = hd_.turn_paint(work, views, q, p.N[w].astype(float)); a = np.clip(a * (tone0 / np.median(a[t > .9], 0) if own_tex else up_l), 0, 1); t = t * ss(5.85, 5.93, q[:, 2] - .25 * np.abs(q[:, 0]))
