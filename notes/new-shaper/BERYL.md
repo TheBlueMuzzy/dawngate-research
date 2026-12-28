@@ -477,3 +477,8 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Texture: 2048 (was 1024; `half` = 1024, `draft` = 512). views.py `enlarged()` = the picture 3x with crisp edges; `lift()` + grit = our own fine detail on top. LIMIT: the target has only ~89 px a unit of her height; a larger export of the same picture would help most.
 - To check: does the game take a 2048 texture on a shaper (shipped ones are 1024)?
 - Known: thighs come through the coat skirt when she runs; body + gauntlets ~16.7k triangles, aim ~15k.
+
+### Front proportions (2026-12-27 ~22:05)
+- [M] "from the side it looks good. from the back good. from the front bad. i think the head is still slightly too small, and might have too thick of a neck, and/or the head is slightly too low."
+- Tried: head 1.18, lifted .045, neck .83, shadow under the chin. [M] "you made the head a little too high, but the thinned neck is slightly better. I'll show you" = he is making a Photoshop paint-over; WAIT for it, then match it.
+- Quick tries: tools/beryl/art/shape.py ... head=1.18 up=.045 neck=.83 (5 s, keeps the painted texture). For good: the numbers in body.py `option(...)`.

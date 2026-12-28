@@ -436,7 +436,7 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
     for g in (p.on_('face'), p.on_('brow'), bust, arm_): r_ = np.clip(ref / plain_(g), .7, 1.45); print('  skin tone x', r_.round(2)); p.D[g] = np.clip(p.D[g] * r_, 0, 1)
     # the last bit of face before the edge runs into the tone of what lies beyond it
     e_ = p.on_('face') * np.maximum(ss(.265, .315, np.abs(p.P[:, 0])), ss(6.90, 6.97, p.ZZ)); e_ = np.maximum(e_, p.on_('brow') * .8); p.D = mix(p.D, ref * (.97 + .10 * (p.wob - .5))[:, None], e_ * .85)
-    p.D = p.D * (1 - .26 * (p.on_('neck') | p.on_('skinflat')) * ss(6.12, 6.34, p.ZZ) * (1 - ss(6.50, 6.58, p.ZZ)) * (p.P[:, 1] > -.12))[:, None]
+    p.D = p.D * (1 - np.array([.40, .50, .52]) * ((p.on_('neck') | p.on_('skinflat')) * ss(6.06, 6.32, p.ZZ) * (1 - ss(6.50, 6.58, p.ZZ)) * (p.P[:, 1] > -.12))[:, None])
     e_ = p.on_('skinflat') & (p.ZZ > 6.64) & (np.abs(p.P[:, 0]) > .28); r_ = np.hypot((p.P[:, 1] + .02) / .62, p.ZZ - 6.80); p.D[e_] = (ref * (np.interp(r_, [0, .03, .055, .08, .10, .12], [.62, .64, .76, .98, 1.06, .94]) * (1 + .08 * (p.wob - .5)))[:, None])[e_]  # the ear: dark in the cup, light on the rim
     metal = np.isin(p.M, [p.mats.index(q) for q in ('gold', 'bark') if q in p.mats])
     p.Sp[w] = mix(p.Sp, col * np.where(metal, .7, .16)[:, None], trust)[w]; p.H[w] = (col @ np.array([.3, .55, .15]) * 1.1)[w]; g = p.on_('hung') & w; p.D[g] = np.clip(p.D[g] * 1.12, 0, 1)
@@ -448,11 +448,24 @@ if 'plain' not in sys.argv:
     p.D = np.clip(p.D * (1 + gain * up_ + grit * gr_)[:, None], 0, 1); p.H = p.H + .8 * gain * up_ + .5 * grit * gr_
 ao = p.ao.copy(); soft = p.on_('face') | p.on_('neck') | p.on_('eye') | p.on_('skin') | p.on_('skinflat') | p.on_('brow'); p.ao = np.where(p.on_('hung'), 1, np.where(soft, .45 + .55 * ao, np.where(X[:, 2] > .5, .35 + .65 * ao, ao))); open_ = np.maximum(nk, np.maximum(p.on_('brow') * 1.0, p.on_('face') * ss(6.86, 6.98, p.ZZ))); p.ao = p.ao * (1 - open_) + .93 * open_; p.ao = p.ao * (1 - done) + .97 * done; p.finish(work + '/art/body', ('hung', 'crystal'), .34)
 # ---- out ----
-HEAD_SIZE = 1.10  # her whole head against her body, 1 = Raina's a quarter bigger; grows from the jaw, the neck follows
-def grown(q, soft_): q = np.asarray(q, float); o_ = np.array([0, -.08, 6.30]); return o_ + (q - o_) * (1 + (HEAD_SIZE - 1) * (ss(6.0, 6.28, q[2]) if soft_ else 1))
+# her head against her body: size (1 = Raina's a quarter bigger), how far it is lifted, how wide the neck is (1 = as painted)
+option = lambda k, v: next((float(a.split('=')[1]) for a in sys.argv if a.startswith(k + '=')), v)
+HEAD_SIZE, HEAD_UP, NECK = option('head', 1.18), option('up', .045), option('neck', .83)
+def grown(q, soft_):  # soft_: what is sewn to the body follows little by little
+    k = ss(6.0, 6.28, q[2]) if soft_ else 1; o_ = np.array([0, -.08, 6.30]); return o_ + (q - o_) * (1 + (HEAD_SIZE - 1) * k) + np.array([0, 0, HEAD_UP * k])
+def slim(q, sewn):  # the neck, narrower between shoulders and jaw. sewn: the piece that shares its edge with the jaw
+    q = np.asarray(q, float); k = ss(5.93, 6.12, q[2]) * (1 - ss(6.22, 6.34, q[2]) if sewn else 1); return q * [1 - (1 - NECK) * k, 1, 1]
 tail_ = {id(f) for f in m.faces[AT['tail']:AT['goggles']]}
+def fit_head(f):
+    own, mat = f.get('fn'), f['mat']
+    if mat == 'skin': return (lambda q: slim(q, False)) if np.abs(f['p'][:, 0]).max() < .66 and f['p'][:, 2].max() > 5.93 else None
+    if own is None and mat not in ('face', 'eye', 'brow', 'neck', 'skinflat'): return None
+    if own is None: own = (lambda q: slim(q, mat == 'neck')) if mat in ('neck', 'skinflat') else (lambda q: np.asarray(q, float)); soft_ = mat in ('neck', 'skinflat')
+    else: soft_ = id(f) in tail_
+    return lambda q: grown(own(q), soft_)
 for f in m.faces:
-    if 'fn' in f or f['mat'] in ('face', 'eye', 'brow', 'neck', 'skinflat'): f['fn'] = (lambda g, s_: lambda q: grown(g(q), s_))(f.get('fn', lambda q: np.asarray(q, float)), 1 if f['mat'] in ('neck', 'skinflat') and 'fn' not in f or id(f) in tail_ else 0)
+    g = fit_head(f)
+    if g is not None: f['fn'] = g
 for f in m.faces:
     if 'fn' not in f: continue
     fn, P0 = f['fn'], np.asarray(f['p'], float); nn = []
