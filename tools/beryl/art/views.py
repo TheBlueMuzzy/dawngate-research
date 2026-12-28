@@ -18,6 +18,23 @@ def picture(path):
     return np.frombuffer(q.constBits(), np.uint8).reshape(q.height(), q.bytesPerLine())[:, :q.width() * 3].reshape(q.height(), q.width(), 3) / 255.0
 
 
+BIG = 3
+def enlarged(path, box):
+    # a part of a picture, three times as large, its soft edges pulled crisp (each spot moves toward the lighter or darker side it belongs to). box: x0, y0, x1, y1
+    keep = '%s.big-%d-%d-%d-%d.npy' % ((path,) + tuple(box))
+    if os.path.exists(keep) and os.path.getmtime(keep) > os.path.getmtime(path): return np.load(keep).astype(np.float32) / 255
+    a = picture(path)[box[1]:box[3], box[0]:box[2]].astype(np.float32)
+    for ax in (0, 1):  # a smooth curve through the pixels
+        n = a.shape[ax]; t = np.arange(n * BIG) / BIG; i = t.astype(int); f = (t - i).astype(np.float32).reshape([-1, 1, 1] if ax == 0 else [1, -1, 1]); g = [np.take(a, np.clip(i + d, 0, n - 1), ax) for d in (-1, 0, 1, 2)]
+        a = g[1] + .5 * f * (g[2] - g[0] + f * (2 * g[0] - 5 * g[1] + 4 * g[2] - g[3] + f * (3 * (g[1] - g[2]) + g[3] - g[0])))
+    soft = a.copy()
+    for _ in range(7):
+        l = a.mean(2); up = (blur(blur(l, 3), 5) - blur(l, 3) < 0)[..., None]; hi, lo = a.copy(), a.copy()
+        for ax, d in ((0, 1), (0, -1), (1, 1), (1, -1)): r = np.roll(a, d, ax); np.maximum(hi, r, hi); np.minimum(lo, r, lo)
+        a = a + .30 * (np.where(up, hi, lo) - a)
+    a = np.clip(.75 * a + .25 * soft, 0, 1); np.save(keep, (a * 255 + .5).astype(np.uint8)); return a.astype(np.float32)
+
+
 def look_up(img, x, y):
     h, w = img.shape[:2]; sh = np.shape(x)
     x = np.clip(np.ravel(x), 0, w - 1.001); y = np.clip(np.ravel(y), 0, h - 1.001)
@@ -91,8 +108,7 @@ def depth(name, tris, q=150):
 
 def paint(P, N, work, target, tris, mirror=None):
     # colour and trust per place. mirror: which places also stand for their mirrored twin
-    T = picture(target); F = np.load(work + '/turns/fit.npz')
-    sharp = np.stack([T[..., c] + .7 * (T[..., c] - blur(T[..., c], 3)) for c in range(3)], 2)
+    T = picture(target); F = np.load(work + '/turns/fit.npz'); sharp = enlarged(target, (0, 0, T.shape[1], TOP + ROWS + 8))
     near = dict(zip(VIEWS, WORK.map(lambda n: depth(n, tris), VIEWS))); num = np.zeros((len(P), 3)); den = np.zeros(len(P))
 
     def one(name, p, n):
@@ -103,7 +119,7 @@ def paint(P, N, work, target, tris, mirror=None):
             ok *= (b < d + .035 + .05 * (1 - np.clip(face, 0, 1))) * 1.0 if ox == oy == 0 else np.where(b > d + .12, .25, 1)
             rim *= np.where(b < -50, .05, 1)  # the outline: the dark background would bleed in
         u, v = x * K * s + half + dx, GROUND - TOP - dy - z * K * s; g = look_up(f, u, v)
-        col = look_up(sharp, mid - half + u + g[:, 0], TOP + v + g[:, 1]); inside = (u > 2) & (u < 2 * half - 3) & (v > 0) & (v < ROWS - 1)
+        col = look_up(sharp, (mid - half + u + g[:, 0]) * BIG, (TOP + v + g[:, 1]) * BIG); inside = (u > 2) & (u < 2 * half - 3) & (v > 0) & (v < ROWS - 1)
         return np.clip(col, 0, 1), np.clip((face - .12) / .88, 0, 1) ** 4 * ok * rim * inside
 
     for name in VIEWS: c_, w = one(name, P, N); num += c_ * w[:, None]; den += w
@@ -115,10 +131,10 @@ def paint(P, N, work, target, tris, mirror=None):
 
 def closeup(P, N, work, tris, k=220.0, mid=(644.45, 847.2), zmid=6.6, box=(452, 660, 838, 1104)):
     # the head from the front on the earlier sheet (work/cleaned.png), lined up with fit.py: colour and trust per place
-    T = picture(work + '/cleaned.png'); sharp = np.stack([T[..., c] + .5 * (T[..., c] - blur(T[..., c], 3)) for c in range(3)], 2); B = depth('front', tris)
+    sharp = enlarged(work + '/cleaned.png', (440, 630, 850, 1116)); B = depth('front', tris)
     x, z, d = flat('front', P); face = N @ eye_of('front'); i, j = ((x + 3) * 150).astype(int), ((7.8 - z) * 150).astype(int); seen = B[np.clip(j, 0, B.shape[0] - 1), np.clip(i, 0, B.shape[1] - 1)] < d + .06
     u, v = mid[0] + x * k, mid[1] - (z - zmid) * k; edge = np.minimum(np.minimum(u - box[0], box[2] - u), np.minimum(v - box[1], box[3] - v))
-    return np.clip(look_up(sharp, u, v), 0, 1), np.clip((face - .30) / .30, 0, 1) * seen * np.clip(edge / 14, 0, 1)
+    return np.clip(look_up(sharp, (u - 440) * BIG, (v - 630) * BIG), 0, 1), np.clip((face - .30) / .30, 0, 1) * seen * np.clip(edge / 14, 0, 1)
 
 
 if __name__ == '__main__': fit(sys.argv[1], sys.argv[2])

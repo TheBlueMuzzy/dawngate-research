@@ -468,3 +468,12 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - New in it: a HIGH PONYTAIL tied at the crown that turns into one braid down the middle of her back; smooth full hair, no horn strands; flat crossed belts; banded leather on the boot shafts; rounder boots with thin soles; stitched back panels.
 - Work folder kept for good: C:/Games/Beryl-Dev/art/work (src, bodies, art, viewer pages, serve.js, dump.js) = the `<work folder>` for body.py.
 - OPEN question to him: may her texture (made from pieces of his pictures) go into the public repo?
+
+### Head round (2026-12-27 ~21:50)
+- [M] "main issue is that the size of the skull (not the face area though) is too bulky... the face doesn't look connected to the side of the head... face texture color seems different from the chest/neck. I think overall you've done well"
+- [M] "her chin, from the side view, is waaayyy too pointy. she should have a rounded chin. look at the reference... the head is looking better overall though. bring back the hex-crystal goggle lenses too.. the textures are all looking really low quality/resolution."
+- [M] "your head overall is too small for the body. scale it up 10% to check size look."
+- Done in body.py: skull drawn in after painting (`drawn_in`, so hair is painted at the target's size), closed head skin from the edge of the face to the nape, one skin tone, `chin()`, hex-cut lenses (material crystal), `HEAD_SIZE = 1.10`.
+- Texture: 2048 (was 1024; `half` = 1024, `draft` = 512). views.py `enlarged()` = the picture 3x with crisp edges; `lift()` + grit = our own fine detail on top. LIMIT: the target has only ~89 px a unit of her height; a larger export of the same picture would help most.
+- To check: does the game take a 2048 texture on a shaper (shipped ones are 1024)?
+- Known: thighs come through the coat skirt when she runs; body + gauntlets ~16.7k triangles, aim ~15k.
