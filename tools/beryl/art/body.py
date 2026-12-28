@@ -415,7 +415,7 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
     trust[p.on_('eye') | p.on_('crystal')] = 0; col = np.clip(np.clip(col, 0, 1) ** .90 * 1.06, 0, 1)
     red = p.on_('hair') | p.on_('lock'); trust = np.where(red, trust * ss(.20, .32, col[:, 0] - col[:, 2]), trust)  # the dark backdrop is not hair
     dull = p.on_('coat') | p.on_('leather') | p.on_('cloth') | p.on_('lining') | p.on_('fleece') | p.on_('bark'); trust = np.where(dull, trust * (1 - ss(.02, .09, col[:, 2] - col[:, 0])), trust)  # nor are the crystals' glow and edges coat
-    trust = np.where(p.on_('skin'), trust * ss(.24, .38, col @ np.array([.3, .55, .15])) * ss(.05, .11, col[:, 0] - col[:, 1]), trust)  # nor is the vest skin
+    trust = np.where(p.on_('skin') & (np.abs(p.P[:, 0]) < 1.12), trust * ss(.24, .38, col @ np.array([.3, .55, .15])) * ss(.05, .11, col[:, 0] - col[:, 1]), trust)  # nor is the vest skin
     skin_ = p.on_('face') | p.on_('brow') | p.on_('neck') | p.on_('skinflat') | p.on_('skin'); near_ = skin_ | p.on_('fleece') | p.on_('shirt')
     if os.path.exists(work + '/cleaned.png'):  # the close-up of her head on his earlier sheet: over twice as sharp
         c2, w2 = views.closeup(p.P.astype(float), p.N.astype(float), work, tri); w2 = w2 * near_ * (1 - p.on_('eye'))
@@ -424,7 +424,7 @@ if os.path.exists(work + '/turns/fit.npz') and 'plain' not in sys.argv:
             g = grp & (w2 > .6) & (trust > .6)
             if g.sum() > 100: c2[grp] = np.clip(c2[grp] * (.4 + .6 * col[g].mean(0) / c2[g].mean(0)), 0, 1)
         col = mix(col, c2, w2); trust = np.maximum(trust, w2)
-    lum_ = col @ np.array([.3, .55, .15]); inner = p.on_('face') & (np.abs(p.P[:, 0]) < .25) & (p.ZZ < 6.885); hairy = 1 - ss(.56, .63, col[:, 1] / (col[:, 0] + .01)) * ss(.20, .32, lum_); trust = np.where(skin_ & ~inner, trust * (1 - hairy), trust)
+    lum_ = col @ np.array([.3, .55, .15]); inner = p.on_('face') & (np.abs(p.P[:, 0]) < .25) & (p.ZZ < 6.885); hairy = 1 - ss(.56, .63, col[:, 1] / (col[:, 0] + .01)) * ss(.20, .32, lum_); trust = np.where(skin_ & ~inner & ~p.on_('skin'), trust * (1 - hairy), trust)
     L_ = col @ np.array([.3, .55, .15]); col[skin_] = np.clip(col * (np.clip(.60 / (L_ + .02), .6, 2.2) ** .45)[:, None], 0, 1)[skin_]  # the picture's own light, softened on skin
     for q in p.mats:  # my own brushes take on the target's tone, material by material
         w = p.on_(q); g = w & (trust > .8)
