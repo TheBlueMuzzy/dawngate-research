@@ -9,6 +9,96 @@
     "about": "Branson held the gate alone for a night with two shields: Sentinel, forged to stop steel, and Sanctum, blessed to stop sorcery. Chained to both, he has learned that a wall can also be thrown. Whatever strikes him makes him stronger, and he gives all of it back.",
     "from": "sculptor",
     "white": true,
+    "body": [
+      {
+        "mesh": "branson_outfit.mesh",
+        "diffuse": "branson_outfit_d.png",
+        "normal": "branson_outfit_n.png",
+        "specular": "branson_outfit_s.png",
+        "material": {
+          "EmissiveLevel": [
+            0.8
+          ],
+          "GlowLevel": [
+            0.3
+          ]
+        }
+      },
+      {
+        "mesh": "branson_head.mesh",
+        "diffuse": "branson_head_d.png",
+        "normal": "branson_head_n.png",
+        "specular": "branson_head_s.png",
+        "material": {
+          "EmissiveLevel": [
+            0
+          ],
+          "GlowLevel": [
+            0
+          ]
+        }
+      },
+      {
+        "mesh": "branson_arm_sentinel.mesh",
+        "diffuse": "branson_shield_sentinel_dim_d.png",
+        "normal": "branson_shield_sentinel_n.png",
+        "specular": "branson_shield_sentinel_s.png",
+        "material": {
+          "EmissiveLevel": [
+            0.8
+          ],
+          "GlowLevel": [
+            0.3
+          ]
+        },
+        "name": "branson_sentinel_dim"
+      },
+      {
+        "mesh": "branson_arm_sentinel.mesh",
+        "diffuse": "branson_shield_sentinel_d.png",
+        "normal": "branson_shield_sentinel_n.png",
+        "specular": "branson_shield_sentinel_s.png",
+        "material": {
+          "EmissiveLevel": [
+            0.8
+          ],
+          "GlowLevel": [
+            0.3
+          ]
+        },
+        "name": "branson_sentinel_lit"
+      },
+      {
+        "mesh": "branson_arm_sanctum.mesh",
+        "diffuse": "branson_shield_sanctum_dim_d.png",
+        "normal": "branson_shield_sanctum_n.png",
+        "specular": "branson_shield_sanctum_s.png",
+        "material": {
+          "EmissiveLevel": [
+            0.8
+          ],
+          "GlowLevel": [
+            0.3
+          ]
+        },
+        "name": "branson_sanctum_dim"
+      },
+      {
+        "mesh": "branson_arm_sanctum.mesh",
+        "diffuse": "branson_shield_sanctum_d.png",
+        "normal": "branson_shield_sanctum_n.png",
+        "specular": "branson_shield_sanctum_s.png",
+        "material": {
+          "EmissiveLevel": [
+            0.8
+          ],
+          "GlowLevel": [
+            0.3
+          ]
+        },
+        "name": "branson_sanctum_lit"
+      }
+    ],
     "stats": {
       "resourceChunks": 1,
       "baseHealth": 530,
@@ -56,7 +146,9 @@
     "pictures": {
       "ring_edge": "ring_edge.png",
       "spark": "spark.png",
-      "smoke": "smoke.png"
+      "smoke": "smoke.png",
+      "chain_strip": "branson_chain_strip.png",
+      "chain_wave": "branson_chain_wave.png"
     },
     "quietMoves": [
       "sculptor_q_attack",
@@ -65,11 +157,11 @@
     "models": {
       "branson_sentinel": {
         "from": "snowQueen_crystala",
-        "mesh": "shield.json",
+        "mesh": "branson_shield_sentinel.json",
         "animations": "shield_moves.json",
-        "diffuse": "shield_sentinel_d.png",
-        "normal": "shield_n.png",
-        "specular": "shield_s.png",
+        "diffuse": "branson_shield_sentinel_d.png",
+        "normal": "branson_shield_sentinel_n.png",
+        "specular": "branson_shield_sentinel_s.png",
         "material": {
           "DiffuseTint": [
             1,
@@ -96,11 +188,11 @@
       },
       "branson_sanctum": {
         "from": "snowQueen_crystala",
-        "mesh": "shield.json",
+        "mesh": "branson_shield_sanctum.json",
         "animations": "shield_moves.json",
-        "diffuse": "shield_sanctum_d.png",
-        "normal": "shield_n.png",
-        "specular": "shield_s.png",
+        "diffuse": "branson_shield_sanctum_d.png",
+        "normal": "branson_shield_sanctum_n.png",
+        "specular": "branson_shield_sanctum_s.png",
         "material": {
           "DiffuseTint": [
             1,
@@ -127,11 +219,11 @@
       },
       "branson_orbit_sentinel": {
         "from": "snowQueen_crystala",
-        "mesh": "orbit.json",
+        "mesh": "branson_orbit_sentinel.json",
         "animations": "orbit_moves.json",
-        "diffuse": "shield_sentinel_d.png",
-        "normal": "shield_n.png",
-        "specular": "shield_s.png",
+        "diffuse": "branson_orbit_sentinel_d.png",
+        "normal": "branson_orbit_sentinel_n.png",
+        "specular": "branson_orbit_sentinel_s.png",
         "material": {
           "DiffuseTint": [
             1,
@@ -158,11 +250,11 @@
       },
       "branson_orbit_sanctum": {
         "from": "snowQueen_crystala",
-        "mesh": "orbit.json",
+        "mesh": "branson_orbit_sanctum.json",
         "animations": "orbit_moves.json",
-        "diffuse": "shield_sanctum_d.png",
-        "normal": "shield_n.png",
-        "specular": "shield_s.png",
+        "diffuse": "branson_orbit_sanctum_d.png",
+        "normal": "branson_orbit_sanctum_n.png",
+        "specular": "branson_orbit_sanctum_s.png",
         "material": {
           "DiffuseTint": [
             1,
@@ -190,7 +282,11 @@
     },
     "effects": {
       "branson_chain": {
-        "from": "raider_default_R_chainLink_effect"
+        "from": "raider_default_R_chainLink_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip",
+          "heroes/Raider/shared/textures/vfx_rope_twist.dds": "chain_wave"
+        }
       },
       "branson_plant": {
         "from": "desecrator_default_ult_zombie_AOE_effect",

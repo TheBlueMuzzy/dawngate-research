@@ -87,3 +87,15 @@ ASK MUZZY: 1. the feel of W tap against hold (0.2 s) · 2. are the hook and taun
 
 - Last check 05:58, real client, 5 enemy bots put around him at level 20: taunt pulls them in and they hit him, charge 0 to 16.6 in one Bulwark, R spin + blast, no script error in the match log, live push taken ("branson live adfbf443: in"). Installed in C:/Games/Beryl-Dev/game, identical to the tested copy.
 - Restart Beryl stops when any other Start-Client is open: close Claude's test copy first (it ends by itself after its time limit).
+
+## His real art (2026-12-28 midday)
+- [M] "in my downloads, I have Champion_GamePack.zip and ChainShields_GamePack.zip. In it you'll find the model for Branson as well as the shields. The orange one is Sentinel, and the purple one is Sanctum." Then ThrowChain_GamePack.zip ("super low poly chain, texture, and even a single chain link").
+- Unpacked in C:/Games/Branson-Art (Champion, ChainShields, ThrowChain); working files in its work/art, pictures in its show folder. NOT in the public repo until Muzzy says yes (.gitignore: mod/branson/art/branson_*). On a machine without them run `node tools/branson/make.js`: it writes mod.json with the white body and the stand-ins.
+- Way in: `mayapy tools/branson/art/fit.py C:/Games/Branson-Art C:/Games/Beryl-Dev/art/work C:/Games/Branson-Art/work/art`, then `chain.py` (same folders + rope1.png = Kahgen's vfx_rope_twist as a .png), `node tomod.js C:/Games/Branson-Art/work/art`, `node ../make.js`. Look: `node serve.js <Beryl's work folder> <work/art>`, http://127.0.0.1:5398/hero.html.
+- fit.py: LOD1 (16,606 triangles), scale 3.9, each limb laid along Renzo's in his standing pose, weights moved to Renzo's bones, fists closed as modelled (finger bones unused). Renzo has no cloth bones: skirt, tabard, seat and hips share one motion by place, or the layers slide over each other. The pack's paint is black wherever something lay over it; `uncover` fills those spots from round about.
+- Triangles: body 16,606 + shields 4,754 = 21,360 (Beryl about 19,900, biggest shipped shaper about 15,500). Not measured on a weak PC.
+- Shields on his arms = pieces of his body, each there twice: lit (held) and dark (the other). `worn` in the passive shows one or none with nGameObject.SetMaterialOnOrOff (Moya's boomerang does that; the material's name is the bmdl field `technique`). Thrown or spinning = not on his arm.
+- Chain: the throw is Kahgen's rope (an effect part of type 48, a beam; the launcher can copy those now) with a picture of Muzzy's links; the spin has the 3D link, 10 x its size.
+- The pack's own four animations (idle and swap, Sentinel and Sanctum) are NOT used: he moves like Renzo.
+- Seen in the real client: match, throw, spin, shields leaving and coming back, 0 script errors. Not seen: the 3D preview in shaper select, a full match, portrait and icons (still white Renzo / Renzo's).
+- Claude's test game is muted now: `quiet.sh` after `start.sh` (Muzzy heard it: "i can't see it, but I can hear it").

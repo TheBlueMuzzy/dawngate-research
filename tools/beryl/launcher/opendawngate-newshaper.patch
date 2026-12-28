@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..657e690a856c4b6504970e7c8861f6403848111a
+index 0000000..0047936
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,366 @@
+@@ -0,0 +1,371 @@
 +package content
 +
 +import (
@@ -72,6 +72,8 @@ index 0000000000000000000000000000000000000000..657e690a856c4b6504970e7c8861f640
 +	Normal   string               `json:"normal"`
 +	Specular string               `json:"specular"`
 +	Material map[string][]float32 `json:"material,omitempty"`
++	// Name is what a script calls it by, to hide or show it: nGameObject.SetMaterialOnOrOff( id, nUtil.SPID( name ), false )
++	Name string `json:"name,omitempty"`
 +}
 +
 +// BodyFiles are the art folder's files the body needs.
@@ -261,12 +263,15 @@ index 0000000000000000000000000000000000000000..657e690a856c4b6504970e7c8861f640
 +			return fmt.Sprintf("quietMoves: %q is no animation's name", v)
 +		}
 +	}
-+	if len(n.Body) > 4 || len(n.Body) > 0 && !n.White {
-+		return "body: at most 4 pieces, and white: true (its look without them)"
++	if len(n.Body) > 8 || len(n.Body) > 0 && !n.White {
++		return "body: at most 8 pieces, and white: true (its look without them)"
 +	}
 +	for i, v := range n.Body {
 +		if !newShaperMesh.MatchString(v.Mesh) {
 +			return fmt.Sprintf("body %d: mesh: a .mesh of the art folder", i+1)
++		}
++		if v.Name != "" && !newShaperEffect.MatchString(v.Name) {
++			return fmt.Sprintf("body %d: name: letters, digits and _", i+1)
 +		}
 +		for _, p := range []string{v.Diffuse, v.Normal, v.Specular} {
 +			if !newShaperArt.MatchString(p) || !strings.HasSuffix(p, ".png") {
@@ -371,7 +376,7 @@ index 0000000000000000000000000000000000000000..657e690a856c4b6504970e7c8861f640
 +	return nil
 +}
 diff --git a/server/internal/dgserver/dgserver.go b/server/internal/dgserver/dgserver.go
-index 007d02f28e2bac89f110c6f7637ab0a6ea26b42a..898b056e7a39edaf77cd17882e283bc0c845e5da 100644
+index 007d02f..898b056 100644
 --- a/server/internal/dgserver/dgserver.go
 +++ b/server/internal/dgserver/dgserver.go
 @@ -41,6 +41,7 @@ import (
@@ -395,7 +400,7 @@ index 007d02f28e2bac89f110c6f7637ab0a6ea26b42a..898b056e7a39edaf77cd17882e283bc0
  		info += fmt.Sprintf(", %d custom skin(s)", len(custom))
 diff --git a/server/internal/dgserver/newshaper_test.go b/server/internal/dgserver/newshaper_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..43cdac0cb7f4673906215a49126988c0ad99ba91
+index 0000000..43cdac0
 --- /dev/null
 +++ b/server/internal/dgserver/newshaper_test.go
 @@ -0,0 +1,38 @@
@@ -438,7 +443,7 @@ index 0000000000000000000000000000000000000000..43cdac0cb7f4673906215a49126988c0
 +	t.Logf("%d shapers, last: %+v", len(c.Shapers), last)
 +}
 diff --git a/server/internal/launcher/client.go b/server/internal/launcher/client.go
-index cfc01389e34105db2c2959366ffc782046fc03e6..b79b1ee76509aeedbb422f7e7f1b548a1e122164 100644
+index cfc0138..b79b1ee 100644
 --- a/server/internal/launcher/client.go
 +++ b/server/internal/launcher/client.go
 @@ -586,6 +586,9 @@ func RunClient(args []string, o IO) (code int) {
@@ -452,7 +457,7 @@ index cfc01389e34105db2c2959366ffc782046fc03e6..b79b1ee76509aeedbb422f7e7f1b548a
  	newSetup := func(out io.Writer, findZip func() (string, error)) (*setup.Setup, error) {
  		s := &setup.Setup{Layout: l, Out: out, FindZip: findZip, Manifest: manifest, WebDomain: webDomain,
 diff --git a/server/internal/launcher/game_windows.go b/server/internal/launcher/game_windows.go
-index a11d45a3c1f6160ff40f4b5b48f7a513e5c4f210..43adebec158e03d0e73915ef7778777f0cd492f9 100644
+index a11d45a..43adebe 100644
 --- a/server/internal/launcher/game_windows.go
 +++ b/server/internal/launcher/game_windows.go
 @@ -142,7 +142,11 @@ func StartGame(gameDir string, o StartOptions) (*Game, error) {
@@ -470,7 +475,7 @@ index a11d45a3c1f6160ff40f4b5b48f7a513e5c4f210..43adebec158e03d0e73915ef7778777f
  func startProcess(exe string, o StartOptions) (*Game, error) {
 diff --git a/server/internal/launcher/heldkeys.go b/server/internal/launcher/heldkeys.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..4738c973b2237254ac64c9c2b84e4b5d7f9afe44
+index 0000000..4738c97
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys.go
 @@ -0,0 +1,81 @@
@@ -557,7 +562,7 @@ index 0000000000000000000000000000000000000000..4738c973b2237254ac64c9c2b84e4b5d
 +}
 diff --git a/server/internal/launcher/heldkeys_test.go b/server/internal/launcher/heldkeys_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..f747740f7718c8c768a65a2f3f4c9da29cdd5e59
+index 0000000..f747740
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_test.go
 @@ -0,0 +1,51 @@
@@ -614,7 +619,7 @@ index 0000000000000000000000000000000000000000..f747740f7718c8c768a65a2f3f4c9da2
 +}
 diff --git a/server/internal/launcher/heldkeys_windows.go b/server/internal/launcher/heldkeys_windows.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..dcbb3ac4d95513283465464f06192cb3b3ade2ab
+index 0000000..dcbb3ac
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_windows.go
 @@ -0,0 +1,76 @@
@@ -695,7 +700,7 @@ index 0000000000000000000000000000000000000000..dcbb3ac4d95513283465464f06192cb3
 +	}
 +}
 diff --git a/server/internal/setup/botprofiles.go b/server/internal/setup/botprofiles.go
-index dad64f757ce2c3b5cf706d6fae315ae5888acec5..f27f00c1a01330549ab39838b40eba7cd39ffdbd 100644
+index dad64f7..f27f00c 100644
 --- a/server/internal/setup/botprofiles.go
 +++ b/server/internal/setup/botprofiles.go
 @@ -11,6 +11,7 @@ import (
@@ -720,7 +725,7 @@ index dad64f757ce2c3b5cf706d6fae315ae5888acec5..f27f00c1a01330549ab39838b40eba7c
  	return p, nil
  }
 diff --git a/server/internal/setup/customskins.go b/server/internal/setup/customskins.go
-index 496d2f41ebc8cca96801f415de3b45532e457aeb..01c516395f9e64e4b4620e68d6c555884bdecbdd 100644
+index 496d2f4..01c5163 100644
 --- a/server/internal/setup/customskins.go
 +++ b/server/internal/setup/customskins.go
 @@ -347,6 +347,7 @@ func (s *Setup) stepSkinsFallback(where, copy string) bool {
@@ -743,7 +748,7 @@ index 496d2f41ebc8cca96801f415de3b45532e457aeb..01c516395f9e64e4b4620e68d6c55588
  	line := fmt.Sprintf("%s: %d custom skin effect(s) (%s)", s.show(added), n, hex.EncodeToString(h[:])[:16])
  	return s.addedFile(step, added, want, line, "no custom skin effects")
 diff --git a/server/internal/setup/modc/check.go b/server/internal/setup/modc/check.go
-index ab4a621bb62a23d22d787840388049a97ee716c0..a57b068b4630d509f06d985659bfda6719eac80b 100644
+index ab4a621..a57b068 100644
 --- a/server/internal/setup/modc/check.go
 +++ b/server/internal/setup/modc/check.go
 @@ -108,6 +108,7 @@ var Rules = []Rule{
@@ -771,7 +776,7 @@ index ab4a621bb62a23d22d787840388049a97ee716c0..a57b068b4630d509f06d985659bfda67
  			subs, err := os.ReadDir(filepath.Join(c.dir, n))
  			if err != nil {
 diff --git a/server/internal/setup/modc/format.go b/server/internal/setup/modc/format.go
-index a08f000fb8e68f528cf15e452c665e3dbdfd7c52..fab3e7f86ca63885f61bcd509d3638c8c7729f18 100644
+index a08f000..fab3e7f 100644
 --- a/server/internal/setup/modc/format.go
 +++ b/server/internal/setup/modc/format.go
 @@ -19,6 +19,7 @@ import (
@@ -793,7 +798,7 @@ index a08f000fb8e68f528cf15e452c665e3dbdfd7c52..fab3e7f86ca63885f61bcd509d3638c8
  	Bundled Bundled `json:"-"`
 diff --git a/server/internal/setup/modc/newbody_test.go b/server/internal/setup/modc/newbody_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..b97ba286bd56bfc45d923ac3b75d59aa6c1e219c
+index 0000000..b97ba28
 --- /dev/null
 +++ b/server/internal/setup/modc/newbody_test.go
 @@ -0,0 +1,68 @@
@@ -867,7 +872,7 @@ index 0000000000000000000000000000000000000000..b97ba286bd56bfc45d923ac3b75d59aa
 +}
 diff --git a/server/internal/setup/modc/newquiet_test.go b/server/internal/setup/modc/newquiet_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..dc3ae8c0018c3eab3d24eb1604f385d0842e7af9
+index 0000000..dc3ae8c
 --- /dev/null
 +++ b/server/internal/setup/modc/newquiet_test.go
 @@ -0,0 +1,60 @@
@@ -933,7 +938,7 @@ index 0000000000000000000000000000000000000000..dc3ae8c0018c3eab3d24eb1604f385d0
 +}
 diff --git a/server/internal/setup/modc/newshaper.go b/server/internal/setup/modc/newshaper.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..f5f261783ebc0eeca9488839e1a74377da5033fb
+index 0000000..f5f2617
 --- /dev/null
 +++ b/server/internal/setup/modc/newshaper.go
 @@ -0,0 +1,135 @@
@@ -1073,7 +1078,7 @@ index 0000000000000000000000000000000000000000..f5f261783ebc0eeca9488839e1a74377
 +	return out
 +}
 diff --git a/server/internal/setup/mods.go b/server/internal/setup/mods.go
-index e3179ba2bb8211bed362f55d73f114f993c0d4ea..416bcb9722cdbf8baa600ca88fae284a3a58784d 100644
+index e3179ba..416bcb9 100644
 --- a/server/internal/setup/mods.go
 +++ b/server/internal/setup/mods.go
 @@ -407,6 +407,7 @@ func (s *Setup) stepModsSet(where, copy string) bool {
@@ -1086,7 +1091,7 @@ index e3179ba2bb8211bed362f55d73f114f993c0d4ea..416bcb9722cdbf8baa600ca88fae284a
  	if b.err != nil {
 diff --git a/server/internal/setup/newshapers.go b/server/internal/setup/newshapers.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..78cda1f6fcf11aa5e57beb4d559733911ca6e0f4
+index 0000000..78cda1f
 --- /dev/null
 +++ b/server/internal/setup/newshapers.go
 @@ -0,0 +1,69 @@
@@ -1161,7 +1166,7 @@ index 0000000000000000000000000000000000000000..78cda1f6fcf11aa5e57beb4d55973391
 +}
 diff --git a/server/internal/setup/skins/berylmod_test.go b/server/internal/setup/skins/berylmod_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..8c359e0bfdbac98cb42154caa5baf7d97b969442
+index 0000000..8c359e0
 --- /dev/null
 +++ b/server/internal/setup/skins/berylmod_test.go
 @@ -0,0 +1,96 @@
@@ -1262,18 +1267,20 @@ index 0000000000000000000000000000000000000000..8c359e0bfdbac98cb42154caa5baf7d9
 +	}
 +}
 diff --git a/server/internal/setup/skins/fire.go b/server/internal/setup/skins/fire.go
-index f03f3b1169ed50573ec34dd83ac8b32400fb3820..d766460901b9ead6311a6c7d476e1f495e0f426e 100644
+index f03f3b1..f921635 100644
 --- a/server/internal/setup/skins/fire.go
 +++ b/server/internal/setup/skins/fire.go
-@@ -586,6 +586,7 @@ const (
+@@ -586,7 +586,9 @@ const (
  	typeNested  = 0
  	typeParts   = 1
  	typeSpawner = 2
 +	typeDecal   = 3 // a picture on the ground (Beryl-Dev: neweffects.go)
  	typeRibbon  = 14
++	typeBeam    = 48 // a rope, a ray: a picture drawn from one thing to another (Beryl-Dev)
  	typeModel   = 49
  	// modelPathSize is a model component's path field (+0x24, 0x80 bytes, NUL-padded).
-@@ -603,6 +604,8 @@ type compRec struct {
+ 	modelPathSize = 0x80
+@@ -603,6 +605,8 @@ type compRec struct {
  	effect     int   // a spawner's u32 component index (+0x10C; -1 none)
  	etype      int   // a spawner's u32 component type (+0x110, version 2; -1 not stored): 0 names an effect
  	model      int   // a model component's path
@@ -1282,16 +1289,38 @@ index f03f3b1169ed50573ec34dd83ac8b32400fb3820..d766460901b9ead6311a6c7d476e1f49
  }
  
  // compSection is a component section: the offsets of its size and count fields, its end, its records.
-@@ -790,7 +793,7 @@ func readFull(d []byte) (*fullLayout, error) {
+@@ -717,6 +721,21 @@ func (r *reader) ribbon(version int) compRec {
+ 	return c
+ }
+ 
++// beam skips one beam (type 48, version 2; read off the shipped 186, which it reads to their section's end): its width,
++// colour and strength along it, 100 bytes of numbers, its picture.
++func (r *reader) beam() compRec {
++	c := compRec{effect: -1, model: -1, rate: -1}
++	r.skip(18)
++	r.vec(4)
++	c.colors = []int{r.p}
++	r.vec(12)
++	r.vec(4)
++	r.skip(100)
++	c.texture = r.p
++	r.skip(28)
++	return c
++}
++
+ // modelComp skips one model component (type 49, 0x0059A950).
+ func (r *reader) modelComp() compRec {
+ 	c := compRec{texture: -1, effect: -1, rate: -1}
+@@ -790,7 +809,7 @@ func readFull(d []byte) (*fullLayout, error) {
  				l.counts[t] = int(binary.BigEndian.Uint32(d[start:])) // every component section opens with its count
  			}
  			switch {
 -			case section == 0 && (t == typeParts || t == typeSpawner || t == typeRibbon || t == typeModel):
-+			case section == 0 && (t == typeParts || t == typeSpawner || t == typeRibbon || t == typeModel || t == typeDecal && v == 1):
++			case section == 0 && (t == typeParts || t == typeSpawner || t == typeRibbon || t == typeModel || t == typeDecal && v == 1 || t == typeBeam && v == 2):
  				if t == typeParts && v != 2 {
  					return nil, fmt.Errorf("skins: particle section version %d (not 2)", v)
  				}
-@@ -801,12 +804,14 @@ func readFull(d []byte) (*fullLayout, error) {
+@@ -801,14 +820,18 @@ func readFull(d []byte) (*fullLayout, error) {
  					switch t {
  					case typeParts:
  						col := r.particle()
@@ -1306,8 +1335,12 @@ index f03f3b1169ed50573ec34dd83ac8b32400fb3820..d766460901b9ead6311a6c7d476e1f49
 +						c = r.decal()
  					case typeRibbon:
  						c = r.ribbon(v)
++					case typeBeam:
++						c = r.beam()
  					default:
-@@ -963,6 +968,7 @@ type fireCopier struct {
+ 						c = r.modelComp()
+ 					}
+@@ -963,6 +986,7 @@ type fireCopier struct {
  	// key, when set, recolours a curve key instead of the fire colours (ownTrees: a LookOwn effect's spawners and
  	// ribbons take its EffectRecolor); smoke says the key's component draws dark
  	key func(c [3]float64, smoke bool) [3]float64
@@ -1315,7 +1348,7 @@ index f03f3b1169ed50573ec34dd83ac8b32400fb3820..d766460901b9ead6311a6c7d476e1f49
  }
  
  // colour is a curve key's colour in the copy: key's when set, else the fire colour in the dark style, or a map
-@@ -1036,6 +1042,11 @@ func (c *fireCopier) effect(variant, i int) (int, error) {
+@@ -1036,6 +1060,16 @@ func (c *fireCopier) effect(variant, i int) (int, error) {
  			ni, err = c.effect(style, old)
  		case typeParts, typeSpawner, typeRibbon, typeModel:
  			ni, err = c.component(style, typ, old)
@@ -1324,10 +1357,15 @@ index f03f3b1169ed50573ec34dd83ac8b32400fb3820..d766460901b9ead6311a6c7d476e1f49
 +				continue
 +			}
 +			ni, err = c.component(style, typ, old)
++		case typeBeam:
++			if c.own == nil || c.l.sections[typ] == nil {
++				continue
++			}
++			ni, err = c.component(style, typ, old)
  		default:
  			continue // another component type: shared with the shipped effect
  		}
-@@ -1228,6 +1239,9 @@ func (c *fireCopier) component(variant, typ, i int) (int, error) {
+@@ -1228,6 +1262,9 @@ func (c *fireCopier) component(variant, typ, i int) (int, error) {
  			}
  		}
  	}
@@ -1337,12 +1375,12 @@ index f03f3b1169ed50573ec34dd83ac8b32400fb3820..d766460901b9ead6311a6c7d476e1f49
  	var sprite string
  	if c.wardFire != 0 && typ == typeParts && style < nStyles && r.texture >= 0 {
  		sprite = flameSprite(c.particleImage(r))
-@@ -1435,8 +1449,11 @@ func (c *fireCopier) write(out, exps []byte, n int) ([]byte, error) {
+@@ -1435,8 +1472,11 @@ func (c *fireCopier) write(out, exps []byte, n int) ([]byte, error) {
  		}
  		ins = append(ins, insert{end, data})
  	}
 -	for _, t := range []int{typeParts, typeSpawner, typeRibbon, typeModel} {
-+	for _, t := range []int{typeParts, typeSpawner, typeDecal, typeRibbon, typeModel} {
++	for _, t := range []int{typeParts, typeSpawner, typeDecal, typeRibbon, typeModel, typeBeam} {
  		sec := l.sections[t]
 +		if sec == nil {
 +			continue
@@ -1351,7 +1389,7 @@ index f03f3b1169ed50573ec34dd83ac8b32400fb3820..d766460901b9ead6311a6c7d476e1f49
  	}
  	grow(l.matSizeAt, l.matCountAt, l.matEnd, c.mats)
 diff --git a/server/internal/setup/skins/fxown.go b/server/internal/setup/skins/fxown.go
-index 57aafe3e85acbcb491670c6137b58cb8dad50c47..e68cd24ea949db139819ff66202eb36e30e3fb5c 100644
+index 57aafe3..e68cd24 100644
 --- a/server/internal/setup/skins/fxown.go
 +++ b/server/internal/setup/skins/fxown.go
 @@ -91,6 +91,8 @@ type reader struct {
@@ -1377,7 +1415,7 @@ index 57aafe3e85acbcb491670c6137b58cb8dad50c47..e68cd24ea949db139819ff66202eb36e
  	r.skip(12)                // +0xE8
 diff --git a/server/internal/setup/skins/newanims.go b/server/internal/setup/skins/newanims.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..694873225e94c26402e6cc984a16409e487d568c
+index 0000000..6948732
 --- /dev/null
 +++ b/server/internal/setup/skins/newanims.go
 @@ -0,0 +1,201 @@
@@ -1584,7 +1622,7 @@ index 0000000000000000000000000000000000000000..694873225e94c26402e6cc984a16409e
 +}
 diff --git a/server/internal/setup/skins/newanims_test.go b/server/internal/setup/skins/newanims_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..a1bf19d2dc413c4f1535fdf079319d54ea1f5d82
+index 0000000..a1bf19d
 --- /dev/null
 +++ b/server/internal/setup/skins/newanims_test.go
 @@ -0,0 +1,60 @@
@@ -1648,12 +1686,78 @@ index 0000000000000000000000000000000000000000..a1bf19d2dc413c4f1535fdf079319d54
 +		}
 +	}
 +}
+diff --git a/server/internal/setup/skins/newbeam_test.go b/server/internal/setup/skins/newbeam_test.go
+new file mode 100644
+index 0000000..41b6265
+--- /dev/null
++++ b/server/internal/setup/skins/newbeam_test.go
+@@ -0,0 +1,60 @@
++package skins
++
++import (
++	"bytes"
++	"encoding/binary"
++	"os"
++	"path/filepath"
++	"testing"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/bmdl"
++)
++
++// TestNewBeam draws Kahgen's rope with a picture of our own (BERYL_COPY = a copy's Dawngate folder): the copy's beam
++// names a new material with that picture, and no shipped beam changes.
++func TestNewBeam(t *testing.T) {
++	dir := os.Getenv("BERYL_COPY")
++	if dir == "" {
++		t.Skip("BERYL_COPY not set")
++	}
++	read := func(n string) ([]byte, error) { return os.ReadFile(filepath.Join(dir, "game", "Data", n)) }
++	shipped, err := read("Effects.package")
++	if err != nil {
++		t.Fatal(err)
++	}
++	n := content.NewShaper{Key: "branson", From: "sculptor", Pictures: map[string]string{"wave": "wave.png"},
++		Effects: map[string]content.NewEffect{"t_chain": {From: "raider_default_R_chainLink_effect",
++			Textures: map[string]string{"heroes/Raider/shared/textures/vfx_rope_twist.dds": "wave"}}}}
++	out, err := NewShapersEffects(shipped, []content.NewShaper{n}, read)
++	if err != nil {
++		t.Fatal(err)
++	}
++	was, _, _ := effdirs(shipped)
++	now, groups, _ := effdirs(out)
++	be := binary.BigEndian
++	for _, g := range groups {
++		l0, _ := readFull(was[g])
++		l, err := readFull(now[g])
++		if err != nil {
++			t.Fatal(err)
++		}
++		a, b := l0.sections[typeBeam].recs, l.sections[typeBeam].recs
++		if len(b) != len(a)+1 {
++			t.Fatalf("%d beams, were %d", len(b), len(a))
++		}
++		for i := range a {
++			if !bytes.Equal(was[g][a[i].start:a[i].end], now[g][b[i].start:b[i].end]) {
++				t.Fatal("a shipped beam changed", i)
++			}
++		}
++		m, ok := l.matByID[be.Uint64(now[g][b[len(a)].texture:])]
++		if !ok {
++			t.Fatal("the new beam's material is missing")
++		}
++		want := uint64(bmdl.FNV1(n.PicturePath("Heroes/Sculptor", "wave")))
++		if got := be.Uint64(now[g][l.mats[m].texAt:]); got != want {
++			t.Fatalf("it draws %x, not %x", got, want)
++		}
++	}
++}
 diff --git a/server/internal/setup/skins/newbody.go b/server/internal/setup/skins/newbody.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..2a7359cb85d33e116cdca60cec21974593dd6f3f
+index 0000000..ca26d2e
 --- /dev/null
 +++ b/server/internal/setup/skins/newbody.go
-@@ -0,0 +1,226 @@
+@@ -0,0 +1,229 @@
 +package skins
 +
 +// A new shaper's own body (content.NewBodyPiece; Beryl-Dev, not in OpenDawngate): weighted meshes of ours on the base
@@ -1830,6 +1934,9 @@ index 0000000000000000000000000000000000000000..2a7359cb85d33e116cdca60cec219745
 +		if err := setParams(mat, p.Material, name); err != nil {
 +			return err
 +		}
++		if p.Name != "" {
++			mat.F["technique"], mat.F["technique_hash"] = p.Name, bmdl.FNV1(p.Name)
++		}
 +		set := 0
 +		texs, _ := mat.F["textures"].([]*bmdl.Node)
 +		for _, t := range texs {
@@ -1882,7 +1989,7 @@ index 0000000000000000000000000000000000000000..2a7359cb85d33e116cdca60cec219745
 +}
 diff --git a/server/internal/setup/skins/newbody_test.go b/server/internal/setup/skins/newbody_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..e4cd7580cf1295e7c6c63abea3450239d3496cd2
+index 0000000..e4cd758
 --- /dev/null
 +++ b/server/internal/setup/skins/newbody_test.go
 @@ -0,0 +1,74 @@
@@ -1962,7 +2069,7 @@ index 0000000000000000000000000000000000000000..e4cd7580cf1295e7c6c63abea3450239
 +}
 diff --git a/server/internal/setup/skins/neweffects.go b/server/internal/setup/skins/neweffects.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..01901e2343ac16077afff3ba7bf4f2f27413bc68
+index 0000000..01901e2
 --- /dev/null
 +++ b/server/internal/setup/skins/neweffects.go
 @@ -0,0 +1,297 @@
@@ -2265,7 +2372,7 @@ index 0000000000000000000000000000000000000000..01901e2343ac16077afff3ba7bf4f2f2
 +}
 diff --git a/server/internal/setup/skins/neweffects_test.go b/server/internal/setup/skins/neweffects_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..1701e68dbc6bcb843e7488a271ed2ff36e5b2b9b
+index 0000000..1701e68
 --- /dev/null
 +++ b/server/internal/setup/skins/neweffects_test.go
 @@ -0,0 +1,134 @@
@@ -2405,7 +2512,7 @@ index 0000000000000000000000000000000000000000..1701e68dbc6bcb843e7488a271ed2ff3
 +}
 diff --git a/server/internal/setup/skins/newlayers.go b/server/internal/setup/skins/newlayers.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..f65e2402b6f39ffa372a4fb60ab22ded7ec527c9
+index 0000000..f65e240
 --- /dev/null
 +++ b/server/internal/setup/skins/newlayers.go
 @@ -0,0 +1,225 @@
@@ -2636,7 +2743,7 @@ index 0000000000000000000000000000000000000000..f65e2402b6f39ffa372a4fb60ab22ded
 +}
 diff --git a/server/internal/setup/skins/newlayers_test.go b/server/internal/setup/skins/newlayers_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..4294f10da10ef318c286a564d0505522fffa18fd
+index 0000000..4294f10
 --- /dev/null
 +++ b/server/internal/setup/skins/newlayers_test.go
 @@ -0,0 +1,46 @@
@@ -2688,7 +2795,7 @@ index 0000000000000000000000000000000000000000..4294f10da10ef318c286a564d0505522
 +}
 diff --git a/server/internal/setup/skins/newmodels.go b/server/internal/setup/skins/newmodels.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..20d154ae26a19e1b5f18d1769721fdf89567ffba
+index 0000000..20d154a
 --- /dev/null
 +++ b/server/internal/setup/skins/newmodels.go
 @@ -0,0 +1,274 @@
@@ -2968,7 +3075,7 @@ index 0000000000000000000000000000000000000000..20d154ae26a19e1b5f18d1769721fdf8
 +}
 diff --git a/server/internal/setup/skins/newquiet.go b/server/internal/setup/skins/newquiet.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..a1bc3a3884e8e2d4a98eef3a4b0452101bd3e9c1
+index 0000000..a1bc3a3
 --- /dev/null
 +++ b/server/internal/setup/skins/newquiet.go
 @@ -0,0 +1,91 @@
@@ -3065,7 +3172,7 @@ index 0000000000000000000000000000000000000000..a1bc3a3884e8e2d4a98eef3a4b045210
 +}
 diff --git a/server/internal/setup/skins/newring_test.go b/server/internal/setup/skins/newring_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..52e79c833313ef73c013dbda6d705006f01a2732
+index 0000000..52e79c8
 --- /dev/null
 +++ b/server/internal/setup/skins/newring_test.go
 @@ -0,0 +1,107 @@
@@ -3178,7 +3285,7 @@ index 0000000000000000000000000000000000000000..52e79c833313ef73c013dbda6d705006
 +}
 diff --git a/server/internal/setup/skins/newshaper.go b/server/internal/setup/skins/newshaper.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..11a7078cf95e37d4dff0b444e63befb46d2d10da
+index 0000000..11a7078
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper.go
 @@ -0,0 +1,469 @@
@@ -3653,7 +3760,7 @@ index 0000000000000000000000000000000000000000..11a7078cf95e37d4dff0b444e63befb4
 +}
 diff --git a/server/internal/setup/skins/newshaper_test.go b/server/internal/setup/skins/newshaper_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..2cabf6c88155f4186298de773c336100f404dad5
+index 0000000..2cabf6c
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper_test.go
 @@ -0,0 +1,63 @@
@@ -3722,7 +3829,7 @@ index 0000000000000000000000000000000000000000..2cabf6c88155f4186298de773c336100
 +}
 diff --git a/server/internal/setup/skins/newsound_test.go b/server/internal/setup/skins/newsound_test.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..04838110fd66a869b003c42022c55a7613ff8914
+index 0000000..0483811
 --- /dev/null
 +++ b/server/internal/setup/skins/newsound_test.go
 @@ -0,0 +1,105 @@
@@ -3833,7 +3940,7 @@ index 0000000000000000000000000000000000000000..04838110fd66a869b003c42022c55a76
 +}
 diff --git a/server/testdata/mods/bad/newshaper/tm_bad/mod.json b/server/testdata/mods/bad/newshaper/tm_bad/mod.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..ea51affc1386a0b45c710bfde8b7c4894804c6ec
+index 0000000..ea51aff
 --- /dev/null
 +++ b/server/testdata/mods/bad/newshaper/tm_bad/mod.json
 @@ -0,0 +1,7 @@
@@ -3846,7 +3953,7 @@ index 0000000000000000000000000000000000000000..ea51affc1386a0b45c710bfde8b7c489
 +}
 diff --git a/server/tools/showasset/main.go b/server/tools/showasset/main.go
 new file mode 100644
-index 0000000000000000000000000000000000000000..98de0c9a5597c96f9783221c1de2f0eec4d1951d
+index 0000000..98de0c9
 --- /dev/null
 +++ b/server/tools/showasset/main.go
 @@ -0,0 +1,42 @@

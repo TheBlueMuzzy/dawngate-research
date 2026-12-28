@@ -17,6 +17,28 @@ function png(file, size, at) {
 
 // ---- the stand-in shield: a closed drum standing on its edge, its face along x. The real ones are being modelled ----
 const REACH = 5.6   // the middle of the spinning shields; the spin hits to 6.5
+const turn = (v, t) => { const [a, b, c] = t.map(k => v[k]), u = [0, 1, 2].map(i => b[i] - a[i]), w = [0, 1, 2].map(i => c[i] - a[i]); return (u[1] * w[2] - u[2] * w[1]) * a[3] + (u[2] * w[0] - u[0] * w[2]) * a[4] + (u[0] * w[1] - u[1] * w[0]) * a[5] }
+// the spin: the same shield out at the end of a chain, seen from him. Its animation turns it around him
+function spin(V, tris, want, file, steel = [.71, .62], link) {
+  const O = V.map(v => [+(v[0] + REACH).toFixed(5), v[1], +(v[2] + 1.5).toFixed(5), ...v.slice(3)]), OT = tris.slice()
+  const box = (x, half) => {   // one chain link: a small box in the dark steel of the picture
+    for (const [n, u, w] of [[0, 1, 2], [1, 2, 0], [2, 0, 1]]) for (const side of [-1, 1]) {
+      const base = O.length, normal = [0, 0, 0]; normal[n] = side
+      for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const q = [x, 0, 1.5]; q[n] += side * half[n]; q[u] += a * half[u]; q[w] += b * half[w]; O.push([...q.map(k => +k.toFixed(5)), ...normal, ...steel, 0]) }
+      for (const t of [[base, base + 1, base + 2], [base, base + 2, base + 3]]) OT.push(Math.sign(turn(O, t)) === want ? t : [t[0], t[2], t[1]])
+    }
+  }
+  if (link) {   // his own links, every other one turned a quarter; one picture holds the shield (left half) and the chain (right half)
+    for (const v of O) v[6] = +(v[6] / 2).toFixed(5)
+    const K = 10, step = .0609 * K
+    for (let x = 0.8, i = 0; x < REACH - 0.4; x += step, i++) {
+      const at = O.length, q = ([a, b, c]) => i % 2 ? [a, -c, b] : [a, b, c]
+      for (const v of link.V) { const p = q(v.slice(0, 3).map(k => k * K)); O.push([+(p[0] + x).toFixed(5), +p[1].toFixed(5), +(p[2] + 1.5).toFixed(5), ...q(v.slice(3, 6)).map(k => +k.toFixed(5)), +(.5 + v[6] / 2).toFixed(5), v[7], 0]) }
+      for (const t of link.T) { const n = t.map(k => k + at); OT.push(Math.sign(turn(O, n)) === want ? n : [n[0], n[2], n[1]]) }
+    }
+  } else for (let x = 0.8, i = 0; x < REACH - 0.5; x += 0.36, i++) box(x, i % 2 ? [.2, .13, .05] : [.2, .05, .13])
+  fs.writeFileSync(path.join(art, file), JSON.stringify({ vertices: O, triangles: OT }))
+}
 function shield() {
   const V = [], T = [], N = 32
   // the outline, turned around the x axis: x, radius
@@ -31,24 +53,15 @@ function shield() {
     for (let i = 0; i < N; i++) { const k = base + i * 2; T.push([k, k + 1, k + 2], [k + 1, k + 3, k + 2]) }
   }
   // the triangles turn the way the pillar's do
-  const turn = (v, t) => { const [a, b, c] = t.map(k => v[k]), u = [0, 1, 2].map(i => b[i] - a[i]), w = [0, 1, 2].map(i => c[i] - a[i]); return (u[1] * w[2] - u[2] * w[1]) * a[3] + (u[2] * w[0] - u[0] * w[2]) * a[4] + (u[0] * w[1] - u[1] * w[0]) * a[5] }
   const p = JSON.parse(fs.readFileSync(path.join(beryl, 'pillar.json'))), want = Math.sign(p.triangles.slice(0, 300).reduce((s, t) => s + Math.sign(turn(p.vertices, t)), 0))
   const tris = T.filter(t => Math.abs(turn(V, t)) > 1e-6).map(t => Math.sign(turn(V, t)) === want ? t : [t[0], t[2], t[1]])
   fs.writeFileSync(path.join(art, 'shield.json'), JSON.stringify({ vertices: V, triangles: tris }))
-  // the spin: the same shield out at the end of a chain, seen from him. Its animation turns it around him
-  const O = V.map(v => [+(v[0] + REACH).toFixed(5), v[1], +(v[2] + 1.5).toFixed(5), ...v.slice(3)]), OT = tris.slice()
-  const box = (x, half) => {   // one chain link: a small box in the dark steel of the picture
-    for (const [n, u, w] of [[0, 1, 2], [1, 2, 0], [2, 0, 1]]) for (const side of [-1, 1]) {
-      const base = O.length, normal = [0, 0, 0]; normal[n] = side
-      for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const q = [x, 0, 1.5]; q[n] += side * half[n]; q[u] += a * half[u]; q[w] += b * half[w]; O.push([...q.map(k => +k.toFixed(5)), ...normal, .5 + .3 * .7, .5 + .3 * .4, 0]) }
-      for (const t of [[base, base + 1, base + 2], [base, base + 2, base + 3]]) OT.push(Math.sign(turn(O, t)) === want ? t : [t[0], t[2], t[1]])
-    }
-  }
-  for (let x = 0.8, i = 0; x < REACH - 0.5; x += 0.36, i++) box(x, i % 2 ? [.2, .13, .05] : [.2, .05, .13])
-  fs.writeFileSync(path.join(art, 'orbit.json'), JSON.stringify({ vertices: O, triangles: OT }))
+  spin(V, tris, want, 'orbit.json')
   return [V.length, tris.length, want]
 }
 fs.mkdirSync(art, { recursive: true })
+// his real art (art/fit.py, art/tomod.js), when it is here
+const REAL = fs.existsSync(path.join(art, 'branson_outfit.mesh'))
 console.log('shield: vertices, triangles, turn', shield().join(' '))
 for (const [name, c] of Object.entries(KINDS)) png(`shield_${name}_d.png`, 256, (x, y) => {
   const r = Math.hypot(x - .5, y - .5) / .49, a = Math.atan2(y - .5, x - .5), band = r < .3 || (r > .72 && r < .82), spoke = r > .3 && r < .72 && Math.abs(Math.sin(a * 3)) < .2
@@ -57,6 +70,8 @@ for (const [name, c] of Object.entries(KINDS)) png(`shield_${name}_d.png`, 256, 
 })
 png('shield_n.png', 32, () => [.5, .5, 1, 1])
 png('shield_s.png', 32, () => [.45, .45, .5, .5])
+const LINK = REAL && fs.existsSync(path.join(art, 'branson_link.json')) ? JSON.parse(fs.readFileSync(path.join(art, 'branson_link.json'))) : undefined   // his chain (art/chain.py)
+if (REAL) for (const k of Object.keys(KINDS)) { const j = JSON.parse(fs.readFileSync(path.join(art, `branson_shield_${k}.json`))); spin(j.vertices, j.triangles, 1, `branson_orbit_${k}.json`, j.steel, LINK) }
 const PICTURES = ['ring_edge', 'spark', 'smoke']
 for (const f of PICTURES) fs.copyFileSync(path.join(beryl, f + '.png'), path.join(art, f + '.png'))
 
@@ -70,7 +85,8 @@ const drawn = (...layers) => ({ from: FROM, layers })
 const BOTH = [.85, .4, .55]
 const rim = c => ({ picture: 'spark', light: true, life: [.2, .45], rate: [40], ring: 6.5, ringWidth: .06, at: [0, 0, 1.4], speed: [1, 3], size: [.5, .4, 0], sizeVary: .4, alpha: [.8, .6, 0], color: [c] })
 const effects = {
-  branson_chain: { from: 'raider_default_R_chainLink_effect' },   // Kahgen's
+  branson_chain: { from: 'raider_default_R_chainLink_effect',   // Kahgen's rope, drawn as his chain
+    ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip', 'heroes/Raider/shared/textures/vfx_rope_twist.dds': 'chain_wave' } } : {}) },
   branson_plant: { ...drawn(dust(14, 1, [2, 5]), sparks(16, [.9, .8, .7], [4, 9]), ring(2, [.8, .7, .6], .35, [.8, .5, 0])), sound: 'Play_Sculptor_E_hit' },
   branson_smash: { ...drawn(ring(5.5, [.95, .75, .5], .45, [1, .8, .35, 0]), dust(24, 2.5, [4, 8]), sparks(34, [.95, .7, .45], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   branson_hooked: drawn(sparks(8, [.85, .85, .9], [2, 5], .3)),
@@ -106,19 +122,25 @@ const lines = [
 ]
 const texts = { '0x1114957a': 'Branson', '0x612acf79': 'Branson', '0x0e5354e1': `<font size="20"><b>Branson, Dual Shield Master</b><br></font><font size="14">${about}</font>` }
 lines.forEach((t, i) => { texts['0x4d5b' + (i + 1).toString(16).padStart(4, '0')] = t })
-const model = kind => ({ from: 'snowQueen_crystala', mesh: 'shield.json', animations: 'shield_moves.json', diffuse: `shield_${kind}_d.png`, normal: 'shield_n.png', specular: 'shield_s.png',
-  material: { DiffuseTint: [1, 1, 1], SpecularTint: [1, 1, 1], ReflectTint: [.12, .14, .18], EmissiveLevel: [1], GlowLevel: [.4] } })
+const SHINE = { DiffuseTint: [1, 1, 1], SpecularTint: [1, 1, 1], ReflectTint: [.12, .14, .18], EmissiveLevel: [1], GlowLevel: [.4] }
+const look = (p, dim = '') => ({ diffuse: `branson_${p}${dim}_d.png`, normal: `branson_${p}_n.png`, specular: `branson_${p}_s.png` })
+const model = kind => ({ from: 'snowQueen_crystala', mesh: REAL ? `branson_shield_${kind}.json` : 'shield.json', animations: 'shield_moves.json',
+  ...(REAL ? look('shield_' + kind) : { diffuse: `shield_${kind}_d.png`, normal: 'shield_n.png', specular: 'shield_s.png' }), material: SHINE })
+// his body: the shields on his arms are there twice, lit (the held one) and dark; the scripts show one of the two or none. Lit last: that one shows where no script runs (shaper select)
+const GLOW = { EmissiveLevel: [.8], GlowLevel: [.3] }
+const body = [{ mesh: 'branson_outfit.mesh', ...look('outfit'), material: GLOW }, { mesh: 'branson_head.mesh', ...look('head'), material: { EmissiveLevel: [0], GlowLevel: [0] } },
+  ...Object.keys(KINDS).flatMap(k => ['dim', 'lit'].map(l => ({ mesh: `branson_arm_${k}.mesh`, ...look('shield_' + k, l === 'dim' ? '_dim' : ''), material: GLOW, name: `branson_${k}_${l}` })))]
 fs.writeFileSync(path.join(art, 'shield_moves.json'), JSON.stringify({ idle: { length: 1, loop: true }, death: { length: 1, loop: false } }))
 const round = [...Array(13)].map((_, i) => [+(i / 12 * .65).toFixed(4), i * 30])   // a round in 0.65 s
 fs.writeFileSync(path.join(art, 'orbit_moves.json'), JSON.stringify({ idle: { length: .65, loop: true, turn: round }, death: { length: 1, loop: false } }))
-const orbit = kind => ({ ...model(kind), mesh: 'orbit.json', animations: 'orbit_moves.json' })
+const orbit = kind => ({ ...model(kind), ...(LINK ? look('orbit_' + kind) : {}), mesh: REAL ? `branson_orbit_${kind}.json` : 'orbit.json', animations: 'orbit_moves.json' })
 const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Branson, a new shaper. Changes nothing else.', newShaper: {
-  key: 'branson', name: 'Branson', about, from: 'sculptor', white: true,
+  key: 'branson', name: 'Branson', about, from: 'sculptor', white: true, ...(REAL ? { body } : {}),
   stats: { resourceChunks: 1, baseHealth: 530, healthPerLevel: 78, baseHealthRegen: 8, healthRegenPerLevel: .75, basePhysicalDamageReduction: 20, physicalDamageReductionPerLevel: 3.1, baseMagicalDamageReduction: 33, magicalDamageReductionPerLevel: 1, basicAttackDamagePerLevel: 2.85, attackSpeedPercentPerLevel: .024 },
   abilities: { passiveAbility: 'modifier_Branson_Passive', basicAbility: 'ability_Branson_Basic', specialAbility1: 'ability_Branson_Q_Slam', specialAbility2: 'ability_Branson_W_Shields', specialAbility3: 'ability_Branson_E_Pull', specialAbility4: 'ability_Branson_R_Spin', alternateAbility1: 'ability_Branson_Q_Back' },
   tintedIcons: { branson_w_sentinel: { from: ico + 'w_active_full.dds', hue: 28 }, branson_w_sanctum: { from: ico + 'w_active_full.dds', hue: 280 }, branson_q_out: { from: ico + 'q_active_full.dds', hue: 28 }, branson_q_back: { from: ico + 'q_active_full.dds', hue: 125 } },
   darkIcons: { branson_e_dark: ico + 'e_active_full.dds', branson_r_dark: ico + 'r_active_full.dds' },
-  pictures: Object.fromEntries(PICTURES.map(k => [k, k + '.png'])),
+  pictures: { ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}) },
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
   models: { branson_sentinel: model('sentinel'), branson_sanctum: model('sanctum'), branson_orbit_sentinel: orbit('sentinel'), branson_orbit_sanctum: orbit('sanctum') }, effects, texts } }
 fs.writeFileSync(path.join(mod, 'mod.json'), JSON.stringify(out, null, 2) + '\n')

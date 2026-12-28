@@ -39,6 +39,8 @@ M.types = { nDescriptors.IsPhysicalDamage, nDescriptors.IsMagicalDamage }
 M.resists = { "PhysicalDamageReduction", "MagicalDamageReduction" }
 M.shreds = { "ArmorReductionPercentDecrease", "MagicResistReductionPercentDecrease" }
 M.nouns = { nUtil.GetAsset( "branson_sentinel.Noun" ), nUtil.GetAsset( "branson_sanctum.Noun" ) }
+M.lit = { nUtil.SPID( "branson_sentinel_lit" ), nUtil.SPID( "branson_sanctum_lit" ) }   -- the materials of the shields on his arms
+M.dim = { nUtil.SPID( "branson_sentinel_dim" ), nUtil.SPID( "branson_sanctum_dim" ) }
 M.orbits = { nUtil.GetAsset( "branson_orbit_sentinel.Noun" ), nUtil.GetAsset( "branson_orbit_sanctum.Noun" ) }  -- they turn by themselves
 M.carrier = nUtil.GetAsset( "Ability_Fireball.Noun" )   -- the unseen thing a flying shield hangs on
 local function fx( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
@@ -448,26 +450,21 @@ local function stats( s )
   end
   nGameObject.SetResourcePoints( s.id, s.charge )
 end
--- the two shields on him: the held one in front, the other behind. Stand-ins until his own body has them
-local function worn( s )
-  local m, want = modifier_Branson_Passive, {}
-  if s.alive and s.spin == nil then
-    want[ s.held ] = 1.9
-    if s.shield == nil then want[ 3 - s.held ] = -1.7 end
-  end
-  s.worn = s.worn or {}
-  local f = nGameObject.GetFacing( s.id )
+-- the two shields on his arms are parts of his body (mod.json body): the held one lit, the other dark. A shield that
+-- flies, stands or spins isn't on his arm (nGameObject.SetMaterialOnOrOff, as Moya's boomerang leaves her hand)
+local function worn( s, t )
+  local m, word = modifier_Branson_Passive, ""
+  local on = {}
   for kind = 1, 2 do
-    local x = s.worn[ kind ]
-    if want[ kind ] == nil then
-      if x ~= nil then nObjectManager.RemoveObjectById( x.object ) s.worn[ kind ] = nil end
-    elseif x == nil or x.place ~= want[ kind ] then
-      if x ~= nil then nObjectManager.RemoveObjectById( x.object ) end
-      local at = nGameObject.GetPosition( s.id )
-      x = { place = want[ kind ], object = nObjectManager.CreateObject( m.nouns[ kind ], s.team, at, nMathUtil.GetQuaternionFromFacingAndPosition( f, at ), 1 ) }
-      s.worn[ kind ] = x
-      nLocomotion.AttachObject( x.object, s.id, nVector.create( 0, want[ kind ], 2 ), true, true, 0, false )
-    end
+    local here = s.spin == nil and not ( s.shield ~= nil and s.shield.kind == kind )
+    on[ kind ] = here and ( s.held == kind and "lit" or "dim" ) or "none"
+    word = word .. on[ kind ]
+  end
+  if word == s.wornAs and t - ( s.wornAt or 0 ) < 3 then return end   -- again now and then: his game may still have been loading
+  s.wornAs, s.wornAt = word, t
+  for kind = 1, 2 do
+    nGameObject.SetMaterialOnOrOff( s.id, m.lit[ kind ], on[ kind ] == "lit" )
+    nGameObject.SetMaterialOnOrOff( s.id, m.dim[ kind ], on[ kind ] == "dim" )
   end
 end
 M.Tidy = function( s )
@@ -514,7 +511,7 @@ M.Step = function( s, t )
   end
   unshred( s, t )
   stats( s )
-  worn( s )
+  worn( s, t )
   slotQ( s )
   tell( s, t )
 end
@@ -537,6 +534,5 @@ M[ nAbilityFns.Deactivate ] = function( p )
   if s == nil then return end
   modifier_Branson_Passive.Tidy( s )
   unshred( s, 1e9 )
-  for _, x in pairs( s.worn or {} ) do nObjectManager.RemoveObjectById( x.object ) end
   branson[ tostring( p.myObjectID ) ] = nil
 end

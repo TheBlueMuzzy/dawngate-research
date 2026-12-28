@@ -4,7 +4,7 @@
 [OpenDawngateServer](https://github.com/Aisoga/OpenDawngateServer) and the launcher Beryl runs on.
 
 - **Made from:** commit `4b13cf31c4ab08b3f231b03d02d342050b4a9425` (main, 2026-12-23, after v1.4).
-- **Size:** 36 files, about 3,500 lines added and 6 changed. Most of it is in new files.
+- **Size:** 37 files, about 3,500 lines added and 6 changed. Most of it is in new files.
 - **Licence:** GNU AGPL v3, like OpenDawngate itself (`LICENSE` here). This folder only: the rest of this repository
   has its own licence.
 - **For OpenDawngate's authors:** take, change, rewrite or leave out any of these launcher changes as you like, with no
@@ -53,7 +53,7 @@ has to press again to let go; the word is Branson's own.
 | `effects` | New effects by name: silent copies of a shipped one with `hue`, `alpha`, `scale`, `ring` (keep only the ground ring) and `sound` (one sound to keep) |
 | `silentEffects` | Copies without their sounds, nothing else changed |
 | `models` | New things by Noun name: a copy of a shipped one (`from`, one mesh) with a mesh (.json) and three textures (.png) from the mod's `art` folder; `animations` (.json) gives it moves of its own, played by scripts as `<model>_<name>` |
-| `body` | Its own body: up to 4 weighted meshes (.mesh, format in `newbody.go`) with their textures, on `from`'s skeleton and animations. Needs `white`, which stays its look when the files are missing |
+| `body` | Its own body: up to 8 weighted meshes (.mesh, format in `newbody.go`) with their textures, on `from`'s skeleton and animations. Needs `white`, which stays its look when the files are missing. A piece's `name` lets a script hide or show it: `nGameObject.SetMaterialOnOrOff( id, nUtil.SPID( name ), false )` |
 | `quietMoves` | Names of `from`'s animations it plays without what they set off themselves (Renzo's Q holds a mace that way) |
 | `pictures` | New effect pictures by name: a .png of the `art` folder |
 | `effects` with `layers` | An effect drawn from scratch with those pictures: particles (flipbook sheets, rings, forces) or a picture on the ground. Fields: `EffectLayer` in `internal/content/newshaper.go` |
