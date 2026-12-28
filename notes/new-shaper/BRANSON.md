@@ -202,7 +202,7 @@ Tools: `free_stats.js` (vim of free stats, his match 2026-12-28 13:46 replayed: 
 
 ### [M] 2026-12-28 ~16:40: "put the proposed numbers in. slow down the projectile speed of the Q on the way out, and on the way back. it's oppressive i think. i haven't played him yet"
 - BUILT: proposal 3 whole (hosttest/numbers.lua checks it), W's texts, burst effect branson_burst_<kind>. R unchanged: charge drains 12.5 a second while spinning, the rest blasts [M: "there's a nice balance of spin for how long, or dont' spin and do a bigger blast"].
-- Q flies 45 m/s out (was 100) and 40 back (was 75): 0.6 s each way at full range. Shapers run 11.5 m/s. Knobs: Q.speed, Q.returnSpeed.
+- Q flies 80 m/s out and 60 back = 80% of the first speeds (100, 75). [M, after playing 45 and 40]: "half the speed feels really slow. maybe 75% of the speed or 85% of the speed would have been better." 0.33 s out, 0.4 s back at full range. Knobs: Q.speed, Q.returnSpeed.
 - Not a bug: Q refused after W in a test = Desecrator's passive (his basic attack silences 0.75 s). While he is SILENCED the match hears no W either: a key let go then isn't heard, Bulwark runs to its end (2.5 s) and down/up are right again after 3.5 s (M.holds).
 - Real client 16:50: auras, W calm 6/6, walking 6/6, holds right; 8 very fast taps: 4 swaps and a false Bulwark (seen in 2 of 4 runs that afternoon), OPEN.
 - Not answered yet: particles bigger and brighter, or subtle.

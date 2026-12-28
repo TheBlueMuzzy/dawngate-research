@@ -11,6 +11,6 @@ S[6]=function() local l=nGameObject.GetPlayerLevel(T.b) p('level %s, Haste %.0f'
 S[7]=function() local m=nGameObject.GetMaxHitPoints(T.b) ok(near(val(T.b,'HealthRegen')-T.r,.03*m*(1-hp(T.b)/m),1.5),'regen +%.1f per 5 s at %.0f%% Health',val(T.b,'HealthRegen')-T.r,100*hp(T.b)/m) s().charge=0 put(T.e,0,30) put(T.f,0,-30) return 1.2 end
 S[8]=function() ok(near(val(T.b,'HealthRegen'),T.r,.6),'no charge, no extra regen') nAbility.SetCooldownRemaining(T.b,0,Q) T.t=now cast(Q,at(26,0)) return .3 end
 S[9]=function() ok(s().shield and s().shield.phase=='out','Q is still flying after 0.3 s') p('Q cooldown %.1f, flight %.2f s',nAbility.GetCooldownRemaining(T.b,Q),s().shield.long) ok(near(nAbility.GetCooldownRemaining(T.b,Q),6,.5),'counted from the throw') return .7 end
-S[10]=function() ok(s().shield.phase=='planted','planted') cast(Q) return .35 end
-S[11]=function() ok(s().shield and s().shield.phase=='back','on its way back after 0.35 s, %.2f s in all',s().shield and s().shield.long or -1) return .6 end
+S[10]=function() ok(s().shield.phase=='planted','planted') cast(Q) return .2 end
+S[11]=function() ok(s().shield and s().shield.phase=='back','on its way back after 0.2 s, %.2f s in all',s().shield and s().shield.long or -1) return .6 end
 S[12]=function() ok(s().shield==nil,'home') end
