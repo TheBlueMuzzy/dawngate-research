@@ -18,6 +18,7 @@ oval = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379
 for u, w in inner: m_ = (T0[u] - S0[u] + T0[w] - S0[w]) / 2; T0[u], T0[w] = S0[u] + m_, S0[w] + m_
 deep = ok.copy(); deep[oval] = False
 D = (T0 - S0)[ok]; print('spots used %d; they move on average %.3f, most %.3f' % (ok.sum(), np.linalg.norm(D, axis=1).mean(), np.linalg.norm(D, axis=1).max()))
+json.dump(dict(T=T0.tolist(), ok=ok.tolist(), oval=oval), open(W + 'targets.json', 'w'))  # his 468 spots in 3D, used by fit_luna.py
 s_, t_ = [], []  # skull and neck: his outline in the front and side views, at the same heights
 def hers(z, f): k = np.abs(V[:, 2] - z) < .022; return V[k][f(V[k])]
 for z, w in ((7.20, .200), (7.14, .254), (7.08, .290), (7.00, .310), (6.92, .317), (6.85, .319), (6.36, .225), (6.28, .236)):

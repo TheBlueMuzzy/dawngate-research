@@ -1,0 +1,85 @@
+# Luna's head (CGTrader, private: never in the public repo) takes Beryl's face. Her eyelids, lips, nose, brow and jaw were marked by eye on her own
+# loops; his places come from targets.json (fit_head.py). Pass 1 moves the features, pass 2 sets the depth of cheeks and forehead. mayapy fit_luna.py <work folder>
+import sys, json, numpy as np
+W = sys.argv[1] + '/art/'; C = json.load(open(W + 'cand.json')); H = C['luna']; V = np.array(H['V']); J = json.load(open(W + 'targets.json')); T = np.array(J['T']); ok = np.array(J['ok'])
+tri = np.array([t for f in H['F'] for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3]))])
+
+def front(V, x, z, back=False):  # depth of the foremost (or rearmost) skin at x, z
+    a, b, c = (V[tri[:, i]] for i in range(3)); d = (b[:, 0] - a[:, 0]) * (c[:, 2] - a[:, 2]) - (c[:, 0] - a[:, 0]) * (b[:, 2] - a[:, 2]); d = np.where(abs(d) < 1e-12, 1e-12, d)
+    u = ((x - a[:, 0]) * (c[:, 2] - a[:, 2]) - (c[:, 0] - a[:, 0]) * (z - a[:, 2])) / d; v = ((b[:, 0] - a[:, 0]) * (z - a[:, 2]) - (x - a[:, 0]) * (b[:, 2] - a[:, 2])) / d
+    k = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+    y = a[k, 1] + u[k] * (b[k, 1] - a[k, 1]) + v[k] * (c[k, 1] - a[k, 1]); return None if not k.any() else y.min() if back else y.max()
+
+src, dst, tag = [], [], []
+def put(s, t, name):  # one spot (both sides, unless it is on the middle line)
+    for m in ((1, -1) if abs(s[0]) > 1e-4 else (1,)): src.append([m * s[0], s[1], s[2]]); dst.append([m * t[0], t[1], t[2]]); tag.append(name)
+
+def share(p): L = np.r_[0, np.cumsum(np.hypot(np.diff(p[:, 0]), np.diff(p[:, -1])))]; return L / L[-1]  # how far along its line each point is
+
+def curve(hers, ids, name, out=0., T=T):  # her marked line against his spots, matched by length along the line; out = step off the edge when reading depth
+    t = T[ids]; h = np.array(hers, float); f, g = share(t), share(h)
+    for s, b in zip(np.c_[np.interp(f, g, h[:, 0]), np.interp(f, g, h[:, 1])], t):
+        y = front(V, s[0], s[1] + out); put([s[0], b[1] if y is None else y, s[1]], b, name)
+
+curve([(.197, 6.757), (.1854, 6.768), (.1735, 6.775), (.1574, 6.7796), (.141, 6.781), (.1237, 6.779), (.108, 6.773), (.0963, 6.7644), (.0868, 6.7537), (.0743, 6.7414)], [33, 246, 161, 160, 159, 158, 157, 173, 133], 'upper lid', .004)
+curve([(.197, 6.757), (.189, 6.7485), (.1807, 6.7428), (.1705, 6.7388), (.1562, 6.7357), (.141, 6.7345), (.126, 6.7352), (.1125, 6.7371), (.1, 6.739), (.0892, 6.74), (.0743, 6.7414)], [33, 7, 163, 144, 145, 153, 154, 155, 133], 'lower lid', -.004)
+curve([(.235, 6.845), (.185, 6.868), (.135, 6.872), (.085, 6.862), (.045, 6.845)], [70, 63, 105, 66, 107], 'brow top')
+curve([(.232, 6.822), (.19, 6.842), (.14, 6.848), (.09, 6.838), (.05, 6.825)], [46, 53, 52, 65, 55], 'brow low')
+curve([(.0985, 6.481), (.0916, 6.4865), (.0797, 6.4943), (.0678, 6.5014), (.0548, 6.5074), (.0405, 6.5121), (.0251, 6.5147), (.0132, 6.5121), (0, 6.5088)], [61, 185, 40, 39, 37, 0], 'upper lip')
+curve([(.0985, 6.481), (.0904, 6.4729), (.0797, 6.4646), (.0655, 6.4551), (.0512, 6.448), (.0346, 6.4416), (.018, 6.4392), (0, 6.4387)], [61, 146, 91, 181, 84, 17], 'lower lip')
+part = [(78, 78), (191, 95), (80, 88), (81, 178), (82, 87), (13, 14)]; closed = T.copy()  # the mouth stays shut: one line for both lips
+for u, w in part: closed[u] = (T[u] + T[w]) / 2
+curve([(.0952, 6.4784), (.0773, 6.4772), (.0572, 6.4812), (.0429, 6.4857), (.031, 6.4884), (.018, 6.4879), (0, 6.4855)], [u for u, _ in part], 'mouth line', .003, closed)
+for i, x, z in ((129, .066, 6.615), (64, .0635, 6.600), (98, .052, 6.577)): put([x, front(V, x, z) or T[i, 1], z], T[i], 'nose wing')
+
+# middle line: the same turning points on both side views
+Z = np.arange(6.30, 7.0, .002); P = np.array([front(V, 0, z) or np.nan for z in Z])
+def turn(lo, hi, pick): k = (Z >= lo) & (Z <= hi); i = pick(P[k]); return Z[k][i], P[k][i]
+hers = dict(bridge=turn(6.70, 6.84, np.nanargmin), tip=turn(6.56, 6.66, np.nanargmax), under=turn(6.525, 6.56, np.nanargmin), upper=turn(6.492, 6.518, np.nanargmax), lower=turn(6.450, 6.478, np.nanargmax), fold=turn(6.40, 6.45, np.nanargmin), chin=turn(6.32, 6.39, np.nanargmax))
+his = dict(bridge=(6.771, .428), tip=(6.607, .500), under=(6.542, .441), upper=(6.517, .453), lower=(6.445, .438), fold=(6.402, .414), chin=(6.350, .413))
+for k in hers: print('%-7s hers %.3f %.3f  his %.3f %.3f' % (k, *hers[k], *his[k])); put([0, hers[k][1], hers[k][0]], [0, his[k][1], his[k][0]], 'middle')
+for z, y in ((6.838, .443), (6.915, .434), (6.987, .420), (6.690, .451), (6.649, .478)):
+    zs = np.interp(z, [6.607, 6.771, 7.262], [hers['tip'][0], hers['bridge'][0], 7.262]); put([0, front(V, 0, zs), zs], [0, y, z], 'middle')
+put([0, front(V, 0, 6.318), 6.313], [0, .385, 6.290], 'middle')
+put([0, front(V, 0, 6.597), 6.597], [0, .490, 6.580], 'nose tip'); y = front(V, .032, 6.595); put([.032, y, 6.595], [.042, y - .037, 6.579], 'nose tip')  # his tip hangs lower and hides the nostrils
+
+# jaw edge in the front view: hers at the matching height
+jaw = np.array([(.045, 6.320), (.10, 6.342), (.157, 6.380), (.205, 6.420), (.243, 6.461), (.271, 6.510), (.285, 6.560)])
+for i in [i for i in J['oval'] if T[i, 0] > .02 and 6.29 < T[i, 2] < 6.55]:
+    z = np.interp(T[i, 2], [6.29, 6.402, 6.475, 6.607], [6.313, hers['fold'][0], 6.486, hers['tip'][0]]); x = np.interp(z, jaw[:, 1], jaw[:, 0])
+    k = np.hypot(V[:, 0] - x, V[:, 2] - z) < .03; y = V[k, 1].max() if k.any() else .15; put([x, y, z], [T[i, 0], y, T[i, 2]], 'jaw')
+
+# skull and neck: his outline in the front and side views, at the same heights
+ring = lambda z, w: V[abs(V[:, 2] - z) < w]
+for z, w in ((7.20, .200), (7.14, .254), (7.08, .290), (7.00, .310), (6.92, .317), (6.85, .319), (6.24, .240), (6.16, .262)): q = ring(z, .022); q = q[q[:, 0].argmax()]; put([q[0], q[1], z], [w, q[1], z], 'skull')
+for z, y in ((7.24, -.142), (7.16, -.256), (7.08, -.318), (7.00, -.353), (6.92, -.367), (6.84, -.370), (6.76, -.353), (6.68, -.324), (6.60, -.285), (6.52, -.245), (6.44, -.245), (6.36, -.256), (6.28, -.273)): put([0, front(V, 0, z, True), z], [0, y, z], 'skull')
+for z, y in ((7.24, .171), (7.20, .245), (7.16, .296), (7.12, .336), (7.08, .376), (7.04, .398)): put([0, front(V, 0, z), z], [0, y, z], 'skull')
+put([0, 0, 7.262], [0, 0, 7.262], 'skull')
+
+def warp(s, d, soft):  # the smoothest move that carries the spots along
+    s, i = np.unique(np.round(s, 5), axis=0, return_index=True); d = d[i]; n = len(s); soft = np.full(n, soft) if np.ndim(soft) == 0 else soft[i]; M = np.zeros((n + 4, n + 4)); M[:n, :n] = np.diag(soft) - np.linalg.norm(s[:, None] - s[None], axis=2); M[:n, n] = M[n, :n] = 1; M[:n, n + 1:] = s; M[n + 1:, :n] = s.T
+    w = np.linalg.solve(M, np.r_[d, np.zeros((4, 3))]); return lambda q: q - np.linalg.norm(q[:, None] - s[None], axis=2) @ w[:n] + w[n] + q @ w[n + 1:]
+S_, D_, tag = np.array(src, float), np.array(dst, float), np.array(tag); one = warp(S_, D_ - S_, np.where(np.char.startswith(tag, 'brow'), .035, .01))  # the brow may give a little: no pinches
+N = one(V); base = one(S_)
+for k in dict.fromkeys(tag): j = tag == k; print('%-10s %2d spots, moved %.3f, still off by %.4f' % (k, j.sum(), np.linalg.norm(D_[j] - S_[j], axis=1).mean(), np.linalg.norm(base[j] - D_[j], axis=1).mean()))
+
+# pass 2: depth only, where the skin has no line to mark (cheeks, forehead, chin sides); the features stay
+s2, d2 = [], []
+for i in range(468):
+    if ok[i] and i not in J['oval'] and .05 < abs(T[i, 0]) < .27 and (abs(T[i, 0]) > .10 or not 6.58 < T[i, 2] < 6.80) and np.hypot(D_[:, 0] - T[i, 0], D_[:, 2] - T[i, 2]).min() > .022:
+        y = front(N, T[i, 0], T[i, 2])
+        if y is not None: s2.append([T[i, 0], y, T[i, 2]]); d2.append(np.clip(T[i, 1] - y, -.04, .04))
+d2 = np.array(d2); print('cheek and forehead spots %d, depth added: mean %.3f, most %.3f' % (len(d2), d2.mean(), abs(d2).max()))
+two = warp(np.r_[base, s2], np.r_[np.zeros((len(base), 3)), np.c_[0 * d2, d2, 0 * d2]], .05); N = two(N); move = lambda q: two(one(q)); E = []
+rim = move(S_[np.char.endswith(tag, 'lid')])
+for side in (1, -1):  # eyeballs stay round: sized with the eye opening, then set back until every bit of eyelid lies in front of them
+    pair = [np.array(e['V']) for e in H['E'] if np.mean([p[0] for p in e['V']]) * side > 0]; F = [e['F'] for e in H['E'] if np.mean([p[0] for p in e['V']]) * side > 0]
+    q = np.concatenate(pair); c = (q.min(0) + q.max(0)) / 2; R = (q[:, 0].max() - q[:, 0].min()) / 2; f = c + [0, R, 0]; m = move(np.array([f, f + [.05, 0, 0], f - [.05, 0, 0]])); sc = np.linalg.norm(m[1] - m[2]) / .1; o = m[0] - [0, R * sc, 0]; r = R * sc
+    e = rim[rim[:, 0] * side > 0]; mid = e.mean(0); lids = []
+    for p in e:  # the skin just outside the eye opening
+        for step in (.003, .008, .014, .020):
+            u = (p - mid)[[0, 2]]; x, z = p[[0, 2]] + u / np.linalg.norm(u) * step; y = front(N, x, z)
+            if y is not None and np.hypot(x - o[0], z - o[2]) < r * .97: lids.append([x, y, z])
+    lids = np.array(lids); reach = np.sqrt((r + .0015) ** 2 - (lids[:, 0] - o[0]) ** 2 - (lids[:, 2] - o[2]) ** 2); back = max(0, (o[1] + reach - lids[:, 1]).max()); print('eye size x%.2f, radius %.3f, set back %.4f' % (sc, r, back))
+    for p, g in zip(pair, F): E.append(dict(V=((p - c) * sc + o - [0, back, 0]).round(5).tolist(), F=g))
+C['lunafit'] = dict(V=N.round(5).tolist(), F=H['F'], E=E, face=H['face']); json.dump(C, open(W + 'cand.json', 'w'))
