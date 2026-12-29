@@ -212,3 +212,11 @@ Tools: `free_stats.js` (vim of free stats, his match 2026-12-28 13:46 replayed: 
 - BUILT: the hold lasts as long as the taunt (1/1.2/1.4/1.6/1.8 s, W.taunt); letting go, a stun or death ends the taunt at once (nModifier.SetRemainingDuration; MarkForDelete does nothing from outside); 6 s of immunity from that moment. Waves: art/wave.js, branson_bulwark_<kind>. Test: hosttest/hold.lua.
 - Galio (LoL wiki, 26.23), for later: radius 175-350 units over 1.25 s (5-10 m here at 34 units a metre), taunt 0.5-1.5 s on RELEASE, self-slow 15%. Our radius stays 8 m until he says otherwise.
 - Q flies at 80% (80 out, 60 back) [M]. He hasn't played this version yet.
+
+### [M] 2026-12-29 ~01:10-01:25, first match with him
+- "the ult spin is AWESOME". Asked: hook geometry off Q's return; W tap/hold weirdness; Ctrl+QWER casts when levelling; walk: hips and chest "much more" forward, legs/head right; ult radius "a little too big" (19.9 m now; proposed 17, WAITING for his number); level-up lines like other shapers.
+- CAUSE of the W weirdness and the casts on level-up = one bug, the launcher's key helper: Ctrl+W/R only levels, but it sent its "key up" press, so W/R began by itself 0.16 s later and every later press was flipped (taps heard as 0.7-0.9 s holds). FIX: heldkeys_windows.go ignores a press made with Ctrl. Q and E never cast by themselves in the log.
+- Bulwark now begins 0.3 s after the press (W.tap .25, was .4 s).
+- Walk: launcher move option `forward` (make.js FORWARD .7), only `run`; the free arm follows the chest halfway.
+- Level-up lines: ~rankUpText<label>.<token>~ in the text (labels in make.js). Beryl's texts have none either: offered.
+- To watch his match: tools' live.lua is read every 2 s; C:/Games/Branson-Test/watch/ (probe.py logs each W/R press; `node tools/beryl/live.js` puts the normal file back).

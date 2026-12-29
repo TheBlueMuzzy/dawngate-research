@@ -5,7 +5,7 @@ ability_Branson_W_Shields = nAbility.create()
 local W = ability_Branson_W_Shields
 
 -- ===== values to play with =====
-W.tap = 0.35                                 -- let go sooner than this = a tap
+W.tap = 0.25                                 -- let go sooner than this = a tap; Bulwark starts 0.05 s later
 W.block = { 0.50, 0.55, 0.60, 0.65, 0.70 }   -- of the held shield's damage type
 W.heal = { 0.20, 0.225, 0.25, 0.275, 0.30 }  -- of what Bulwark blocked, as Health
 W.taunt = { 1, 1.2, 1.4, 1.6, 1.8 }          -- seconds the taunt lasts, and so how long he can hold it: letting go or a stun ends both [M]
@@ -46,14 +46,7 @@ W[ nAbilityFns.TranslateToken ] = function( p )
   elseif p.token == "blocked" then p.translatedToken = w.burstBlocked * 100
   elseif p.token == "again" then p.translatedToken = w.burstAgain
   elseif p.token == "immune" then p.translatedToken = w.immune
-  else  -- the game rounds a number in a text, so 1.8 is written as 1 and 8
-    local tenths = string.sub( p.token, -6 ) == "Tenths"
-    local name = tenths and string.sub( p.token, 1, -7 ) or p.token
-    local v = name == "taunt" and nAbility.GetRankedValue( w.taunt, p.rank )
-    if not v then return 0 end
-    local all = math.floor( v * 10 + 0.5 )
-    p.translatedToken = tenths and all % 10 or math.floor( all / 10 )
-  end
+  elseif p.token == "taunt" then p.translatedToken = nAbility.GetRankedValue( w.taunt, p.rank ) end
   return p.translatedToken
 end
 W[ nAbilityFns.GetIcon ] = function( p )

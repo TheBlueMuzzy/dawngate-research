@@ -238,7 +238,6 @@ M.Recall = function( s, hook )
     x.phase, x.start, x.from, x.hooked = "back", now(), x.pos, {}
     x.to = nVector.create( me.x + ( x.pos.x - me.x ) * short, me.y + ( x.pos.y - me.y ) * short, me.z )
     x.long = fly( s, x, x.from, x.to, q.returnSpeed )
-    x.trail = keepShowing( s, "branson_hook_" .. modifier_Branson_Passive.colours[ x.kind ], x.object )
     for _, who in ipairs( inHook( s, x.from, me ) ) do take( s, x, who, q.scoop ) end   -- those next to it on his side go first
     if alive( s.id ) then nGameObject.SetOverlayAnimationState( s.id, modifier_Branson_Passive.pulls[ s.held ] ) end
   end

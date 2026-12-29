@@ -202,7 +202,8 @@
             0.5,
             -0.35
           ]
-        }
+        },
+        "forward": 0.7
       },
       "stop_sanctum": {
         "from": "guardian",
@@ -314,7 +315,8 @@
             0.5,
             -0.35
           ]
-        }
+        },
+        "forward": 0.7
       },
       "stop_sentinel": {
         "from": "guardian",
@@ -1585,10 +1587,6 @@
           }
         ]
       },
-      "branson_hook_sentinel": {
-        "from": "raider_default_R_return_hook_effect",
-        "hue": 28
-      },
       "branson_hit_sentinel": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [
@@ -1916,10 +1914,6 @@
             ]
           }
         ]
-      },
-      "branson_hook_sanctum": {
-        "from": "raider_default_R_return_hook_effect",
-        "hue": 272
       },
       "branson_hit_sanctum": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
@@ -3622,17 +3616,18 @@
       "0x1114957a": "Branson",
       "0x612acf79": "Branson",
       "0x0e5354e1": "<font size=\"20\"><b>Branson, Dual Shield Master</b><br></font><font size=\"14\">Branson held the gate alone for a night with two shields: Sentinel, forged to stop steel, and Sanctum, blessed to stop sorcery. Chained to both, he has learned that a wall can also be thrown. Whatever strikes him makes him stronger, and he gives all of it back.</font>",
+      "0x4d5b0100": "~3~Taunt Duration",
       "0x4d5b0001": "Chain Slam",
-      "0x4d5b0002": "Branson slams the shield he isn't holding into the ground, dealing <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage around it, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted on its chain for ~planted~ seconds.<br><br>Press again, or let the time run out, to pull it back: enemies next to it on Branson's side and in its path are hooked to him.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
+      "0x4d5b0002": "Branson slams the shield he isn't holding into the ground, dealing <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage around it, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted on its chain for ~planted~ seconds.<br><br>Press again, or let the time run out, to pull it back: enemies next to it on Branson's side and in its path are hooked to him.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
       "0x4d5b0003": "Slam a shield into the ground on its chain, hitting everyone around it. It stays planted; press again to pull it back and hook enemies to you.",
       "0x4d5b0004": "Chain Shield",
-      "0x4d5b0005": "Branson pulls himself to his planted shield and smashes the ground where he lands. With no shield planted, he smashes the ground where he stands. Deals <font color=\"#FFFF99\">~damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
+      "0x4d5b0005": "Branson pulls himself to his planted shield and smashes the ground where he lands. With no shield planted, he smashes the ground where he stands. Deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
       "0x4d5b0006": "Smash the ground around you. If a shield is planted, pull yourself to it first.",
       "0x4d5b0007": "Sentinel & Sanctum",
-      "0x4d5b0008": "<b>Tap:</b> swap shields. While one is planted, the swap waits until it is back. <font color=\"#FF9933\">Sentinel</font> blocks physical damage, <font color=\"#BB66FF\">Sanctum</font> magical damage.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for as long as he holds, up to ~taunt~.~tauntTenths~ seconds. Meanwhile Branson takes <font color=\"#FFFF99\">~block~%</font> less damage of the held shield's type and is healed for <font color=\"#55FF55\">~heal~%</font> of what he blocks. He is slowed and can't attack or use his other abilities.<br><br><b>Let go:</b> deals <font color=\"#FFFF99\">~burst~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage plus <font color=\"#FFFF99\">~blocked~%</font> of what he blocked to enemies around him, once every ~again~ seconds for each enemy.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.",
+      "0x4d5b0008": "<b>Tap:</b> swap shields. While one is planted, the swap waits until it is back. <font color=\"#FF9933\">Sentinel</font> blocks physical damage, <font color=\"#BB66FF\">Sanctum</font> magical damage.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for as long as he holds, up to ~precision1.rankUpText0x4d5b0100.taunt~ seconds. Meanwhile Branson takes <font color=\"#FFFF99\">~rankUpTextPercent0x0f7e8b41.block~%</font> less damage of the held shield's type and is healed for <font color=\"#55FF55\">~precision1.rankUpTextPercent0x0f7e9201.heal~%</font> of what he blocks. He is slowed and can't attack or use his other abilities.<br><br><b>Let go:</b> deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.burst~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage plus <font color=\"#FFFF99\">~blocked~%</font> of what he blocked to enemies around him, once every ~again~ seconds for each enemy.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.",
       "0x4d5b0009": "Tap to swap shields. Hold to taunt nearby enemies and block, healing for part of the damage; let go to strike everyone around you.",
       "0x4d5b000a": "Ironclad Retribution",
-      "0x4d5b000b": "Needs ~needs~ charge. <b>Hold:</b> Branson spins with both shields out on their chains, moving faster, and can't be stunned or knocked up. His charge drains; every <font color=\"#FFFF99\">100</font> charge deals <font color=\"#FFFF99\">~perCharge~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical and as much magical damage to enemies around him and lowers their Armor and Magic Resistance by up to ~shred~%. His bonus Armor and Magic Resistance are shared evenly.<br><br><b>Release:</b> both shields hook enemies in, then all remaining charge blasts outward, dealing ~blast~% more per charge. If the charge runs dry there is no blast.",
+      "0x4d5b000b": "Needs ~needs~ charge. <b>Hold:</b> Branson spins with both shields out on their chains, moving faster, and can't be stunned or knocked up. His charge drains; every <font color=\"#FFFF99\">100</font> charge deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.perCharge~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical and as much magical damage to enemies around him and lowers their Armor and Magic Resistance by up to ~shred~%. His bonus Armor and Magic Resistance are shared evenly.<br><br><b>Release:</b> both shields hook enemies in, then all remaining charge blasts outward, dealing ~blast~% more per charge. If the charge runs dry there is no blast.",
       "0x4d5b000c": "Hold to spin with both shields, burning charge. Release to hook enemies in and blast them with what is left.",
       "0x4d5b000d": "Vanguard's Resolve",
       "0x4d5b000e": "All of Branson's bonus Armor and Magic Resistance go to the shield he holds: Armor with <font color=\"#FF9933\">Sentinel</font>, Magic Resistance with <font color=\"#BB66FF\">Sanctum</font>. Being hit by the damage type it blocks builds charge, up to 100. Charge never fades; dying costs him half.<br><br>Charge gives up to <font color=\"#FFFF99\">~haste~</font> Haste, more as he levels, and makes Chain Slam and Chain Shield stronger. It also gives Health Regen, more the more Health he is missing: up to <font color=\"#FFFF99\">~regen~%</font> of his maximum Health every 5 seconds.",
