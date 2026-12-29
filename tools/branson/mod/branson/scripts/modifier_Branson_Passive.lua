@@ -55,7 +55,8 @@ M.carrier = nUtil.GetAsset( "Ability_Fireball.Noun" )   -- the unseen thing a fl
 local function fx( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
 -- the chain comes in M.chains lengths, M.chainStep metres apart, each with as many links as fit: so links keep their size
 -- and new ones come out of his end [M]. The same numbers as CHAINS and STEP in make.js
-M.chains, M.chainStep = 30, 1.3
+M.chains, M.chainStep = 47, 1.3
+M.chainLong, M.chainStepLong = 30, 6     -- after the 30th in bigger steps: 39 m, 45 m ... 141 m
 M.chainFx = {}
 for i = 1, M.chains do M.chainFx[ i ] = fx( "branson_chain_" .. i ) end
 M.colours = { "sentinel", "sanctum" }
@@ -181,7 +182,10 @@ end
 local function runChain( s, x )
   local m = modifier_Branson_Passive
   if x == nil or x.object == nil then return end
-  local size = math.max( 1, math.min( m.chains, math.floor( flat( nGameObject.GetPosition( x.object ), nGameObject.GetPosition( s.id ) ) / m.chainStep + 0.5 ) ) )
+  local far = flat( nGameObject.GetPosition( x.object ), nGameObject.GetPosition( s.id ) )
+  local size, first = math.floor( far / m.chainStep + 0.5 ), m.chainLong * m.chainStep
+  if size > m.chainLong then size = m.chainLong + math.floor( ( far - first ) / m.chainStepLong + 0.5 ) end
+  size = math.max( 1, math.min( m.chains, size ) )
   if x.chain ~= nil and size == x.links then return end
   local old = x.chain
   x.links = size

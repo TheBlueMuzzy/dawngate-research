@@ -61,7 +61,7 @@ E[ nAbilityFns.Tick ] = function( p )
   local e, m, me = ability_Branson_E_Pull, modifier_Branson_Passive, p.myObjectID
   local s = m.State( me )
   if s.bulwark ~= nil or s.spin ~= nil or s.throwing then return false end
-  local planted = s.shield ~= nil and s.shield.phase == "planted"
+  local planted = s.shield ~= nil and ( s.shield.phase == "planted" or s.shield.phase == "out" )   -- from anywhere, wherever the cursor is [M]
   if planted and #m.Walls( me, nGameObject.GetPosition( me ), s.shield.pos ) > 0 then planted = false end   -- a wall between: he smashes where he stands
   if planted and m.Rooted( me ) then return false end
   if not nAbility.PayCooldownAndMana( true, true ) then return false end
@@ -77,6 +77,11 @@ E[ nAbilityFns.Tick ] = function( p )
   local dx, dy = to.x - from.x, to.y - from.y
   local far = math.sqrt( dx * dx + dy * dy )
   s.pulling = true
+  while s.shield ~= nil and s.shield.phase == "out" do nThread.WaitForXSeconds( 0.03, p.snapshot ) end   -- pressed while it still flies: he goes when it lands
+  if not nGameObject.IsAlive( me ) or m.Stunned( me ) then s.pulling = nil return end
+  from = nGameObject.GetPosition( me )
+  dx, dy = to.x - from.x, to.y - from.y
+  far = math.sqrt( dx * dx + dy * dy )
   nGameObject.SetAnimationState( me, e.animationState )
   if far > e.stopsShort + 0.3 then
     local part = ( far - e.stopsShort ) / far

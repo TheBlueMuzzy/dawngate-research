@@ -21,7 +21,7 @@ Q.stunned = 1                         -- stunned in the wind-up: seconds until h
 Q.returnSpeed = 60                    -- back; the hooked travel with it [M: the same 80% of 75]
 Q.planted = 10                        -- seconds until it comes back by itself
 Q.recastAfter = 0.3                   -- pressed again sooner after it planted: it comes back at this moment
-Q.chain = 36                          -- walking farther away than this pulls it back
+Q.chain = 9999                        -- walking farther away than this pulls it back. Was 36; E must reach it "at any distance" [M]
 -- the hook: a box, one shaper big, that starts at the shield and points at him. It rides home with the shield. Bodies count: touching it is enough
 Q.hookLong = 3                        -- from the shield towards him
 Q.hookBack = 0.5                      -- and this much behind it

@@ -1266,6 +1266,142 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
+      "branson_chain_31": {
+        "width": 3,
+        "repeat": 13.636,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_32": {
+        "width": 3,
+        "repeat": 15.455,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_33": {
+        "width": 3,
+        "repeat": 17.273,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_34": {
+        "width": 3,
+        "repeat": 19.091,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_35": {
+        "width": 3,
+        "repeat": 20.909,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_36": {
+        "width": 3,
+        "repeat": 22.727,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_37": {
+        "width": 3,
+        "repeat": 24.545,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_38": {
+        "width": 3,
+        "repeat": 26.364,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_39": {
+        "width": 3,
+        "repeat": 28.182,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_40": {
+        "width": 3,
+        "repeat": 30,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_41": {
+        "width": 3,
+        "repeat": 31.818,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_42": {
+        "width": 3,
+        "repeat": 33.636,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_43": {
+        "width": 3,
+        "repeat": 35.455,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_44": {
+        "width": 3,
+        "repeat": 37.273,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_45": {
+        "width": 3,
+        "repeat": 39.091,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_46": {
+        "width": 3,
+        "repeat": 40.909,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_47": {
+        "width": 3,
+        "repeat": 42.727,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
       "branson_plant": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [

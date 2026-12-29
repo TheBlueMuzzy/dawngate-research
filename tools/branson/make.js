@@ -63,10 +63,10 @@ const TAUNT = 8, wave = (c, late) => { const at = Array.from({ length: 13 }, (_,
 const drawn = (...layers) => ({ from: FROM, layers })
 const BOTH = [.85, .4, .55]
 const rim = c => ({ picture: 'spark', light: true, life: [.2, .45], rate: [110], ring: SPIN, ringWidth: .06, at: [0, 0, 1.4], speed: [1, 3], size: [.5, .4, 0], sizeVary: .4, alpha: [.8, .6, 0], color: [c] })
-const CHAINS = 30, STEP = 1.3   // the chain's lengths (modifier_Branson_Passive.lua, M.chains, M.chainStep); one picture of it is 3.3 m
+const CHAINS = 47, STEP = 1.3, chainLength = i => i <= 30 ? i * STEP : 30 * STEP + (i - 30) * 6   // the chain's lengths (modifier_Branson_Passive.lua, M.chains, M.chainStep); one picture of it is 3.3 m
 const SPIN = 17   // R's reach [M] (ability_Branson_R_Spin.lua, tomod.js)
 const effects = {
-  ...Object.fromEntries(Array.from({ length: CHAINS }, (_, i) => ['branson_chain_' + (i + 1), { width: 3, repeat: +((i + 1) * STEP / 3.3).toFixed(3), from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
+  ...Object.fromEntries(Array.from({ length: CHAINS }, (_, i) => ['branson_chain_' + (i + 1), { width: 3, repeat: +(chainLength(i + 1) / 3.3).toFixed(3), from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
     ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) }])),
   branson_plant: { ...drawn(ring(5, [.95, .75, .5], .4, [1, .8, .35, 0]), dust(26, 2.2, [4, 9]), sparks(30, [.95, .75, .5], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   // the shield he drops behind him before he swings it: heavy [M]
