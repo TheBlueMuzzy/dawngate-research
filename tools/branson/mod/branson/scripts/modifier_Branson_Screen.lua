@@ -6,7 +6,7 @@ A.activationType = nActivationType.Unique
 nAbility.RegisterAbility( "modifier_Branson_Screen" )
 
 A[ nAbilityFns.Tick ] = function( p ) nThread.WaitForever() end
-A[ nAbilityFns.ClientActivate ] = function( p ) branson_file_token, branson_landing = nil, nil end
+A[ nAbilityFns.ClientActivate ] = function( p ) branson_file_token, branson_landing, branson_reach, branson_reachAs = nil, nil, nil, "-" end
 -- The launcher on his PC has to know that he plays Branson: then it presses W and R once more when they come up (heldkeys.go).
 -- An unknown ability name is harmless and lands in the game's own log, which the launcher reads.
 A[ nAbilityFns.ClientTick ] = function( p )
@@ -35,5 +35,13 @@ A[ nAbilityFns.ClientEvent ] = function( p )
     nEffect.DestroyEffect( kObjIDNone, false, branson_landing )
     branson_landing = nil
   end
-  if string.sub( p.eventID, 6, 6 ) == "k" then branson_file_token = string.sub( p.eventID, 7 ) end
+  local reach = string.sub( p.eventID, 6, 6 )                -- Q held: the circle he can throw into, growing, then full
+  if reach ~= branson_reachAs then
+    if branson_reach ~= nil then nEffect.DestroyEffect( p.myObjectID, false, branson_reach ) branson_reach = nil end
+    branson_reachAs = reach
+    if reach ~= "-" then
+      branson_reach = nEffect.CreateEffect( true, nUtil.GetAsset( reach == "g" and "branson_reach_grow.ServerEventDef" or "branson_reach.ServerEventDef" ), p.myObjectID, kZeroVector, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+    end
+  end
+  if string.sub( p.eventID, 7, 7 ) == "k" then branson_file_token = string.sub( p.eventID, 8 ) end
 end

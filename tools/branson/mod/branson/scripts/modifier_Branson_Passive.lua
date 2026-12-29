@@ -1,7 +1,7 @@
 -- Branson's passive, Vanguard's Resolve: all bonus Armor and Magic Resistance on the held shield, charge from blocking its damage type.
 -- It is also his engine room: it runs the thrown shield, Bulwark and the spin, 20 times a second. One table per Branson: branson[ id ].
 --   held 1 = Sentinel (physical, orange), 2 = Sanctum (magical, purple) - charge 0-100
---   shield = the thrown one { phase = out / planted / back } - bulwark, spin = while they last - w, r = is the key down
+--   shield = the thrown one { phase = out / planted / back } - twirl = Q is held, it circles - bulwark, spin = while they last - w, r = is the key down
 require( "Abilities!ability_Branson_Q_Slam.lua" )
 require( "Abilities!ability_Branson_Q_Back.lua" )
 require( "Abilities!ability_Branson_E_Pull.lua" )
@@ -36,6 +36,7 @@ M.every = 0.05
 M.lift = 1.3                 -- a thrown shield stands on its rim: its middle is this far up
 M.me = nUtil.SPID( "modifier_Branson_Passive" )
 M.screen = nUtil.SPID( "modifier_Branson_Screen" )
+M.qBack = nUtil.SPID( "ability_Branson_Q_Back" )
 M.hookMod = nUtil.SPID( "modifier_Branson_Hook" )
 M.tauntMod = nUtil.SPID( "modifier_Branson_Taunt" )
 M.shotMods = { nUtil.SPID( "modifier_Branson_Slow" ), nUtil.SPID( "modifier_Branson_Silence" ) }   -- by held shield
@@ -49,7 +50,8 @@ M.auras = { nUtil.SPID( "branson_sentinel_aura" ), nUtil.SPID( "branson_sanctum_
 M.stands = { nUtil.SPID( "branson_stand_sentinel" ), nUtil.SPID( "branson_stand_sanctum" ) }
 M.runs = { nUtil.SPID( "branson_run_sentinel" ), nUtil.SPID( "branson_run_sanctum" ) }
 M.stops = { nUtil.SPID( "branson_stop_sentinel" ), nUtil.SPID( "branson_stop_sanctum" ) }
-M.heaves = { nUtil.SPID( "branson_heave_sentinel" ), nUtil.SPID( "branson_heave_sanctum" ) }   -- Q
+M.twirls = { nUtil.SPID( "branson_twirl_sentinel" ), nUtil.SPID( "branson_twirl_sanctum" ) }   -- Q held: the other arm swings its shield round overhead, standing ...
+M.twirlRuns = { nUtil.SPID( "branson_twirlrun_sentinel" ), nUtil.SPID( "branson_twirlrun_sanctum" ) }   -- ... and running
 M.slams = { nUtil.SPID( "branson_slam_sentinel" ), nUtil.SPID( "branson_slam_sanctum" ) }
 M.pulls = { nUtil.SPID( "branson_pull_sentinel" ), nUtil.SPID( "branson_pull_sanctum" ) }   -- Kahgen's heave: over his legs' own move
 M.spinning = nUtil.SPID( "branson_spin_round" )   -- R: arms out, turning; the chains and their shields are parts of his body that only this move shows
@@ -79,7 +81,7 @@ branson = branson or {}
 M.State = function( id )
   local s = branson[ tostring( id ) ]
   if s == nil then
-    s = { id = id, team = nGameObject.GetTeam( id ), held = 1, charge = 0, stats = {}, immune = {}, shots = {}, shredded = {}, w = {}, r = {}, alive = true }
+    s = { id = id, team = nGameObject.GetTeam( id ), held = 1, charge = 0, stats = {}, immune = {}, shots = {}, shredded = {}, w = {}, r = {}, q = {}, alive = true }
     branson[ tostring( id ) ] = s
   end
   return s
@@ -316,7 +318,7 @@ local function runShield( s, t )
       end
     end
   elseif x.phase == "planted" then
-    if x.wanted and t - x.at >= q.recastAfter and s.bulwark == nil and not s.pulling then
+    if x.wanted and t - x.at >= q.stuck and s.bulwark == nil and not s.pulling then
       m.Recall( s, true )
     elseif not s.pulling and flat( nGameObject.GetPosition( s.id ), x.pos ) > q.chain then      -- the chain is at its end [M]
       m.Recall( s, true )
@@ -413,6 +415,61 @@ local function startBulwark( s, t )
   tauntNear( s, t )
 end
 
+-- ---- Q held: the shield circles, the reach grows ----
+local function endTwirl( s )
+  local x = s.twirl
+  if x == nil then return end
+  if x.look ~= nil then nEffect.DestroyEffect( s.id, false, x.look ) end
+  s.twirl, s.throwing = nil, nil
+end
+local function reachOf( s, t )
+  local q = ability_Branson_Q_Slam
+  return q.reach + ( q.range[ 1 ] - q.reach ) * math.min( 1, ( t - s.twirl.since ) / q.grow )
+end
+local function startTwirl( s, t )
+  local m = modifier_Branson_Passive
+  if s.twirl ~= nil or s.shield ~= nil or s.bulwark ~= nil or s.spin ~= nil or s.pulling or s.throwing or not alive( s.id ) or m.Stunned( s.id ) or m.Silenced( s.id ) then return false end
+  local kind = 3 - s.held
+  s.twirl = { since = t, next = t, kind = kind, rank = s.q.rank or 1, look = keepShowing( s, "branson_twirl_" .. m.colours[ kind ], s.id ) }
+  s.throwing = true                                      -- no W, E or swap in it
+  return true
+end
+-- let go: to the cursor, or as far towards it as the reach has grown. No cursor (the press got lost): ahead, all the way
+M.Fling = function( s, spot )
+  local q, m, t = ability_Branson_Q_Slam, modifier_Branson_Passive, now()
+  local x, me, face = s.twirl, nGameObject.GetPosition( s.id ), nGameObject.GetFacing( s.id )
+  if x == nil then return end
+  local reach = reachOf( s, t )
+  local dx, dy = face.x * reach, face.y * reach
+  if spot ~= nil then dx, dy = spot.x - me.x, spot.y - me.y end
+  local far = math.sqrt( dx * dx + dy * dy )
+  if far < 0.1 then dx, dy, far = face.x, face.y, 1 end
+  dx, dy = dx / far, dy / far
+  endTwirl( s )
+  nLocomotion.TurnToFacePosition( s.id, nVector.create( me.x + dx * 5, me.y + dy * 5, me.z ) )
+  nGameObject.SetOverlayAnimationState( s.id, m.slams[ s.held ] )
+  m.Throw( s, nVector.create( dx, dy, 0 ), math.max( q.nearest, math.min( reach, far ) ), x.rank )
+  nAbility.SetCooldownRemaining( s.id, q.flight + q.stuck, m.qBack )      -- the slot shows how long it is stuck
+end
+local function runTwirl( s, t )
+  local q, m, x = ability_Branson_Q_Slam, modifier_Branson_Passive, s.twirl
+  if x == nil then return end
+  if m.Stunned( s.id ) then
+    endTwirl( s )
+    nAbility.SetCooldownRemaining( s.id, q.stunned, q.me )
+    return
+  end
+  if t >= x.next then
+    x.next = x.next + q.every
+    local times = stronger( s, q.fullCharge )
+    for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), q.spinRadius ) ) do
+      show( s, "branson_spin_hit", nil, who )
+      m.Hit( s, who, q.me, nAbility.GetRankedValue( q.tick, x.rank ) * times, q.tickCoefficient * times, x.kind )
+    end
+  end
+  if t - x.since > q.hold + 0.4 then m.Fling( s, nil ) end                -- the launcher's press at q.hold never came
+end
+
 -- ---- R: the spin ----
 local function dropSpin( s )
   local x = s.spin
@@ -428,6 +485,7 @@ end
 local function startSpin( s, t )
   local r, m = ability_Branson_R_Spin, modifier_Branson_Passive
   endBulwark( s )
+  endTwirl( s )
   m.Recall( s, false )
   local x = { rank = s.r.rank or 1, next = t, shields = {}, tokens = {}, at = t }
   for _, stat in ipairs( { "ImmuneToStunned", "ImmuneToKnockback" } ) do
@@ -578,22 +636,49 @@ local function settle( s, t )
     if s.spin ~= nil and s.spin.ending == nil then endSpin( s, t, true ) end
   end
 end
--- id: whose keys; n goes up with every word; taps: W taps so far; hold: W is being held; ups: how often R came up
-M.Told = function( id, n, taps, hold, ups )
+-- Q: the game's press says it was meant for the game, the file says that the key is really down (letting go is a press too)
+local function settleQ( s, t )
+  local key, k = s.q, s.keys
+  if key.open and t - key.heardAt > 0.4 then key.open, key.spot = nil, nil end
+  if key.open and t - ( k.qdAt or -9 ) < 0.4 then
+    k.qdAt = nil
+    key.open = nil
+    if startTwirl( s, t ) and key.spot ~= nil then modifier_Branson_Passive.Fling( s, key.spot ) end
+    key.spot = nil
+  end
+  if s.twirl ~= nil and k.qu >= k.qd then                -- it is up: the press with the cursor comes any moment
+    s.twirl.up = s.twirl.up or t
+    if t - s.twirl.up > 0.3 then modifier_Branson_Passive.Fling( s, nil ) end
+  end
+end
+M.KeyQ = function( s, abilityRank, spot )
+  local key, t = s.q, now()
+  key.rank = abilityRank
+  if s.twirl ~= nil then return M.Fling( s, spot ) end
+  if t < ( key.deaf or 0 ) then return end
+  if not direct( s, t ) then return startTwirl( s, t ) end
+  if key.open and t - key.heardAt <= 0.4 then key.spot = spot else key.open, key.heardAt, key.spot = true, t, nil end
+  settleQ( s, t )
+end
+-- id: whose keys; n goes up with every word; taps: W taps so far; hold: W is being held; ups: how often R came up; qd, qu: how often Q went down and came up
+M.Told = function( id, n, taps, hold, ups, qd, qu )
   local s, t = branson[ id ], now()
   if s == nil or s.p == nil then return end
   local k = s.keys
+  qd, qu = qd or 0, qu or 0
   if k == nil or n < k.n then
-    s.keys = { n = n, at = -9, taps = taps, ups = ups, owed = 0, owedAt = t, hold = false }   -- only what comes from now on counts
+    s.keys = { n = n, at = -9, taps = taps, ups = ups, owed = 0, owedAt = t, hold = false, qd = qd, qu = qu }   -- only what comes from now on counts
     return
   end
   if n ~= k.n then
     if not direct( s, t ) then s.w.down, s.r.down = false, false end
     if taps > k.taps then k.owed, k.owedAt = k.owed + taps - k.taps, t end
+    if qd > k.qd then k.qdAt = t end
+    k.qd, k.qu = qd, qu
     if ups > k.ups then k.letR, k.upAt = t, t end
     k.n, k.at, k.taps, k.ups, k.hold = n, t, taps, ups, hold
   end
-  if direct( s, t ) and alive( s.id ) then settle( s, t ) end
+  if direct( s, t ) and alive( s.id ) then settle( s, t ) settleQ( s, t ) end
 end
 M.Key = function( s, name, abilityRank )
   local t, key, m = now(), s[ name ], modifier_Branson_Passive
@@ -671,7 +756,7 @@ local function stats( s )
   setStat( s, "regen", "HealthRegen", math.floor( m.regen * most * missing * part + 0.5 ) )   -- the game counts it per 5 seconds
   setStat( s, "slower", "MovementSpeedPercentDecrease", s.bulwark ~= nil and ability_Branson_W_Shields.slow or 0 )
   setStat( s, "faster", "MovementSpeedPercentIncrease", s.spin ~= nil and ability_Branson_R_Spin.speed or 0 )
-  setStat( s, "noAttack", "AutoAttackDisabled", ( s.bulwark ~= nil or s.spin ~= nil ) and 1 or 0 )
+  setStat( s, "noAttack", "AutoAttackDisabled", ( s.bulwark ~= nil or s.spin ~= nil or s.twirl ~= nil ) and 1 or 0 )
   local off = m.most - nGameObject.GetMaxResourcePoints( s.id )
   if math.abs( off ) > 0.5 then
     local had = s.stats.bar and s.stats.bar.amount or 0
@@ -712,11 +797,17 @@ end
 -- which side stands forward
 local function stance( s )
   local m, index = modifier_Branson_Passive, nOverrideAnimationIndex
-  local want = s.spin ~= nil and s.spin.ending == nil and "spin" or s.held
+  local want = s.spin ~= nil and s.spin.ending == nil and "spin" or s.twirl ~= nil and 10 + s.held or s.held
   if s.stands == want then return end
   s.stands = want
   if want == "spin" then
     for _, one in ipairs( { "Idle", "Move", "MoveStop" } ) do nGameObject.SetOverrideAnimationState( s.id, index[ one ], m.spinning ) end
+    return
+  end
+  if s.twirl ~= nil then
+    nGameObject.SetOverrideAnimationState( s.id, index.Idle, m.twirls[ s.held ] )
+    nGameObject.SetOverrideAnimationState( s.id, index.Move, m.twirlRuns[ s.held ] )
+    nGameObject.SetOverrideAnimationState( s.id, index.MoveStop, m.twirls[ s.held ] )
     return
   end
   nGameObject.SetOverrideAnimationState( s.id, index.Idle, m.stands[ s.held ] )
@@ -725,14 +816,14 @@ local function stance( s )
 end
 M.Tidy = function( s )
   s.stands = nil                                          -- set again when he is back
-  wipeShield( s ) endBulwark( s ) dropSpin( s )
+  wipeShield( s ) endBulwark( s ) dropSpin( s ) endTwirl( s )
   s.w.down, s.r.down, s.throwing, s.pulling, s.toHeal, s.swap = false, false, nil, nil, nil, nil
   s.loaded, s.setOff = nil, nil
 end
 
--- while the shield is planted the Q slot holds "pull it back" (one press, no aiming)
+-- while the shield is out there the Q slot holds "pull it back" (one press, no aiming)
 local function slotQ( s )
-  local back = s.shield ~= nil and s.shield.phase == "planted" and nGameObject.IsAlive( s.id )
+  local back = s.shield ~= nil and s.shield.phase ~= "back" and nGameObject.IsAlive( s.id )
   if back == ( s.backInSlot or false ) then return end
   s.backInSlot = back
   local player = nPlayer.GetPlayerIdForObject( s.id )
@@ -744,6 +835,7 @@ end
 local function tell( s, t )
   local m = modifier_Branson_Passive
   local word = s.held .. ( s.shield ~= nil and s.shield.phase == "planted" and "p" or "-" ) .. ( s.charge >= ability_Branson_R_Spin.needs and "r" or "-" )
+    .. ( s.twirl == nil and "-" or t - s.twirl.since < ability_Branson_Q_Slam.grow and "g" or "f" )      -- Q's circle: grows, full
   if branson_file ~= nil and t - branson_file < 1 then word = word .. "k" .. branson_token .. "_" .. tostring( s.id ) end   -- keys.lua is running here; his number is another one on the player's screen
   if word == s.told and t - s.toldAt < 3 then return end      -- again now and then: his game may still have been loading
   local screen = nModifier.GetFirstModifierByGUID( s.id, m.screen )
@@ -761,8 +853,9 @@ M.Step = function( s, t )
   end
   s.alive = living
   if living then
-    if direct( s, t ) then settle( s, t ) end
+    if direct( s, t ) then settle( s, t ) settleQ( s, t ) end
     runKeys( s, t )
+    runTwirl( s, t )
     runShield( s, t )
     runSpin( s, t )
     if ( s.toHeal or 0 ) >= 1 then

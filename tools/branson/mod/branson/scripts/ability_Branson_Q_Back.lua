@@ -24,6 +24,7 @@ nAbility.RegisterAbility( "ability_Branson_Q_Back" )
 B[ nAbilityFns.Tick ] = function( p )
   local m = modifier_Branson_Passive
   local s = m.State( p.myObjectID )
+  s.q.deaf = nGameSimulator.GetGameTime() + 0.4          -- this press's coming up starts nothing
   if s.bulwark ~= nil or s.spin ~= nil or s.shield == nil then return false end
   m.PullBack( s )
 end

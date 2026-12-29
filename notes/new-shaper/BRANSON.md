@@ -309,3 +309,13 @@ Parked: Weaver as a next shaper → WEAVER.md.
 ### [M] 2026-12-29 ~14:40: a longest distance to the planted shield
 - [M] "if I q, then e, and just keep walking, at some point the chain disappears, but my Q is still ready to recall... there needs to be a max distance I can get from my shield after a Q that it automatically returns, and then my Q goes on cooldown."
 - [C] Q.chain = 36 m (was 9999; longest throw 26.5). Past it: comes home hooking as always, full cooldown from that moment. The 10 s timer and his own press still count from the throw. E: from anywhere within 36 m.
+
+### [M] 2026-12-29 ~14:50: Q = HOLD, spin, release (replaces the drop-and-heave swing)
+- [M] "hold Q, spin the chain shield around him. the longer I hold it, the farther an indicator circle radius grows up to the maximum distance of the Q throw. ... I hold the q to spin the offhand shield, dealing that type of damage (like petrus spin basically, but just the shield, not the character, match petrus damage over time timing. the ticks ...), then the circle grows, showing I can put my cursor anywhere in that circle and it'll throw on release that far hitting my cursor. if my cursor is outside the growing circle, it throws as far as it can within that circle towards my cursor. it's like Pyke's charge for his Q ..., except i'm adding a small dot aoe around me before hand. this furthers his 'hold to do a thing' motif. then ... a very short cooldown after it lands to simulate it's getting stuck in the ground and it's hard to pull, THEN i can recast. then it finally pulls back fast."
+- Why: the heave didn't sell the weight ("his upper body and hips aren't moving dynamically enough").
+- Petrus = Artificer; his spin = E: hits at once, then every 0.5 s, 3 s, 7.9 m, 40-100 +30%.
+- [C] PLAN: holds 3 s at most (then thrown at the cursor); reach 0 -> 26.5 m in 1.5 s [M: "from 0 to maximum distance should take 1.5 seconds"]; hits within 6 m at once and every 0.5 s, 8/13/18/23/28 (+8% of Power), the SPINNING shield's type; slam numbers and type (held shield's) stay; stuck 0.8 s; back at 90 m/s (was 60); full speed while spinning, no attacks, no W / E; stunned = broken off, 1 s. Cooldown from the throw. Tap = lands 2.5 m out.
+- [C] HOW: the launcher presses Q once more when it comes up (heldkeys.go), that press brings the cursor; keys.lua also counts Q downs / ups (M.Told), so a held recall can't start a spin. Circle = only on his own screen (modifier_Branson_Screen).
+- OPEN for Muzzy: should the slam deal the thrown shield's type too? (kit says held shield's)
+### [M] 2026-12-29 ~14:55: "the healing needs to be increased by double from the ult"
+- DONE: 10 / 18 / 26 (+10% of Power) per charge = 1000 / 1800 / 2600 (+1000%) for the full 100.
