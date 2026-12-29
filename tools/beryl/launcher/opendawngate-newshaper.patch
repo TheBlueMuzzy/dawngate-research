@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..9f588ad
+index 0000000..553887a
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,509 @@
+@@ -0,0 +1,512 @@
 +package content
 +
 +import (
@@ -120,6 +120,9 @@ index 0000000..9f588ad
 +	Turn  float64               `json:"turn,omitempty"`
 +	Lean  float64               `json:"lean,omitempty"`
 +	Point map[string][3]float64 `json:"point,omitempty"`
++	// Swing is where riders with Level point (as Point), and how many metres they are pulled in. After the last key that
++	// names it a rider is out of sight.
++	Swing map[string][4]float64 `json:"swing,omitempty"`
 +}
 +
 +// NewBodyPiece is one mesh of a new shaper's body with its own textures.
@@ -361,8 +364,8 @@ index 0000000..9f588ad
 +			}
 +		}
 +	}
-+	if len(n.Riders) > 8 {
-+		return "riders: 8 at most"
++	if len(n.Riders) > 12 {
++		return "riders: 12 at most"
 +	}
 +	for k, v := range n.Riders {
 +		if !newShaperEffect.MatchString(k) || !newShaperEffect.MatchString(v.On) || k == v.On {
@@ -3667,7 +3670,7 @@ index 0000000..1cc8b11
 +}
 diff --git a/server/internal/setup/skins/newmoves.go b/server/internal/setup/skins/newmoves.go
 new file mode 100644
-index 0000000..163ed67
+index 0000000..8ddb271
 --- /dev/null
 +++ b/server/internal/setup/skins/newmoves.go
 @@ -0,0 +1,464 @@
@@ -4039,7 +4042,7 @@ index 0000000..163ed67
 +		return nil, fmt.Errorf("only %d bones move", turned)
 +	}
 +	at := 0
-+	if err := m.ride(an, length, riders, folded, func(float64) [][16]float64 { at++; return m.to.world(poses[at-1]) }); err != nil {
++	if err := m.ride(an, length, riders, folded, v.Keys, func(float64) [][16]float64 { at++; return m.to.world(poses[at-1]) }); err != nil {
 +		return nil, err
 +	}
 +	return bmdl.Write(t)
@@ -4449,10 +4452,10 @@ index 0000000..a771b51
 +}
 diff --git a/server/internal/setup/skins/newriders.go b/server/internal/setup/skins/newriders.go
 new file mode 100644
-index 0000000..ced3a90
+index 0000000..96f4fd9
 --- /dev/null
 +++ b/server/internal/setup/skins/newriders.go
-@@ -0,0 +1,390 @@
+@@ -0,0 +1,435 @@
 +package skins
 +
 +// A new shaper's riders (content.NewShaper.Riders; Beryl-Dev, not in OpenDawngate): a bone nothing else hangs on (Renzo's
@@ -4534,7 +4537,7 @@ index 0000000..ced3a90
 +}
 +
 +// place is the rider's own turn and move in the pose whose bones stand at w, share (0 to 1) into a move of that length.
-+func (m *mover) place(r rider, w [][16]float64, share, length float64) ([4]float64, [3]float64, error) {
++func (m *mover) place(r rider, w [][16]float64, share, length float64, keys []content.NewMoveKey) ([4]float64, [3]float64, error) {
 +	s := mulRow(stiffInverse(m.bind[r.on]), stiff(w[r.on])) // what the pose does to a point on the bone
 +	if r.level {                                            // x along the bone, z up, from where it starts
 +		if r.tip < 0 {
@@ -4548,6 +4551,16 @@ index 0000000..ced3a90
 +		x, y = x/l, y/l
 +		s = [16]float64{x, y, 0, 0, -y, x, 0, 0, 0, 0, 1, 0, w[r.on][12], w[r.on][13], w[r.on][14], 1}
 +	}
++	if d, in, _, ok := swung(keys, r.name, share*length); ok && r.level {
++		y := [3]float64{-1 + d[0]*d[0], d[0] * d[1], d[0] * d[2]} // to its left, square to d: no jump when it goes over his head
++		if math.Hypot(y[0], math.Hypot(y[1], y[2])) < 1e-3 {
++			y = [3]float64{0, 1, 0}
++		}
++		y = unit3(y)
++		s = [16]float64{d[0], d[1], d[2], 0, y[0], y[1], y[2], 0,
++			d[1]*y[2] - d[2]*y[1], d[2]*y[0] - d[0]*y[2], d[0]*y[1] - d[1]*y[0], 0,
++			w[r.on][12] - in*d[0], w[r.on][13] - in*d[1], w[r.on][14] - in*d[2], 1}
++	}
 +	if r.turn != nil {
 +		s = mulRow(r.turned(share, length), s)
 +	}
@@ -4555,8 +4568,38 @@ index 0000000..ced3a90
 +	return turnOf(l), [3]float64{l[12], l[13], l[14]}, nil
 +}
 +
++// swung is where a rider points at that time as the keys want it, how far it is pulled in, and when it goes out of sight.
++func swung(keys []content.NewMoveKey, name string, at float64) (d [3]float64, in, until float64, ok bool) {
++	var a, b [4]float64
++	var from, to float64
++	for _, k := range keys {
++		v, has := k.Swing[name]
++		if !has {
++			continue
++		}
++		if !ok || k.At <= at {
++			a, from = v, k.At
++			b, to = v, k.At
++		} else if to <= at || to == from {
++			b, to = v, k.At
++		}
++		until, ok = k.At, true
++	}
++	if !ok {
++		return
++	}
++	x := 0.0
++	if to > from && at > from {
++		x = (at - from) / (to - from)
++	}
++	x = x * x * (3 - 2*x)
++	u, v := unit3([3]float64{a[0], a[1], a[2]}), unit3([3]float64{b[0], b[1], b[2]})
++	d = unit3([3]float64{u[0] + (v[0]-u[0])*x, u[1] + (v[1]-u[1])*x, u[2] + (v[2]-u[2])*x})
++	return d, a[3] + (b[3]-a[3])*x, until, true
++}
++
 +// ride writes the riders' channels into an animation; world gives the bones at a time.
-+func (m *mover) ride(an *bmdl.Node, length float64, riders []rider, folded func(string) bool, world func(float64) [][16]float64) error {
++func (m *mover) ride(an *bmdl.Node, length float64, riders []rider, folded func(string) bool, keys []content.NewMoveKey, world func(float64) [][16]float64) error {
 +	if len(riders) == 0 {
 +		return nil
 +	}
@@ -4565,7 +4608,7 @@ index 0000000..ced3a90
 +	for _, t := range times {
 +		w := world(t)
 +		for i, r := range riders {
-+			q, tr, err := m.place(r, w, t/length, length)
++			q, tr, err := m.place(r, w, t/length, length, keys)
 +			if err != nil {
 +				return err
 +			}
@@ -4608,7 +4651,12 @@ index 0000000..ced3a90
 +			case r.name + ".translate":
 +				setChannel(c, length, times, moves[i])
 +			case r.name + ".scale":
-+				setChannel(c, length, []float64{0, length}, [][]float64{{size, size, size}, {size, size, size}})
++				at, sizes := []float64{0, length}, [][]float64{{size, size, size}, {size, size, size}}
++				if _, _, until, ok := swung(keys, r.name, 0); ok && size == 1 && until+0.02 < length {
++					no := []float64{foldedSize, foldedSize, foldedSize}
++					at, sizes = []float64{0, until, until + 0.01, length}, [][]float64{sizes[0], sizes[0], no, no}
++				}
++				setChannel(c, length, at, sizes)
 +			default:
 +				continue
 +			}
@@ -4690,7 +4738,7 @@ index 0000000..ced3a90
 +			if len(anims) != 1 || a.Length <= 0 {
 +				return "", nil, fmt.Errorf("%s: %d animations, not 1, or no length", p[2], len(anims))
 +			}
-+			err = m.ride(anims[0], a.Length, riders, folded, func(t float64) [][16]float64 {
++			err = m.ride(anims[0], a.Length, riders, folded, nil, func(t float64) [][16]float64 {
 +				p := rigPose{}
 +				for i := range own.Names {
 +					q, tr, _ := own.local(i, a, t)

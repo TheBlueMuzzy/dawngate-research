@@ -4,14 +4,22 @@ const fs = require('fs'), path = require('path'), zlib = require('zlib'), from =
 const bones = JSON.parse(fs.readFileSync('C:/Games/Beryl-Dev/art/work/src/sculptor.json')).bones, read = n => JSON.parse(fs.readFileSync(`${from}/${n}.json`))
 const riding = (j, bone) => ({ ...j, vertices: j.vertices.map(v => [...v.slice(0, 8), [bones.indexOf(bone), 0, 0, 0], [1, 0, 0, 0]]) })   // on a bone of its own: riders in make.js
 // R: a chain and its shield, from his hand (0) along x. The middle of the shield flies SPIN - its half from his middle; HAND = how far out his hand is
-const SPIN = 17, HAND = 3.1, K = 10, SIDE = { sentinel: 'R', sanctum: 'L' }, FAR = SPIN - 1.6 - HAND
+const SPIN = 17, HAND = 3.1, K = 10, SIDE = { sentinel: 'R', sanctum: 'L' }, FAR = SPIN - 1.6 - HAND, LEASH = 2.4
 const chain = kind => { const s = read('shield_' + kind), link = read('link'), far = FAR, V = [], T = []
   for (const v of s.vertices) V.push([v[0] + far, v[1], v[2], v[3], v[4], v[5], v[6] / 2, v[7]])
   T.push(...s.triangles)
   for (let x = 0, i = 0; x < far; x += .0609 * K, i++) { const at = V.length, q = ([a, b, c]) => i % 2 ? [a, -c, b] : [a, b, c]
     for (const v of link.V) V.push([...q(v.slice(0, 3).map(k => k * K)).map((k, n) => n ? k : k + x), ...q(v.slice(3, 6)), .5 + v[6] / 2, v[7]])
     for (const t of link.T) T.push(t.map(k => k + at)) }
-  return riding({ vertices: V, triangles: T }, `finger_1_${SIDE[kind]}_2`) }
+  // and once more on a short chain: the wind-up of Q (make.js, heave), on a bone of its own
+  const a = riding({ vertices: V, triangles: T }, `finger_1_${SIDE[kind]}_2`), v2 = [], t2 = []
+  for (const v of s.vertices) v2.push([v[0] + LEASH, v[1], v[2], v[3], v[4], v[5], v[6] / 2, v[7]])
+  t2.push(...s.triangles)
+  for (let x = 0, i = 0; x < LEASH; x += .0609 * K, i++) { const at = v2.length, q = ([a, b, c]) => i % 2 ? [a, -c, b] : [a, b, c]
+    for (const v of link.V) v2.push([...q(v.slice(0, 3).map(k => k * K)).map((k, n) => n ? k : k + x), ...q(v.slice(3, 6)), .5 + v[6] / 2, v[7]])
+    for (const t of link.T) t2.push(t.map(k => k + at)) }
+  const b = riding({ vertices: v2, triangles: t2 }, `eye_1_${SIDE[kind]}_1`), n = a.vertices.length
+  return { vertices: [...a.vertices, ...b.vertices], triangles: [...a.triangles, ...b.triangles.map(t => t.map(k => k + n))] } }
 // the aura of a shield, twice in one piece: around the one on his arm, and around the one at the end of its chain. Each on a bone of its own, make.js folds one away
 const aura = kind => { const a = riding(read('aura_arm_' + kind), `finger_1_${SIDE[kind]}_1`), b = riding(read('aura_far_' + kind), `finger_1_${SIDE[kind]}_2`), n = a.vertices.length
   // Sanctum's rings on two bones more, which turn
@@ -24,7 +32,7 @@ fs.writeFileSync(`${to}/branson_aura_marks.json`, JSON.stringify(Object.fromEntr
   const m = read(`aura_${kind}_marks`)[part].map(p => [p[0] + n * FAR, p[1], p[2]]), bone = `finger_1_${SIDE[kind]}_${n + 1}`, b = bones.indexOf(bone), less = p => p.map((x, k) => x - m[0][k])
   return [part, { bone, at: m[0], axis: less(m[1]), rim: m.slice(2).map(p => by(p, b, 1)), out: m.slice(2).map(p => by(less(p), b, 0)), front: by(less(m[1]), b, 0) }] }))]))))
 for (const name of ['outfit', 'head', 'arm_sentinel', 'arm_sanctum', 'aura_sentinel', 'aura_sanctum', 'chain_sentinel', 'chain_sanctum']) {
-  const own = name.split('_')[1], j = name.startsWith('aura') ? aura(own) : name.startsWith('chain') ? chain(own) : read(name), head = [Buffer.from([bones.length]), ...bones.flatMap(b => [Buffer.from([b.length]), Buffer.from(b, 'latin1')])], n = Buffer.alloc(8); n.writeUInt32LE(j.vertices.length, 0); n.writeUInt32LE(j.triangles.length, 4)
+  const own = name.split('_')[1], j = name.startsWith('aura') ? aura(own) : name.startsWith('chain') ? chain(own) : name.startsWith('arm') ? riding(read(name), `lid_1_${SIDE[own]}_1`) : read(name), head = [Buffer.from([bones.length]), ...bones.flatMap(b => [Buffer.from([b.length]), Buffer.from(b, 'latin1')])], n = Buffer.alloc(8); n.writeUInt32LE(j.vertices.length, 0); n.writeUInt32LE(j.triangles.length, 4)
   const v = Buffer.alloc(j.vertices.length * 40), t = Buffer.alloc(j.triangles.length * 6)
   j.vertices.forEach((q, i) => {
     for (let k = 0; k < 8; k++) v.writeFloatLE(q[k], i * 40 + k * 4)

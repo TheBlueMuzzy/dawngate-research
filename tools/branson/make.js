@@ -69,6 +69,8 @@ const effects = {
   ...Object.fromEntries(Array.from({ length: CHAINS }, (_, i) => ['branson_chain_' + (i + 1), { width: 3, repeat: +((i + 1) * STEP / 3.3).toFixed(3), from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
     ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) }])),
   branson_plant: { ...drawn(ring(5, [.95, .75, .5], .4, [1, .8, .35, 0]), dust(26, 2.2, [4, 9]), sparks(30, [.95, .75, .5], [6, 13])), sound: 'Play_Sculptor_E_hit' },
+  // the shield he drops behind him before he swings it: heavy [M]
+  branson_drop: { ...drawn(ring(2.2, [.95, .75, .5], .3, [.8, .5, .2, 0]), dust(14, 1.4, [2, 5])), sound: 'Play_Sculptor_E_hit' },
   branson_smash: { ...drawn(ring(5.5, [.95, .75, .5], .45, [1, .8, .35, 0]), dust(24, 2.5, [4, 8]), sparks(34, [.95, .7, .45], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   branson_hooked: drawn(sparks(8, [.85, .85, .9], [2, 5], .3)),
   // borrowed from shapers who do the same thing [M]: Kahgen's hook, Petrus's spin
@@ -136,6 +138,8 @@ const MOTE = {
   sanctum: (at, out) => { const [dirMin, dirMax] = away(unit(out), .8); return { picture: 'mote_sanctum', light: true, life: [1, 2], rate: [2], at, dirMin, dirMax, speed: [.2, .7], size: [.4, 1.7, 1.3, 0], sizeVary: .5, alpha: [0, 1, .8, 0], color: [[.9, .75, 1], PURPLE], turnVary: .1 } } }
 for (const k in MARKS) for (const part in MARKS[k]) { const m = MARKS[k][part]; effects[`branson_motes_${part}_${k}`] = { ...drawn(...m.rim.map((at, i) => MOTE[k](at, m.out[i]))), from: "warlock_knight_passive_glow_sparks_effect_sentinel", bone: m.bone } }
 const riders = { finger_1_R_1: { on: 'arm_2_R_1', fold: [...NO_SCRIPT, 'spin_round'] }, finger_1_L_1: { on: 'arm_2_L_1', fold: [...NO_SCRIPT, 'spin_round'] },
+  lid_1_R_1: { on: 'arm_2_R_1', fold: ['heave_sanctum'] }, lid_1_L_1: { on: 'arm_2_L_1', fold: ['heave_sentinel'] },   // the shields on his arms
+  eye_1_R_1: { on: 'arm_3_R_1', level: true, only: ['heave_sanctum'] }, eye_1_L_1: { on: 'arm_3_L_1', level: true, only: ['heave_sentinel'] },   // off his arm, on a short chain (tomod.js LEASH)
   finger_1_R_2: { on: 'arm_3_R_1', level: true, only: ['spin_round'] }, finger_1_L_2: { on: 'arm_3_L_1', level: true, only: ['spin_round'] },
   finger_1_L_3: { on: 'arm_2_L_1', fold: [...NO_SCRIPT, 'spin_round'], turn: axle(MARKS.sanctum.arm) }, finger_1_R_3: { on: 'arm_3_L_1', level: true, only: ['spin_round'], turn: axle(MARKS.sanctum.far) } }
 // the arm with the held shield hangs lower than Raina's, so his face shows over it [M]: which way upper arm and forearm point (x = to that arm's side, y = forward, z = up)
@@ -144,10 +148,12 @@ const LOW = Object.fromEntries(['stand', 'run', 'stop'].map(n => [n, [[.45, .62,
 const FORWARD = .7
 const low = (k, [upper, fore]) => { const right = k === 'sentinel', at = v => [right ? v[0] : -v[0], v[1], v[2]], s = right ? 'R' : 'L'; return { [`arm_1_${s}_1`]: at(upper), [`arm_2_${s}_1`]: at(fore) } }
 // Q [M]: the shield he isn't holding drops to the ground behind him, swings up over his head and smashes down in front. HEAVE = Q.windup, when it leaves his arm
-const HEAVE = .5, heave = k => { const right = k === 'sanctum', s = right ? 'R' : 'L', v = ([x, y, z]) => [right ? x : -x, y, z], t = right ? -1 : 1
-  const key = (at, turn, lean, upper, fore) => ({ at, turn: turn * t, lean, point: { [`arm_1_${s}_1`]: v(upper), [`arm_2_${s}_1`]: v(fore), [`arm_3_${s}_1`]: v(fore) } })
-  return { still: true, length: 1.1, point: low(k, LOW.stand), keys: [key(.2, 36, -14, [.35, -.4, -.95], [.12, -.35, -1]), key(.27, 36, -14, [.35, -.45, -.92], [.12, -.45, -.95]),
-    key(.4, 12, -16, [.5, -.25, .85], [.2, -.55, .85]), key(HEAVE, -10, 4, [.3, .45, .85], [.05, .6, .8]), key(HEAVE + .1, -26, 30, [.15, .85, -.45], [-.05, .8, -.6]), key(HEAVE + .3, -24, 27, [.15, .85, -.5], [-.05, .8, -.6]), key(1.1, 0, 0, [.5, .1, -.85], [.2, .45, -.85])] } }
+// DROP = Q.drop, when it hits the ground
+const HEAVE = .5, DROP = .2, heave = k => { const right = k === 'sanctum', s = right ? 'R' : 'L', v = ([x, y, z]) => [right ? x : -x, y, z], t = right ? -1 : 1
+  const swing = (at, dir, pulled) => ({ [`eye_1_${s}_1`]: [...v(dir), pulled] })
+  const key = (at, turn, lean, upper, fore, dir, pulled = 0) => ({ at, turn: turn * t, lean, ...(dir ? { swing: swing(at, dir, pulled) } : {}), point: { [`arm_1_${s}_1`]: v(upper), [`arm_2_${s}_1`]: v(fore), [`arm_3_${s}_1`]: v(fore) } })
+  return { still: true, length: 1.1, point: low(k, LOW.stand), keys: [key(0, 0, 0, [.5, .1, -.85], [.2, .45, -.85], [.2, 0, -1], 2.2), key(DROP, 36, -14, [.35, -.4, -.95], [.12, -.35, -1], [.05, -.56, -.83]), key(.29, 38, -8, [.35, -.45, -.92], [.12, -.45, -.95], [.05, -.52, -.86]),
+    key(.4, 12, -16, [.5, -.25, .85], [.2, -.55, .85], [.1, -1, -.1]), key(HEAVE, -10, 4, [.3, .45, .85], [.05, .6, .8], [0, -.35, 1]), key(HEAVE + .1, -26, 30, [.15, .85, -.45], [-.05, .8, -.6]), key(HEAVE + .3, -24, 27, [.15, .85, -.5], [-.05, .8, -.6]), key(1.1, 0, 0, [.5, .1, -.85], [.2, .45, -.85])] } }
 // R: both arms straight out, turning around himself. ROUND = M.round in modifier_Branson_Passive.lua
 const ROUND = .9, OUT = { arm_1_R_1: [1, 0, .06], arm_2_R_1: [1, 0, .02], arm_3_R_1: [1, 0, 0], arm_1_L_1: [-1, 0, .06], arm_2_L_1: [-1, 0, .02], arm_3_L_1: [-1, 0, 0] }
 const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Branson, a new shaper. Changes nothing else.', newShaper: {

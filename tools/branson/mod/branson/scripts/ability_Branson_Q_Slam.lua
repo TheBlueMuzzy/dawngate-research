@@ -13,6 +13,8 @@ Q.damageCoefficient = 0.5             -- + this much of his Power
 Q.fullCharge = 0.15                   -- + this much at 100 charge (15%)
 Q.cooldown = { 10, 9, 8, 7, 6 }       -- starts when the shield leaves his arm
 Q.windup = 0.5                        -- he stops: the shield drops behind him, swings up over his head ... (make.js HEAVE is the same) [M]
+Q.drop = 0.2                          -- the shield hits the ground behind him (make.js DROP is the same) ...
+Q.dropBack, Q.dropSide = 2.6, 0     -- ... this far behind him and to its side
 Q.flight = 0.2                        -- ... and whips down: seconds to where it lands, near or far
 Q.warn = false                        -- true: everyone sees a ring where it will land [M: "Maybe not right now. let's test it"]
 Q.stunned = 1                         -- stunned in the wind-up: seconds until he can try again
@@ -90,7 +92,13 @@ Q[ nAbilityFns.Tick ] = function( p )
     local lands = wall and math.max( 1, wall ) or far
     nEffect.CreateEffect( false, nUtil.GetAsset( "branson_q_warning.ServerEventDef" ), kObjIDNone, nVector.create( from.x + dx * lands, from.y + dy * lands, from.z ), kZeroVector, me, s.team, 0, kObjIDNone, kZeroVector, 0 )
   end
-  nThread.WaitForXSeconds( q.windup, p.snapshot )
+  nThread.WaitForXSeconds( q.drop, p.snapshot )
+  if nGameObject.IsAlive( me ) and not m.Stunned( me ) then
+    local side = s.held == 2 and 1 or -1                 -- Sanctum held: the right arm drops Sentinel's
+    nEffect.CreateEffect( false, nUtil.GetAsset( "branson_drop.ServerEventDef" ), kObjIDNone,
+      nVector.create( from.x - dx * q.dropBack + dy * side * q.dropSide, from.y - dy * q.dropBack - dx * side * q.dropSide, from.z ), kZeroVector, me, s.team, 0, kObjIDNone, kZeroVector, 0 )
+  end
+  nThread.WaitForXSeconds( q.windup - q.drop, p.snapshot )
   s.throwing = nil
   if not nGameObject.IsAlive( me ) or m.Stunned( me ) or s.bulwark ~= nil or s.spin ~= nil then  -- stopped before it left his arm
     nAbility.SetCooldownRemaining( me, q.stunned, q.me )
