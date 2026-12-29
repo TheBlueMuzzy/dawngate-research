@@ -15,3 +15,10 @@ S[10]=function() ok(dist(pos(T.b),at(20,0))<4,'he leapt to it: %.1f m from it',d
   ok(T.x~=nil,'a free line to it, %.0f m long',T.x and dist(T.x,T.l) or -1) if T.x then nGameObject.SetPosition(T.b,T.x) end return .4 end
 S[11]=function() ok(s().shield and s().shield.phase=='planted','the shield stays when he is far away') cast(E,T.x) return 1.8 end
 S[12]=function() ok(dist(pos(T.b),T.l)<4,'and he leapt all the way: %.1f m from it',dist(pos(T.b),T.l)) end
+-- pressed while the shield flies home: no smash until he has it
+S[13]=function() put(T.b,0,0) if s().shield then modifier_Branson_Passive.PullBack(s()) end return 1.6 end
+S[14]=function() full(T.e) put(T.e,2,0) put(T.f,0,25) nAbility.SetCooldownRemaining(T.b,0,E) nAbility.SetCooldownRemaining(T.b,0,Q) cast(Q,at(24,0)) return 1.2 end
+S[15]=function() cast(Q) return .1 end
+S[16]=function() T.h=hp(T.e) p('E pressed while it is %s',s().shield and s().shield.phase or 'gone') cast(E) return .2 end
+S[17]=function() ok(s().shield==nil or hp(T.e)>=T.h-1,'no smash before it is home') return 1 end
+S[18]=function() ok(hp(T.e)<T.h,'then the smash (%.0f)',T.h-hp(T.e)) end
