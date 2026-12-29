@@ -20,7 +20,7 @@ M.most = 100
 M.healthPerCharge = 0.015    -- damage of the held type worth this part of his max Health (before resistances) = 1 charge
 M.fromOthers = 0.4           -- minions and monsters count this much; shapers and towers fully
 M.haste = { 10, 30 }         -- Haste at 100 charge, at level 1 and at level 20, even steps between (30 vim a point in the shop)
-M.regen = 0.03               -- per 5 seconds this part of his max Health, x the part of it that is missing, x charge / 100
+M.regen = 0.06               -- per 5 seconds this part of his max Health, x the part of it that is missing, x charge / 100
 M.deathKeeps = 0.5
 -- ===============================
 M.duration = { 0 }
@@ -38,7 +38,7 @@ M.me = nUtil.SPID( "modifier_Branson_Passive" )
 M.screen = nUtil.SPID( "modifier_Branson_Screen" )
 M.hookMod = nUtil.SPID( "modifier_Branson_Hook" )
 M.tauntMod = nUtil.SPID( "modifier_Branson_Taunt" )
-M.smashMods = { nUtil.SPID( "modifier_Branson_Slow" ), nUtil.SPID( "modifier_Branson_Silence" ) }   -- by held shield
+M.frontMods = { nUtil.SPID( "modifier_Branson_Slow" ), nUtil.SPID( "modifier_Branson_Silence" ) }   -- by held shield
 M.types = { nDescriptors.IsPhysicalDamage, nDescriptors.IsMagicalDamage }
 M.resists = { "PhysicalDamageReduction", "MagicalDamageReduction" }
 M.shreds = { "ArmorReductionPercentDecrease", "MagicResistReductionPercentDecrease" }
@@ -327,18 +327,12 @@ M.Smash = function( s, eRank )
   for _, who in ipairs( near( s, spot, e.radius[ 1 ] ) ) do
     show( s, "branson_hit_" .. m.colours[ s.held ], nil, who )
     m.Hit( s, who, e.me, nAbility.GetRankedValue( e.damage, eRank ) * times, e.damageCoefficient * times, s.held )
-    if nGameObject.IsAlive( who ) then
-      local more = nTable.CreateTable()
-      nTable.SetTableValue( more, "duration", s.held == 1 and e.slowLasts or e.silenceLasts )
-      nModifier.RequestModifier( who, s.id, m.smashMods[ s.held ], kObjIDNone, 1, kZeroVector, more )
-    end
   end
 end
 M.Silenced = function( id ) return ( nAttribute.GetAttributeValue( id, nAttributeType.Silence ) or 0 ) > 0 end
 
 -- ---- W: tap = swap, hold = Bulwark ----
--- burst = true: he let go, or held it to the end. Not when a stun or his death broke it
-local function endBulwark( s, burst )
+local function endBulwark( s )
   local b, w, m = s.bulwark, ability_Branson_W_Shields, modifier_Branson_Passive
   if b == nil then return end
   if b.look ~= nil then nEffect.DestroyEffect( s.id, false, b.look ) end
@@ -348,32 +342,49 @@ local function endBulwark( s, burst )
     local one = nObjectManager.IsValidObject( who ) and nModifier.GetFirstModifierByGUIDAndCaster( who, m.tauntMod, s.id )
     if one and one ~= kObjIDNone then nModifier.SetRemainingDuration( one, 0.01 ) end
   end
-  if not burst or not alive( s.id ) then return end
-  s.burstAt = s.burstAt or {}
-  show( s, "branson_burst_" .. m.colours[ s.held ], nil, s.id )
+end
+-- who is in reach and may be taunted: also those who walk in while he holds [M], for what is left of the hold
+local function tauntNear( s, t )
+  local w, m, b = ability_Branson_W_Shields, modifier_Branson_Passive, s.bulwark
+  local left = b.ends - t
+  if left < 0.1 then return end
   for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), w.radius[ 1 ] ) ) do
-    local key, t = tostring( who ), now()
-    if t >= ( s.burstAt[ key ] or 0 ) then
-      s.burstAt[ key ] = t + w.burstAgain
-      show( s, "branson_hit_" .. m.colours[ s.held ], nil, who )
-      m.Hit( s, who, w.me, nAbility.GetRankedValue( w.burst, b.rank ) + w.burstBlocked * b.blocked, w.damageCoefficient, s.held )
+    local key = tostring( who )
+    if b.taunted[ key ] == nil and not nGameObject.IsStructure( who ) and m.CanMove( who ) and t >= ( s.immune[ key ] or 0 ) then
+      s.immune[ key ] = t + left + w.immune
+      b.taunted[ key ] = who
+      local params = nTable.CreateTable()
+      nTable.SetTableValue( params, "duration", left )
+      nModifier.RequestModifier( who, s.id, m.tauntMod, s.p.snapshot, 1, kZeroVector, params )
+    end
+  end
+end
+-- a tap: the shield he swapped to slows (Sentinel) or silences (Sanctum) what stands right in front of him [M]
+local function front( s, t )
+  local w, m = ability_Branson_W_Shields, modifier_Branson_Passive
+  if m.Stunned( s.id ) or m.Silenced( s.id ) then return end
+  local at, face = nGameObject.GetPosition( s.id ), nGameObject.GetFacing( s.id )
+  local flatly = math.max( 0.01, math.sqrt( face.x * face.x + face.y * face.y ) )
+  local function ahead( d ) return nVector.create( at.x + face.x / flatly * d, at.y + face.y / flatly * d, at.z ) end
+  for step = 1, 3 do show( s, "branson_front_" .. m.colours[ s.held ], ahead( w.frontLong * ( step * 2 - 1 ) / 6 ) ) end
+  s.fronted = s.fronted or {}
+  local part = s.charge / m.most
+  local function between( two ) return two[ 1 ] + ( two[ 2 ] - two[ 1 ] ) * part end
+  for _, who in ipairs( onLine( s, at, ahead( w.frontLong ), 0, 1, w.frontWide ) ) do
+    local key = tostring( who )
+    if not nGameObject.IsStructure( who ) and t >= ( s.fronted[ key ] or 0 ) then
+      s.fronted[ key ] = t + w.frontAgain
+      local more = nTable.CreateTable()
+      nTable.SetTableValue( more, "duration", s.held == 1 and w.frontSlowLasts or between( w.frontSilence ) )
+      if s.held == 1 then nTable.SetTableValue( more, "much", between( w.frontSlow ) ) end
+      nModifier.RequestModifier( who, s.id, m.frontMods[ s.held ], kObjIDNone, 1, kZeroVector, more )
     end
   end
 end
 local function startBulwark( s, t )
   local w, m = ability_Branson_W_Shields, modifier_Branson_Passive
   s.bulwark = { blocked = 0, taunted = {}, ends = t + nAbility.GetRankedValue( w.taunt, s.w.rank or 1 ), rank = s.w.rank or 1, look = keepShowing( s, "branson_bulwark_" .. m.colours[ s.held ], s.id ) }
-  local long = nAbility.GetRankedValue( w.taunt, s.bulwark.rank )
-  for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), w.radius[ 1 ] ) ) do
-    local key = tostring( who )
-    if not nGameObject.IsStructure( who ) and m.CanMove( who ) and t >= ( s.immune[ key ] or 0 ) then
-      s.immune[ key ] = t + long + w.immune
-      s.bulwark.taunted[ key ] = who
-      local params = nTable.CreateTable()
-      nTable.SetTableValue( params, "duration", long )
-      nModifier.RequestModifier( who, s.id, m.tauntMod, s.p.snapshot, 1, kZeroVector, params )
-    end
-  end
+  tauntNear( s, t )
 end
 
 -- ---- R: the spin ----
@@ -472,11 +483,17 @@ local function runSpin( s, t )
     dropSpin( s )
     return
   end
-  s.charge = math.max( 0, s.charge - r.drain * gone )
+  local spent = math.min( s.charge, r.drain * gone )
+  s.charge = s.charge - spent
+  if x.fed then                                          -- an enemy was in it at the last hit
+    s.toHeal = ( s.toHeal or 0 ) + ( nGameObject.GetMaxHitPoints( s.id ) - nGameObject.GetHitPoints( s.id ) ) * nAbility.GetRankedValue( r.heals, x.rank ) * spent / 100
+  end
   if t >= x.next then
     x.next = x.next + r.every
     if t < x.next then
-      for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), r.radius[ 1 ] ) ) do
+      local inside = near( s, nGameObject.GetPosition( s.id ), r.radius[ 1 ] )
+      x.fed = #inside > 0
+      for _, who in ipairs( inside ) do
         both( s, who, x.rank, r.drain * r.every, 1 )
         shred( s, who, t )
       end
@@ -496,8 +513,10 @@ local function runKeys( s, t )
     s.swap = nil
     s.held = 3 - s.held
     show( s, "branson_swap_" .. m.colours[ s.held ], nil, s.id )
+    front( s, t )
   end
-  if s.bulwark ~= nil and ( t >= s.bulwark.ends or m.Stunned( s.id ) ) then endBulwark( s, not m.Stunned( s.id ) ) end
+  if s.bulwark ~= nil then tauntNear( s, t ) end
+  if s.bulwark ~= nil and ( t >= s.bulwark.ends or m.Stunned( s.id ) ) then endBulwark( s ) end
 end
 
 -- ---- the keys: every press of W or R turns "down" into "up" and back; the launcher sends the one when the key comes up ----
@@ -519,7 +538,7 @@ M.Key = function( s, name, abilityRank )
   if name == "r" then
     if key.used then endSpin( s, t, true ) end
   elseif s.bulwark ~= nil then
-    endBulwark( s, not m.Stunned( s.id ) )
+    endBulwark( s )
   elseif not key.used and t - key.since < 0.6 and alive( s.id ) then              -- a tap: every one counts (runKeys)
     s.swap = not s.swap
     runKeys( s, t )
@@ -541,9 +560,8 @@ M[ nAbilityFns.ModifyDamageIncoming ] = function( p )
   end
   if s.bulwark ~= nil then
     local w = ability_Branson_W_Shields
-    local stopped = much * nAbility.GetRankedValue( w.block, s.bulwark.rank )
+    local stopped = much * ( nAbility.GetRankedValue( w.block, s.bulwark.rank ) + w.blockCharged * s.charge / m.most )
     s.bulwark.blocked = s.bulwark.blocked + stopped
-    s.toHeal = ( s.toHeal or 0 ) + stopped * nAbility.GetRankedValue( w.heal, s.bulwark.rank )
     return much - stopped
   end
   return much

@@ -1,7 +1,7 @@
--- Slowed by Chain Shield with Sentinel in hand (as the game's own modifier_Weaver_E_Slow)
+-- Slowed by a tap on W, swapped to Sentinel (as the game's own modifier_Weaver_E_Slow)
 modifier_Branson_Slow = nAbility.create()
 local X = modifier_Branson_Slow
-X.duration = { 1 }              -- the real one comes from ability_Branson_E_Pull
+X.duration = { 1 }              -- the real one comes with the request (modifier_Branson_Passive, front)
 X.activationType = nActivationType.Unique
 X.deactivationType = nBit.Or( nDeactivationType.OnDuration, nDeactivationType.OnAgentDeath )
 X.descriptors = nDescriptors.IsDebuff
@@ -16,7 +16,7 @@ nAbility.RegisterAbility( "modifier_Branson_Slow" )
 X[ nAbilityFns.Activate ] = function( p )
   local less = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.CrowdControlDurationDecrease ) or 0
   nModifier.SetDuration( kObjIDNone, ( p.duration or 1 ) * ( 1 - less ) )
-  nAttribute.AddAttributeModifier( p.myObjectID, nAttributeType.MovementSpeedPercentDecrease, ability_Branson_E_Pull.slow, nAttributeOp.kMultiplyAdd )
+  nAttribute.AddAttributeModifier( p.myObjectID, nAttributeType.MovementSpeedPercentDecrease, p.much or 0.3, nAttributeOp.kMultiplyAdd )
 end
 X[ nAbilityFns.Tick ] = function( p )
   nThread.WaitForever()

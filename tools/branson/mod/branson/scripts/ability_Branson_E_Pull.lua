@@ -6,12 +6,9 @@ ability_Branson_E_Pull = nAbility.create()
 local E = ability_Branson_E_Pull
 
 -- ===== values to play with =====
-E.damage = { 60, 95, 130, 165, 200 }  -- the held shield's type
-E.damageCoefficient = 0.5             -- + this much of his Power
-E.slow = 0.4                          -- Sentinel in hand: the smash slows by this much ... [M]
-E.slowLasts = 1.5                     -- ... for this many seconds
-E.silenceLasts = 0.75                 -- Sanctum in hand: it silences instead [M] (Desecrator's silence is as long)
-E.fullCharge = 0.15                   -- + this much at 100 charge (15%)
+E.damage = { 90, 140, 195, 245, 300 } -- the held shield's type
+E.damageCoefficient = 0.9             -- + this much of his Power
+E.fullCharge = 0.4                    -- + this much at 100 charge. Tuned so that he equals the bruisers at 30 charge [M] (notes/new-shaper/branson_charge.js)
 E.radius = { 5.5 }                    -- the smash ...
 E.ahead = 2                           -- ... around a point this far in front of him, where his shield comes down [M]
 E.cooldown = { 14, 13, 12, 11, 10 }
@@ -51,8 +48,6 @@ E[ nAbilityFns.TranslateToken ] = function( p )
   p.translatedToken = 0
   if p.token == "damage" then p.translatedToken = nAbility.GetRankedValue( e.damage, p.rank )
   elseif p.token == "addDamage" then p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * e.damageCoefficient
-  elseif p.token == "slow" then p.translatedToken = e.slow * 100
-  elseif p.token == "slowLasts" or p.token == "silenceLasts" then p.translatedToken = e[ p.token ]
   elseif p.token == "charge" then p.translatedToken = e.fullCharge * 100 end
   return p.translatedToken
 end

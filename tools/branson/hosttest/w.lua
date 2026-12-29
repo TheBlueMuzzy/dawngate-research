@@ -2,9 +2,9 @@ local TM=G'modifier_Branson_Taunt'
 local function taunted(id) return nModifier.AgentHasModifierMatchingGUID(id,TM) and true or false end
 S[1]=function() put(T.b,0,0) put(T.e,7,0) put(T.f,0,-7) cast(W) return .12 end
 S[2]=function() ok(s().bulwark==nil,'0.12 s down: no Bulwark yet') return .4 end
-S[3]=function() ok(s().bulwark~=nil,'held: Bulwark') ok(taunted(T.e) and taunted(T.f),'both taunted') T.h=hp(T.b) hurt(T.b,T.e,200,'IsPhysicalDamage') p('200 physical through Bulwark 70%%: %.1f (50.0 = 200*.3/1.2), to heal %.1f',T.h-hp(T.b),s().toHeal or -1)
+S[3]=function() ok(s().bulwark~=nil,'held: Bulwark') ok(taunted(T.e) and taunted(T.f),'both taunted') T.h=hp(T.b) hurt(T.b,T.e,200,'IsPhysicalDamage') p('200 physical through Bulwark 70%%: %.1f (50.0 = 200*.3/1.2), to heal %.1f (0)',T.h-hp(T.b),s().toHeal or 0)
   p('slow %.2f, noattack %.0f, silence E %.0f',val(T.b,'MovementSpeedPercentDecrease'),val(T.b,'AutoAttackDisabled'),val(T.e,'Silence')) T.x=hp(T.b) return .12 end
-S[4]=function() ok(hp(T.b)-T.x>30,'healed %.1f (42)',hp(T.b)-T.x) T.x=hp(T.b) hurt(T.b,T.e,100,'IsMagicalDamage') p('100 magic with Sentinel: %.1f (75.2)',T.x-hp(T.b)) cast(Q,at(12,0)) cast(E) return .7 end
+S[4]=function() ok(hp(T.b)-T.x<10,'no heal from blocking (%.1f)',hp(T.b)-T.x) T.x=hp(T.b) hurt(T.b,T.e,100,'IsMagicalDamage') p('100 magic with Sentinel: %.1f (75.2)',T.x-hp(T.b)) cast(Q,at(12,0)) cast(E) return .7 end
 S[5]=function() ok(s().shield==nil,'no Q in Bulwark') p('E walked: %.1f m from him, F %.1f',gap(T.b,T.e),gap(T.b,T.f)) T.hh=hp(T.b) return .9 end
 S[6]=function() p('taunted still: %s %s (1.8 s), E %.1f F %.1f, he lost %.0f',tostring(taunted(T.e)),tostring(taunted(T.f)),gap(T.b,T.e),gap(T.b,T.f),T.hh-hp(T.b)) return .9 end
 S[7]=function() ok(s().bulwark==nil,'2.5 s: let go by itself') ok(not taunted(T.e),'taunt over') cast(W) return .1 end

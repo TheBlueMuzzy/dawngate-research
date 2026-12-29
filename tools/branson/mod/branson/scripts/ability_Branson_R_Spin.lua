@@ -16,6 +16,7 @@ R.speed = 0.25                        -- he moves this much faster
 R.shred = 0.05                        -- Armor and Magic Resistance lost per hit
 R.shredMost = 0.25
 R.shredStays = 3
+R.heals = { 0.20, 0.30, 0.40 }        -- 100 charge spent spinning gives this part of his missing Health back, while an enemy is in the spin [M: the big heal is here]
 R.hookTime = 0.25                     -- the shields coming back in; the blast follows
 -- ===============================
 
@@ -47,6 +48,7 @@ R[ nAbilityFns.TranslateToken ] = function( p )
     p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * r.damageCoefficient * 100
   elseif p.token == "blast" then p.translatedToken = ( r.blastTimes - 1 ) * 100
   elseif p.token == "shred" then p.translatedToken = r.shredMost * 100
+  elseif p.token == "heals" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank ) * 100
   elseif p.token == "needs" then p.translatedToken = r.needs end
   return p.translatedToken
 end

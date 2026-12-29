@@ -7,14 +7,15 @@ local W = ability_Branson_W_Shields
 -- ===== values to play with =====
 W.tap = 0.25                                 -- let go sooner than this = a tap; Bulwark starts 0.05 s later
 W.block = { 0.50, 0.55, 0.60, 0.65, 0.70 }   -- of the held shield's damage type
-W.heal = { 0.20, 0.225, 0.25, 0.275, 0.30 }  -- of what Bulwark blocked, as Health
+W.blockCharged = 0.10                        -- + this much of it at 100 charge
 W.taunt = { 1.2, 1.4, 1.6, 1.8, 2 }          -- as Rammus [M]. Seconds the taunt lasts, and so how long he can hold it: letting go or a stun ends both [M]
 W.radius = { 8 }                             -- the taunt's reach
 W.immune = 6                                 -- seconds after a taunt ended until the same enemy can be taunted again
-W.burst = { 40, 65, 90, 115, 140 }           -- letting go hits everyone in the taunt's reach, the held shield's type ...
-W.damageCoefficient = 0.4                    -- ... + this much of his Power
-W.burstBlocked = 0.25                        -- ... + this part of what Bulwark blocked
-W.burstAgain = 6                             -- seconds until the same enemy can be hit by it again (W has no cooldown)
+W.frontLong, W.frontWide = 5, 1.5            -- a tap also hits what stands in front of him: this many metres long, this far to each side (a shield's width) [M]
+W.frontSlow = { 0.30, 0.50 }                 -- swapped to Sentinel: slows this much, at 0 and at 100 charge ...
+W.frontSlowLasts = 1.5                       -- ... for this many seconds
+W.frontSilence = { 0.5, 1 }                  -- swapped to Sanctum: silences this many seconds, at 0 and at 100 charge
+W.frontAgain = 6                             -- seconds until a tap can slow or silence the same enemy again (W has no cooldown, so this stops spamming)
 W.slow = 0.15                                -- he walks this much slower
 -- ===============================
 
@@ -41,12 +42,15 @@ nAbility.RegisterAbility( "ability_Branson_W_Shields" )
 W[ nAbilityFns.TranslateToken ] = function( p )
   local w = ability_Branson_W_Shields
   p.translatedToken = 0
-  if p.token == "block" or p.token == "heal" then p.translatedToken = nAbility.GetRankedValue( w[ p.token ], p.rank ) * 100
-  elseif p.token == "burst" then p.translatedToken = nAbility.GetRankedValue( w.burst, p.rank )
-  elseif p.token == "addDamage" then p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * w.damageCoefficient
-  elseif p.token == "blocked" then p.translatedToken = w.burstBlocked * 100
+  if p.token == "block" then p.translatedToken = nAbility.GetRankedValue( w[ p.token ], p.rank ) * 100
+  elseif p.token == "more" then p.translatedToken = w.blockCharged * 100
+  elseif p.token == "slowA" then p.translatedToken = w.frontSlow[ 1 ] * 100
+  elseif p.token == "slowB" then p.translatedToken = w.frontSlow[ 2 ] * 100
+  elseif p.token == "slowLasts" then p.translatedToken = w.frontSlowLasts
+  elseif p.token == "silenceA" then p.translatedToken = w.frontSilence[ 1 ]
+  elseif p.token == "silenceB" then p.translatedToken = w.frontSilence[ 2 ]
   elseif p.token == "charges" then p.translatedToken = w.charges
-  elseif p.token == "again" then p.translatedToken = w.burstAgain
+  elseif p.token == "again" then p.translatedToken = w.frontAgain
   elseif p.token == "immune" then p.translatedToken = w.immune
   elseif p.token == "taunt" then p.translatedToken = nAbility.GetRankedValue( w.taunt, p.rank ) end
   return p.translatedToken

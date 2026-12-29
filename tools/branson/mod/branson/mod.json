@@ -1920,7 +1920,7 @@
         "from": "artificer_default_spin_impact",
         "sound": "Play_Artificer_E_hit"
       },
-      "branson_burst_sentinel": {
+      "branson_front_sentinel": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [
           {
@@ -1928,14 +1928,14 @@
             "ground": true,
             "burst": true,
             "life": [
-              0.4,
-              0.4
+              0.35,
+              0.35
             ],
             "size": [
-              2.61,
-              13.04,
-              16.52,
-              17.39
+              1.63,
+              2.45,
+              3.1,
+              3.26
             ],
             "alpha": [
               1,
@@ -1952,67 +1952,6 @@
             ]
           },
           {
-            "picture": "smoke",
-            "burst": true,
-            "tiles": [
-              2,
-              2
-            ],
-            "anyFrame": true,
-            "life": [
-              0.6,
-              1.2
-            ],
-            "rate": [
-              20
-            ],
-            "ring": 2,
-            "ringWidth": 0.3,
-            "at": [
-              0,
-              0,
-              0.4
-            ],
-            "dirMin": [
-              -1,
-              -1,
-              0.05
-            ],
-            "dirMax": [
-              1,
-              1,
-              0.3
-            ],
-            "speed": [
-              6,
-              14
-            ],
-            "drag": 2.5,
-            "size": [
-              0.9,
-              2.2,
-              3
-            ],
-            "sizeVary": 0.3,
-            "alpha": [
-              0.5,
-              0.3,
-              0
-            ],
-            "color": [
-              [
-                0.86,
-                0.8,
-                0.74
-              ]
-            ],
-            "turnVary": 1,
-            "turn": [
-              0,
-              0.12
-            ]
-          },
-          {
             "picture": "spark",
             "light": true,
             "burst": true,
@@ -2021,7 +1960,7 @@
               0.7
             ],
             "rate": [
-              36
+              10
             ],
             "at": [
               0,
@@ -2039,8 +1978,8 @@
               0.9
             ],
             "speed": [
-              10,
-              22
+              3,
+              7
             ],
             "force": [
               0,
@@ -2049,8 +1988,8 @@
             ],
             "drag": 1,
             "size": [
-              0.5,
-              0.35,
+              0.4,
+              0.28,
               0
             ],
             "sizeVary": 0.4,
@@ -2073,10 +2012,9 @@
             ],
             "stretch": 1.5
           }
-        ],
-        "sound": "Play_Sculptor_E_hit"
+        ]
       },
-      "branson_burst_sanctum": {
+      "branson_front_sanctum": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [
           {
@@ -2084,14 +2022,14 @@
             "ground": true,
             "burst": true,
             "life": [
-              0.4,
-              0.4
+              0.35,
+              0.35
             ],
             "size": [
-              2.61,
-              13.04,
-              16.52,
-              17.39
+              1.63,
+              2.45,
+              3.1,
+              3.26
             ],
             "alpha": [
               1,
@@ -2108,67 +2046,6 @@
             ]
           },
           {
-            "picture": "smoke",
-            "burst": true,
-            "tiles": [
-              2,
-              2
-            ],
-            "anyFrame": true,
-            "life": [
-              0.6,
-              1.2
-            ],
-            "rate": [
-              20
-            ],
-            "ring": 2,
-            "ringWidth": 0.3,
-            "at": [
-              0,
-              0,
-              0.4
-            ],
-            "dirMin": [
-              -1,
-              -1,
-              0.05
-            ],
-            "dirMax": [
-              1,
-              1,
-              0.3
-            ],
-            "speed": [
-              6,
-              14
-            ],
-            "drag": 2.5,
-            "size": [
-              0.9,
-              2.2,
-              3
-            ],
-            "sizeVary": 0.3,
-            "alpha": [
-              0.5,
-              0.3,
-              0
-            ],
-            "color": [
-              [
-                0.86,
-                0.8,
-                0.74
-              ]
-            ],
-            "turnVary": 1,
-            "turn": [
-              0,
-              0.12
-            ]
-          },
-          {
             "picture": "spark",
             "light": true,
             "burst": true,
@@ -2177,7 +2054,7 @@
               0.7
             ],
             "rate": [
-              36
+              10
             ],
             "at": [
               0,
@@ -2195,8 +2072,8 @@
               0.9
             ],
             "speed": [
-              10,
-              22
+              3,
+              7
             ],
             "force": [
               0,
@@ -2205,8 +2082,8 @@
             ],
             "drag": 1,
             "size": [
-              0.5,
-              0.35,
+              0.4,
+              0.28,
               0
             ],
             "sizeVary": 0.4,
@@ -2229,8 +2106,7 @@
             ],
             "stretch": 1.5
           }
-        ],
-        "sound": "Play_Sculptor_E_hit"
+        ]
       },
       "branson_blast": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
@@ -4621,13 +4497,13 @@
       "0x4d5b0002": "Branson slams the shield he isn't holding into the ground, dealing <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage around it, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted on its chain for ~planted~ seconds.<br><br>Press again, or let the time run out, to pull it back: enemies next to it on Branson's side and in its path are hooked to him.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
       "0x4d5b0003": "Slam a shield into the ground on its chain, hitting everyone around it. It stays planted; press again to pull it back and hook enemies to you.",
       "0x4d5b0004": "Chain Shield",
-      "0x4d5b0005": "Branson pulls himself to his planted shield and smashes the ground where he lands. With no shield planted, he smashes the ground where he stands. Deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>With <font color=\"#FF9933\">Sentinel</font> the damage is physical and slows by ~slow~% for ~slowLasts~ seconds. With <font color=\"#BB66FF\">Sanctum</font> it is magical and silences for ~silenceLasts~ seconds.",
+      "0x4d5b0005": "Branson pulls himself to his planted shield and smashes the ground where he lands. With no shield planted, he smashes the ground where he stands. Deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
       "0x4d5b0006": "Smash the ground around you. If a shield is planted, pull yourself to it first.",
       "0x4d5b0007": "Sentinel & Sanctum",
-      "0x4d5b0008": "<b>Tap:</b> swap shields. While one is planted, the swap waits until it is back. <font color=\"#FF9933\">Sentinel</font> blocks physical damage, <font color=\"#BB66FF\">Sanctum</font> magical damage.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for as long as he holds, up to ~precision1.rankUpText0x4d5b0100.taunt~ seconds. Meanwhile Branson takes <font color=\"#FFFF99\">~rankUpTextPercent0x0f7e8b41.block~%</font> less damage of the held shield's type and is healed for <font color=\"#55FF55\">~precision1.rankUpTextPercent0x0f7e9201.heal~%</font> of what he blocks. That damage also builds <font color=\"#FFFF99\">~charges~</font> times the charge. He is slowed and can't attack or use his other abilities.<br><br><b>Let go:</b> deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.burst~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage plus <font color=\"#FFFF99\">~blocked~%</font> of what he blocked to enemies around him, once every ~again~ seconds for each enemy.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.",
-      "0x4d5b0009": "Tap to swap shields. Hold to taunt nearby enemies and block, healing for part of the damage; let go to strike everyone around you.",
+      "0x4d5b0008": "<b>Tap:</b> swap shields. <font color=\"#FF9933\">Sentinel</font> blocks physical damage, <font color=\"#BB66FF\">Sanctum</font> magical damage. Enemies right in front of him are slowed by ~slowA~% to ~slowB~% for ~precision1.slowLasts~ seconds when he swaps to <font color=\"#FF9933\">Sentinel</font>, or silenced for ~precision1.silenceA~ to ~silenceB~ seconds when he swaps to <font color=\"#BB66FF\">Sanctum</font>, more with charge. Each enemy once every ~again~ seconds. While a shield is planted, the swap waits until it is back.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for as long as he holds, up to ~precision1.rankUpText0x4d5b0100.taunt~ seconds. Meanwhile Branson takes <font color=\"#FFFF99\">~rankUpTextPercent0x0f7e8b41.block~%</font> less damage of the held shield's type, up to ~more~% more with charge. That damage builds <font color=\"#FFFF99\">~charges~</font> times the charge. He is slowed and can't attack or use his other abilities.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.",
+      "0x4d5b0009": "Tap to swap shields and slow or silence enemies in front of you. Hold to taunt nearby enemies and block.",
       "0x4d5b000a": "Ironclad Retribution",
-      "0x4d5b000b": "Needs ~needs~ charge. <b>Hold:</b> Branson spins with both shields out on their chains, moving faster, and can't be stunned or knocked up. His charge drains; every <font color=\"#FFFF99\">100</font> charge deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.perCharge~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical and as much magical damage to enemies around him and lowers their Armor and Magic Resistance by up to ~shred~%. His bonus Armor and Magic Resistance are shared evenly.<br><br><b>Release:</b> both shields hook enemies in, then all remaining charge blasts outward, dealing ~blast~% more per charge. If the charge runs dry there is no blast.",
+      "0x4d5b000b": "Needs ~needs~ charge. <b>Hold:</b> Branson spins with both shields out on their chains, moving faster, and can't be stunned or knocked up. His charge drains; every <font color=\"#FFFF99\">100</font> charge deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.perCharge~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical and as much magical damage to enemies around him and lowers their Armor and Magic Resistance by up to ~shred~%. His bonus Armor and Magic Resistance are shared evenly. While an enemy is in the spin, every <font color=\"#FFFF99\">100</font> charge spent heals him for <font color=\"#55FF55\">~rankUpTextPercent0x0f7e9201.heals~%</font> of his missing Health.<br><br><b>Release:</b> both shields hook enemies in, then all remaining charge blasts outward, dealing ~blast~% more per charge. If the charge runs dry there is no blast.",
       "0x4d5b000c": "Hold to spin with both shields, burning charge. Release to hook enemies in and blast them with what is left.",
       "0x4d5b000d": "Vanguard's Resolve",
       "0x4d5b000e": "All of Branson's bonus Armor and Magic Resistance go to the shield he holds: Armor with <font color=\"#FF9933\">Sentinel</font>, Magic Resistance with <font color=\"#BB66FF\">Sanctum</font>. Being hit by the damage type it blocks builds charge, up to 100. Charge never fades; dying costs him half.<br><br>Charge gives up to <font color=\"#FFFF99\">~haste~</font> Haste, more as he levels, and makes Chain Slam and Chain Shield stronger. It also gives Health Regen, more the more Health he is missing: up to <font color=\"#FFFF99\">~regen~%</font> of his maximum Health every 5 seconds.",
@@ -4640,9 +4516,9 @@
       "0x4d5b0015": "Branson pulls the planted shield back: enemies next to it on his side and in its path are hooked to him.",
       "0x4d5b0016": "Pull the shield back and hook enemies to you.",
       "0x4d5b0017": "Slowed",
-      "0x4d5b0018": "Slowed by Chain Shield.",
+      "0x4d5b0018": "Slowed by Sentinel.",
       "0x4d5b0019": "Silenced",
-      "0x4d5b001a": "Silenced by Chain Shield."
+      "0x4d5b001a": "Silenced by Sanctum."
     }
   }
 }
