@@ -19,11 +19,12 @@ W.slow = 0.15                                -- he walks this much slower
 -- ===============================
 
 W.cooldown = { 0 }
+W.charges = 3                         -- while he holds, damage of the held type builds this many times the charge [M]
 W.interfaceType = nAbilityInterfaceType.SelfCast
 W.castType = nAbilityCastType.Self
 W.castOnTopFlags = nCastOnTopFlags.CastOnTop
 W.cooldownType = nCooldownType.Manual
-W.descriptors = nDescriptors.DoesNotGenerateAbilityUsedCallback
+W.descriptors = nBit.Or( nDescriptors.DoesNotGenerateAbilityUsedCallback, nDescriptors.IgnoreSilence )   -- a key let go while silenced must be heard
 W.hasteCoefficient = 0
 W.requiresAgent = false
 W.allowsMovement = true
@@ -44,6 +45,7 @@ W[ nAbilityFns.TranslateToken ] = function( p )
   elseif p.token == "burst" then p.translatedToken = nAbility.GetRankedValue( w.burst, p.rank )
   elseif p.token == "addDamage" then p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * w.damageCoefficient
   elseif p.token == "blocked" then p.translatedToken = w.burstBlocked * 100
+  elseif p.token == "charges" then p.translatedToken = w.charges
   elseif p.token == "again" then p.translatedToken = w.burstAgain
   elseif p.token == "immune" then p.translatedToken = w.immune
   elseif p.token == "taunt" then p.translatedToken = nAbility.GetRankedValue( w.taunt, p.rank ) end

@@ -242,3 +242,19 @@ Tools: `free_stats.js` (vim of free stats, his match 2026-12-28 13:46 replayed: 
 - [M] 02:25: "while the shield is out. even if it's still 'priming' or in animation. the E only does the dash smash, and not the local smash. it queues the dash up to go to the thrown shield when it lands." BUILT (not run yet): wind-up = the game's own queue; flying out = E waits; flying home = E waits, smashes at home; wall between = dash up to the wall and smash there (was: smash on the spot).
 - HOW DAWNGATE QUEUES ABILITIES (read from Dawngate.exe: QueueCommand 0x923E60, TickPlayer 0x923450, the decision 0x922C20): one waiting place per player. An ability pressed while another that requiresAgent holds him WAITS and starts when he is free; its CanUse, cooldown and range are only looked at then. A newer ability press replaces the waiting one; a move click throws it away (unless the ability allowsMovement); no time limit seen. selfInterruptible, castOnTopFlags and requiresAgent=false are the ways past the wait. Scripts that call nAbility.RequestAbility (hosttest cast) do NOT go through it: test it with real keys.
 - [M] 02:28: "chain shield should be my high damaging ability, while chain slam is right behind it." Swapped, together the same: E 60/95/130/165/200 (+50% of Power), Q 50/85/120/155/190 (+40% of Power). They also asked whether any other shaper scales off something else than Power (question, nothing decided).
+
+## 2026-12-29 (night): "he felt really weak" → what was decided and built
+Muzzy after a 56-minute match: with 100 Power he "doesn't feel like he can do what petrus, salous, or basko can do in a fight, meaning actually get kills"; taunt "feels useless, when i want it to be impactful"; "i mostly just stayed in armor the whole time".
+- **Who he is [M]: a bruiser who gets kills when he survives the first few seconds.**
+- Found in that match: 88% of the raw shaper damage at him was physical, so there was little to swap for (perfect swaps save ~10%). Q and E dealt ~95 a hit late. 17 spins, begun at ~40% Health in the median. 24 holds, the burst hit shapers 4 times.
+- **Built [M: "LOVE this"]:** while W is held, damage of the held type builds 3 times the charge (W.charges). The taunt runs only WHILE he holds (checked: letting go, a stun or the time ends it).
+- **Built [M: "LOVE"]:** E's smash with Sentinel slows 40% for 1.5 s, with Sanctum silences 0.75 s (my numbers; Desecrator's silence is as long).
+- **Built:** a silence no longer swallows the key coming up (nDescriptors.IgnoreSilence on W and R). Before: silenced while holding W, letting go did nothing. A silence still stops him from STARTING W's hold or R.
+- **Walls, rebuilt:** the first check took bodies for walls (Q landed 2.4 m out, hooks failed; never played). Now the game's own way (Weaver's Q): an unseen scout, nLocomotion.SlideInDirection, says at once where a wall stops it. M.Free.
+- W heals 20/22.5/25/27.5/30% of what it blocks: it exists, but Muzzy never noticed it and says it "doesn't seem fun or right".
+
+**Proposed, waits for Muzzy:**
+1. E and Q also grow with toughness from items: E +6% of bonus Health +40% of bonus Armor and Magic Resistance; Q +4% and +30%. On four bruisers' suggested six items (notes/new-shaper/branson_tough.js): E +184 to 235, a pure tank +224. Health only at 10%: 115 to 220, tank 233, so tank items would win. The swap changes nothing (the sum stays).
+2. R heals while it drains: 100 charge = 20/30/40% of his MISSING Health, only with an enemy in the spin. Then W's heal and the passive's regen go.
+3. W also taunts enemies who walk in during the hold (now: only who is within 8 m when it starts).
+Parked: Weaver as a next shaper → WEAVER.md.

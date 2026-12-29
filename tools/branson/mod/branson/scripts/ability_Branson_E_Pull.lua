@@ -8,6 +8,9 @@ local E = ability_Branson_E_Pull
 -- ===== values to play with =====
 E.damage = { 60, 95, 130, 165, 200 }  -- the held shield's type
 E.damageCoefficient = 0.5             -- + this much of his Power
+E.slow = 0.4                          -- Sentinel in hand: the smash slows by this much ... [M]
+E.slowLasts = 1.5                     -- ... for this many seconds
+E.silenceLasts = 0.75                 -- Sanctum in hand: it silences instead [M] (Desecrator's silence is as long)
 E.fullCharge = 0.15                   -- + this much at 100 charge (15%)
 E.radius = { 5.5 }                    -- the smash ...
 E.ahead = 2                           -- ... around a point this far in front of him, where his shield comes down [M]
@@ -48,6 +51,8 @@ E[ nAbilityFns.TranslateToken ] = function( p )
   p.translatedToken = 0
   if p.token == "damage" then p.translatedToken = nAbility.GetRankedValue( e.damage, p.rank )
   elseif p.token == "addDamage" then p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * e.damageCoefficient
+  elseif p.token == "slow" then p.translatedToken = e.slow * 100
+  elseif p.token == "slowLasts" or p.token == "silenceLasts" then p.translatedToken = e[ p.token ]
   elseif p.token == "charge" then p.translatedToken = e.fullCharge * 100 end
   return p.translatedToken
 end
@@ -88,14 +93,12 @@ E[ nAbilityFns.Tick ] = function( p )
   dx, dy = to.x - from.x, to.y - from.y
   far = math.sqrt( dx * dx + dy * dy )
   nGameObject.SetAnimationState( me, e.animationState )
-  local wall = m.Walls( me, from, to )[ 1 ]
-  local go = math.min( far - e.stopsShort, wall or far )                                                 -- as far as his hook drags anyone: up to the wall
+  local go = far > e.stopsShort and m.Free( me, nVector.create( dx / far, dy / far, 0 ), far - e.stopsShort ) or 0                                                 -- as far as his hook drags anyone: up to the wall
   if go > 0.3 then
     local part = go / far
     local spot = nVector.create( from.x + dx * part, from.y + dy * part, to.z )
-    local found, free = nLocomotion.GetClosestPosition( me, spot )
     p.dash = nEffect.CreateEffect( true, e.dashEffect, me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
-    p.charge = nCharge.ChargeToPosition( e, me, kZeroVector, found and free or spot, e.speed, true )
+    p.charge = nCharge.ChargeToPosition( e, me, kZeroVector, spot, e.speed, true )
     nCharge.WaitForChargeComplete( me )
     e.Undash( p )
   end

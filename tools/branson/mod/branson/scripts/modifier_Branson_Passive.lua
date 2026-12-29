@@ -8,6 +8,8 @@ require( "Abilities!ability_Branson_E_Pull.lua" )
 require( "Abilities!ability_Branson_W_Shields.lua" )
 require( "Abilities!ability_Branson_R_Spin.lua" )
 require( "Modifiers!modifier_Branson_Taunt.lua" )
+require( "Modifiers!modifier_Branson_Slow.lua" )
+require( "Modifiers!modifier_Branson_Silence.lua" )
 require( "Modifiers!modifier_Branson_Hook.lua" )
 require( "Modifiers!modifier_Branson_Screen.lua" )
 modifier_Branson_Passive = nAbility.create()
@@ -36,6 +38,7 @@ M.me = nUtil.SPID( "modifier_Branson_Passive" )
 M.screen = nUtil.SPID( "modifier_Branson_Screen" )
 M.hookMod = nUtil.SPID( "modifier_Branson_Hook" )
 M.tauntMod = nUtil.SPID( "modifier_Branson_Taunt" )
+M.smashMods = { nUtil.SPID( "modifier_Branson_Slow" ), nUtil.SPID( "modifier_Branson_Silence" ) }   -- by held shield
 M.types = { nDescriptors.IsPhysicalDamage, nDescriptors.IsMagicalDamage }
 M.resists = { "PhysicalDamageReduction", "MagicalDamageReduction" }
 M.shreds = { "ArmorReductionPercentDecrease", "MagicResistReductionPercentDecrease" }
@@ -193,21 +196,18 @@ local function runChain( s, x )
   if old ~= nil then nEffect.DestroyEffect( x.object, false, old ) end
 end
 -- ---- walls: his chain, and he on it, only go straight over ground one can walk on [M: not a man who jumps walls] ----
--- The places on the straight line from a to b (metres from a) where a wall begins; look every half metre
-M.wallStep, M.wallOff = 0.5, 0.6
-M.Walls = function( id, a, b )
-  local m, list, was = modifier_Branson_Passive, {}, false
-  local far = math.max( 0.01, flat( a, b ) )
-  local dx, dy = ( b.x - a.x ) / far, ( b.y - a.y ) / far
-  for i = 1, math.floor( far / m.wallStep ) do
-    local d = i * m.wallStep
-    local at = nVector.create( a.x + dx * d, a.y + dy * d, a.z )
-    local found, free = nLocomotion.GetClosestPosition( id, at )
-    local wall = not found or free == nil or flat( free, at ) > m.wallOff
-    if wall and not was then list[ #list + 1 ] = d - m.wallStep end
-    was = wall
-  end
-  return list
+-- how many metres of the straight line from where id stands towards way are free of walls, far at most. The game's own way (ability_Weaver_Q_Shingeki):
+-- an unseen scout that bumps into nobody slides ahead, and the game says at once where a wall will stop it.
+-- (Not nLocomotion.GetClosestPosition or FindFurthestValidPositionInDirection: bodies count as walls there, or walls with ground behind them don't)
+M.scout = nUtil.GetAsset( "LuaJobObjectWithLocomotion.Noun" )
+M.Free = function( id, way, far )
+  local at = nGameObject.GetPosition( id )
+  local scout = nObjectManager.CreateObject( modifier_Branson_Passive.scout, nGameObject.GetTeam( id ), at, kIdentityQuaternion, 1 )
+  nGameObject.SetNavCollision( scout, false )
+  local slides, wall, last = nLocomotion.SlideInDirection( scout, nVector.create( way.x, way.y, 0 ), far, 80, false, false )
+  nObjectManager.RemoveObjectById( scout )
+  if not slides then return 0 end
+  return wall and last ~= nil and math.min( far, flat( at, last ) ) or far
 end
 -- who stands on the line from a to b between the two shares of it, within width
 local function onLine( s, a, b, low, high, width )
@@ -246,21 +246,18 @@ local function take( s, x, who, ease )
   local side = ( at.x - x.from.x ) * -dy + ( at.y - x.from.y ) * dx       -- left or right of the line, a little of it stays
   side = math.max( -q.hookWide, math.min( q.hookWide, side ) ) * 0.6
   local long, along = x.long, ( at.x - x.from.x ) * dx + ( at.y - x.from.y ) * dy
-  for _, wall in ipairs( x.walls or {} ) do                                -- let go at the first wall on their way; the shield flies on [M]
-    if wall > along - 0.5 then long = math.min( long, math.max( 0, wall - q.ahead - 0.5 ) / q.returnSpeed ) break end
-  end
+  local left = far - along
+  local free = left > 0.5 and m.Free( who, nVector.create( dx, dy, 0 ), left ) or left
+  if free < left then long = math.min( long, math.max( 0, along + free - q.ahead ) / q.returnSpeed ) end   -- let go at the first wall on their way; the shield flies on [M]
   long = long - ( now() - x.start )
-  if long > 0.03 or x.walls == nil or #x.walls == 0 then
+  if long > 0.03 then
     m.Hook( s, who, x.carrier, dx * q.ahead - dy * side, dy * q.ahead + dx * side, -m.lift, ease, long )
   end
 end
 M.Throw = function( s, way, far, qRank )
   local from = nGameObject.GetPosition( s.id )
-  local wall = M.Walls( s.id, from, nVector.create( from.x + way.x * far, from.y + way.y * far, from.z ) )[ 1 ]   -- it lands just before a wall
-  if wall ~= nil then far = math.max( 1, wall ) end
+  far = math.max( 1, M.Free( s.id, way, far ) )                            -- it lands just before a wall
   local to = nVector.create( from.x + way.x * far, from.y + way.y * far, from.z )
-  local found, free = nLocomotion.GetClosestPosition( s.id, to )
-  if found and free ~= nil then to = free end
   local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, rank = qRank, start = now(), type = s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) }
   s.shield = x
   local q = ability_Branson_Q_Slam
@@ -280,7 +277,6 @@ M.Recall = function( s, hook )
     local short = math.min( far * 0.9, q.dropAt + q.ahead ) / far          -- it stops where those it brings are let go
     x.phase, x.start, x.from, x.hooked = "back", now(), x.pos, {}
     x.to = nVector.create( me.x + ( x.pos.x - me.x ) * short, me.y + ( x.pos.y - me.y ) * short, me.z )
-    x.walls = modifier_Branson_Passive.Walls( s.id, x.from, x.to )
     x.long = fly( s, x, x.from, x.to, q.returnSpeed )
     for _, who in ipairs( inHook( s, x.from, me ) ) do take( s, x, who, q.scoop ) end   -- those next to it on his side go first
     if alive( s.id ) then nGameObject.SetOverlayAnimationState( s.id, modifier_Branson_Passive.pulls[ s.held ] ) end
@@ -331,8 +327,14 @@ M.Smash = function( s, eRank )
   for _, who in ipairs( near( s, spot, e.radius[ 1 ] ) ) do
     show( s, "branson_hit_" .. m.colours[ s.held ], nil, who )
     m.Hit( s, who, e.me, nAbility.GetRankedValue( e.damage, eRank ) * times, e.damageCoefficient * times, s.held )
+    if nGameObject.IsAlive( who ) then
+      local more = nTable.CreateTable()
+      nTable.SetTableValue( more, "duration", s.held == 1 and e.slowLasts or e.silenceLasts )
+      nModifier.RequestModifier( who, s.id, m.smashMods[ s.held ], kObjIDNone, 1, kZeroVector, more )
+    end
   end
 end
+M.Silenced = function( id ) return ( nAttribute.GetAttributeValue( id, nAttributeType.Silence ) or 0 ) > 0 end
 
 -- ---- W: tap = swap, hold = Bulwark ----
 -- burst = true: he let go, or held it to the end. Not when a stun or his death broke it
@@ -441,7 +443,7 @@ local function endSpin( s, t, blast )
     local from, one = nVector.create( at.x + dx * r.radius[ 1 ], at.y + dy * r.radius[ 1 ], at.z + 1.5 ), {}
     x.shields[ kind ] = one
     one.object = nObjectManager.CreateObject( m.nouns[ kind ], s.team, from, kIdentityQuaternion, 1 )
-    one.chain = nEffect.CreateEffect( true, m.chainFx, one.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
+    one.chain = nEffect.CreateEffect( true, m.chainFx[ 13 ], one.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
     local on = carrier( s, from, nVector.create( -dx, -dy, 0 ), r.radius[ 1 ] - 1, ( r.radius[ 1 ] - 1 ) / r.hookTime )
     if on ~= nil and on ~= kObjIDNone then nLocomotion.AttachObject( one.object, on, kZeroVector, false, false, 0, false ) end
   end
@@ -485,7 +487,7 @@ end
 
 local function runKeys( s, t )
   local w, m = ability_Branson_W_Shields, modifier_Branson_Passive
-  if s.w.down and not s.w.used and t - s.w.since >= w.tap + 0.05 and s.spin == nil and not s.pulling and not s.throwing and not m.Stunned( s.id ) then
+  if s.w.down and not s.w.used and t - s.w.since >= w.tap + 0.05 and s.spin == nil and not s.pulling and not s.throwing and not m.Stunned( s.id ) and not m.Silenced( s.id ) then
     s.w.used = true
     startBulwark( s, t )
   end
@@ -507,7 +509,7 @@ M.Key = function( s, name, abilityRank )
   key.rank, key.heard = abilityRank, ( key.heard or 0 ) + 1
   if not key.down or t - key.since > m.holds[ name ] then
     key.down, key.since, key.used = true, t, false
-    if name == "r" and s.spin == nil and s.charge >= ability_Branson_R_Spin.needs and alive( s.id ) and not m.Stunned( s.id ) and not s.pulling then
+    if name == "r" and s.spin == nil and s.charge >= ability_Branson_R_Spin.needs and alive( s.id ) and not m.Stunned( s.id ) and not m.Silenced( s.id ) and not s.pulling then
       key.used = true
       startSpin( s, t )
     end
@@ -534,6 +536,7 @@ M[ nAbilityFns.ModifyDamageIncoming ] = function( p )
     if who ~= nil and who ~= kObjIDNone and nObjectManager.IsValidObject( who ) and not nPlayer.IsPlayerControlledObject( who ) and not nGameObject.IsStructure( who ) then
       counts = m.fromOthers
     end
+    if s.bulwark ~= nil then counts = counts * ability_Branson_W_Shields.charges end
     s.charge = math.min( m.most, s.charge + counts * much / ( m.healthPerCharge * nGameObject.GetMaxHitPoints( s.id ) ) )
   end
   if s.bulwark ~= nil then

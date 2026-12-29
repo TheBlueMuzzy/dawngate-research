@@ -1,6 +1,8 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (laptop, 2026-12-28 ~05:00): BRANSON, the second new shaper. Branch dev/branson
+## ▶ RESUME HERE (laptop, 2026-12-29 night): BRANSON, waiting on Muzzy: 3 proposals at the end of notes/new-shaper/BRANSON.md (toughness scaling, heal in the spin, taunt who walks in). Built and tested in the match: 3x charge while W is held, E slows / silences, walls, silence fix
+
+## (earlier) (laptop, 2026-12-28 ~05:00): BRANSON, the second new shaper. Branch dev/branson
 - Muzzy went to bed: "make it work fully by morning. no stopping. just go. modify the same launcher/client as the Beryl one". Autonomous: numbers and edge cases are Claude's; the ART is NOT ("who cares for now", he has another Claude modelling it). Tonight = the whole kit working on a white body with stand-in shields, in C:/Games/Beryl-Dev. Kit, plan, rules: notes/new-shaper/BRANSON.md (read first). How it is done: BERYL.md.
 - DONE in the night (~06:00): the whole kit works in the match engine and in a real client (Claude's hidden test copy); numbers, how it works and what nobody has seen yet = last section of BRANSON.md. NEXT: he double-clicks Restart Beryl (it now installs BOTH shapers), picks Branson, sends notes. Notes on numbers go in live: node tools/beryl/live.js. His art comes from the other Claude.
 - ▶ 2026-12-28 ~12:15: his ART is IN (body, both shields, chain from Muzzy's three packs), looked at in a real client, match tests q w r passive pass. NEXT: Restart Beryl, he looks and plays; asked him whether the art may be public (until then it is only in C:/Games/Branson-Art and .gitignore). Details: end of notes/new-shaper/BRANSON.md.

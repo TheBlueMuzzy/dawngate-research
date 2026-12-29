@@ -88,8 +88,7 @@ Q[ nAbilityFns.Tick ] = function( p )
   nLocomotion.Stop( me )
   nGameObject.SetAnimationState( me, m.heaves[ s.held ] )
   if q.warn then
-    local wall = m.Walls( me, from, nVector.create( from.x + dx * far, from.y + dy * far, from.z ) )[ 1 ]
-    local lands = wall and math.max( 1, wall ) or far
+    local lands = math.max( 1, m.Free( me, nVector.create( dx, dy, 0 ), far ) )
     nEffect.CreateEffect( false, nUtil.GetAsset( "branson_q_warning.ServerEventDef" ), kObjIDNone, nVector.create( from.x + dx * lands, from.y + dy * lands, from.z ), kZeroVector, me, s.team, 0, kObjIDNone, kZeroVector, 0 )
   end
   nThread.WaitForXSeconds( q.drop, p.snapshot )

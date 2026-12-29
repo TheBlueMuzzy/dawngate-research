@@ -11,7 +11,7 @@ S[7]=function() put(T.b,0,0) nAbility.SetCooldownRemaining(T.b,0,E) nAbility.Set
 S[8]=function() nAbility.SetCooldownRemaining(T.b,0,Q) cast(Q,at(20,0)) return .6 end
 S[9]=function() p('E pressed while it is %s',s().shield and s().shield.phase or 'gone') cast(E,at(-20,0)) return 1.2 end
 S[10]=function() ok(dist(pos(T.b),at(20,0))<4,'he leapt to it: %.1f m from it',dist(pos(T.b),at(20,0))) nAbility.SetCooldownRemaining(T.b,0,E) T.l=s().shield and s().shield.pos
-  for _,d in ipairs({70,60,50,42}) do for i=0,35 do local a=i*math.pi/18 local x=T.l and nVector.create(T.l.x+math.cos(a)*d,T.l.y+math.sin(a)*d,T.l.z) if x and not T.x and #modifier_Branson_Passive.Walls(T.b,x,T.l)==0 then T.x=x end end end
+  for _,d in ipairs({70,60,50,42}) do for i=0,35 do local a=i*math.pi/18 local x=T.l and nVector.create(T.l.x+math.cos(a)*d,T.l.y+math.sin(a)*d,T.l.z) if x and not T.x and modifier_Branson_Passive.Free(s().shield.object,nVector.create(math.cos(a),math.sin(a),0),d)>=d then T.x=x end end end
   ok(T.x~=nil,'a free line to it, %.0f m long',T.x and dist(T.x,T.l) or -1) if T.x then nGameObject.SetPosition(T.b,T.x) end return .4 end
 S[11]=function() ok(s().shield and s().shield.phase=='planted','the shield stays when he is far away') cast(E,T.x) return 1.8 end
 S[12]=function() ok(dist(pos(T.b),T.l)<4,'and he leapt all the way: %.1f m from it',dist(pos(T.b),T.l)) end
