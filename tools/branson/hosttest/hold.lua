@@ -3,8 +3,8 @@ local function taunted(id) local m=nModifier.GetFirstModifierByGUID(id,G'modifie
 local function ready() s().immune={} put(T.b,0,0) put(T.f,4,0) put(T.e,40,0) full(T.b) full(T.f) end
 S[1]=function() ready() T.v=nAttribute.GetDerivedAttributeValue(T.b,nDerivedAttributeType.Movespeed) cast(W) return .7 end
 S[2]=function() ok(s().bulwark~=nil and taunted(T.f),'held: Bulwark and taunt are on') p('speed %.2f, held %.2f',T.v,nAttribute.GetDerivedAttributeValue(T.b,nDerivedAttributeType.Movespeed)) return 1.1 end
-S[3]=function() ok(s().bulwark~=nil and taunted(T.f),'1.4 s in: both still on (rank 5: 1.8 s)') return .7 end
-S[4]=function() ok(s().bulwark==nil and not taunted(T.f),'2.1 s in: both over by themselves') cast(W) return .3 end
+S[3]=function() ok(s().bulwark~=nil and taunted(T.f),'1.4 s in: both still on (rank 5: 2.2 s)') return 1.1 end
+S[4]=function() ok(s().bulwark==nil and not taunted(T.f),'2.5 s in: both over by themselves') cast(W) return .3 end
 S[5]=function() ok(not s().w.down,'key up') ready() cast(W) return .8 end
 S[6]=function() ok(taunted(T.f),'held again') T.h=hp(T.f) cast(W) T.t=now return 0 end
 S[7]=function() if taunted(T.f) and now-T.t<1.5 then T.step=6 return .05 end p('let go after 0.4 s: free %.2f s later',now-T.t) ok(now-T.t<.7,'letting go ends the taunt') ok(hp(T.f)>=T.h-1,'and deals nothing')

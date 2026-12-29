@@ -290,3 +290,18 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - Real client, real key messages: 75 of 75 taps swapped, at 2, 5.5, 8 and 11 a second; no Bulwark by itself; holds right.
 - Only for matches on his own PC. A player who joins from another PC still has the old way (fast taps get lost): needs the server to pass the keys on.
 - Tests: hosttest `keys`, launcher TestKeyFile; real client: C:/Games/Branson-Test spam.sh (W), rkey.sh (R).
+
+## His notes after playing (2026-12-29, after the W fix); pictures in C:/Games/Branson-Art/reference (q-slam-sheet, arm-back-wrong, arm-punch-wrong, ready-stance)
+- [M] Q: good steps, wrong timing. The dropped shield stays there a moment, THEN he does the first part of the swing, THEN it flies. Feet never swap places; the upper body twists. The shield lags far behind: anticipation before a mega slam. Sheet: 1 ready, 2 drop, 3 wind-up (leans forward, shield still on the ground behind him), 4 pull (arm up and back, shield lifts), 5 overhead sweep (shield still behind), 6 apex (shield behind and above, chain in a bow), 7 downward whip (arm down in front, shield high in front), 8 impact (chain straight).
+- [M] W: free swapping "feels great", no reload needed. Taunt "okay too": all levels +0.2 s.
+- [M] E: needs the blue aiming circle on hover like other abilities, to see where the smash lands. The recast must land him ON the shield, he stops short now.
+- [M] Stance: the shield not in use covers chest / shoulder, not his back; not pulled back like a punch: arm relaxed in front of the chest, bent elbow, hand near the belly button, shield up.
+- [M] R: the heal is not enough, "needs to feel like a Rebirth passive moment". While spinning every charge spent heals X. Released early = no more spending, no more heal; the charge left bursts in the area. Spin damage small (it is there to heal, move, shred); the blast is big and grows with the charge left. Reword it: short and clear.
+
+### BUILT for these notes [C], 2026-12-29 afternoon
+- **Q:** 0.85 s on the spot (was 0.5): shield down at 0.15 s, lies there while he leans in, pull at 0.5, over his head at 0.85, then 0.3 s in a bow from behind and above him to the target. Feet stay planted. Chain in his hand 4.6 m, so the shield really lies on the ground. Why longer: the wait is what makes it heavy. Times stand in make.js (DROP, PULL, HEAVE) AND ability_Branson_Q_Slam.lua (drop, windup).
+- **W:** taunt 1.4 / 1.6 / 1.8 / 2.0 / 2.2 s.
+- **E:** lands on the shield (`stopsShort` 0) and smashes around it; standing still 2 m ahead as before. Blue circle: castType Burst. While a shield is planted a blue circle lies around it, on his own screen only.
+- **R:** every charge burned heals 5 / 9 / 13 (+5% of Power), enemy near or not = 500 / 900 / 1300 (+500%) for the full 100 over 8 s. Spin, all of it, both types together: 80 / 120 / 160 (+40%). Blast with 100 left: 300 / 450 / 600 (+150%). Dry = no blast. The heal by missing Health is gone.
+- **Stance:** the unheld shield across the chest, elbow bent, hand at the belly. New in the launcher: `roll` (turns a bone around itself), because pointing a bone can't turn the shield's face.
+- **Seen in the real client:** Q order, stance, E circles, landing, R heal and text; 20 of 20 W taps. All match tests pass. OPEN: with a shield planted, hovering E still shows the circle around him as well (switching castType on his own screen does not take it away).

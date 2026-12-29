@@ -6,7 +6,7 @@ A.activationType = nActivationType.Unique
 nAbility.RegisterAbility( "modifier_Branson_Screen" )
 
 A[ nAbilityFns.Tick ] = function( p ) nThread.WaitForever() end
-A[ nAbilityFns.ClientActivate ] = function( p ) branson_file_token = nil end
+A[ nAbilityFns.ClientActivate ] = function( p ) branson_file_token, branson_landing = nil, nil end
 -- The launcher on his PC has to know that he plays Branson: then it presses W and R once more when they come up (heldkeys.go).
 -- An unknown ability name is harmless and lands in the game's own log, which the launcher reads.
 A[ nAbilityFns.ClientTick ] = function( p )
@@ -27,5 +27,13 @@ A[ nAbilityFns.ClientEvent ] = function( p )
   branson_held = tonumber( string.sub( p.eventID, 3, 3 ) ) or 1
   branson_planted = string.sub( p.eventID, 4, 4 ) == "p"
   branson_ready = string.sub( p.eventID, 5, 5 ) == "r"
+  -- a blue circle around the planted shield: that is where E lands and smashes. castType Self should take the one around him away, but on hover it still shows (seen 2026-12-29)
+  ability_Branson_E_Pull.castType = branson_planted and nAbilityCastType.Self or nAbilityCastType.Burst
+  if branson_planted and branson_landing == nil then
+    branson_landing = nEffect.CreateEffect( true, nUtil.GetAsset( "branson_landing.ServerEventDef" ), kObjIDNone, p.forcefieldLocation, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+  elseif not branson_planted and branson_landing ~= nil then
+    nEffect.DestroyEffect( kObjIDNone, false, branson_landing )
+    branson_landing = nil
+  end
   if string.sub( p.eventID, 6, 6 ) == "k" then branson_file_token = string.sub( p.eventID, 7 ) end
 end

@@ -8,7 +8,7 @@ local W = ability_Branson_W_Shields
 W.tap = 0.25                                 -- let go sooner than this = a tap; Bulwark starts 0.05 s later
 W.block = { 0.50, 0.55, 0.60, 0.65, 0.70 }   -- of the held shield's damage type
 W.blockCharged = 0.10                        -- + this much of it at 100 charge
-W.taunt = { 1.2, 1.4, 1.6, 1.8, 2 }          -- as Rammus [M]. Seconds the taunt lasts, and so how long he can hold it: letting go or a stun ends both [M]
+W.taunt = { 1.4, 1.6, 1.8, 2, 2.2 }        -- as Rammus [M]. Seconds the taunt lasts, and so how long he can hold it: letting go or a stun ends both [M]
 W.radius = { 8 }                             -- the taunt's reach
 W.immune = 6                                 -- seconds after a taunt ended until the same enemy can be taunted again
 -- a swap loads one shot into the shield he now holds: the next enemy shaper who hits him with that shield's damage type gets it, from any

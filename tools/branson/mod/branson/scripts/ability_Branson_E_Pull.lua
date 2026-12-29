@@ -13,13 +13,13 @@ E.radius = { 5.5 }                    -- the smash ...
 E.ahead = 2                           -- ... around a point this far in front of him, where his shield comes down [M]
 E.cooldown = { 14, 13, 12, 11, 10 }
 E.speed = 65
-E.stopsShort = 1.5                    -- he lands this far before the shield
+E.stopsShort = 0                      -- he lands ON the shield [M]
 E.waitsHome = 0.6                     -- the shield is flying home: he waits for it if it is there this soon, else E does nothing (and has no cooldown)
 E.windup = 0.25                       -- without a planted shield: from the key to the smash
 -- ===============================
 
 E.interfaceType = nAbilityInterfaceType.SelfCast
-E.castType = nAbilityCastType.Self
+E.castType = nAbilityCastType.Burst         -- the blue circle around him while he aims; while a shield is planted modifier_Branson_Screen draws one around that too
 E.cooldownType = nCooldownType.Manual
 E.revealType = nAbilityRevealType.Always
 E.descriptors = nBit.Or( nDescriptors.IsAoE, nDescriptors.IsPhysicalDamage, nDescriptors.IsHighMobility )
@@ -88,7 +88,7 @@ E[ nAbilityFns.Tick ] = function( p )
   dx, dy = to.x - from.x, to.y - from.y
   far = math.sqrt( dx * dx + dy * dy )
   nGameObject.SetAnimationState( me, e.animationState )
-  local go = far > e.stopsShort and m.Free( me, nVector.create( dx / far, dy / far, 0 ), far - e.stopsShort ) or 0                                                 -- as far as his hook drags anyone: up to the wall
+  local go = far > e.stopsShort + 0.1 and m.Free( me, nVector.create( dx / far, dy / far, 0 ), far - e.stopsShort ) or 0                                                 -- as far as his hook drags anyone: up to the wall
   if go > 0.3 then
     local part = go / far
     local spot = nVector.create( from.x + dx * part, from.y + dy * part, to.z )
@@ -99,7 +99,8 @@ E[ nAbilityFns.Tick ] = function( p )
   end
   s.pulling = nil
   if not nGameObject.IsAlive( me ) then return end
-  m.Smash( s, p.rank )
+  local at = nGameObject.GetPosition( me )
+  m.Smash( s, p.rank, ( at.x - to.x ) ^ 2 + ( at.y - to.y ) ^ 2 < 4 and to or nil )       -- on the shield; a wall stopped him: where he is
 end
 E[ nAbilityFns.Deactivate ] = function( p )
   local s = branson and branson[ tostring( p.myObjectID ) ]

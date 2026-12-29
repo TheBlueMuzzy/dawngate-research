@@ -77,6 +77,9 @@ const effects = {
   branson_pull_hit: { from: 'raider_default_R_pull_hit_effect', sound: 'Play_Raider_Ult_hit' },
   // where Q will land, during the wind-up: only drawn with Q.warn = true (ability_Branson_Q_Slam.lua)
   branson_q_warning: drawn({ picture: 'ring_edge', ground: true, life: [.75, .75], size: [+(5 * W).toFixed(2)], turn: [0, 1], alpha: [.2, .9, .9, 0], color: [[1, .25, .15]] }),
+  branson_spin_heal: drawn({ picture: 'spark', light: true, burst: true, life: [.5, .9], rate: [14], ring: 1.4, ringWidth: .3, at: [0, 0, .5], speed: [4, 7], size: [.9, .7, 0], alpha: [0, 1, 0], color: [[.45, 1, .5]], dirMin: [-.1, -.1, 1], dirMax: [.1, .1, 1] }),
+  // only on his own screen: where E lands
+  branson_landing: drawn({ picture: 'ring_edge', ground: true, life: [2, 2], size: [+(5.5 * W).toFixed(2)], turn: [0, 1], alpha: [.55], color: [[.35, .7, 1]] }),
   branson_spin_arms: { from: 'artificer_default_spin_armGlow', scale: 2.6 },
   branson_spin_hit: { from: 'artificer_default_spin_impact', sound: 'Play_Artificer_E_hit' },
   ...Object.fromEntries(Object.entries(KINDS).map(([k, c]) => ['branson_shot_' + k, drawn({ picture: 'spark', light: true, life: [.25, .4], rate: [90], speed: [0, .6], size: [3.4, 2.4, 0], alpha: [1, .8, 0], color: [mix(c, .1), c] })])),
@@ -104,8 +107,8 @@ const lines = [
   'Smash the ground around you. If a shield is planted, pull yourself to it first.',
   'Sentinel & Sanctum', `<b>Tap:</b> swap shields. ${S} blocks physical damage, ${M} magical damage. Each swap loads the shield with one shot for the next enemy Shaper who hits him with its damage type, from any distance: ${S} slows by ~slowA~% to ~slowB~% for ~precision1.slowLasts~ seconds, ${M} silences for ~precision1.silenceA~ to ~silenceB~ seconds, more with charge. Swapping again loses an unused shot. While a shield is planted, the swap waits until it is back.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for as long as he holds, up to ~precision1.rankUpText0x4d5b0100.taunt~ seconds. Meanwhile Branson takes ${y('~rankUpTextPercent0x0f7e8b41.block~%')} less damage of the held shield's type, up to ~more~% more with charge. That damage builds ${y('~charges~')} times the charge. He is slowed and can't attack or use his other abilities.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.`,
   'Tap to swap shields: the next enemy to hit you with its damage type is slowed or silenced. Hold to taunt nearby enemies and block.',
-  'Ironclad Retribution', `Needs ~needs~ charge. <b>Hold:</b> Branson spins with both shields out on their chains, moving faster, and can't be stunned or knocked up. His charge drains; every ${y('100')} charge deals ${y('~rankUpText0x0f7cd85d.perCharge~')} (${g('+~addDamage~')}) physical and as much magical damage to enemies around him and lowers their Armor and Magic Resistance by up to ~shred~%. His bonus Armor and Magic Resistance are shared evenly. While an enemy is in the spin, every ${y('100')} charge spent heals him for ${g('~rankUpTextPercent0x0f7e9201.heals~%')} of his missing Health.<br><br><b>Release:</b> both shields hook enemies in, then all remaining charge blasts outward, dealing ~blast~% more per charge. If the charge runs dry there is no blast.`,
-  'Hold to spin with both shields, burning charge. Release to hook enemies in and blast them with what is left.',
+  'Ironclad Retribution', `Needs ~needs~ charge.<br><br><b>Hold: spin.</b> Burning all ${y('100')} charge heals Branson for ${y('~rankUpText0x0f7e9201.heals~')} (${g('+~addHeals~')}) and deals ${y('~rankUpText0x0f7cd85d.spin~')} (${g('+~addSpin~')}) damage around him. Enemies hit lose up to ~shred~% Armor and Magic Resistance. He moves ~speed~% faster and can't be stunned.<br><br><b>Release: blast.</b> Pulls enemies in, then spends the charge he has left for up to ${y('~rankUpText0x0f7cd85d.blast~')} (${g('+~addBlast~')}) damage.<br><br>Spin longer to heal more. Release sooner to hit harder. Half of all damage is physical, half magical.`,
+  'Hold to spin: burning charge heals you. Release to blast enemies with the charge you have left.',
   "Vanguard's Resolve", `All of Branson's bonus Armor and Magic Resistance go to the shield he holds: Armor with ${S}, Magic Resistance with ${M}. Being hit by the damage type it blocks builds charge, up to 100. Charge never fades; dying costs him half.<br><br>Charge gives up to ${y('~haste~')} Haste, more as he levels, and makes Chain Slam and Chain Shield stronger. It also gives Health Regen, more the more Health he is missing: up to ${y('~regen~%')} of his maximum Health every 5 seconds.`,
   'All bonus Armor and Magic Resistance go to the held shield. Blocking its damage type builds charge.',
   'Taunted', 'Forced to attack Branson.',
@@ -151,13 +154,26 @@ const LOW = Object.fromEntries(['stand', 'run', 'stop'].map(n => [n, [[.45, .62,
 // his run: hips and chest face this much of the way forward, not sideways as Raina's; legs, arms, head stay [M]
 const FORWARD = .7
 const low = (k, [upper, fore]) => { const right = k === 'sentinel', at = v => [right ? v[0] : -v[0], v[1], v[2]], s = right ? 'R' : 'L'; return { [`arm_1_${s}_1`]: at(upper), [`arm_2_${s}_1`]: at(fore) } }
-// Q [M]: the shield he isn't holding drops to the ground behind him, swings up over his head and smashes down in front. HEAVE = Q.windup, when it leaves his arm
-// DROP = Q.drop, when it hits the ground
-const HEAVE = .5, DROP = .2, heave = k => { const right = k === 'sanctum', s = right ? 'R' : 'L', v = ([x, y, z]) => [right ? x : -x, y, z], t = right ? -1 : 1
-  const swing = (at, dir, pulled) => ({ [`eye_1_${s}_1`]: [...v(dir), pulled] })
-  const key = (at, turn, lean, upper, fore, dir, pulled = 0) => ({ at, turn: turn * t, lean, ...(dir ? { swing: swing(at, dir, pulled) } : {}), point: { [`arm_1_${s}_1`]: v(upper), [`arm_2_${s}_1`]: v(fore), [`arm_3_${s}_1`]: v(fore) } })
-  return { still: true, length: 1.1, point: low(k, LOW.stand), keys: [key(0, 0, 0, [.5, .1, -.85], [.2, .45, -.85], [.2, 0, -1], 2.2), key(DROP, 36, -14, [.35, -.4, -.95], [.12, -.35, -1], [.05, -.56, -.83]), key(.29, 38, -8, [.35, -.45, -.92], [.12, -.45, -.95], [.05, -.52, -.86]),
-    key(.4, 12, -16, [.5, -.25, .85], [.2, -.55, .85], [.1, -1, -.1]), key(HEAVE, -10, 4, [.3, .45, .85], [.05, .6, .8], [0, -.35, 1]), key(HEAVE + .1, -26, 30, [.15, .85, -.45], [-.05, .8, -.6]), key(HEAVE + .3, -24, 27, [.15, .85, -.5], [-.05, .8, -.6]), key(1.1, 0, 0, [.5, .1, -.85], [.2, .45, -.85])] } }
+// the other arm hangs relaxed in front of him: elbow bent, hand near the belly button, the shield up over chest and shoulder [M] (reference/ready-stance.png)
+const REST = [[.45, .05, -.9], [.4, .85, .12]], ROLL = -88, RUN = [[.45, .3, -.85], [-.75, .75, .1]]   // standing, his chest faces sideways; running, forward
+const rolled = (k, r) => ({ [k === 'sentinel' ? 'arm_2_R_1' : 'arm_2_L_1']: k === 'sentinel' ? -r : r })   // the forearm turned, so the shield's face looks away from his chest
+const other = k => k === 'sentinel' ? 'sanctum' : 'sentinel'
+// Q [M] (reference/q-slam-sheet.png): the shield he isn't holding drops to the ground behind him and lies there while he leans into it; then the arm pulls up and
+// over, the shield far behind it on its chain, and whips down in front. HEAVE = Q.windup, when it leaves his arm; DROP = Q.drop, when it hits the ground; PULL = when it
+// leaves the ground. The feet stay. Turn: + = towards the shield behind him; lean: + = forward
+const DROP = .15, PULL = .5, HEAVE = .85, heave = k => { const right = k === 'sanctum', s = right ? 'R' : 'L', v = ([x, y, z]) => [right ? x : -x, y, z], t = right ? -1 : 1
+  const key = (at, turn, lean, upper, fore, dir, pulled = 0) => ({ at, turn: turn * t, lean, ...(dir ? { swing: { [`eye_1_${s}_1`]: [...v(dir), pulled] } } : {}), point: { [`arm_1_${s}_1`]: v(upper), [`arm_2_${s}_1`]: v(fore), [`arm_3_${s}_1`]: v(fore) } })
+  return { still: true, length: 1.5, point: low(k, LOW.stand), keys: [
+    { ...key(0, 0, 0, ...REST, [.2, 0, -1], 2.2), roll: rolled(other(k), ROLL) },
+    key(DROP, 22, -4, [.5, -.35, -.9], [.3, -.45, -.95], [.05, -.72, -.69], .3),                        // 2 drop
+    key(.32, 34, 20, [.35, -.7, -.65], [.15, -.8, -.6], [.05, -.62, -.78]),                          // 3 wind-up: leans in, the shield lies still
+    key(PULL, 36, 24, [.35, -.72, -.6], [.15, -.82, -.55], [.05, -.6, -.8]),
+    key(.62, 24, 18, [.5, -.5, .7], [.25, -.55, .8], [.05, -.55, -.85]),                           // 4 pull: the arm is up, the shield only now follows
+    key(.73, 6, 8, [.4, 0, .95], [.15, -.1, 1], [0, -.95, -.3]),                                   // 5 sweep
+    key(HEAVE, -8, 8, [.3, .4, .85], [.05, .5, .85], [0, -.8, .6]),                                // 6 apex: still behind and above him
+    key(HEAVE + .12, -28, 32, [.15, .85, -.45], [-.05, .85, -.5]),                                 // 7 whip
+    key(HEAVE + .4, -26, 34, [.15, .85, -.55], [-.05, .85, -.55]),                                 // 8 impact
+    { ...key(1.5, 0, 0, ...REST), roll: rolled(other(k), ROLL) }] } }
 // R: both arms straight out, turning around himself. ROUND = M.round in modifier_Branson_Passive.lua
 const ROUND = .9, OUT = { arm_1_R_1: [1, 0, .06], arm_2_R_1: [1, 0, .02], arm_3_R_1: [1, 0, 0], arm_1_L_1: [-1, 0, .06], arm_2_L_1: [-1, 0, .02], arm_3_L_1: [-1, 0, 0] }
 const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Branson, a new shaper. Changes nothing else.', newShaper: {
@@ -170,7 +186,7 @@ const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Bra
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
   // Raina's stance behind her shield, her run in it and her overhead slam [M]. As she does it = Sanctum held (left arm forward, the right one slams); mirrored = Sentinel held. pull = Kahgen's heave on the chain
   moves: Object.fromEntries(['sanctum', 'sentinel'].flatMap(k => [['stand', 'w_idle1', true], ['run', 'w_forward_run', true], ['stop', 'w_walkstop', false, .1], ['slam', 'basic_attack1', false, .1], ['heave', 'w_idle1', false, .06], ['pull', 'r_yank_outtro', false, .05, 'raider']]
-    .map(([n, anim, loop, blendIn = 0, from = 'guardian']) => [n + '_' + k, { from, anim: from + '_' + anim, mirror: k === 'sentinel', loop, blendIn, ...(LOW[n] ? { point: low(k, LOW[n]) } : {}), ...(n === 'run' ? { forward: FORWARD } : {}), ...(n === 'heave' ? heave(k) : {}) }]).concat([['spin_round', { from: 'guardian', anim: 'guardian_idle1', still: true, length: ROUND, round: 1, loop: true, blendIn: .15, point: OUT }]]))),
+    .map(([n, anim, loop, blendIn = 0, from = 'guardian']) => [n + '_' + k, { from, anim: from + '_' + anim, mirror: k === 'sentinel', loop, blendIn, ...(LOW[n] ? { point: { ...low(k, LOW[n]), ...low(other(k), n === 'run' ? RUN : REST) }, ...(n === 'run' ? {} : { roll: rolled(other(k), ROLL) }) } : {}), ...(n === 'run' ? { forward: FORWARD } : {}), ...(n === 'heave' ? heave(k) : {}) }]).concat([['spin_round', { from: 'guardian', anim: 'guardian_idle1', still: true, length: ROUND, round: 1, loop: true, blendIn: .15, point: OUT }]]))),
   riders,
   models: { branson_sentinel: model('sentinel'), branson_sanctum: model('sanctum') }, effects, texts } }
 fs.writeFileSync(path.join(mod, 'mod.json'), JSON.stringify(out, null, 2) + '\n')

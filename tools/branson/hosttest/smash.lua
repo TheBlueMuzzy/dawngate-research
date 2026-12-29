@@ -27,5 +27,6 @@ S[19]=function() ok(s().bulwark~=nil and not taunted(T.f),'holding, nobody near'
 S[20]=function() ok(taunted(T.f),'who comes in while he holds is taunted') cast(W) return .3 end
 S[21]=function() ok(not taunted(T.f),'letting go frees him') s().charge=100 full(T.b) hurt(T.b,T.e,nGameObject.GetMaxHitPoints(T.b)*.6,'IsTrueDamage') put(T.f,0,60) put(T.e,60,0) return .2 end
 S[22]=function() T.h=hp(T.b) cast(R) return 2 end
-S[23]=function() T.x=hp(T.b)-T.h ok(T.x<25,'nobody in the spin: no heal (%.0f)',T.x) put(T.e,8,0) T.h=hp(T.b) T.c0=s().charge T.m=nGameObject.GetMaxHitPoints(T.b)-T.h return 3 end
-S[24]=function() local want=T.m*(1-math.exp(-.4*(T.c0-s().charge)/100)) p('spent %.0f charge at %.0f missing Health: healed %.0f, on paper %.0f before what E hit',T.c0-s().charge,T.m,hp(T.b)-T.h,want) ok(hp(T.b)-T.h>want*.5,'an enemy in it: heals') end
+S[23]=function() T.x=hp(T.b)-T.h ok(T.x>25,'nobody near: burning charge heals all the same (%.0f)',T.x) T.d=nGameObject.GetMaxHitPoints(T.b) return .5 end
+S[24]=function() hurt(T.b,T.e,520,'IsPhysicalDamage') s().charge=60 T.h=hp(T.b) T.c0=60 return 1.1 end
+S[25]=function() local r=ability_Branson_R_Spin local want=(T.c0-s().charge)*(nAbility.GetRankedValue(r.heals,s().r.rank)+r.healsCoefficient*val(T.b,'Power')) p('burned %.0f charge: healed %.0f, on paper %.0f (max %.0f)',T.c0-s().charge,hp(T.b)-T.h,want,T.d) ok(near(hp(T.b)-T.h,want,want*.3),'as much as it says') end

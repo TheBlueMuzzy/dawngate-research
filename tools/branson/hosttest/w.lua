@@ -15,7 +15,7 @@ S[11]=function() cast(W) return .5 end
 S[12]=function() p('after %.1f s: taunted again %s',4.6+1.3,tostring(taunted(T.e))) stun(T.b,T.e,.6) return .2 end
 S[13]=function() ok(s().bulwark==nil,'a stun breaks Bulwark') cast(W) return .1 end
 S[14]=function() ok(not s().w.down,'key-up arrives while stunned') return .8 end
-S[15]=function() cast(Q,at(12,0)) return .8 end
+S[15]=function() cast(Q,at(12,0)) return 1.25 end
 S[16]=function() cast(W) return .5 end
 S[17]=function() ok(s().bulwark~=nil and s().shield~=nil,'Bulwark with a shield planted') cast(W) return .1 end
 -- every tap swaps; one while a shield is away waits for it; a quick double tap is two
@@ -25,7 +25,7 @@ S[20]=function() ok(s().held==3-T.k,'tap: swapped') cast(W) return .1 end
 S[21]=function() cast(W) return .12 end
 S[22]=function() cast(W) return .1 end
 S[23]=function() cast(W) return .12 end
-S[24]=function() ok(s().held==3-T.k,'two quick taps: swapped twice') T.k=s().held put(T.e,20,20) put(T.f,20,-20) cast(Q,at(12,0)) return .8 end
+S[24]=function() ok(s().held==3-T.k,'two quick taps: swapped twice') T.k=s().held put(T.e,20,20) put(T.f,20,-20) cast(Q,at(12,0)) return 1.25 end
 S[25]=function() cast(W) return .1 end
 S[26]=function() cast(W) return .1 end
 S[27]=function() ok(s().held==T.k and s().swap and s().shield~=nil,'tap while the shield is planted: waits') cast(Q) return .9 end

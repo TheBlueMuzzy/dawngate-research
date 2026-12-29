@@ -8,7 +8,7 @@ S[2]=function() show('start') cast(W) return .55 end
 S[3]=function() ok(s().bulwark~=nil,'bulwark up') show('taunted') return 1 end
 S[4]=function() show('after 1.4 s') cast(W) return .5 end
 S[5]=function() local c=s().charge hurt(T.b,T.m[1],100,'IsPhysicalDamage') ok(s().charge>c,'a minion hit builds charge: %.1f to %.1f',c,s().charge) for i,m in ipairs(T.m) do if nObjectManager.IsValidObject(m) then nLocomotion.TeleportToPositionAndFacing(m,at(5+2*i,0),kForwardVector) end end return .3 end
-S[6]=function() show('lined up') cast(Q,at(16,0)) return .9 end
+S[6]=function() show('lined up') cast(Q,at(16,0)) return 1.35 end
 S[7]=function() show('slammed') cast(Q) return 1 end
 S[8]=function() show('hooked') s().charge=100 cast(R) return 1 end
 S[9]=function() show('spun') cast(R) return 1 end

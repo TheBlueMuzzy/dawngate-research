@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..553887a
+index 0000000..8cde726
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,512 @@
+@@ -0,0 +1,520 @@
 +package content
 +
 +import (
@@ -109,6 +109,8 @@ index 0000000..553887a
 +	Forward float64 `json:"forward,omitempty"`
 +	// Point are bones that point another way than in the borrowed move: x to its right, y forward, z up.
 +	Point map[string][3]float64 `json:"point,omitempty"`
++	// Roll turns a pointed bone around its own length, in degrees: what hangs on it faces another way.
++	Roll map[string]float64 `json:"roll,omitempty"`
 +	// Keys are poses of our own on top of it, in the order of time; between them it moves softly from one to the next.
 +	Keys []NewMoveKey `json:"keys,omitempty"`
 +}
@@ -120,6 +122,7 @@ index 0000000..553887a
 +	Turn  float64               `json:"turn,omitempty"`
 +	Lean  float64               `json:"lean,omitempty"`
 +	Point map[string][3]float64 `json:"point,omitempty"`
++	Roll  map[string]float64    `json:"roll,omitempty"`
 +	// Swing is where riders with Level point (as Point), and how many metres they are pulled in. After the last key that
 +	// names it a rider is out of sight.
 +	Swing map[string][4]float64 `json:"swing,omitempty"`
@@ -361,6 +364,11 @@ index 0000000..553887a
 +		for b, p := range v.Point {
 +			if !newShaperEffect.MatchString(b) || !(math.Abs(p[0])+math.Abs(p[1])+math.Abs(p[2]) > 0) || !(math.Abs(p[0])+math.Abs(p[1])+math.Abs(p[2]) < 1000) {
 +				return fmt.Sprintf("moves.%s: point.%s: a bone and a direction", k, b)
++			}
++		}
++		for b, r := range v.Roll {
++			if !(math.Abs(r) <= 360) {
++				return fmt.Sprintf("moves.%s: roll.%s: -360 to 360 degrees", k, b)
 +			}
 +		}
 +	}
@@ -4664,10 +4672,10 @@ index 0000000..a771b51
 +}
 diff --git a/server/internal/setup/skins/newriders.go b/server/internal/setup/skins/newriders.go
 new file mode 100644
-index 0000000..96f4fd9
+index 0000000..db0d138
 --- /dev/null
 +++ b/server/internal/setup/skins/newriders.go
-@@ -0,0 +1,435 @@
+@@ -0,0 +1,458 @@
 +package skins
 +
 +// A new shaper's riders (content.NewShaper.Riders; Beryl-Dev, not in OpenDawngate): a bone nothing else hangs on (Renzo's
@@ -4982,7 +4990,7 @@ index 0000000..96f4fd9
 +func (m *mover) pose(p rigPose, v content.NewMove, share, length float64) (rigPose, error) {
 +	if len(v.Keys) > 0 {
 +		var err error
-+		if p, v.Point, err = m.keyed(p, v, share*length); err != nil {
++		if p, v.Point, v.Roll, err = m.keyed(p, v, share*length); err != nil {
 +			return p, err
 +		}
 +	}
@@ -4999,6 +5007,9 @@ index 0000000..96f4fd9
 +		a := unit3([3]float64{w[tip][12] - w[i][12], w[tip][13] - w[i][13], w[tip][14] - w[i][14]})
 +		b := unit3(to)
 +		turned := mulRow(w[i], shortest(a, b))
++		if r := v.Roll[n]; r != 0 {
++			turned = mulRow(turned, around(b, r*math.Pi/180))
++		}
 +		if k := m.to.Parent[i]; k >= 0 {
 +			turned = mulRow(turned, stiffInverse(stiff(w[k])))
 +		}
@@ -5014,7 +5025,7 @@ index 0000000..96f4fd9
 +}
 +
 +// keyed is the pose with the trunk as the keys want it at that time, and where the bones point then.
-+func (m *mover) keyed(p rigPose, v content.NewMove, at float64) (rigPose, map[string][3]float64, error) {
++func (m *mover) keyed(p rigPose, v content.NewMove, at float64) (rigPose, map[string][3]float64, map[string]float64, error) {
 +	point := map[string][3]float64{}
 +	for n, d := range v.Point {
 +		point[n] = d
@@ -5036,6 +5047,15 @@ index 0000000..96f4fd9
 +		x = (at - a.At) / (b.At - a.At)
 +	}
 +	x = x * x * (3 - 2*x)
++	roll := map[string]float64{}
++	for n, r := range v.Roll {
++		roll[n] = r
++	}
++	for _, k := range []content.NewMoveKey{a, b} {
++		for n := range k.Roll {
++			roll[n] = a.Roll[n] + (b.Roll[n]-a.Roll[n])*x
++		}
++	}
 +	trunk := -1
 +	w := m.to.world(p)
 +	for i, n := range m.to.Names {
@@ -5061,7 +5081,7 @@ index 0000000..96f4fd9
 +		point[n] = unit3([3]float64{from[0] + (to[0]-from[0])*x, from[1] + (to[1]-from[1])*x, from[2] + (to[2]-from[2])*x})
 +	}
 +	if trunk < 0 {
-+		return p, nil, fmt.Errorf("keys: no bone spine_2_C_1")
++		return p, nil, nil, fmt.Errorf("keys: no bone spine_2_C_1")
 +	}
 +	st, ct := math.Sincos((a.Turn + (b.Turn-a.Turn)*x) * math.Pi / 180)
 +	sl, cl := math.Sincos(-(a.Lean + (b.Lean-a.Lean)*x) * math.Pi / 180)
@@ -5069,7 +5089,18 @@ index 0000000..96f4fd9
 +	turned = mulRow(turned, [16]float64{ct, st, 0, 0, -st, ct, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1})
 +	p.q = append([][4]float64(nil), p.q...)
 +	p.q[trunk] = turnOf(stiff(mulRow(turned, stiffInverse(stiff(w[m.to.Parent[trunk]])))))
-+	return p, point, nil
++	return p, point, roll, nil
++}
++
++// around is the row-vector matrix that turns by an angle around the unit direction u, against the clock seen from its tip.
++func around(u [3]float64, angle float64) [16]float64 {
++	s, c := math.Sincos(angle)
++	x, y, z, t := u[0], u[1], u[2], 1-c
++	return [16]float64{
++		t*x*x + c, t*x*y + s*z, t*x*z - s*y, 0,
++		t*x*y - s*z, t*y*y + c, t*y*z + s*x, 0,
++		t*x*z + s*y, t*y*z - s*x, t*z*z + c, 0,
++		0, 0, 0, 1}
 +}
 +
 +func unit3(v [3]float64) [3]float64 {

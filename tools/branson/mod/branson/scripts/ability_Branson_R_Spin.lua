@@ -7,16 +7,19 @@ local R = ability_Branson_R_Spin
 R.needs = 100                         -- charge to start: all of it, so charge may fill quickly without R being up all the time [M]
 R.drain = 12.5                        -- charge per second: 100 lasts 8 s
 R.every = 0.5                         -- seconds between hits
-R.damage = { 1.0, 1.6, 2.2 }          -- per charge burned, of EACH type
-R.damageCoefficient = 0.006           -- + this much of his Power per charge, of each type
-R.blastTimes = 1.2                    -- the blast, per charge, against the spin
+-- the spin is there to heal, move and shred, its damage is small; the blast is the big one [M]. All per charge, damage of EACH type
+R.damage = { 0.4, 0.6, 0.8 }          -- the spin, per charge burned
+R.damageCoefficient = 0.002           -- + this much of his Power
+R.blast = { 1.5, 2.25, 3 }            -- the blast, per charge left
+R.blastCoefficient = 0.0075
+R.heals = { 5, 9, 13 }                -- every charge burned heals this much, enemy near or not: his second life [M: "like a Rebirth passive"]
+R.healsCoefficient = 0.05             -- + this much of his Power
 R.radius = { 17, 17, 17 }             -- the spin and the hook [M: 19.9 was a little too big] (make.js: SPIN, the length of the chains)
 R.blastRadius = 17
 R.speed = 0.25                        -- he moves this much faster
 R.shred = 0.05                        -- Armor and Magic Resistance lost per hit
 R.shredMost = 0.25
 R.shredStays = 3
-R.heals = { 0.20, 0.30, 0.40 }        -- 100 charge spent spinning gives this part of his missing Health back, while an enemy is in the spin [M: the big heal is here]
 R.hookTime = 0.25                     -- the shields coming back in; the blast follows
 -- ===============================
 
@@ -42,11 +45,13 @@ nAbility.RegisterAbility( "ability_Branson_R_Spin" )
 R[ nAbilityFns.TranslateToken ] = function( p )
   local r = ability_Branson_R_Spin
   p.translatedToken = 0
-  if p.token == "perCharge" then
-    p.translatedToken = nAbility.GetRankedValue( r.damage, p.rank ) * 100
-  elseif p.token == "addDamage" then
-    p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * r.damageCoefficient * 100
-  elseif p.token == "blast" then p.translatedToken = ( r.blastTimes - 1 ) * 100
+  local power = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power )
+  if p.token == "spin" then p.translatedToken = nAbility.GetRankedValue( r.damage, p.rank ) * 200                 -- for 100 charge, both types together
+  elseif p.token == "addSpin" then p.translatedToken = power * r.damageCoefficient * 200
+  elseif p.token == "blast" then p.translatedToken = nAbility.GetRankedValue( r.blast, p.rank ) * 200
+  elseif p.token == "addBlast" then p.translatedToken = power * r.blastCoefficient * 200
+  elseif p.token == "addHeals" then p.translatedToken = power * r.healsCoefficient * 100
+  elseif p.token == "speed" then p.translatedToken = r.speed * 100
   elseif p.token == "shred" then p.translatedToken = r.shredMost * 100
   elseif p.token == "heals" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank ) * 100
   elseif p.token == "needs" then p.translatedToken = r.needs end

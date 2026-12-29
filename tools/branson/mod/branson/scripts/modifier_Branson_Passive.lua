@@ -181,6 +181,17 @@ local function fly( s, x, from, to, speed )
   if x.carrier ~= nil and x.carrier ~= kObjIDNone then nLocomotion.AttachObject( x.object, x.carrier, kZeroVector, false, false, 0, false ) end
   return far / speed
 end
+-- Q: from behind and above him in a bow down to where it lands
+local function lob( s, x, way, to )
+  local m, q, me = modifier_Branson_Passive, ability_Branson_Q_Slam, nGameObject.GetPosition( s.id )
+  local from = nVector.create( me.x - way.x * q.leaveBack, me.y - way.y * q.leaveBack, me.z + q.leaveUp )
+  to = nVector.create( to.x, to.y, to.z + m.lift )
+  x.object = nObjectManager.CreateObject( m.nouns[ x.kind ], s.team, from, nMathUtil.GetQuaternionFromFacingAndPosition( way, from ), 1 )
+  local shot = nProjectile.SpawnLobbedProjectile( m, s.p, s.p.snapshot, m.carrier, s.id, from, to, q.bow, q.flight, 0, 0, kNullAsset, kNullAsset, kNullAsset, 0, 0, 0, 0, nil, 1, 1, nProjectileFlags.Piercing )
+  x.carrier = shot and nProjectile.GetProjectileObject( shot )
+  if x.carrier ~= nil and x.carrier ~= kObjIDNone then nLocomotion.AttachObject( x.object, x.carrier, kZeroVector, false, false, 0, false ) end
+  return q.flight
+end
 -- the chain with as many links as its length needs now
 local function runChain( s, x )
   local m = modifier_Branson_Passive
@@ -261,7 +272,7 @@ M.Throw = function( s, way, far, qRank )
   local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, rank = qRank, start = now(), type = s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) }
   s.shield = x
   local q = ability_Branson_Q_Slam
-  x.long = fly( s, x, from, to, math.max( 1, flat( from, to ) ) / q.flight )
+  x.long = lob( s, x, way, to )
   local wait = nAbility.GetRankedValue( q.cooldown, qRank ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
   nAbility.SetCooldownRemaining( s.id, wait, q.me )
 end
@@ -316,12 +327,12 @@ local function runShield( s, t )
     if share >= 1 then wipeShield( s ) end
   end
 end
--- around the point where his shield comes down, e.ahead in front of him
-M.Smash = function( s, eRank )
+-- around spot (the planted shield he landed on), or around the point where his shield comes down, e.ahead in front of him
+M.Smash = function( s, eRank, spot )
   local e, m = ability_Branson_E_Pull, modifier_Branson_Passive
   local at, face = nGameObject.GetPosition( s.id ), nGameObject.GetFacing( s.id )
   local flatly = math.max( 0.01, math.sqrt( face.x * face.x + face.y * face.y ) )
-  local spot = nVector.create( at.x + face.x / flatly * e.ahead, at.y + face.y / flatly * e.ahead, at.z )
+  spot = spot or nVector.create( at.x + face.x / flatly * e.ahead, at.y + face.y / flatly * e.ahead, at.z )
   local times = stronger( s, e.fullCharge )
   show( s, "branson_smash", spot )
   for _, who in ipairs( near( s, spot, e.radius[ 1 ] ) ) do
@@ -443,10 +454,10 @@ local function unshred( s, t )
     end
   end
 end
-local function both( s, who, rRank, charge, times )
+local function both( s, who, rRank, charge, damage, coefficient )
   local r, m = ability_Branson_R_Spin, modifier_Branson_Passive
   for kind = 1, 2 do
-    if alive( who ) then m.Hit( s, who, r.me, nAbility.GetRankedValue( r.damage, rRank ) * charge * times, r.damageCoefficient * charge * times, kind ) end
+    if alive( who ) then m.Hit( s, who, r.me, nAbility.GetRankedValue( damage, rRank ) * charge, coefficient * charge, kind ) end
   end
 end
 -- blast = false: he ran dry
@@ -454,6 +465,7 @@ local function endSpin( s, t, blast )
   local r, m, x = ability_Branson_R_Spin, modifier_Branson_Passive, s.spin
   if x == nil or x.ending ~= nil then return end
   x.ending, x.blast = t + r.hookTime, blast and s.charge > 0
+  s.toHeal, x.heal = ( s.toHeal or 0 ) + ( x.heal or 0 ), 0
   local at = nGameObject.GetPosition( s.id )
   local face, turned = nGameObject.GetFacing( s.id ), ( t - x.began ) / m.round * 2 * math.pi
   for kind = 1, 2 do                                     -- those on his arms make place for two that fly home from where they are
@@ -487,23 +499,22 @@ local function runSpin( s, t )
       local charge, at = s.charge, nGameObject.GetPosition( s.id )
       s.charge = 0
       show( s, "branson_blast", at )
-      for _, who in ipairs( near( s, at, r.blastRadius ) ) do both( s, who, x.rank, charge, r.blastTimes ) end
+      for _, who in ipairs( near( s, at, r.blastRadius ) ) do both( s, who, x.rank, charge, r.blast, r.blastCoefficient ) end
     end
     dropSpin( s )
     return
   end
   local spent = math.min( s.charge, r.drain * gone )
   s.charge = s.charge - spent
-  if x.fed then                                          -- an enemy was in it at the last hit
-    s.toHeal = ( s.toHeal or 0 ) + ( nGameObject.GetMaxHitPoints( s.id ) - nGameObject.GetHitPoints( s.id ) ) * nAbility.GetRankedValue( r.heals, x.rank ) * spent / 100
-  end
+  x.heal = ( x.heal or 0 ) + spent * ( nAbility.GetRankedValue( r.heals, x.rank ) + r.healsCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Power ) )
   if t >= x.next then
     x.next = x.next + r.every
+    s.toHeal, x.heal = ( s.toHeal or 0 ) + x.heal, 0       -- in the beat of the hits, so every heal is a number one can see
+    show( s, "branson_spin_heal", nil, s.id )
     if t < x.next then
       local inside = near( s, nGameObject.GetPosition( s.id ), r.radius[ 1 ] )
-      x.fed = #inside > 0
       for _, who in ipairs( inside ) do
-        both( s, who, x.rank, r.drain * r.every, 1 )
+        both( s, who, x.rank, r.drain * r.every, r.damage, r.damageCoefficient )
         shred( s, who, t )
       end
     end
@@ -732,7 +743,8 @@ local function tell( s, t )
   local screen = nModifier.GetFirstModifierByGUID( s.id, m.screen )
   if screen == nil or screen == kObjIDNone then return end
   s.told, s.toldAt = word, t
-  nAbility.SendMessageToClientAbility( screen, { eventID = "b_" .. word, forcefieldObject = s.id, forcefieldLocation = nGameObject.GetPosition( s.id ) } )
+  nAbility.SendMessageToClientAbility( screen, { eventID = "b_" .. word, forcefieldObject = s.id,
+    forcefieldLocation = s.shield ~= nil and s.shield.pos or nGameObject.GetPosition( s.id ) } )
 end
 
 M.Step = function( s, t )

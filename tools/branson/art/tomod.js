@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), zlib = require('zlib'), from =
 const bones = JSON.parse(fs.readFileSync('C:/Games/Beryl-Dev/art/work/src/sculptor.json')).bones, read = n => JSON.parse(fs.readFileSync(`${from}/${n}.json`))
 const riding = (j, bone) => ({ ...j, vertices: j.vertices.map(v => [...v.slice(0, 8), [bones.indexOf(bone), 0, 0, 0], [1, 0, 0, 0]]) })   // on a bone of its own: riders in make.js
 // R: a chain and its shield, from his hand (0) along x. The middle of the shield flies SPIN - its half from his middle; HAND = how far out his hand is
-const SPIN = 17, HAND = 3.1, K = 10, SIDE = { sentinel: 'R', sanctum: 'L' }, FAR = SPIN - 1.6 - HAND, LEASH = 2.4
+const SPIN = 17, HAND = 3.1, K = 10, SIDE = { sentinel: 'R', sanctum: 'L' }, FAR = SPIN - 1.6 - HAND, LEASH = 4.6
 const chain = kind => { const s = read('shield_' + kind), link = read('link'), far = FAR, V = [], T = []
   for (const v of s.vertices) V.push([v[0] + far, v[1], v[2], v[3], v[4], v[5], v[6] / 2, v[7]])
   T.push(...s.triangles)

@@ -1,0 +1,1 @@
+M=/c/Users/joebr/Documents/dev/research/dawngate/tools/branson/make.js; cp $M /c/Games/Branson-Art/work/make.keep.js; node C:/Games/Branson-Art/work/variants.js && VAR="$1" bash /c/Games/Branson-Art/work/poses.sh 3; cp /c/Games/Branson-Art/work/make.keep.js $M; node $M | tail -1

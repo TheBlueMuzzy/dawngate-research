@@ -182,7 +182,20 @@
             0.75,
             0.5,
             -0.35
+          ],
+          "arm_1_R_1": [
+            0.45,
+            0.05,
+            -0.9
+          ],
+          "arm_2_R_1": [
+            0.4,
+            0.85,
+            0.12
           ]
+        },
+        "roll": {
+          "arm_2_R_1": 88
         }
       },
       "run_sanctum": {
@@ -201,6 +214,16 @@
             0.75,
             0.5,
             -0.35
+          ],
+          "arm_1_R_1": [
+            0.45,
+            0.3,
+            -0.85
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.75,
+            0.1
           ]
         },
         "forward": 0.7
@@ -221,7 +244,20 @@
             0.75,
             0.5,
             -0.35
+          ],
+          "arm_1_R_1": [
+            0.45,
+            0.05,
+            -0.9
+          ],
+          "arm_2_R_1": [
+            0.4,
+            0.85,
+            0.12
           ]
+        },
+        "roll": {
+          "arm_2_R_1": 88
         }
       },
       "slam_sanctum": {
@@ -238,7 +274,7 @@
         "loop": false,
         "blendIn": 0.06,
         "still": true,
-        "length": 1.1,
+        "length": 1.5,
         "point": {
           "arm_1_L_1": [
             -0.45,
@@ -266,146 +302,209 @@
             },
             "point": {
               "arm_1_R_1": [
-                0.5,
-                0.1,
-                -0.85
+                0.45,
+                0.05,
+                -0.9
               ],
               "arm_2_R_1": [
-                0.2,
-                0.45,
-                -0.85
+                0.4,
+                0.85,
+                0.12
               ],
               "arm_3_R_1": [
-                0.2,
-                0.45,
-                -0.85
+                0.4,
+                0.85,
+                0.12
+              ]
+            },
+            "roll": {
+              "arm_2_R_1": 88
+            }
+          },
+          {
+            "at": 0.15,
+            "turn": -22,
+            "lean": -4,
+            "swing": {
+              "eye_1_R_1": [
+                0.05,
+                -0.72,
+                -0.69,
+                0.3
+              ]
+            },
+            "point": {
+              "arm_1_R_1": [
+                0.5,
+                -0.35,
+                -0.9
+              ],
+              "arm_2_R_1": [
+                0.3,
+                -0.45,
+                -0.95
+              ],
+              "arm_3_R_1": [
+                0.3,
+                -0.45,
+                -0.95
               ]
             }
           },
           {
-            "at": 0.2,
-            "turn": -36,
-            "lean": -14,
+            "at": 0.32,
+            "turn": -34,
+            "lean": 20,
             "swing": {
               "eye_1_R_1": [
                 0.05,
-                -0.56,
-                -0.83,
+                -0.62,
+                -0.78,
                 0
               ]
             },
             "point": {
               "arm_1_R_1": [
                 0.35,
-                -0.4,
-                -0.95
+                -0.7,
+                -0.65
               ],
               "arm_2_R_1": [
-                0.12,
-                -0.35,
-                -1
+                0.15,
+                -0.8,
+                -0.6
               ],
               "arm_3_R_1": [
-                0.12,
-                -0.35,
-                -1
-              ]
-            }
-          },
-          {
-            "at": 0.29,
-            "turn": -38,
-            "lean": -8,
-            "swing": {
-              "eye_1_R_1": [
-                0.05,
-                -0.52,
-                -0.86,
-                0
-              ]
-            },
-            "point": {
-              "arm_1_R_1": [
-                0.35,
-                -0.45,
-                -0.92
-              ],
-              "arm_2_R_1": [
-                0.12,
-                -0.45,
-                -0.95
-              ],
-              "arm_3_R_1": [
-                0.12,
-                -0.45,
-                -0.95
-              ]
-            }
-          },
-          {
-            "at": 0.4,
-            "turn": -12,
-            "lean": -16,
-            "swing": {
-              "eye_1_R_1": [
-                0.1,
-                -1,
-                -0.1,
-                0
-              ]
-            },
-            "point": {
-              "arm_1_R_1": [
-                0.5,
-                -0.25,
-                0.85
-              ],
-              "arm_2_R_1": [
-                0.2,
-                -0.55,
-                0.85
-              ],
-              "arm_3_R_1": [
-                0.2,
-                -0.55,
-                0.85
+                0.15,
+                -0.8,
+                -0.6
               ]
             }
           },
           {
             "at": 0.5,
-            "turn": 10,
-            "lean": 4,
+            "turn": -36,
+            "lean": 24,
+            "swing": {
+              "eye_1_R_1": [
+                0.05,
+                -0.6,
+                -0.8,
+                0
+              ]
+            },
+            "point": {
+              "arm_1_R_1": [
+                0.35,
+                -0.72,
+                -0.6
+              ],
+              "arm_2_R_1": [
+                0.15,
+                -0.82,
+                -0.55
+              ],
+              "arm_3_R_1": [
+                0.15,
+                -0.82,
+                -0.55
+              ]
+            }
+          },
+          {
+            "at": 0.62,
+            "turn": -24,
+            "lean": 18,
+            "swing": {
+              "eye_1_R_1": [
+                0.05,
+                -0.55,
+                -0.85,
+                0
+              ]
+            },
+            "point": {
+              "arm_1_R_1": [
+                0.5,
+                -0.5,
+                0.7
+              ],
+              "arm_2_R_1": [
+                0.25,
+                -0.55,
+                0.8
+              ],
+              "arm_3_R_1": [
+                0.25,
+                -0.55,
+                0.8
+              ]
+            }
+          },
+          {
+            "at": 0.73,
+            "turn": -6,
+            "lean": 8,
             "swing": {
               "eye_1_R_1": [
                 0,
-                -0.35,
-                1,
+                -0.95,
+                -0.3,
+                0
+              ]
+            },
+            "point": {
+              "arm_1_R_1": [
+                0.4,
+                0,
+                0.95
+              ],
+              "arm_2_R_1": [
+                0.15,
+                -0.1,
+                1
+              ],
+              "arm_3_R_1": [
+                0.15,
+                -0.1,
+                1
+              ]
+            }
+          },
+          {
+            "at": 0.85,
+            "turn": 8,
+            "lean": 8,
+            "swing": {
+              "eye_1_R_1": [
+                0,
+                -0.8,
+                0.6,
                 0
               ]
             },
             "point": {
               "arm_1_R_1": [
                 0.3,
-                0.45,
+                0.4,
                 0.85
               ],
               "arm_2_R_1": [
                 0.05,
-                0.6,
-                0.8
+                0.5,
+                0.85
               ],
               "arm_3_R_1": [
                 0.05,
-                0.6,
-                0.8
+                0.5,
+                0.85
               ]
             }
           },
           {
-            "at": 0.6,
-            "turn": 26,
-            "lean": 30,
+            "at": 0.97,
+            "turn": 28,
+            "lean": 32,
             "point": {
               "arm_1_R_1": [
                 0.15,
@@ -414,58 +513,61 @@
               ],
               "arm_2_R_1": [
                 -0.05,
-                0.8,
-                -0.6
+                0.85,
+                -0.5
               ],
               "arm_3_R_1": [
                 -0.05,
-                0.8,
-                -0.6
+                0.85,
+                -0.5
               ]
             }
           },
           {
-            "at": 0.8,
-            "turn": 24,
-            "lean": 27,
+            "at": 1.25,
+            "turn": 26,
+            "lean": 34,
             "point": {
               "arm_1_R_1": [
                 0.15,
                 0.85,
-                -0.5
+                -0.55
               ],
               "arm_2_R_1": [
                 -0.05,
-                0.8,
-                -0.6
+                0.85,
+                -0.55
               ],
               "arm_3_R_1": [
                 -0.05,
-                0.8,
-                -0.6
+                0.85,
+                -0.55
               ]
             }
           },
           {
-            "at": 1.1,
+            "at": 1.5,
             "turn": 0,
             "lean": 0,
             "point": {
               "arm_1_R_1": [
-                0.5,
-                0.1,
-                -0.85
+                0.45,
+                0.05,
+                -0.9
               ],
               "arm_2_R_1": [
-                0.2,
-                0.45,
-                -0.85
+                0.4,
+                0.85,
+                0.12
               ],
               "arm_3_R_1": [
-                0.2,
-                0.45,
-                -0.85
+                0.4,
+                0.85,
+                0.12
               ]
+            },
+            "roll": {
+              "arm_2_R_1": 88
             }
           }
         ]
@@ -534,7 +636,20 @@
             -0.75,
             0.5,
             -0.35
+          ],
+          "arm_1_L_1": [
+            -0.45,
+            0.05,
+            -0.9
+          ],
+          "arm_2_L_1": [
+            -0.4,
+            0.85,
+            0.12
           ]
+        },
+        "roll": {
+          "arm_2_L_1": -88
         }
       },
       "run_sentinel": {
@@ -553,6 +668,16 @@
             -0.75,
             0.5,
             -0.35
+          ],
+          "arm_1_L_1": [
+            -0.45,
+            0.3,
+            -0.85
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.75,
+            0.1
           ]
         },
         "forward": 0.7
@@ -573,7 +698,20 @@
             -0.75,
             0.5,
             -0.35
+          ],
+          "arm_1_L_1": [
+            -0.45,
+            0.05,
+            -0.9
+          ],
+          "arm_2_L_1": [
+            -0.4,
+            0.85,
+            0.12
           ]
+        },
+        "roll": {
+          "arm_2_L_1": -88
         }
       },
       "slam_sentinel": {
@@ -590,7 +728,7 @@
         "loop": false,
         "blendIn": 0.06,
         "still": true,
-        "length": 1.1,
+        "length": 1.5,
         "point": {
           "arm_1_R_1": [
             0.45,
@@ -618,146 +756,209 @@
             },
             "point": {
               "arm_1_L_1": [
-                -0.5,
-                0.1,
-                -0.85
+                -0.45,
+                0.05,
+                -0.9
               ],
               "arm_2_L_1": [
-                -0.2,
-                0.45,
-                -0.85
-              ],
-              "arm_3_L_1": [
-                -0.2,
-                0.45,
-                -0.85
-              ]
-            }
-          },
-          {
-            "at": 0.2,
-            "turn": 36,
-            "lean": -14,
-            "swing": {
-              "eye_1_L_1": [
-                -0.05,
-                -0.56,
-                -0.83,
-                0
-              ]
-            },
-            "point": {
-              "arm_1_L_1": [
-                -0.35,
                 -0.4,
-                -0.95
-              ],
-              "arm_2_L_1": [
-                -0.12,
-                -0.35,
-                -1
+                0.85,
+                0.12
               ],
               "arm_3_L_1": [
-                -0.12,
-                -0.35,
-                -1
+                -0.4,
+                0.85,
+                0.12
               ]
+            },
+            "roll": {
+              "arm_2_L_1": -88
             }
           },
           {
-            "at": 0.29,
-            "turn": 38,
-            "lean": -8,
+            "at": 0.15,
+            "turn": 22,
+            "lean": -4,
             "swing": {
               "eye_1_L_1": [
                 -0.05,
-                -0.52,
-                -0.86,
-                0
-              ]
-            },
-            "point": {
-              "arm_1_L_1": [
-                -0.35,
-                -0.45,
-                -0.92
-              ],
-              "arm_2_L_1": [
-                -0.12,
-                -0.45,
-                -0.95
-              ],
-              "arm_3_L_1": [
-                -0.12,
-                -0.45,
-                -0.95
-              ]
-            }
-          },
-          {
-            "at": 0.4,
-            "turn": 12,
-            "lean": -16,
-            "swing": {
-              "eye_1_L_1": [
-                -0.1,
-                -1,
-                -0.1,
-                0
+                -0.72,
+                -0.69,
+                0.3
               ]
             },
             "point": {
               "arm_1_L_1": [
                 -0.5,
-                -0.25,
-                0.85
+                -0.35,
+                -0.9
               ],
               "arm_2_L_1": [
-                -0.2,
-                -0.55,
-                0.85
+                -0.3,
+                -0.45,
+                -0.95
               ],
               "arm_3_L_1": [
-                -0.2,
-                -0.55,
-                0.85
+                -0.3,
+                -0.45,
+                -0.95
+              ]
+            }
+          },
+          {
+            "at": 0.32,
+            "turn": 34,
+            "lean": 20,
+            "swing": {
+              "eye_1_L_1": [
+                -0.05,
+                -0.62,
+                -0.78,
+                0
+              ]
+            },
+            "point": {
+              "arm_1_L_1": [
+                -0.35,
+                -0.7,
+                -0.65
+              ],
+              "arm_2_L_1": [
+                -0.15,
+                -0.8,
+                -0.6
+              ],
+              "arm_3_L_1": [
+                -0.15,
+                -0.8,
+                -0.6
               ]
             }
           },
           {
             "at": 0.5,
-            "turn": -10,
-            "lean": 4,
+            "turn": 36,
+            "lean": 24,
+            "swing": {
+              "eye_1_L_1": [
+                -0.05,
+                -0.6,
+                -0.8,
+                0
+              ]
+            },
+            "point": {
+              "arm_1_L_1": [
+                -0.35,
+                -0.72,
+                -0.6
+              ],
+              "arm_2_L_1": [
+                -0.15,
+                -0.82,
+                -0.55
+              ],
+              "arm_3_L_1": [
+                -0.15,
+                -0.82,
+                -0.55
+              ]
+            }
+          },
+          {
+            "at": 0.62,
+            "turn": 24,
+            "lean": 18,
+            "swing": {
+              "eye_1_L_1": [
+                -0.05,
+                -0.55,
+                -0.85,
+                0
+              ]
+            },
+            "point": {
+              "arm_1_L_1": [
+                -0.5,
+                -0.5,
+                0.7
+              ],
+              "arm_2_L_1": [
+                -0.25,
+                -0.55,
+                0.8
+              ],
+              "arm_3_L_1": [
+                -0.25,
+                -0.55,
+                0.8
+              ]
+            }
+          },
+          {
+            "at": 0.73,
+            "turn": 6,
+            "lean": 8,
             "swing": {
               "eye_1_L_1": [
                 0,
-                -0.35,
-                1,
+                -0.95,
+                -0.3,
+                0
+              ]
+            },
+            "point": {
+              "arm_1_L_1": [
+                -0.4,
+                0,
+                0.95
+              ],
+              "arm_2_L_1": [
+                -0.15,
+                -0.1,
+                1
+              ],
+              "arm_3_L_1": [
+                -0.15,
+                -0.1,
+                1
+              ]
+            }
+          },
+          {
+            "at": 0.85,
+            "turn": -8,
+            "lean": 8,
+            "swing": {
+              "eye_1_L_1": [
+                0,
+                -0.8,
+                0.6,
                 0
               ]
             },
             "point": {
               "arm_1_L_1": [
                 -0.3,
-                0.45,
+                0.4,
                 0.85
               ],
               "arm_2_L_1": [
                 -0.05,
-                0.6,
-                0.8
+                0.5,
+                0.85
               ],
               "arm_3_L_1": [
                 -0.05,
-                0.6,
-                0.8
+                0.5,
+                0.85
               ]
             }
           },
           {
-            "at": 0.6,
-            "turn": -26,
-            "lean": 30,
+            "at": 0.97,
+            "turn": -28,
+            "lean": 32,
             "point": {
               "arm_1_L_1": [
                 -0.15,
@@ -766,58 +967,61 @@
               ],
               "arm_2_L_1": [
                 0.05,
-                0.8,
-                -0.6
+                0.85,
+                -0.5
               ],
               "arm_3_L_1": [
                 0.05,
-                0.8,
-                -0.6
+                0.85,
+                -0.5
               ]
             }
           },
           {
-            "at": 0.8,
-            "turn": -24,
-            "lean": 27,
+            "at": 1.25,
+            "turn": -26,
+            "lean": 34,
             "point": {
               "arm_1_L_1": [
                 -0.15,
                 0.85,
-                -0.5
+                -0.55
               ],
               "arm_2_L_1": [
                 0.05,
-                0.8,
-                -0.6
+                0.85,
+                -0.55
               ],
               "arm_3_L_1": [
                 0.05,
-                0.8,
-                -0.6
+                0.85,
+                -0.55
               ]
             }
           },
           {
-            "at": 1.1,
+            "at": 1.5,
             "turn": 0,
             "lean": 0,
             "point": {
               "arm_1_L_1": [
-                -0.5,
-                0.1,
-                -0.85
+                -0.45,
+                0.05,
+                -0.9
               ],
               "arm_2_L_1": [
-                -0.2,
-                0.45,
-                -0.85
+                -0.4,
+                0.85,
+                0.12
               ],
               "arm_3_L_1": [
-                -0.2,
-                0.45,
-                -0.85
+                -0.4,
+                0.85,
+                0.12
               ]
+            },
+            "roll": {
+              "arm_2_L_1": -88
             }
           }
         ]
@@ -1907,6 +2111,91 @@
                 1,
                 0.25,
                 0.15
+              ]
+            ]
+          }
+        ]
+      },
+      "branson_spin_heal": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "spark",
+            "light": true,
+            "burst": true,
+            "life": [
+              0.5,
+              0.9
+            ],
+            "rate": [
+              14
+            ],
+            "ring": 1.4,
+            "ringWidth": 0.3,
+            "at": [
+              0,
+              0,
+              0.5
+            ],
+            "speed": [
+              4,
+              7
+            ],
+            "size": [
+              0.9,
+              0.7,
+              0
+            ],
+            "alpha": [
+              0,
+              1,
+              0
+            ],
+            "color": [
+              [
+                0.45,
+                1,
+                0.5
+              ]
+            ],
+            "dirMin": [
+              -0.1,
+              -0.1,
+              1
+            ],
+            "dirMax": [
+              0.1,
+              0.1,
+              1
+            ]
+          }
+        ]
+      },
+      "branson_landing": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "life": [
+              2,
+              2
+            ],
+            "size": [
+              11.96
+            ],
+            "turn": [
+              0,
+              1
+            ],
+            "alpha": [
+              0.55
+            ],
+            "color": [
+              [
+                0.35,
+                0.7,
+                1
               ]
             ]
           }
@@ -4399,8 +4688,8 @@
       "0x4d5b0008": "<b>Tap:</b> swap shields. <font color=\"#FF9933\">Sentinel</font> blocks physical damage, <font color=\"#BB66FF\">Sanctum</font> magical damage. Each swap loads the shield with one shot for the next enemy Shaper who hits him with its damage type, from any distance: <font color=\"#FF9933\">Sentinel</font> slows by ~slowA~% to ~slowB~% for ~precision1.slowLasts~ seconds, <font color=\"#BB66FF\">Sanctum</font> silences for ~precision1.silenceA~ to ~silenceB~ seconds, more with charge. Swapping again loses an unused shot. While a shield is planted, the swap waits until it is back.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for as long as he holds, up to ~precision1.rankUpText0x4d5b0100.taunt~ seconds. Meanwhile Branson takes <font color=\"#FFFF99\">~rankUpTextPercent0x0f7e8b41.block~%</font> less damage of the held shield's type, up to ~more~% more with charge. That damage builds <font color=\"#FFFF99\">~charges~</font> times the charge. He is slowed and can't attack or use his other abilities.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.",
       "0x4d5b0009": "Tap to swap shields: the next enemy to hit you with its damage type is slowed or silenced. Hold to taunt nearby enemies and block.",
       "0x4d5b000a": "Ironclad Retribution",
-      "0x4d5b000b": "Needs ~needs~ charge. <b>Hold:</b> Branson spins with both shields out on their chains, moving faster, and can't be stunned or knocked up. His charge drains; every <font color=\"#FFFF99\">100</font> charge deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.perCharge~</font> (<font color=\"#55FF55\">+~addDamage~</font>) physical and as much magical damage to enemies around him and lowers their Armor and Magic Resistance by up to ~shred~%. His bonus Armor and Magic Resistance are shared evenly. While an enemy is in the spin, every <font color=\"#FFFF99\">100</font> charge spent heals him for <font color=\"#55FF55\">~rankUpTextPercent0x0f7e9201.heals~%</font> of his missing Health.<br><br><b>Release:</b> both shields hook enemies in, then all remaining charge blasts outward, dealing ~blast~% more per charge. If the charge runs dry there is no blast.",
-      "0x4d5b000c": "Hold to spin with both shields, burning charge. Release to hook enemies in and blast them with what is left.",
+      "0x4d5b000b": "Needs ~needs~ charge.<br><br><b>Hold: spin.</b> Burning all <font color=\"#FFFF99\">100</font> charge heals Branson for <font color=\"#FFFF99\">~rankUpText0x0f7e9201.heals~</font> (<font color=\"#55FF55\">+~addHeals~</font>) and deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.spin~</font> (<font color=\"#55FF55\">+~addSpin~</font>) damage around him. Enemies hit lose up to ~shred~% Armor and Magic Resistance. He moves ~speed~% faster and can't be stunned.<br><br><b>Release: blast.</b> Pulls enemies in, then spends the charge he has left for up to <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.blast~</font> (<font color=\"#55FF55\">+~addBlast~</font>) damage.<br><br>Spin longer to heal more. Release sooner to hit harder. Half of all damage is physical, half magical.",
+      "0x4d5b000c": "Hold to spin: burning charge heals you. Release to blast enemies with the charge you have left.",
       "0x4d5b000d": "Vanguard's Resolve",
       "0x4d5b000e": "All of Branson's bonus Armor and Magic Resistance go to the shield he holds: Armor with <font color=\"#FF9933\">Sentinel</font>, Magic Resistance with <font color=\"#BB66FF\">Sanctum</font>. Being hit by the damage type it blocks builds charge, up to 100. Charge never fades; dying costs him half.<br><br>Charge gives up to <font color=\"#FFFF99\">~haste~</font> Haste, more as he levels, and makes Chain Slam and Chain Shield stronger. It also gives Health Regen, more the more Health he is missing: up to <font color=\"#FFFF99\">~regen~%</font> of his maximum Health every 5 seconds.",
       "0x4d5b000f": "All bonus Armor and Magic Resistance go to the held shield. Blocking its damage type builds charge.",

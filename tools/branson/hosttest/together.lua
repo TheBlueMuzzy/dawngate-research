@@ -1,5 +1,5 @@
 -- do the hooked move WITH the shield? Two enemies: E next to it, F on its way home; a look every step of the match
-S[1]=function() nAbility.SetCooldownRemaining(T.b,0,Q) put(T.b,0,0) put(T.e,0,25) put(T.f,0,-25) cast(Q,at(24,0)) return .7 end
+S[1]=function() nAbility.SetCooldownRemaining(T.b,0,Q) put(T.b,0,0) put(T.e,0,25) put(T.f,0,-25) cast(Q,at(24,0)) return 1.15 end
 S[2]=function() put(T.e,22,0.5) put(T.f,12,0.8) T.log={} return .15 end
 S[3]=function() cast(Q) T.t0=now T.fast=true return 0 end
 S[4]=function() local x=s().shield
