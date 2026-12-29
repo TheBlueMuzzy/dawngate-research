@@ -258,3 +258,9 @@ Muzzy after a 56-minute match: with 100 Power he "doesn't feel like he can do wh
 2. R heals while it drains: 100 charge = 20/30/40% of his MISSING Health, only with an enemy in the spin. Then W's heal and the passive's regen go.
 3. W also taunts enemies who walk in during the hold (now: only who is within 8 m when it starts).
 Parked: Weaver as a next shaper → WEAVER.md.
+
+**Muzzy's answers (2026-12-29, 03:40):**
+- 1: not the toughness scaling ("a pure tank should hit less hard technically"). Instead: "I like the idea of Branson really being stronger base don how much energy he's stored in teh charge meter. toy around with that. tell me what you're thinking, DON'T IMPLEMENT YET."
+- 2.b: R heals while it drains (20/30/40% of missing Health per 100 charge, with an enemy in the spin), W's heal goes, the passive's regen STAYS and scales with charge. "this is a recurring theme on this character. the charge should make everything stronger"
+- 3.a: W also taunts who walks in during the hold; the 6 s before the next taunt keeps it fair.
+- My proposal for 1 (not agreed): one rule, up to +60% at 100 charge on Q, E and W's burst (now Q and E +15%), no Health/Armor/MR scaling. Raw E+Q, rank 5, six items, empty / full: pure tank 390/624, Basko's items 422/675, Freia's 494/790, Petrus's 485/776, Salous's 539/862. A pure tank also needs 6,455 raw damage for 100 charge, Petrus's items 3,905 (charge counts % of max Health). Risk: charge never fades, so he could walk around full.
