@@ -1,6 +1,6 @@
 # STATE — Dawngate research
 
-## ▶ RESUME HERE (laptop, 2026-12-29 night): BRANSON, Muzzy plays the loaded shield (W tap = one shot for who hits him next), charge damage and the heal in R; backup = W.loads, end of notes/new-shaper/BRANSON.md. Open: very fast W taps (same place)
+## ▶ RESUME HERE (laptop, 2026-12-29 night): BRANSON, Muzzy plays the loaded shield (W tap = one shot for who hits him next), charge damage and the heal in R; backup = W.loads, end of notes/new-shaper/BRANSON.md. Fast W taps fixed on his own PC (keys.lua); open: for players on another PC
 
 ## (earlier) (laptop, 2026-12-28 ~05:00): BRANSON, the second new shaper. Branch dev/branson
 - Muzzy went to bed: "make it work fully by morning. no stopping. just go. modify the same launcher/client as the Beryl one". Autonomous: numbers and edge cases are Claude's; the ART is NOT ("who cares for now", he has another Claude modelling it). Tonight = the whole kit working on a white body with stand-in shields, in C:/Games/Beryl-Dev. Kit, plan, rules: notes/new-shaper/BRANSON.md (read first). How it is done: BERYL.md.

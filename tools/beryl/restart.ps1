@@ -27,5 +27,8 @@ foreach ($who in 'beryl', 'branson') {
     if ($LASTEXITCODE -ne 0) { throw 'The live file was not made.' }
 }
 
+# W and R: the launcher writes them here and the match reads it 20 times a second (heldkeys_direct.go; test_lua in Start-Server.ini)
+Set-Content "$game\keys.lua" '' -Encoding ascii
+
 Write-Host 'Starting the launcher...'
 Start-Process "$game\Start-Client.exe" -WorkingDirectory $game

@@ -533,9 +533,60 @@ end
 -- After this many seconds the key counts as up by itself, and the launcher (heldkeys.go, heldKeysMost) doesn't tell it came
 -- up: so if a press ever gets lost, down and up are right again by then
 M.holds = { w = 3.5, r = 9 }
+
+-- The better way, when the match runs on the player's own PC: the launcher counts the taps itself and writes them into keys.lua, which the
+-- match runs 20 times a second (heldkeys_direct.go; it calls M.Told). The game can lose a press, the file can't. The game's own
+-- press only proves that the key was meant for the game and not for the chat.
+local function direct( s, t ) return s.keys ~= nil and t - s.keys.at < 3 end
+local function settle( s, t )
+  local key, k = s.w, s.keys
+  local meant = t - ( key.heardAt or -9 )
+  if t - k.owedAt > 0.5 then k.owed = 0 end                                          -- typed in the chat
+  if k.owed > 0 then
+    if meant < 0.5 and s.bulwark == nil then
+      if k.owed % 2 == 1 then s.swap = not s.swap end
+      k.owed = 0
+      runKeys( s, t )
+    end
+  end
+  if k.hold and not key.down and not k.held and meant < 1.2 then
+    k.held, key.down, key.used, key.since = true, true, false, t - 1                -- runKeys starts Bulwark
+    runKeys( s, t )
+  elseif not k.hold and k.held then
+    k.held, key.down = false, false
+    if s.bulwark ~= nil then endBulwark( s ) end
+  end
+  if k.letR and t >= k.letR then
+    k.letR, s.r.down = nil, false
+    if s.spin ~= nil and s.spin.ending == nil then endSpin( s, t, true ) end
+  end
+end
+-- id: whose keys; n goes up with every word; taps: W taps so far; hold: W is being held; ups: how often R came up
+M.Told = function( id, n, taps, hold, ups )
+  local s, t = branson[ id ], now()
+  if s == nil or s.p == nil then return end
+  local k = s.keys
+  if k == nil or n < k.n then
+    s.keys = { n = n, at = -9, taps = taps, ups = ups, owed = 0, owedAt = t, hold = false }   -- only what comes from now on counts
+    return
+  end
+  if n ~= k.n then
+    if not direct( s, t ) then s.w.down, s.r.down = false, false end
+    if taps > k.taps then k.owed, k.owedAt = k.owed + taps - k.taps, t end
+    if ups > k.ups then k.letR, k.upAt = t, t end
+    k.n, k.at, k.taps, k.ups, k.hold = n, t, taps, ups, hold
+  end
+  if direct( s, t ) and alive( s.id ) then settle( s, t ) end
+end
 M.Key = function( s, name, abilityRank )
   local t, key, m = now(), s[ name ], modifier_Branson_Passive
-  key.rank, key.heard = abilityRank, ( key.heard or 0 ) + 1
+  key.rank, key.heard, key.heardAt = abilityRank, ( key.heard or 0 ) + 1, t
+  if direct( s, t ) then
+    if name == "w" then return settle( s, t ) end
+    if s.spin ~= nil then return end
+    key.down = false                                                                -- each press of R is a new one
+    if t - ( s.keys.upAt or -9 ) < 0.4 then s.keys.letR = t + 0.1 end                 -- a short press: it came up before the match heard of it
+  end
   if not key.down or t - key.since > m.holds[ name ] then
     key.down, key.since, key.used = true, t, false
     if name == "r" and s.spin == nil and s.charge >= ability_Branson_R_Spin.needs and alive( s.id ) and not m.Stunned( s.id ) and not m.Silenced( s.id ) and not s.pulling then
@@ -676,6 +727,7 @@ end
 local function tell( s, t )
   local m = modifier_Branson_Passive
   local word = s.held .. ( s.shield ~= nil and s.shield.phase == "planted" and "p" or "-" ) .. ( s.charge >= ability_Branson_R_Spin.needs and "r" or "-" )
+  if branson_file ~= nil and t - branson_file < 1 then word = word .. "k" .. branson_token .. "_" .. tostring( s.id ) end   -- keys.lua is running here; his number is another one on the player's screen
   if word == s.told and t - s.toldAt < 3 then return end      -- again now and then: his game may still have been loading
   local screen = nModifier.GetFirstModifierByGUID( s.id, m.screen )
   if screen == nil or screen == kObjIDNone then return end
@@ -691,6 +743,7 @@ M.Step = function( s, t )
   end
   s.alive = living
   if living then
+    if direct( s, t ) then settle( s, t ) end
     runKeys( s, t )
     runShield( s, t )
     runSpin( s, t )

@@ -284,3 +284,9 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - The held shield's particles show only while a shot is loaded [C].
 - **His backup if spam feels bad:** "when you swap to a shield, it takes X seconds to charge up the affect ... it starts dimmer and then turns on full brightness when charged." = W.loads (try 2 to 4); the particles already wait for it, the aura's own dimming is not made yet.
 - Very fast W taps (5 to 6 a second) still lose some presses, and then a hold can start by itself. Why: every tap is two presses (down, up) and the game takes one press of the same ability about every 130 ms. Pressing at other times can't fix that. Idea: send "key came up" as a second, hidden ability, so a lost press can never swap down and up.
+
+**2026-12-29, ~05:10, W taps FIXED (Muzzy: "you really need to fix the W before I can actually play it"; else a 1 s cooldown on the swap):**
+- Launcher counts taps and holds from the keyboard -> C:/Games/Beryl-Dev/game/keys.lua -> the match runs it 20 times a second (M.Told, settle). Replaces the idea of a second hidden ability: no spare key reaches the match.
+- Real client, real key messages: 75 of 75 taps swapped, at 2, 5.5, 8 and 11 a second; no Bulwark by itself; holds right.
+- Only for matches on his own PC. A player who joins from another PC still has the old way (fast taps get lost): needs the server to pass the keys on.
+- Tests: hosttest `keys`, launcher TestKeyFile; real client: C:/Games/Branson-Test spam.sh (W), rkey.sh (R).

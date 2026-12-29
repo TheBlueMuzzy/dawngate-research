@@ -616,10 +616,10 @@ index a11d45a..43adebe 100644
  func startProcess(exe string, o StartOptions) (*Game, error) {
 diff --git a/server/internal/launcher/heldkeys.go b/server/internal/launcher/heldkeys.go
 new file mode 100644
-index 0000000..a5a8306
+index 0000000..79d73ca
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys.go
-@@ -0,0 +1,101 @@
+@@ -0,0 +1,111 @@
 +package launcher
 +
 +import (
@@ -663,6 +663,7 @@ index 0000000..a5a8306
 +	at   int64
 +	rest []byte
 +	on   bool
++	file [2]string // the token and the shaper of the last [branson_keys_file_...]
 +}
 +
 +func newHeldKeysTail(path string) *heldKeysTail {
@@ -689,10 +690,19 @@ index 0000000..a5a8306
 +	b, _ := io.ReadAll(io.NewSectionReader(f, t.at, st.Size()-t.at))
 +	t.at += int64(len(b))
 +	b = append(t.rest, b...)
-+	if on, off := bytes.LastIndex(b, heldKeysOn), bytes.LastIndex(b, heldKeysOff); on >= 0 || off >= 0 {
++	on, off := bytes.LastIndex(b, heldKeysOn), bytes.LastIndex(b, heldKeysOff)
++	if on > off {
++		t.file = [2]string{}
++	}
++	if all := keyFileWord.FindAllSubmatchIndex(b, -1); len(all) > 0 {
++		if m := all[len(all)-1]; m[0] > on {
++			on, t.file = m[0], [2]string{string(b[m[2]:m[3]]), string(b[m[4]:m[5]])}
++		}
++	}
++	if on >= 0 || off >= 0 {
 +		t.on = on > off
 +	}
-+	t.rest = append([]byte(nil), b[max(0, len(b)-len(heldKeysOff)):]...) // a word cut in two
++	t.rest = append([]byte(nil), b[max(0, len(b)-60):]...) // a word cut in two
 +	return t.on
 +}
 +
@@ -720,6 +730,185 @@ index 0000000..a5a8306
 +	}
 +	k.owed, k.last = k.owed-1, now
 +	return true
++}
+diff --git a/server/internal/launcher/heldkeys_direct.go b/server/internal/launcher/heldkeys_direct.go
+new file mode 100644
+index 0000000..66336b0
+--- /dev/null
++++ b/server/internal/launcher/heldkeys_direct.go
+@@ -0,0 +1,94 @@
++package launcher
++
++import (
++	"fmt"
++	"os"
++	"path/filepath"
++	"regexp"
++	"time"
++)
++
++// Held keys, the direct way (Beryl-Dev, not in OpenDawngate): the game loses key presses that come fast, so where the
++// match runs on this PC the launcher writes what W and R do into keys.lua beside it, and the match host runs that file 20
++// times a second (test_lua in Start-Server.ini). No keys.lua there: this way is off.
++//
++// The file always sets branson_file and branson_token. The match sends the token to the player's own game, that writes it
++// into its log, and only when the launcher finds its own token there does it stop pressing keys: so a match on another PC,
++// which can't see this file, keeps the old way.
++
++const (
++	keyFileName  = "keys.lua"
++	keyFileTap   = 350 * time.Millisecond // shorter is a tap (W.tap in the script)
++	keyFileAgain = time.Second            // a word now and then, also when nothing happens
++)
++
++var keyFileWord = regexp.MustCompile(`\[branson_keys_file_([0-9a-f]+)_([0-9A-Za-z]+)\]`)
++
++type keyFile struct {
++	path, token string
++	id          string // the player's shaper in the match
++
++	n, taps, ups int
++	hold         bool
++	ours         [2]bool // W, R: went down in the game
++	was          [2]bool
++	since, wrote time.Duration
++	dirty        bool
++}
++
++// newKeyFile is nil when there is no keys.lua in dir.
++func newKeyFile(dir string) *keyFile {
++	path := filepath.Join(dir, keyFileName)
++	if _, err := os.Stat(path); err != nil {
++		return nil
++	}
++	return &keyFile{path: path, token: fmt.Sprintf("%08x", uint32(time.Now().UnixNano()/1000)), dirty: true}
++}
++
++func (k *keyFile) text() string {
++	s := fmt.Sprintf("branson_file, branson_token = nGameSimulator.GetGameTime(), %q", k.token)
++	if k.id != "" {
++		s += fmt.Sprintf("\nif branson and modifier_Branson_Passive and modifier_Branson_Passive.Told then modifier_Branson_Passive.Told(%q, %d, %d, %t, %d) end",
++			k.id, k.n, k.taps, k.hold, k.ups)
++	}
++	return s + "\n"
++}
++
++// step takes what the keys do now.
++func (k *keyFile) step(w, r, inGame bool, now time.Duration) {
++	for i, down := range [2]bool{w, r} {
++		if down && !k.was[i] {
++			if k.ours[i] = inGame; inGame && i == 0 {
++				k.since = now
++			}
++		}
++		up := !down && k.was[i] && k.ours[i]
++		k.was[i] = down
++		switch {
++		case up && i == 1:
++			k.ups++
++			k.dirty = true
++		case up && k.hold:
++			k.hold, k.dirty = false, true
++		case up:
++			k.taps++
++			k.dirty = true
++		case i == 0 && down && k.ours[0] && !k.hold && now-k.since >= keyFileTap:
++			k.hold, k.dirty = true, true
++		}
++	}
++}
++
++// write puts the news into the file. The match may be reading it just then: the next call tries again.
++func (k *keyFile) write(now time.Duration) {
++	if !k.dirty && now-k.wrote < keyFileAgain {
++		return
++	}
++	k.n++
++	tmp := k.path + ".new"
++	if os.WriteFile(tmp, []byte(k.text()), 0o600) != nil || os.Rename(tmp, k.path) != nil {
++		k.dirty = true
++		return
++	}
++	k.dirty, k.wrote = false, now
++}
+diff --git a/server/internal/launcher/heldkeys_direct_test.go b/server/internal/launcher/heldkeys_direct_test.go
+new file mode 100644
+index 0000000..d91541d
+--- /dev/null
++++ b/server/internal/launcher/heldkeys_direct_test.go
+@@ -0,0 +1,73 @@
++package launcher
++
++import (
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++	"time"
++)
++
++func TestKeyFile(t *testing.T) {
++	dir := t.TempDir()
++	if newKeyFile(dir) != nil {
++		t.Fatal("no keys.lua, yet it is on")
++	}
++	path := filepath.Join(dir, keyFileName)
++	os.WriteFile(path, nil, 0o600)
++	k := newKeyFile(dir)
++	k.write(0)
++	if b, _ := os.ReadFile(path); !strings.Contains(string(b), k.token) || strings.Contains(string(b), "Told") {
++		t.Fatalf("before the match: %s", b)
++	}
++	k.id = "77"
++	at := 0
++	run := func(ms int, w, r, in bool) {
++		for end := at + ms; at < end; at += 5 {
++			now := time.Duration(at) * time.Millisecond
++			k.step(w, r, in, now)
++			k.write(now)
++		}
++	}
++	for range 20 { // ten a second
++		run(40, true, false, true)
++		run(60, false, false, true)
++	}
++	if k.taps != 20 || k.hold {
++		t.Fatalf("20 fast taps: %d, hold %v", k.taps, k.hold)
++	}
++	run(500, true, true, true)
++	if !k.hold || k.ups != 0 {
++		t.Fatal("held for 0.5 s")
++	}
++	run(50, false, false, true)
++	if k.hold || k.taps != 20 || k.ups != 1 {
++		t.Fatalf("let go: hold %v, %d taps, %d ups", k.hold, k.taps, k.ups)
++	}
++	run(80, true, true, false)
++	run(80, false, false, true)
++	if k.taps != 20 || k.ups != 1 {
++		t.Fatal("a press in another window counted")
++	}
++	if b, _ := os.ReadFile(path); !strings.Contains(string(b), `Told("77", `) || !strings.Contains(string(b), ", 20, false, 1)") {
++		t.Fatalf("the file: %s", b)
++	}
++}
++
++func TestKeyFileWord(t *testing.T) {
++	path := filepath.Join(t.TempDir(), "Application.log")
++	os.WriteFile(path, nil, 0o600)
++	tail, all := newHeldKeysTail(path), ""
++	step := func(add string, on bool, token string) {
++		t.Helper()
++		all += add
++		os.WriteFile(path, []byte(all), 0o600)
++		if tail.read() != on || tail.file[0] != token {
++			t.Fatalf("after %q: on %v, file %v", add, tail.on, tail.file)
++		}
++	}
++	step("x [branson_keys_file_0a1b2c3d_77] during ", true, "0a1b2c3d")
++	step("more", true, "0a1b2c3d")
++	step("transitioning from kGameStateDungeon ->", false, "0a1b2c3d")
++	step("[branson_keys_on] and a good deal of other text behind it, longer than what is kept", true, "")
 +}
 diff --git a/server/internal/launcher/heldkeys_test.go b/server/internal/launcher/heldkeys_test.go
 new file mode 100644
@@ -855,14 +1044,15 @@ index 0000000..5d3c98b
 +}
 diff --git a/server/internal/launcher/heldkeys_windows.go b/server/internal/launcher/heldkeys_windows.go
 new file mode 100644
-index 0000000..8641fed
+index 0000000..1d5a136
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_windows.go
-@@ -0,0 +1,82 @@
+@@ -0,0 +1,105 @@
 +package launcher
 +
 +import (
 +	"os"
++	"path/filepath"
 +	"strings"
 +	"syscall"
 +	"time"
@@ -888,6 +1078,10 @@ index 0000000..8641fed
 +	tail, on := newHeldKeysTail(log), false
 +	keys := make([]heldKey, len(heldKeys))
 +	began := time.Now()
++	var file *keyFile // heldkeys_direct.go
++	if exe, err := os.Executable(); err == nil {
++		file = newKeyFile(filepath.Dir(exe))
++	}
 +	for n := 0; ; n++ {
 +		wait := heldKeysTick
 +		if !on {
@@ -898,6 +1092,18 @@ index 0000000..8641fed
 +		}
 +		if !on || n%40 == 0 {
 +			on = tail.read()
++			if file != nil {
++				id := ""
++				if on && tail.file[0] == file.token {
++					id = tail.file[1]
++				}
++				if id != file.id {
++					file.id, file.dirty = id, true
++				}
++				if !on {
++					file.write(time.Since(began))
++				}
++			}
 +			if !on {
 +				clear(keys)
 +				continue
@@ -916,15 +1122,21 @@ index 0000000..8641fed
 +			s, _, _ := procGetAsyncKeyState.Call(0x11) // VK_CONTROL
 +			ctrl = s&0x8000 != 0
 +		}
++		var downs [2]bool
 +		for i, vk := range heldKeys {
 +			down := strings.IndexByte(held, vk) >= 0
 +			if fake == "" {
 +				s, _, _ := procGetAsyncKeyState.Call(uintptr(vk))
 +				down = s&0x8000 != 0
 +			}
-+			if keys[i].step(down, front && !ctrl, time.Since(began), heldKeysMost[i]) {
++			downs[i] = down
++			if keys[i].step(down, front && !ctrl, time.Since(began), heldKeysMost[i]) && (file == nil || file.id == "") {
 +				pressKey(pid, vk)
 +			}
++		}
++		if file != nil {
++			file.step(downs[0], downs[1], front && !ctrl, time.Since(began))
++			file.write(time.Since(began))
 +		}
 +	}
 +}
