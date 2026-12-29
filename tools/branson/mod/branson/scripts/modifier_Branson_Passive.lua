@@ -38,7 +38,7 @@ M.me = nUtil.SPID( "modifier_Branson_Passive" )
 M.screen = nUtil.SPID( "modifier_Branson_Screen" )
 M.hookMod = nUtil.SPID( "modifier_Branson_Hook" )
 M.tauntMod = nUtil.SPID( "modifier_Branson_Taunt" )
-M.frontMods = { nUtil.SPID( "modifier_Branson_Slow" ), nUtil.SPID( "modifier_Branson_Silence" ) }   -- by held shield
+M.shotMods = { nUtil.SPID( "modifier_Branson_Slow" ), nUtil.SPID( "modifier_Branson_Silence" ) }   -- by held shield
 M.types = { nDescriptors.IsPhysicalDamage, nDescriptors.IsMagicalDamage }
 M.resists = { "PhysicalDamageReduction", "MagicalDamageReduction" }
 M.shreds = { "ArmorReductionPercentDecrease", "MagicResistReductionPercentDecrease" }
@@ -79,7 +79,7 @@ branson = branson or {}
 M.State = function( id )
   local s = branson[ tostring( id ) ]
   if s == nil then
-    s = { id = id, team = nGameObject.GetTeam( id ), held = 1, charge = 0, stats = {}, immune = {}, shredded = {}, w = {}, r = {}, alive = true }
+    s = { id = id, team = nGameObject.GetTeam( id ), held = 1, charge = 0, stats = {}, immune = {}, shots = {}, shredded = {}, w = {}, r = {}, alive = true }
     branson[ tostring( id ) ] = s
   end
   return s
@@ -359,25 +359,34 @@ local function tauntNear( s, t )
     end
   end
 end
--- a tap: the shield he swapped to slows (Sentinel) or silences (Sanctum) what stands right in front of him [M]
-local function front( s, t )
+-- ---- the loaded shield: whoever set it off gets his shot ----
+local function answer( s, t )
   local w, m = ability_Branson_W_Shields, modifier_Branson_Passive
-  if m.Stunned( s.id ) or m.Silenced( s.id ) then return end
-  local at, face = nGameObject.GetPosition( s.id ), nGameObject.GetFacing( s.id )
-  local flatly = math.max( 0.01, math.sqrt( face.x * face.x + face.y * face.y ) )
-  local function ahead( d ) return nVector.create( at.x + face.x / flatly * d, at.y + face.y / flatly * d, at.z ) end
-  for step = 1, 3 do show( s, "branson_front_" .. m.colours[ s.held ], ahead( w.frontLong * ( step * 2 - 1 ) / 6 ) ) end
-  s.fronted = s.fronted or {}
-  local part = s.charge / m.most
-  local function between( two ) return two[ 1 ] + ( two[ 2 ] - two[ 1 ] ) * part end
-  for _, who in ipairs( onLine( s, at, ahead( w.frontLong ), 0, 1, w.frontWide ) ) do
-    local key = tostring( who )
-    if not nGameObject.IsStructure( who ) and t >= ( s.fronted[ key ] or 0 ) then
-      s.fronted[ key ] = t + w.frontAgain
-      local more = nTable.CreateTable()
-      nTable.SetTableValue( more, "duration", s.held == 1 and w.frontSlowLasts or between( w.frontSilence ) )
-      if s.held == 1 then nTable.SetTableValue( more, "much", between( w.frontSlow ) ) end
-      nModifier.RequestModifier( who, s.id, m.frontMods[ s.held ], kObjIDNone, 1, kZeroVector, more )
+  if s.setOff ~= nil then
+    local one, part = s.setOff, s.charge / m.most          -- the charge after that hit
+    s.setOff = nil
+    local function between( two ) return two[ 1 ] + ( two[ 2 ] - two[ 1 ] ) * part end
+    one.long = one.kind == 1 and w.slowLasts or between( w.silences )
+    one.much = one.kind == 1 and between( w.slows ) or nil
+    local at = nGameObject.GetPosition( s.id )
+    local shot = nProjectile.SpawnHomingProjectile( m, s.p, s.p.snapshot, m.carrier, s.id, nVector.create( at.x, at.y, at.z + 1.8 ), one.who, 0, 0, fx( "branson_shot_" .. m.colours[ one.kind ] ),
+      kNullAsset, kNullAsset, w.shotSpeed, 20, 0, 0, 0, 0, 0, 0, nil, 1, 1, kZeroVector, 0, 0, 0 )
+    one.object = shot and nProjectile.GetProjectileObject( shot )
+    one.lands = t + math.max( 0.1, flat( at, nGameObject.GetPosition( one.who ) ) / w.shotSpeed )
+    s.shots[ #s.shots + 1 ] = one
+  end
+  for i = #s.shots, 1, -1 do
+    local one = s.shots[ i ]
+    if t >= one.lands then
+      table.remove( s.shots, i )
+      if one.object ~= nil and one.object ~= kObjIDNone and nObjectManager.IsValidObject( one.object ) then nObjectManager.RemoveObjectById( one.object ) end
+      if alive( one.who ) then
+        local more = nTable.CreateTable()
+        nTable.SetTableValue( more, "duration", one.long )
+        if one.much ~= nil then nTable.SetTableValue( more, "much", one.much ) end
+        nModifier.RequestModifier( one.who, s.id, m.shotMods[ one.kind ], kObjIDNone, 1, kZeroVector, more )
+        show( s, "branson_hit_" .. m.colours[ one.kind ], nil, one.who )
+      end
     end
   end
 end
@@ -513,8 +522,9 @@ local function runKeys( s, t )
     s.swap = nil
     s.held = 3 - s.held
     show( s, "branson_swap_" .. m.colours[ s.held ], nil, s.id )
-    front( s, t )
+    s.loaded = { kind = s.held, at = t + w.loads }
   end
+  answer( s, t )
   if s.bulwark ~= nil then tauntNear( s, t ) end
   if s.bulwark ~= nil and ( t >= s.bulwark.ends or m.Stunned( s.id ) ) then endBulwark( s ) end
 end
@@ -557,6 +567,12 @@ M[ nAbilityFns.ModifyDamageIncoming ] = function( p )
     end
     if s.bulwark ~= nil then counts = counts * ability_Branson_W_Shields.charges end
     s.charge = math.min( m.most, s.charge + counts * much / ( m.healthPerCharge * nGameObject.GetMaxHitPoints( s.id ) ) )
+  end
+  local load, who = s.loaded, p.modifyDamageAttacker
+  if load ~= nil and load.kind == s.held and now() >= load.at and alive( s.id ) and who ~= nil and who ~= kObjIDNone and nObjectManager.IsValidObject( who )
+    and nPlayer.IsPlayerControlledObject( who ) and nGameObject.GetTeam( who ) ~= s.team
+    and not nAbility.CheckDescriptors_AnyMatch( nBit.Or( nDescriptors.IsDoT, nDescriptors.IsItem ), p.modifyDamageDescriptors ) then   -- burns and items don't set it off
+    s.loaded, s.setOff = nil, { who = who, kind = load.kind }                                                                          -- answer() shoots
   end
   if s.bulwark ~= nil then
     local w = ability_Branson_W_Shields
@@ -605,7 +621,8 @@ local function worn( s, t )
     arm[ kind ] = s.spin == nil and not ( s.shield ~= nil and s.shield.kind == kind )
     aura[ kind ] = s.spin ~= nil or arm[ kind ] and s.held == kind         -- in R they are out on the chains
     word = word .. tostring( arm[ kind ] ) .. tostring( aura[ kind ] )
-    local motes = aura[ kind ] and alive( s.id ) and "branson_motes_" .. ( s.spin ~= nil and "far_" or "arm_" ) .. m.colours[ kind ] or nil
+    local ready = s.spin ~= nil or ( s.loaded ~= nil and s.loaded.kind == kind and t >= s.loaded.at )   -- the particles say: a shot is loaded
+    local motes = aura[ kind ] and ready and alive( s.id ) and "branson_motes_" .. ( s.spin ~= nil and "far_" or "arm_" ) .. m.colours[ kind ] or nil
     if s.motes[ kind ] ~= motes then                                       -- the particles around it
       if s.moteFx[ kind ] ~= nil then nEffect.DestroyEffect( s.id, false, s.moteFx[ kind ] ) end
       s.motes[ kind ], s.moteFx[ kind ] = motes, motes and keepShowing( s, motes, s.id ) or nil
@@ -642,6 +659,7 @@ M.Tidy = function( s )
   s.stands = nil                                          -- set again when he is back
   wipeShield( s ) endBulwark( s ) dropSpin( s )
   s.w.down, s.r.down, s.throwing, s.pulling, s.toHeal, s.swap = false, false, nil, nil, nil, nil
+  s.loaded, s.setOff = nil, nil
 end
 
 -- while the shield is planted the Q slot holds "pull it back" (one press, no aiming)

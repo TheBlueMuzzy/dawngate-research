@@ -1,7 +1,7 @@
--- Silenced by a tap on W, swapped to Sanctum (as the game's own modifier_Desecrator_Passive_Silence)
+-- Silenced by the shot of his loaded Sanctum (as the game's own modifier_Desecrator_Passive_Silence)
 modifier_Branson_Silence = nAbility.create()
 local X = modifier_Branson_Silence
-X.duration = { 1 }              -- the real one comes with the request (modifier_Branson_Passive, front)
+X.duration = { 1 }              -- the real one comes with the request (modifier_Branson_Passive, answer)
 X.activationType = nActivationType.Unique
 X.deactivationType = nBit.Or( nDeactivationType.OnDuration, nDeactivationType.OnAgentDeath )
 X.descriptors = nDescriptors.IsDebuff

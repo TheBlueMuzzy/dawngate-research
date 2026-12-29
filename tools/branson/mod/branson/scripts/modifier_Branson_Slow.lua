@@ -1,7 +1,7 @@
--- Slowed by a tap on W, swapped to Sentinel (as the game's own modifier_Weaver_E_Slow)
+-- Slowed by the shot of his loaded Sentinel (as the game's own modifier_Weaver_E_Slow)
 modifier_Branson_Slow = nAbility.create()
 local X = modifier_Branson_Slow
-X.duration = { 1 }              -- the real one comes with the request (modifier_Branson_Passive, front)
+X.duration = { 1 }              -- the real one comes with the request (modifier_Branson_Passive, answer)
 X.activationType = nActivationType.Unique
 X.deactivationType = nBit.Or( nDeactivationType.OnDuration, nDeactivationType.OnAgentDeath )
 X.descriptors = nDescriptors.IsDebuff

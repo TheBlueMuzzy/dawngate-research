@@ -278,3 +278,9 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - Instead: a swap loads ONE shot. The next enemy shaper to hit him with the held shield's damage type gets a dot fired from the aura: Sentinel (physical) slows, Sanctum (magic) silences. Strength by charge after that hit. An unused shot is lost on swapping.
 - My thoughts: the type rule mostly limits the silence by itself (a silenced mage can't cast the next spell), but not the slow (a basic attack comes about every second, two taps reload it at once, the slow lasts 1.5 s). My pick: his idea + a 4 s reload on BRANSON, not on enemies (aura shines when loaded, dull when not); swapping stays free. Only shapers fire it, no ticking damage.
 - Muzzy: hit data from his match says nothing about this decision. Judge it by design, then by play.
+
+**2026-12-29, ~04:10, Muzzy: test it without the reload ("maybe that's skill expression?") → BUILT and match-tested:**
+- Every swap loads one shot (W.loads = 0). Any distance: "the aura fires a magical retort to the hit". Only enemy shapers set it off; burns and items don't. The strip in front is gone.
+- The held shield's particles show only while a shot is loaded [C].
+- **His backup if spam feels bad:** "when you swap to a shield, it takes X seconds to charge up the affect ... it starts dimmer and then turns on full brightness when charged." = W.loads (try 2 to 4); the particles already wait for it, the aura's own dimming is not made yet.
+- Very fast W taps (5 to 6 a second) still lose some presses, and then a hold can start by itself. Why: every tap is two presses (down, up) and the game takes one press of the same ability about every 130 ms. Pressing at other times can't fix that. Idea: send "key came up" as a second, hidden ability, so a lost press can never swap down and up.
