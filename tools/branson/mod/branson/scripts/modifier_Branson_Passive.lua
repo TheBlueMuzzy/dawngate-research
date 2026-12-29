@@ -265,16 +265,19 @@ local function take( s, x, who, ease )
     m.Hook( s, who, x.carrier, dx * q.ahead - dy * side, dy * q.ahead + dx * side, -m.lift, ease, long )
   end
 end
+local function coolQ( s, qRank )
+  local q = ability_Branson_Q_Slam
+  local wait = nAbility.GetRankedValue( q.cooldown, qRank ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
+  nAbility.SetCooldownRemaining( s.id, wait, q.me )
+end
 M.Throw = function( s, way, far, qRank )
   local from = nGameObject.GetPosition( s.id )
   far = math.max( 1, M.Free( s.id, way, far ) )                            -- it lands just before a wall
   local to = nVector.create( from.x + way.x * far, from.y + way.y * far, from.z )
   local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, rank = qRank, start = now(), type = s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) }
   s.shield = x
-  local q = ability_Branson_Q_Slam
   x.long = lob( s, x, way, to )
-  local wait = nAbility.GetRankedValue( q.cooldown, qRank ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
-  nAbility.SetCooldownRemaining( s.id, wait, q.me )
+  coolQ( s, qRank )
 end
 -- hook = false: it only comes home (his death, R)
 M.Recall = function( s, hook )
@@ -315,8 +318,11 @@ local function runShield( s, t )
   elseif x.phase == "planted" then
     if x.wanted and t - x.at >= q.recastAfter and s.bulwark == nil and not s.pulling then
       m.Recall( s, true )
-    elseif t - x.at >= q.planted or ( flat( nGameObject.GetPosition( s.id ), x.pos ) > q.chain and not s.pulling ) then
-      if not s.pulling then m.Recall( s, true ) end
+    elseif not s.pulling and flat( nGameObject.GetPosition( s.id ), x.pos ) > q.chain then      -- the chain is at its end [M]
+      m.Recall( s, true )
+      coolQ( s, x.rank )
+    elseif not s.pulling and t - x.at >= q.planted then
+      m.Recall( s, true )
     end
   else
     local share = math.min( 1, ( t - x.start ) / math.max( 0.01, x.long ) )

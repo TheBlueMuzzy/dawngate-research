@@ -16,9 +16,9 @@ S[13]=function() ok(s().shield==nil,'timer brought it home') cast(E) return .3 e
 S[14]=function() local d=dist(pos(T.b),at(12,0)) ok(d<1.2,'E without a shield does nothing (%.1f)',d) nAbility.SetCooldownRemaining(T.b,0,Q) nAbility.SetCooldownRemaining(T.b,0,E) put(T.b,0,0) return .2 end
 S[15]=function() cast(Q,at(12,0)) return 1.45 end
 S[16]=function() put(T.e,12.5,2) put(T.f,6,0) T.h,T.k=hp(T.e),hp(T.f) cast(E) return .7 end
-S[17]=function() p('E smash took %.0f from E, %.0f from F (4.5 m away)',T.h-hp(T.e),T.k-hp(T.f)) put(T.b,-14,0) ability_Branson_Q_Slam.chain=24 return .15 end
-S[18]=function() ok(s().shield==nil or s().shield.phase=='back','chain too long: comes back') return .9 end
-S[19]=function() ability_Branson_Q_Slam.chain=34 p('F on the way: %.1f m from him',gap(T.b,T.f)) nAbility.SetCooldownRemaining(T.b,0,Q) put(T.b,0,0) return .2 end
+S[17]=function() p('E smash took %.0f from E, %.0f from F (4.5 m away)',T.h-hp(T.e),T.k-hp(T.f)) nAbility.SetCooldownRemaining(T.b,0,Q) put(T.b,-26,0) return .15 end
+S[18]=function() ok(s().shield==nil or s().shield.phase=='back','38 m away: comes back') ok(nAbility.GetCooldownRemaining(T.b,Q)>5,'and Q cools down: %.1f s',nAbility.GetCooldownRemaining(T.b,Q)) return .9 end
+S[19]=function() p('F on the way: %.1f m from him',gap(T.b,T.f)) nAbility.SetCooldownRemaining(T.b,0,Q) put(T.b,0,0) return .2 end
 S[20]=function() cast(Q,at(12,0)) return .08 end
 S[21]=function() stun(T.b,T.e,.5) return .5 end
 S[22]=function() ok(s().shield==nil,'stunned in the windup: nothing thrown, cooldown %.1f',nAbility.GetCooldownRemaining(T.b,Q) or -1) return 1.2 end

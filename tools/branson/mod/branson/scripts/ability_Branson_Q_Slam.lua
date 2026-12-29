@@ -11,7 +11,7 @@ Q.radius = { 5 }                      -- the slam: everyone this close to where 
 Q.damage = { 70, 115, 165, 210, 255 } -- the slam, the held shield's type
 Q.damageCoefficient = 0.7             -- + this much of his Power
 Q.fullCharge = 0.4                    -- + this much at 100 charge (40%)
-Q.cooldown = { 10, 9, 8, 7, 6 }       -- starts when the shield leaves his arm
+Q.cooldown = { 10, 9, 8, 7, 6 }       -- starts when the shield leaves his arm; anew when he walks too far from it (Q.chain)
 Q.windup = 0.85                       -- he stops: the shield drops behind him and lies there, he leans in, then swings it over his head ... (make.js HEAVE is the same) [M]
 Q.drop = 0.15                         -- the shield hits the ground behind him (make.js DROP is the same) ...
 Q.dropBack, Q.dropSide = 4.4, 0     -- ... this far behind him and to its side
@@ -23,7 +23,7 @@ Q.stunned = 1                         -- stunned in the wind-up: seconds until h
 Q.returnSpeed = 60                    -- back; the hooked travel with it [M: the same 80% of 75]
 Q.planted = 10                        -- seconds until it comes back by itself
 Q.recastAfter = 0.3                   -- pressed again sooner after it planted: it comes back at this moment
-Q.chain = 9999                        -- walking farther away than this pulls it back. Was 36; E must reach it "at any distance" [M]
+Q.chain = 36                          -- farther away from the planted shield than this: it comes back by itself and the cooldown starts anew [M]. E reaches it from anywhere within
 -- the hook: a box, one shaper big, that starts at the shield and points at him. It rides home with the shield. Bodies count: touching it is enough
 Q.hookLong = 3                        -- from the shield towards him
 Q.hookBack = 0.5                      -- and this much behind it

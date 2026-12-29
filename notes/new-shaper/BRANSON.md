@@ -305,3 +305,7 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - **R:** every charge burned heals 5 / 9 / 13 (+5% of Power), enemy near or not = 500 / 900 / 1300 (+500%) for the full 100 over 8 s. Spin, all of it, both types together: 80 / 120 / 160 (+40%). Blast with 100 left: 300 / 450 / 600 (+150%). Dry = no blast. The heal by missing Health is gone.
 - **Stance:** the unheld shield across the chest, elbow bent, hand at the belly. New in the launcher: `roll` (turns a bone around itself), because pointing a bone can't turn the shield's face.
 - **Seen in the real client:** Q order, stance, E circles, landing, R heal and text; 20 of 20 W taps. All match tests pass. OPEN: with a shield planted, hovering E still shows the circle around him as well (switching castType on his own screen does not take it away).
+
+### [M] 2026-12-29 ~14:40: a longest distance to the planted shield
+- [M] "if I q, then e, and just keep walking, at some point the chain disappears, but my Q is still ready to recall... there needs to be a max distance I can get from my shield after a Q that it automatically returns, and then my Q goes on cooldown."
+- [C] Q.chain = 36 m (was 9999; longest throw 26.5). Past it: comes home hooking as always, full cooldown from that moment. The 10 s timer and his own press still count from the throw. E: from anywhere within 36 m.
