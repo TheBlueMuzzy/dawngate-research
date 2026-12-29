@@ -46,13 +46,18 @@ M.auras = { nUtil.SPID( "branson_sentinel_aura" ), nUtil.SPID( "branson_sanctum_
 M.stands = { nUtil.SPID( "branson_stand_sentinel" ), nUtil.SPID( "branson_stand_sanctum" ) }
 M.runs = { nUtil.SPID( "branson_run_sentinel" ), nUtil.SPID( "branson_run_sanctum" ) }
 M.stops = { nUtil.SPID( "branson_stop_sentinel" ), nUtil.SPID( "branson_stop_sanctum" ) }
+M.heaves = { nUtil.SPID( "branson_heave_sentinel" ), nUtil.SPID( "branson_heave_sanctum" ) }   -- Q
 M.slams = { nUtil.SPID( "branson_slam_sentinel" ), nUtil.SPID( "branson_slam_sanctum" ) }
 M.pulls = { nUtil.SPID( "branson_pull_sentinel" ), nUtil.SPID( "branson_pull_sanctum" ) }   -- Kahgen's heave: over his legs' own move
 M.spinning = nUtil.SPID( "branson_spin_round" )   -- R: arms out, turning; the chains and their shields are parts of his body that only this move shows
 M.round = 0.9                -- seconds for one turn (make.js: moves.spin_round)
 M.carrier = nUtil.GetAsset( "Ability_Fireball.Noun" )   -- the unseen thing a flying shield hangs on
 local function fx( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
-M.chainFx = fx( "branson_chain" )
+-- the chain comes in M.chains lengths, M.chainStep metres apart, each with as many links as fit: so links keep their size
+-- and new ones come out of his end [M]. The same numbers as CHAINS and STEP in make.js
+M.chains, M.chainStep = 30, 1.3
+M.chainFx = {}
+for i = 1, M.chains do M.chainFx[ i ] = fx( "branson_chain_" .. i ) end
 M.colours = { "sentinel", "sanctum" }
 M.foes = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs )
 nAbility.RegisterAbility( "modifier_Branson_Passive" )
@@ -170,10 +175,35 @@ local function fly( s, x, from, to, speed )
   if x.object == nil then x.object = nObjectManager.CreateObject( m.nouns[ x.kind ], s.team, from, turn, 1 ) end
   x.carrier = carrier( s, from, way, far, speed )
   if x.carrier ~= nil and x.carrier ~= kObjIDNone then nLocomotion.AttachObject( x.object, x.carrier, kZeroVector, false, false, 0, false ) end
-  if x.chain == nil then
-    x.chain = nEffect.CreateEffect( true, m.chainFx, x.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
-  end
   return far / speed
+end
+-- the chain with as many links as its length needs now
+local function runChain( s, x )
+  local m = modifier_Branson_Passive
+  if x == nil or x.object == nil then return end
+  local size = math.max( 1, math.min( m.chains, math.floor( flat( nGameObject.GetPosition( x.object ), nGameObject.GetPosition( s.id ) ) / m.chainStep + 0.5 ) ) )
+  if x.chain ~= nil and size == x.links then return end
+  local old = x.chain
+  x.links = size
+  x.chain = nEffect.CreateEffect( true, m.chainFx[ size ], x.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
+  if old ~= nil then nEffect.DestroyEffect( x.object, false, old ) end
+end
+-- ---- walls: his chain, and he on it, only go straight over ground one can walk on [M: not a man who jumps walls] ----
+-- The places on the straight line from a to b (metres from a) where a wall begins; look every half metre
+M.wallStep, M.wallOff = 0.5, 0.6
+M.Walls = function( id, a, b )
+  local m, list, was = modifier_Branson_Passive, {}, false
+  local far = math.max( 0.01, flat( a, b ) )
+  local dx, dy = ( b.x - a.x ) / far, ( b.y - a.y ) / far
+  for i = 1, math.floor( far / m.wallStep ) do
+    local d = i * m.wallStep
+    local at = nVector.create( a.x + dx * d, a.y + dy * d, a.z )
+    local found, free = nLocomotion.GetClosestPosition( id, at )
+    local wall = not found or free == nil or flat( free, at ) > m.wallOff
+    if wall and not was then list[ #list + 1 ] = d - m.wallStep end
+    was = wall
+  end
+  return list
 end
 -- who stands on the line from a to b between the two shares of it, within width
 local function onLine( s, a, b, low, high, width )
@@ -211,17 +241,26 @@ local function take( s, x, who, ease )
   dx, dy = dx / far, dy / far
   local side = ( at.x - x.from.x ) * -dy + ( at.y - x.from.y ) * dx       -- left or right of the line, a little of it stays
   side = math.max( -q.hookWide, math.min( q.hookWide, side ) ) * 0.6
-  m.Hook( s, who, x.carrier, dx * q.ahead - dy * side, dy * q.ahead + dx * side, -m.lift, ease, x.long - ( now() - x.start ) )
+  local long, along = x.long, ( at.x - x.from.x ) * dx + ( at.y - x.from.y ) * dy
+  for _, wall in ipairs( x.walls or {} ) do                                -- let go at the first wall on their way; the shield flies on [M]
+    if wall > along - 0.5 then long = math.min( long, math.max( 0, wall - q.ahead - 0.5 ) / q.returnSpeed ) break end
+  end
+  long = long - ( now() - x.start )
+  if long > 0.03 or x.walls == nil or #x.walls == 0 then
+    m.Hook( s, who, x.carrier, dx * q.ahead - dy * side, dy * q.ahead + dx * side, -m.lift, ease, long )
+  end
 end
 M.Throw = function( s, way, far, qRank )
   local from = nGameObject.GetPosition( s.id )
+  local wall = M.Walls( s.id, from, nVector.create( from.x + way.x * far, from.y + way.y * far, from.z ) )[ 1 ]   -- it lands just before a wall
+  if wall ~= nil then far = math.max( 1, wall ) end
   local to = nVector.create( from.x + way.x * far, from.y + way.y * far, from.z )
   local found, free = nLocomotion.GetClosestPosition( s.id, to )
   if found and free ~= nil then to = free end
   local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, rank = qRank, start = now(), type = s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) }
   s.shield = x
   local q = ability_Branson_Q_Slam
-  x.long = fly( s, x, from, to, q.speed )
+  x.long = fly( s, x, from, to, math.max( 1, flat( from, to ) ) / q.flight )
   local wait = nAbility.GetRankedValue( q.cooldown, qRank ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
   nAbility.SetCooldownRemaining( s.id, wait, q.me )
 end
@@ -237,6 +276,7 @@ M.Recall = function( s, hook )
     local short = math.min( far * 0.9, q.dropAt + q.ahead ) / far          -- it stops where those it brings are let go
     x.phase, x.start, x.from, x.hooked = "back", now(), x.pos, {}
     x.to = nVector.create( me.x + ( x.pos.x - me.x ) * short, me.y + ( x.pos.y - me.y ) * short, me.z )
+    x.walls = modifier_Branson_Passive.Walls( s.id, x.from, x.to )
     x.long = fly( s, x, x.from, x.to, q.returnSpeed )
     for _, who in ipairs( inHook( s, x.from, me ) ) do take( s, x, who, q.scoop ) end   -- those next to it on his side go first
     if alive( s.id ) then nGameObject.SetOverlayAnimationState( s.id, modifier_Branson_Passive.pulls[ s.held ] ) end
@@ -249,6 +289,7 @@ end
 local function runShield( s, t )
   local q, m, x = ability_Branson_Q_Slam, modifier_Branson_Passive, s.shield
   if x == nil then return end
+  runChain( s, x )
   if x.phase == "out" then
     if t - x.start >= x.long then
       x.phase, x.at = "planted", t
@@ -275,8 +316,12 @@ local function runShield( s, t )
     if share >= 1 then wipeShield( s ) end
   end
 end
-M.Smash = function( s, spot, eRank )
+-- around the point where his shield comes down, e.ahead in front of him
+M.Smash = function( s, eRank )
   local e, m = ability_Branson_E_Pull, modifier_Branson_Passive
+  local at, face = nGameObject.GetPosition( s.id ), nGameObject.GetFacing( s.id )
+  local flatly = math.max( 0.01, math.sqrt( face.x * face.x + face.y * face.y ) )
+  local spot = nVector.create( at.x + face.x / flatly * e.ahead, at.y + face.y / flatly * e.ahead, at.z )
   local times = stronger( s, e.fullCharge )
   show( s, "branson_smash", spot )
   for _, who in ipairs( near( s, spot, e.radius[ 1 ] ) ) do

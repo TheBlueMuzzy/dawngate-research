@@ -7,7 +7,8 @@ local E = ability_Branson_E_Pull
 E.damage = { 50, 85, 120, 155, 190 }  -- the held shield's type
 E.damageCoefficient = 0.4             -- + this much of his Power
 E.fullCharge = 0.15                   -- + this much at 100 charge (15%)
-E.radius = { 5.5 }                    -- the smash
+E.radius = { 5.5 }                    -- the smash ...
+E.ahead = 2                           -- ... around a point this far in front of him, where his shield comes down [M]
 E.cooldown = { 14, 13, 12, 11, 10 }
 E.speed = 65
 E.stopsShort = 1.5                    -- he lands this far before the shield
@@ -61,13 +62,14 @@ E[ nAbilityFns.Tick ] = function( p )
   local s = m.State( me )
   if s.bulwark ~= nil or s.spin ~= nil or s.throwing then return false end
   local planted = s.shield ~= nil and s.shield.phase == "planted"
+  if planted and #m.Walls( me, nGameObject.GetPosition( me ), s.shield.pos ) > 0 then planted = false end   -- a wall between: he smashes where he stands
   if planted and m.Rooted( me ) then return false end
   if not nAbility.PayCooldownAndMana( true, true ) then return false end
   if not planted then
     nGameObject.SetAnimationState( me, m.SlamMove( me ) )
     nThread.WaitForXSeconds( e.windup, p.snapshot )
     if nGameObject.IsAlive( me ) and not m.Stunned( me ) and s.bulwark == nil and s.spin == nil then
-      m.Smash( s, nGameObject.GetPosition( me ), p.rank )
+      m.Smash( s, p.rank )
     end
     return
   end
@@ -87,7 +89,7 @@ E[ nAbilityFns.Tick ] = function( p )
   end
   s.pulling = nil
   if not nGameObject.IsAlive( me ) then return end
-  m.Smash( s, nGameObject.GetPosition( me ), p.rank )
+  m.Smash( s, p.rank )
 end
 E[ nAbilityFns.Deactivate ] = function( p )
   local s = branson and branson[ tostring( p.myObjectID ) ]

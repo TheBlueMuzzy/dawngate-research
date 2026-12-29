@@ -12,8 +12,10 @@ Q.damage = { 60, 95, 130, 165, 200 }  -- the slam, the held shield's type
 Q.damageCoefficient = 0.5             -- + this much of his Power
 Q.fullCharge = 0.15                   -- + this much at 100 charge (15%)
 Q.cooldown = { 10, 9, 8, 7, 6 }       -- starts when the shield leaves his arm
-Q.windup = 0.15
-Q.speed = 80                          -- out, metres a second: the farthest slam lands 0.33 s after it left his arm [M: 100 was oppressive, 45 really slow, "75% or 85%"]
+Q.windup = 0.5                        -- he stops: the shield drops behind him, swings up over his head ... (make.js HEAVE is the same) [M]
+Q.flight = 0.2                        -- ... and whips down: seconds to where it lands, near or far
+Q.warn = false                        -- true: everyone sees a ring where it will land [M: "Maybe not right now. let's test it"]
+Q.stunned = 1                         -- stunned in the wind-up: seconds until he can try again
 Q.returnSpeed = 60                    -- back; the hooked travel with it [M: the same 80% of 75]
 Q.planted = 10                        -- seconds until it comes back by itself
 Q.recastAfter = 0.3                   -- pressed again sooner after it planted: it comes back at this moment
@@ -35,8 +37,8 @@ Q.descriptors = nBit.Or( nDescriptors.IsAoE, nDescriptors.IsPhysicalDamage )
 Q.hasteCoefficient = 0.5
 Q.shouldPursue = false
 Q.castBeyond = true
-Q.requiresAgent = false
-Q.allowsMovement = true
+Q.requiresAgent = true
+Q.allowsMovement = false
 Q.faceTargetOnCreate = true
 Q.icon = "Heroes/Sculptor/branson/icons/branson_q.dds"
 Q.backIcon = "Heroes/Sculptor/branson/icons/branson_q_back.dds"
@@ -81,16 +83,25 @@ Q[ nAbilityFns.Tick ] = function( p )
   dx, dy = dx / far, dy / far
   far = math.max( q.nearest, math.min( q.range[ 1 ], far ) )
   s.throwing = true
-  nGameObject.SetAnimationState( me, m.SlamMove( me ) )
+  nLocomotion.Stop( me )
+  nGameObject.SetAnimationState( me, m.heaves[ s.held ] )
+  if q.warn then
+    local wall = m.Walls( me, from, nVector.create( from.x + dx * far, from.y + dy * far, from.z ) )[ 1 ]
+    local lands = wall and math.max( 1, wall ) or far
+    nEffect.CreateEffect( false, nUtil.GetAsset( "branson_q_warning.ServerEventDef" ), kObjIDNone, nVector.create( from.x + dx * lands, from.y + dy * lands, from.z ), kZeroVector, me, s.team, 0, kObjIDNone, kZeroVector, 0 )
+  end
   nThread.WaitForXSeconds( q.windup, p.snapshot )
   s.throwing = nil
   if not nGameObject.IsAlive( me ) or m.Stunned( me ) or s.bulwark ~= nil or s.spin ~= nil then  -- stopped before it left his arm
-    nAbility.SetCooldownRemaining( me, 1, q.me )
+    nAbility.SetCooldownRemaining( me, q.stunned, q.me )
     return false
   end
   m.Throw( s, nVector.create( dx, dy, 0 ), far, p.rank )
 end
 Q[ nAbilityFns.Deactivate ] = function( p )
   local s = branson and branson[ tostring( p.myObjectID ) ]
-  if s ~= nil then s.throwing = nil end
+  if s ~= nil and s.throwing then                       -- a stun broke it off
+    s.throwing = nil
+    nAbility.SetCooldownRemaining( p.myObjectID, ability_Branson_Q_Slam.stunned, ability_Branson_Q_Slam.me )
+  end
 end

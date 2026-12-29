@@ -231,6 +231,183 @@
         "loop": false,
         "blendIn": 0.1
       },
+      "heave_sanctum": {
+        "from": "guardian",
+        "anim": "guardian_w_idle1",
+        "mirror": false,
+        "loop": false,
+        "blendIn": 0.06,
+        "still": true,
+        "length": 1.1,
+        "point": {
+          "arm_1_L_1": [
+            -0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.5,
+            -0.35
+          ]
+        },
+        "keys": [
+          {
+            "at": 0.2,
+            "turn": -36,
+            "lean": -14,
+            "point": {
+              "arm_1_R_1": [
+                0.35,
+                -0.4,
+                -0.95
+              ],
+              "arm_2_R_1": [
+                0.12,
+                -0.35,
+                -1
+              ],
+              "arm_3_R_1": [
+                0.12,
+                -0.35,
+                -1
+              ]
+            }
+          },
+          {
+            "at": 0.27,
+            "turn": -36,
+            "lean": -14,
+            "point": {
+              "arm_1_R_1": [
+                0.35,
+                -0.45,
+                -0.92
+              ],
+              "arm_2_R_1": [
+                0.12,
+                -0.45,
+                -0.95
+              ],
+              "arm_3_R_1": [
+                0.12,
+                -0.45,
+                -0.95
+              ]
+            }
+          },
+          {
+            "at": 0.4,
+            "turn": -12,
+            "lean": -16,
+            "point": {
+              "arm_1_R_1": [
+                0.5,
+                -0.25,
+                0.85
+              ],
+              "arm_2_R_1": [
+                0.2,
+                -0.55,
+                0.85
+              ],
+              "arm_3_R_1": [
+                0.2,
+                -0.55,
+                0.85
+              ]
+            }
+          },
+          {
+            "at": 0.5,
+            "turn": 10,
+            "lean": 4,
+            "point": {
+              "arm_1_R_1": [
+                0.3,
+                0.45,
+                0.85
+              ],
+              "arm_2_R_1": [
+                0.05,
+                0.6,
+                0.8
+              ],
+              "arm_3_R_1": [
+                0.05,
+                0.6,
+                0.8
+              ]
+            }
+          },
+          {
+            "at": 0.6,
+            "turn": 26,
+            "lean": 30,
+            "point": {
+              "arm_1_R_1": [
+                0.15,
+                0.85,
+                -0.45
+              ],
+              "arm_2_R_1": [
+                -0.05,
+                0.8,
+                -0.6
+              ],
+              "arm_3_R_1": [
+                -0.05,
+                0.8,
+                -0.6
+              ]
+            }
+          },
+          {
+            "at": 0.8,
+            "turn": 24,
+            "lean": 27,
+            "point": {
+              "arm_1_R_1": [
+                0.15,
+                0.85,
+                -0.5
+              ],
+              "arm_2_R_1": [
+                -0.05,
+                0.8,
+                -0.6
+              ],
+              "arm_3_R_1": [
+                -0.05,
+                0.8,
+                -0.6
+              ]
+            }
+          },
+          {
+            "at": 1.1,
+            "turn": 0,
+            "lean": 0,
+            "point": {
+              "arm_1_R_1": [
+                0.5,
+                0.1,
+                -0.85
+              ],
+              "arm_2_R_1": [
+                0.2,
+                0.45,
+                -0.85
+              ],
+              "arm_3_R_1": [
+                0.2,
+                0.45,
+                -0.85
+              ]
+            }
+          }
+        ]
+      },
       "pull_sanctum": {
         "from": "raider",
         "anim": "raider_r_yank_outtro",
@@ -343,6 +520,183 @@
         "mirror": true,
         "loop": false,
         "blendIn": 0.1
+      },
+      "heave_sentinel": {
+        "from": "guardian",
+        "anim": "guardian_w_idle1",
+        "mirror": true,
+        "loop": false,
+        "blendIn": 0.06,
+        "still": true,
+        "length": 1.1,
+        "point": {
+          "arm_1_R_1": [
+            0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.5,
+            -0.35
+          ]
+        },
+        "keys": [
+          {
+            "at": 0.2,
+            "turn": 36,
+            "lean": -14,
+            "point": {
+              "arm_1_L_1": [
+                -0.35,
+                -0.4,
+                -0.95
+              ],
+              "arm_2_L_1": [
+                -0.12,
+                -0.35,
+                -1
+              ],
+              "arm_3_L_1": [
+                -0.12,
+                -0.35,
+                -1
+              ]
+            }
+          },
+          {
+            "at": 0.27,
+            "turn": 36,
+            "lean": -14,
+            "point": {
+              "arm_1_L_1": [
+                -0.35,
+                -0.45,
+                -0.92
+              ],
+              "arm_2_L_1": [
+                -0.12,
+                -0.45,
+                -0.95
+              ],
+              "arm_3_L_1": [
+                -0.12,
+                -0.45,
+                -0.95
+              ]
+            }
+          },
+          {
+            "at": 0.4,
+            "turn": 12,
+            "lean": -16,
+            "point": {
+              "arm_1_L_1": [
+                -0.5,
+                -0.25,
+                0.85
+              ],
+              "arm_2_L_1": [
+                -0.2,
+                -0.55,
+                0.85
+              ],
+              "arm_3_L_1": [
+                -0.2,
+                -0.55,
+                0.85
+              ]
+            }
+          },
+          {
+            "at": 0.5,
+            "turn": -10,
+            "lean": 4,
+            "point": {
+              "arm_1_L_1": [
+                -0.3,
+                0.45,
+                0.85
+              ],
+              "arm_2_L_1": [
+                -0.05,
+                0.6,
+                0.8
+              ],
+              "arm_3_L_1": [
+                -0.05,
+                0.6,
+                0.8
+              ]
+            }
+          },
+          {
+            "at": 0.6,
+            "turn": -26,
+            "lean": 30,
+            "point": {
+              "arm_1_L_1": [
+                -0.15,
+                0.85,
+                -0.45
+              ],
+              "arm_2_L_1": [
+                0.05,
+                0.8,
+                -0.6
+              ],
+              "arm_3_L_1": [
+                0.05,
+                0.8,
+                -0.6
+              ]
+            }
+          },
+          {
+            "at": 0.8,
+            "turn": -24,
+            "lean": 27,
+            "point": {
+              "arm_1_L_1": [
+                -0.15,
+                0.85,
+                -0.5
+              ],
+              "arm_2_L_1": [
+                0.05,
+                0.8,
+                -0.6
+              ],
+              "arm_3_L_1": [
+                0.05,
+                0.8,
+                -0.6
+              ]
+            }
+          },
+          {
+            "at": 1.1,
+            "turn": 0,
+            "lean": 0,
+            "point": {
+              "arm_1_L_1": [
+                -0.5,
+                0.1,
+                -0.85
+              ],
+              "arm_2_L_1": [
+                -0.2,
+                0.45,
+                -0.85
+              ],
+              "arm_3_L_1": [
+                -0.2,
+                0.45,
+                -0.85
+              ]
+            }
+          }
+        ]
       },
       "pull_sentinel": {
         "from": "raider",
@@ -522,9 +876,241 @@
       }
     },
     "effects": {
-      "branson_chain": {
+      "branson_chain_1": {
         "width": 3,
-        "repeat": 8,
+        "repeat": 0.394,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_2": {
+        "width": 3,
+        "repeat": 0.788,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_3": {
+        "width": 3,
+        "repeat": 1.182,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_4": {
+        "width": 3,
+        "repeat": 1.576,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_5": {
+        "width": 3,
+        "repeat": 1.97,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_6": {
+        "width": 3,
+        "repeat": 2.364,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_7": {
+        "width": 3,
+        "repeat": 2.758,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_8": {
+        "width": 3,
+        "repeat": 3.152,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_9": {
+        "width": 3,
+        "repeat": 3.545,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_10": {
+        "width": 3,
+        "repeat": 3.939,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_11": {
+        "width": 3,
+        "repeat": 4.333,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_12": {
+        "width": 3,
+        "repeat": 4.727,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_13": {
+        "width": 3,
+        "repeat": 5.121,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_14": {
+        "width": 3,
+        "repeat": 5.515,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_15": {
+        "width": 3,
+        "repeat": 5.909,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_16": {
+        "width": 3,
+        "repeat": 6.303,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_17": {
+        "width": 3,
+        "repeat": 6.697,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_18": {
+        "width": 3,
+        "repeat": 7.091,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_19": {
+        "width": 3,
+        "repeat": 7.485,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_20": {
+        "width": 3,
+        "repeat": 7.879,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_21": {
+        "width": 3,
+        "repeat": 8.273,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_22": {
+        "width": 3,
+        "repeat": 8.667,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_23": {
+        "width": 3,
+        "repeat": 9.061,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_24": {
+        "width": 3,
+        "repeat": 9.455,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_25": {
+        "width": 3,
+        "repeat": 9.848,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_26": {
+        "width": 3,
+        "repeat": 10.242,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_27": {
+        "width": 3,
+        "repeat": 10.636,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_28": {
+        "width": 3,
+        "repeat": 11.03,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_29": {
+        "width": 3,
+        "repeat": 11.424,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_30": {
+        "width": 3,
+        "repeat": 11.818,
         "from": "raider_default_R_chainLink_return_effect",
         "textures": {
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
@@ -911,6 +1497,39 @@
       "branson_pull_hit": {
         "from": "raider_default_R_pull_hit_effect",
         "sound": "Play_Raider_Ult_hit"
+      },
+      "branson_q_warning": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "life": [
+              0.75,
+              0.75
+            ],
+            "size": [
+              10.87
+            ],
+            "turn": [
+              0,
+              1
+            ],
+            "alpha": [
+              0.2,
+              0.9,
+              0.9,
+              0
+            ],
+            "color": [
+              [
+                1,
+                0.25,
+                0.15
+              ]
+            ]
+          }
+        ]
       },
       "branson_spin_arms": {
         "from": "artificer_default_spin_armGlow",
