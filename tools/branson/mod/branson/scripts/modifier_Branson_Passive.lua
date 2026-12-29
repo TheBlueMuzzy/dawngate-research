@@ -50,8 +50,7 @@ M.auras = { nUtil.SPID( "branson_sentinel_aura" ), nUtil.SPID( "branson_sanctum_
 M.stands = { nUtil.SPID( "branson_stand_sentinel" ), nUtil.SPID( "branson_stand_sanctum" ) }
 M.runs = { nUtil.SPID( "branson_run_sentinel" ), nUtil.SPID( "branson_run_sanctum" ) }
 M.stops = { nUtil.SPID( "branson_stop_sentinel" ), nUtil.SPID( "branson_stop_sanctum" ) }
-M.twirls = { nUtil.SPID( "branson_twirl_sentinel" ), nUtil.SPID( "branson_twirl_sanctum" ) }   -- Q held: the other arm swings its shield round overhead, standing ...
-M.twirlRuns = { nUtil.SPID( "branson_twirlrun_sentinel" ), nUtil.SPID( "branson_twirlrun_sanctum" ) }   -- ... and running
+M.twirls = { nUtil.SPID( "branson_twirl_sentinel" ), nUtil.SPID( "branson_twirl_sanctum" ) }   -- Q held: he turns, the other arm out with its shield on the chain
 M.slams = { nUtil.SPID( "branson_slam_sentinel" ), nUtil.SPID( "branson_slam_sanctum" ) }
 M.pulls = { nUtil.SPID( "branson_pull_sentinel" ), nUtil.SPID( "branson_pull_sanctum" ) }   -- Kahgen's heave: over his legs' own move
 M.spinning = nUtil.SPID( "branson_spin_round" )   -- R: arms out, turning; the chains and their shields are parts of his body that only this move shows
@@ -806,7 +805,7 @@ local function stance( s )
   end
   if s.twirl ~= nil then
     nGameObject.SetOverrideAnimationState( s.id, index.Idle, m.twirls[ s.held ] )
-    nGameObject.SetOverrideAnimationState( s.id, index.Move, m.twirlRuns[ s.held ] )
+    nGameObject.SetOverrideAnimationState( s.id, index.Move, m.twirls[ s.held ] )
     nGameObject.SetOverrideAnimationState( s.id, index.MoveStop, m.twirls[ s.held ] )
     return
   end

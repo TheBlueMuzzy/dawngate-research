@@ -319,3 +319,4 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - OPEN for Muzzy: should the slam deal the thrown shield's type too? (kit says held shield's)
 ### [M] 2026-12-29 ~14:55: "the healing needs to be increased by double from the ult"
 - DONE: 10 / 18 / 26 (+10% of Power) per charge = 1000 / 1800 / 2600 (+1000%) for the full 100.
+- [M] ~15:00, on the preview with the arm swinging overhead: "his arm is not doing good things ... we just spin HIM, like petrus, and the shield swings outward from him. because that is currently ugly af". DONE: he turns as in R, one arm straight out, chain a little behind it, 0.5 s a turn = one hit. Overhead swinging is OUT.
