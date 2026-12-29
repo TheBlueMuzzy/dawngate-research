@@ -6,8 +6,8 @@ ability_Branson_E_Pull = nAbility.create()
 local E = ability_Branson_E_Pull
 
 -- ===== values to play with =====
-E.damage = { 50, 85, 120, 155, 190 }  -- the held shield's type
-E.damageCoefficient = 0.4             -- + this much of his Power
+E.damage = { 60, 95, 130, 165, 200 }  -- the held shield's type
+E.damageCoefficient = 0.5             -- + this much of his Power
 E.fullCharge = 0.15                   -- + this much at 100 charge (15%)
 E.radius = { 5.5 }                    -- the smash ...
 E.ahead = 2                           -- ... around a point this far in front of him, where his shield comes down [M]
