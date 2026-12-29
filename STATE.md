@@ -2,7 +2,7 @@
 
 **Making or changing a shaper? Read `notes/new-shaper/HOW-TO.md` first** (set-up, animation, effects, sound, balance, tests, each with its why). Add to it when something new is learned.
 
-## ▶ RESUME HERE (laptop, 2026-12-29 ~15:00): BRANSON, Q = hold to spin, release to throw, BUILT BUT NOT TESTED (match tests wait until no Dawngate is open: spin.lua is the new one, then all others; then the real client). Never push it live into a running match: it needs the new launcher + moves (Restart Beryl). R heal doubled (live in his match). Plan, his words, open question: end of notes/new-shaper/BRANSON.md. Also open: fast W taps for players on another PC; pushing to GitHub fails from this laptop
+## ▶ RESUME HERE (laptop, 2026-12-29 ~15:50): BRANSON, Q = hold to spin HIM, release to throw, BUILT and tested (all match tests, real client); Muzzy plays it. To confirm by him: lands on his cursor (a parked test window has no real cursor). Open questions to him + numbers: end of notes/new-shaper/BRANSON.md. Also open: fast W taps for players on another PC; pushing to GitHub fails from this laptop
 
 ## (earlier) (laptop, 2026-12-28 ~05:00): BRANSON, the second new shaper. Branch dev/branson
 - Muzzy went to bed: "make it work fully by morning. no stopping. just go. modify the same launcher/client as the Beryl one". Autonomous: numbers and edge cases are Claude's; the ART is NOT ("who cares for now", he has another Claude modelling it). Tonight = the whole kit working on a white body with stand-in shields, in C:/Games/Beryl-Dev. Kit, plan, rules: notes/new-shaper/BRANSON.md (read first). How it is done: BERYL.md.

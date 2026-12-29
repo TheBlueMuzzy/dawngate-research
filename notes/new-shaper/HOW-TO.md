@@ -25,6 +25,8 @@ Paths: repo = `dev/research/dawngate`; launcher source = `C:/Games/Beryl-Dev/sou
 - **Look at the chest first.** Raina's stance stands sideways: "in front of the chest" is another direction standing than running. Each needs its own numbers.
 - Something on a forearm that faces the wrong way: try 7 roll angles side by side (`variants.sh`) instead of guessing.
 - **Weight = waiting.** Drop, stay, lean in, pull, and the heavy thing follows late on a long chain. Same total time without the wait looks light.
+- **Arms do big moves badly, whole bodies do them well.** Muzzy threw out a heave from the arm and a swing overhead ("ugly af"); turning the whole shaper with the arm straight
+  out (`still` + `round`, as in the ult) he likes. Let what hangs at the end trail a little behind the arm: it looks heavy.
 - A move and its script share times (Q.windup = HEAVE in make.js). Change both.
 - Preview: `rig/poses.sh`, then `node tools/branson/art/serve.js ...` and `hero.html?moves=/branson/own.json`. Seconds instead of the 5 minutes the game takes.
 - Walking: `forward` turns hips and chest to where he goes.
@@ -49,6 +51,8 @@ Paths: repo = `dev/research/dawngate`; launcher source = `C:/Games/Beryl-Dev/sou
 - **Pulling enemies:** attach them to the same carrier as the hook, so they move with it and not after it.
 - **Walls:** ask with an unseen scout that slides ahead (`M.Free`, learned from Weaver's Q). The two obvious functions count bodies as walls.
 - Blue aiming circle on hover: `castType = Burst` with a `radius`; `Self` shows none.
+- **Hold to aim, release to throw** (Branson's Q): a SelfCast, as an aimed one is refused when the cursor is on a wall or too far (match tests don't
+  see that!); `ClientOnAbilityRequest` on his own screen puts the cursor into `p.targetPosition`; the launcher presses once more on release. A growing circle = a drawn ring whose size curve is the growth, made on his own screen only.
 - **Holding a key:** the game only tells the match a key went down. The launcher counts taps and holds and writes them into `keys.lua`, which the match runs every
   0.05 s (`heldkeys_direct.go`, `M.Told`). Why not key presses: the game loses fast ones.
 - Client and match have different numbers for the same shaper: never send an object's number from one to the other.

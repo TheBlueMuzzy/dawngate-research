@@ -624,10 +624,10 @@ index a11d45a..43adebe 100644
  func startProcess(exe string, o StartOptions) (*Game, error) {
 diff --git a/server/internal/launcher/heldkeys.go b/server/internal/launcher/heldkeys.go
 new file mode 100644
-index 0000000..79d73ca
+index 0000000..6c8488e
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys.go
-@@ -0,0 +1,111 @@
+@@ -0,0 +1,122 @@
 +package launcher
 +
 +import (
@@ -651,11 +651,13 @@ index 0000000..79d73ca
 +	heldKeysLog string
 +)
 +
-+// heldKeys are the keys such abilities are on, W and R, and how long a hold can last. After that the script counts the key
++// heldKeys are the keys such abilities are on, W, R and Q, and how long a hold can last. After that the script counts the key
 +// as up by itself and its coming up is not told: so if a press ever gets lost, down and up are right again by then.
 +var (
-+	heldKeys     = []byte{'W', 'R'}
-+	heldKeysMost = []time.Duration{3500 * time.Millisecond, 9 * time.Second}
++	heldKeys     = []byte{'W', 'R', 'Q'}
++	heldKeysMost = []time.Duration{3500 * time.Millisecond, 9 * time.Second, 3 * time.Second}
++	// Q aims: letting go is always told by a press, for only a press brings the cursor along, and a hold that lasts too long too
++	heldKeysAim = 2
 +)
 +
 +const (
@@ -722,6 +724,15 @@ index 0000000..79d73ca
 +	at          time.Duration // not before this
 +}
 +
++// ranOut says once that a hold has lasted as long as it can.
++func (k *heldKey) ranOut(now, most time.Duration) bool {
++	if !k.down || !k.ours || now-k.since < most {
++		return false
++	}
++	k.ours, k.last = false, now // its coming up is nothing any more
++	return true
++}
++
 +// step says whether to press the key in the game now. most is how long a hold can last.
 +func (k *heldKey) step(down, inGame bool, now, most time.Duration) bool {
 +	if down && !k.down {
@@ -741,10 +752,10 @@ index 0000000..79d73ca
 +}
 diff --git a/server/internal/launcher/heldkeys_direct.go b/server/internal/launcher/heldkeys_direct.go
 new file mode 100644
-index 0000000..66336b0
+index 0000000..16bebfd
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_direct.go
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,111 @@
 +package launcher
 +
 +import (
@@ -777,6 +788,8 @@ index 0000000..66336b0
 +
 +	n, taps, ups int
 +	hold         bool
++	qDowns, qUps int // Q went down, came up
++	qWas, qOurs  bool
 +	ours         [2]bool // W, R: went down in the game
 +	was          [2]bool
 +	since, wrote time.Duration
@@ -795,13 +808,28 @@ index 0000000..66336b0
 +func (k *keyFile) text() string {
 +	s := fmt.Sprintf("branson_file, branson_token = nGameSimulator.GetGameTime(), %q", k.token)
 +	if k.id != "" {
-+		s += fmt.Sprintf("\nif branson and modifier_Branson_Passive and modifier_Branson_Passive.Told then modifier_Branson_Passive.Told(%q, %d, %d, %t, %d) end",
-+			k.id, k.n, k.taps, k.hold, k.ups)
++		s += fmt.Sprintf("\nif branson and modifier_Branson_Passive and modifier_Branson_Passive.Told then modifier_Branson_Passive.Told(%q, %d, %d, %t, %d, %d, %d) end",
++			k.id, k.n, k.taps, k.hold, k.ups, k.qDowns, k.qUps)
 +	}
 +	return s + "\n"
 +}
 +
-+// step takes what the keys do now.
++// stepQ takes what Q does now.
++func (k *keyFile) stepQ(down, inGame bool) {
++	switch {
++	case down && !k.qWas:
++		if k.qOurs = inGame; inGame {
++			k.qDowns++
++			k.dirty = true
++		}
++	case !down && k.qWas && k.qOurs:
++		k.qUps++
++		k.dirty = true
++	}
++	k.qWas = down
++}
++
++// step takes what W and R do now.
 +func (k *keyFile) step(w, r, inGame bool, now time.Duration) {
 +	for i, down := range [2]bool{w, r} {
 +		if down && !k.was[i] {
@@ -841,10 +869,10 @@ index 0000000..66336b0
 +}
 diff --git a/server/internal/launcher/heldkeys_direct_test.go b/server/internal/launcher/heldkeys_direct_test.go
 new file mode 100644
-index 0000000..d91541d
+index 0000000..efd0217
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_direct_test.go
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,79 @@
 +package launcher
 +
 +import (
@@ -891,12 +919,18 @@ index 0000000..d91541d
 +	if k.hold || k.taps != 20 || k.ups != 1 {
 +		t.Fatalf("let go: hold %v, %d taps, %d ups", k.hold, k.taps, k.ups)
 +	}
++	for _, down := range []bool{true, true, false, false, true} {
++		k.stepQ(down, true)
++	}
++	if k.qDowns != 2 || k.qUps != 1 {
++		t.Fatalf("Q: %d downs, %d ups", k.qDowns, k.qUps)
++	}
 +	run(80, true, true, false)
 +	run(80, false, false, true)
 +	if k.taps != 20 || k.ups != 1 {
 +		t.Fatal("a press in another window counted")
 +	}
-+	if b, _ := os.ReadFile(path); !strings.Contains(string(b), `Told("77", `) || !strings.Contains(string(b), ", 20, false, 1)") {
++	if b, _ := os.ReadFile(path); !strings.Contains(string(b), `Told("77", `) || !strings.Contains(string(b), ", 20, false, 1, 2, 1)") {
 +		t.Fatalf("the file: %s", b)
 +	}
 +}
@@ -920,10 +954,10 @@ index 0000000..d91541d
 +}
 diff --git a/server/internal/launcher/heldkeys_test.go b/server/internal/launcher/heldkeys_test.go
 new file mode 100644
-index 0000000..5d3c98b
+index 0000000..d0b692a
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_test.go
-@@ -0,0 +1,126 @@
+@@ -0,0 +1,145 @@
 +package launcher
 +
 +import (
@@ -1050,12 +1084,31 @@ index 0000000..5d3c98b
 +		}
 +	}
 +}
++
++// Q aims: one press when it comes up, or one when it was held too long, never both.
++func TestHeldKeyRunsOut(t *testing.T) {
++	const most = 3 * time.Second
++	for _, held := range []time.Duration{100 * time.Millisecond, time.Second, 5 * time.Second} {
++		var k heldKey
++		n := 0
++		var at time.Duration
++		for now := time.Duration(0); now < 7*time.Second; now += 5 * time.Millisecond {
++			press := k.step(now < held, true, now, most)
++			if k.ranOut(now, most) || press {
++				n, at = n+1, now
++			}
++		}
++		if n != 1 || at > min(held, most)+100*time.Millisecond {
++			t.Errorf("held %v: %d presses, the last at %v", held, n, at)
++		}
++	}
++}
 diff --git a/server/internal/launcher/heldkeys_windows.go b/server/internal/launcher/heldkeys_windows.go
 new file mode 100644
-index 0000000..1d5a136
+index 0000000..a9747ff
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_windows.go
-@@ -0,0 +1,105 @@
+@@ -0,0 +1,113 @@
 +package launcher
 +
 +import (
@@ -1130,7 +1183,7 @@ index 0000000..1d5a136
 +			s, _, _ := procGetAsyncKeyState.Call(0x11) // VK_CONTROL
 +			ctrl = s&0x8000 != 0
 +		}
-+		var downs [2]bool
++		var downs [3]bool
 +		for i, vk := range heldKeys {
 +			down := strings.IndexByte(held, vk) >= 0
 +			if fake == "" {
@@ -1138,19 +1191,27 @@ index 0000000..1d5a136
 +				down = s&0x8000 != 0
 +			}
 +			downs[i] = down
-+			if keys[i].step(down, front && !ctrl, time.Since(began), heldKeysMost[i]) && (file == nil || file.id == "") {
++			at := time.Since(began)
++			press := keys[i].step(down, front && !ctrl, at, heldKeysMost[i])
++			if i == heldKeysAim {
++				press = keys[i].ranOut(at, heldKeysMost[i]) || press
++			} else if file != nil && file.id != "" {
++				press = false
++			}
++			if press {
 +				pressKey(pid, vk)
 +			}
 +		}
 +		if file != nil {
 +			file.step(downs[0], downs[1], front && !ctrl, time.Since(began))
++			file.stepQ(downs[heldKeysAim], front && !ctrl)
 +			file.write(time.Since(began))
 +		}
 +	}
 +}
 +
 +// heldKeyScans are the keys' scan codes, as the keyboard's own messages carry them.
-+var heldKeyScans = map[byte]uintptr{'W': 0x11, 'R': 0x13}
++var heldKeyScans = map[byte]uintptr{'W': 0x11, 'R': 0x13, 'Q': 0x10}
 +
 +// pressKey gives the game's window a key press. It is sent, not posted: a posted one would also type the letter into an
 +// open chat line (the game's message loop makes characters of posted keys).

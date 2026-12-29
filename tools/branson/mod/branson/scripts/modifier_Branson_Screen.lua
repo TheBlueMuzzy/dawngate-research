@@ -45,3 +45,10 @@ A[ nAbilityFns.ClientEvent ] = function( p )
   end
   if string.sub( p.eventID, 7, 7 ) == "k" then branson_file_token = string.sub( p.eventID, 8 ) end
 end
+-- every press of Q takes the cursor along: the one when the key comes up says where to throw (Beryl's Q does it so)
+A[ nAbilityFns.ClientOnAbilityRequest ] = function( p )
+  if p.abilityRequestAbilityGUID == ability_Branson_Q_Slam.me and p.myObjectID == nClient.GetMyPlayerObjectId() then
+    return kObjIDNone, nClient.GetMouseoverShootingPosition()
+  end
+  return p.abilityRequestTarget, p.abilityRequestTargetPosition
+end

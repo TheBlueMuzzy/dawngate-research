@@ -320,3 +320,6 @@ Parked: Weaver as a next shaper → WEAVER.md.
 ### [M] 2026-12-29 ~14:55: "the healing needs to be increased by double from the ult"
 - DONE: 10 / 18 / 26 (+10% of Power) per charge = 1000 / 1800 / 2600 (+1000%) for the full 100.
 - [M] ~15:00, on the preview with the arm swinging overhead: "his arm is not doing good things ... we just spin HIM, like petrus, and the shield swings outward from him. because that is currently ugly af". DONE: he turns as in R, one arm straight out, chain a little behind it, 0.5 s a turn = one hit. Overhead swinging is OUT.
+- BUILT 15:50, seen in the real client: spin, growing circle, throw, auto throw at 3 s, stuck. Q is a SelfCast (an aimed one was refused by the client), the cursor comes from modifier_Branson_Screen's ClientOnAbilityRequest. NOT seen: landing on a moving real cursor.
+- Hooked enemies are now set down at the exact spot (modifier_Branson_Hook, pull.stop): at 90 m/s they slid 2 m past walls.
+- OPEN to Muzzy: 1 slam's damage type (held or thrown shield) 2 E without a planted shield: smash around him or 2 m ahead (circle is around him).

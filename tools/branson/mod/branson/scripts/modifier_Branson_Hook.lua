@@ -30,12 +30,15 @@ H[ nAbilityFns.Activate ] = function( p )
   end
 end
 H[ nAbilityFns.Tick ] = function( p )
-  if p.pull ~= nil then nThread.WaitForXSeconds( p.pull.long, kObjIDNone ) end
+  if p.pull ~= nil then
+    nThread.WaitForXSeconds( p.pull.long, kObjIDNone )
+    p.there = true                       -- all the way, not broken off
+  end
 end
 H[ nAbilityFns.Deactivate ] = function( p )
   if not p.hangs or not nObjectManager.IsValidObject( p.myObjectID ) then return end
   nLocomotion.DetachObject( p.myObjectID )
-  local at = nGameObject.GetPosition( p.myObjectID )          -- never left inside a wall
+  local at = p.there and p.pull.stop or nGameObject.GetPosition( p.myObjectID )          -- never left inside a wall
   local found, free = nLocomotion.GetClosestPosition( p.myObjectID, at )
   nLocomotion.TeleportToPositionAndFacing( p.myObjectID, found and free or at, nGameObject.GetFacing( p.myObjectID ) )
   nLocomotion.Stop( p.myObjectID )

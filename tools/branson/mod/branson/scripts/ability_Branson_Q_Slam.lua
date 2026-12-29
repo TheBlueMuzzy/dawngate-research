@@ -37,9 +37,9 @@ Q.scoop = 0                           -- seconds to get there. Not 0 = they trai
 Q.dropAt = 2.5                        -- the hooked land this far in front of him
 -- ===============================
 
-Q.interfaceType = nAbilityInterfaceType.TerrainPoint
-Q.castType = nAbilityCastType.Circle
-Q.controlsType = nAbilityControlsType.SmartCastOnly   -- a press counts at once, with the cursor where it is
+-- a cast on himself is never refused ("Invalid target area", "Out of range"), whatever the cursor is on; modifier_Branson_Screen puts the cursor into it
+Q.interfaceType = nAbilityInterfaceType.SelfCast
+Q.castType = nAbilityCastType.Self
 Q.castOnTopFlags = nCastOnTopFlags.CastOnTop
 Q.cooldownType = nCooldownType.Manual
 Q.revealType = nAbilityRevealType.Always

@@ -143,12 +143,13 @@ M.CanMove = function( who )
 end
 -- the target hangs on what pulls it (the thing the shield flies on, or himself), so both move as one
 --   on = that thing, x, y, z = its place next to it, ease = seconds to get to that place, long = seconds until it is let go
-M.Hook = function( s, who, on, x, y, z, ease, long )
+--   stop = where it is then, to the point: at 90 m/s it moves 3 m from one frame to the next (nil: where it happens to be)
+M.Hook = function( s, who, on, x, y, z, ease, long, stop )
   local m, q = modifier_Branson_Passive, ability_Branson_Q_Slam
   if not alive( who ) or not m.CanMove( who ) then return false end
   if flat( nGameObject.GetPosition( s.id ), nGameObject.GetPosition( who ) ) <= q.dropAt + 0.2 then return true end       -- already with him
   s.hooks = s.hooks or {}
-  s.hooks[ tostring( who ) ] = { on = on, x = x, y = y, z = z, ease = ease, long = math.max( 0.05, long ) }
+  s.hooks[ tostring( who ) ] = { on = on, x = x, y = y, z = z, ease = ease, long = math.max( 0.05, long ), stop = stop }
   nModifier.RequestModifier( who, s.id, m.hookMod, s.p.snapshot, 1, kZeroVector, nil )
   show( s, "branson_pull_hit", nil, who )
   return true
@@ -261,9 +262,11 @@ local function take( s, x, who, ease )
   local left = far - along
   local free = left > 0.5 and m.Free( who, nVector.create( dx, dy, 0 ), left ) or left
   if free < left then long = math.min( long, math.max( 0, along + free - q.ahead ) / q.returnSpeed ) end   -- let go at the first wall on their way; the shield flies on [M]
+  local gone = q.returnSpeed * long + q.ahead
+  local stop = nVector.create( x.from.x + dx * gone - dy * side, x.from.y + dy * gone + dx * side, at.z )
   long = long - ( now() - x.start )
-  if long > 0.03 then
-    m.Hook( s, who, x.carrier, dx * q.ahead - dy * side, dy * q.ahead + dx * side, -m.lift, ease, long )
+  if long > 0.03 or ( free >= left and left > 0.3 ) then
+    m.Hook( s, who, x.carrier, dx * q.ahead - dy * side, dy * q.ahead + dx * side, -m.lift, ease, long, stop )
   end
 end
 local function coolQ( s, qRank )
@@ -642,18 +645,28 @@ local function settleQ( s, t )
   if key.open and t - ( k.qdAt or -9 ) < 0.4 then
     k.qdAt = nil
     key.open = nil
-    if startTwirl( s, t ) and key.spot ~= nil then modifier_Branson_Passive.Fling( s, key.spot ) end
+    if startTwirl( s, t ) and key.spot ~= nil and k.qu >= k.qd then      -- a short tap: already up again. Else that press was an older one's end
+      modifier_Branson_Passive.Fling( s, key.spot ) end
     key.spot = nil
   end
   if s.twirl ~= nil and k.qu >= k.qd then                -- it is up: the press with the cursor comes any moment
     s.twirl.up = s.twirl.up or t
-    if t - s.twirl.up > 0.3 then modifier_Branson_Passive.Fling( s, nil ) end
+    local x = s.twirl
+    if x.spot ~= nil and t - x.spotAt < 0.4 then modifier_Branson_Passive.Fling( s, x.spot )
+    elseif t - x.up > 0.3 then modifier_Branson_Passive.Fling( s, nil ) end
   end
 end
 M.KeyQ = function( s, abilityRank, spot )
   local key, t = s.q, now()
   key.rank = abilityRank
-  if s.twirl ~= nil then return M.Fling( s, spot ) end
+  local x = s.twirl
+  if x ~= nil then
+    if direct( s, t ) and s.keys.qu < s.keys.qd and t - x.since < ability_Branson_Q_Slam.hold - 0.2 then
+      x.spot, x.spotAt = spot, t                           -- the file still says down: thrown when it says up; an older press that came late throws nothing
+      return
+    end
+    return M.Fling( s, spot )
+  end
   if t < ( key.deaf or 0 ) then return end
   if not direct( s, t ) then return startTwirl( s, t ) end
   if key.open and t - key.heardAt <= 0.4 then key.spot = spot else key.open, key.heardAt, key.spot = true, t, nil end
