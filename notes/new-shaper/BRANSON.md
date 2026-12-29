@@ -220,3 +220,6 @@ Tools: `free_stats.js` (vim of free stats, his match 2026-12-28 13:46 replayed: 
 - Walk: launcher move option `forward` (make.js FORWARD .7), only `run`; the free arm follows the chest halfway.
 - Level-up lines: ~rankUpText<label>.<token>~ in the text (labels in make.js). Beryl's texts have none either: offered.
 - To watch his match: tools' live.lua is read every 2 s; C:/Games/Branson-Test/watch/ (probe.py logs each W/R press; `node tools/beryl/live.js` puts the normal file back).
+- [M] ~01:27: "the taunt feels like it's too short ... Try using rammus duration of taunt scaling" -> 1.2/1.4/1.6/1.8/2 s (Frenzying Taunt, LoL wiki; was 1/1.2/1.4/1.6/1.8); the hold lasts as long. "let's do 17m for ult radius" -> 17 (R script, make.js, tomod.js SPIN). Beryl's level-up lines: yes -> in her mod.json, own labels 0x4d5a0100-0104.
+- [M] expects: physical damage with the physical shield up charges, magic doesn't. It does work so (hosttest/passive.lua): only the held type, shapers and towers fully, minions and monsters 40%, none while spinning, true damage none.
+- NOT YET RUN after these changes (his match was open): match tests hold, w, r, numbers, passive; real client: walk, no hook, Ctrl+W/R, and whether our own labels (0x4d5b0100, 0x4d5a01xx) show in the level-up text.

@@ -8,7 +8,7 @@ local W = ability_Branson_W_Shields
 W.tap = 0.25                                 -- let go sooner than this = a tap; Bulwark starts 0.05 s later
 W.block = { 0.50, 0.55, 0.60, 0.65, 0.70 }   -- of the held shield's damage type
 W.heal = { 0.20, 0.225, 0.25, 0.275, 0.30 }  -- of what Bulwark blocked, as Health
-W.taunt = { 1, 1.2, 1.4, 1.6, 1.8 }          -- seconds the taunt lasts, and so how long he can hold it: letting go or a stun ends both [M]
+W.taunt = { 1.2, 1.4, 1.6, 1.8, 2 }          -- as Rammus [M]. Seconds the taunt lasts, and so how long he can hold it: letting go or a stun ends both [M]
 W.radius = { 8 }                             -- the taunt's reach
 W.immune = 6                                 -- seconds after a taunt ended until the same enemy can be taunted again
 W.burst = { 40, 65, 90, 115, 140 }           -- letting go hits everyone in the taunt's reach, the held shield's type ...

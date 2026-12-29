@@ -63,7 +63,7 @@ const TAUNT = 8, wave = (c, late) => { const at = Array.from({ length: 13 }, (_,
 const drawn = (...layers) => ({ from: FROM, layers })
 const BOTH = [.85, .4, .55]
 const rim = c => ({ picture: 'spark', light: true, life: [.2, .45], rate: [110], ring: SPIN, ringWidth: .06, at: [0, 0, 1.4], speed: [1, 3], size: [.5, .4, 0], sizeVary: .4, alpha: [.8, .6, 0], color: [c] })
-const SPIN = 19.9   // R's reach: 75% of Q's 26.5 (ability_Branson_R_Spin.lua, tomod.js)
+const SPIN = 17   // R's reach [M] (ability_Branson_R_Spin.lua, tomod.js)
 const effects = {
   branson_chain: { width: 3, repeat: 8, from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
     ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) },
