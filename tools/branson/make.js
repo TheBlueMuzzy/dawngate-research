@@ -79,7 +79,7 @@ const effects = {
   branson_q_warning: drawn({ picture: 'ring_edge', ground: true, life: [.75, .75], size: [+(5 * W).toFixed(2)], turn: [0, 1], alpha: [.2, .9, .9, 0], color: [[1, .25, .15]] }),
   branson_spin_arms: { from: 'artificer_default_spin_armGlow', scale: 2.6 },
   branson_spin_hit: { from: 'artificer_default_spin_impact', sound: 'Play_Artificer_E_hit' },
-  ...Object.fromEntries(Object.entries(KINDS).map(([k, c]) => ['branson_shot_' + k, drawn({ picture: 'spark', light: true, life: [.25, .4], rate: [90], speed: [0, .6], size: [1.6, 1, 0], alpha: [1, .8, 0], color: [mix(c, .5), c] })])),
+  ...Object.fromEntries(Object.entries(KINDS).map(([k, c]) => ['branson_shot_' + k, drawn({ picture: 'spark', light: true, life: [.25, .4], rate: [90], speed: [0, .6], size: [3.4, 2.4, 0], alpha: [1, .8, 0], color: [mix(c, .1), c] })])),
   branson_blast: { ...drawn(ring(SPIN, ORANGE, .5, [1, .9, .4, 0], .1), ring(SPIN, PURPLE, .7, [1, .9, .4, 0], .05), dust(40, 3, [12, 30]), sparks(60, ORANGE, [16, 42], .7), sparks(60, PURPLE, [16, 42], .7)), sound: 'Play_KOM_E_big_pod_land' },
   branson_spin: drawn({ picture: 'ring_edge', ground: true, life: [2, 2], size: [+(SPIN * W).toFixed(2)], turn: [0, 1], alpha: [.22], color: [BOTH] }, rim(ORANGE), rim(PURPLE)),
 }
@@ -138,7 +138,9 @@ const unit = v => v.map(x => x / Math.hypot(...v)), away = (v, wide) => [v.map(x
 const MOTE = {
   sentinel: (at, out) => { const [dirMin, dirMax] = away(unit(out), .25); return { picture: 'mote_sentinel', light: true, life: [.35, .7], rate: [6], at, dirMin, dirMax, speed: [2, 4.5], drag: 1.5, size: [1.5, 1.1, 0], sizeVary: .4, alpha: [0, 1, .7, 0], color: [[1, .75, .4], ORANGE], stretch: 1.5 } },
   sanctum: (at, out) => { const [dirMin, dirMax] = away(unit(out), .8); return { picture: 'mote_sanctum', light: true, life: [1, 2], rate: [2], at, dirMin, dirMax, speed: [.2, .7], size: [.4, 1.7, 1.3, 0], sizeVary: .5, alpha: [0, 1, .8, 0], color: [[.9, .75, 1], PURPLE], turnVary: .1 } } }
-for (const k in MARKS) for (const part in MARKS[k]) { const m = MARKS[k][part]; effects[`branson_motes_${part}_${k}`] = { ...drawn(...m.rim.map((at, i) => MOTE[k](at, m.out[i]))), from: "warlock_knight_passive_glow_sparks_effect_sentinel", bone: m.bone } }
+// on his arm they say that a shot is loaded (W's tap), so they must be seen at a glance
+const loaded = m => ({ ...m, rate: m.rate.map(v => v * 3), size: m.size.map(v => +(v * 1.6).toFixed(2)) })
+for (const k in MARKS) for (const part in MARKS[k]) { const m = MARKS[k][part]; effects[`branson_motes_${part}_${k}`] = { ...drawn(...m.rim.map((at, i) => part === 'arm' ? loaded(MOTE[k](at, m.out[i])) : MOTE[k](at, m.out[i]))), from: "warlock_knight_passive_glow_sparks_effect_sentinel", bone: m.bone } }
 const riders = { finger_1_R_1: { on: 'arm_2_R_1', fold: [...NO_SCRIPT, 'spin_round'] }, finger_1_L_1: { on: 'arm_2_L_1', fold: [...NO_SCRIPT, 'spin_round'] },
   lid_1_R_1: { on: 'arm_2_R_1', fold: ['heave_sanctum'] }, lid_1_L_1: { on: 'arm_2_L_1', fold: ['heave_sentinel'] },   // the shields on his arms
   eye_1_R_1: { on: 'arm_3_R_1', level: true, only: ['heave_sanctum'] }, eye_1_L_1: { on: 'arm_3_L_1', level: true, only: ['heave_sentinel'] },   // off his arm, on a short chain (tomod.js LEASH)

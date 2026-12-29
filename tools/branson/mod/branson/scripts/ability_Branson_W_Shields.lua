@@ -17,7 +17,7 @@ W.slows = { 0.30, 0.50 }                     -- Sentinel: slows this much, at 0 
 W.slowLasts = 1.5                            -- ... for this many seconds
 W.silences = { 0.5, 1 }                      -- Sanctum: silences this many seconds, at 0 and at 100 charge
 W.loads = 0                                  -- seconds from the swap until the shot is ready. His backup if tapping W all the time is too strong [M]: try 2 to 4
-W.shotSpeed = 70
+W.shotSpeed, W.shotGains = 70, 20           -- metres per second, and what it gains each second
 W.slow = 0.15                                -- he walks this much slower
 -- ===============================
 

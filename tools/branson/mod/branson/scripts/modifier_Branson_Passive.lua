@@ -370,7 +370,7 @@ local function answer( s, t )
     one.much = one.kind == 1 and between( w.slows ) or nil
     local at = nGameObject.GetPosition( s.id )
     local shot = nProjectile.SpawnHomingProjectile( m, s.p, s.p.snapshot, m.carrier, s.id, nVector.create( at.x, at.y, at.z + 1.8 ), one.who, 0, 0, fx( "branson_shot_" .. m.colours[ one.kind ] ),
-      kNullAsset, kNullAsset, w.shotSpeed, 20, 0, 0, 0, 0, 0, 0, nil, 1, 1, kZeroVector, 0, 0, 0 )
+      kNullAsset, kNullAsset, w.shotSpeed, w.shotGains, 0, 0, 0, 0, 0, 0, nil, 1, 1, kZeroVector, 0, 0, 0 )
     one.object = shot and nProjectile.GetProjectileObject( shot )
     one.lands = t + math.max( 0.1, flat( at, nGameObject.GetPosition( one.who ) ) / w.shotSpeed )
     s.shots[ #s.shots + 1 ] = one
