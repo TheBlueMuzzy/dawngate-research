@@ -272,3 +272,9 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - "charge has to impact all abilities in some way" → Q, E damage; W tap slow 30 to 50%, silence 0.5 to 1 s; W hold blocks up to 10 points more; R runs on it; regen (doubled: 6%) and Haste.
 - R heals 20/30/40% of missing Health per 100 charge spent spinning, only with an enemy in it. W's heal is gone. W taunts who walks in, for what is left of the hold.
 - Watch in play: Q and E clear minions faster still (his own worry at 21 min, before this).
+
+**2026-12-29, ~04:00, Muzzy's new idea for W's tap (THOUGHTS FIRST, NOT BUILT; "let's try this. give me your thoughts first"):**
+- The front strip (built) can be spammed, and a lockout per enemy "feels hard to track and could be confusing if the vfx happen but the effect doesn't".
+- Instead: a swap loads ONE shot. The next enemy shaper to hit him with the held shield's damage type gets a dot fired from the aura: Sentinel (physical) slows, Sanctum (magic) silences. Strength by charge after that hit. An unused shot is lost on swapping.
+- My thoughts: the type rule mostly limits the silence by itself (a silenced mage can't cast the next spell), but not the slow (a basic attack comes about every second, two taps reload it at once, the slow lasts 1.5 s). My pick: his idea + a 4 s reload on BRANSON, not on enemies (aura shines when loaded, dull when not); swapping stays free. Only shapers fire it, no ticking damage.
+- Muzzy: hit data from his match says nothing about this decision. Judge it by design, then by play.
