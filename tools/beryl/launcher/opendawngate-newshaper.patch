@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..379a144
+index 0000000..233e58a
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,495 @@
+@@ -0,0 +1,498 @@
 +package content
 +
 +import (
@@ -104,6 +104,9 @@ index 0000000..379a144
 +	Still   bool    `json:"still,omitempty"`   // only its first moment, held
 +	Length  float64 `json:"length,omitempty"`  // seconds, when not its own
 +	Round   float64 `json:"round,omitempty"`   // turns around the shaper's own middle in that time, against the clock seen from above
++	// Forward turns hips and chest towards where the shaper faces: 0 as borrowed, 1 all the way. Their swing stays, and so
++	// does the way legs, arms and head point.
++	Forward float64 `json:"forward,omitempty"`
 +	// Point are bones that point another way than in the borrowed move: x to its right, y forward, z up.
 +	Point map[string][3]float64 `json:"point,omitempty"`
 +}
@@ -338,7 +341,7 @@ index 0000000..379a144
 +		}
 +	}
 +	for k, v := range n.Moves {
-+		if !(v.Length >= 0 && v.Length <= 20) || !(math.Abs(v.Round) <= 20) || len(v.Point) > 32 {
++		if !(v.Length >= 0 && v.Length <= 20) || !(math.Abs(v.Round) <= 20) || !(v.Forward >= 0 && v.Forward <= 1) || len(v.Point) > 32 {
 +			return fmt.Sprintf("moves.%s: a length of 0 to 20 seconds, a round of 20 turns at most, 32 points at most", k)
 +		}
 +		for b, p := range v.Point {
@@ -838,10 +841,10 @@ index 0000000..5d3c98b
 +}
 diff --git a/server/internal/launcher/heldkeys_windows.go b/server/internal/launcher/heldkeys_windows.go
 new file mode 100644
-index 0000000..066be29
+index 0000000..8641fed
 --- /dev/null
 +++ b/server/internal/launcher/heldkeys_windows.go
-@@ -0,0 +1,76 @@
+@@ -0,0 +1,82 @@
 +package launcher
 +
 +import (
@@ -893,13 +896,19 @@ index 0000000..066be29
 +		} else {
 +			front = windowPid(ForegroundWindow()) == pid
 +		}
++		// Ctrl + the key levels the ability up: the game casts nothing, so there is nothing to let go of either
++		ctrl := strings.IndexByte(held, '^') >= 0
++		if fake == "" {
++			s, _, _ := procGetAsyncKeyState.Call(0x11) // VK_CONTROL
++			ctrl = s&0x8000 != 0
++		}
 +		for i, vk := range heldKeys {
 +			down := strings.IndexByte(held, vk) >= 0
 +			if fake == "" {
 +				s, _, _ := procGetAsyncKeyState.Call(uintptr(vk))
 +				down = s&0x8000 != 0
 +			}
-+			if keys[i].step(down, front, time.Since(began), heldKeysMost[i]) {
++			if keys[i].step(down, front && !ctrl, time.Since(began), heldKeysMost[i]) {
 +				pressKey(pid, vk)
 +			}
 +		}
@@ -3647,10 +3656,10 @@ index 0000000..1cc8b11
 +}
 diff --git a/server/internal/setup/skins/newmoves.go b/server/internal/setup/skins/newmoves.go
 new file mode 100644
-index 0000000..60183dd
+index 0000000..82b61e7
 --- /dev/null
 +++ b/server/internal/setup/skins/newmoves.go
-@@ -0,0 +1,393 @@
+@@ -0,0 +1,464 @@
 +package skins
 +
 +// A new shaper's borrowed moves (content.NewShaper.Moves; Beryl-Dev, not in OpenDawngate): another shaper's animation put
@@ -3864,6 +3873,69 @@ index 0000000..60183dd
 +	return o
 +}
 +
++// sideways is how far a line from the left bone to the right one is turned from straight across, seen from above, on
++// average over the poses (radians, against the clock).
++func (m *mover) sideways(poses []rigPose, left, right int) float64 {
++	var x, y float64
++	for _, p := range poses {
++		w := m.to.world(p)
++		dx, dy := w[right][12]-w[left][12], w[right][13]-w[left][13]
++		if l := math.Hypot(dx, dy); l > 1e-6 {
++			x, y = x+dx/l, y+dy/l
++		}
++	}
++	return math.Atan2(y, x)
++}
++
++// forward turns hips and chest by that share of how far they stand sideways; legs and head keep pointing as they do, and so
++// does an arm that v.Point points. The other arm follows the chest halfway, or it would cross behind his back.
++func (m *mover) forward(poses []rigPose, v content.NewMove) error {
++	share := v.Forward
++	b := map[string]int{}
++	for i, n := range m.to.Names {
++		b[n] = i + 1
++	}
++	for _, n := range []string{"spine_1_C_1", "spine_2_C_1", "spine_3_C_1", "leg_1_L_1", "leg_1_R_1", "arm_1_L_1", "arm_1_R_1"} {
++		if b[n] == 0 {
++			return fmt.Errorf("forward: no bone %s", n)
++		}
++	}
++	hips := -share * m.sideways(poses, b["leg_1_L_1"]-1, b["leg_1_R_1"]-1)
++	chest := -share * m.sideways(poses, b["arm_1_L_1"]-1, b["arm_1_R_1"]-1)
++	turns := map[string]float64{"spine_1_C_1": hips, "spine_2_C_1": (hips + chest) / 2, "cloth_1_C_1": (hips + chest) / 2,
++		"spine_3_C_1": chest, "clavicle_1_L_1": chest, "clavicle_1_R_1": chest}
++	for _, side := range []string{"_L_", "_R_"} {
++		if _, ok := v.Point["arm_1"+side+"1"]; ok {
++			continue
++		}
++		for _, n := range m.to.Names {
++			if strings.Contains(n, side) && (strings.HasPrefix(n, "arm_") || strings.HasPrefix(n, "finger_")) {
++				turns[n] = chest / 2
++			}
++		}
++	}
++	for k, p := range poses {
++		w := m.to.world(p)
++		for i, n := range m.to.Names {
++			w[i] = stiff(w[i])
++			if a, ok := turns[n]; ok {
++				s, c := math.Sincos(a)
++				w[i] = mulRow(w[i], [16]float64{c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1})
++			}
++		}
++		q := make([][4]float64, len(p.q))
++		for i := range w {
++			l := w[i]
++			if d := m.to.Parent[i]; d >= 0 {
++				l = mulRow(l, stiffInverse(w[d]))
++			}
++			q[i] = turnOf(l)
++		}
++		poses[k].q = q
++	}
++	return nil
++}
++
 +// movedBanim is like (a .banim of to's) playing a, the other's animation.
 +func (m *mover) movedBanim(like []byte, name string, a *Anim, v content.NewMove, riders []rider, folded func(string) bool) ([]byte, error) {
 +	t, err := bmdl.Parse(like)
@@ -3879,13 +3951,21 @@ index 0000000..60183dd
 +		length = v.Length
 +	}
 +	times := frameTimes(length, int(math.Ceil(length*moveRate))+1)
-+	var poses []rigPose
++	var poses, raw []rigPose
 +	for _, x := range times {
 +		from := x / length * a.Length
 +		if v.Still {
 +			from = 0
 +		}
-+		p, err := m.pose(m.at(a, from, v.Mirror), v, x/length)
++		raw = append(raw, m.at(a, from, v.Mirror))
++	}
++	if v.Forward > 0 {
++		if err := m.forward(raw, v); err != nil {
++			return nil, err
++		}
++	}
++	for i, x := range times {
++		p, err := m.pose(raw[i], v, x/length)
 +		if err != nil {
 +			return nil, err
 +		}
