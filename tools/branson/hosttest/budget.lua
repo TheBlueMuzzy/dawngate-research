@@ -16,4 +16,4 @@ S[8]=function() told() return 1.08 end
 S[9]=function() release() return .8 end
 S[10]=function() took('to the end') ok(T.hits==6,'six hits') ok(near(T.a/T.all,1,.03),'spin + slam = %.0f%% of a tap',100*T.a/T.all) ok(near(T.z/T.slam,.2,.02),'the slam alone %.0f%% (20%%)',100*T.z/T.slam) T.full=100 begin() return .1 end
 S[11]=function() release() return .8 end
-S[12]=function() took('tapped, 100 charge') ok(near(T.a/T.all,1.4,.05),'full charge: %.0f%%',100*T.a/T.all) end
+S[12]=function() took('tapped, 100 charge') ok(near(T.a/T.all,1.2,.04),'full charge: %.0f%%',100*T.a/T.all) end

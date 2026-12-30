@@ -6,12 +6,12 @@ ability_Branson_E_Pull = nAbility.create()
 local E = ability_Branson_E_Pull
 
 -- ===== values to play with =====
-E.damage = { 90, 140, 195, 245, 300 } -- the type of the shield he isn't holding [M]
-E.damageCoefficient = 0.9             -- + this much of his Power
-E.fullCharge = 0.4                    -- + this much at 100 charge. Tuned so that he equals the bruisers at 30 charge [M] (notes/new-shaper/branson_charge.js)
+E.damage = { 70, 105, 140, 175, 210 }  -- the type of the shield he isn't holding [M]
+E.damageCoefficient = 0.65            -- + this much of his Power
+E.fullCharge = 0.6                    -- + this much at 100 charge: E gains the most from it [M]. With Q: slightly weaker than the bruisers at 0, slightly stronger at 100 [M] (notes/new-shaper/branson_rule.js)
 E.radius = { 5.5 }                    -- the smash ...
 E.ahead = 4                           -- ... around a point this far in front of him, where his shield comes down [M]
-E.cooldown = { 14, 13, 12, 11, 10 }
+E.cooldown = { 11, 10, 9, 8, 7 }
 E.speed = 65
 E.stopsShort = 2                      -- he lands this far behind the big shield, on the side he came from [M]; the smash is around the shield
 E.waitsHome = 0.6                     -- the shield is flying home: he waits for it if it is there this soon, else E does nothing (and has no cooldown)
