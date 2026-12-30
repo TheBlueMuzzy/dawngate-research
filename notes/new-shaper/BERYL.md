@@ -211,7 +211,7 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 
 ### Step 1 BUILT 2026-12-26 ~midnight, NOT SEEN IN THE GAME YET (needs Muzzy: close the normal launcher, start C:/Games/Beryl-Dev/game/Start-Client.exe, This PC, practice match)
 - mod.json has a newShaper block (ours): tools/beryl/mod/beryl/mod.json = the master, copied to C:/Games/Beryl-Dev/game/mods/beryl. It always adds him; no mod has to be picked.
-- Code change: tools/beryl/mod/opendawngate-newshaper.patch (on 4b13cf31c4; = commits on source branch beryl). Heart: server/internal/setup/skins/newshaper.go; list entry: internal/content/newshaper.go.
+- Code change: tools/beryl/launcher/opendawngate-newshaper.patch (on 4b13cf31c4; = commits on source branch beryl). Heart: server/internal/setup/skins/newshaper.go; list entry: internal/content/newshaper.go.
 - Records: beryl.Noun, PC_beryl.Noun / .PlayerClass / .ClassAttributes, beryl.CollectionItem (id 337784481, last), ghost; white copies of model, textures and both pictures in Heroes/Sculptor/beryl/. Tank stats (Desecrator block). Still Renzo: abilities, voice, animations, ability texts, 5 inspiration (resource), minimap icon, skinName (so all his effects work).
 - After a change: copy mod.json over, or rebuild start-client (go build line above + -trimpath -ldflags "-s -w -X dawngate/server/internal/version.release=v1.4") and copy it to game/Start-Client.exe; the launcher builds the copies at its start. Without the launcher: build/mapsetup.exe --mods game/mods [--client] <copy>.
 - game/Start-Client.original.exe = theirs. one_pillar.lua is switched OFF in this folder (Sakari only).

@@ -1,11 +1,13 @@
 # What we changed in OpenDawngate so a mod can add a new shaper
 
+**New here? Read [`FOR-OPENDAWNGATE.md`](FOR-OPENDAWNGATE.md) first:** what this is, how to build it in, what is still missing. This page is the reference.
+
 `opendawngate-newshaper.patch` is the whole difference between
 [OpenDawngateServer](https://github.com/Aisoga/OpenDawngateServer) and the launcher Beryl runs on.
 
 - **Made from:** commit `4b13cf31c4ab08b3f231b03d02d342050b4a9425` (main, 2026-12-23, after v1.4).
-- **Size:** 47 files, about 5,700 lines added and 6 changed. Most of it is in new files.
-- **Licence:** GNU AGPL v3, like OpenDawngate itself (`LICENSE` here). This folder only: the rest of this repository
+- **Size:** 48 files, 5,941 lines added and 6 changed. Most of it is in new files.
+- **Licence:** GNU AGPL v3, like OpenDawngate itself (`LICENSE` here). This folder only (the patch and `example/`): the rest of this repository
   has its own licence.
 - **For OpenDawngate's authors:** take, change, rewrite or leave out any of these launcher changes as you like, with no
   need to ask or to credit us.
@@ -23,7 +25,7 @@ cd server
 go build ./cmd/start-client ./tools/modc ./tools/mapsetup
 ```
 
-Then put `mod/beryl` in the launcher's `mods` folder.
+Then put `example/mods/whitesmith` (the smallest one), `mod/branson` or `mod/beryl` in the launcher's `mods` folder.
 
 ## The idea
 
@@ -66,10 +68,10 @@ back by the match, in the game's log.
 | `white` | The model in plain white, so it can be told apart |
 | `stats` | ClassAttributes numbers that differ from `from` |
 | `abilities` | PlayerClass members (`specialAbility1` = Q, `basicAbility`, `passiveAbility`) to script names |
-| `effects` | New effects by name: silent copies of a shipped one with `hue`, `alpha`, `scale`, `width` and `repeat` (a rope: how wide, how often its picture repeats), `ring` (keep only the ground ring), `end` (a rope or chain: the bone its other end hangs on, on the second object the script names), `bone` (hangs it on that bone; `from` must be an effect that sits on an object) and `sound` (one sound to keep) |
+| `effects` | New effects by name: silent copies of a shipped one with `hue`, `alpha`, `scale`, `width` and `repeat` (a rope: how wide, how often its picture repeats), `ring` (keep only the ground ring), `end` (a rope or chain: the bone its other end hangs on, on the second object the script names), `swap` (the two ends change places: `bone` is then on the object it plays on; the game draws a rope only while that object is on the screen), `bone` (hangs it on that bone; `from` must be an effect that sits on an object) and `sound` (one sound to keep) |
 | `silentEffects` | Copies without their sounds, nothing else changed |
 | `models` | New things by Noun name: a copy of a shipped one (`from`, one mesh) with a mesh (.json) and three textures (.png) from the mod's `art` folder; `animations` (.json) gives it moves of its own, played by scripts as `<model>_<name>` |
-| `moves` | Other shapers' animations on `from`'s skeleton (`newmoves.go`): `{ "slam_left": { "from": "guardian", "anim": "guardian_basic_attack1", "mirror": true, "loop": false, "blendIn": 0.1 } }`; scripts play them as `<key>_slam_left`. Also: `even` (the twist of the arms shared between shoulder and elbow, so the mesh does not pinch there; `newtwist.go`), `still` (only its first moment), `length` (seconds), `round` (whole turns around the shaper in that time), `point` (bones that point another way: `{ "arm_1_L_1": [-1, 0, 0] }`; x = its right, y = forward, z = up). `roll`: degrees a pointed bone turns around its own length, for the whole move or per key. |
+| `moves` | Other shapers' animations on `from`'s skeleton (`newmoves.go`): `{ "slam_left": { "from": "guardian", "anim": "guardian_basic_attack1", "mirror": true, "loop": false, "blendIn": 0.1 } }`; scripts play them as `<key>_slam_left`. Also: `even` (the twist of the arms shared between shoulder and elbow, so the mesh does not pinch there; `newtwist.go`), `still` (only its first moment), `length` (seconds), `round` (whole turns around the shaper in that time), `point` (bones that point another way: `{ "arm_1_L_1": [-1, 0, 0] }`; x = its right, y = forward, z = up). `roll`: degrees a pointed bone turns around its own length, for the whole move or per key. `keys`: poses of its own over time, each with `at` (seconds), `turn` and `lean` of the trunk, `point`, `roll`, `swing`. `forward` (0 to 1): turns hips and chest to where it faces. `hips` (`[11, 5.5, 0.2]`): makes the hips of a run move more, in step with its feet: degrees they turn, degrees they tilt, how far they shift over the standing leg. |
 | `riders` | Bones nothing else hangs on (Renzo's fingers) that go along with another bone (`newriders.go`): `{ "finger_1_R_1": { "on": "arm_2_R_1", "fold": ["selected"] } }`. `at` puts the bone at a point of the mesh, moving along with `on`: a place to hang an effect on (`"at": [1.55, -1.3, 6.6]`). A body piece on such a bone is out of sight in the moves named in `fold` (the base's or its own), or shows only in the shaper's own moves named in `only`. For what must not show where no script runs: shaper select, cards, the end of a match. `level: true` lays it flat the way the bone points (a chain). `turn: { at, axis, every, same }` makes it go round an axle in every move, about `every` seconds a turn (`same: 4`: it looks the same after a quarter) |
 | `body` | Its own body: up to 8 weighted meshes (.mesh, format in `newbody.go`) with their textures, on `from`'s skeleton and animations. Needs `white`, which stays its look when the files are missing. `glow: true` draws a piece as light added to what is behind it (black is clear; diffuse only): an aura. A piece's `name` lets a script hide or show it: `nGameObject.SetMaterialOnOrOff( id, nUtil.SPID( name ), false )` |
 | `quietMoves` | Names of `from`'s animations it plays without what they set off themselves (Renzo's Q holds a mace that way) |
@@ -90,7 +92,7 @@ The generated icons are found at `Heroes/<Hero>/<key>/icons/<name>.dds`.
 
 | File | Job |
 |---|---|
-| `launcher/heldkeys.go`, `heldkeys_windows.go` | Tells a script that a held ability key came up |
+| `launcher/heldkeys.go`, `heldkeys_windows.go`, `heldkeys_match.go`, `heldkeys_direct.go` | Tells a script that a held ability key came up |
 | `content/newshaper.go` | The block, its checks, and adding the shaper to the server's list (`AddNewShapers`), owned by everyone |
 | `setup/modc/newshaper.go` | Reading the block and scripts from the mods folder (`NewShapersIn`), and the mod checker's rule |
 | `setup/newshapers.go` | The setup steps: string table, script package, effects |
@@ -102,6 +104,7 @@ The generated icons are found at `Heroes/<Hero>/<key>/icons/<name>.dds`.
 | `setup/skins/newquiet.go` | Its copies of the base's animations without their events |
 | `setup/skins/newriders.go` | Body pieces that some moves hide, and turning or pointing a borrowed pose |
 | `setup/skins/newmoves.go` | Another shaper's animations put on this one's skeleton, mirrored if asked |
+| `setup/skins/newtwist.go` | Sharing the twist of the arms (`even`) |
 | `setup/skins/newicons.go` | Its own icons, portrait, card and minimap face |
 | `setup/skins/newanims.go` | Their animations: the .banim files and the list of names |
 
@@ -114,6 +117,7 @@ The generated icons are found at `Heroes/<Hero>/<key>/icons/<name>.dds`.
 | `setup/customskins.go` | Adds the string table, and puts our effects in the custom skins' effect package (the game reads only one) |
 | `setup/mods.go` | Adds the script package |
 | `setup/modc/format.go`, `check.go` | The `newShaper` member and its check |
+| `launcher/client.go`, `game_windows.go` | Start the held-key watcher beside the game |
 | `setup/skins/fire.go`, `fxown.go` | The effect copier can also copy decals (the rings on the ground) and change transparency |
 
 `tools/showasset` is a small extra that prints game records as JSON. Changes are marked `Beryl-Dev` in the code.

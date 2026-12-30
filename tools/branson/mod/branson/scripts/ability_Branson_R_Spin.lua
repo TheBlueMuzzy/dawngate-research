@@ -5,7 +5,7 @@ local R = ability_Branson_R_Spin
 
 -- ===== values to play with =====
 R.needs = 100                         -- charge to start: all of it, so charge may fill quickly without R being up all the time [M]
-R.drain = 12.5                        -- charge per second: 100 lasts 8 s
+R.drain = 25                          -- charge per second: 100 lasts 4 s [M 2026-12-30: "4 sec max of spinning", was 8]
 R.every = 0.5                         -- seconds between hits
 -- the spin is there to heal, move and shred, its damage is small; the blast is the big one [M]. All per charge, damage of EACH type
 R.damage = { 0.4, 0.6, 0.8 }          -- the spin, per charge burned
@@ -16,7 +16,7 @@ R.heals = { 0.4, 0.5333, 0.6667 }     -- every charge burned heals this % of his
 R.radius = { 17, 17, 17 }             -- the spin and the hook [M: 19.9 was a little too big] (make.js: SPIN, the length of the chains)
 R.blastRadius = 17
 R.speed = 0.25                        -- he moves this much faster
-R.shred = 0.05                        -- Armor and Magic Resistance lost per hit
+R.shred = 0.1                         -- Armor and Magic Resistance lost per hit: twice as fast, along with the drain [M]
 R.shredMost = 0.25
 R.shredStays = 3
 R.hookTime = 0.25                     -- the shields coming back in; the blast follows

@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "whitesmith",
+  "title": "Whitesmith",
+  "description": "The smallest new shaper: a white Renzo with more health and an attack of its own.",
+  "newShaper": {
+    "key": "whitesmith",
+    "name": "Whitesmith",
+    "about": "A test shaper. Renzo's body in plain white, 75 more health, a basic attack from a script of its own.",
+    "from": "sculptor",
+    "white": true,
+    "stats": { "baseHealth": 615 },
+    "abilities": { "basicAbility": "ability_Whitesmith_Basic" }
+  }
+}

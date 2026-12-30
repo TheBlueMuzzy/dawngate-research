@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..a0ce011
+index 0000000..55b0375
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,532 @@
+@@ -0,0 +1,539 @@
 +package content
 +
 +import (
@@ -112,6 +112,10 @@ index 0000000..a0ce011
 +	// Forward turns hips and chest towards where the shaper faces: 0 as borrowed, 1 all the way. Their swing stays, and so
 +	// does the way legs, arms and head point.
 +	Forward float64 `json:"forward,omitempty"`
++	// Hips makes the hips of a run move more, in step with its feet: degrees they turn to each side (the hip of the leg in front
++	// comes forward), degrees they tilt to each side (the hip over the leg in the air drops), and how far (in the size of the skeleton) they shift over the leg
++	// that stands. Legs, chest and arms keep pointing as they do.
++	Hips [3]float64 `json:"hips,omitempty"`
 +	// Point are bones that point another way than in the borrowed move: x to its right, y forward, z up.
 +	Point map[string][3]float64 `json:"point,omitempty"`
 +	// Roll turns a pointed bone around its own length, in degrees: what hangs on it faces another way.
@@ -195,6 +199,9 @@ index 0000000..a0ce011
 +	Bone string `json:"bone,omitempty"`
 +	// End is the bone its other end hangs on, on the second object a script names (a rope's or chain's). Without it: as shipped.
 +	End string `json:"end,omitempty"`
++	// Swap lets the two ends of a rope change places: Bone is then on the object it plays on and the other end on the second one.
++	// The game draws a rope only while the object it plays on is on the screen.
++	Swap bool `json:"swap,omitempty"`
 +	// Textures are shipped textures it draws, by path, and the name in Pictures it draws instead.
 +	Textures map[string]string `json:"textures,omitempty"`
 +	// Layers draw it from scratch: From gives only the event's form then, and Hue, Alpha, Ring and Textures don't count.
@@ -367,7 +374,7 @@ index 0000000..a0ce011
 +		}
 +	}
 +	for k, v := range n.Moves {
-+		if !(v.Length >= 0 && v.Length <= 20) || !(math.Abs(v.Round) <= 20) || !(v.Forward >= 0 && v.Forward <= 1) || len(v.Point) > 32 || len(v.Keys) > 32 {
++		if !(v.Length >= 0 && v.Length <= 20) || !(math.Abs(v.Round) <= 20) || !(v.Forward >= 0 && v.Forward <= 1) || !(math.Abs(v.Hips[0]) <= 30 && math.Abs(v.Hips[1]) <= 30 && math.Abs(v.Hips[2]) <= 1) || len(v.Point) > 32 || len(v.Keys) > 32 {
 +			return fmt.Sprintf("moves.%s: a length of 0 to 20 seconds, a round of 20 turns at most, 32 points at most", k)
 +		}
 +		for b, p := range v.Point {
@@ -3011,10 +3018,10 @@ index 0000000..e4cd758
 +}
 diff --git a/server/internal/setup/skins/neweffects.go b/server/internal/setup/skins/neweffects.go
 new file mode 100644
-index 0000000..94dbf31
+index 0000000..52861a7
 --- /dev/null
 +++ b/server/internal/setup/skins/neweffects.go
-@@ -0,0 +1,328 @@
+@@ -0,0 +1,339 @@
 +package skins
 +
 +// The new shapers' own effects (content.NewEffect; Beryl-Dev, not in OpenDawngate): a silent copy of a shipped
@@ -3168,6 +3175,15 @@ index 0000000..94dbf31
 +		}
 +		ev.Set("audio", sounds)
 +		pic.Set("name", k)
++		if n.Effects[k].Swap {
++			one, _ := pic.Get("objectHardpoint")
++			two, _ := pic.Get("secondaryObjectHardpoint")
++			if one == nil || two == nil {
++				return fmt.Errorf("effects.%s: swap: %s has no second end", k, n.Effects[k].From)
++			}
++			pic.Set("objectHardpoint", two)
++			pic.Set("secondaryObjectHardpoint", one)
++		}
 +		if bone := n.Effects[k].Bone; bone != "" {
 +			v, _ := pic.Get("objectHardpoint")
 +			on, _ := v.(*assetdata.Object)
@@ -3177,7 +3193,9 @@ index 0000000..94dbf31
 +			on.Set("type", "body part")
 +			on.Set("bodyCap", bone)
 +			on.Set("attached", true)
-+			pic.Set("bRotateWithObject", true)
++			if !n.Effects[k].Swap { // a rope points at its other end
++				pic.Set("bRotateWithObject", true)
++			}
 +		}
 +		if bone := n.Effects[k].End; bone != "" {
 +			v, _ := pic.Get("secondaryObjectHardpoint")
@@ -4137,10 +4155,10 @@ index 0000000..1cc8b11
 +}
 diff --git a/server/internal/setup/skins/newmoves.go b/server/internal/setup/skins/newmoves.go
 new file mode 100644
-index 0000000..8ddb271
+index 0000000..3424773
 --- /dev/null
 +++ b/server/internal/setup/skins/newmoves.go
-@@ -0,0 +1,464 @@
+@@ -0,0 +1,539 @@
 +package skins
 +
 +// A new shaper's borrowed moves (content.NewShaper.Moves; Beryl-Dev, not in OpenDawngate): another shaper's animation put
@@ -4417,6 +4435,76 @@ index 0000000..8ddb271
 +	return nil
 +}
 +
++// hips turns, tilts and shifts the hips in step with the feet (NewMove.Hips). Legs, chest, arms and head keep pointing as they
++// do; the loins go along a third of the way. The lowest foot stays as high as it was, so the body rises and falls a little.
++func (m *mover) hips(poses []rigPose, v content.NewMove) error {
++	b := map[string]int{}
++	for i, n := range m.to.Names {
++		b[n] = i + 1
++	}
++	for _, n := range []string{"spine_1_C_1", "spine_2_C_1", "leg_4_L_1", "leg_4_R_1"} {
++		if b[n] == 0 {
++			return fmt.Errorf("hips: no bone %s", n)
++		}
++	}
++	hip, l, r := b["spine_1_C_1"]-1, b["leg_4_L_1"]-1, b["leg_4_R_1"]-1
++	// one smooth swing a cycle: the first wave in how far the right foot is in front of the left one, and how much higher
++	last := len(poses) - 1 // the last pose is the first one again
++	if last < 4 {
++		return fmt.Errorf("hips: only %d poses", len(poses))
++	}
++	wave := func(axis int) func(int) float64 {
++		var c, s float64
++		for k := 0; k < last; k++ {
++			w := m.to.world(poses[k])
++			d := w[r][12+axis] - w[l][12+axis]
++			si, co := math.Sincos(2 * math.Pi * float64(k) / float64(last))
++			c, s = c+d*co, s+d*si
++		}
++		n := math.Hypot(c, s)
++		if n < 1e-9 {
++			return func(int) float64 { return 0 }
++		}
++		return func(k int) float64 {
++			si, co := math.Sincos(2 * math.Pi * float64(k) / float64(last))
++			return (c*co + s*si) / n
++		}
++	}
++	front, high := wave(1), wave(2)
++	turn := func(share, yaw, tilt float64) [16]float64 { // row vectors, x to the right, y forward, z up
++		s, c := math.Sincos(share * yaw)
++		t, d := math.Sincos(share * tilt)
++		return mulRow([16]float64{d, 0, -t, 0, 0, 1, 0, 0, t, 0, d, 0, 0, 0, 0, 1}, [16]float64{c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1})
++	}
++	for k := range poses {
++		p := poses[k]
++		w := m.to.world(p)
++		floor := lowest(w, m.feet[0])
++		yaw, tilt := front(k)*v.Hips[0]*math.Pi/180, high(k)*v.Hips[1]*math.Pi/180
++		all, part := turn(1, yaw, tilt), turn(1./3, yaw, tilt)
++		for i, n := range m.to.Names {
++			w[i] = stiff(w[i])
++			if i == hip || strings.HasPrefix(n, "cloth_") && m.to.Parent[i] == hip {
++				w[i] = mulRow(w[i], all)
++			} else if n == "spine_2_C_1" || strings.HasPrefix(n, "cloth_") {
++				w[i] = mulRow(w[i], part)
++			}
++		}
++		o := rigPose{t: append([][3]float64(nil), p.t...)}
++		for i := range w {
++			x := w[i]
++			if d := m.to.Parent[i]; d >= 0 {
++				x = mulRow(x, stiffInverse(w[d]))
++			}
++			o.q = append(o.q, turnOf(x))
++		}
++		o.t[0][0] -= high(k) * v.Hips[2] // over the foot that stands
++		o.t[0][2] += floor - lowest(m.to.world(o), m.feet[0])
++		poses[k] = o
++	}
++	return nil
++}
++
 +// movedBanim is like (a .banim of to's) playing a, the other's animation.
 +func (m *mover) movedBanim(like []byte, name string, a *Anim, v content.NewMove, riders []rider, folded func(string) bool) ([]byte, error) {
 +	t, err := bmdl.Parse(like)
@@ -4442,6 +4530,11 @@ index 0000000..8ddb271
 +	}
 +	if v.Forward > 0 {
 +		if err := m.forward(raw, v); err != nil {
++			return nil, err
++		}
++	}
++	if v.Hips != [3]float64{} {
++		if err := m.hips(raw, v); err != nil {
 +			return nil, err
 +		}
 +	}

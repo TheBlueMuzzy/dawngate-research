@@ -70,7 +70,7 @@ All numbers are [C]; they sit at the top of each file in tools/branson/mod/brans
 - Q Chain Slam: 18 m line, 60/95/130/165/200 + 40% Power, up to +30% at full charge, planted 4 s, cooldown 12/11/10/9/8 s from the moment the shield is back. Hook = everyone within 4 m of the shield on his side + along the way, dropped 2.5 m in front of him. Comes back by itself when he is more than 24 m away.
 - E Chain Shield: 50/85/120/155/190 + 40% Power within 5.5 m of where he lands, cooldown 12 to 8 s.
 - W: a tap is under 0.2 s. Bulwark up to 2.5 s, blocks 50-70% of the held type, heals 20-30% of what it blocks, taunt 1 to 1.8 s within 8 m, he is 40% slower.
-- R: drains 12.5 charge a second (100 charge = 8 s). Every 100 charge = 100/160/220 + 60% Power of EACH type; the blast 20% more per charge. Shred 5% a hit, up to 25%, for 3 s. 25% faster.
+- R: drains 25 charge a second (100 charge = 4 s, since 2026-12-30; was 12.5 and 8 s). Every 100 charge = 100/160/220 + 60% Power of EACH type; the blast 20% more per charge. Shred 10% a hit (was 5%), up to 25%, for 3 s. 25% faster.
 - Passive: 1.5% of his max Health blocked = 1 charge (minions and monsters count 40%), 100 charge = 30 Haste. Death halves it.
 - Damage on paper, level 18, 40 Power, half charge: 5 s about 485, 10 s about 970 (four tanks 633 / 1202). A bit lower on purpose: taunt, hook, block and heal. R comes on top. Paper only, not played.
 
@@ -419,4 +419,4 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - Q's icon is grey from the pull on (coolQ with the flight home added).
 - The chain was gone once the shield left the screen: the game draws a rope only while the object it plays on is on the screen. Now it plays on him (`swap` in effects, launcher). Seen: gone at 31 m before, there at 31 and 34 m now.
 - Q held: a thin line grows (art/line.py, "whatever thinness the one in Beryl's kit was": the ring round the pillars, 0.12 m, her blue) and the game's circle (5 m = the slam) goes with the cursor, no farther than the line (modifier_Branson_Screen.lua, as Sakari's W marker does it). Following seen with a stand-in cursor only; the parked test window has no real one.
-- R's drain, ASKED: 100 charge lasts 8 s = 5 / 6.7 / 8.3% of max Health a second; Rebirth 30% in 5 s = 6% a second.
+- R's drain, DECIDED [M]: "let's do 4 sec max of spinning. it increases healing, shred happens faster too, and you don't get to spin for too long." BUILT: R.drain 25 (was 12.5), R.shred 10% a hit (was 5%; all 25% after 1.5 s instead of 2.5). The beat of a hit every half second stays, so each hit and heal is twice as big; all of 100 charge still heals 40/53/67% and does the same damage. Tested: r, charge, numbers, together, keys.
