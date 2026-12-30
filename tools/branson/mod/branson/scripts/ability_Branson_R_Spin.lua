@@ -15,7 +15,7 @@ R.blastCoefficient = 0.0075
 R.heals = { 0.4, 0.5333, 0.6667 }     -- every charge burned heals this % of his max Health, enemy near or not: all 100 = 40 / 53 / 67% [M: "66% (2/3rds)", percent only]
 R.radius = { 17, 17, 17 }             -- the spin and the hook [M: 19.9 was a little too big] (make.js: SPIN, the length of the chains)
 R.blastRadius = 17
-R.speed = 0.25                        -- he moves this much faster
+R.speed = 0                           -- he moves this much faster: not any more [M 2026-12-30: "i dont want it anymore. i am nerfing it a little"; was 25%]
 R.shred = 0.25 / 8                    -- Armor and Magic Resistance lost per hit: all of it only with the 8th, at 3.5 s, with ~12 charge left [M: hold = more shred, let go = bigger burst]
 R.shredMost = 0.25
 R.shredStays = 3
@@ -50,7 +50,6 @@ R[ nAbilityFns.TranslateToken ] = function( p )
   elseif p.token == "blast" then p.translatedToken = nAbility.GetRankedValue( r.blast, p.rank ) * 200
   elseif p.token == "addBlast" then p.translatedToken = power * r.blastCoefficient * 200
   elseif p.token == "healsAll" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank ) * nGameObject.GetMaxHitPoints( p.myObjectID )
-  elseif p.token == "speed" then p.translatedToken = r.speed * 100
   elseif p.token == "shred" then p.translatedToken = r.shredMost * 100
   elseif p.token == "heals" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank )
   elseif p.token == "needs" then p.translatedToken = r.needs end

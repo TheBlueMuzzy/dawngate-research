@@ -2,7 +2,7 @@ S[1]=function() put(T.b,0,0) put(T.e,5,0) put(T.f,0,12) nAttribute.AddAttributeM
 S[2]=function() ok(s().spin==nil,'99 charge: no spin') cast(R) s().charge=100 return .1 end
 S[3]=function() T.h=hp(T.e) cast(R) return .3 end
 S[4]=function() ok(s().spin~=nil,'spinning') ok(near(val(T.b,'PhysicalDamageReduction'),169,.1) and near(val(T.b,'MagicalDamageReduction'),183,.1),'averaged: armor %.0f (169) mr %.0f (183)',val(T.b,'PhysicalDamageReduction'),val(T.b,'MagicalDamageReduction'))
-  ok(s().stands=='spin','the spinning move is on')
+  ok(s().stands=='spin','the spinning move is on') ok(near(val(T.b,'MovementSpeedPercentIncrease'),0),'no faster while spinning: %.2f',val(T.b,'MovementSpeedPercentIncrease'))
   hurt(T.b,T.e,200,'IsPhysicalDamage') p('charge %.1f after 0.3 s and a hit (92)',s().charge) stun(T.b,T.e,2) return .5 end
 S[5]=function() p('stunned while spinning: %s, still spinning %s',tostring(modifier_Branson_Passive.Stunned(T.b)),tostring(s().spin~=nil)) return 1.2 end
 S[6]=function() ok(near(val(T.e,'ArmorReductionPercentDecrease'),-.14,.02) and near(s().charge,50,5),'after 2 s about half the shred, half the charge') p('after 2 s: E lost %.0f, armor %.1f mr %.1f, charge %.1f',T.h-hp(T.e),nAttribute.GetDerivedAttributeValue and val(T.e,'ArmorReductionPercentDecrease') or 0,val(T.e,'MagicResistReductionPercentDecrease'),s().charge)
