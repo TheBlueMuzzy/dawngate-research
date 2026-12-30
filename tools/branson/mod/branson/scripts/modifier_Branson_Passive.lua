@@ -17,7 +17,7 @@ local M = modifier_Branson_Passive
 
 -- ===== values to play with =====
 M.most = 100
-M.healthPerCharge = 0.015    -- damage of the held type worth this part of his max Health (before resistances) = 1 charge
+M.healthPerCharge = 0.027    -- damage of the held type worth this part of his max Health (before resistances) = 1 charge. Tuned on his match of 2026-12-29: out of a fight, after an ult, with about 75 [M]; at 0.015 it was 136 (notes)
 M.fromOthers = 0.4           -- minions and monsters count this much; shapers and towers fully
 M.haste = { 10, 30 }         -- Haste at 100 charge, at level 1 and at level 20, even steps between (30 vim a point in the shop)
 M.regen = 0.06               -- per 5 seconds this part of his max Health, x the part of it that is missing, x charge / 100
@@ -572,7 +572,7 @@ local function runSpin( s, t )
   end
   local spent = math.min( s.charge, r.drain * gone )
   s.charge = s.charge - spent
-  x.heal = ( x.heal or 0 ) + spent * ( nAbility.GetRankedValue( r.heals, x.rank ) + r.healsHealth * nGameObject.GetMaxHitPoints( s.id ) )
+  x.heal = ( x.heal or 0 ) + spent * nAbility.GetRankedValue( r.heals, x.rank ) / 100 * nGameObject.GetMaxHitPoints( s.id )
   if t >= x.next then
     x.next = x.next + r.every
     s.toHeal, x.heal = ( s.toHeal or 0 ) + x.heal, 0       -- in the beat of the hits, so every heal is a number one can see

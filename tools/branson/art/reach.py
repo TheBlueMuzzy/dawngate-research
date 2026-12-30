@@ -8,7 +8,8 @@ app = QGuiApplication([]); N = 1024; mid = QPointF(N / 2, N / 2); R = .46 * N
 TEAL, PALE = QColor(60, 255, 238, 235), QColor(166, 230, 255, 185)
 q = QImage(N, N, QImage.Format_ARGB32); q.fill(QColor(170, 246, 255, 0)); p = QPainter(q); p.setRenderHint(QPainter.Antialiasing)
 g = QRadialGradient(mid, R)
-for at, a in ((0, 23), (.5, 35), (.9, 45), (1, 50)): g.setColorAt(at, QColor(170, 246, 255, a))
+# the game's file says 23 to 50, but drawn as an effect that is a thick mist (seen); this looks like its own
+for at, a in ((0, 3), (.5, 5), (.9, 9), (1, 14)): g.setColorAt(at, QColor(170, 246, 255, a))
 p.setPen(Qt.NoPen); p.setBrush(QBrush(g)); p.drawEllipse(mid, R, R); p.setBrush(Qt.NoBrush)
 OUT, IN = R - 3, R * .937
 for r, wide, c in ((OUT, 6, TEAL), (IN, 3.5, TEAL), (R * .904, 3, PALE)):
