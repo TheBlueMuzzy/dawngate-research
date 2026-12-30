@@ -278,7 +278,7 @@ M.Throw = function( s, way, far, qRank )
   local from = nGameObject.GetPosition( s.id )
   far = math.max( 1, M.Free( s.id, way, far ) )                            -- it lands just before a wall
   local to = nVector.create( from.x + way.x * far, from.y + way.y * far, from.z )
-  local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, rank = qRank, start = now(), type = s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) }
+  local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, rank = qRank, start = now(), type = 3 - s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) }
   s.shield = x
   x.long = lob( s, x, way, to )
   coolQ( s, qRank )
@@ -346,8 +346,8 @@ M.Smash = function( s, eRank, spot )
   local times = stronger( s, e.fullCharge )
   show( s, "branson_smash", spot )
   for _, who in ipairs( near( s, spot, e.radius[ 1 ] ) ) do
-    show( s, "branson_hit_" .. m.colours[ s.held ], nil, who )
-    m.Hit( s, who, e.me, nAbility.GetRankedValue( e.damage, eRank ) * times, e.damageCoefficient * times, s.held )
+    show( s, "branson_hit_" .. m.colours[ 3 - s.held ], nil, who )
+    m.Hit( s, who, e.me, nAbility.GetRankedValue( e.damage, eRank ) * times, e.damageCoefficient * times, 3 - s.held )
   end
 end
 M.Silenced = function( id ) return ( nAttribute.GetAttributeValue( id, nAttributeType.Silence ) or 0 ) > 0 end
@@ -572,7 +572,7 @@ local function runSpin( s, t )
   end
   local spent = math.min( s.charge, r.drain * gone )
   s.charge = s.charge - spent
-  x.heal = ( x.heal or 0 ) + spent * ( nAbility.GetRankedValue( r.heals, x.rank ) + r.healsCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Power ) )
+  x.heal = ( x.heal or 0 ) + spent * ( nAbility.GetRankedValue( r.heals, x.rank ) + r.healsHealth * nGameObject.GetMaxHitPoints( s.id ) )
   if t >= x.next then
     x.next = x.next + r.every
     s.toHeal, x.heal = ( s.toHeal or 0 ) + x.heal, 0       -- in the beat of the hits, so every heal is a number one can see

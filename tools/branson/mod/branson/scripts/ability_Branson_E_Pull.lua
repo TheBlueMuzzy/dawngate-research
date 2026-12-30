@@ -6,7 +6,7 @@ ability_Branson_E_Pull = nAbility.create()
 local E = ability_Branson_E_Pull
 
 -- ===== values to play with =====
-E.damage = { 90, 140, 195, 245, 300 } -- the held shield's type
+E.damage = { 90, 140, 195, 245, 300 } -- the type of the shield he isn't holding [M]
 E.damageCoefficient = 0.9             -- + this much of his Power
 E.fullCharge = 0.4                    -- + this much at 100 charge. Tuned so that he equals the bruisers at 30 charge [M] (notes/new-shaper/branson_charge.js)
 E.radius = { 5.5 }                    -- the smash ...
@@ -18,6 +18,7 @@ E.waitsHome = 0.6                     -- the shield is flying home: he waits for
 E.windup = 0.25                       -- without a planted shield: from the key to the smash
 -- ===============================
 
+E.faceTargetOnCreate = false             -- else the game turns him away as he casts: "in front" was behind him
 E.interfaceType = nAbilityInterfaceType.SelfCast
 E.castType = nAbilityCastType.Burst         -- the blue circle around him while he aims; while a shield is planted modifier_Branson_Screen draws one around that too
 E.cooldownType = nCooldownType.Manual

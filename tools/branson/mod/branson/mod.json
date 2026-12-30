@@ -152,6 +152,7 @@
       "minimap": "icon_minimap.png"
     },
     "pictures": {
+      "aim_ring": "aim_ring.png",
       "ring_edge": "ring_edge.png",
       "spark": "spark.png",
       "smoke": "smoke.png",
@@ -1511,7 +1512,7 @@
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [
           {
-            "picture": "ring_edge",
+            "picture": "aim_ring",
             "ground": true,
             "life": [
               2,
@@ -1525,12 +1526,12 @@
               1
             ],
             "alpha": [
-              0.55
+              1
             ],
             "color": [
               [
-                0.35,
-                0.7,
+                1,
+                1,
                 1
               ]
             ]
@@ -1541,7 +1542,7 @@
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [
           {
-            "picture": "ring_edge",
+            "picture": "aim_ring",
             "ground": true,
             "burst": true,
             "rate": [
@@ -1562,12 +1563,12 @@
               1
             ],
             "alpha": [
-              0.7
+              1
             ],
             "color": [
               [
-                0.35,
-                0.7,
+                1,
+                1,
                 1
               ]
             ]
@@ -1578,7 +1579,7 @@
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [
           {
-            "picture": "ring_edge",
+            "picture": "aim_ring",
             "ground": true,
             "life": [
               2,
@@ -1592,12 +1593,12 @@
               1
             ],
             "alpha": [
-              0.7
+              1
             ],
             "color": [
               [
-                0.35,
-                0.7,
+                1,
+                1,
                 1
               ]
             ]
@@ -4222,16 +4223,16 @@
       "0x0e5354e1": "<font size=\"20\"><b>Branson, Dual Shield Master</b><br></font><font size=\"14\">Branson held the gate alone for a night with two shields: Sentinel, forged to stop steel, and Sanctum, blessed to stop sorcery. Chained to both, he has learned that a wall can also be thrown. Whatever strikes him makes him stronger, and he gives all of it back.</font>",
       "0x4d5b0100": "~3~Taunt Duration",
       "0x4d5b0001": "Chain Slam",
-      "0x4d5b0002": "<b>Hold: spin.</b> The shield Branson isn't holding circles him, dealing <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.tick~</font> (<font color=\"#55FF55\">+~addTick~</font>) damage twice a second, <font color=\"#BB66FF\">Sanctum</font> magical and <font color=\"#FF9933\">Sentinel</font> physical. The longer he holds, the farther he can throw.<br><br><b>Release: slam.</b> Throws it to the cursor for <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage of the held shield's type. It gets stuck for a moment.<br><br><b>Press again: pull.</b> It rips back and hooks enemies in its path. It also returns after ~planted~ seconds or if he walks too far.<br><br>Up to <font color=\"#FFFF99\">~charge~%</font> more damage with charge.",
+      "0x4d5b0002": "<b>Hold: spin.</b> The shield Branson isn't holding circles him, dealing <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.tick~</font> (<font color=\"#55FF55\">+~addTick~</font>) damage twice a second. The longer he holds, the farther he can throw.<br><br><b>Release: slam.</b> Throws it to the cursor for <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage. It gets stuck for a moment.<br><br><b>Press again: pull.</b> It rips back and hooks enemies in its path. It also returns after ~planted~ seconds or if he walks too far.<br><br>Up to <font color=\"#FFFF99\">~charge~%</font> more damage with charge. The damage is magical while he holds <font color=\"#FF9933\">Sentinel</font>, physical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
       "0x4d5b0003": "Hold to spin your spare shield, release to slam it at the cursor, press again to pull it back and hook enemies.",
       "0x4d5b0004": "Chain Shield",
-      "0x4d5b0005": "Branson pulls himself to his planted shield and smashes the ground where he lands. With no shield planted, he smashes the ground where he stands. Deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>The damage is physical while he holds <font color=\"#FF9933\">Sentinel</font>, magical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
+      "0x4d5b0005": "Branson pulls himself to his planted shield and smashes the ground where he lands. With no shield planted, he smashes the ground just in front of him. Deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>The damage is magical while he holds <font color=\"#FF9933\">Sentinel</font>, physical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
       "0x4d5b0006": "Smash the ground around you. If a shield is planted, pull yourself to it first.",
       "0x4d5b0007": "Sentinel & Sanctum",
       "0x4d5b0008": "<b>Tap:</b> swap shields. <font color=\"#FF9933\">Sentinel</font> blocks physical damage, <font color=\"#BB66FF\">Sanctum</font> magical damage. Each swap loads the shield with one shot for the next enemy Shaper who hits him with its damage type, from any distance: <font color=\"#FF9933\">Sentinel</font> slows by ~slowA~% to ~slowB~% for ~precision1.slowLasts~ seconds, <font color=\"#BB66FF\">Sanctum</font> silences for ~precision1.silenceA~ to ~silenceB~ seconds, more with charge. Swapping again loses an unused shot. While a shield is planted, the swap waits until it is back.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for as long as he holds, up to ~precision1.rankUpText0x4d5b0100.taunt~ seconds. Meanwhile Branson takes <font color=\"#FFFF99\">~rankUpTextPercent0x0f7e8b41.block~%</font> less damage of the held shield's type, up to ~more~% more with charge. That damage builds <font color=\"#FFFF99\">~charges~</font> times the charge. He is slowed and can't attack or use his other abilities.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.",
       "0x4d5b0009": "Tap to swap shields: the next enemy to hit you with its damage type is slowed or silenced. Hold to taunt nearby enemies and block.",
       "0x4d5b000a": "Ironclad Retribution",
-      "0x4d5b000b": "Needs ~needs~ charge.<br><br><b>Hold: spin.</b> Burning all <font color=\"#FFFF99\">100</font> charge heals Branson for <font color=\"#FFFF99\">~rankUpText0x0f7e9201.heals~</font> (<font color=\"#55FF55\">+~addHeals~</font>) and deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.spin~</font> (<font color=\"#55FF55\">+~addSpin~</font>) damage around him. Enemies hit lose up to ~shred~% Armor and Magic Resistance. He moves ~speed~% faster and can't be stunned.<br><br><b>Release: blast.</b> Pulls enemies in, then spends the charge he has left for up to <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.blast~</font> (<font color=\"#55FF55\">+~addBlast~</font>) damage.<br><br>Spin longer to heal more. Release sooner to hit harder. Half of all damage is physical, half magical.",
+      "0x4d5b000b": "Needs ~needs~ charge.<br><br><b>Hold: spin.</b> Every charge he spends heals him for <font color=\"#FFFF99\">~rankUpText0x0f7e9201.heals~</font> (<font color=\"#55FF55\">+~precision1.addHeals~</font>). Spending all <font color=\"#FFFF99\">100</font> deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.spin~</font> (<font color=\"#55FF55\">+~addSpin~</font>) damage around him. Enemies hit lose up to ~shred~% Armor and Magic Resistance. He moves ~speed~% faster and can't be stunned.<br><br><b>Release: blast.</b> Pulls enemies in, then spends the charge he has left for up to <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.blast~</font> (<font color=\"#55FF55\">+~addBlast~</font>) damage.<br><br>Spin longer to heal more. Release sooner to hit harder. Half of all damage is physical, half magical.",
       "0x4d5b000c": "Hold to spin: burning charge heals you. Release to blast enemies with the charge you have left.",
       "0x4d5b000d": "Vanguard's Resolve",
       "0x4d5b000e": "All of Branson's bonus Armor and Magic Resistance go to the shield he holds: Armor with <font color=\"#FF9933\">Sentinel</font>, Magic Resistance with <font color=\"#BB66FF\">Sanctum</font>. Being hit by the damage type it blocks builds charge, up to 100. Charge never fades; dying costs him half.<br><br>Charge gives up to <font color=\"#FFFF99\">~haste~</font> Haste, more as he levels, and makes Chain Slam and Chain Shield stronger. It also gives Health Regen, more the more Health he is missing: up to <font color=\"#FFFF99\">~regen~%</font> of his maximum Health every 5 seconds.",

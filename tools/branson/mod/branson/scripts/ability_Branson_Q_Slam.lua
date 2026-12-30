@@ -26,7 +26,7 @@ Q.bow = 1                             -- how much higher that bow goes
 Q.stunned = 1                         -- stunned while it circles: it drops, and seconds until he can try again
 Q.returnSpeed = 90                    -- back, fast [M]; the hooked travel with it
 Q.planted = 10                        -- seconds until it comes back by itself
-Q.stuck = 0.8                         -- stuck in the ground: seconds after it landed until he can pull it back [M]
+Q.stuck = 0.5                         -- stuck in the ground: seconds after it landed until he can pull it back [M]
 Q.chain = 36                          -- farther away from the planted shield than this: it comes back by itself and the cooldown starts anew [M]. E reaches it from anywhere within
 -- the hook: a box, one shaper big, that starts at the shield and points at him. It rides home with the shield. Bodies count: touching it is enough
 Q.hookLong = 3                        -- from the shield towards him

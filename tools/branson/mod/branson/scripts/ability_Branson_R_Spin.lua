@@ -12,8 +12,8 @@ R.damage = { 0.4, 0.6, 0.8 }          -- the spin, per charge burned
 R.damageCoefficient = 0.002           -- + this much of his Power
 R.blast = { 1.5, 2.25, 3 }            -- the blast, per charge left
 R.blastCoefficient = 0.0075
-R.heals = { 7.5, 13.5, 19.5 }              -- every charge burned heals this much, enemy near or not: his second life [M: "like a Rebirth passive"]
-R.healsCoefficient = 0.075             -- + this much of his Power
+R.heals = { 5, 9, 13 }                -- every charge burned heals this much, enemy near or not: his second life [M: "like a Rebirth passive"]
+R.healsHealth = 0.003                 -- + this much of his max Health (0.3%), not Power [M]. 100 charge at rank 3: 1300 + 30%, about 1950 when he gets the rank
 R.radius = { 17, 17, 17 }             -- the spin and the hook [M: 19.9 was a little too big] (make.js: SPIN, the length of the chains)
 R.blastRadius = 17
 R.speed = 0.25                        -- he moves this much faster
@@ -50,10 +50,10 @@ R[ nAbilityFns.TranslateToken ] = function( p )
   elseif p.token == "addSpin" then p.translatedToken = power * r.damageCoefficient * 200
   elseif p.token == "blast" then p.translatedToken = nAbility.GetRankedValue( r.blast, p.rank ) * 200
   elseif p.token == "addBlast" then p.translatedToken = power * r.blastCoefficient * 200
-  elseif p.token == "addHeals" then p.translatedToken = power * r.healsCoefficient * 100
+  elseif p.token == "addHeals" then p.translatedToken = nGameObject.GetMaxHitPoints( p.myObjectID ) * r.healsHealth
   elseif p.token == "speed" then p.translatedToken = r.speed * 100
   elseif p.token == "shred" then p.translatedToken = r.shredMost * 100
-  elseif p.token == "heals" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank ) * 100
+  elseif p.token == "heals" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank )
   elseif p.token == "needs" then p.translatedToken = r.needs end
   return p.translatedToken
 end
