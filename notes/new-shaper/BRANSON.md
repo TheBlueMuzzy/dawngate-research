@@ -323,3 +323,9 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - BUILT 15:50, seen in the real client: spin, growing circle, throw, auto throw at 3 s, stuck. Q is a SelfCast (an aimed one was refused by the client), the cursor comes from modifier_Branson_Screen's ClientOnAbilityRequest. NOT seen: landing on a moving real cursor.
 - Hooked enemies are now set down at the exact spot (modifier_Branson_Hook, pull.stop): at 90 m/s they slid 2 m past walls.
 - OPEN to Muzzy: 1 slam's damage type (held or thrown shield) 2 E without a planted shield: smash around him or 2 m ahead (circle is around him).
+
+## Muzzy played, 2026-12-29 ~23:15
+- [M] "Q: the pattern should be. Hold > spin + range grow. Release > cast/throw shield at cursor within the range, or max current range at cursor if cursor is outside the range. Tap > reel the shield back in, which is the hook portion. ... namely the cast doesn't happen on release of the hold."
+- [M] "W: it was good, but now ... when I just TAP w, it starts the taunt ... it was working perfectly before."
+- [M] "R: Healing is too strong now. let's reduce the healing by 25%" -> 7.5/13.5/19.5 +7.5% Power per charge, pushed into the running match 23:20.
+- CAUSE of Q and W: it was the second match since the game was started. The game writes the script's word [branson_keys_file_...] into its log only in the first one, so the launcher never watched the keys. FIX (launcher heldkeys_match.go + M.Here): the match itself says into its own log which player is Branson. Launcher tests pass, the live match answered right; NOT yet seen in the real game over two matches. Built aside: C:/Games/Branson-Art/work/new/start-client.exe, goes to Beryl-Dev/build once tested.

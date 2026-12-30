@@ -53,6 +53,7 @@ Paths: repo = `dev/research/dawngate`; launcher source = `C:/Games/Beryl-Dev/sou
 - Blue aiming circle on hover: `castType = Burst` with a `radius`; `Self` shows none.
 - **Hold to aim, release to throw** (Branson's Q): a SelfCast, as an aimed one is refused when the cursor is on a wall or too far (match tests don't
   see that!); `ClientOnAbilityRequest` on his own screen puts the cursor into `p.targetPosition`; the launcher presses once more on release. A growing circle = a drawn ring whose size curve is the growth, made on his own screen only.
+- **Test a SECOND match without closing the game.** A word a script writes into the game's log came only in the first one (seen 2026-12-29: Q and W broke in match two).
 - **Holding a key:** the game only tells the match a key went down. The launcher counts taps and holds and writes them into `keys.lua`, which the match runs every
   0.05 s (`heldkeys_direct.go`, `M.Told`). Why not key presses: the game loses fast ones.
 - Client and match have different numbers for the same shaper: never send an object's number from one to the other.

@@ -673,6 +673,19 @@ M.KeyQ = function( s, abilityRank, spot )
   settleQ( s, t )
 end
 -- id: whose keys; n goes up with every word; taps: W taps so far; hold: W is being held; ups: how often R came up; qd, qu: how often Q went down and came up
+-- who is a Branson here, for the launcher (keys.lua returns it into the match's log until the launcher knows, heldkeys_match.go)
+M.Here = function()
+  local t, words = now(), {}
+  if t - ( branson_said or -9 ) < 1 then return end
+  branson_said = t
+  for _, s in pairs( branson ) do
+    if type( s ) == "table" and s.id ~= nil and nObjectManager.IsValidObject( s.id ) then
+      local player = nPlayer.GetPlayerIdForObject( s.id )
+      if player ~= nil then words[ #words + 1 ] = "[branson_keys_here_" .. tostring( branson_token ) .. "_" .. tostring( player ) .. "_" .. tostring( s.id ) .. "]" end
+    end
+  end
+  if #words > 0 then return table.concat( words, " " ) end
+end
 M.Told = function( id, n, taps, hold, ups, qd, qu )
   local s, t = branson[ id ], now()
   if s == nil or s.p == nil then return end
