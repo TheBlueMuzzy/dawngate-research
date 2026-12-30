@@ -501,6 +501,22 @@
       }
     },
     "riders": {
+      "earring_1_R_1": {
+        "on": "spine_3_C_1",
+        "at": [
+          1.55,
+          -1.3,
+          6.6
+        ]
+      },
+      "earring_1_L_1": {
+        "on": "spine_3_C_1",
+        "at": [
+          -1.55,
+          -1.3,
+          6.6
+        ]
+      },
       "finger_1_R_1": {
         "on": "arm_2_R_1",
         "fold": [
@@ -696,7 +712,8 @@
       }
     },
     "effects": {
-      "branson_chain_1": {
+      "branson_chain_r_1": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 0.394,
         "from": "raider_default_R_chainLink_return_effect",
@@ -704,7 +721,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_2": {
+      "branson_chain_r_2": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 0.788,
         "from": "raider_default_R_chainLink_return_effect",
@@ -712,7 +730,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_3": {
+      "branson_chain_r_3": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 1.182,
         "from": "raider_default_R_chainLink_return_effect",
@@ -720,7 +739,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_4": {
+      "branson_chain_r_4": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 1.576,
         "from": "raider_default_R_chainLink_return_effect",
@@ -728,7 +748,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_5": {
+      "branson_chain_r_5": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 1.97,
         "from": "raider_default_R_chainLink_return_effect",
@@ -736,7 +757,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_6": {
+      "branson_chain_r_6": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 2.364,
         "from": "raider_default_R_chainLink_return_effect",
@@ -744,7 +766,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_7": {
+      "branson_chain_r_7": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 2.758,
         "from": "raider_default_R_chainLink_return_effect",
@@ -752,7 +775,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_8": {
+      "branson_chain_r_8": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 3.152,
         "from": "raider_default_R_chainLink_return_effect",
@@ -760,7 +784,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_9": {
+      "branson_chain_r_9": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 3.545,
         "from": "raider_default_R_chainLink_return_effect",
@@ -768,7 +793,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_10": {
+      "branson_chain_r_10": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 3.939,
         "from": "raider_default_R_chainLink_return_effect",
@@ -776,7 +802,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_11": {
+      "branson_chain_r_11": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 4.333,
         "from": "raider_default_R_chainLink_return_effect",
@@ -784,7 +811,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_12": {
+      "branson_chain_r_12": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 4.727,
         "from": "raider_default_R_chainLink_return_effect",
@@ -792,7 +820,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_13": {
+      "branson_chain_r_13": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 5.121,
         "from": "raider_default_R_chainLink_return_effect",
@@ -800,7 +829,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_14": {
+      "branson_chain_r_14": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 5.515,
         "from": "raider_default_R_chainLink_return_effect",
@@ -808,7 +838,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_15": {
+      "branson_chain_r_15": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 5.909,
         "from": "raider_default_R_chainLink_return_effect",
@@ -816,7 +847,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_16": {
+      "branson_chain_r_16": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 6.303,
         "from": "raider_default_R_chainLink_return_effect",
@@ -824,7 +856,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_17": {
+      "branson_chain_r_17": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 6.697,
         "from": "raider_default_R_chainLink_return_effect",
@@ -832,7 +865,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_18": {
+      "branson_chain_r_18": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 7.091,
         "from": "raider_default_R_chainLink_return_effect",
@@ -840,7 +874,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_19": {
+      "branson_chain_r_19": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 7.485,
         "from": "raider_default_R_chainLink_return_effect",
@@ -848,7 +883,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_20": {
+      "branson_chain_r_20": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 7.879,
         "from": "raider_default_R_chainLink_return_effect",
@@ -856,7 +892,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_21": {
+      "branson_chain_r_21": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 8.273,
         "from": "raider_default_R_chainLink_return_effect",
@@ -864,7 +901,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_22": {
+      "branson_chain_r_22": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 8.667,
         "from": "raider_default_R_chainLink_return_effect",
@@ -872,7 +910,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_23": {
+      "branson_chain_r_23": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 9.061,
         "from": "raider_default_R_chainLink_return_effect",
@@ -880,7 +919,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_24": {
+      "branson_chain_r_24": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 9.455,
         "from": "raider_default_R_chainLink_return_effect",
@@ -888,7 +928,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_25": {
+      "branson_chain_r_25": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 9.848,
         "from": "raider_default_R_chainLink_return_effect",
@@ -896,7 +937,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_26": {
+      "branson_chain_r_26": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 10.242,
         "from": "raider_default_R_chainLink_return_effect",
@@ -904,7 +946,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_27": {
+      "branson_chain_r_27": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 10.636,
         "from": "raider_default_R_chainLink_return_effect",
@@ -912,7 +955,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_28": {
+      "branson_chain_r_28": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 11.03,
         "from": "raider_default_R_chainLink_return_effect",
@@ -920,7 +964,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_29": {
+      "branson_chain_r_29": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 11.424,
         "from": "raider_default_R_chainLink_return_effect",
@@ -928,7 +973,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_30": {
+      "branson_chain_r_30": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 11.818,
         "from": "raider_default_R_chainLink_return_effect",
@@ -936,7 +982,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_31": {
+      "branson_chain_r_31": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 13.636,
         "from": "raider_default_R_chainLink_return_effect",
@@ -944,7 +991,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_32": {
+      "branson_chain_r_32": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 15.455,
         "from": "raider_default_R_chainLink_return_effect",
@@ -952,7 +1000,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_33": {
+      "branson_chain_r_33": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 17.273,
         "from": "raider_default_R_chainLink_return_effect",
@@ -960,7 +1009,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_34": {
+      "branson_chain_r_34": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 19.091,
         "from": "raider_default_R_chainLink_return_effect",
@@ -968,7 +1018,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_35": {
+      "branson_chain_r_35": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 20.909,
         "from": "raider_default_R_chainLink_return_effect",
@@ -976,7 +1027,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_36": {
+      "branson_chain_r_36": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 22.727,
         "from": "raider_default_R_chainLink_return_effect",
@@ -984,7 +1036,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_37": {
+      "branson_chain_r_37": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 24.545,
         "from": "raider_default_R_chainLink_return_effect",
@@ -992,7 +1045,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_38": {
+      "branson_chain_r_38": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 26.364,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1000,7 +1054,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_39": {
+      "branson_chain_r_39": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 28.182,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1008,7 +1063,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_40": {
+      "branson_chain_r_40": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 30,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1016,7 +1072,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_41": {
+      "branson_chain_r_41": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 31.818,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1024,7 +1081,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_42": {
+      "branson_chain_r_42": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 33.636,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1032,7 +1090,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_43": {
+      "branson_chain_r_43": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 35.455,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1040,7 +1099,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_44": {
+      "branson_chain_r_44": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 37.273,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1048,7 +1108,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_45": {
+      "branson_chain_r_45": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 39.091,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1056,7 +1117,8 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_46": {
+      "branson_chain_r_46": {
+        "end": "earring_1_R_1",
         "width": 3,
         "repeat": 40.909,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1064,7 +1126,431 @@
           "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
         }
       },
-      "branson_chain_47": {
+      "branson_chain_r_47": {
+        "end": "earring_1_R_1",
+        "width": 3,
+        "repeat": 42.727,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_1": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 0.394,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_2": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 0.788,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_3": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 1.182,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_4": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 1.576,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_5": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 1.97,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_6": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 2.364,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_7": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 2.758,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_8": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 3.152,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_9": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 3.545,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_10": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 3.939,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_11": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 4.333,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_12": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 4.727,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_13": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 5.121,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_14": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 5.515,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_15": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 5.909,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_16": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 6.303,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_17": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 6.697,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_18": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 7.091,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_19": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 7.485,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_20": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 7.879,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_21": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 8.273,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_22": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 8.667,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_23": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 9.061,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_24": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 9.455,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_25": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 9.848,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_26": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 10.242,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_27": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 10.636,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_28": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 11.03,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_29": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 11.424,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_30": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 11.818,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_31": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 13.636,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_32": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 15.455,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_33": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 17.273,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_34": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 19.091,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_35": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 20.909,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_36": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 22.727,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_37": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 24.545,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_38": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 26.364,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_39": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 28.182,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_40": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 30,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_41": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 31.818,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_42": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 33.636,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_43": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 35.455,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_44": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 37.273,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_45": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 39.091,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_46": {
+        "end": "earring_1_L_1",
+        "width": 3,
+        "repeat": 40.909,
+        "from": "raider_default_R_chainLink_return_effect",
+        "textures": {
+          "heroes/Raider/shared/textures/vfx_rope.dds": "chain_strip"
+        }
+      },
+      "branson_chain_l_47": {
+        "end": "earring_1_L_1",
         "width": 3,
         "repeat": 42.727,
         "from": "raider_default_R_chainLink_return_effect",

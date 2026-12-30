@@ -64,8 +64,10 @@ M.chainLong, M.chainStepLong = 30, 6     -- after the 30th in bigger steps: 39 m
 -- the ground the big shield breaks: one picture for each of 16 directions, because a picture on the ground can't be turned later (make.js)
 M.brokenWays, M.brokenFx, M.mendFx = 16, {}, {}
 for i = 1, M.brokenWays do M.brokenFx[ i ], M.mendFx[ i ] = fx( "branson_broken_" .. i ), fx( "branson_mend_" .. i ) end
-M.chainFx = {}
-for i = 1, M.chains do M.chainFx[ i ] = fx( "branson_chain_" .. i ) end
+-- it comes out of the drum on his back, at the end that looks towards the shield [M: so his hands are free while he walks]
+M.chainFx = { r = {}, l = {} }
+for i = 1, M.chains do M.chainFx.r[ i ], M.chainFx.l[ i ] = fx( "branson_chain_r_" .. i ), fx( "branson_chain_l_" .. i ) end
+M.drumTurn = { stands = 96, runs = 25 }     -- degrees his back is turned while he stands and runs, Sentinel held (Sanctum: the other way). Measured in his moves
 M.colours = { "sentinel", "sanctum" }
 M.foes = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs )
 nAbility.RegisterAbility( "modifier_Branson_Passive" )
@@ -224,10 +226,20 @@ local function runChain( s, x )
   local size, first = math.floor( far / m.chainStep + 0.5 ), m.chainLong * m.chainStep
   if size > m.chainLong then size = m.chainLong + math.floor( ( far - first ) / m.chainStepLong + 0.5 ) end
   size = math.max( 1, math.min( m.chains, size ) )
-  if x.chain ~= nil and size == x.links then return end
+  -- which end of the drum: the one nearer to the shield. It only changes when that is clear, so it never flickers
+  local me, face, at = nGameObject.GetPosition( s.id ), nGameObject.GetFacing( s.id ), nGameObject.GetPosition( x.object )
+  local runs = x.walked ~= nil and flat( x.walked, me ) > 0.05
+  x.walked = me
+  local turn = math.rad( runs and m.drumTurn.runs or m.drumTurn.stands ) * ( s.held == 1 and 1 or -1 )
+  local dx, dy = ( at.x - me.x ) / math.max( 0.01, far ), ( at.y - me.y ) / math.max( 0.01, far )
+  local right = ( dx * face.y - dy * face.x ) * math.cos( turn ) + ( dx * face.x + dy * face.y ) * math.sin( turn )
+  local side = x.drum
+  if side == nil or math.abs( right ) > 0.25 then side = right > 0 and "r" or "l" end
+  if x.chain ~= nil and size == x.links and side == x.drum then return end
+  x.drum = side
   local old = x.chain
   x.links = size
-  x.chain = nEffect.CreateEffect( true, m.chainFx[ size ], x.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
+  x.chain = nEffect.CreateEffect( true, m.chainFx[ side ][ size ], x.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
   if old ~= nil then nEffect.DestroyEffect( x.object, false, old ) end
 end
 -- ---- walls: his chain, and he on it, only go straight over ground one can walk on [M: not a man who jumps walls] ----
@@ -569,7 +581,7 @@ local function endSpin( s, t, blast )
     local from, one = nVector.create( at.x + dx * r.radius[ 1 ], at.y + dy * r.radius[ 1 ], at.z + 1.5 ), {}
     x.shields[ kind ] = one
     one.object = nObjectManager.CreateObject( m.nouns[ kind ], s.team, from, kIdentityQuaternion, 1 )
-    one.chain = nEffect.CreateEffect( true, m.chainFx[ 13 ], one.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
+    one.chain = nEffect.CreateEffect( true, m.chainFx[ kind == 1 and "r" or "l" ][ 13 ], one.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
     local on = carrier( s, from, nVector.create( -dx, -dy, 0 ), r.radius[ 1 ] - 1, ( r.radius[ 1 ] - 1 ) / r.hookTime )
     if on ~= nil and on ~= kObjIDNone then nLocomotion.AttachObject( one.object, on, kZeroVector, false, false, 0, false ) end
   end

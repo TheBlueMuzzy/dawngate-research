@@ -66,9 +66,11 @@ const rim = c => ({ picture: 'spark', light: true, life: [.2, .45], rate: [110],
 const CHAINS = 47, STEP = 1.3, chainLength = i => i <= 30 ? i * STEP : 30 * STEP + (i - 30) * 6   // the chain's lengths (modifier_Branson_Passive.lua, M.chains, M.chainStep); one picture of it is 3.3 m
 const SPIN = 17   // R's reach [M] (ability_Branson_R_Spin.lua, tomod.js)
 const GROW = 1.5, TWIRL = 6   // Q.grow, Q.spinRadius (ability_Branson_Q_Slam.lua)
+const PACK = { r: 'earring_1_R_1', l: 'earring_1_L_1' }   // two spare bones (his skeleton has earrings, he has none), set at the ends of the drum on his back (riders)
 const effects = {
-  ...Object.fromEntries(Array.from({ length: CHAINS }, (_, i) => ['branson_chain_' + (i + 1), { width: 3, repeat: +(chainLength(i + 1) / 3.3).toFixed(3), from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
-    ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) }])),
+  // it comes out of the right or the left end of the drum on his back (riders PACK) [M]
+  ...Object.fromEntries(Object.keys(PACK).flatMap(side => Array.from({ length: CHAINS }, (_, i) => [`branson_chain_${side}_${i + 1}`, { end: PACK[side], width: 3, repeat: +(chainLength(i + 1) / 3.3).toFixed(3), from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
+    ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) }]))),
   branson_plant: { ...drawn(ring(5, [.95, .75, .5], .4, [1, .8, .35, 0]), dust(26, 2.2, [4, 9]), sparks(30, [.95, .75, .5], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   // the ground the big shield breaks (art/broken.py), a picture 10 m wide, for 16 directions: there while it stands, and fading once it leaves
   ...Object.fromEntries(Array.from({ length: 16 }, (_, i) => i).flatMap(i => [
@@ -150,7 +152,8 @@ const MOTE = {
 // on his arm they say that a shot is loaded (W's tap), so they must be seen at a glance
 const loaded = m => ({ ...m, rate: m.rate.map(v => v * 3), size: m.size.map(v => +(v * 1.6).toFixed(2)) })
 for (const k in MARKS) for (const part in MARKS[k]) { const m = MARKS[k][part]; effects[`branson_motes_${part}_${k}`] = { ...drawn(...m.rim.map((at, i) => part === 'arm' ? loaded(MOTE[k](at, m.out[i])) : MOTE[k](at, m.out[i]))), from: "warlock_knight_passive_glow_sparks_effect_sentinel", bone: m.bone } }
-const riders = { finger_1_R_1: { on: 'arm_2_R_1', fold: [...NO_SCRIPT, 'spin_round'] }, finger_1_L_1: { on: 'arm_2_L_1', fold: [...NO_SCRIPT, 'spin_round'] },
+const riders = { earring_1_R_1: { on: 'spine_3_C_1', at: [1.55, -1.3, 6.6] }, earring_1_L_1: { on: 'spine_3_C_1', at: [-1.55, -1.3, 6.6] },   // PACK: where the chains come out; the drum's ends as measured in his mesh
+  finger_1_R_1: { on: 'arm_2_R_1', fold: [...NO_SCRIPT, 'spin_round'] }, finger_1_L_1: { on: 'arm_2_L_1', fold: [...NO_SCRIPT, 'spin_round'] },
   lid_1_R_1: { on: 'arm_2_R_1', fold: ['twirl_sanctum'] }, lid_1_L_1: { on: 'arm_2_L_1', fold: ['twirl_sentinel'] },   // the shields on his arms
   eye_1_R_1: { on: 'arm_3_R_1', level: true, only: ['twirl_sanctum'] }, eye_1_L_1: { on: 'arm_3_L_1', level: true, only: ['twirl_sentinel'] },   // off his arm, on a short chain (tomod.js LEASH)
   finger_1_R_2: { on: 'arm_3_R_1', level: true, only: ['spin_round'] }, finger_1_L_2: { on: 'arm_3_L_1', level: true, only: ['spin_round'] },
