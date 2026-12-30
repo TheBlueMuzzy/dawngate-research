@@ -153,6 +153,7 @@
     },
     "pictures": {
       "aim_ring": "aim_ring.png",
+      "broken_ground": "broken_ground.png",
       "ring_edge": "ring_edge.png",
       "spark": "spark.png",
       "smoke": "smoke.png",
@@ -1226,6 +1227,806 @@
           }
         ],
         "sound": "Play_Sculptor_E_hit"
+      },
+      "branson_broken_1": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_1": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_2": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.03125
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_2": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.03125
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_3": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.0625
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_3": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.0625
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_4": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.09375
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_4": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.09375
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_5": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.125
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_5": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.125
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_6": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.15625
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_6": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.15625
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_7": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.1875
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_7": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.1875
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_8": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.21875
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_8": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.21875
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_9": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.25
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_9": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.25
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_10": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.28125
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_10": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.28125
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_11": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.3125
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_11": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.3125
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_12": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.34375
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_12": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.34375
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_13": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.375
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_13": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.375
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_14": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.40625
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_14": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.40625
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_15": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.4375
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_15": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.4375
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_broken_16": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "life": [
+              60,
+              60
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.46875
+            ],
+            "alpha": [
+              1
+            ],
+            "sort": 1
+          }
+        ]
+      },
+      "branson_mend_16": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "broken_ground",
+            "ground": true,
+            "burst": true,
+            "life": [
+              3,
+              3
+            ],
+            "size": [
+              10
+            ],
+            "turn": [
+              0.46875
+            ],
+            "alpha": [
+              1,
+              1,
+              0.6,
+              0
+            ],
+            "sort": 1
+          }
+        ]
       },
       "branson_smash": {
         "from": "desecrator_default_ult_zombie_AOE_effect",

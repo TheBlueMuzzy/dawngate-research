@@ -76,3 +76,6 @@ Paths: repo = `dev/research/dawngate`; launcher source = `C:/Games/Beryl-Dev/sou
 
 ## Where the reasons are
 - Per shaper: BERYL.md, BRANSON.md (his words, then what was built and why). Launcher: `tools/beryl/launcher/README.md`. Unreleased shaper: WEAVER.md.
+- **A ground picture with a direction** (a slot, a track): make one effect per direction (Branson: 16 over half a turn, `turn: i / 32`) and pick the nearest in Lua.
+- **A thing let go at the end of its flight** can hang up to 2 m too high on the player's screen (his game is a moment behind). Set its position again 0.05 and 0.15 s later (seen in the real client 2026-12-30).
+- nGameObject.SetScale works on our own models (Noun), on the player's screen too (seen).

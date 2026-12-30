@@ -61,6 +61,9 @@ local function fx( name ) return nUtil.GetAsset( name .. ".ServerEventDef" ) end
 -- and new ones come out of his end [M]. The same numbers as CHAINS and STEP in make.js
 M.chains, M.chainStep = 47, 1.3
 M.chainLong, M.chainStepLong = 30, 6     -- after the 30th in bigger steps: 39 m, 45 m ... 141 m
+-- the ground the big shield breaks: one picture for each of 16 directions, because a picture on the ground can't be turned later (make.js)
+M.brokenWays, M.brokenFx, M.mendFx = 16, {}, {}
+for i = 1, M.brokenWays do M.brokenFx[ i ], M.mendFx[ i ] = fx( "branson_broken_" .. i ), fx( "branson_mend_" .. i ) end
 M.chainFx = {}
 for i = 1, M.chains do M.chainFx[ i ] = fx( "branson_chain_" .. i ) end
 M.colours = { "sentinel", "sanctum" }
@@ -156,9 +159,27 @@ M.Hook = function( s, who, on, x, y, z, ease, long, stop )
 end
 
 -- ---- the thrown shield ----
+-- how it has to be turned so that its front looks towards way: the front is on the right of what the game calls ahead
+local function turned( way, at ) return nMathUtil.GetQuaternionFromFacingAndPosition( nVector.create( -way.y, way.x, 0 ), at ) end
+-- the broken ground under it; mend = it fades now
+local function breakGround( s, x )
+  local m = modifier_Branson_Passive
+  local i = math.floor( math.atan2( x.way.x, -x.way.y ) / math.pi * m.brokenWays + 0.5 ) % m.brokenWays + 1
+  x.brokenWay = i
+  x.broken = nEffect.CreateEffect( true, m.brokenFx[ i ], kObjIDNone, x.pos, kZeroVector, s.id, s.team, 0, kObjIDNone, kZeroVector, 0 )
+end
+local function mendGround( s, x )
+  if x.broken == nil then return end
+  nEffect.DestroyEffect( kObjIDNone, false, x.broken ) x.broken = nil
+  nEffect.CreateEffect( false, modifier_Branson_Passive.mendFx[ x.brokenWay ], kObjIDNone, x.pos, kZeroVector, s.id, s.team, 0, kObjIDNone, kZeroVector, 0 )
+end
+local function size( x, much )
+  if x.object ~= nil and x.size ~= much then x.size = much nGameObject.SetScale( x.object, much ) end
+end
 local function wipeShield( s )
   local x = s.shield
   if x == nil then return end
+  mendGround( s, x )
   if x.chain ~= nil and x.object ~= nil then nEffect.DestroyEffect( x.object, false, x.chain ) x.chain = nil end
   if x.trail ~= nil and x.object ~= nil then nEffect.DestroyEffect( x.object, false, x.trail ) x.trail = nil end
   if x.object ~= nil then nObjectManager.RemoveObjectById( x.object ) x.object = nil end
@@ -174,11 +195,11 @@ local function carrier( s, from, way, far, speed )
 end
 local function fly( s, x, from, to, speed )
   local m = modifier_Branson_Passive
-  from, to = nVector.create( from.x, from.y, from.z + m.lift ), nVector.create( to.x, to.y, to.z + m.lift )
+  local lift = x.lift or m.lift
+  from, to = nVector.create( from.x, from.y, from.z + lift ), nVector.create( to.x, to.y, to.z + lift )
   local far = math.max( 0.1, flat( from, to ) )
   local way = nVector.create( ( to.x - from.x ) / far, ( to.y - from.y ) / far, 0 )
-  local turn = nMathUtil.GetQuaternionFromFacingAndPosition( way, from )
-  if x.object == nil then x.object = nObjectManager.CreateObject( m.nouns[ x.kind ], s.team, from, turn, 1 ) end
+  if x.object == nil then x.object = nObjectManager.CreateObject( m.nouns[ x.kind ], s.team, from, turned( way, from ), 1 ) end
   x.carrier = carrier( s, from, way, far, speed )
   if x.carrier ~= nil and x.carrier ~= kObjIDNone then nLocomotion.AttachObject( x.object, x.carrier, kZeroVector, false, false, 0, false ) end
   return far / speed
@@ -187,8 +208,9 @@ end
 local function lob( s, x, way, to )
   local m, q, me = modifier_Branson_Passive, ability_Branson_Q_Slam, nGameObject.GetPosition( s.id )
   local from = nVector.create( me.x - way.x * q.leaveBack, me.y - way.y * q.leaveBack, me.z + q.leaveUp )
-  to = nVector.create( to.x, to.y, to.z + m.lift )
-  x.object = nObjectManager.CreateObject( m.nouns[ x.kind ], s.team, from, nMathUtil.GetQuaternionFromFacingAndPosition( way, from ), 1 )
+  to = nVector.create( to.x, to.y, to.z + q.bigLift )
+  x.object = nObjectManager.CreateObject( m.nouns[ x.kind ], s.team, from, turned( way, from ), 1 )
+  x.way = way
   local shot = nProjectile.SpawnLobbedProjectile( m, s.p, s.p.snapshot, m.carrier, s.id, from, to, q.bow, q.flight, 0, 0, kNullAsset, kNullAsset, kNullAsset, 0, 0, 0, 0, nil, 1, 1, nProjectileFlags.Piercing )
   x.carrier = shot and nProjectile.GetProjectileObject( shot )
   if x.carrier ~= nil and x.carrier ~= kObjIDNone then nLocomotion.AttachObject( x.object, x.carrier, kZeroVector, false, false, 0, false ) end
@@ -269,7 +291,7 @@ local function take( s, x, who, ease )
   local stop = nVector.create( x.from.x + dx * gone - dy * side, x.from.y + dy * gone + dx * side, at.z )
   long = long - ( now() - x.start )
   if long > 0.03 or ( free >= left and left > 0.3 ) then
-    m.Hook( s, who, x.carrier, dx * q.ahead - dy * side, dy * q.ahead + dx * side, -m.lift, ease, long, stop )
+    m.Hook( s, who, x.carrier, dx * q.ahead - dy * side, dy * q.ahead + dx * side, -( x.lift or m.lift ), ease, long, stop )
   end
 end
 local function coolQ( s, qRank )
@@ -298,6 +320,7 @@ M.Recall = function( s, hook )
     local short = math.min( far * 0.9, q.dropAt + q.ahead ) / far          -- it stops where those it brings are let go
     x.phase, x.start, x.from, x.hooked = "back", now(), x.pos, {}
     x.to = nVector.create( me.x + ( x.pos.x - me.x ) * short, me.y + ( x.pos.y - me.y ) * short, me.z )
+    mendGround( s, x )
     x.long = fly( s, x, x.from, x.to, q.returnSpeed )
     for _, who in ipairs( inHook( s, x.from, x.to, q.hookLong ) ) do take( s, x, who, q.scoop ) end   -- those next to it on his side go first
     if alive( s.id ) then nGameObject.SetOverlayAnimationState( s.id, modifier_Branson_Passive.pulls[ s.held ] ) end
@@ -312,10 +335,15 @@ local function runShield( s, t )
   if x == nil then return end
   runChain( s, x )
   if x.phase == "out" then
+    local left = x.long - ( t - x.start )
+    if left < q.growing then size( x, q.big - ( q.big - 1 ) * math.max( 0, left / q.growing ) ) end
     if t - x.start >= x.long then
       x.phase, x.at = "planted", t
       nLocomotion.DetachObject( x.object )
-      nGameObject.SetPosition( x.object, nVector.create( x.pos.x, x.pos.y, x.pos.z + m.lift ) )
+      nGameObject.SetPosition( x.object, nVector.create( x.pos.x, x.pos.y, x.pos.z + q.bigLift ) )
+      x.settled = 0
+      x.lift = q.bigLift
+      breakGround( s, x )
       show( s, "branson_plant", x.pos )
       for _, who in ipairs( near( s, x.pos, q.radius[ 1 ] ) ) do
         show( s, "branson_hit_" .. m.colours[ x.type ], nil, who )
@@ -323,6 +351,11 @@ local function runShield( s, t )
       end
     end
   elseif x.phase == "planted" then
+    -- a player's screen can stop it up to 2 m too high (seen): it is a moment behind and hasn't come all the way down. So it is put there again, three times, each a little lower (a move of 1 cm is not always sent)
+    if x.settled < 3 and t - x.at >= 0.05 + 0.15 * x.settled then
+      x.settled = x.settled + 1
+      nGameObject.SetPosition( x.object, nVector.create( x.pos.x, x.pos.y, x.pos.z + q.bigLift - 0.1 * x.settled ) )
+    end
     if t - x.at >= q.stuck then markHook( s, x, t ) end
     if x.wanted and t - x.at >= q.stuck and s.bulwark == nil and not s.pulling then
       m.Recall( s, true )
@@ -335,10 +368,15 @@ local function runShield( s, t )
   else
     local share = math.min( 1, ( t - x.start ) / math.max( 0.01, x.long ) )
     local soon = math.min( 1, share + 0.5 * m.every / math.max( 0.01, x.long ) )     -- it moves on until the next look
-    for _, who in ipairs( inHook( s, x.from, x.to, soon * flat( x.from, x.to ) + q.hookLong ) ) do
-      if not x.hooked[ tostring( who ) ] then take( s, x, who, q.scoop ) end
+    if x.home == nil then
+      for _, who in ipairs( inHook( s, x.from, x.to, soon * flat( x.from, x.to ) + q.hookLong ) ) do
+        if not x.hooked[ tostring( who ) ] then take( s, x, who, q.scoop ) end
+      end
+      if share >= 1 then x.home = t end
+    else                                                 -- it is there: small again, and back on his arm
+      local done = ( t - x.home ) / q.shrinking
+      if done >= 1 then wipeShield( s ) else size( x, q.big - ( q.big - 1 ) * done ) end
     end
-    if share >= 1 then wipeShield( s ) end
   end
 end
 -- around spot (the planted shield he landed on), or around the point where his shield comes down, e.ahead in front of him

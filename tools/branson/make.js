@@ -70,6 +70,10 @@ const effects = {
   ...Object.fromEntries(Array.from({ length: CHAINS }, (_, i) => ['branson_chain_' + (i + 1), { width: 3, repeat: +(chainLength(i + 1) / 3.3).toFixed(3), from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
     ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) }])),
   branson_plant: { ...drawn(ring(5, [.95, .75, .5], .4, [1, .8, .35, 0]), dust(26, 2.2, [4, 9]), sparks(30, [.95, .75, .5], [6, 13])), sound: 'Play_Sculptor_E_hit' },
+  // the ground the big shield breaks (art/broken.py), a picture 10 m wide, for 16 directions: there while it stands, and fading once it leaves
+  ...Object.fromEntries(Array.from({ length: 16 }, (_, i) => i).flatMap(i => [
+    ['branson_broken_' + (i + 1), drawn({ picture: 'broken_ground', ground: true, life: [60, 60], size: [10], turn: [+(i / 32).toFixed(5)], alpha: [1], sort: 1 })],
+    ['branson_mend_' + (i + 1), drawn({ picture: 'broken_ground', ground: true, burst: true, life: [3, 3], size: [10], turn: [+(i / 32).toFixed(5)], alpha: [1, 1, .6, 0], sort: 1 })]])),
   branson_smash: { ...drawn(ring(5.5, [.95, .75, .5], .45, [1, .8, .35, 0]), dust(24, 2.5, [4, 8]), sparks(34, [.95, .7, .45], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   branson_hooked: drawn(sparks(8, [.85, .85, .9], [2, 5], .3)),
   // borrowed from shapers who do the same thing [M]: Kahgen's hook, Petrus's spin
@@ -174,7 +178,7 @@ const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Bra
   abilities: { passiveAbility: 'modifier_Branson_Passive', basicAbility: 'ability_Branson_Basic', specialAbility1: 'ability_Branson_Q_Slam', specialAbility2: 'ability_Branson_W_Shields', specialAbility3: 'ability_Branson_E_Pull', specialAbility4: 'ability_Branson_R_Spin', alternateAbility1: 'ability_Branson_Q_Back' },
   icons: Object.fromEntries(['q', 'q_back', 'w_sentinel', 'w_sanctum', 'e', 'e_dark', 'r', 'r_dark', 'p', 'taunt'].map(k => ['branson_' + k, `icon_${k}.png`])),   // drawn by ../shaper-icons
   faces: { portrait: 'icon_portrait.png', card: 'icon_card.png', minimap: 'icon_minimap.png' },
-  pictures: { aim_ring: 'aim_ring.png', ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}), taunt_wave: 'taunt_wave.png', mote_sentinel: 'branson_mote_sentinel_d.png', mote_sanctum: 'branson_mote_sanctum_d.png' },
+  pictures: { aim_ring: 'aim_ring.png', broken_ground: 'broken_ground.png', ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}), taunt_wave: 'taunt_wave.png', mote_sentinel: 'branson_mote_sentinel_d.png', mote_sanctum: 'branson_mote_sanctum_d.png' },
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
   // Raina's stance behind her shield, her run in it and her overhead slam [M]. As she does it = Sanctum held (left arm forward, the right one slams); mirrored = Sentinel held. pull = Kahgen's heave on the chain
   moves: Object.fromEntries(['sanctum', 'sentinel'].flatMap(k => [['stand', 'w_idle1', true], ['run', 'w_forward_run', true], ['stop', 'w_walkstop', false, .1], ['slam', 'basic_attack1', false, .1], ['twirl', 'idle1', true, .12], ['pull', 'r_yank_outtro', false, .05, 'raider']]
