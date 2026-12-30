@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..f41b6be
+index 0000000..a0ce011
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,529 @@
+@@ -0,0 +1,532 @@
 +package content
 +
 +import (
@@ -106,6 +106,9 @@ index 0000000..f41b6be
 +	Still   bool    `json:"still,omitempty"`   // only its first moment, held
 +	Length  float64 `json:"length,omitempty"`  // seconds, when not its own
 +	Round   float64 `json:"round,omitempty"`   // turns around the shaper's own middle in that time, against the clock seen from above
++	// Even shares the twist of the arms between shoulder and elbow, and keeps it small at the wrist: all of it at one joint
++	// pinches the mesh there. The forearms stay as they are.
++	Even bool `json:"even,omitempty"`
 +	// Forward turns hips and chest towards where the shaper faces: 0 as borrowed, 1 all the way. Their swing stays, and so
 +	// does the way legs, arms and head point.
 +	Forward float64 `json:"forward,omitempty"`
@@ -4916,10 +4919,10 @@ index 0000000..a771b51
 +}
 diff --git a/server/internal/setup/skins/newriders.go b/server/internal/setup/skins/newriders.go
 new file mode 100644
-index 0000000..13dd229
+index 0000000..77be2ab
 --- /dev/null
 +++ b/server/internal/setup/skins/newriders.go
-@@ -0,0 +1,463 @@
+@@ -0,0 +1,468 @@
 +package skins
 +
 +// A new shaper's riders (content.NewShaper.Riders; Beryl-Dev, not in OpenDawngate): a bone nothing else hangs on (Renzo's
@@ -5263,6 +5266,11 @@ index 0000000..13dd229
 +			turned = mulRow(turned, stiffInverse(stiff(w[k])))
 +		}
 +		p.q[i] = turnOf(stiff(turned))
++	}
++	if v.Even {
++		if err := m.even(p); err != nil {
++			return p, err
++		}
 +	}
 +	if v.Round != 0 {
 +		s, c := math.Sincos(2 * math.Pi * v.Round * share)
@@ -6154,6 +6162,85 @@ index 0000000..0483811
 +			}
 +		}
 +	}
++}
+diff --git a/server/internal/setup/skins/newtwist.go b/server/internal/setup/skins/newtwist.go
+new file mode 100644
+index 0000000..4d071c6
+--- /dev/null
++++ b/server/internal/setup/skins/newtwist.go
+@@ -0,0 +1,73 @@
++package skins
++
++import (
++	"fmt"
++	"math"
++)
++
++// wristMost is how far a hand may be twisted against its forearm, in radians.
++const wristMost = math.Pi / 4
++
++// even takes the pinch out of a pose's arms (content.NewMove.Even). A corner between two bones is drawn between where each of
++// them wants it, so the more one is twisted against the other around the arm, the thinner the arm gets there, down to nothing
++// at half a turn. The upper arm is turned around itself until shoulder and elbow share the twist; the forearm stays where it is.
++func (m *mover) even(p rigPose) error {
++	b := map[string]int{}
++	for i, n := range m.to.Names {
++		b[n] = i + 1
++	}
++	for _, side := range []string{"_L_1", "_R_1"} {
++		up, arm, fore, hand := b["clavicle_1"+side]-1, b["arm_1"+side]-1, b["arm_2"+side]-1, b["arm_3"+side]-1
++		if up < 0 || arm < 0 || fore < 0 || hand < 0 {
++			return fmt.Errorf("even: no arm%s", side)
++		}
++		w := m.to.world(p)
++		wu, wa, wf, wh := stiff(w[up]), stiff(w[arm]), stiff(w[fore]), stiff(w[hand])
++		along := unit3([3]float64{w[fore][12] - w[arm][12], w[fore][13] - w[arm][13], w[fore][14] - w[arm][14]})
++		cost := func(a float64) float64 {
++			t := mulRow(wa, around(along, a))
++			return 2 - math.Cos(m.twist(arm, fore, up, t, wu)) - math.Cos(m.twist(fore, hand, arm, wf, t))
++		}
++		best, step := 0.0, 2*math.Pi/72
++		for k := 1; k < 72; k++ {
++			if a := float64(k) * step; cost(a) < cost(best) {
++				best = a
++			}
++		}
++		for step /= 2; step > 1e-5; step /= 2 {
++			for _, a := range []float64{best - step, best + step} {
++				if cost(a) < cost(best) {
++					best = a
++				}
++			}
++		}
++		wa = mulRow(wa, around(along, best))
++		p.q[arm] = turnOf(stiff(mulRow(wa, stiffInverse(wu))))
++		p.q[fore] = turnOf(stiff(mulRow(wf, stiffInverse(stiff(wa)))))
++		tip := m.to.tipOf(hand)
++		if tip < 0 {
++			continue
++		}
++		if t := m.twist(hand, tip, fore, wh, wf); math.Abs(t) > wristMost {
++			out := unit3([3]float64{w[tip][12] - w[hand][12], w[tip][13] - w[hand][13], w[tip][14] - w[hand][14]})
++			back := math.Abs(t) - wristMost
++			one, other := mulRow(wh, around(out, -back)), mulRow(wh, around(out, back))
++			if math.Abs(m.twist(hand, tip, fore, other, wf)) < math.Abs(m.twist(hand, tip, fore, one, wf)) {
++				one = other
++			}
++			p.q[hand] = turnOf(stiff(mulRow(one, stiffInverse(wf))))
++		}
++	}
++	return nil
++}
++
++// twist is how far bone i, which leads to tip, is turned around itself against the bone on, compared with how the mesh was
++// bound. w and won are where the two stand.
++func (m *mover) twist(i, tip, on int, w, won [16]float64) float64 {
++	turn := func(x [16]float64) [16]float64 { x[12], x[13], x[14] = 0, 0, 0; return x }
++	s := mulRow(stiffInverse(turn(stiff(m.bind[i]))), turn(w))
++	so := mulRow(stiffInverse(turn(stiff(m.bind[on]))), turn(won))
++	q := turnOf(mulRow(s, stiffInverse(so)))
++	a := unit3([3]float64{m.bind[tip][12] - m.bind[i][12], m.bind[tip][13] - m.bind[i][13], m.bind[tip][14] - m.bind[i][14]})
++	return math.Remainder(2*math.Atan2(q[0]*a[0]+q[1]*a[1]+q[2]*a[2], q[3]), 2*math.Pi)
 +}
 diff --git a/server/testdata/mods/bad/newshaper/tm_bad/mod.json b/server/testdata/mods/bad/newshaper/tm_bad/mod.json
 new file mode 100644

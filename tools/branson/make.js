@@ -63,13 +63,14 @@ const TAUNT = 8, wave = (c, late) => { const at = Array.from({ length: 13 }, (_,
 const drawn = (...layers) => ({ from: FROM, layers })
 const BOTH = [.85, .4, .55]
 const rim = c => ({ picture: 'spark', light: true, life: [.2, .45], rate: [110], ring: SPIN, ringWidth: .06, at: [0, 0, 1.4], speed: [1, 3], size: [.5, .4, 0], sizeVary: .4, alpha: [.8, .6, 0], color: [c] })
-const CHAINS = 47, STEP = 1.3, chainLength = i => i <= 30 ? i * STEP : 30 * STEP + (i - 30) * 6   // the chain's lengths (modifier_Branson_Passive.lua, M.chains, M.chainStep); one picture of it is 3.3 m
+const CHAINS = 47, STEP = 1.3, chainLength = i => i <= 30 ? i * STEP : 30 * STEP + (i - 30) * 6   // the chain's lengths (modifier_Branson_Passive.lua, M.chains, M.chainStep); one picture of it is 1.1 times as long as it is wide
+const THICK = 1.5   // the long chain, was 3 [M: half as thick]; the links in the spins: K in art/tomod.js
 const SPIN = 17   // R's reach [M] (ability_Branson_R_Spin.lua, tomod.js)
 const GROW = 1.5, TWIRL = 6   // Q.grow, Q.spinRadius (ability_Branson_Q_Slam.lua)
 const PACK = { r: 'earring_1_R_1', l: 'earring_1_L_1' }   // two spare bones (his skeleton has earrings, he has none), set at the ends of the drum on his back (riders)
 const effects = {
   // it comes out of the right or the left end of the drum on his back (riders PACK) [M]
-  ...Object.fromEntries(Object.keys(PACK).flatMap(side => Array.from({ length: CHAINS }, (_, i) => [`branson_chain_${side}_${i + 1}`, { end: PACK[side], width: 3, repeat: +(chainLength(i + 1) / 3.3).toFixed(3), from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
+  ...Object.fromEntries(Object.keys(PACK).flatMap(side => Array.from({ length: CHAINS }, (_, i) => [`branson_chain_${side}_${i + 1}`, { end: PACK[side], width: THICK, repeat: +(chainLength(i + 1) / (1.1 * THICK)).toFixed(3), from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
     ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) }]))),
   branson_plant: { ...drawn(ring(5, [.95, .75, .5], .4, [1, .8, .35, 0]), dust(26, 2.2, [4, 9]), sparks(30, [.95, .75, .5], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   // the ground the big shield breaks (art/broken.py), a picture 10 m wide, for 16 directions: there while it stands, and fading once it leaves
@@ -183,7 +184,7 @@ const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Bra
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
   // Raina's stance behind her shield, her run in it and her overhead slam [M]. As she does it = Sanctum held (left arm forward, the right one slams); mirrored = Sentinel held. pull = Kahgen's heave on the chain
   moves: Object.fromEntries(['sanctum', 'sentinel'].flatMap(k => [['stand', 'w_idle1', true], ['run', 'w_forward_run', true], ['stop', 'w_walkstop', false, .1], ['slam', 'basic_attack1', false, .1], ['twirl', 'idle1', true, .12], ['pull', 'r_yank_outtro', false, .05, 'raider']]
-    .map(([n, anim, loop, blendIn = 0, from = 'guardian']) => [n + '_' + k, { from, anim: from + '_' + anim, mirror: k === 'sentinel', loop, blendIn, ...(LOW[n] ? { point: { ...low(k, LOW[n]), ...low(other(k), n === 'run' ? RUN : REST) }, ...(n === 'run' ? {} : { roll: rolled(other(k), ROLL) }) } : {}), ...(n === 'run' ? { forward: FORWARD } : {}), ...(n === 'twirl' ? twirl(k) : {}) }]).concat([['spin_round', { from: 'guardian', anim: 'guardian_idle1', still: true, length: ROUND, round: 1, loop: true, blendIn: .15, point: OUT }]]))),
+    .map(([n, anim, loop, blendIn = 0, from = 'guardian']) => [n + '_' + k, { from, anim: from + '_' + anim, mirror: k === 'sentinel', loop, blendIn, even: true, ...(LOW[n] ? { point: { ...low(k, LOW[n]), ...low(other(k), n === 'run' ? RUN : REST) }, ...(n === 'run' ? {} : { roll: rolled(other(k), ROLL) }) } : {}), ...(n === 'run' ? { forward: FORWARD } : {}), ...(n === 'twirl' ? twirl(k) : {}) }]).concat([['spin_round', { even: true, from: 'guardian', anim: 'guardian_idle1', still: true, length: ROUND, round: 1, loop: true, blendIn: .15, point: OUT }]]))),
   riders,
   models: { branson_sentinel: model('sentinel'), branson_sanctum: model('sanctum') }, effects, texts } }
 fs.writeFileSync(path.join(mod, 'mod.json'), JSON.stringify(out, null, 2) + '\n')

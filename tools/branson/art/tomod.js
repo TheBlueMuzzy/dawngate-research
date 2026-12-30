@@ -4,13 +4,29 @@ const fs = require('fs'), path = require('path'), zlib = require('zlib'), from =
 const bones = JSON.parse(fs.readFileSync('C:/Games/Beryl-Dev/art/work/src/sculptor.json')).bones, read = n => JSON.parse(fs.readFileSync(`${from}/${n}.json`))
 const riding = (j, bone) => ({ ...j, vertices: j.vertices.map(v => [...v.slice(0, 8), [bones.indexOf(bone), 0, 0, 0], [1, 0, 0, 0]]) })   // on a bone of its own: riders in make.js
 // R: a chain and its shield, from his hand (0) along x. The middle of the shield flies SPIN - its half from his middle; HAND = how far out his hand is
-const SPIN = 17, HAND = 3.1, K = 10, SIDE = { sentinel: 'R', sanctum: 'L' }, FAR = SPIN - 1.6 - HAND, LEASH = 4.6
+const SPIN = 17, HAND = 3.1, K = 5, SIDE = { sentinel: 'R', sanctum: 'L' }, FAR = SPIN - 1.6 - HAND, LEASH = 4.6
+// The slack between the drum on his back and his hand [M: "the chain droops down, out of the backpack, and he's holding onto part of it"]. In both spins he holds his
+// pose, so the drum's end stays at one place seen from the hand (measured in the finished moves: x along the arm, y to its left, z up), and the slack can hang on the hand's bone too
+const DRUM = { spin: { R: [-1.40, -.07, 1.11], L: [-1.22, -.28, 1.31] }, twirl: { R: [-1.28, -.03, 1.24], L: [-1.54, 0, 1.24] } }, SLACK = 10   // links; K = their size (was 10 [M: half as thick], together with THICK in make.js)
+const slack = (from, side, link) => { const V = [], T = [], long = .0609 * K, back = side === 'R' ? -1 : 1   // it bows out behind his arm, not through it
+  const curve = s => { const P = [from, [from[0] - .1, back * s * .8, from[2] - s], [-.8, back * s * .8, -s], [0, 0, 0]], at = t => [0, 1, 2].map(k => (1 - t) ** 3 * P[0][k] + 3 * t * (1 - t) ** 2 * P[1][k] + 3 * t * t * (1 - t) * P[2][k] + t ** 3 * P[3][k])
+    const p = Array.from({ length: 201 }, (_, i) => at(i / 200)), l = [0]; for (let i = 1; i < 201; i++) l.push(l[i - 1] + Math.hypot(...p[i].map((x, k) => x - p[i - 1][k]))); return { p, l } }
+  let lo = 0, hi = 6; for (let i = 0; i < 40; i++) { const s = (lo + hi) / 2; curve(s).l[200] < SLACK * long ? lo = s : hi = s }   // as deep as so many links make it
+  const { p, l } = curve(lo), on = d => { let i = 1; while (i < 200 && l[i] < d) i++; const f = Math.min(1, (d - l[i - 1]) / (l[i] - l[i - 1])); return p[i].map((x, k) => p[i - 1][k] + (x - p[i - 1][k]) * f) }
+  const unit = a => { const n = Math.hypot(...a); return a.map(x => x / n) }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+  for (let i = 0; i < SLACK; i++) { const n = V.length, a = on(i * long), x = unit(on((i + 1) * long).map((q, k) => q - a[k])), y = unit(cross(Math.abs(x[2]) > .95 ? [0, back, 0] : [0, 0, 1], x)), z = cross(x, y)
+    const q = ([u, v, w]) => { if ((SLACK - i) % 2) [v, w] = [-w, v]; return [0, 1, 2].map(k => u * x[k] + v * y[k] + w * z[k]) }   // every other link turned, and it goes on so in the chain from his hand
+    for (const v of link.V) V.push([...q(v.slice(0, 3).map(k => k * K)).map((c, k) => c + a[k]), ...q(v.slice(3, 6)), .5 + v[6] / 2, v[7]])
+    for (const t of link.T) T.push(t.map(k => k + n)) }
+  return { V, T } }
+const hang = (V, T, o) => { const n = V.length; V.push(...o.V); T.push(...o.T.map(t => t.map(k => k + n))) }
 const chain = kind => { const s = read('shield_' + kind), link = read('link'), far = FAR, V = [], T = []
   for (const v of s.vertices) V.push([v[0] + far, v[1], v[2], v[3], v[4], v[5], v[6] / 2, v[7]])
   T.push(...s.triangles)
   for (let x = 0, i = 0; x < far; x += .0609 * K, i++) { const at = V.length, q = ([a, b, c]) => i % 2 ? [a, -c, b] : [a, b, c]
     for (const v of link.V) V.push([...q(v.slice(0, 3).map(k => k * K)).map((k, n) => n ? k : k + x), ...q(v.slice(3, 6)), .5 + v[6] / 2, v[7]])
     for (const t of link.T) T.push(t.map(k => k + at)) }
+  hang(V, T, slack(DRUM.spin[SIDE[kind]], SIDE[kind], link))
   // and once more on a short chain: the wind-up of Q (make.js, heave), on a bone of its own
   const a = riding({ vertices: V, triangles: T }, `finger_1_${SIDE[kind]}_2`), v2 = [], t2 = []
   for (const v of s.vertices) v2.push([v[0] + LEASH, v[1], v[2], v[3], v[4], v[5], v[6] / 2, v[7]])
@@ -18,6 +34,7 @@ const chain = kind => { const s = read('shield_' + kind), link = read('link'), f
   for (let x = 0, i = 0; x < LEASH; x += .0609 * K, i++) { const at = v2.length, q = ([a, b, c]) => i % 2 ? [a, -c, b] : [a, b, c]
     for (const v of link.V) v2.push([...q(v.slice(0, 3).map(k => k * K)).map((k, n) => n ? k : k + x), ...q(v.slice(3, 6)), .5 + v[6] / 2, v[7]])
     for (const t of link.T) t2.push(t.map(k => k + at)) }
+  hang(v2, t2, slack(DRUM.twirl[SIDE[kind]], SIDE[kind], link))
   const b = riding({ vertices: v2, triangles: t2 }, `eye_1_${SIDE[kind]}_1`), n = a.vertices.length
   return { vertices: [...a.vertices, ...b.vertices], triangles: [...a.triangles, ...b.triangles.map(t => t.map(k => k + n))] } }
 // the aura of a shield, twice in one piece: around the one on his arm, and around the one at the end of its chain. Each on a bone of its own, make.js folds one away

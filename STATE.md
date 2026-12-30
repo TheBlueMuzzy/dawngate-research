@@ -2,7 +2,7 @@
 
 **Making or changing a shaper? Read `notes/new-shaper/HOW-TO.md` first** (set-up, animation, effects, sound, balance, tests, each with its why). Add to it when something new is learned.
 
-## ▶ RESUME HERE (laptop, 2026-12-30 ~02:55): BRANSON: chains out of the backpack, Muzzy said GO for three steps with pictures after each. Step 1 (planted shield: chain from the drum's end, hands free) is done and installed. NEXT step 2: ult + Q hold (pack > hand > shield, with a droop), then the hand on the chain in throw / pull / E; step 3: he catches the shield. Plan and facts: end of notes/new-shaper/BRANSON.md. Also open: fast W taps for players on another PC
+## ▶ RESUME HERE (laptop, 2026-12-30 ~03:00): BRANSON: chains out of the backpack, GO from Muzzy for three steps with pictures after each. Done: 1 walking, 2 ult + Q hold, chain half as thick, elbows no longer pinched. NEXT: see the elbows in the real client (rig: match.sh, spinsnap.sh, packsnap.sh), then his hand on the chain in throw / pull / E, then step 3 the catch. Facts: end of notes/new-shaper/BRANSON.md. Also open: fast W taps for players on another PC
 
 ## (earlier) (laptop, 2026-12-28 ~05:00): BRANSON, the second new shaper. Branch dev/branson
 - Muzzy went to bed: "make it work fully by morning. no stopping. just go. modify the same launcher/client as the Beryl one". Autonomous: numbers and edge cases are Claude's; the ART is NOT ("who cares for now", he has another Claude modelling it). Tonight = the whole kit working on a white body with stand-in shields, in C:/Games/Beryl-Dev. Kit, plan, rules: notes/new-shaper/BRANSON.md (read first). How it is done: BERYL.md.

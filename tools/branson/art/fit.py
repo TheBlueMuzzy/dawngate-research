@@ -81,6 +81,20 @@ for v in o.data.vertices:
     for b, k in w.items():
         for c, f in onto(b, was).items(): r[c] = r.get(c, 0) + k / tot * f
     r = sorted(r.items(), key=lambda a: -a[1])[:4]; tot = sum(k for _, k in r); r += [(BONES[0], 0)] * (4 - len(r)); J.append([[BONES.index(b) for b, _ in r], [round(k / tot, 4) for _, k in r]])
+# his elbow is much thinner than the arm above it and the bracer below (.19 against .33), which looks wrung out once the arm is straight [M]: the skin there filled out, inside the bracer's opening
+FULL, REACH = .3, .38   # how thick (from the middle), and how far up and down the arm from the elbow it fades out
+for s in ('Left', 'Right'):
+    f = lambda b, q: (M[b] @ [*q, 1])[:3]
+    sh, el, wr = f(s + 'UpperArm', P[s + 'UpperArm']), f(s + 'LowerArm', P[s + 'LowerArm']), f(s + 'LowerArm', P[s + 'Hand']); u, d = (el - sh) / np.linalg.norm(el - sh), (wr - el) / np.linalg.norm(wr - el); near = []
+    for i, v in enumerate(o.data.vertices):
+        w = {names[g.group]: g.weight for g in v.groups}
+        if w.get(s + 'UpperArm', 0) + w.get(s + 'LowerArm', 0) < .95 * sum(w.values()): continue
+        along = u if w.get(s + 'UpperArm', 0) > w.get(s + 'LowerArm', 0) else d; k = (X[i] - el) @ along
+        if -REACH < k < REACH * .5: near.append((i, k, along))
+    skin = [X[i] - el - k * a for i, k, a in near if -.2 < k < 0]; mid = np.mean(skin, axis=0)   # the arm's own middle there
+    for i, k, a in near:
+        out = X[i] - el - k * a - mid; r = np.linalg.norm(out); t = max(0, 1 - abs(k + .08) / REACH); t = t * t * (3 - 2 * t)
+        if .02 < r < FULL: X[i] = X[i] + out / r * (FULL - r) * t
 for i, m in enumerate(o.data.materials): save({'Champion_Outfit': 'outfit', 'Champion_Head': 'head'}[m.name], *corners(o, lambda i: X[i], lambda i, n: L[i] @ n, lambda i: J[i], i))
 worn = {}
 for kind in ('Sentinel', 'Sanctum'): o = bpy.data.objects[kind + '_LOD0']; worn[kind] = np.array([(o.matrix_world @ v.co)[:] for v in o.data.vertices]) @ turn.T
