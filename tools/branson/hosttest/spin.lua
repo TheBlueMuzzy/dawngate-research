@@ -5,8 +5,8 @@ local function press(x,y) nAbility.RequestAbility(Q,T.b,kObjIDNone,at(x,y),5,0,n
 local function landed() return s().shield and dist(s().shield.pos,T.o) or -1 end
 local function go() T.o=pos(T.b) nAbility.SetCooldownRemaining(T.b,0,Q) end
 S[1]=function() modifier_Branson_Passive.Told(tostring(T.b),1,0,false,0,0,0) told() put(T.b,0,0) put(T.e,4,0) put(T.f,0,20) go() T.h,T.k=hp(T.e),hp(T.f) T.qd=1 told() press(20,0) return .15 end
-S[2]=function() ok(s().twirl~=nil and s().shield==nil,'held: it circles') T.x=T.h-hp(T.e) ok(T.x>5,'a hit at once: %.0f',T.x) ok(T.x>0 and s().twirl.kind==2,'the circling shield is Sanctum') return .95 end
-S[3]=function() told() ok(near((T.h-hp(T.e))/T.x,3,.3),'after 1.1 s three hits: %.0f',T.h-hp(T.e)) ok(hp(T.f)>=T.k-1,'20 m away: nothing') cast(E) return .5 end
+S[2]=function() ok(s().twirl~=nil and s().shield==nil,'held: it circles') ok(hp(T.e)>=T.h-1,'no hit yet, a tap spends nothing') ok(s().twirl.kind==2,'the circling shield is Sanctum') return .95 end
+S[3]=function() told() ok(s().twirl.hits==2 and T.h-hp(T.e)>10,'after 1.1 s two hits: %.0f',T.h-hp(T.e)) ok(hp(T.f)>=T.k-1,'20 m away: nothing') cast(E) return .5 end
 S[4]=function() told() ok(s().twirl~=nil,'E does nothing in it') T.qu=1 told() press(60,0) return .12 end
 S[5]=function() told() ok(s().twirl==nil and s().shield and s().shield.phase=='out','let go: it flies') ok(near(landed(),26.5,1.5),'cursor too far, full reach: %.1f m',landed()) ok(nAbility.GetCooldownRemaining(T.b,G'ability_Branson_Q_Back')>.7,'stuck for %.2f s',nAbility.GetCooldownRemaining(T.b,G'ability_Branson_Q_Back')) return .5 end
 S[6]=function() told() ok(s().shield and s().shield.phase=='planted','landed') modifier_Branson_Passive.PullBack(s()) return .15 end

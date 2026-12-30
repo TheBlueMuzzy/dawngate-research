@@ -305,11 +305,12 @@ local function coolQ( s, qRank )
   local wait = nAbility.GetRankedValue( q.cooldown, qRank ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
   nAbility.SetCooldownRemaining( s.id, wait, q.me )
 end
-M.Throw = function( s, way, far, qRank )
+-- part = how much of Q's damage the slam has left (nil: all)
+M.Throw = function( s, way, far, qRank, part )
   local from = nGameObject.GetPosition( s.id )
   far = math.max( 1, M.Free( s.id, way, far ) )                            -- it lands just before a wall
   local to = nVector.create( from.x + way.x * far, from.y + way.y * far, from.z )
-  local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, rank = qRank, start = now(), type = 3 - s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) }
+  local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, rank = qRank, start = now(), type = 3 - s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) * ( part or 1 ) }
   s.shield = x
   x.long = lob( s, x, way, to )
   coolQ( s, qRank )
@@ -498,9 +499,14 @@ local function startTwirl( s, t )
   local m = modifier_Branson_Passive
   if s.twirl ~= nil or s.shield ~= nil or s.bulwark ~= nil or s.spin ~= nil or s.pulling or s.throwing or not alive( s.id ) or m.Stunned( s.id ) or m.Silenced( s.id ) then return false end
   local kind = 3 - s.held
-  s.twirl = { since = t, next = t, kind = kind, rank = s.q.rank or 1, look = keepShowing( s, "branson_twirl_" .. m.colours[ kind ], s.id ) }
+  s.twirl = { since = t, next = t + ability_Branson_Q_Slam.every, hits = 0, kind = kind, rank = s.q.rank or 1, look = keepShowing( s, "branson_twirl_" .. m.colours[ kind ], s.id ) }
   s.throwing = true                                      -- no W, E or swap in it
   return true
+end
+-- what one hit of the spin spends of Q's damage: all of them together are Q.spinShare
+M.SpinHit = function()
+  local q = ability_Branson_Q_Slam
+  return q.spinShare / math.floor( q.hold / q.every + 0.01 )
 end
 -- let go: to the cursor, or as far towards it as the reach has grown. No cursor (the press got lost): ahead, all the way
 M.Fling = function( s, spot )
@@ -516,7 +522,7 @@ M.Fling = function( s, spot )
   endTwirl( s )
   nLocomotion.TurnToFacePosition( s.id, nVector.create( me.x + dx * 5, me.y + dy * 5, me.z ) )
   nGameObject.SetOverlayAnimationState( s.id, m.slams[ s.held ] )
-  m.Throw( s, nVector.create( dx, dy, 0 ), math.max( q.nearest, math.min( reach, far ) ), x.rank )
+  m.Throw( s, nVector.create( dx, dy, 0 ), math.max( q.nearest, math.min( reach, far ) ), x.rank, 1 - x.hits * m.SpinHit() )
   nAbility.SetCooldownRemaining( s.id, q.flight + q.stuck, m.qBack )      -- the slot shows how long it is stuck
 end
 local function runTwirl( s, t )
@@ -527,12 +533,12 @@ local function runTwirl( s, t )
     nAbility.SetCooldownRemaining( s.id, q.stunned, q.me )
     return
   end
-  if t >= x.next then
-    x.next = x.next + q.every
-    local times = stronger( s, q.fullCharge )
+  if t >= x.next and ( x.hits + 1 ) * q.every <= q.hold + 0.01 then
+    x.next, x.hits = x.next + q.every, x.hits + 1
+    local times = stronger( s, q.fullCharge ) * m.SpinHit()
     for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), q.spinRadius ) ) do
       show( s, "branson_spin_hit", nil, who )
-      m.Hit( s, who, q.me, nAbility.GetRankedValue( q.tick, x.rank ) * times, q.tickCoefficient * times, x.kind )
+      m.Hit( s, who, q.me, nAbility.GetRankedValue( q.damage, x.rank ) * times, q.damageCoefficient * times, x.kind )
     end
   end
   if t - x.since > q.hold + 0.4 then m.Fling( s, nil ) end                -- the launcher's press at q.hold never came

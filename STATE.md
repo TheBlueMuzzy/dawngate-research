@@ -2,7 +2,7 @@
 
 **Making or changing a shaper? Read `notes/new-shaper/HOW-TO.md` first** (set-up, animation, effects, sound, balance, tests, each with its why). Add to it when something new is learned.
 
-## ▶ RESUME HERE (laptop, 2026-12-30 ~03:46): BRANSON: chains out of the backpack are done (walking; ult + Q hold; the catch; chain half as thick; elbows) and installed. NEXT: Muzzy plays him and sends notes on the catch at full speed. Facts: end of notes/new-shaper/BRANSON.md. Also open: fast W taps for players on another PC
+## ▶ RESUME HERE (laptop, 2026-12-30 ~04:25): BRANSON: Q has one damage pool shared by spin and slam, no basic attacks during Q, first broken-ground picture back. BUILT, go tests pass, MATCH TESTS NOT RUN (the game was open): hosttest budget 14, basic 13, spin 38, q 34, types 14, charge 8. OPEN for Muzzy: does time spend Q's damage (1a, as built) or only spin hits that land (1b); hole as dark as it was or slightly browner; minions vs charge on E. Facts: end of notes/new-shaper/BRANSON.md. Also open: fast W taps for players on another PC
 
 ## (earlier) (laptop, 2026-12-28 ~05:00): BRANSON, the second new shaper. Branch dev/branson
 - Muzzy went to bed: "make it work fully by morning. no stopping. just go. modify the same launcher/client as the Beryl one". Autonomous: numbers and edge cases are Claude's; the ART is NOT ("who cares for now", he has another Claude modelling it). Tonight = the whole kit working on a white body with stand-in shields, in C:/Games/Beryl-Dev. Kit, plan, rules: notes/new-shaper/BRANSON.md (read first). How it is done: BERYL.md.

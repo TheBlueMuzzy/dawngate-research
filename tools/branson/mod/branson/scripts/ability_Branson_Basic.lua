@@ -20,14 +20,21 @@ B.targetType = nBit.Or( nTargetType.EnemyPlayers, nTargetType.EnemyNPCs, nTarget
 B.hitEffect = nUtil.GetAsset( "sculptor_basic_impact_effect.ServerEventDef" )
 nAbility.RegisterAbility( "ability_Branson_Basic" )
 
+-- his shields are busy: W held, the ult, Q circling [M] and on its way down. AutoAttackDisabled (the passive) only stops the attacks he starts by himself, not a click on an enemy
+B.Busy = function( s )
+  return s.bulwark ~= nil or s.spin ~= nil or s.twirl ~= nil or ( s.shield ~= nil and s.shield.phase == "out" )
+end
 B[ nAbilityFns.CanUse ] = function( p )
+  local B = ability_Branson_Basic
   local s = branson and branson[ tostring( p.myObjectID ) ]
-  return s == nil or ( s.bulwark == nil and s.spin == nil )  -- both shields are busy
+  return s == nil or not B.Busy( s )
 end
 B[ nAbilityFns.Tick ] = function( p )
   local b = ability_Branson_Basic
   nGameObject.SetAnimationState( p.myObjectID, modifier_Branson_Passive.SlamMove( p.myObjectID ) )
   nThread.WaitUntilTime( b.timeToHit, p.snapshot )
+  local s = branson and branson[ tostring( p.myObjectID ) ]
+  if s ~= nil and b.Busy( s ) then return false end       -- begun just before: it doesn't land
   if not nAbility.PayCooldownAndMana( true, true ) then return false end
   nMelee.HitTarget( p.myObjectID, p.myTargetID, p.myTeam, p.snapshot, nAbility.GetRankedValue( b.damage, p.rank ), b.damageCoefficient,
     b.descriptors, kNullAsset, nil, p.rank, true )

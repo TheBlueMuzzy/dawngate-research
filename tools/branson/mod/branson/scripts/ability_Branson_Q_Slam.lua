@@ -12,12 +12,12 @@ Q.reach = 0                           -- the circle starts at nothing (but it ne
 Q.grow = 1.5                          -- ... and takes this many seconds to the whole range [M] (make.js GROW is the same)
 Q.hold = 3                            -- longest hold, as long as Petrus's spin; then it is thrown at the cursor (heldkeys.go, heldKeysMost)
 Q.spinRadius = 6                      -- the circling shield hits who is this close (make.js TWIRL is the same)
-Q.every = 0.5                         -- as Petrus's spin: a hit at once, then one every half second [M]
-Q.tick = { 8, 13, 18, 23, 28 }        -- each of them, the circling shield's own type [M]
-Q.tickCoefficient = 0.08
+Q.every = 0.5                         -- as Petrus's spin: a hit every half second [M]; the first after half a second, so a tap spends nothing
 Q.radius = { 5 }                      -- the slam: everyone this close to where it lands is hit
-Q.damage = { 70, 115, 165, 210, 255 } -- the slam, the held shield's type
+-- one amount of damage for the whole ability [M], like R's charge: the spin spends it hit by hit (enemy near or not), the slam deals what is left
+Q.damage = { 70, 115, 165, 210, 255 } -- all of it: a tap's slam, or spin + slam together
 Q.damageCoefficient = 0.7             -- + this much of his Power
+Q.spinShare = 0.8                     -- the spin can spend this much of it, at the longest hold; so the slam always keeps the rest (20%) [M]
 Q.fullCharge = 0.4                    -- + this much at 100 charge (40%)
 Q.cooldown = { 10, 9, 8, 7, 6 }       -- starts when the shield leaves his arm; anew when he walks too far from it (Q.chain)
 Q.leaveBack, Q.leaveUp = 4, 7.5       -- where it is when it leaves him: behind him and above, out of its circle
@@ -71,8 +71,8 @@ Q[ nAbilityFns.TranslateToken ] = function( p )
   p.translatedToken = 0
   if p.token == "damage" then p.translatedToken = nAbility.GetRankedValue( q.damage, p.rank )
   elseif p.token == "addDamage" then p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * q.damageCoefficient
-  elseif p.token == "tick" then p.translatedToken = nAbility.GetRankedValue( q.tick, p.rank )
-  elseif p.token == "addTick" then p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * q.tickCoefficient
+  elseif p.token == "spinShare" then p.translatedToken = q.spinShare * 100
+  elseif p.token == "slamShare" then p.translatedToken = ( 1 - q.spinShare ) * 100
   elseif p.token == "planted" then p.translatedToken = q.planted
   elseif p.token == "charge" then p.translatedToken = q.fullCharge * 100 end
   return p.translatedToken
