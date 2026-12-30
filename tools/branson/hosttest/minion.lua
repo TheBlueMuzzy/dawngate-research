@@ -19,7 +19,7 @@ S[7]=function() show('slammed') line() full(T.e) put(T.e,13,1) return .1 end
 S[8]=function() listen() cast(Q) return .1 end
 S[9]=function() only('Q') return 1 end
 S[10]=function() show('after the pull') s().charge=100 cast(R) return .9 end
-S[11]=function() line() full(T.e) put(T.e,13,1) return .1 end
-S[12]=function() listen() T.h=hp(T.m[1]) cast(R) return .1 end
+S[11]=function() put(T.b,0,0) line() full(T.e) put(T.e,13,1) return .1 end
+S[12]=function() listen() T.h=hp(T.m[1]) s().spin.began=nGameSimulator.GetGameTime() cast(R) return .1 end
 S[13]=function() only('R') return 1 end
 S[14]=function() show('blasted') ok(s().spin==nil,'spin over') ok(not nObjectManager.IsValidObject(T.m[1]) or not nGameObject.IsAlive(T.m[1]) or hp(T.m[1])<T.h,'the blast still hurts minions') end

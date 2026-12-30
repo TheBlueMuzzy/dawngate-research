@@ -272,18 +272,19 @@ M.Free = function( id, way, far )
   return wall and last ~= nil and math.min( far, flat( at, last ) ) or far
 end
 -- who stands on the line from a to b between the two shares of it, within width
-local function inHook( s, from, to, far )
+local function inHook( s, from, to, far, wide )
   -- the box begins at from (the shield when it was pulled) and reaches far metres towards to
   local q, list = ability_Branson_Q_Slam, {}
+  wide = wide or q.hookWide                              -- R's are wider
   local dx, dy = to.x - from.x, to.y - from.y
   local long = math.max( 0.01, math.sqrt( dx * dx + dy * dy ) )
   dx, dy = dx / long, dy / long
   local middle = nVector.create( from.x + dx * far / 2, from.y + dy * far / 2, from.z )
-  for _, who in ipairs( near( s, middle, far / 2 + q.hookWide + q.body ) ) do
+  for _, who in ipairs( near( s, middle, far / 2 + wide + q.body ) ) do
     local at = nGameObject.GetPosition( who )
     local ax, ay = at.x - from.x, at.y - from.y
     local along, side = ax * dx + ay * dy, math.abs( ax * dy - ay * dx )
-    if nPlayer.IsPlayerControlledObject( who ) and along >= -q.body and along <= far + q.body and side <= q.hookWide + q.body then list[ #list + 1 ] = who end
+    if nPlayer.IsPlayerControlledObject( who ) and along >= -q.body and along <= far + q.body and side <= wide + q.body then list[ #list + 1 ] = who end
   end
   return list
 end
@@ -296,7 +297,8 @@ local function take( s, x, who, ease )
   local far = math.max( 0.01, math.sqrt( dx * dx + dy * dy ) )
   dx, dy = dx / far, dy / far
   local side = ( at.x - x.from.x ) * -dy + ( at.y - x.from.y ) * dx       -- left or right of the line, a little of it stays
-  side = math.max( -q.hookWide, math.min( q.hookWide, side ) ) * 0.6
+  local wide = x.wide or q.hookWide
+  side = math.max( -wide, math.min( wide, side ) ) * 0.6
   local long, along = x.long, ( at.x - x.from.x ) * dx + ( at.y - x.from.y ) * dy
   local left = far - along
   local free = left > 0.5 and m.Free( who, nVector.create( dx, dy, 0 ), left ) or left
@@ -595,10 +597,26 @@ local function unshred( s, t )
     end
   end
 end
-local function both( s, who, rRank, charge, damage, coefficient )
+-- amount and coefficient of EACH type
+local function both( s, who, amount, coefficient )
   local r, m = ability_Branson_R_Spin, modifier_Branson_Passive
   for kind = 1, 2 do
-    if alive( who ) then m.Hit( s, who, r.me, nAbility.GetRankedValue( damage, rRank ) * charge, coefficient * charge, kind ) end
+    if alive( who ) then m.Hit( s, who, r.me, amount, coefficient, kind ) end
+  end
+end
+-- R's shields on their way home: each takes who it runs into (hooked is shared, so nobody hangs on both)
+local function runHooks( s, x, t )
+  local q = ability_Branson_Q_Slam
+  for _, one in ipairs( x.shields ) do
+    local share = math.min( 1, ( t - one.start ) / math.max( 0.01, one.long ) )
+    local soon = math.min( 1, share + 0.5 * modifier_Branson_Passive.every / math.max( 0.01, one.long ) )
+    if one.home == nil then
+      for _, who in ipairs( inHook( s, one.from, one.to, soon * flat( one.from, one.to ) + q.hookLong, one.wide ) ) do
+        if not one.hooked[ tostring( who ) ] then take( s, one, who, q.scoop ) end
+      end
+      if share >= 1 then one.home = t nLocomotion.DetachObject( one.object ) end
+    end
+    runChain( s, one )
   end
 end
 -- blast = false: he ran dry
@@ -609,25 +627,20 @@ local function endSpin( s, t, blast )
   s.toHeal, x.heal = ( s.toHeal or 0 ) + ( x.heal or 0 ), 0
   local at = nGameObject.GetPosition( s.id )
   local face, turned = nGameObject.GetFacing( s.id ), ( t - x.began ) / m.round * 2 * math.pi
-  for kind = 1, 2 do                                     -- those on his arms make place for two that fly home from where they are
+  -- [M] the two shields come back in a straight line from where they are, as Q's does, and hook who is in their way: the same catch, wider
+  local hooked, q = {}, ability_Branson_Q_Slam
+  for kind = 1, 2 do                                     -- those on his arms make place for two that fly home
     local side = kind == 1 and 1 or -1                   -- Sentinel is on his right
     local dx, dy = face.y * side, -face.x * side
     dx, dy = dx * math.cos( turned ) - dy * math.sin( turned ), dx * math.sin( turned ) + dy * math.cos( turned )
-    local from, one = nVector.create( at.x + dx * r.radius[ 1 ], at.y + dy * r.radius[ 1 ], at.z + 1.5 ), {}
+    local far, stop = r.radius[ 1 ], q.dropAt + q.ahead
+    local one = { kind = kind, start = t, hooked = hooked, wide = r.hookWide,
+      from = nVector.create( at.x + dx * far, at.y + dy * far, at.z ), to = nVector.create( at.x + dx * stop, at.y + dy * stop, at.z ) }
     x.shields[ kind ] = one
-    one.object = nObjectManager.CreateObject( m.nouns[ kind ], s.team, from, kIdentityQuaternion, 1 )
-    one.chain = nEffect.CreateEffect( true, m.chainFx[ kind == 1 and "r" or "l" ][ 13 ], s.id, kZeroVector, kZeroVector, s.id, s.team, 0, one.object, kZeroVector, 0 )
-    local on = carrier( s, from, nVector.create( -dx, -dy, 0 ), r.radius[ 1 ] - 1, ( r.radius[ 1 ] - 1 ) / r.hookTime )
-    if on ~= nil and on ~= kObjIDNone then nLocomotion.AttachObject( one.object, on, kZeroVector, false, false, 0, false ) end
+    one.long = fly( s, one, one.from, one.to, q.returnSpeed )
+    runChain( s, one )
   end
-  for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), r.radius[ 1 ] ) ) do   -- in the same time as the shields
-    local spot = nGameObject.GetPosition( who )
-    local far, stop = math.max( 0.01, flat( spot, at ) ), ability_Branson_Q_Slam.dropAt
-    if far > stop + 0.2 and nPlayer.IsPlayerControlledObject( who ) and m.CanMove( who ) then      -- shapers only, as Q [M]
-      local on = carrier( s, nVector.create( spot.x, spot.y, spot.z + m.lift ), nVector.create( ( at.x - spot.x ) / far, ( at.y - spot.y ) / far, 0 ), far - stop, ( far - stop ) / r.hookTime )
-      if on ~= nil and on ~= kObjIDNone then m.Hook( s, who, on, 0, 0, -m.lift, 0, r.hookTime ) end
-    end
-  end
+  runHooks( s, x, t )
 end
 local function runSpin( s, t )
   local r, m, x = ability_Branson_R_Spin, modifier_Branson_Passive, s.spin
@@ -635,12 +648,13 @@ local function runSpin( s, t )
   local gone = t - x.at                                -- the match steps in frames, not exactly every 0.05 s
   x.at = t
   if x.ending ~= nil then
+    runHooks( s, x, t )
     if t < x.ending then return end
     if x.blast then
       local charge, at = s.charge, nGameObject.GetPosition( s.id )
       s.charge = 0
       show( s, "branson_blast", at )
-      for _, who in ipairs( near( s, at, r.blastRadius ) ) do both( s, who, x.rank, charge, r.blast, r.blastCoefficient ) end
+      for _, who in ipairs( near( s, at, r.blastRadius ) ) do both( s, who, nAbility.GetRankedValue( r.blast, x.rank ) * charge, r.blastCoefficient ) end
     end
     dropSpin( s )
     return
@@ -655,7 +669,7 @@ local function runSpin( s, t )
     if t < x.next then
       local inside = near( s, nGameObject.GetPosition( s.id ), r.radius[ 1 ] )
       for _, who in ipairs( inside ) do
-        both( s, who, x.rank, r.drain * r.every, r.damage, r.damageCoefficient )
+        both( s, who, nAbility.GetRankedValue( r.damage, x.rank ), r.damageCoefficient )
         shred( s, who, t )
       end
     end
@@ -854,8 +868,7 @@ local function stats( s )
   setStat( s, "haste", "Haste", math.floor( part * m.HasteAt( s.id ) ) )
   local missing = alive( s.id ) and math.max( 0, 1 - nGameObject.GetHitPoints( s.id ) / most ) or 0
   setStat( s, "regen", "HealthRegen", math.floor( m.regen * most * missing * part + 0.5 ) )   -- the game counts it per 5 seconds
-  setStat( s, "slower", "MovementSpeedPercentDecrease", s.bulwark ~= nil and ability_Branson_W_Shields.slow or 0 )
-  setStat( s, "faster", "MovementSpeedPercentIncrease", s.spin ~= nil and ability_Branson_R_Spin.speed or 0 )
+  setStat( s, "slower", "MovementSpeedPercentDecrease", s.bulwark ~= nil and ability_Branson_W_Shields.slow or s.spin ~= nil and ability_Branson_R_Spin.slow or 0 )
   setStat( s, "noAttack", "AutoAttackDisabled", ( s.bulwark ~= nil or s.spin ~= nil or s.twirl ~= nil ) and 1 or 0 )
   local off = m.most - nGameObject.GetMaxResourcePoints( s.id )
   if math.abs( off ) > 0.5 then

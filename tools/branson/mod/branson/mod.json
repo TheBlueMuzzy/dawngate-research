@@ -3801,10 +3801,10 @@
               0.5
             ],
             "size": [
-              3.7,
-              27.72,
-              35.11,
-              36.96
+              1.74,
+              13.04,
+              16.52,
+              17.39
             ],
             "alpha": [
               1,
@@ -3829,10 +3829,10 @@
               0.7
             ],
             "size": [
-              1.85,
-              27.72,
-              35.11,
-              36.96
+              0.87,
+              13.04,
+              16.52,
+              17.39
             ],
             "alpha": [
               1,
@@ -3881,8 +3881,8 @@
               0.3
             ],
             "speed": [
-              12,
-              30
+              6,
+              14
             ],
             "drag": 2.5,
             "size": [
@@ -3936,8 +3936,8 @@
               0.9
             ],
             "speed": [
-              16,
-              42
+              8,
+              20
             ],
             "force": [
               0,
@@ -3997,8 +3997,8 @@
               0.9
             ],
             "speed": [
-              16,
-              42
+              8,
+              20
             ],
             "force": [
               0,
@@ -6324,7 +6324,7 @@
       "0x4d5b0008": "<b>Tap:</b> swap shields. <font color=\"#FF9933\">Sentinel</font> blocks physical damage, <font color=\"#BB66FF\">Sanctum</font> magical damage. Each swap loads the shield with one shot for the next enemy Shaper who hits him with its damage type, from any distance: <font color=\"#FF9933\">Sentinel</font> slows by ~slowA~% to ~slowB~% for ~precision1.slowLasts~ seconds, <font color=\"#BB66FF\">Sanctum</font> silences for ~precision1.silenceA~ to ~silenceB~ seconds, more with charge. Swapping again loses an unused shot. While a shield is planted, the swap waits until it is back.<br><br><b>Hold: Bulwark.</b> Taunts nearby enemies for as long as he holds, up to ~precision1.rankUpText0x4d5b0100.taunt~ seconds. Meanwhile Branson takes <font color=\"#FFFF99\">~rankUpTextPercent0x0f7e8b41.block~%</font> less damage of the held shield's type, up to ~more~% more with charge. That damage builds <font color=\"#FFFF99\">~charges~</font> times the charge. He is slowed and can't attack or use his other abilities.<br><br>An enemy can't be taunted again until ~immune~ seconds after the taunt ended.",
       "0x4d5b0009": "Tap to swap shields: the next enemy to hit you with its damage type is slowed or silenced. Hold to taunt nearby enemies and block.",
       "0x4d5b000a": "Ironclad Retribution",
-      "0x4d5b000b": "Needs ~needs~ charge.<br><br><b>Hold: spin.</b> Every charge he spends heals him for <font color=\"#FFFF99\">~precision2.heals~%</font> of his maximum Health (all <font color=\"#FFFF99\">100</font>: <font color=\"#55FF55\">~healsAll~</font>). He gains no charge meanwhile. Spending all <font color=\"#FFFF99\">100</font> deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.spin~</font> (<font color=\"#55FF55\">+~addSpin~</font>) damage around him. Enemies hit lose up to ~shred~% Armor and Magic Resistance. He can't be stunned meanwhile.<br><br><b>Release: blast.</b> Pulls enemies in, then spends the charge he has left for up to <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.blast~</font> (<font color=\"#55FF55\">+~addBlast~</font>) damage.<br><br>Spin longer to heal more. Release sooner to hit harder. Half of all damage is physical, half magical.",
+      "0x4d5b000b": "Needs ~needs~ charge.<br><br><b>Hold: spin.</b> Every charge he spends heals him for <font color=\"#FFFF99\">~precision2.heals~%</font> of his maximum Health (all <font color=\"#FFFF99\">100</font>: <font color=\"#55FF55\">~healsAll~</font>). He gains no charge meanwhile. Every half second he deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.spin~</font> (<font color=\"#55FF55\">+~addSpin~</font>) damage around him, and enemies hit lose Armor and Magic Resistance, up to ~shred~%. He moves ~slow~% slower and can't be stunned.<br><br><b>Release: blast.</b> Both shields fly straight back and hook enemy Shapers in their way. Then the charge he has left blasts enemies close to him for <font color=\"#FFFF99\">~precision1.rankUpText0x0f7cd85d.blast~</font> damage per charge (all <font color=\"#FFFF99\">100</font>: <font color=\"#FFFF99\">~blastAll~</font>) (<font color=\"#55FF55\">+~addBlast~</font>). No charge left, no blast.<br><br>Spin longer to heal more. Release sooner to hit harder. Half of all damage is physical, half magical.",
       "0x4d5b000c": "Hold to spin: burning charge heals you. Release to blast enemies with the charge you have left.",
       "0x4d5b000d": "Vanguard's Resolve",
       "0x4d5b000e": "All of Branson's bonus Armor and Magic Resistance go to the shield he holds: Armor with <font color=\"#FF9933\">Sentinel</font>, Magic Resistance with <font color=\"#BB66FF\">Sanctum</font>. Being hit by the damage type it blocks builds charge, up to 100. Charge never fades; dying costs him half.<br><br>Charge gives up to <font color=\"#FFFF99\">~haste~</font> Haste, more as he levels, and makes Chain Slam and Chain Shield stronger. It also gives Health Regen, more the more Health he is missing: up to <font color=\"#FFFF99\">~regen~%</font> of his maximum Health every 5 seconds.",
