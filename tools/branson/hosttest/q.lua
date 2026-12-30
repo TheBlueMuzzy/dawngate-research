@@ -11,9 +11,9 @@ S[8]=function() ok(s().shield==nil,'cooldown holds') nAbility.SetCooldownRemaini
 S[9]=function() cast(Q,at(12,0)) return 1.45 end
 S[10]=function() ok(s().shield and s().shield.phase=='planted','second one planted') cast(E) return .15 end
 S[11]=function() p('pulling: %.1f m on',dist(pos(T.b),T.c)) return .5 end
-S[12]=function() ok(near(dist(pos(T.b),at(12,0)),0,.5),'landed %.1f m from the shield',s().shield and dist(pos(T.b),s().shield.pos) or -1) ok(s().shield and s().shield.phase=='planted','shield stays after E') p('E cooldown %.1f',nAbility.GetCooldownRemaining(T.b,E) or -1) return 9.6 end
+S[12]=function() ok(near(dist(pos(T.b),at(12,0)),2,.5),'landed %.1f m from the shield',s().shield and dist(pos(T.b),s().shield.pos) or -1) ok(s().shield and s().shield.phase=='planted','shield stays after E') p('E cooldown %.1f',nAbility.GetCooldownRemaining(T.b,E) or -1) return 9.6 end
 S[13]=function() ok(s().shield==nil,'timer brought it home') cast(E) return .3 end
-S[14]=function() local d=dist(pos(T.b),at(12,0)) ok(d<1.2,'E without a shield does nothing (%.1f)',d) nAbility.SetCooldownRemaining(T.b,0,Q) nAbility.SetCooldownRemaining(T.b,0,E) put(T.b,0,0) return .2 end
+S[14]=function() local d=dist(pos(T.b),at(12,0)) ok(near(d,2,.5),'E without a shield does not move him (still %.1f m from where it stood)',d) nAbility.SetCooldownRemaining(T.b,0,Q) nAbility.SetCooldownRemaining(T.b,0,E) put(T.b,0,0) return .2 end
 S[15]=function() cast(Q,at(12,0)) return 1.45 end
 S[16]=function() put(T.e,12.5,2) put(T.f,6,0) T.h,T.k=hp(T.e),hp(T.f) cast(E) return .7 end
 S[17]=function() p('E smash took %.0f from E, %.0f from F (4.5 m away)',T.h-hp(T.e),T.k-hp(T.f)) nAbility.SetCooldownRemaining(T.b,0,Q) put(T.b,-26,0) return .15 end

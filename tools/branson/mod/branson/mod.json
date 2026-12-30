@@ -2339,68 +2339,6 @@
           }
         ]
       },
-      "branson_mark": {
-        "from": "desecrator_default_ult_zombie_AOE_effect",
-        "layers": [
-          {
-            "picture": "ring_edge",
-            "ground": true,
-            "burst": true,
-            "life": [
-              0.35,
-              0.35
-            ],
-            "size": [
-              0.76
-            ],
-            "turn": [
-              0,
-              1
-            ],
-            "alpha": [
-              1,
-              1,
-              1
-            ],
-            "color": [
-              [
-                1,
-                0.8,
-                0.05
-              ]
-            ]
-          },
-          {
-            "picture": "spark",
-            "light": true,
-            "burst": true,
-            "life": [
-              0.35,
-              0.35
-            ],
-            "size": [
-              1.1
-            ],
-            "at": [
-              0,
-              0,
-              0.25
-            ],
-            "alpha": [
-              1,
-              1,
-              1
-            ],
-            "color": [
-              [
-                1,
-                0.75,
-                0
-              ]
-            ]
-          }
-        ]
-      },
       "branson_reach_grow": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [

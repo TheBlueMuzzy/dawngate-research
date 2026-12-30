@@ -13,7 +13,7 @@ E.radius = { 5.5 }                    -- the smash ...
 E.ahead = 4                           -- ... around a point this far in front of him, where his shield comes down [M]
 E.cooldown = { 14, 13, 12, 11, 10 }
 E.speed = 65
-E.stopsShort = 0                      -- he lands ON the shield [M]
+E.stopsShort = 2                      -- he lands this far behind the big shield, on the side he came from [M]; the smash is around the shield
 E.waitsHome = 0.6                     -- the shield is flying home: he waits for it if it is there this soon, else E does nothing (and has no cooldown)
 E.windup = 0.25                       -- without a planted shield: from the key to the smash
 -- ===============================
@@ -101,7 +101,7 @@ E[ nAbilityFns.Tick ] = function( p )
   s.pulling = nil
   if not nGameObject.IsAlive( me ) then return end
   local at = nGameObject.GetPosition( me )
-  m.Smash( s, p.rank, ( at.x - to.x ) ^ 2 + ( at.y - to.y ) ^ 2 < 4 and to or nil )       -- on the shield; a wall stopped him: where he is
+  m.Smash( s, p.rank, ( at.x - to.x ) ^ 2 + ( at.y - to.y ) ^ 2 < ( e.stopsShort + 1 ) ^ 2 and to or nil )       -- at the shield; a wall stopped him: where he is
 end
 E[ nAbilityFns.Deactivate ] = function( p )
   local s = branson and branson[ tostring( p.myObjectID ) ]

@@ -260,19 +260,6 @@ local function inHook( s, from, to, far )
   end
   return list
 end
--- TEMPORARY: marks around that box, where it lies now
-local function markHook( s, x, t )
-  local q = ability_Branson_Q_Slam
-  if not q.showHook or t < ( x.marked or 0 ) then return end
-  x.marked = t + 0.25
-  local me = nGameObject.GetPosition( s.id )
-  local far = flat( me, x.pos )
-  if far < 1 then return end
-  local dx, dy = ( me.x - x.pos.x ) / far, ( me.y - x.pos.y ) / far
-  local function mark( along, side ) show( s, "branson_mark", nVector.create( x.pos.x + dx * along - dy * side, x.pos.y + dy * along + dx * side, x.pos.z ) ) end
-  for side = -q.hookWide, q.hookWide do mark( 0, side ) mark( q.hookLong, side ) end
-  mark( q.hookLong / 2, -q.hookWide ) mark( q.hookLong / 2, q.hookWide )
-end
 -- the shield takes who along: just in front of it on his side, where the pull ends at dropAt from him
 local function take( s, x, who, ease )
   local m, q = modifier_Branson_Passive, ability_Branson_Q_Slam
@@ -356,7 +343,6 @@ local function runShield( s, t )
       x.settled = x.settled + 1
       nGameObject.SetPosition( x.object, nVector.create( x.pos.x, x.pos.y, x.pos.z + q.bigLift - 0.1 * x.settled ) )
     end
-    if t - x.at >= q.stuck then markHook( s, x, t ) end
     if x.wanted and t - x.at >= q.stuck and s.bulwark == nil and not s.pulling then
       m.Recall( s, true )
     elseif not s.pulling and flat( nGameObject.GetPosition( s.id ), x.pos ) > q.chain then      -- the chain is at its end [M]
@@ -590,7 +576,7 @@ local function endSpin( s, t, blast )
   for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), r.radius[ 1 ] ) ) do   -- in the same time as the shields
     local spot = nGameObject.GetPosition( who )
     local far, stop = math.max( 0.01, flat( spot, at ) ), ability_Branson_Q_Slam.dropAt
-    if far > stop + 0.2 and m.CanMove( who ) then
+    if far > stop + 0.2 and nPlayer.IsPlayerControlledObject( who ) and m.CanMove( who ) then      -- shapers only, as Q [M]
       local on = carrier( s, nVector.create( spot.x, spot.y, spot.z + m.lift ), nVector.create( ( at.x - spot.x ) / far, ( at.y - spot.y ) / far, 0 ), far - stop, ( far - stop ) / r.hookTime )
       if on ~= nil and on ~= kObjIDNone then m.Hook( s, who, on, 0, 0, -m.lift, 0, r.hookTime ) end
     end

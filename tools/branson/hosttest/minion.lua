@@ -9,7 +9,17 @@ S[3]=function() ok(s().bulwark~=nil,'bulwark up') show('taunted') return 1 end
 S[4]=function() show('after 1.4 s') cast(W) return .5 end
 S[5]=function() local c=s().charge hurt(T.b,T.m[1],100,'IsPhysicalDamage') ok(s().charge>c,'a minion hit builds charge: %.1f to %.1f',c,s().charge) for i,m in ipairs(T.m) do if nObjectManager.IsValidObject(m) then nLocomotion.TeleportToPositionAndFacing(m,at(5+2*i,0),kForwardVector) end end return .3 end
 S[6]=function() show('lined up') cast(Q,at(16,0)) return 1.35 end
-S[7]=function() show('slammed') T.g={} for i,m in ipairs(T.m) do T.g[i]=nObjectManager.IsValidObject(m) and nGameObject.IsAlive(m) and pos(m) or nil end cast(Q) return .3 end
-S[8]=function() show('pulled') local far=0 for i,m in ipairs(T.m) do if T.g[i] and nObjectManager.IsValidObject(m) and nGameObject.IsAlive(m) then far=math.max(far,dist(T.g[i],pos(m))) end end ok(far<2.5,'minions and monsters stay where they are (%.1f m)',far) s().charge=100 cast(R) return 1 end
-S[9]=function() show('spun') cast(R) return 1 end
-S[10]=function() show('blasted') ok(s().spin==nil,'spin over') end
+-- the pulls take shapers only [M]: a tenth of a second into each, E is hooked and nobody else is
+-- everybody a pull took: the hook call itself is listened to, the rest works as always. (Kept in T: this file is read anew at every step)
+local function listen() T.caught={} if T.hook==nil then T.hook=modifier_Branson_Passive.Hook modifier_Branson_Passive.Hook=function(s_,who,...) T.caught[tostring(who)]=true return T.hook(s_,who,...) end end end
+local function hooked(who) return T.caught[tostring(who)]==true end
+local function only(w) local n=0 for i,m in ipairs(T.m) do if nObjectManager.IsValidObject(m) and hooked(m) then n=n+1 end end ok(hooked(T.e),w..' takes the shaper') ok(n==0,w..' takes no minion or monster (%d of %d)',n,#T.m) end
+local function line() for i,m in ipairs(T.m) do if nObjectManager.IsValidObject(m) and nGameObject.IsAlive(m) then full(m) nLocomotion.TeleportToPositionAndFacing(m,at(5+2*i,0),kForwardVector) end end end
+S[7]=function() show('slammed') line() full(T.e) put(T.e,13,1) return .1 end
+S[8]=function() listen() cast(Q) return .1 end
+S[9]=function() only('Q') return 1 end
+S[10]=function() show('after the pull') s().charge=100 cast(R) return .9 end
+S[11]=function() line() full(T.e) put(T.e,13,1) return .1 end
+S[12]=function() listen() T.h=hp(T.m[1]) cast(R) return .1 end
+S[13]=function() only('R') return 1 end
+S[14]=function() show('blasted') ok(s().spin==nil,'spin over') ok(not nObjectManager.IsValidObject(T.m[1]) or not nGameObject.IsAlive(T.m[1]) or hp(T.m[1])<T.h,'the blast still hurts minions') end

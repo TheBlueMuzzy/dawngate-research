@@ -81,8 +81,6 @@ const effects = {
   branson_spin_heal: drawn({ picture: 'spark', light: true, burst: true, life: [.5, .9], rate: [14], ring: 1.4, ringWidth: .3, at: [0, 0, .5], speed: [4, 7], size: [.9, .7, 0], alpha: [0, 1, 0], color: [[.45, 1, .5]], dirMin: [-.1, -.1, 1], dirMax: [.1, .1, 1] }),
   // only on his own screen: where E lands
   branson_landing: drawn({ picture: 'aim_ring', ground: true, life: [2, 2], size: [+(5.5 * W).toFixed(2)], turn: [0, 1], alpha: [1], color: [[1, 1, 1]] }),
-  // TEMPORARY: a mark of the hook's box (Q.showHook)
-  branson_mark: drawn({ picture: 'ring_edge', ground: true, burst: true, life: [.35, .35], size: [+(.35 * W).toFixed(2)], turn: [0, 1], alpha: [1, 1, 1], color: [[1, .8, .05]] }, { picture: 'spark', light: true, burst: true, life: [.35, .35], size: [1.1], at: [0, 0, .25], alpha: [1, 1, 1], color: [[1, .75, 0]] }),
   // Q held, only on his own screen: how far he can throw, growing for GROW seconds, then full
   branson_reach_grow: drawn({ picture: 'aim_ring', ground: true, burst: true, rate: [1], life: [GROW * 1.5, GROW * 1.5], size: [0, 13.25, 26.5, 26.5].map(r => +(r * W).toFixed(2)), turn: [0, 1], alpha: [1], color: [[1, 1, 1]] }),
   branson_reach: drawn({ picture: 'aim_ring', ground: true, life: [2, 2], size: [+(26.5 * W).toFixed(2)], turn: [0, 1], alpha: [1], color: [[1, 1, 1]] }),

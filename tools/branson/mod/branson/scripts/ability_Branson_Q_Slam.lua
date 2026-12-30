@@ -33,7 +33,6 @@ Q.chain = 36                          -- farther away from the planted shield th
 Q.hookLong = 2                        -- from the shield towards him
 Q.hookWide = 3                        -- to each side of the chain
 Q.body = 0.75                         -- half a shaper: touching is enough
-Q.showHook = true                     -- TEMPORARY [M]: small marks around the box while the shield can be pulled. false = gone
 -- the thrown shield grows as it hits the ground and stays big until it is home [M]: as wide as the hook's box
 Q.big = 2                             -- times as large: about 5.5 m wide
 Q.bigLift = 0.7                       -- its middle is this far above the ground then: about half of it is buried [M]
