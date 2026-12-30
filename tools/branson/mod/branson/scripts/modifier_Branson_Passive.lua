@@ -371,10 +371,11 @@ local function runShield( s, t )
       end
     end
   elseif x.phase == "planted" then
-    -- a player's screen can stop it up to 2 m too high (seen): it is a moment behind and hasn't come all the way down. So it is put there again, three times, each a little lower (a move of 1 cm is not always sent)
-    if x.settled < 3 and t - x.at >= 0.05 + 0.15 * x.settled then
+    -- a player's screen can stop it up to 2 m too high (seen): it is a moment behind and hasn't come all the way down. So it is put there again: three times
+    -- at once, each a little lower (a move of 1 cm is not always sent), then every half second, 6 cm down and up: a screen that hangs misses the first three (seen, about 1 throw in 13)
+    if t - x.at >= ( x.settled < 3 and 0.05 + 0.15 * x.settled or 0.5 * x.settled - 1 ) then
       x.settled = x.settled + 1
-      nGameObject.SetPosition( x.object, nVector.create( x.pos.x, x.pos.y, x.pos.z + q.bigLift - 0.1 * x.settled ) )
+      nGameObject.SetPosition( x.object, nVector.create( x.pos.x, x.pos.y, x.pos.z + q.bigLift - ( x.settled <= 3 and 0.1 * x.settled or 0.3 + 0.06 * ( x.settled % 2 ) ) ) )
     end
     if x.wanted and t - x.at >= q.stuck and s.bulwark == nil and not s.pulling then
       m.Recall( s, true )
