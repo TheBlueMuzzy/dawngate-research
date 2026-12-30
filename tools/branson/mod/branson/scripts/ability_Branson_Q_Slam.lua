@@ -28,10 +28,12 @@ Q.returnSpeed = 90                    -- back, fast [M]; the hooked travel with 
 Q.planted = 10                        -- seconds until it comes back by itself
 Q.stuck = 0.5                         -- stuck in the ground: seconds after it landed until he can pull it back [M]
 Q.chain = 36                          -- farther away from the planted shield than this: it comes back by itself and the cooldown starts anew [M]. E reaches it from anywhere within
--- the hook: a box, one shaper big, that starts at the shield and points at him. It rides home with the shield. Bodies count: touching it is enough
-Q.hookLong = 3                        -- from the shield towards him
-Q.hookBack = 0.5                      -- and this much behind it
-Q.hookWide = 1.5                      -- to each side
+-- the hook [M]: a box on his side of the shield only, 6 m wide across the chain, 2 m deep. It rides home with the shield and takes every enemy
+-- shaper whose body it touches; no minions or monsters
+Q.hookLong = 2                        -- from the shield towards him
+Q.hookWide = 3                        -- to each side of the chain
+Q.body = 0.75                         -- half a shaper: touching is enough
+Q.showHook = true                     -- TEMPORARY [M]: small marks around the box while the shield can be pulled. false = gone
 Q.ahead = 0.8                         -- they hang this far in front of the shield
 Q.scoop = 0                           -- seconds to get there. Not 0 = they trail behind the shield
 Q.dropAt = 2.5                        -- the hooked land this far in front of him

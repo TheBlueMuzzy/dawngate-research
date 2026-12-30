@@ -223,30 +223,33 @@ M.Free = function( id, way, far )
   return wall and last ~= nil and math.min( far, flat( at, last ) ) or far
 end
 -- who stands on the line from a to b between the two shares of it, within width
-local function onLine( s, a, b, low, high, width )
-  local list, dx, dy = {}, b.x - a.x, b.y - a.y
-  local long = math.max( 0.01, dx * dx + dy * dy )
-  local middle = nVector.create( ( a.x + b.x ) / 2, ( a.y + b.y ) / 2, a.z )
-  for _, who in ipairs( near( s, middle, math.sqrt( long ) / 2 + width ) ) do
+local function inHook( s, from, to, far )
+  -- the box begins at from (the shield when it was pulled) and reaches far metres towards to
+  local q, list = ability_Branson_Q_Slam, {}
+  local dx, dy = to.x - from.x, to.y - from.y
+  local long = math.max( 0.01, math.sqrt( dx * dx + dy * dy ) )
+  dx, dy = dx / long, dy / long
+  local middle = nVector.create( from.x + dx * far / 2, from.y + dy * far / 2, from.z )
+  for _, who in ipairs( near( s, middle, far / 2 + q.hookWide + q.body ) ) do
     local at = nGameObject.GetPosition( who )
-    local share = ( ( at.x - a.x ) * dx + ( at.y - a.y ) * dy ) / long
-    local px, py = a.x + dx * share - at.x, a.y + dy * share - at.y
-    if share >= low - 0.03 and share <= high + 0.03 and px * px + py * py <= ( width + 0.5 ) ^ 2 then list[ #list + 1 ] = who end
+    local ax, ay = at.x - from.x, at.y - from.y
+    local along, side = ax * dx + ay * dy, math.abs( ax * dy - ay * dx )
+    if nPlayer.IsPlayerControlledObject( who ) and along >= -q.body and along <= far + q.body and side <= q.hookWide + q.body then list[ #list + 1 ] = who end
   end
   return list
 end
--- who touches the hook's box: it starts at spot (the shield) and points to him
-local function inHook( s, spot, home )
-  local q, list = ability_Branson_Q_Slam, {}
-  local dx, dy = home.x - spot.x, home.y - spot.y
-  local far = math.sqrt( dx * dx + dy * dy )
-  for _, who in ipairs( near( s, spot, q.hookLong + q.hookWide ) ) do
-    local at, body = nGameObject.GetPosition( who ), 0.75
-    local ax, ay = at.x - spot.x, at.y - spot.y
-    local along, side = ( ax * dx + ay * dy ) / math.max( 0.01, far ), math.abs( ax * dy - ay * dx ) / math.max( 0.01, far )
-    if far < 1 or ( along >= -q.hookBack - body and along <= q.hookLong + body and side <= q.hookWide + body ) then list[ #list + 1 ] = who end
-  end
-  return list
+-- TEMPORARY: marks around that box, where it lies now
+local function markHook( s, x, t )
+  local q = ability_Branson_Q_Slam
+  if not q.showHook or t < ( x.marked or 0 ) then return end
+  x.marked = t + 0.25
+  local me = nGameObject.GetPosition( s.id )
+  local far = flat( me, x.pos )
+  if far < 1 then return end
+  local dx, dy = ( me.x - x.pos.x ) / far, ( me.y - x.pos.y ) / far
+  local function mark( along, side ) show( s, "branson_mark", nVector.create( x.pos.x + dx * along - dy * side, x.pos.y + dy * along + dx * side, x.pos.z ) ) end
+  for side = -q.hookWide, q.hookWide do mark( 0, side ) mark( q.hookLong, side ) end
+  mark( q.hookLong / 2, -q.hookWide ) mark( q.hookLong / 2, q.hookWide )
 end
 -- the shield takes who along: just in front of it on his side, where the pull ends at dropAt from him
 local function take( s, x, who, ease )
@@ -296,7 +299,7 @@ M.Recall = function( s, hook )
     x.phase, x.start, x.from, x.hooked = "back", now(), x.pos, {}
     x.to = nVector.create( me.x + ( x.pos.x - me.x ) * short, me.y + ( x.pos.y - me.y ) * short, me.z )
     x.long = fly( s, x, x.from, x.to, q.returnSpeed )
-    for _, who in ipairs( inHook( s, x.from, me ) ) do take( s, x, who, q.scoop ) end   -- those next to it on his side go first
+    for _, who in ipairs( inHook( s, x.from, x.to, q.hookLong ) ) do take( s, x, who, q.scoop ) end   -- those next to it on his side go first
     if alive( s.id ) then nGameObject.SetOverlayAnimationState( s.id, modifier_Branson_Passive.pulls[ s.held ] ) end
   end
 end
@@ -320,6 +323,7 @@ local function runShield( s, t )
       end
     end
   elseif x.phase == "planted" then
+    if t - x.at >= q.stuck then markHook( s, x, t ) end
     if x.wanted and t - x.at >= q.stuck and s.bulwark == nil and not s.pulling then
       m.Recall( s, true )
     elseif not s.pulling and flat( nGameObject.GetPosition( s.id ), x.pos ) > q.chain then      -- the chain is at its end [M]
@@ -331,7 +335,7 @@ local function runShield( s, t )
   else
     local share = math.min( 1, ( t - x.start ) / math.max( 0.01, x.long ) )
     local soon = math.min( 1, share + 0.5 * m.every / math.max( 0.01, x.long ) )     -- it moves on until the next look
-    for _, who in ipairs( onLine( s, x.from, x.to, 0, soon, q.hookWide ) ) do
+    for _, who in ipairs( inHook( s, x.from, x.to, soon * flat( x.from, x.to ) + q.hookLong ) ) do
       if not x.hooked[ tostring( who ) ] then take( s, x, who, q.scoop ) end
     end
     if share >= 1 then wipeShield( s ) end

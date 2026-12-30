@@ -1538,6 +1538,68 @@
           }
         ]
       },
+      "branson_mark": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "ring_edge",
+            "ground": true,
+            "burst": true,
+            "life": [
+              0.35,
+              0.35
+            ],
+            "size": [
+              0.76
+            ],
+            "turn": [
+              0,
+              1
+            ],
+            "alpha": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              [
+                1,
+                0.8,
+                0.05
+              ]
+            ]
+          },
+          {
+            "picture": "spark",
+            "light": true,
+            "burst": true,
+            "life": [
+              0.35,
+              0.35
+            ],
+            "size": [
+              1.1
+            ],
+            "at": [
+              0,
+              0,
+              0.25
+            ],
+            "alpha": [
+              1,
+              1,
+              1
+            ],
+            "color": [
+              [
+                1,
+                0.75,
+                0
+              ]
+            ]
+          }
+        ]
+      },
       "branson_reach_grow": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [
@@ -4223,7 +4285,7 @@
       "0x0e5354e1": "<font size=\"20\"><b>Branson, Dual Shield Master</b><br></font><font size=\"14\">Branson held the gate alone for a night with two shields: Sentinel, forged to stop steel, and Sanctum, blessed to stop sorcery. Chained to both, he has learned that a wall can also be thrown. Whatever strikes him makes him stronger, and he gives all of it back.</font>",
       "0x4d5b0100": "~3~Taunt Duration",
       "0x4d5b0001": "Chain Slam",
-      "0x4d5b0002": "<b>Hold: spin.</b> The shield Branson isn't holding circles him, dealing <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.tick~</font> (<font color=\"#55FF55\">+~addTick~</font>) damage twice a second. The longer he holds, the farther he can throw.<br><br><b>Release: slam.</b> Throws it to the cursor for <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage. It gets stuck for a moment.<br><br><b>Press again: pull.</b> It rips back and hooks enemies in its path. It also returns after ~planted~ seconds or if he walks too far.<br><br>Up to <font color=\"#FFFF99\">~charge~%</font> more damage with charge. The damage is magical while he holds <font color=\"#FF9933\">Sentinel</font>, physical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
+      "0x4d5b0002": "<b>Hold: spin.</b> The shield Branson isn't holding circles him, dealing <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.tick~</font> (<font color=\"#55FF55\">+~addTick~</font>) damage twice a second. The longer he holds, the farther he can throw.<br><br><b>Release: slam.</b> Throws it to the cursor for <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage. It gets stuck for a moment.<br><br><b>Press again: pull.</b> It rips back and hooks enemy Shapers in its path. It also returns after ~planted~ seconds or if he walks too far.<br><br>Up to <font color=\"#FFFF99\">~charge~%</font> more damage with charge. The damage is magical while he holds <font color=\"#FF9933\">Sentinel</font>, physical while he holds <font color=\"#BB66FF\">Sanctum</font>.",
       "0x4d5b0003": "Hold to spin your spare shield, release to slam it at the cursor, press again to pull it back and hook enemies.",
       "0x4d5b0004": "Chain Shield",
       "0x4d5b0005": "Branson pulls himself to his planted shield and smashes the ground where he lands. With no shield planted, he smashes the ground just in front of him. Deals <font color=\"#FFFF99\">~rankUpText0x0f7cd85d.damage~</font> (<font color=\"#55FF55\">+~addDamage~</font>) damage to enemies around him, up to <font color=\"#FFFF99\">~charge~%</font> more with charge. The shield stays planted.<br><br>The damage is magical while he holds <font color=\"#FF9933\">Sentinel</font>, physical while he holds <font color=\"#BB66FF\">Sanctum</font>.",

@@ -1,5 +1,5 @@
 -- the hook alone: twelve places an enemy can stand (he is at 0,0, the shield lands at 20,0) and Branson walking off while they fly
-local spots={{19,0,true},{17.5,0,true},{17,1.5,true},{17,-2,true},{20,1.5,true},{19.6,0,true},{12,1.5,true},{5,-1,true},{22.5,0,false},{20,3.5,false},{12,4,false},{18,-4,false}}
+local spots={{19,0,true},{17.5,0,true},{17,1.5,true},{17,-2,true},{20,1.5,true},{19.6,0,true},{12,1.5,true},{5,-1,true},{21,0,false},{20,3.5,true},{12,4,false},{18,-4,false},{10,3.5,true},{8,-3.5,true}}
 S[1]=function() T.i=(T.i or 0)+1 local a=spots[T.i] nAbility.SetCooldownRemaining(T.b,0,Q) put(T.b,0,0) put(T.f,0,20) put(T.e,0,14) cast(Q,at(20,0)) return 1.50 end
 S[2]=function() local a=spots[T.i] T.h=hp(T.e) put(T.e,a[1],a[2]) return .12 end
 S[3]=function() T.w=s().shield and string.format('shield %.1f, he %.1f %.1f',dist(s().shield.pos,T.c),pos(T.e).x-T.c.x,pos(T.e).y-T.c.y) or 'no shield' cast(Q) return .25 end
