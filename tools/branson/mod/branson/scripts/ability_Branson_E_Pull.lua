@@ -91,15 +91,16 @@ E[ nAbilityFns.Tick ] = function( p )
   dx, dy = to.x - from.x, to.y - from.y
   far = math.sqrt( dx * dx + dy * dy )
   nGameObject.SetAnimationState( me, e.animationState )
-  if far > e.stopsShort + 3 then m.Reach( s, to ) end                                                     -- his hand on the chain
   local go = far > e.stopsShort + 0.1 and m.Free( me, nVector.create( dx / far, dy / far, 0 ), far - e.stopsShort ) or 0                                                 -- as far as his hook drags anyone: up to the wall
   if go > 0.3 then
+    nGameObject.SetOverlayAnimationState( me, m.reaches[ s.held ][ 1 ] )                                  -- his hand on the chain. Straight ahead: the pull turns him to the shield
     local part = go / far
     local spot = nVector.create( from.x + dx * part, from.y + dy * part, to.z )
     p.dash = nEffect.CreateEffect( true, e.dashEffect, me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
     p.charge = nCharge.ChargeToPosition( e, me, kZeroVector, spot, e.speed, true )
     nCharge.WaitForChargeComplete( me )
     e.Undash( p )
+    if nGameObject.IsAlive( me ) then nGameObject.SetOverlayAnimationState( me, m.tucks[ s.held ] ) end  -- and lets go of it
   end
   s.pulling = nil
   if not nGameObject.IsAlive( me ) then return end

@@ -202,8 +202,7 @@ local function carrier( s, from, way, far, speed )
     0, 0, 0, 0, 0, 0, 0, nil, 1, 1, nProjectileFlags.NoForwardOffset )
   return shot and nProjectile.GetProjectileObject( shot )
 end
--- rise = how much higher the shield is at the end (at his hand); those it hooks hang on the unseen thing and stay on the ground
-local function fly( s, x, from, to, speed, rise )
+local function fly( s, x, from, to, speed )
   local m = modifier_Branson_Passive
   local lift = x.lift or m.lift
   from, to = nVector.create( from.x, from.y, from.z + lift ), nVector.create( to.x, to.y, to.z + lift )
@@ -211,9 +210,7 @@ local function fly( s, x, from, to, speed, rise )
   local way = nVector.create( ( to.x - from.x ) / far, ( to.y - from.y ) / far, 0 )
   if x.object == nil then x.object = nObjectManager.CreateObject( m.nouns[ x.kind ], s.team, from, turned( way, from ), 1 ) end
   x.carrier = carrier( s, from, way, far, speed )
-  if x.carrier ~= nil and x.carrier ~= kObjIDNone then
-    nLocomotion.AttachObject( x.object, x.carrier, nVector.create( 0, 0, rise or 0 ), false, false, rise and far / speed or 0, false )
-  end
+  if x.carrier ~= nil and x.carrier ~= kObjIDNone then nLocomotion.AttachObject( x.object, x.carrier, kZeroVector, false, false, 0, false ) end
   return far / speed
 end
 -- Q: from behind and above him in a bow down to where it lands
@@ -342,7 +339,7 @@ M.Recall = function( s, hook )
     x.phase, x.start, x.from, x.hooked = "back", now(), x.pos, {}
     x.to = nVector.create( me.x + ( x.pos.x - me.x ) * short, me.y + ( x.pos.y - me.y ) * short, me.z )
     mendGround( s, x )
-    x.long = fly( s, x, x.from, x.to, q.returnSpeed, q.toHand )
+    x.long = fly( s, x, x.from, x.to, q.returnSpeed )
     for _, who in ipairs( inHook( s, x.from, x.to, q.hookLong ) ) do take( s, x, who, q.scoop ) end   -- those next to it on his side go first
     if alive( s.id ) then x.reached = modifier_Branson_Passive.Reach( s, x.from ) end
   end
@@ -392,13 +389,17 @@ local function runShield( s, t )
       for _, who in ipairs( inHook( s, x.from, x.to, soon * flat( x.from, x.to ) + q.hookLong ) ) do
         if not x.hooked[ tostring( who ) ] then take( s, x, who, q.scoop ) end
       end
-      if share >= 1 then x.home = t end
+      if share >= 1 then x.home = t nLocomotion.DetachObject( x.object ) end
     else                                                 -- it is there: small again, and back on his arm
       local done = ( t - x.home ) / q.shrinking
       if done >= 1 then
         wipeShield( s )
         if alive( s.id ) and s.spin == nil and s.twirl == nil and not s.throwing then nGameObject.SetOverlayAnimationState( s.id, m.tucks[ s.held ] ) end
-      else size( x, q.big - ( q.big - 1 ) * done ) end
+      else
+        -- up to the hand that takes it. Not on the way (AttachObject's ease): that holds back all of it, and it trails 9 m behind those it hooked
+        size( x, q.big - ( q.big - 1 ) * done )
+        nGameObject.SetPosition( x.object, nVector.create( x.to.x, x.to.y, x.to.z + ( x.lift or m.lift ) + q.toHand * math.min( 1, done + 0.5 * m.every / q.shrinking ) ) )
+      end
     end
   end
 end

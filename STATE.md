@@ -2,7 +2,7 @@
 
 **Making or changing a shaper? Read `notes/new-shaper/HOW-TO.md` first** (set-up, animation, effects, sound, balance, tests, each with its why). Add to it when something new is learned.
 
-## ▶ RESUME HERE (laptop, 2026-12-30 ~03:30): BRANSON: chains out of the backpack, all three steps built (walking; ult + Q hold; the catch). NEXT: check the slow-motion pictures of the shield rising to his hand and of E's reach (rig catchsnap.sh: csheet.png, esheet.png), then hand it to Muzzy to play. Facts: end of notes/new-shaper/BRANSON.md. Also open: fast W taps for players on another PC
+## ▶ RESUME HERE (laptop, 2026-12-30 ~03:46): BRANSON: chains out of the backpack are done (walking; ult + Q hold; the catch; chain half as thick; elbows) and installed. NEXT: Muzzy plays him and sends notes on the catch at full speed. Facts: end of notes/new-shaper/BRANSON.md. Also open: fast W taps for players on another PC
 
 ## (earlier) (laptop, 2026-12-28 ~05:00): BRANSON, the second new shaper. Branch dev/branson
 - Muzzy went to bed: "make it work fully by morning. no stopping. just go. modify the same launcher/client as the Beryl one". Autonomous: numbers and edge cases are Claude's; the ART is NOT ("who cares for now", he has another Claude modelling it). Tonight = the whole kit working on a white body with stand-in shields, in C:/Games/Beryl-Dev. Kit, plan, rules: notes/new-shaper/BRANSON.md (read first). How it is done: BERYL.md.
