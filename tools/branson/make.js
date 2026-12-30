@@ -67,10 +67,11 @@ const CHAINS = 47, STEP = 1.3, chainLength = i => i <= 30 ? i * STEP : 30 * STEP
 const THICK = 1.5   // the long chain, was 3 [M: half as thick]; the links in the spins: K in art/tomod.js
 const SPIN = 17   // R's reach [M] (ability_Branson_R_Spin.lua, tomod.js)
 const GROW = 1.5, TWIRL = 6   // Q.grow, Q.spinRadius (ability_Branson_Q_Slam.lua)
+const LINE = { blue: [.2, .55, 1], alpha: .5 }   // how far Q reaches: the blue of the ring around Beryl's pillars [M]. Hers has alpha .32, but it has a drawing in it that helps to see it
 const PACK = { r: 'earring_1_R_1', l: 'earring_1_L_1' }   // two spare bones (his skeleton has earrings, he has none), set at the ends of the drum on his back (riders)
 const effects = {
   // it comes out of the right or the left end of the drum on his back (riders PACK) [M]
-  ...Object.fromEntries(Object.keys(PACK).flatMap(side => Array.from({ length: CHAINS }, (_, i) => [`branson_chain_${side}_${i + 1}`, { end: PACK[side], width: THICK, repeat: +(chainLength(i + 1) / (1.1 * THICK)).toFixed(3), from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
+  ...Object.fromEntries(Object.keys(PACK).flatMap(side => Array.from({ length: CHAINS }, (_, i) => [`branson_chain_${side}_${i + 1}`, { swap: true, bone: PACK[side], width: THICK, repeat: +(chainLength(i + 1) / (1.1 * THICK)).toFixed(3), from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
     ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) }]))),
   branson_plant: { ...drawn(ring(5, [.95, .75, .5], .4, [1, .8, .35, 0]), dust(26, 2.2, [4, 9]), sparks(30, [.95, .75, .5], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   // the ground the big shield breaks (art/broken.py), a picture 10 m wide, for 16 directions: there while it stands, and fading once it leaves
@@ -84,9 +85,10 @@ const effects = {
   branson_spin_heal: drawn({ picture: 'spark', light: true, burst: true, life: [.5, .9], rate: [14], ring: 1.4, ringWidth: .3, at: [0, 0, .5], speed: [4, 7], size: [.9, .7, 0], alpha: [0, 1, 0], color: [[.45, 1, .5]], dirMin: [-.1, -.1, 1], dirMax: [.1, .1, 1] }),
   // only on his own screen: where E lands
   branson_landing: drawn({ picture: 'aim_ring', ground: true, life: [2, 2], size: [+(5.5 * W).toFixed(2)], turn: [0, 1], alpha: [1], color: [[1, 1, 1]] }),
-  // Q held, only on his own screen: how far he can throw, growing for GROW seconds, then full
-  branson_reach_grow: drawn({ picture: 'aim_ring', ground: true, burst: true, rate: [1], life: [GROW * 1.5, GROW * 1.5], size: [0, 13.25, 26.5, 26.5].map(r => +(r * W).toFixed(2)), turn: [0, 1], alpha: [1], color: [[1, 1, 1]] }),
-  branson_reach: drawn({ picture: 'aim_ring', ground: true, life: [2, 2], size: [+(26.5 * W).toFixed(2)], turn: [0, 1], alpha: [1], color: [[1, 1, 1]] }),
+  // Q held, only on his own screen [M]: a thin line as far as he can throw, growing for GROW seconds, then full; and the game's circle where it would land (it goes with the cursor, modifier_Branson_Screen.lua)
+  branson_aim: drawn({ picture: 'aim_ring', ground: true, life: [2, 2], size: [+(5 * W).toFixed(2)], turn: [0, 1], alpha: [1], color: [[1, 1, 1]] }),
+  branson_reach_grow: drawn(...[['line_near', [1, 1, .5, 0, 0, 0, 0]], ['line_far', [0, 0, .5, 1, 1, 1, 1]]].map(([p, a]) => [p, a.map(v => +(v * LINE.alpha).toFixed(2))]).map(([picture, alpha]) => ({ picture, ground: true, burst: true, rate: [1], life: [GROW * 1.5, GROW * 1.5], size: [0, 1, 2, 3, 4, 4, 4].map(k => +(26.5 * k / 4 * W).toFixed(2)), alpha, color: [LINE.blue] }))),
+  branson_reach: drawn({ picture: 'line_far', ground: true, life: [2, 2], size: [+(26.5 * W).toFixed(2)], alpha: [LINE.alpha], color: [LINE.blue] }),
   branson_spin_arms: { from: 'artificer_default_spin_armGlow', scale: 2.6 },
   branson_spin_hit: { from: 'artificer_default_spin_impact', sound: 'Play_Artificer_E_hit' },
   ...Object.fromEntries(Object.entries(KINDS).map(([k, c]) => ['branson_shot_' + k, drawn({ picture: 'spark', light: true, life: [.25, .4], rate: [90], speed: [0, .6], size: [3.4, 2.4, 0], alpha: [1, .8, 0], color: [mix(c, .1), c] })])),
@@ -162,6 +164,7 @@ const riders = { earring_1_R_1: { on: 'spine_3_C_1', at: [1.55, -1.3, 6.6] }, ea
 // the arm with the held shield hangs lower than Raina's, so his face shows over it [M]: which way upper arm and forearm point (x = to that arm's side, y = forward, z = up)
 const LOW = Object.fromEntries(['stand', 'run', 'stop'].map(n => [n, [[.45, .62, -.8], [-.75, .5, -.35]]]))
 // his run: hips and chest face this much of the way forward, not sideways as Raina's; legs, arms, head stay [M]
+const HIPS = [11, 5.5, .2]   // Raina's hips hardly move in this run (3 degrees; 24 in her other one) [M: "feels really awkward"]: turn and tilt to each side in degrees, and the shift over the standing leg
 const FORWARD = .7
 const low = (k, [upper, fore]) => { const right = k === 'sentinel', at = v => [right ? v[0] : -v[0], v[1], v[2]], s = right ? 'R' : 'L'; return { [`arm_1_${s}_1`]: at(upper), [`arm_2_${s}_1`]: at(fore) } }
 // the other arm hangs relaxed in front of him: elbow bent, hand near the belly button, the shield up over chest and shoulder [M] (reference/ready-stance.png)
@@ -190,11 +193,11 @@ const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Bra
   abilities: { passiveAbility: 'modifier_Branson_Passive', basicAbility: 'ability_Branson_Basic', specialAbility1: 'ability_Branson_Q_Slam', specialAbility2: 'ability_Branson_W_Shields', specialAbility3: 'ability_Branson_E_Pull', specialAbility4: 'ability_Branson_R_Spin', alternateAbility1: 'ability_Branson_Q_Back' },
   icons: Object.fromEntries(['q', 'q_back', 'w_sentinel', 'w_sanctum', 'e', 'e_dark', 'r', 'r_dark', 'p', 'taunt'].map(k => ['branson_' + k, `icon_${k}.png`])),   // drawn by ../shaper-icons
   faces: { portrait: 'icon_portrait.png', card: 'icon_card.png', minimap: 'icon_minimap.png' },
-  pictures: { aim_ring: 'aim_ring.png', broken_ground: 'broken_ground.png', ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}), taunt_wave: 'taunt_wave.png', mote_sentinel: 'branson_mote_sentinel_d.png', mote_sanctum: 'branson_mote_sanctum_d.png' },
+  pictures: { aim_ring: 'aim_ring.png', line_far: 'line_far.png', line_near: 'line_near.png', broken_ground: 'broken_ground.png', ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}), taunt_wave: 'taunt_wave.png', mote_sentinel: 'branson_mote_sentinel_d.png', mote_sanctum: 'branson_mote_sanctum_d.png' },
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
   // Raina's stance behind her shield, her run in it and her overhead slam [M]. As she does it = Sanctum held (left arm forward, the right one slams); mirrored = Sentinel held.
   moves: Object.fromEntries(['sanctum', 'sentinel'].flatMap(k => [['stand', 'w_idle1', true], ['run', 'w_forward_run', true], ['stop', 'w_walkstop', false, .1], ['slam', 'basic_attack1', false, .1], ['twirl', 'idle1', true, .12]]
-    .map(([n, anim, loop, blendIn = 0, from = 'guardian']) => [n + '_' + k, { from, anim: from + '_' + anim, mirror: k === 'sentinel', loop, blendIn, even: true, ...(LOW[n] ? { point: { ...low(k, LOW[n]), ...low(other(k), n === 'run' ? RUN : REST) }, ...(n === 'run' ? {} : { roll: rolled(other(k), ROLL) }) } : {}), ...(n === 'run' ? { forward: FORWARD } : {}), ...(n === 'twirl' ? twirl(k) : {}) }]).concat(['sentinel', 'sanctum'].flatMap(k => [...REACHES.map((r, i) => [`reach${i + 1}_${k}`, reach(k, r)]), ['tuck_' + k, tuck(k)]])).concat([['spin_round', { even: true, from: 'guardian', anim: 'guardian_idle1', still: true, length: ROUND, round: 1, loop: true, blendIn: .15, point: OUT }]]))),
+    .map(([n, anim, loop, blendIn = 0, from = 'guardian']) => [n + '_' + k, { from, anim: from + '_' + anim, mirror: k === 'sentinel', loop, blendIn, even: true, ...(LOW[n] ? { point: { ...low(k, LOW[n]), ...low(other(k), n === 'run' ? RUN : REST) }, ...(n === 'run' ? {} : { roll: rolled(other(k), ROLL) }) } : {}), ...(n === 'run' ? { forward: FORWARD, hips: HIPS } : {}), ...(n === 'twirl' ? twirl(k) : {}) }]).concat(['sentinel', 'sanctum'].flatMap(k => [...REACHES.map((r, i) => [`reach${i + 1}_${k}`, reach(k, r)]), ['tuck_' + k, tuck(k)]])).concat([['spin_round', { even: true, from: 'guardian', anim: 'guardian_idle1', still: true, length: ROUND, round: 1, loop: true, blendIn: .15, point: OUT }]]))),
   riders,
   models: { branson_sentinel: model('sentinel'), branson_sanctum: model('sanctum') }, effects, texts } }
 fs.writeFileSync(path.join(mod, 'mod.json'), JSON.stringify(out, null, 2) + '\n')

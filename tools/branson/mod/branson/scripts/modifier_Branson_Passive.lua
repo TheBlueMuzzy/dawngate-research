@@ -186,16 +186,17 @@ local function size( x, much )
   if x.object ~= nil and x.size ~= much then x.size = much nGameObject.SetScale( x.object, much ) end
 end
 -- Q's cooldown starts when he has the shield again [M], however it came: pulled, by itself, too far away, R, his death
-local function coolQ( s, qRank )
+-- extra = seconds until the shield is home: from the pull on the icon is grey and counts down, so nobody presses Q for nothing [M]
+local function coolQ( s, qRank, extra )
   local q = ability_Branson_Q_Slam
   local wait = nAbility.GetRankedValue( q.cooldown, qRank ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
-  nAbility.SetCooldownRemaining( s.id, wait, q.me )
+  nAbility.SetCooldownRemaining( s.id, wait + ( extra or 0 ), q.me )
 end
 local function wipeShield( s )
   local x = s.shield
   if x == nil then return end
   mendGround( s, x )
-  if x.chain ~= nil and x.object ~= nil then nEffect.DestroyEffect( x.object, false, x.chain ) x.chain = nil end
+  if x.chain ~= nil then nEffect.DestroyEffect( s.id, false, x.chain ) x.chain = nil end
   if x.trail ~= nil and x.object ~= nil then nEffect.DestroyEffect( x.object, false, x.trail ) x.trail = nil end
   if x.object ~= nil then nObjectManager.RemoveObjectById( x.object ) x.object = nil end
   s.shield = nil
@@ -253,8 +254,8 @@ local function runChain( s, x )
   x.drum = side
   local old = x.chain
   x.links = size
-  x.chain = nEffect.CreateEffect( true, m.chainFx[ side ][ size ], x.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
-  if old ~= nil then nEffect.DestroyEffect( x.object, false, old ) end
+  x.chain = nEffect.CreateEffect( true, m.chainFx[ side ][ size ], s.id, kZeroVector, kZeroVector, s.id, s.team, 0, x.object, kZeroVector, 0 )   -- it plays on him: on the shield it was gone once that left the screen [M]
+  if old ~= nil then nEffect.DestroyEffect( s.id, false, old ) end
 end
 -- ---- walls: his chain, and he on it, only go straight over ground one can walk on [M: not a man who jumps walls] ----
 -- how many metres of the straight line from where id stands towards way are free of walls, far at most. The game's own way (ability_Weaver_Q_Shingeki):
@@ -342,6 +343,7 @@ M.Recall = function( s, hook )
     x.to = nVector.create( me.x + ( x.pos.x - me.x ) * short, me.y + ( x.pos.y - me.y ) * short, me.z )
     mendGround( s, x )
     x.long = fly( s, x, x.from, x.to, q.returnSpeed )
+    if x.rank ~= nil then coolQ( s, x.rank, x.long + q.shrinking ) end
     for _, who in ipairs( inHook( s, x.from, x.to, q.hookLong ) ) do take( s, x, who, q.scoop ) end   -- those next to it on his side go first
     if alive( s.id ) then x.reached = modifier_Branson_Passive.Reach( s, x.from ) end
   end
@@ -550,7 +552,7 @@ local function dropSpin( s )
   local x = s.spin
   if x == nil then return end
   for _, one in ipairs( x.shields or {} ) do
-    if one.chain ~= nil then nEffect.DestroyEffect( one.object, false, one.chain ) end
+    if one.chain ~= nil then nEffect.DestroyEffect( s.id, false, one.chain ) end
     nObjectManager.RemoveObjectById( one.object )
   end
   for _, look in ipairs( x.looks or {} ) do nEffect.DestroyEffect( s.id, false, look ) end
@@ -614,7 +616,7 @@ local function endSpin( s, t, blast )
     local from, one = nVector.create( at.x + dx * r.radius[ 1 ], at.y + dy * r.radius[ 1 ], at.z + 1.5 ), {}
     x.shields[ kind ] = one
     one.object = nObjectManager.CreateObject( m.nouns[ kind ], s.team, from, kIdentityQuaternion, 1 )
-    one.chain = nEffect.CreateEffect( true, m.chainFx[ kind == 1 and "r" or "l" ][ 13 ], one.object, kZeroVector, kZeroVector, s.id, s.team, 0, s.id, kZeroVector, 0 )
+    one.chain = nEffect.CreateEffect( true, m.chainFx[ kind == 1 and "r" or "l" ][ 13 ], s.id, kZeroVector, kZeroVector, s.id, s.team, 0, one.object, kZeroVector, 0 )
     local on = carrier( s, from, nVector.create( -dx, -dy, 0 ), r.radius[ 1 ] - 1, ( r.radius[ 1 ] - 1 ) / r.hookTime )
     if on ~= nil and on ~= kObjIDNone then nLocomotion.AttachObject( one.object, on, kZeroVector, false, false, 0, false ) end
   end
@@ -872,8 +874,7 @@ local function worn( s, t )
     arm[ kind ] = s.spin == nil and not ( s.shield ~= nil and s.shield.kind == kind )
     aura[ kind ] = s.spin ~= nil or arm[ kind ] and s.held == kind         -- in R they are out on the chains
     word = word .. tostring( arm[ kind ] ) .. tostring( aura[ kind ] )
-    local ready = s.spin ~= nil or ( s.loaded ~= nil and s.loaded.kind == kind and t >= s.loaded.at )   -- the particles say: a shot is loaded
-    local motes = aura[ kind ] and ready and alive( s.id ) and "branson_motes_" .. ( s.spin ~= nil and "far_" or "arm_" ) .. m.colours[ kind ] or nil
+    local motes = s.spin ~= nil and alive( s.id ) and "branson_motes_far_" .. m.colours[ kind ] or nil     -- only in R. On his arm they trailed behind him [M: out]
     if s.motes[ kind ] ~= motes then                                       -- the particles around it
       if s.moteFx[ kind ] ~= nil then nEffect.DestroyEffect( s.id, false, s.moteFx[ kind ] ) end
       s.motes[ kind ], s.moteFx[ kind ] = motes, motes and keepShowing( s, motes, s.id ) or nil

@@ -153,6 +153,8 @@
     },
     "pictures": {
       "aim_ring": "aim_ring.png",
+      "line_far": "line_far.png",
+      "line_near": "line_near.png",
       "broken_ground": "broken_ground.png",
       "ring_edge": "ring_edge.png",
       "spark": "spark.png",
@@ -230,7 +232,12 @@
             0.1
           ]
         },
-        "forward": 0.7
+        "forward": 0.7,
+        "hips": [
+          11,
+          5.5,
+          0.2
+        ]
       },
       "stop_sanctum": {
         "from": "guardian",
@@ -1049,7 +1056,12 @@
             0.1
           ]
         },
-        "forward": 0.7
+        "forward": 0.7,
+        "hips": [
+          11,
+          5.5,
+          0.2
+        ]
       },
       "stop_sentinel": {
         "from": "guardian",
@@ -1344,7 +1356,8 @@
     },
     "effects": {
       "branson_chain_r_1": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 0.788,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1353,7 +1366,8 @@
         }
       },
       "branson_chain_r_2": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 1.576,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1362,7 +1376,8 @@
         }
       },
       "branson_chain_r_3": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 2.364,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1371,7 +1386,8 @@
         }
       },
       "branson_chain_r_4": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 3.152,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1380,7 +1396,8 @@
         }
       },
       "branson_chain_r_5": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 3.939,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1389,7 +1406,8 @@
         }
       },
       "branson_chain_r_6": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 4.727,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1398,7 +1416,8 @@
         }
       },
       "branson_chain_r_7": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 5.515,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1407,7 +1426,8 @@
         }
       },
       "branson_chain_r_8": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 6.303,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1416,7 +1436,8 @@
         }
       },
       "branson_chain_r_9": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 7.091,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1425,7 +1446,8 @@
         }
       },
       "branson_chain_r_10": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 7.879,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1434,7 +1456,8 @@
         }
       },
       "branson_chain_r_11": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 8.667,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1443,7 +1466,8 @@
         }
       },
       "branson_chain_r_12": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 9.455,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1452,7 +1476,8 @@
         }
       },
       "branson_chain_r_13": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 10.242,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1461,7 +1486,8 @@
         }
       },
       "branson_chain_r_14": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 11.03,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1470,7 +1496,8 @@
         }
       },
       "branson_chain_r_15": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 11.818,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1479,7 +1506,8 @@
         }
       },
       "branson_chain_r_16": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 12.606,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1488,7 +1516,8 @@
         }
       },
       "branson_chain_r_17": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 13.394,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1497,7 +1526,8 @@
         }
       },
       "branson_chain_r_18": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 14.182,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1506,7 +1536,8 @@
         }
       },
       "branson_chain_r_19": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 14.97,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1515,7 +1546,8 @@
         }
       },
       "branson_chain_r_20": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 15.758,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1524,7 +1556,8 @@
         }
       },
       "branson_chain_r_21": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 16.545,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1533,7 +1566,8 @@
         }
       },
       "branson_chain_r_22": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 17.333,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1542,7 +1576,8 @@
         }
       },
       "branson_chain_r_23": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 18.121,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1551,7 +1586,8 @@
         }
       },
       "branson_chain_r_24": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 18.909,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1560,7 +1596,8 @@
         }
       },
       "branson_chain_r_25": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 19.697,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1569,7 +1606,8 @@
         }
       },
       "branson_chain_r_26": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 20.485,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1578,7 +1616,8 @@
         }
       },
       "branson_chain_r_27": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 21.273,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1587,7 +1626,8 @@
         }
       },
       "branson_chain_r_28": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 22.061,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1596,7 +1636,8 @@
         }
       },
       "branson_chain_r_29": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 22.848,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1605,7 +1646,8 @@
         }
       },
       "branson_chain_r_30": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 23.636,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1614,7 +1656,8 @@
         }
       },
       "branson_chain_r_31": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 27.273,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1623,7 +1666,8 @@
         }
       },
       "branson_chain_r_32": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 30.909,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1632,7 +1676,8 @@
         }
       },
       "branson_chain_r_33": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 34.545,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1641,7 +1686,8 @@
         }
       },
       "branson_chain_r_34": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 38.182,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1650,7 +1696,8 @@
         }
       },
       "branson_chain_r_35": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 41.818,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1659,7 +1706,8 @@
         }
       },
       "branson_chain_r_36": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 45.455,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1668,7 +1716,8 @@
         }
       },
       "branson_chain_r_37": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 49.091,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1677,7 +1726,8 @@
         }
       },
       "branson_chain_r_38": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 52.727,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1686,7 +1736,8 @@
         }
       },
       "branson_chain_r_39": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 56.364,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1695,7 +1746,8 @@
         }
       },
       "branson_chain_r_40": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 60,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1704,7 +1756,8 @@
         }
       },
       "branson_chain_r_41": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 63.636,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1713,7 +1766,8 @@
         }
       },
       "branson_chain_r_42": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 67.273,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1722,7 +1776,8 @@
         }
       },
       "branson_chain_r_43": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 70.909,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1731,7 +1786,8 @@
         }
       },
       "branson_chain_r_44": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 74.545,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1740,7 +1796,8 @@
         }
       },
       "branson_chain_r_45": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 78.182,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1749,7 +1806,8 @@
         }
       },
       "branson_chain_r_46": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 81.818,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1758,7 +1816,8 @@
         }
       },
       "branson_chain_r_47": {
-        "end": "earring_1_R_1",
+        "swap": true,
+        "bone": "earring_1_R_1",
         "width": 1.5,
         "repeat": 85.455,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1767,7 +1826,8 @@
         }
       },
       "branson_chain_l_1": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 0.788,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1776,7 +1836,8 @@
         }
       },
       "branson_chain_l_2": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 1.576,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1785,7 +1846,8 @@
         }
       },
       "branson_chain_l_3": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 2.364,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1794,7 +1856,8 @@
         }
       },
       "branson_chain_l_4": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 3.152,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1803,7 +1866,8 @@
         }
       },
       "branson_chain_l_5": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 3.939,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1812,7 +1876,8 @@
         }
       },
       "branson_chain_l_6": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 4.727,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1821,7 +1886,8 @@
         }
       },
       "branson_chain_l_7": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 5.515,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1830,7 +1896,8 @@
         }
       },
       "branson_chain_l_8": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 6.303,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1839,7 +1906,8 @@
         }
       },
       "branson_chain_l_9": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 7.091,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1848,7 +1916,8 @@
         }
       },
       "branson_chain_l_10": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 7.879,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1857,7 +1926,8 @@
         }
       },
       "branson_chain_l_11": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 8.667,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1866,7 +1936,8 @@
         }
       },
       "branson_chain_l_12": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 9.455,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1875,7 +1946,8 @@
         }
       },
       "branson_chain_l_13": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 10.242,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1884,7 +1956,8 @@
         }
       },
       "branson_chain_l_14": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 11.03,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1893,7 +1966,8 @@
         }
       },
       "branson_chain_l_15": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 11.818,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1902,7 +1976,8 @@
         }
       },
       "branson_chain_l_16": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 12.606,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1911,7 +1986,8 @@
         }
       },
       "branson_chain_l_17": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 13.394,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1920,7 +1996,8 @@
         }
       },
       "branson_chain_l_18": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 14.182,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1929,7 +2006,8 @@
         }
       },
       "branson_chain_l_19": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 14.97,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1938,7 +2016,8 @@
         }
       },
       "branson_chain_l_20": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 15.758,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1947,7 +2026,8 @@
         }
       },
       "branson_chain_l_21": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 16.545,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1956,7 +2036,8 @@
         }
       },
       "branson_chain_l_22": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 17.333,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1965,7 +2046,8 @@
         }
       },
       "branson_chain_l_23": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 18.121,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1974,7 +2056,8 @@
         }
       },
       "branson_chain_l_24": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 18.909,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1983,7 +2066,8 @@
         }
       },
       "branson_chain_l_25": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 19.697,
         "from": "raider_default_R_chainLink_return_effect",
@@ -1992,7 +2076,8 @@
         }
       },
       "branson_chain_l_26": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 20.485,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2001,7 +2086,8 @@
         }
       },
       "branson_chain_l_27": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 21.273,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2010,7 +2096,8 @@
         }
       },
       "branson_chain_l_28": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 22.061,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2019,7 +2106,8 @@
         }
       },
       "branson_chain_l_29": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 22.848,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2028,7 +2116,8 @@
         }
       },
       "branson_chain_l_30": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 23.636,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2037,7 +2126,8 @@
         }
       },
       "branson_chain_l_31": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 27.273,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2046,7 +2136,8 @@
         }
       },
       "branson_chain_l_32": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 30.909,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2055,7 +2146,8 @@
         }
       },
       "branson_chain_l_33": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 34.545,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2064,7 +2156,8 @@
         }
       },
       "branson_chain_l_34": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 38.182,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2073,7 +2166,8 @@
         }
       },
       "branson_chain_l_35": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 41.818,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2082,7 +2176,8 @@
         }
       },
       "branson_chain_l_36": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 45.455,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2091,7 +2186,8 @@
         }
       },
       "branson_chain_l_37": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 49.091,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2100,7 +2196,8 @@
         }
       },
       "branson_chain_l_38": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 52.727,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2109,7 +2206,8 @@
         }
       },
       "branson_chain_l_39": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 56.364,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2118,7 +2216,8 @@
         }
       },
       "branson_chain_l_40": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 60,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2127,7 +2226,8 @@
         }
       },
       "branson_chain_l_41": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 63.636,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2136,7 +2236,8 @@
         }
       },
       "branson_chain_l_42": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 67.273,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2145,7 +2246,8 @@
         }
       },
       "branson_chain_l_43": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 70.909,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2154,7 +2256,8 @@
         }
       },
       "branson_chain_l_44": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 74.545,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2163,7 +2266,8 @@
         }
       },
       "branson_chain_l_45": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 78.182,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2172,7 +2276,8 @@
         }
       },
       "branson_chain_l_46": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 81.818,
         "from": "raider_default_R_chainLink_return_effect",
@@ -2181,7 +2286,8 @@
         }
       },
       "branson_chain_l_47": {
-        "end": "earring_1_L_1",
+        "swap": true,
+        "bone": "earring_1_L_1",
         "width": 1.5,
         "repeat": 85.455,
         "from": "raider_default_R_chainLink_return_effect",
@@ -3456,25 +3562,18 @@
           }
         ]
       },
-      "branson_reach_grow": {
+      "branson_aim": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [
           {
             "picture": "aim_ring",
             "ground": true,
-            "burst": true,
-            "rate": [
-              1
-            ],
             "life": [
-              2.25,
-              2.25
+              2,
+              2
             ],
             "size": [
-              0,
-              28.8,
-              57.61,
-              57.61
+              10.87
             ],
             "turn": [
               0,
@@ -3493,11 +3592,90 @@
           }
         ]
       },
+      "branson_reach_grow": {
+        "from": "desecrator_default_ult_zombie_AOE_effect",
+        "layers": [
+          {
+            "picture": "line_near",
+            "ground": true,
+            "burst": true,
+            "rate": [
+              1
+            ],
+            "life": [
+              2.25,
+              2.25
+            ],
+            "size": [
+              0,
+              14.4,
+              28.8,
+              43.21,
+              57.61,
+              57.61,
+              57.61
+            ],
+            "alpha": [
+              0.5,
+              0.5,
+              0.25,
+              0,
+              0,
+              0,
+              0
+            ],
+            "color": [
+              [
+                0.2,
+                0.55,
+                1
+              ]
+            ]
+          },
+          {
+            "picture": "line_far",
+            "ground": true,
+            "burst": true,
+            "rate": [
+              1
+            ],
+            "life": [
+              2.25,
+              2.25
+            ],
+            "size": [
+              0,
+              14.4,
+              28.8,
+              43.21,
+              57.61,
+              57.61,
+              57.61
+            ],
+            "alpha": [
+              0,
+              0,
+              0.25,
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "color": [
+              [
+                0.2,
+                0.55,
+                1
+              ]
+            ]
+          }
+        ]
+      },
       "branson_reach": {
         "from": "desecrator_default_ult_zombie_AOE_effect",
         "layers": [
           {
-            "picture": "aim_ring",
+            "picture": "line_far",
             "ground": true,
             "life": [
               2,
@@ -3506,17 +3684,13 @@
             "size": [
               57.61
             ],
-            "turn": [
-              0,
-              1
-            ],
             "alpha": [
-              1
+              0.5
             ],
             "color": [
               [
-                1,
-                1,
+                0.2,
+                0.55,
                 1
               ]
             ]

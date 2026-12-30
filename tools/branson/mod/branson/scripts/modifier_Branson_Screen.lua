@@ -6,7 +6,7 @@ A.activationType = nActivationType.Unique
 nAbility.RegisterAbility( "modifier_Branson_Screen" )
 
 A[ nAbilityFns.Tick ] = function( p ) nThread.WaitForever() end
-A[ nAbilityFns.ClientActivate ] = function( p ) branson_file_token, branson_landing, branson_reach, branson_reachAs = nil, nil, nil, "-" end
+A[ nAbilityFns.ClientActivate ] = function( p ) branson_file_token, branson_landing, branson_reach, branson_reachAs, branson_reachAt = nil, nil, nil, "-", 0 end
 -- The launcher on his PC has to know that he plays Branson: then it presses W and R once more when they come up (heldkeys.go).
 -- An unknown ability name is harmless and lands in the game's own log, which the launcher reads.
 A[ nAbilityFns.ClientTick ] = function( p )
@@ -19,7 +19,28 @@ A[ nAbilityFns.ClientTick ] = function( p )
   end
   -- one line only: the game leaves out lines that come often
   nAbility.RegisterAbility( branson_file_token == nil and "branson_keys_on" or "branson_keys_file_" .. branson_file_token )
-  nThread.WaitForever()
+  -- Q held: the circle where it would land goes with the cursor, no farther than the reach has grown [M]. An unseen thing on his own screen carries it, as Sakari's does
+  local q, aim, look = ability_Branson_Q_Slam, nil, nil
+  while true do
+    if branson_reachAs ~= "-" and branson_reachAs ~= nil then
+      local me, to = nGameObject.GetPosition( p.myObjectID ), nClient.GetMouseoverShootingPosition()
+      local far = q.reach + ( q.range[ 1 ] - q.reach ) * math.min( 1, ( nGameSimulator.GetGameTime() - branson_reachAt ) / q.grow )
+      if branson_reachAs == "f" then far = q.range[ 1 ] end
+      local dx, dy = to.x - me.x, to.y - me.y
+      local long = math.sqrt( dx * dx + dy * dy )
+      local face = nGameObject.GetFacing( p.myObjectID )
+      if long < 0.1 then dx, dy, long = face.x, face.y, 1 end
+      local want = math.max( q.nearest, math.min( far, long ) )
+      local at = nVector.create( me.x + dx / long * want, me.y + dy / long * want, want == long and to.z or me.z )
+      if aim == nil then aim = nObjectManager.CreateObject( nUtil.GetAsset( "LuaJobObjectWithGraphicsClientOnly.Noun" ), p.myTeam, at, kIdentityQuaternion, 1 ) end
+      nGameObject.SetPosition( aim, at )
+      if look == nil then look = nEffect.CreateEffect( true, nUtil.GetAsset( "branson_aim.ServerEventDef" ), aim, kZeroVector, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 ) end
+    elseif look ~= nil then
+      nEffect.DestroyEffect( aim, true, look )
+      look = nil
+    end
+    coroutine.yield()
+  end
 end
 A[ nAbilityFns.ClientEvent ] = function( p )
   if p.myObjectID ~= nClient.GetMyPlayerObjectId() then return end
@@ -38,6 +59,7 @@ A[ nAbilityFns.ClientEvent ] = function( p )
   local reach = string.sub( p.eventID, 6, 6 )                -- Q held: the circle he can throw into, growing, then full
   if reach ~= branson_reachAs then
     if branson_reach ~= nil then nEffect.DestroyEffect( p.myObjectID, false, branson_reach ) branson_reach = nil end
+    if reach == "g" then branson_reachAt = nGameSimulator.GetGameTime() end
     branson_reachAs = reach
     if reach ~= "-" then
       branson_reach = nEffect.CreateEffect( true, nUtil.GetAsset( reach == "g" and "branson_reach_grow.ServerEventDef" or "branson_reach.ServerEventDef" ), p.myObjectID, kZeroVector, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
