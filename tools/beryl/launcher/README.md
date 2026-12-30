@@ -4,7 +4,7 @@
 [OpenDawngateServer](https://github.com/Aisoga/OpenDawngateServer) and the launcher Beryl runs on.
 
 - **Made from:** commit `4b13cf31c4ab08b3f231b03d02d342050b4a9425` (main, 2026-12-23, after v1.4).
-- **Size:** 45 files, about 5,600 lines added and 6 changed. Most of it is in new files.
+- **Size:** 47 files, about 5,700 lines added and 6 changed. Most of it is in new files.
 - **Licence:** GNU AGPL v3, like OpenDawngate itself (`LICENSE` here). This folder only: the rest of this repository
   has its own licence.
 - **For OpenDawngate's authors:** take, change, rewrite or leave out any of these launcher changes as you like, with no
@@ -43,6 +43,10 @@ has to press again to let go; the word is Branson's own.
 
 **Q aims** (Branson's Q: hold, release to throw). Only a real press brings the cursor along, so Q's release is always told by a press, in the direct way
 too, and so is a hold that lasts 3 s. There the file also counts Q's downs and ups, so the script knows which press was the release.
+
+**Who plays him** (`launcher/heldkeys_match.go`). The word in the game's own log comes only in the first match after the game was started. So while the
+launcher does not know the shaper, `keys.lua` makes the match write `[branson_keys_here_<token>_<player>_<shaper>]` into its own log; which match and which
+player this is, the game's log says every time.
 
 **The direct way** (`launcher/heldkeys_direct.go`), for matches on the player's own PC. Presses sent like that still get
 lost when a key is tapped fast. So if a file `keys.lua` lies beside the launcher, it writes the counted taps, holds and
