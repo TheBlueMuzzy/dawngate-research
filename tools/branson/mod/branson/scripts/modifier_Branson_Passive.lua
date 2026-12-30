@@ -185,6 +185,12 @@ end
 local function size( x, much )
   if x.object ~= nil and x.size ~= much then x.size = much nGameObject.SetScale( x.object, much ) end
 end
+-- Q's cooldown starts when he has the shield again [M], however it came: pulled, by itself, too far away, R, his death
+local function coolQ( s, qRank )
+  local q = ability_Branson_Q_Slam
+  local wait = nAbility.GetRankedValue( q.cooldown, qRank ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
+  nAbility.SetCooldownRemaining( s.id, wait, q.me )
+end
 local function wipeShield( s )
   local x = s.shield
   if x == nil then return end
@@ -193,6 +199,7 @@ local function wipeShield( s )
   if x.trail ~= nil and x.object ~= nil then nEffect.DestroyEffect( x.object, false, x.trail ) x.trail = nil end
   if x.object ~= nil then nObjectManager.RemoveObjectById( x.object ) x.object = nil end
   s.shield = nil
+  if x.rank ~= nil and nObjectManager.IsValidObject( s.id ) then coolQ( s, x.rank ) end
 end
 M.WipeShield = wipeShield
 -- the unseen thing that flies in a straight line; every player's game moves it itself. Shields and hooked enemies hang on one
@@ -300,11 +307,6 @@ local function take( s, x, who, ease )
     m.Hook( s, who, x.carrier, dx * q.ahead - dy * side, dy * q.ahead + dx * side, -( x.lift or m.lift ), ease, long, stop )
   end
 end
-local function coolQ( s, qRank )
-  local q = ability_Branson_Q_Slam
-  local wait = nAbility.GetRankedValue( q.cooldown, qRank ) / ( 1 + q.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 )
-  nAbility.SetCooldownRemaining( s.id, wait, q.me )
-end
 -- part = how much of Q's damage the slam has left (nil: all)
 M.Throw = function( s, way, far, qRank, part )
   local from = nGameObject.GetPosition( s.id )
@@ -313,7 +315,6 @@ M.Throw = function( s, way, far, qRank, part )
   local x = { phase = "out", kind = 3 - s.held, from = from, pos = to, rank = qRank, start = now(), type = 3 - s.held, times = stronger( s, ability_Branson_Q_Slam.fullCharge ) * ( part or 1 ) }
   s.shield = x
   x.long = lob( s, x, way, to )
-  coolQ( s, qRank )
 end
 -- hook = false: it only comes home (his death, R)
 M.Reach = function( s, spot )
@@ -379,7 +380,6 @@ local function runShield( s, t )
       m.Recall( s, true )
     elseif not s.pulling and flat( nGameObject.GetPosition( s.id ), x.pos ) > q.chain then      -- the chain is at its end [M]
       m.Recall( s, true )
-      coolQ( s, x.rank )
     elseif not s.pulling and t - x.at >= q.planted then
       m.Recall( s, true )
     end

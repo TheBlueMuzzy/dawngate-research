@@ -6,7 +6,7 @@ S[4]=function() local x=s().shield ok(x and x.phase=='planted' and near(dist(pos
 S[5]=function() cast(W) return .1 end
 S[6]=function() p('can E, F be moved: %s %s, kind %s %s, immune %s',tostring(modifier_Branson_Passive.CanMove(T.e)),tostring(modifier_Branson_Passive.CanMove(T.f)),tostring(nGameObject.GetNPCType(T.e)),tostring(nGameObject.IsStructure(T.e)),tostring(val(T.e,'ImmuneToKnockback'))) ok(s().held==1,'swap is locked while planted') put(T.e,10,1.5) cast(Q) return .5 end
 S[7]=function() ok(gap(T.b,T.e)<3.6,'E hooked to %.1f m',gap(T.b,T.e)) ok(near(dist(pos(T.f),at(14.5,0)),0,.6),'F behind the shield stayed (moved %.1f)',dist(pos(T.f),at(14.5,0))) ok(s().shield==nil,'shield home') local a=hp(T.e) T.h=a
-  p('Q cooldown left %.1f (rank 5: 10 from the throw)',nAbility.GetCooldownRemaining(T.b,Q) or -1) ok(cast(Q,at(12,0))~=nil and true,'asked during cooldown') return .5 end
+  p('Q cooldown left %.1f (rank 5: 10 from when it is back)',nAbility.GetCooldownRemaining(T.b,Q) or -1) ok(cast(Q,at(12,0))~=nil and true,'asked during cooldown') return .5 end
 S[8]=function() ok(s().shield==nil,'cooldown holds') nAbility.SetCooldownRemaining(T.b,0,Q) put(T.e,0,8) put(T.f,6,8) return .2 end
 S[9]=function() cast(Q,at(12,0)) return 1.45 end
 S[10]=function() ok(s().shield and s().shield.phase=='planted','second one planted') cast(E) return .15 end
@@ -17,8 +17,8 @@ S[14]=function() local d=dist(pos(T.b),at(12,0)) ok(near(d,2,.5),'E without a sh
 S[15]=function() cast(Q,at(12,0)) return 1.45 end
 S[16]=function() put(T.e,12.5,2) put(T.f,6,0) T.h,T.k=hp(T.e),hp(T.f) cast(E) return .7 end
 S[17]=function() p('E smash took %.0f from E, %.0f from F (4.5 m away)',T.h-hp(T.e),T.k-hp(T.f)) nAbility.SetCooldownRemaining(T.b,0,Q) put(T.b,-26,0) return .15 end
-S[18]=function() ok(s().shield==nil or s().shield.phase=='back','38 m away: comes back') ok(nAbility.GetCooldownRemaining(T.b,Q)>5,'and Q cools down: %.1f s',nAbility.GetCooldownRemaining(T.b,Q)) return .9 end
-S[19]=function() p('F on the way: %.1f m from him',gap(T.b,T.f)) nAbility.SetCooldownRemaining(T.b,0,Q) put(T.b,0,0) return .2 end
+S[18]=function() ok(s().shield==nil or s().shield.phase=='back','38 m away: comes back') return .9 end
+S[19]=function() ok(nAbility.GetCooldownRemaining(T.b,Q)>8.5,'back, and Q cools down: %.1f s',nAbility.GetCooldownRemaining(T.b,Q)) p('F on the way: %.1f m from him',gap(T.b,T.f)) nAbility.SetCooldownRemaining(T.b,0,Q) put(T.b,0,0) return .2 end
 S[20]=function() return .08 end
 S[21]=function() return .5 end
 S[22]=function() return .2 end   -- stunned while it circles: spin.lua

@@ -19,7 +19,7 @@ Q.damage = { 75, 115, 155, 195, 235 } -- all of it: a tap's slam, or spin + slam
 Q.damageCoefficient = 0.6             -- + this much of his Power
 Q.spinShare = 0.8                     -- the spin can spend this much of it, at the longest hold; so the slam always keeps the rest (20%) [M]
 Q.fullCharge = 0.2                    -- + this much at 100 charge (20%)
-Q.cooldown = { 14, 13, 12, 11, 10 }   -- as Kahgen's hook [M: longer]. Starts when the shield leaves his arm; anew when he walks too far from it (Q.chain)
+Q.cooldown = { 14, 13, 12, 11, 10 }   -- as Kahgen's hook [M: longer]. Starts when the shield is back on his arm [M] (wipeShield)
 Q.leaveBack, Q.leaveUp = 4, 7.5       -- where it is when it leaves him: behind him and above, out of its circle
 Q.flight = 0.3                        -- ... and comes down in a bow: seconds to where it lands, near or far
 Q.bow = 1                             -- how much higher that bow goes
@@ -28,7 +28,7 @@ Q.returnSpeed = 90                    -- back, fast [M]; the hooked travel with 
 Q.toHand = 3.6            -- so much higher it comes in than it stood: at the hand that takes it
 Q.planted = 10                        -- seconds until it comes back by itself
 Q.stuck = 0.5                         -- stuck in the ground: seconds after it landed until he can pull it back [M]
-Q.chain = 36                          -- farther away from the planted shield than this: it comes back by itself and the cooldown starts anew [M]. E reaches it from anywhere within
+Q.chain = 36                          -- farther away from the planted shield than this: it comes back by itself [M]. E reaches it from anywhere within
 -- the hook [M]: a box on his side of the shield only, 6 m wide across the chain, 2 m deep. It rides home with the shield and takes every enemy
 -- shaper whose body it touches; no minions or monsters
 Q.hookLong = 2                        -- from the shield towards him
