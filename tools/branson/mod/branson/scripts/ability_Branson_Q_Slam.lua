@@ -25,6 +25,7 @@ Q.flight = 0.3                        -- ... and comes down in a bow: seconds to
 Q.bow = 1                             -- how much higher that bow goes
 Q.stunned = 1                         -- stunned while it circles: it drops, and seconds until he can try again
 Q.returnSpeed = 90                    -- back, fast [M]; the hooked travel with it
+Q.toHand = 3.6            -- so much higher it comes in than it stood: at the hand that takes it
 Q.planted = 10                        -- seconds until it comes back by itself
 Q.stuck = 0.5                         -- stuck in the ground: seconds after it landed until he can pull it back [M]
 Q.chain = 36                          -- farther away from the planted shield than this: it comes back by itself and the cooldown starts anew [M]. E reaches it from anywhere within

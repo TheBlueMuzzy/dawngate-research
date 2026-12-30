@@ -172,6 +172,16 @@ const other = k => k === 'sentinel' ? 'sanctum' : 'sentinel'
 // isn't holding at the end of its short chain, a little behind the arm, as it is heavy; the other arm keeps its shield before him. TURN = Q.every: one turn, one hit
 const TURN = .5, twirl = k => { const right = k === 'sanctum', s = right ? 'R' : 'L', out = (back, up) => [right ? 1 : -1, right ? -back : back, up]
   return { still: true, length: TURN, round: 1, point: { ...low(k, LOW.stand), [`arm_1_${s}_1`]: out(.1, -.05), [`arm_2_${s}_1`]: out(.2, 0), [`arm_3_${s}_1`]: out(.35, 0) } } }
+// Q pressed again [M: "his arm can 'catch' the shield on his arm as it flies back"]: the free arm stretched to where the shield comes from (the chain from the drum lies along it), then
+// it takes the shield and folds back. Over his legs' own move. REACHES: degrees from straight ahead to the free arm's side, and how far the chest turns along. The same order in M.reaches
+const REACHES = [[0, -35, 116], [55, -10, 152], [105, 10, 197], [155, 30, 227], [-50, -50, 110]], free = k => k === 'sanctum' ? 'R' : 'L', way = k => k === 'sanctum' ? 1 : -1
+const arm = (k, upper, fore) => Object.fromEntries([['arm_1_', upper], ['arm_2_', fore], ['arm_3_', fore]].map(([b, d]) => [b + free(k) + '_1', [d[0] * way(k), d[1], d[2]]]))
+const ready = k => ({ from: 'guardian', anim: 'guardian_w_forward_run', mirror: k === 'sentinel', still: true, even: true, forward: FORWARD })
+const spun = (k, r) => ({ ['arm_2_' + free(k) + '_1']: r * way(k) })   // the forearm turned around itself: the twist these poses would have otherwise (measured: art/twist.js)
+const reach = (k, [deg, turn, r]) => { const a = deg * Math.PI / 180, to = z => [+Math.sin(a).toFixed(3), +Math.cos(a).toFixed(3), z]
+  return { ...ready(k), length: .6, blendIn: .07, point: { ...low(k, LOW.run), ...arm(k, to(-.12), to(-.05)) }, roll: spun(k, r), keys: [{ at: 0, turn: -turn * way(k) }] } }
+// 360 = as it is: from 60 the short way, or the forearm turns all the way round with the shield
+const tuck = k => ({ ...ready(k), length: .34, blendIn: .08, point: { ...low(k, LOW.run), ...arm(k, RUN[0], RUN[1]) }, keys: [{ at: 0, turn: -8 * way(k), point: arm(k, [.75, -.1, -.6], [.25, .95, .1]), roll: spun(k, 60) }, { at: .3, turn: 0, point: arm(k, RUN[0], RUN[1]), roll: spun(k, 360) }] })
 // R: both arms straight out, turning around himself. ROUND = M.round in modifier_Branson_Passive.lua
 const ROUND = .9, OUT = { arm_1_R_1: [1, 0, .06], arm_2_R_1: [1, 0, .02], arm_3_R_1: [1, 0, 0], arm_1_L_1: [-1, 0, .06], arm_2_L_1: [-1, 0, .02], arm_3_L_1: [-1, 0, 0] }
 const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Branson, a new shaper. Changes nothing else.', newShaper: {
@@ -182,9 +192,9 @@ const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Bra
   faces: { portrait: 'icon_portrait.png', card: 'icon_card.png', minimap: 'icon_minimap.png' },
   pictures: { aim_ring: 'aim_ring.png', broken_ground: 'broken_ground.png', ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}), taunt_wave: 'taunt_wave.png', mote_sentinel: 'branson_mote_sentinel_d.png', mote_sanctum: 'branson_mote_sanctum_d.png' },
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
-  // Raina's stance behind her shield, her run in it and her overhead slam [M]. As she does it = Sanctum held (left arm forward, the right one slams); mirrored = Sentinel held. pull = Kahgen's heave on the chain
-  moves: Object.fromEntries(['sanctum', 'sentinel'].flatMap(k => [['stand', 'w_idle1', true], ['run', 'w_forward_run', true], ['stop', 'w_walkstop', false, .1], ['slam', 'basic_attack1', false, .1], ['twirl', 'idle1', true, .12], ['pull', 'r_yank_outtro', false, .05, 'raider']]
-    .map(([n, anim, loop, blendIn = 0, from = 'guardian']) => [n + '_' + k, { from, anim: from + '_' + anim, mirror: k === 'sentinel', loop, blendIn, even: true, ...(LOW[n] ? { point: { ...low(k, LOW[n]), ...low(other(k), n === 'run' ? RUN : REST) }, ...(n === 'run' ? {} : { roll: rolled(other(k), ROLL) }) } : {}), ...(n === 'run' ? { forward: FORWARD } : {}), ...(n === 'twirl' ? twirl(k) : {}) }]).concat([['spin_round', { even: true, from: 'guardian', anim: 'guardian_idle1', still: true, length: ROUND, round: 1, loop: true, blendIn: .15, point: OUT }]]))),
+  // Raina's stance behind her shield, her run in it and her overhead slam [M]. As she does it = Sanctum held (left arm forward, the right one slams); mirrored = Sentinel held.
+  moves: Object.fromEntries(['sanctum', 'sentinel'].flatMap(k => [['stand', 'w_idle1', true], ['run', 'w_forward_run', true], ['stop', 'w_walkstop', false, .1], ['slam', 'basic_attack1', false, .1], ['twirl', 'idle1', true, .12]]
+    .map(([n, anim, loop, blendIn = 0, from = 'guardian']) => [n + '_' + k, { from, anim: from + '_' + anim, mirror: k === 'sentinel', loop, blendIn, even: true, ...(LOW[n] ? { point: { ...low(k, LOW[n]), ...low(other(k), n === 'run' ? RUN : REST) }, ...(n === 'run' ? {} : { roll: rolled(other(k), ROLL) }) } : {}), ...(n === 'run' ? { forward: FORWARD } : {}), ...(n === 'twirl' ? twirl(k) : {}) }]).concat(['sentinel', 'sanctum'].flatMap(k => [...REACHES.map((r, i) => [`reach${i + 1}_${k}`, reach(k, r)]), ['tuck_' + k, tuck(k)]])).concat([['spin_round', { even: true, from: 'guardian', anim: 'guardian_idle1', still: true, length: ROUND, round: 1, loop: true, blendIn: .15, point: OUT }]]))),
   riders,
   models: { branson_sentinel: model('sentinel'), branson_sanctum: model('sanctum') }, effects, texts } }
 fs.writeFileSync(path.join(mod, 'mod.json'), JSON.stringify(out, null, 2) + '\n')

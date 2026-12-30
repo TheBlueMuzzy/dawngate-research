@@ -70,9 +70,11 @@ E[ nAbilityFns.Tick ] = function( p )
   if s.shield ~= nil and not planted and s.shield.start + s.shield.long - nGameSimulator.GetGameTime() > e.waitsHome then return false end   -- too long to stand still for
   if not nAbility.PayCooldownAndMana( true, true ) then return false end
   if not planted then
+    local waited = s.shield ~= nil
     while s.shield ~= nil do nThread.WaitForXSeconds( 0.03, p.snapshot ) end                             -- on its way home
     if not nGameObject.IsAlive( me ) or m.Stunned( me ) then return end
     nGameObject.SetAnimationState( me, m.SlamMove( me ) )
+    if waited then nGameObject.SetOverlayAnimationState( me, m.SlamMove( me ) ) end                      -- instead of the arm that has just caught it
     nThread.WaitForXSeconds( e.windup, p.snapshot )
     if nGameObject.IsAlive( me ) and not m.Stunned( me ) and s.bulwark == nil and s.spin == nil then
       m.Smash( s, p.rank )
@@ -89,6 +91,7 @@ E[ nAbilityFns.Tick ] = function( p )
   dx, dy = to.x - from.x, to.y - from.y
   far = math.sqrt( dx * dx + dy * dy )
   nGameObject.SetAnimationState( me, e.animationState )
+  if far > e.stopsShort + 3 then m.Reach( s, to ) end                                                     -- his hand on the chain
   local go = far > e.stopsShort + 0.1 and m.Free( me, nVector.create( dx / far, dy / far, 0 ), far - e.stopsShort ) or 0                                                 -- as far as his hook drags anyone: up to the wall
   if go > 0.3 then
     local part = go / far

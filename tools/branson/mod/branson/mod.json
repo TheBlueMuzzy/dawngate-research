@@ -311,13 +311,639 @@
           ]
         }
       },
-      "pull_sanctum": {
-        "from": "raider",
-        "anim": "raider_r_yank_outtro",
+      "reach1_sentinel": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": true,
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.6,
+        "blendIn": 0.07,
+        "point": {
+          "arm_1_R_1": [
+            0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_L_1": [
+            0,
+            1,
+            -0.12
+          ],
+          "arm_2_L_1": [
+            0,
+            1,
+            -0.05
+          ],
+          "arm_3_L_1": [
+            0,
+            1,
+            -0.05
+          ]
+        },
+        "roll": {
+          "arm_2_L_1": -116
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": -35
+          }
+        ]
+      },
+      "reach2_sentinel": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": true,
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.6,
+        "blendIn": 0.07,
+        "point": {
+          "arm_1_R_1": [
+            0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_L_1": [
+            -0.819,
+            0.574,
+            -0.12
+          ],
+          "arm_2_L_1": [
+            -0.819,
+            0.574,
+            -0.05
+          ],
+          "arm_3_L_1": [
+            -0.819,
+            0.574,
+            -0.05
+          ]
+        },
+        "roll": {
+          "arm_2_L_1": -152
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": -10
+          }
+        ]
+      },
+      "reach3_sentinel": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": true,
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.6,
+        "blendIn": 0.07,
+        "point": {
+          "arm_1_R_1": [
+            0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_L_1": [
+            -0.966,
+            -0.259,
+            -0.12
+          ],
+          "arm_2_L_1": [
+            -0.966,
+            -0.259,
+            -0.05
+          ],
+          "arm_3_L_1": [
+            -0.966,
+            -0.259,
+            -0.05
+          ]
+        },
+        "roll": {
+          "arm_2_L_1": -197
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": 10
+          }
+        ]
+      },
+      "reach4_sentinel": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": true,
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.6,
+        "blendIn": 0.07,
+        "point": {
+          "arm_1_R_1": [
+            0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_L_1": [
+            -0.423,
+            -0.906,
+            -0.12
+          ],
+          "arm_2_L_1": [
+            -0.423,
+            -0.906,
+            -0.05
+          ],
+          "arm_3_L_1": [
+            -0.423,
+            -0.906,
+            -0.05
+          ]
+        },
+        "roll": {
+          "arm_2_L_1": -227
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": 30
+          }
+        ]
+      },
+      "reach5_sentinel": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": true,
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.6,
+        "blendIn": 0.07,
+        "point": {
+          "arm_1_R_1": [
+            0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_L_1": [
+            0.766,
+            0.643,
+            -0.12
+          ],
+          "arm_2_L_1": [
+            0.766,
+            0.643,
+            -0.05
+          ],
+          "arm_3_L_1": [
+            0.766,
+            0.643,
+            -0.05
+          ]
+        },
+        "roll": {
+          "arm_2_L_1": -110
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": -50
+          }
+        ]
+      },
+      "tuck_sentinel": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": true,
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.34,
+        "blendIn": 0.08,
+        "point": {
+          "arm_1_R_1": [
+            0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_L_1": [
+            -0.45,
+            0.3,
+            -0.85
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.75,
+            0.1
+          ],
+          "arm_3_L_1": [
+            0.75,
+            0.75,
+            0.1
+          ]
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": 8,
+            "point": {
+              "arm_1_L_1": [
+                -0.75,
+                -0.1,
+                -0.6
+              ],
+              "arm_2_L_1": [
+                -0.25,
+                0.95,
+                0.1
+              ],
+              "arm_3_L_1": [
+                -0.25,
+                0.95,
+                0.1
+              ]
+            },
+            "roll": {
+              "arm_2_L_1": -60
+            }
+          },
+          {
+            "at": 0.3,
+            "turn": 0,
+            "point": {
+              "arm_1_L_1": [
+                -0.45,
+                0.3,
+                -0.85
+              ],
+              "arm_2_L_1": [
+                0.75,
+                0.75,
+                0.1
+              ],
+              "arm_3_L_1": [
+                0.75,
+                0.75,
+                0.1
+              ]
+            },
+            "roll": {
+              "arm_2_L_1": -360
+            }
+          }
+        ]
+      },
+      "reach1_sanctum": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
         "mirror": false,
-        "loop": false,
-        "blendIn": 0.05,
-        "even": true
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.6,
+        "blendIn": 0.07,
+        "point": {
+          "arm_1_L_1": [
+            -0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_R_1": [
+            0,
+            1,
+            -0.12
+          ],
+          "arm_2_R_1": [
+            0,
+            1,
+            -0.05
+          ],
+          "arm_3_R_1": [
+            0,
+            1,
+            -0.05
+          ]
+        },
+        "roll": {
+          "arm_2_R_1": 116
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": 35
+          }
+        ]
+      },
+      "reach2_sanctum": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": false,
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.6,
+        "blendIn": 0.07,
+        "point": {
+          "arm_1_L_1": [
+            -0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_R_1": [
+            0.819,
+            0.574,
+            -0.12
+          ],
+          "arm_2_R_1": [
+            0.819,
+            0.574,
+            -0.05
+          ],
+          "arm_3_R_1": [
+            0.819,
+            0.574,
+            -0.05
+          ]
+        },
+        "roll": {
+          "arm_2_R_1": 152
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": 10
+          }
+        ]
+      },
+      "reach3_sanctum": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": false,
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.6,
+        "blendIn": 0.07,
+        "point": {
+          "arm_1_L_1": [
+            -0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_R_1": [
+            0.966,
+            -0.259,
+            -0.12
+          ],
+          "arm_2_R_1": [
+            0.966,
+            -0.259,
+            -0.05
+          ],
+          "arm_3_R_1": [
+            0.966,
+            -0.259,
+            -0.05
+          ]
+        },
+        "roll": {
+          "arm_2_R_1": 197
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": -10
+          }
+        ]
+      },
+      "reach4_sanctum": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": false,
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.6,
+        "blendIn": 0.07,
+        "point": {
+          "arm_1_L_1": [
+            -0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_R_1": [
+            0.423,
+            -0.906,
+            -0.12
+          ],
+          "arm_2_R_1": [
+            0.423,
+            -0.906,
+            -0.05
+          ],
+          "arm_3_R_1": [
+            0.423,
+            -0.906,
+            -0.05
+          ]
+        },
+        "roll": {
+          "arm_2_R_1": 227
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": -30
+          }
+        ]
+      },
+      "reach5_sanctum": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": false,
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.6,
+        "blendIn": 0.07,
+        "point": {
+          "arm_1_L_1": [
+            -0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_R_1": [
+            -0.766,
+            0.643,
+            -0.12
+          ],
+          "arm_2_R_1": [
+            -0.766,
+            0.643,
+            -0.05
+          ],
+          "arm_3_R_1": [
+            -0.766,
+            0.643,
+            -0.05
+          ]
+        },
+        "roll": {
+          "arm_2_R_1": 110
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": 50
+          }
+        ]
+      },
+      "tuck_sanctum": {
+        "from": "guardian",
+        "anim": "guardian_w_forward_run",
+        "mirror": false,
+        "still": true,
+        "even": true,
+        "forward": 0.7,
+        "length": 0.34,
+        "blendIn": 0.08,
+        "point": {
+          "arm_1_L_1": [
+            -0.45,
+            0.62,
+            -0.8
+          ],
+          "arm_2_L_1": [
+            0.75,
+            0.5,
+            -0.35
+          ],
+          "arm_1_R_1": [
+            0.45,
+            0.3,
+            -0.85
+          ],
+          "arm_2_R_1": [
+            -0.75,
+            0.75,
+            0.1
+          ],
+          "arm_3_R_1": [
+            -0.75,
+            0.75,
+            0.1
+          ]
+        },
+        "keys": [
+          {
+            "at": 0,
+            "turn": -8,
+            "point": {
+              "arm_1_R_1": [
+                0.75,
+                -0.1,
+                -0.6
+              ],
+              "arm_2_R_1": [
+                0.25,
+                0.95,
+                0.1
+              ],
+              "arm_3_R_1": [
+                0.25,
+                0.95,
+                0.1
+              ]
+            },
+            "roll": {
+              "arm_2_R_1": 60
+            }
+          },
+          {
+            "at": 0.3,
+            "turn": 0,
+            "point": {
+              "arm_1_R_1": [
+                0.45,
+                0.3,
+                -0.85
+              ],
+              "arm_2_R_1": [
+                -0.75,
+                0.75,
+                0.1
+              ],
+              "arm_3_R_1": [
+                -0.75,
+                0.75,
+                0.1
+              ]
+            },
+            "roll": {
+              "arm_2_R_1": 360
+            }
+          }
+        ]
       },
       "spin_round": {
         "even": true,
@@ -503,14 +1129,6 @@
             0
           ]
         }
-      },
-      "pull_sentinel": {
-        "from": "raider",
-        "anim": "raider_r_yank_outtro",
-        "mirror": true,
-        "loop": false,
-        "blendIn": 0.05,
-        "even": true
       }
     },
     "riders": {

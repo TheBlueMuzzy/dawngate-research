@@ -52,7 +52,14 @@ M.runs = { nUtil.SPID( "branson_run_sentinel" ), nUtil.SPID( "branson_run_sanctu
 M.stops = { nUtil.SPID( "branson_stop_sentinel" ), nUtil.SPID( "branson_stop_sanctum" ) }
 M.twirls = { nUtil.SPID( "branson_twirl_sentinel" ), nUtil.SPID( "branson_twirl_sanctum" ) }   -- Q held: he turns, the other arm out with its shield on the chain
 M.slams = { nUtil.SPID( "branson_slam_sentinel" ), nUtil.SPID( "branson_slam_sanctum" ) }
-M.pulls = { nUtil.SPID( "branson_pull_sentinel" ), nUtil.SPID( "branson_pull_sanctum" ) }   -- Kahgen's heave: over his legs' own move
+-- his free arm stretched to a shield, and how it folds once it has taken it: over his legs' own move. The same order as REACHES in make.js:
+-- reachAt = degrees from straight ahead to the free arm's side
+M.reachAt = { 0, 55, 105, 155, -50 }
+M.reaches, M.tucks = {}, {}
+for held, name in ipairs( { "sentinel", "sanctum" } ) do
+  M.reaches[ held ], M.tucks[ held ] = {}, nUtil.SPID( "branson_tuck_" .. name )
+  for i = 1, #M.reachAt do M.reaches[ held ][ i ] = nUtil.SPID( "branson_reach" .. i .. "_" .. name ) end
+end
 M.spinning = nUtil.SPID( "branson_spin_round" )   -- R: arms out, turning; the chains and their shields are parts of his body that only this move shows
 M.round = 0.9                -- seconds for one turn (make.js: moves.spin_round)
 M.carrier = nUtil.GetAsset( "Ability_Fireball.Noun" )   -- the unseen thing a flying shield hangs on
@@ -195,7 +202,8 @@ local function carrier( s, from, way, far, speed )
     0, 0, 0, 0, 0, 0, 0, nil, 1, 1, nProjectileFlags.NoForwardOffset )
   return shot and nProjectile.GetProjectileObject( shot )
 end
-local function fly( s, x, from, to, speed )
+-- rise = how much higher the shield is at the end (at his hand); those it hooks hang on the unseen thing and stay on the ground
+local function fly( s, x, from, to, speed, rise )
   local m = modifier_Branson_Passive
   local lift = x.lift or m.lift
   from, to = nVector.create( from.x, from.y, from.z + lift ), nVector.create( to.x, to.y, to.z + lift )
@@ -203,7 +211,9 @@ local function fly( s, x, from, to, speed )
   local way = nVector.create( ( to.x - from.x ) / far, ( to.y - from.y ) / far, 0 )
   if x.object == nil then x.object = nObjectManager.CreateObject( m.nouns[ x.kind ], s.team, from, turned( way, from ), 1 ) end
   x.carrier = carrier( s, from, way, far, speed )
-  if x.carrier ~= nil and x.carrier ~= kObjIDNone then nLocomotion.AttachObject( x.object, x.carrier, kZeroVector, false, false, 0, false ) end
+  if x.carrier ~= nil and x.carrier ~= kObjIDNone then
+    nLocomotion.AttachObject( x.object, x.carrier, nVector.create( 0, 0, rise or 0 ), false, false, rise and far / speed or 0, false )
+  end
   return far / speed
 end
 -- Q: from behind and above him in a bow down to where it lands
@@ -308,6 +318,18 @@ M.Throw = function( s, way, far, qRank )
   coolQ( s, qRank )
 end
 -- hook = false: it only comes home (his death, R)
+M.Reach = function( s, spot )
+  local m = modifier_Branson_Passive
+  local me, face = nGameObject.GetPosition( s.id ), nGameObject.GetFacing( s.id )
+  local dx, dy = spot.x - me.x, spot.y - me.y
+  local side = ( dx * face.y - dy * face.x ) * ( s.held == 2 and 1 or -1 )       -- to the side of the arm without a shield
+  local at = math.deg( math.atan2( side, dx * face.x + dy * face.y ) )
+  if at < -110 then at = at + 360 end                                            -- behind him on the other side: over the free shoulder
+  local best = 1
+  for i, a in ipairs( m.reachAt ) do if math.abs( a - at ) < math.abs( m.reachAt[ best ] - at ) then best = i end end
+  nGameObject.SetOverlayAnimationState( s.id, m.reaches[ s.held ][ best ] )
+  return best
+end
 M.Recall = function( s, hook )
   local q, x = ability_Branson_Q_Slam, s.shield
   if x == nil or x.phase == "back" then return end
@@ -320,9 +342,9 @@ M.Recall = function( s, hook )
     x.phase, x.start, x.from, x.hooked = "back", now(), x.pos, {}
     x.to = nVector.create( me.x + ( x.pos.x - me.x ) * short, me.y + ( x.pos.y - me.y ) * short, me.z )
     mendGround( s, x )
-    x.long = fly( s, x, x.from, x.to, q.returnSpeed )
+    x.long = fly( s, x, x.from, x.to, q.returnSpeed, q.toHand )
     for _, who in ipairs( inHook( s, x.from, x.to, q.hookLong ) ) do take( s, x, who, q.scoop ) end   -- those next to it on his side go first
-    if alive( s.id ) then nGameObject.SetOverlayAnimationState( s.id, modifier_Branson_Passive.pulls[ s.held ] ) end
+    if alive( s.id ) then x.reached = modifier_Branson_Passive.Reach( s, x.from ) end
   end
 end
 -- he pressed for it: now, or as soon as it can (runShield looks 20 times a second), so a press is never lost
@@ -373,7 +395,10 @@ local function runShield( s, t )
       if share >= 1 then x.home = t end
     else                                                 -- it is there: small again, and back on his arm
       local done = ( t - x.home ) / q.shrinking
-      if done >= 1 then wipeShield( s ) else size( x, q.big - ( q.big - 1 ) * done ) end
+      if done >= 1 then
+        wipeShield( s )
+        if alive( s.id ) and s.spin == nil and s.twirl == nil and not s.throwing then nGameObject.SetOverlayAnimationState( s.id, m.tucks[ s.held ] ) end
+      else size( x, q.big - ( q.big - 1 ) * done ) end
     end
   end
 end
