@@ -16,7 +16,7 @@ R.heals = { 0.4, 0.5333, 0.6667 }     -- every charge burned heals this % of his
 R.radius = { 17, 17, 17 }             -- the spin and the hook [M: 19.9 was a little too big] (make.js: SPIN, the length of the chains)
 R.blastRadius = 17
 R.speed = 0.25                        -- he moves this much faster
-R.shred = 0.1                         -- Armor and Magic Resistance lost per hit: twice as fast, along with the drain [M]
+R.shred = 0.25 / 8                    -- Armor and Magic Resistance lost per hit: all of it only with the 8th, at 3.5 s, with ~12 charge left [M: hold = more shred, let go = bigger burst]
 R.shredMost = 0.25
 R.shredStays = 3
 R.hookTime = 0.25                     -- the shields coming back in; the blast follows

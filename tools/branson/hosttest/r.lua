@@ -5,7 +5,7 @@ S[4]=function() ok(s().spin~=nil,'spinning') ok(near(val(T.b,'PhysicalDamageRedu
   ok(s().stands=='spin','the spinning move is on')
   hurt(T.b,T.e,200,'IsPhysicalDamage') p('charge %.1f after 0.3 s and a hit (92)',s().charge) stun(T.b,T.e,2) return .5 end
 S[5]=function() p('stunned while spinning: %s, still spinning %s',tostring(modifier_Branson_Passive.Stunned(T.b)),tostring(s().spin~=nil)) return 1.2 end
-S[6]=function() ok(near(val(T.e,'ArmorReductionPercentDecrease'),-.25) and near(s().charge,50,5),'after 2 s all the shred is on, half the charge is gone') p('after 2 s: E lost %.0f, armor %.1f mr %.1f, charge %.1f',T.h-hp(T.e),nAttribute.GetDerivedAttributeValue and val(T.e,'ArmorReductionPercentDecrease') or 0,val(T.e,'MagicResistReductionPercentDecrease'),s().charge)
+S[6]=function() ok(near(val(T.e,'ArmorReductionPercentDecrease'),-.14,.02) and near(s().charge,50,5),'after 2 s about half the shred, half the charge') p('after 2 s: E lost %.0f, armor %.1f mr %.1f, charge %.1f',T.h-hp(T.e),nAttribute.GetDerivedAttributeValue and val(T.e,'ArmorReductionPercentDecrease') or 0,val(T.e,'MagicResistReductionPercentDecrease'),s().charge)
   T.x=hp(T.e) hurt(T.e,T.b,100,'IsPhysicalDamage') p('100 physical on E now: %.1f (83.3 with all its armor)',T.x-hp(T.e)) full(T.e) put(T.e,15.5,0) return .1 end
 S[7]=function() T.h=hp(T.e) T.q=s().charge cast(R) return .2 end
 S[8]=function() p('facing %.2f %.2f',nGameObject.GetFacing(T.b).x,nGameObject.GetFacing(T.b).y) p('let go: E at %.1f m, charge %.1f, blast yet: %s',gap(T.b,T.e),s().charge,tostring(T.h-hp(T.e))) return .3 end
