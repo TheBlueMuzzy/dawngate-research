@@ -445,3 +445,13 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - FOUND by the match test: nAbility.PayCooldownAndMana( false, true ) starts the cooldown at every press once W.cooldown is not 0, so neither tap nor hold worked. W no longer calls it; endBulwark sets the cooldown (as Q does its own).
 - CORRECTION to "is he too strong": Armor and Magic Resist do NOT fill the ult faster. Charge = damage of the held type BEFORE resistances / (2.7% of max Health), x0.4 from minions and monsters, x3 while W is held.
 - TESTED ~21:12 in the match engine, all 8 pass (stay w hold smash taunt q r passive). stay: two enemies told to walk away all the time, 2.2 s: without the root 25.5 and 29.9 m away, with it 3.0 and 7.0 m (they stood there) and 2 hits each; at 100 charge 3.0 s. NOT yet played by [M]. In tests keep Desecrator (E) away before a Q: his basic silences.
+
+### [M] 2026-12-30 ~21:40: two of Branson's builds DECIDED ("yes it should" / "yes")
+- **Unkillable** = his friend's build in the better order: Hope > Subjugation > Faith > Order > Inevitability > Betrayal. Replaces my Defiance > Hope > Subjugation > Vibrance > Rebirth > Faith (that one is still safer when he swaps shields badly).
+- **New players:** Life + potion, then Hope > Inevitability > Subjugation > Rebirth > Vengeance > Ambition. His own list was core Hope, Inevitability, Ambition; offensive Impulse, Vengeance; defensive Subjugation, Rebirth.
+- [M] why the friend's works (checked against item texts and scripts, right): Order's 20% off basics helps in Sanctum, Faith's magic shield in Sentinel, Betrayal's stolen Magic Resist becomes Armor in Sentinel.
+- Sim with the new W, Warden, 2 enemies, average of 16 fights (40-70% of hits on the held shield, 30-90% physical), seconds alive at 1-6 items: Unkillable 10/13/21/30/41/43, new players 10/13/16/24/24/31. Damage in 10 s, full: 894 / 995. In reach when hook and taunt are used: 18% / 32%.
+- WATCH: the friend's build gets the most ults (13 in one 90 s sim fight, my old one 5), and he said "I don't want him to seem unkillable". Judge "too strong?" with this build.
+- More damage, if wanted: Glory for Faith = 42 s and 1554, but no magic cover in Sentinel.
+- STILL OPEN: his word on No Escape and Avalanche, and on Beryl's Demolition, Conductor, Quake. The builds are in no coach list or site yet.
+- Sim files: tools/branson/sim (kits.py = both shapers on the repo's sim; t12.py = buy order and swaps, t11.py = the averages; needs PYLIBS). In t11 the Order check leaves its setting on in the workers: what runs after it is wrong, use t12.
