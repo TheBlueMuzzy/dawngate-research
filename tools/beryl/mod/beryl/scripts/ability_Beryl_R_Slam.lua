@@ -16,8 +16,8 @@ R.circle = 14                  -- every pillar's big ring, the aura, for a while
 R.blast = 10                   -- and the small blue one: the slam hits everyone inside it, a Shatter too
 R.time = 6                     -- for this many seconds after the slam
 R.stronger = 1.3               -- every pillar's aura in that time, 1 = as always
-R.healStronger = { 1.5, 1.75, 2 } -- but this for healing, by R's rank: five Heal pillars surprise, a coordinated team still gets through (DECIDED 2026-12-31;
-                               -- late about 170 Health a second against 340 to 390 from three enemies at their hardest: sim/focus.py)
+R.healStronger = { 2, 2.5, 3 } -- but this for healing, by R's rank: five Heal pillars surprise, a coordinated team still gets through (DECIDED 2026-12-31;
+                               -- late, five of them: about 270 Health a second. Three enemies deal about 230, at their hardest 340 to 520: sim/focus.py, ultheal.py)
 R.slamSize = 100               -- the landing's dust, in %: 40, 60, 80 or 100
 -- ===============================
 

@@ -661,3 +661,12 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Built: R.healStronger = 1.5 / 1.75 / 2 by R's rank (all other auras stay 1.3). Late (12 + 3% of about 67 Power = 14 per source): five + carried = about 170 a second for 6 s, about 1,000 Health per shaper (a third of a bar of 2,900). Beats one or two enemies, slows three, loses to three at their hardest (340 to 390). Without R two + carried stay about 47.
 - Knobs: too much in R = healStronger; five standing without R = W.heal.
 - Test: hosttest healult 25.
+
+### R's Heal x2 / 2.5 / 3, and why healing felt small in fights (2026-12-31 ~03:55)
+- [M] after the match (won, 17/5/3): "at the end there. i didn't think healing was all that much when in a fight. so... maybe I dont' know how to balance this situation. it's complex"
+- Measured (sim/ultheal.py, that match, old Heal 5/8/12/17/23 +7%, x1.3 in R; 6 s after the slam): 28:16 took 155 a second, healed 144; 44:05 took 130 from three shapers, healed 127; 47:19 took 320 from three, healed 225. The healing cancelled the damage, so the bar stood still or fell slowly: big, but not seen. All her fights after 20 min: took 121, healed 66 a second.
+- Focus damage, whole match, after 20 min: three enemies middle 231, top tenth 339, most 522 a second; four enemies about 454 (3 windows).
+- So: outside R small (two pillars filled a bar while nobody hit her = "SOOO much"), in R above what he played: healStronger 2 / 2.5 / 3 [C]. Five + carried late about 270 a second (old about 230), 1,600 Health in 6 s.
+- Idea if it still isn't felt: show the healing (green numbers) in R.
+- [M] asked "did I have a 4 or 5 healing pillar ult?": four, three times (28:16, 44:05, 47:19), never five.
+- TESTED 2026-12-31 ~03:58 (wicon, healult, own, ult) and installed, launcher restarted: arm crystals, Heal 8/9/10/11/12 (+3%), R x2 / 2.5 / 3.
