@@ -18,20 +18,20 @@ S[14]=function() ok(not s().w.down,'the key counts as up') wready() return .8 en
 S[15]=function() cast(Q,at(12,0)) return 1.25 end
 S[16]=function() cast(W) return .5 end
 S[17]=function() ok(s().bulwark~=nil and s().shield~=nil,'Bulwark with a shield planted') wready() cast(W) return .1 end
--- every tap swaps; one while a shield is away waits for it; a quick double tap is two
-S[18]=function() wready() modifier_Branson_Passive.WipeShield(s()) nAbility.SetCooldownRemaining(T.b,0,Q) T.k=s().held cast(W) return .1 end
+-- E and F far off: the basic of E silences, and then there is no Q. Every tap swaps; one while a shield is away waits for it; a quick double tap is two
+S[18]=function() put(T.e,40,20) put(T.f,40,-20) wready() modifier_Branson_Passive.WipeShield(s()) nAbility.SetCooldownRemaining(T.b,0,Q) T.k=s().held cast(W) return .1 end
 S[19]=function() cast(W) return .12 end
 S[20]=function() ok(s().held==3-T.k,'tap: swapped') cast(W) return .1 end
 S[21]=function() cast(W) return .12 end
 S[22]=function() cast(W) return .1 end
-S[23]=function() cast(W) return .12 end
+S[23]=function() cast(W) return .9 end
 S[24]=function() ok(s().held==3-T.k,'two quick taps: swapped twice') T.k=s().held put(T.e,20,20) put(T.f,20,-20) cast(Q,at(12,0)) return 1.25 end
 S[25]=function() cast(W) return .1 end
 S[26]=function() cast(W) return .1 end
 S[27]=function() ok(s().held==T.k and s().swap and s().shield~=nil,'tap while the shield is planted: waits') cast(Q) return .9 end
 S[28]=function() ok(s().shield==nil and s().held==3-T.k and not s().swap,'shield back: swapped') p('the match heard W %d times',s().w.heard) end
--- one press got lost, so the match thinks "down": 3.5 s later the next press is a down again, and its tap swaps
+-- the key-up got lost: the hold runs out by itself, the key counts as up, and after the cooldown a tap swaps
 S[29]=function() T.k=s().held cast(W) return 3.7 end
-S[30]=function() ok(s().w.down and s().bulwark==nil,'a key-up got lost') cast(W) return .1 end
+S[30]=function() ok(not s().w.down and s().bulwark==nil and wleft()>0,'a key-up got lost: the hold ran out by itself') wready() cast(W) return .1 end
 S[31]=function() cast(W) return .1 end
 S[32]=function() ok(s().held==3-T.k and not s().w.down,'right again: the tap swaps') end

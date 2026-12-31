@@ -48,6 +48,6 @@ W[ nAbilityFns.GetIcon ] = function( p )
   return ability_Branson_W_Shields.icons[ branson_held or 1 ]
 end
 W[ nAbilityFns.Tick ] = function( p )
-  if not nAbility.PayCooldownAndMana( false, true ) then return false end
+  -- no PayCooldownAndMana: it starts the cooldown at every press, also a tap (seen in hosttest/stay). endBulwark sets it, as Q does its own
   modifier_Branson_Passive.Key( modifier_Branson_Passive.State( p.myObjectID ), "w", p.rank )
 end

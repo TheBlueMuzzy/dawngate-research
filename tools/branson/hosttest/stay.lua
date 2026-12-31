@@ -4,7 +4,7 @@ local TM=G'modifier_Branson_Taunt'
 local function taunted(id) local m=nModifier.GetFirstModifierByGUID(id,TM) return m~=nil and m~=kObjIDNone end
 local function flee() for _,x in ipairs{T.e,T.f} do pcall(nLocomotion.MoveToPointExact,x,at(x==T.e and 60 or 0,x==T.e and 0 or 60),false) end end
 if T.fleeing then flee() end
-if not T.swap then T.swap=true
+if T.step==1 and not T.swap then T.swap=true   -- after common.lua has set its own basics
   local old=nAbility.GetAbilityGUIDFromSlot
   nAbility.GetAbilityGUIDFromSlot=function(o,l,k) if l==nAbilitySlot.Basic and T.e and same(o,T.e) then return G'ability_HighHuntress_Basic' end return old(o,l,k) end
   local add=nAttribute.AddAttributeModifier
