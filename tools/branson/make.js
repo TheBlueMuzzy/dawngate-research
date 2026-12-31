@@ -188,6 +188,8 @@ const ROUND = .9, OUT = { arm_1_R_1: [1, 0, .06], arm_2_R_1: [1, 0, .02], arm_3_
 const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Branson, a new shaper. Changes nothing else.', newShaper: {
   key: 'branson', name: 'Branson', about, from: 'sculptor', white: true, ...(REAL ? { body } : {}),
   stats: { resourceChunks: 1, baseHealth: 515, healthPerLevel: 77, baseHealthRegen: 7.5, healthRegenPerLevel: .65, basePhysicalDamageReduction: 19, physicalDamageReductionPerLevel: 3.4, baseMagicalDamageReduction: 33, magicalDamageReductionPerLevel: 1, basicAttackDamagePerLevel: 2.4, attackSpeedPercentPerLevel: .031, baseMovementSpeed: 11.48 },   // Basko's [M],
+  // the shop's recommended row, by what an item is for, not an order to buy in [M: his new-player build]
+  recommendedItems: { start: ['Basic_Life', 'Consumable_Potion_HealingPotion'], core: ['Legendary_Hope', 'Legendary_Inevitability', 'Legendary_Ambition'], offensive: ['Legendary_Impulse', 'Legendary_Vengeance'], defensive: ['Legendary_Subjugation', 'Legendary_Rebirth'] },
   abilities: { passiveAbility: 'modifier_Branson_Passive', basicAbility: 'ability_Branson_Basic', specialAbility1: 'ability_Branson_Q_Slam', specialAbility2: 'ability_Branson_W_Shields', specialAbility3: 'ability_Branson_E_Pull', specialAbility4: 'ability_Branson_R_Spin', alternateAbility1: 'ability_Branson_Q_Back' },
   icons: Object.fromEntries(['q', 'q_back', 'w_sentinel', 'w_sanctum', 'e', 'e_dark', 'r', 'r_dark', 'p', 'taunt'].map(k => ['branson_' + k, `icon_${k}.png`])),   // drawn by ../shaper-icons
   faces: { portrait: 'icon_portrait.png', card: 'icon_card.png', minimap: 'icon_minimap.png' },

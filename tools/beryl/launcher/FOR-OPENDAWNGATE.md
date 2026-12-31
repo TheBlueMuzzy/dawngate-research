@@ -128,7 +128,7 @@ The full table is in `README.md`; the Go types with their comments are in `conte
 
 ## 3. Where the patch touches existing code
 
-48 files, 5,941 lines added, 6 changed. Nearly all are new files. The changes in existing files, marked `Beryl-Dev`
+50 files, 6,136 lines added, 6 changed. Nearly all are new files. The changes in existing files, marked `Beryl-Dev`
 (a working name, rename freely):
 
 | File | Change |

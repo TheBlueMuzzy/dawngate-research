@@ -125,6 +125,25 @@
       "attackSpeedPercentPerLevel": 0.031,
       "baseMovementSpeed": 11.48
     },
+    "recommendedItems": {
+      "start": [
+        "Basic_Life",
+        "Consumable_Potion_HealingPotion"
+      ],
+      "core": [
+        "Legendary_Hope",
+        "Legendary_Inevitability",
+        "Legendary_Ambition"
+      ],
+      "offensive": [
+        "Legendary_Impulse",
+        "Legendary_Vengeance"
+      ],
+      "defensive": [
+        "Legendary_Subjugation",
+        "Legendary_Rebirth"
+      ]
+    },
     "abilities": {
       "passiveAbility": "modifier_Branson_Passive",
       "basicAbility": "ability_Branson_Basic",

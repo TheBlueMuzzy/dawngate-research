@@ -6,7 +6,7 @@
 [OpenDawngateServer](https://github.com/Aisoga/OpenDawngateServer) and the launcher Beryl runs on.
 
 - **Made from:** commit `4b13cf31c4ab08b3f231b03d02d342050b4a9425` (main, 2026-12-23, after v1.4).
-- **Size:** 48 files, 5,941 lines added and 6 changed. Most of it is in new files.
+- **Size:** 50 files, 6,136 lines added and 6 changed. Most of it is in new files.
 - **Licence:** GNU AGPL v3, like OpenDawngate itself (`LICENSE` here). This folder only (the patch and `example/`): the rest of this repository
   has its own licence.
 - **For OpenDawngate's authors:** take, change, rewrite or leave out any of these launcher changes as you like, with no
@@ -68,6 +68,7 @@ back by the match, in the game's log.
 | `white` | The model in plain white, so it can be told apart |
 | `stats` | ClassAttributes numbers that differ from `from` |
 | `abilities` | PlayerClass members (`specialAbility1` = Q, `basicAbility`, `passiveAbility`) to script names |
+| `recommendedItems` | The shop's *Recommended Items* row: `start`, `core`, `offensive`, `defensive`, 1 to 4 items each by internal name (`Legendary_Hope`, `Basic_Life`). Shipped shapers have 2 / 3 / 2 / 2. Grouped by what they are for, no order to buy in. Without it the shaper shows `from`'s (`newitems.go`) |
 | `effects` | New effects by name: silent copies of a shipped one with `hue`, `alpha`, `scale`, `width` and `repeat` (a rope: how wide, how often its picture repeats), `ring` (keep only the ground ring), `end` (a rope or chain: the bone its other end hangs on, on the second object the script names), `swap` (the two ends change places: `bone` is then on the object it plays on; the game draws a rope only while that object is on the screen), `bone` (hangs it on that bone; `from` must be an effect that sits on an object) and `sound` (one sound to keep) |
 | `silentEffects` | Copies without their sounds, nothing else changed |
 | `models` | New things by Noun name: a copy of a shipped one (`from`, one mesh) with a mesh (.json) and three textures (.png) from the mod's `art` folder; `animations` (.json) gives it moves of its own, played by scripts as `<model>_<name>` |

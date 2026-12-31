@@ -455,3 +455,16 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - More damage, if wanted: Glory for Faith = 42 s and 1554, but no magic cover in Sentinel.
 - STILL OPEN: his word on No Escape and Avalanche, and on Beryl's Demolition, Conductor, Quake. The builds are in no coach list or site yet.
 - Sim files: tools/branson/sim (kits.py = both shapers on the repo's sim; t12.py = buy order and swaps, t11.py = the averages; needs PYLIBS). In t11 the Order check leaves its setting on in the workers: what runs after it is wrong, use t12.
+
+### [M] 2026-12-30 ~22:00: the shop's recommended row; how to write a build
+- [M] "it's not about order of purchase, it's about intention behind the purpose (starting items, core, offensive (3), and defensive (2)). You should also be considering this." = EVERY build is written in these four groups, not as a chain. All 35 shipped builds (content.json itemBuilds): start 2 (a basic + potion), core 3, offensive 2, defensive 2. (He wrote 3 for offensive; his own list and the client have 2.)
+- [M] "we can keep them" (No Escape, Avalanche; Beryl's Demolition, Conductor, Quake) "but i want you to use the new player build as the one in the client" and "I want her Conductor build as her one in the client".
+- BUILT: launcher block newShaper.recommendedItems (setup/skins/newitems.go, source 8ef7b94); before, both showed Renzo's. Branson (make.js): Life + potion · core Hope, Inevitability, Ambition · offensive Impulse, Vengeance · defensive Subjugation, Rebirth. Beryl (mod.json): Life + potion · core Harmony, Furor, Influence · offensive Hostility, Pestilence · defensive Subjugation, Hope. Pestilence is [C]'s seventh item for Conductor (his six had only six).
+- TESTED: records, server list, both load in the match engine. NOT SEEN in the shop.
+- DPS (sim, average of 16 fights, 2 enemies who can't die, whole fight): full build Unkillable 116, new players 129 (58 / 65 on each); one such enemy deals 734 raw a second at level 18. tools/branson/sim/t13.py.
+- The other five in the same groups ([C]'s grouping, waits for his look; start = Life + potion; * = a seventh item I added, the rest as he kept them):
+  - Unkillable: core Hope, Subjugation, Inevitability · offensive Betrayal, Glory* · defensive Faith, Order
+  - No Escape: core Inevitability, Vengeance, Fluidity · offensive Conquest, Decay* · defensive Subjugation, Rampancy
+  - Avalanche: core Adamance, Subjugation, Preservation · offensive Glory, Oppression · defensive Hope, Order*
+  - Beryl Demolition: core Decay, Glory, Adamance · offensive Judgement, Preservation · defensive Subjugation, Hope*
+  - Beryl Quake: core Vengeance, Fate, Finesse · offensive Betrayal, Glory* · defensive Subjugation, Rampancy

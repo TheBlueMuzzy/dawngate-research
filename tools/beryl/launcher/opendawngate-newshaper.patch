@@ -1,9 +1,9 @@
 diff --git a/server/internal/content/newshaper.go b/server/internal/content/newshaper.go
 new file mode 100644
-index 0000000..55b0375
+index 0000000..c8508ab
 --- /dev/null
 +++ b/server/internal/content/newshaper.go
-@@ -0,0 +1,539 @@
+@@ -0,0 +1,578 @@
 +package content
 +
 +import (
@@ -27,6 +27,8 @@ index 0000000..55b0375
 +	// Abilities are its own scripts by PlayerClass member ("specialAbility1" is Q, "passiveAbility"): names of files in
 +	// the mod's scripts folder. A member left out stays From's.
 +	Abilities map[string]string `json:"abilities,omitempty"`
++	// RecommendedItems are its row at the top of the in-game shop. Without them it shows From's.
++	RecommendedItems *NewItems `json:"recommendedItems,omitempty"`
 +	// SilentEffects are new effects by name: copies of a shipped effect without its sounds.
 +	SilentEffects map[string]string `json:"silentEffects,omitempty"`
 +	// Effects are new effects by name: silent copies of a shipped one in another colour, strength or size.
@@ -62,6 +64,21 @@ index 0000000..55b0375
 +	// Scripts are the mod's scripts/<name>.lua by name (modc.NewShapersIn reads them).
 +	Scripts map[string][]byte `json:"-"`
 +}
++
++// NewItems are a new shaper's recommended items by what they are for, as every shipped shaper has them: 2 to start with, 3 core,
++// 2 offensive and 2 defensive ones. They are no order to buy in. Items by internal name ("Legendary_Hope", "Basic_Life").
++type NewItems struct {
++	Start     []string `json:"start"`
++	Core      []string `json:"core"`
++	Offensive []string `json:"offensive"`
++	Defensive []string `json:"defensive"`
++}
++
++// Groups are the four lists in the order of the shop's headings.
++func (i NewItems) Groups() [][]string { return [][]string{i.Start, i.Core, i.Offensive, i.Defensive} }
++
++// NewShaperBuild is the name of a new shaper's recommended build.
++func NewShaperBuild(key string) string { return "RecommendedItemBuild_" + key }
 +
 +// NewModel is a copy of a shipped Noun (From) that shows a mesh of our own. From's model has one mesh.
 +type NewModel struct {
@@ -307,6 +324,20 @@ index 0000000..55b0375
 +			return fmt.Sprintf("abilities.%s: %q is no ability_ or modifier_ name", k, v)
 +		}
 +	}
++	if n.RecommendedItems != nil {
++		seen := map[string]bool{}
++		for _, group := range n.RecommendedItems.Groups() {
++			if len(group) < 1 || len(group) > 4 {
++				return "recommendedItems: start, core, offensive and defensive: 1 to 4 items each"
++			}
++			for _, item := range group {
++				if !newShaperEffect.MatchString(item) || seen[item] {
++					return fmt.Sprintf("recommendedItems: %q: an item's internal name, each once", item)
++				}
++				seen[item] = true
++			}
++		}
++	}
 +	for k, v := range n.SilentEffects {
 +		if !newShaperEffect.MatchString(k) || !newShaperEffect.MatchString(v) {
 +			return fmt.Sprintf("silentEffects.%s: names of letters, digits and _", k)
@@ -540,6 +571,14 @@ index 0000000..55b0375
 +			_ = c.index()
 +			return err
 +		}
++		if n.RecommendedItems != nil {
++			b := ItemBuild{Name: NewShaperBuild(n.Key), Shaper: n.Class()}
++			titles := []string{"Starting Items", "Core Items", "Offensive Items", "Defensive Items"}
++			for i, group := range n.RecommendedItems.Groups() {
++				b.Categories = append(b.Categories, ItemBuildCategory{Title: titles[i], Items: group})
++			}
++			c.ItemBuilds = append(append([]ItemBuild(nil), c.ItemBuilds...), b)
++		}
 +	}
 +	return nil
 +}
@@ -568,10 +607,10 @@ index 007d02f..898b056 100644
  		info += fmt.Sprintf(", %d custom skin(s)", len(custom))
 diff --git a/server/internal/dgserver/newshaper_test.go b/server/internal/dgserver/newshaper_test.go
 new file mode 100644
-index 0000000..43cdac0
+index 0000000..0f928b2
 --- /dev/null
 +++ b/server/internal/dgserver/newshaper_test.go
-@@ -0,0 +1,38 @@
+@@ -0,0 +1,42 @@
 +package dgserver
 +
 +import (
@@ -608,7 +647,11 @@ index 0000000..43cdac0
 +	if got := e.Shapers[len(e.Shapers)-1]; got.Noun != "beryl.Noun" || got.Flags&gmshost.ShaperOwned == 0 {
 +		t.Fatalf("shaper select gets %+v last, want beryl.Noun owned", got)
 +	}
-+	t.Logf("%d shapers, last: %+v", len(c.Shapers), last)
++	rec := blaze.RecommendedGroups(c, last.Shaper) // the item sets' copy of the shop's row
++	if len(rec) != 4 || len(rec[1].Items) != 3 || rec[1].Items[0] != "Legendary_Harmony" {
++		t.Fatalf("recommended items %+v", rec)
++	}
++	t.Logf("%d shapers, last: %+v, recommended %+v", len(c.Shapers), last, rec)
 +}
 diff --git a/server/internal/launcher/client.go b/server/internal/launcher/client.go
 index cfc0138..b79b1ee 100644
@@ -3581,6 +3624,163 @@ index 0000000..b5720b4
 +	}
 +	return b
 +}
+diff --git a/server/internal/setup/skins/newitems.go b/server/internal/setup/skins/newitems.go
+new file mode 100644
+index 0000000..5dc8778
+--- /dev/null
++++ b/server/internal/setup/skins/newitems.go
+@@ -0,0 +1,66 @@
++package skins
++
++import (
++	"fmt"
++	"strings"
++
++	"dawngate/server/internal/content"
++	"dawngate/server/internal/setup/assetdata"
++)
++
++// newRecommended gives a new shaper its own recommended items (the row at the top of the in-game shop): a copy of From's
++// ItemBuild, with its headings and the mod's items, that both Nouns name. Without the block it keeps From's build.
++func (g *game) newRecommended(n content.NewShaper, put putRecord, nouns ...*assetdata.Object) error {
++	if n.RecommendedItems == nil {
++		return nil
++	}
++	own := content.NewShaperBuild(n.Key) + ".ItemBuild"
++	base := ""
++	for _, noun := range nouns {
++		v, _ := noun.Get("recommendedItems")
++		list, _ := v.([]any)
++		for _, x := range list {
++			o, _ := x.(*assetdata.Object)
++			if o == nil {
++				continue
++			}
++			if b, _ := o.Get("build"); b != nil && b != "" {
++				if base == "" {
++					base, _ = b.(string)
++				}
++				o.Set("build", own)
++			}
++		}
++	}
++	if base == "" {
++		return fmt.Errorf("%s has no recommended items", n.From)
++	}
++	t, build, like, err := g.parse("ItemBuild", base)
++	if err != nil {
++		return err
++	}
++	v, _ := build.Get("category")
++	cats, _ := v.([]any)
++	groups := n.RecommendedItems.Groups()
++	if len(cats) != len(groups) {
++		return fmt.Errorf("%s has %d headings, not %d", base, len(cats), len(groups))
++	}
++	for i, x := range cats {
++		cat, _ := x.(*assetdata.Object)
++		if cat == nil {
++			return fmt.Errorf("%s: heading %d can't be read", base, i+1)
++		}
++		items := make([]any, 0, len(groups[i]))
++		for _, name := range groups[i] {
++			ref := name + ".Item"
++			if _, ok := g.byName[strings.ToLower(binPath(ref))]; !ok {
++				return fmt.Errorf("the game has no item %s", name)
++			}
++			o := assetdata.NewObject()
++			o.Set("asset", ref)
++			items = append(items, o)
++		}
++		cat.Set("item", items)
++	}
++	return put(own, t, build, like)
++}
+diff --git a/server/internal/setup/skins/newitems_test.go b/server/internal/setup/skins/newitems_test.go
+new file mode 100644
+index 0000000..5fc6844
+--- /dev/null
++++ b/server/internal/setup/skins/newitems_test.go
+@@ -0,0 +1,79 @@
++package skins
++
++import (
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++
++	"dawngate/server/internal/content"
++)
++
++// TestNewRecommended: the shop's row of a new shaper is its own, under the shipped headings (BERYL_COPY = a Dawngate folder).
++func TestNewRecommended(t *testing.T) {
++	copy := os.Getenv("BERYL_COPY")
++	if copy == "" {
++		t.Skip("BERYL_COPY not set")
++	}
++	read := func(n string) ([]byte, error) { return os.ReadFile(filepath.Join(copy, "game", "Data", n)) }
++	ad, err := read("AssetData.snap")
++	if err != nil {
++		t.Fatal(err)
++	}
++	n := content.NewShaper{Key: "beryl", Name: "Beryl", From: "sculptor", RecommendedItems: &content.NewItems{
++		Start: []string{"Basic_Life", "Consumable_Potion_HealingPotion"}, Core: []string{"Legendary_Hope", "Legendary_Furor", "Legendary_Harmony"},
++		Offensive: []string{"Legendary_Impulse", "Legendary_Vengeance"}, Defensive: []string{"Legendary_Rebirth", "Legendary_Faith"}}}
++	src, err := BuildNewShapers(ad, []content.NewShaper{n}, read)
++	if err != nil {
++		t.Fatal(err)
++	}
++	g, _ := openGame(ad)
++	_, old, _, err := g.parse("ItemBuild", "RecommendedItemBuild_Sculptor.ItemBuild")
++	if err != nil {
++		t.Fatal(err)
++	}
++	named := 0
++	found := false
++	for _, f := range src.Files {
++		if strings.EqualFold(f.Name, binPath("PC_beryl.Noun")) || strings.EqualFold(f.Name, binPath("beryl.Noun")) {
++			if strings.Contains(string(f.Data), "RecommendedItemBuild_Sculptor") {
++				t.Errorf("%s still names Renzo's build", f.Name)
++			}
++			if strings.Contains(string(f.Data), "RecommendedItemBuild_beryl.ItemBuild") {
++				named++
++			}
++		}
++		if !strings.EqualFold(f.Name, binPath("RecommendedItemBuild_beryl.ItemBuild")) {
++			continue
++		}
++		found = true
++		got, err := g.ts.ParseExact(g.ts.Type("ItemBuild"), f.Data)
++		if err != nil {
++			t.Fatal(err)
++		}
++		a, _ := got.Get("category")
++		b, _ := old.Get("category")
++		for i, x := range a.([]any) {
++			c, o := x.(interface{ Get(string) (any, bool) }), b.([]any)[i].(interface{ Get(string) (any, bool) })
++			name, _ := c.Get("name")
++			was, _ := o.Get("name")
++			list, _ := c.Get("item")
++			var items []string
++			for _, e := range list.([]any) {
++				asset, _ := e.(interface{ Get(string) (any, bool) }).Get("asset")
++				items = append(items, strings.TrimSuffix(asset.(string), ".Item"))
++			}
++			t.Log(name, items)
++			if want := n.RecommendedItems.Groups()[i]; name != was || strings.Join(items, " ") != strings.Join(want, " ") {
++				t.Errorf("heading %d: %v (was %v): %v, want %v", i+1, name, was, items, want)
++			}
++		}
++	}
++	if !found || named == 0 {
++		t.Fatalf("own build made: %v, named by %d of its records", found, named)
++	}
++	n.RecommendedItems.Core[0] = "Legendary_Nothing"
++	if _, err := BuildNewShapers(ad, []content.NewShaper{n}, read); err == nil {
++		t.Error("an item the game doesn't have goes through")
++	}
++}
 diff --git a/server/internal/setup/skins/newlayers.go b/server/internal/setup/skins/newlayers.go
 new file mode 100644
 index 0000000..f65e240
@@ -5599,10 +5799,10 @@ index 0000000..52e79c8
 +}
 diff --git a/server/internal/setup/skins/newshaper.go b/server/internal/setup/skins/newshaper.go
 new file mode 100644
-index 0000000..93f249c
+index 0000000..ac4fc92
 --- /dev/null
 +++ b/server/internal/setup/skins/newshaper.go
-@@ -0,0 +1,473 @@
+@@ -0,0 +1,480 @@
 +package skins
 +
 +// The new shapers (content.NewShaper, a mod's newShaper block; Beryl-Dev, not in OpenDawngate): new records beside
@@ -5647,6 +5847,9 @@ index 0000000..93f249c
 +	shaperAboutID = 0x816f907b
 +)
 +
++// putRecord adds one record of a new shaper to its source.
++type putRecord = func(kind string, t *assetdata.Type, v *assetdata.Object, like []byte, tags ...string) error
++
 +// BuildNewShapers makes the records and files of the new shapers. archive reads a shipped archive of the copy.
 +func BuildNewShapers(assetData []byte, list []content.NewShaper, archive func(string) ([]byte, error)) (botprofiles.CatalogSource, error) {
 +	src := botprofiles.CatalogSource{Name: NewShapersSource}
@@ -5673,7 +5876,7 @@ index 0000000..93f249c
 +		}
 +	}
 +	var modelDir string
-+	put := func(kind string, t *assetdata.Type, v *assetdata.Object, like []byte, tags ...string) error {
++	var put putRecord = func(kind string, t *assetdata.Type, v *assetdata.Object, like []byte, tags ...string) error {
 +		if _, taken := g.byName[strings.ToLower(binPath(kind))]; taken {
 +			return fmt.Errorf("the game has %s already", kind)
 +		}
@@ -5773,6 +5976,10 @@ index 0000000..93f249c
 +	}
 +	if err := g.quietMoves(n, hero, archive, src, put, noun, parent); err != nil {
 +		return fmt.Errorf("quietMoves: %w", err)
++	}
++
++	if err := g.newRecommended(n, put, noun, parent); err != nil {
++		return fmt.Errorf("recommendedItems: %w", err)
 +	}
 +
 +	// the body
