@@ -16,6 +16,9 @@ for (const [name, c] of Object.entries(auras)) {
     { picture: 'ring_runes', ground: true, life: [48, 48], size: [m * edge], turn: [0, -1], alpha: a(m, 0.22), color: [c.line] },
   ] }
   // [M] 2026-12-28: "much more faint", and hers "very faint". strong = how much of the first, bright look
+  // the auras she carries: a thin line each, at the true reach (W.ownRadius, 10 m), 0.5 m apart so they never touch (DECIDED). Picture: art/ring_thin.py
+  ;[10, 9.5, 9].forEach((m, i) => { made['beryl_carry_' + name + '_' + (i + 1)] = { from: form, layers: [
+    { picture: 'ring_thin', ground: true, life: [60, 60], size: [+(m * edge).toFixed(3)], alpha: [0.6], color: [c.line] } ] } })
   for (const [kind, strong, few] of [['flames', 0.15, 1], ['own', 0.08, 0.7]]) made['beryl_' + kind + '_' + name] = { from: form, layers: [ // for a ring of 10 m; the script scales it
     { picture: 'flame', light: true, tiles: [4, 4], fps: 16, anyFrame: true, life: [0.9, 1.6], rate: [Math.round(44 * few)], ring: 10, ringWidth: 0.02, at: [0, 0, 1.6],
       size: [1.8, 3.2, 2.9], sizeVary: 0.4, aspect: [1.2], alpha: [0, 0.7 * strong, 0.5 * strong, 0].map(v => +v.toFixed(3)), alphaVary: 0.3, color: c.flame, speed: [0.1, 0.6] },
@@ -63,7 +66,7 @@ made.beryl_landing = { from: form, layers: [
 ] }
 module.exports = made
 if (require.main === module) {
-  const own = /^beryl_(rune|flames|own)_|^beryl_(cracks|jets|jets_hot|liftoff|landing)$/
+  const own = /^beryl_(rune|flames|own|carry)_|^beryl_(cracks|jets|jets_hot|liftoff|landing)$/
   let s = fs.readFileSync(file, 'utf8').split(String.fromCharCode(10)).filter(l => !own.test((l.match(/^ {6}"(\w+)"/) || [])[1] || ''))
   const at = s.findIndex(l => /^ {4}"effects": \{/.test(l))
   s.splice(at + 1, 0, ...Object.entries(made).map(([k, v]) => '      ' + JSON.stringify(k) + ': ' + JSON.stringify(v) + ','))

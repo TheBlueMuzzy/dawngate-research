@@ -12,10 +12,9 @@ W.allyAttack = { 0.08, 0.11, 0.14, 0.17, 0.20 }
 W.enemyAttack = { 0.07, 0.09, 0.11, 0.13, 0.15 }
 W.heal = { 2, 4, 7, 11, 16 }         -- Health per second, as health regen (a healing potion is 10)
 W.healCoefficient = 0.05             -- + this much of her Power
-W.ownRadius = 9                      -- how far every aura she carries reaches: as far as the item Glory
-W.ownRings = { 5, 7, 9 }             -- the rings DRAWN for them (DECIDED): the aura she has had longest in the middle, the next one outside it.
-                                     -- One falls off = the others move in. They count auras, they don't show the reach. Whole metres, 5 to 14
-W.ownStrength = 50                   -- how strong those rings draw, in %: 50, 75 or 100 (100 was too bright)
+W.ownRadius = 10                     -- how far every aura she carries reaches: the same as a pillar (DECIDED 2026-12-31). Its rings show this
+                                     -- reach: thin lines at 10, 9.5 and 9 m (art/effects.js, beryl_carry), the aura she has had longest outside.
+                                     -- One falls off = the others move out. Another reach needs other rings: change both
 W.carried = 3                        -- seconds it stays around her after she left the pillar's ring, the same at every rank
 W.shred = { 0.015, 0.0175, 0.02, 0.0225, 0.025 }  -- Armor and Magic Resistance lost per second
 W.shredMost = { 0.08, 0.11, 0.14, 0.17, 0.20 }    -- never more than this, however many pillars

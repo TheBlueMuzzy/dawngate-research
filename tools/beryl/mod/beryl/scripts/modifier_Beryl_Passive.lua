@@ -114,28 +114,23 @@ end
 -- the auras she carries, once W is learned: each kind of her own pillars' auras she stands in, and W.carried seconds longer.
 -- One of each kind, as strong as the pillar's. Per Beryl and kind: { caster, team, pos, aura, circle, strength, own }
 beryl_own = beryl_own or {}
--- its ring at her feet, played again before it ends, like a pillar's. size = nil: none
-local function ownRing( p, aura, size, t )
+-- its ring around her: place 1 = at the true reach, 2 and 3 just inside it, nil = none
+local function ownRing( p, aura, place )
   local me = p.myObjectID
   p.ownRings = p.ownRings or {}
   local r = p.ownRings[ aura ] or {}
   p.ownRings[ aura ] = r
-  local look = size and "beryl_ring_" .. aura .. "_" .. size .. "m_" .. ability_Beryl_W_Aura.ownStrength or nil
+  if place == r.place then return end
   local function wipe( e ) if e ~= nil then nEffect.DestroyEffect( me, false, e ) end end
   local function play( name ) return nEffect.CreateEffect( true, nUtil.GetAsset( name .. ".ServerEventDef" ), me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 ) end
-  if look ~= r.look then
-    wipe( r.now ) wipe( r.old ) wipe( r.flames )
-    r.look, r.now, r.old, r.flames, r.next = look, nil, nil, nil, t
-    if look ~= nil then  -- the pillars' flames, very faint (mod.json effects, art/effects.js: drawn for 10 m)
-      r.flames = play( "beryl_own_" .. aura )
-      if r.flames ~= nil then nGameObject.SetScale( r.flames, size / 10 ) end
-    end
-  end
-  if r.old ~= nil and t >= r.drop then wipe( r.old ) r.old = nil end
-  if look ~= nil and t >= r.next then
-    wipe( r.old )
-    r.old, r.drop, r.next = r.now, t + 0.5, t + 7.5
-    r.now = play( look )
+  wipe( r.now ) wipe( r.flames )
+  r.place, r.now, r.flames = place, nil, nil
+  if place == nil then return end
+  r.now = play( "beryl_carry_" .. aura .. "_" .. place )  -- mod.json effects, art/effects.js: it stays until it is taken away
+  -- the pillars' flames, very faint, only on the outer ring: more of them would blur the lines into one
+  if place == 1 then
+    r.flames = play( "beryl_own_" .. aura )
+    if r.flames ~= nil then nGameObject.SetScale( r.flames, ability_Beryl_W_Aura.ownRadius / 10 ) end
   end
 end
 local function ownAura( p, t )
@@ -155,15 +150,15 @@ local function ownAura( p, t )
       end
     end
   end
-  local place = {}  -- which ring each one draws: the oldest in the middle (W.ownRings)
+  local place = {}  -- which ring each one draws: the oldest outside, at the true reach
   for i = #p.gained, 1, -1 do
     if t >= p.carry[ p.gained[ i ] ].till then p.carry[ p.gained[ i ] ] = nil table.remove( p.gained, i ) end
   end
-  for i, aura in ipairs( p.gained ) do place[ aura ] = w.ownRings[ i ] end
+  for i, aura in ipairs( p.gained ) do place[ aura ] = i end
   for _, aura in ipairs( w.order ) do
     local c = p.carry[ aura ]
     beryl_own[ mine .. "/" .. aura ] = c and { caster = me, team = p.myTeam, pos = at, aura = aura, circle = w.ownRadius, strength = c.strength, own = true } or nil
-    ownRing( p, aura, place[ aura ], t )
+    ownRing( p, aura, place[ aura ] )
   end
 end
 
