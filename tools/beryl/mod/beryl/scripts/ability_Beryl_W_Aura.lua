@@ -50,6 +50,22 @@ nAbility.RegisterAbility( "ability_Beryl_W_Aura" )
 -- the aura each caster drops now, a place in W.order
 beryl_stance = beryl_stance or {}
 W.Stance = function( caster ) return beryl_stance[ tostring( caster ) ] or 1 end
+-- the crystals on her arms glow in that aura's colour, for everyone to see (Muzzy, 2026-12-31). They are parts of her body
+-- (mod.json body, art/gauntlet_colours.py): the teal ones for where no script runs, and one set per aura
+W.crystals = { speed = nUtil.SPID( "beryl_crystals_speed" ), heal = nUtil.SPID( "beryl_crystals_heal" ), attack = nUtil.SPID( "beryl_crystals_attack" ) }
+W.crystalsTeal = nUtil.SPID( "beryl_crystals_teal" )
+beryl_arms = beryl_arms or {}
+W.Arms = function( me, t )
+  local w, key = ability_Beryl_W_Aura, tostring( me )
+  local now, had = w.order[ w.Stance( me ) ], beryl_arms[ key ]
+  if had ~= nil and had.aura == now and t >= had.at and t - had.at < 3 then return end  -- again now and then: someone's game may still have been loading
+  beryl_arms[ key ] = { aura = now, at = t }
+  nGameObject.SetMaterialOnOrOff( me, w.crystals[ now ], true )
+  nGameObject.SetMaterialOnOrOff( me, w.crystalsTeal, false )
+  for _, aura in ipairs( w.order ) do
+    if aura ~= now then nGameObject.SetMaterialOnOrOff( me, w.crystals[ aura ], false ) end
+  end
+end
 W.Rank = function( caster ) return math.max( 1, nAbility.GetAbilityRank( caster, ability_Beryl_W_Aura.me ) or 1 ) end
 
 W[ nAbilityFns.TranslateToken ] = function( p )
@@ -78,6 +94,7 @@ W[ nAbilityFns.Tick ] = function( p )
   local now = w.Stance( me ) % #w.order + 1
   beryl_stance[ tostring( me ) ] = now
   local aura = w.order[ now ]
+  w.Arms( me, nGameSimulator.GetGameTime() )
   local aim = nModifier.GetFirstModifierByGUID( me, w.aimMod )
   if aim ~= nil and aim ~= kObjIDNone then
     nAbility.SendMessageToClientAbility( aim, { eventID = "aura_" .. aura, forcefieldObject = me, forcefieldLocation = nGameObject.GetPosition( me ) } )

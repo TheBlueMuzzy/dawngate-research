@@ -270,6 +270,7 @@ M.Step = function( p, t )
   refill( p, t )
   darken( p, t )
   bar( p )
+  ability_Beryl_W_Aura.Arms( p.myObjectID, t )
   ownAura( p, t )
   auras( t )
 end

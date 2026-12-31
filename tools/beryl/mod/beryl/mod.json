@@ -46,8 +46,12 @@
     "pictures": {"flame": "flame.png", "ring_edge": "ring_edge.png", "ring_thin": "ring_thin.png", "ring_runes": "ring_runes.png", "cracks": "cracks.png", "spark": "spark.png", "smoke": "smoke.png"},
     "quietMoves": ["sculptor_q_attack"],
     "body": [
-      { "mesh": "beryl_body.mesh", "diffuse": "beryl_body_d.png", "normal": "beryl_body_n.png", "specular": "beryl_body_s.png", "material": { "EmissiveLevel": [0.6], "GlowLevel": [0.25] } },
-      { "mesh": "beryl_gauntlet.mesh", "diffuse": "beryl_gauntlet_d.png", "normal": "beryl_gauntlet_n.png", "specular": "beryl_gauntlet_s.png", "material": { "EmissiveLevel": [0.6], "GlowLevel": [0.25] } }
+      {"mesh":"beryl_body.mesh","diffuse":"beryl_body_d.png","normal":"beryl_body_n.png","specular":"beryl_body_s.png","material":{"EmissiveLevel":[0.6],"GlowLevel":[0.25]}},
+      {"mesh":"beryl_gauntlet_metal.mesh","diffuse":"beryl_gauntlet_d.png","normal":"beryl_gauntlet_n.png","specular":"beryl_gauntlet_s.png","material":{"EmissiveLevel":[0.6],"GlowLevel":[0.25]}},
+      {"mesh":"beryl_crystals.mesh","diffuse":"beryl_gauntlet_d.png","normal":"beryl_gauntlet_n.png","specular":"beryl_gauntlet_s.png","material":{"EmissiveLevel":[0.6],"GlowLevel":[0.25]},"name":"beryl_crystals_teal"},
+      {"mesh":"beryl_crystals_in.mesh","diffuse":"beryl_crystals_speed_d.png","normal":"beryl_gauntlet_n.png","specular":"beryl_crystals_speed_s.png","material":{"EmissiveLevel":[1.3],"GlowLevel":[0.5]},"name":"beryl_crystals_speed"},
+      {"mesh":"beryl_crystals_in.mesh","diffuse":"beryl_crystals_heal_d.png","normal":"beryl_gauntlet_n.png","specular":"beryl_crystals_heal_s.png","material":{"EmissiveLevel":[1.3],"GlowLevel":[0.5]},"name":"beryl_crystals_heal"},
+      {"mesh":"beryl_crystals_in.mesh","diffuse":"beryl_crystals_attack_d.png","normal":"beryl_gauntlet_n.png","specular":"beryl_crystals_attack_s.png","material":{"EmissiveLevel":[1.3],"GlowLevel":[0.5]},"name":"beryl_crystals_attack"}
     ],
     "models": {
       "beryl_pillar_speed": {"from": "snowQueen_crystala", "mesh": "pillar.json", "animations": "pillar_moves.json", "diffuse": "pillar_speed_d.png", "normal": "pillar_n.png", "specular": "pillar_s.png",

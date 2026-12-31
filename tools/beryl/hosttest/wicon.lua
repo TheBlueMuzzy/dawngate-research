@@ -41,11 +41,15 @@ local function press() req(W,nAbilitySlot.W,nGameObject.GetPosition(T.m),5) end
 -- W: the order, a pillar keeps its aura, Speed and Heal two sides
 -- W: his screen is told the new colour each press, the icon follows
 local function icon() return tostring(ability_Beryl_W_Aura[nAbilityFns.GetIcon]({myObjectID=T.m})):match("([^/]+)%.dds") end
-S[1]=function() T.msg={} nClient=nClient or {} nClient.GetMyPlayerObjectId=function() return T.m end
+local function arms() local l={} for _,k in ipairs({'teal','speed','heal','attack'}) do if T.on[tostring(nUtil.SPID('beryl_crystals_'..k))] then l[#l+1]=k end end return table.concat(l,' ') end
+S[1]=function() T.on={} for _,k in ipairs({'teal','speed','heal','attack'}) do T.on[tostring(nUtil.SPID('beryl_crystals_'..k))]=true end
+  beryl_arms={} T.real=type(nGameObject.SetMaterialOnOrOff) local was=nGameObject.SetMaterialOnOrOff
+  nGameObject.SetMaterialOnOrOff=function(id,n,on) if same(id,T.m) then T.on[tostring(n)]=on end if was then local ok,e=pcall(was,id,n,on) if not ok then T.bad=e end end end
+  ability_Beryl_W_Aura.Arms(T.m,now) T.msg={} nClient=nClient or {} nClient.GetMyPlayerObjectId=function() return T.m end
   nAbility.SendMessageToClientAbility=function(id,m) T.msg[#T.msg+1]=m.eventID local ok,e=pcall(modifier_Beryl_Q_Aim[nAbilityFns.ClientEvent],{eventID=m.eventID,myObjectID=T.m,forcefields={},forcefieldLocation=m.forcefieldLocation}) if not ok then T.bad=e end end
-  p("start: %s",icon()) T.i=0 press() return .3 end
-S[2]=function() p("press: %s",icon()) T.i=T.i+1 if T.i<3 then press() T.step=1 end return .3 end
-S[3]=function() p("must be speed, heal, attack, speed; messages %s; error %s (nil)",table.concat(T.msg," "),tostring(T.bad)) p("ALLDONE") return 99 end
+  p("start: %s, crystals %s (engine has the switch: %s)",icon(),arms(),T.real) T.i=0 press() return .3 end
+S[2]=function() p("press: %s, crystals %s",icon(),arms()) T.i=T.i+1 if T.i<3 then press() T.step=1 end return .3 end
+S[3]=function() p("both must be speed, heal, attack, speed; messages %s; error %s (nil)",table.concat(T.msg," "),tostring(T.bad)) p("ALLDONE") return 99 end
 if now>=T.at and S[T.step] then
   if T.step==0 and T.said then else T.said=T.step==0 end
   local ok,r=pcall(S[T.step]) if not ok then p('STEP %d ERROR %s',T.step,tostring(r)) r=1 end

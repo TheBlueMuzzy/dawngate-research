@@ -1582,7 +1582,7 @@ index 0000000..b97ba28
 +			t.Fatal(err)
 +		}
 +		if !private {
-+			for _, p := range []string{"beryl_body", "beryl_gauntlet"} {
++			for _, p := range []string{"beryl_body", "beryl_gauntlet", "beryl_crystals"} {
 +				list, _ := filepath.Glob(filepath.Join(dir, "beryl", ArtDir, p+"*"))
 +				for _, f := range list {
 +					os.Remove(f)
@@ -1599,7 +1599,7 @@ index 0000000..b97ba28
 +		}
 +		want := 1
 +		if private {
-+			want = 2
++			want = 6 // body, gauntlets, their crystals in teal and in the three auras' colours
 +		}
 +		found := false
 +		for _, f := range out.Files {
