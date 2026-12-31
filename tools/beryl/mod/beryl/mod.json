@@ -22,7 +22,7 @@
       "basicAttackDamagePerLevel": 2.85,
       "attackSpeedPercentPerLevel": 0.024
     },
-    "recommendedItems": {"start": ["Basic_Life", "Consumable_Potion_HealingPotion"], "core": ["Legendary_Devotion", "Legendary_Furor", "Legendary_Influence"], "offensive": ["Legendary_Hostility", "Legendary_Pestilence"], "defensive": ["Legendary_Subjugation", "Legendary_Hope"]},
+    "recommendedItems": {"start": ["Basic_Life", "Consumable_Potion_HealingPotion"], "core": ["Legendary_Devotion", "Legendary_Furor", "Legendary_Influence"], "offensive": ["Legendary_Adamance", "Legendary_Pestilence"], "defensive": ["Legendary_Subjugation", "Legendary_Hope"]},
     "abilities": {
       "passiveAbility": "modifier_Beryl_Passive",
       "basicAbility": "ability_Beryl_Basic",

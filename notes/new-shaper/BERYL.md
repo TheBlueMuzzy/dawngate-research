@@ -614,3 +614,9 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Paper, rank 5, support items: damage a second over 60 s Beryl 73, Desecrator 70, Raina 91, Kel 124, Renzo 129, Dibs 201.
 - Aim [C]: cap her best case (endless stun, endless healing), leave her normal match alone. Both changes make her weaker, so next look = does she need something back: lane vim from harass alone, early toughness, is Shatter still worth a pillar.
 **Scripts** `tools/beryl/sim/`: real.py (rebuilds her pillars from a match record), aura.py (healing and carried auras; it models the OLD rule against the new one), parts.py, ledger.js (paper against supports). Tests: hosttest own (carried auras), haste (drop gap). Older tests (auras, auras2, heal) print expected values without the carried copy.
+
+### Later the same night (2026-12-31 ~00:35): Hostility out, Adamance in; no ammo = a level-up during a pause
+- [M] "hostility is a wild choice" and "give me a different item than hostility too. something that makes her survive and still do dmg." Conductor offensive = **Adamance**, Pestilence.
+- Sim (tools/beryl/sim/slot.py, needs PYLIBS; full build against two, alive s x damage/s): Hostility 29 x 173, **Adamance 44 x 153**, Glory 31 x 200, Decay 30 x 208, Vengeance 31 x 187, Pestilence 30 x 143. Adamance only works against physical damage; into mostly magic damage Glory is the second choice. The sim has her OLD always-on aura and doesn't count what allies get from Hostility.
+- He saw the shop row in a real match: it works (nine icons compared).
+- "I haven't generated any ammo": he levelled Q while the match was PAUSED. The match host refuses level-ups in a pause (gms/engine/commands.cpp, PAUSE1; log line "refused while paused: rank-ups 1"), but the client shows the ability as learned. Every shaper, not Beryl. Not fixed; worth telling the OpenDawngate friend. First look when "ability does nothing": that log line.
