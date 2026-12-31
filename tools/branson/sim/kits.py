@@ -81,9 +81,9 @@ class Branson(Kit):
             while x["next"] <= t + 1e-9 and s.charge > 0:
                 x["next"] += .5; c = min(12.5, s.charge)
                 b = s.hp; s.heal(c * rk([.4,.5333,.6667], r["R"]) / 100 * st.max_hp); s.healed += s.hp - b
-                for e in s.alive_enemies():
+                for i, e in enumerate(list(s.alive_enemies())):
                     for kind in ("phys", "magic"): s.ability_hit(e, rk([5,7.5,10], r["R"]) + .025 * st.power, kind, st, aoe=True)
-                    x["n"] = x["n"] + 1 if e is s.alive_enemies()[0] else x["n"]
+                    x["n"] += i == 0
                     e.debuff["kshred"] = (min(.25, x["n"] * .25 / 8), t + 3)
                 s.charge -= c
             if s.charge <= 0: s.spin = None; s.cast_lock = t + .25
