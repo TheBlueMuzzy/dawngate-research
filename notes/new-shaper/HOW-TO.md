@@ -13,7 +13,7 @@ Paths: repo = `dev/research/dawngate`; launcher source = `C:/Games/Beryl-Dev/sou
 ## Character set-up
 - **Start from a shipped shaper's skeleton** (Beryl and Branson: Renzo, `sculptor`). Why: moves, sounds and effects all hang on known bones.
 - Any other shaper's move can be borrowed (`moves`: from, anim, mirror). Mirror = the same move with the other hand forward.
-- Body = up to 8 pieces, each with its own textures and a name; scripts hide and show them by that name (`SetMaterialOnOrOff`).
+- Body = up to 8 pieces, each with its own textures and a name; scripts hide and show them by that name (`SetMaterialOnOrOff`). A part that changes colour = the same piece once per colour, one shown (Beryl's arm crystals, `tools/beryl/art/gauntlet_colours.py`); the colours a hair smaller than the default piece, so it covers them where no script runs (shaper select).
 - **Riders:** things in his hands hang on spare bones (Renzo's fingers) that follow a forearm. `fold` hides them in a move, `only` shows them in one. Why: the
   scripts don't run in shaper select, on cards or at the end of a match, so what shows there must be right without a script.
 - Art comes in through `fit.py` (scale, place, weights) and `tomod.js` (writes the .mesh). Body moves in metres, 1 m = 34 game units. A shaper is ~6 m tall.

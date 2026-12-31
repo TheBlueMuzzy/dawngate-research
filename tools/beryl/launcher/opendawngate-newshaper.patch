@@ -1547,7 +1547,7 @@ index a08f000..fab3e7f 100644
  	Bundled Bundled `json:"-"`
 diff --git a/server/internal/setup/modc/newbody_test.go b/server/internal/setup/modc/newbody_test.go
 new file mode 100644
-index 0000000..b97ba28
+index 0000000..6283a6e
 --- /dev/null
 +++ b/server/internal/setup/modc/newbody_test.go
 @@ -0,0 +1,68 @@
