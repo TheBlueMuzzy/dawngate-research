@@ -1,6 +1,7 @@
 -- Beryl W: which aura the next pillars get. Each press goes on: Speed (blue), Heal (green), Attack speed (purple).
 -- A pillar keeps the aura it was dropped with. Before W is learned: Speed, with the numbers of rank 1.
--- Once learned, the aura it shows is also around her (DECIDED), it changes at once and adds up with the pillars'.
+-- Once learned: standing in one of her own pillars' auras puts that aura around her too, and she carries it for a while
+-- after she left (DECIDED 2026-12-31). One of each kind; a second pillar of a kind only starts its time again.
 ability_Beryl_W_Aura = nAbility.create()
 local W = ability_Beryl_W_Aura
 
@@ -11,7 +12,8 @@ W.allyAttack = { 0.08, 0.11, 0.14, 0.17, 0.20 }
 W.enemyAttack = { 0.07, 0.09, 0.11, 0.13, 0.15 }
 W.heal = { 2, 4, 7, 11, 16 }         -- Health per second, as health regen (a healing potion is 10)
 W.healCoefficient = 0.05             -- + this much of her Power
-W.ownRadius = 9                      -- the aura around her: as far as the item Glory. Whole metres, 5 to 14
+W.ownRadius = 9                      -- the aura around her: as far as the item Glory. Whole metres, 7 to 14 (two more kinds draw 1 and 2 m inside it)
+W.carried = 3                        -- seconds it stays around her after she left the pillar's ring, the same at every rank
 W.shred = { 0.015, 0.0175, 0.02, 0.0225, 0.025 }  -- Armor and Magic Resistance lost per second
 W.shredMost = { 0.08, 0.11, 0.14, 0.17, 0.20 }    -- never more than this, however many pillars
 W.shredStays = 4                     -- seconds after the last pulse
@@ -55,6 +57,8 @@ W[ nAbilityFns.TranslateToken ] = function( p )
     p.translatedToken = nAbility.GetRankedValue( w.heal, p.rank )
   elseif p.token == "addHeal" then
     p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * w.healCoefficient
+  elseif p.token == "carried" then
+    p.translatedToken = w.carried
   elseif type( w[ p.token ] ) == "table" then
     p.translatedToken = nAbility.GetRankedValue( w[ p.token ], p.rank ) * 100
   end

@@ -594,3 +594,23 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 ### LATER [M] 2026-12-30: too much damage AND alive the longest?
 - [M] "she's meant to be a heavy support, but that's way too much dps I think. later. might need to look at that later." Not now.
 - What the sim says (place.py, trade.py; full build against two, four item sets): her damage a SECOND is low, 232 (Basko 310, Petrus 313, Salous 339, Desecrator 524; Branson 158). Her TOTAL before dying is the highest (141, middle = 100) because she lives 63 s (Basko 34, the rest 24 to 26). So look at how long she lives first, then her damage. Bruiser and tank items, not Conductor.
+
+
+## ▶ REBUILT 2026-12-31 (~00:30): carried auras, stun 0.5, fixed drop gap, Devotion. Older lines above are history where they differ
+**Rules now**
+- [M] **W passive = carried auras.** No aura around her by default any more. Once W is learned, standing in one of HER OWN pillars' auras puts that aura around her too (9 m, allies and enemies), and it stays 3 s after she leaves (`W.carried`, same at every rank). As strong as the pillar's, so it grows with W. One of each kind; a second pillar of a kind only starts its 3 s again. All three at once is possible. "if 3 s is a lot" = playtest.
+- [M] Carried auras never give her Armor or Magic Resist, and she never counts for her own passive: only other shapers in pillar rings.
+- [C] Shattering the pillar beside her or its running out counts as leaving (3 s). During R she carries the stronger aura (x1.3). Death ends all of them. Rings: the outer one is the true 9 m, a second and third kind draw at 8 and 7 m so every colour shows; their reach is 9 m too.
+- [M] Shatter's stun 0.75 -> **0.5 s**. "we may need to go to .25 later. let's try .5 first."
+- [M] The 1.5 s between two drops is fixed: Haste no longer shortens it. Haste still shortens the refill ("i like her pillar pacing already").
+- [M] Shop row Conductor: **Devotion** instead of Harmony ("harmony isn't right for her": Q and E are not cooldown abilities; Haste is for her R, attack speed, move speed).
+**Back pocket, for tuning [M]**
+- Too fragile? "we can have her own aura increase her resistances, as well as count as being on her pillar auras." = she counts for Bedrock herself, from carried auras and in her pillars' rings. FIRST thing to try. Not built.
+- Too much stun? 0.25 s.
+**What we know (4 recorded bot matches, Muzzy took the lane's farm on purpose, so her vim there says nothing about a real support)**
+- Old always-on Heal aura could heal her only 1 to 4 Health a second with an enemy near (my paper 19 was the ceiling). She was on Heal 27 to 43% of that time.
+- The new rule on those same matches: an aura on her 67 to 79% of the time with an enemy near, 23 to 46% of the whole match; two kinds 2 to 27%; three kinds 0 to 1%. Healing on herself, whole match: 22-125 -> 6-78 a minute.
+- Stun chains of 3+ on one enemy: 6 in about 160 minutes. Passive: +2 to 3 resist in lane, +7 to 9 later, +25 to 33 with three or more enemies near. [M] fine: it is for team fights, early it softens trades.
+- Paper, rank 5, support items: damage a second over 60 s Beryl 73, Desecrator 70, Raina 91, Kel 124, Renzo 129, Dibs 201.
+- Aim [C]: cap her best case (endless stun, endless healing), leave her normal match alone. Both changes make her weaker, so next look = does she need something back: lane vim from harass alone, early toughness, is Shatter still worth a pillar.
+**Scripts** `tools/beryl/sim/`: real.py (rebuilds her pillars from a match record), aura.py (healing and carried auras; it models the OLD rule against the new one), parts.py, ledger.js (paper against supports). Tests: hosttest own (carried auras), haste (drop gap). Older tests (auras, auras2, heal) print expected values without the carried copy.

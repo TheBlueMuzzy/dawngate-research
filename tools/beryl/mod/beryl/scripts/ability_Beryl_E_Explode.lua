@@ -9,7 +9,7 @@ E.range = { 20.6 }             -- how far away the pillar may be: the same as Q.
 E.damage = { 40, 55, 75, 90, 110 }  -- every blast does all of it, also on the same enemy (DECIDED: no half rule)
 E.damageCoefficient = 0.2      -- + this much of her Power
 E.minionTimes = 2              -- minions take this many times the damage: some wave clear (he asked 2026-12-28)
-E.stun = 0.75                  -- seconds (DECIDED, was 0.5). Everyone but minions. 0 = none
+E.stun = 0.5                   -- seconds (DECIDED 2026-12-31, was 0.75; maybe 0.25 later). Everyone but minions. 0 = none
 E.reach = 5                    -- the cursor this close to a pillar's middle pops it, the nearest one (DECIDED "for now", was 3)
 E.rockBursts = 5               -- the stones that fly out
 E.rockBurstRadius = 3.2

@@ -36,7 +36,12 @@ S[2]=function() nAttribute.AddAttributeModifier(T.m,nAttributeType.Haste,25,nAtt
 S[3]=function() T.from=now cast(at(9,0)) return 7 end
 S[4]=function() nAttribute.AddAttributeModifier(T.m,nAttributeType.Haste,75,nAttributeOp.kAdd) return .3 end
 S[5]=function() T.from=now cast(at(0,9)) return 7 end
-S[6]=function() p("ALLDONE") return 99 end
+-- the gap between two casts stays 1.5 s at 100 Haste [M 2026-12-31]
+S[6]=function() T.g=now cast(at(-9,0)) return 1.2 end
+S[7]=function() local n=held() cast(at(0,-9)) p("%s a second cast %.2f s after the first is refused (held %d, was %d)",held()==n and "ok   " or "WRONG",now-T.g,held(),n) T.n=n return .2 end
+S[8]=function() p("%s still refused: held %d",held()==T.n and "ok   " or "WRONG",held()) return .2 end
+S[9]=function() T.n=held() cast(at(0,-9)) return .3 end
+S[10]=function() p("%s %.2f s after the first it goes: held %d, was %d",held()<T.n and "ok   " or "WRONG",now-T.g-.3,held(),T.n) p("ALLDONE") return 99 end
 if now>=T.at and S[T.step] then
   if T.step==0 and T.said then else T.said=T.step==0 end
   local ok,r=pcall(S[T.step]) if not ok then p('STEP %d ERROR %s',T.step,tostring(r)) r=1 end

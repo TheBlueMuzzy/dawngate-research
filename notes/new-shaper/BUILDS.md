@@ -10,8 +10,8 @@ Groups = what the items are for, not an order to buy in. Every build: start 2, c
 | Branson | Unkillable | Hope, Subjugation, Inevitability | Betrayal, Glory* | Faith, Order |
 | Branson | No Escape | Inevitability, Vengeance, Fluidity | Conquest, Decay* | Subjugation, Rampancy |
 | Branson | Avalanche | Adamance, Subjugation, Preservation | Glory, Oppression | Hope, Order* |
-| Beryl | Conductor (in the shop) | Harmony, Furor, Influence | Hostility, Pestilence* | Subjugation, Hope |
+| Beryl | Conductor (in the shop) | Devotion, Furor, Influence | Hostility, Pestilence* | Subjugation, Hope |
 | Beryl | Demolition | Decay, Glory, Adamance | Judgement, Preservation | Subjugation, Hope* |
 | Beryl | Quake | Vengeance, Fate, Finesse | Betrayal, Glory* | Subjugation, Rampancy |
 
-Conductor's two ally items: **Harmony** = her damage gives nearby allies 20 Power for 2 s, their damage cuts her cooldowns by 0.25 s. **Pestilence** = the closest ally's damage infects enemies: 20% slow, 75 (+40% Power) damage over 2 s, once every 4 s per target.
+Conductor's two ally items: **Devotion** = 15 Armor and Magic Resist for her and nearby allies, and a 45 (+20% Power) heal for the weakest one every 15 s (Harmony was out on 2026-12-31 [M]: its cooldown cut does nothing for her Q and E). **Pestilence** = the closest ally's damage infects enemies: 20% slow, 75 (+40% Power) damage over 2 s, once every 4 s per target.

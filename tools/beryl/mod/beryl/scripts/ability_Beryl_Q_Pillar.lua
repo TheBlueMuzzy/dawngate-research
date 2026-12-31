@@ -18,7 +18,7 @@ Q.damageCoefficient = 0.15    -- + this much of her Power
 Q.refill = { 10, 9, 8, 7, 6 } -- seconds per pillar, one at a time, Haste shortens it
 Q.held = { 2, 2, 3, 4, 5 }    -- ready to drop: the bar under her health
 Q.standing = { 2, 2, 3, 4, 5 } -- the same as held (DECIDED). Most at once: over it, the oldest goes
-Q.cooldown = { 1.5 }          -- between two casts (DECIDED), from one press to the next
+Q.cooldown = { 1.5 }          -- between two casts (DECIDED), from one press to the next. Haste does NOT shorten it (DECIDED 2026-12-31)
 Q.castTime = 0.25
 Q.fallTime = 0.25             -- the warning: the ring shows and the pillar falls this long, then it hits
 Q.fallHeight = 14             -- it starts this high up; higher is above the screen and only makes it faster
@@ -47,7 +47,8 @@ Q.castType = nAbilityCastType.Circle
 Q.cooldownType = nCooldownType.Manual
 Q.revealType = nAbilityRevealType.Always
 Q.descriptors = nBit.Or( nDescriptors.IsAoE, nDescriptors.IsPhysicalDamage )
-Q.hasteCoefficient = 0.5  -- the tanks' number
+Q.hasteCoefficient = 0    -- the gap between casts: no Haste
+Q.refillHaste = 0.5       -- the refill: the tanks' number
 -- the game's own Haste rule for cooldowns. Asking the game for the finished percent gave 0 in her scripts (hosttest/haste.lua)
 -- the game's search also finds whoever only touches the circle with their body (up to 1.5 m more).
 -- The small blue ring must be true (DECIDED), so her hits ask this too: who stands with their middle inside it
@@ -57,7 +58,7 @@ Q.Inside = function( spot, who, radius )
   return dx * dx + dy * dy <= radius * radius
 end
 Q.Hasted = function( who, seconds )
-  return seconds / ( 1 + ability_Beryl_Q_Pillar.hasteCoefficient * nAttribute.GetAttributeValue( who, nAttributeType.Haste ) / 100 )
+  return seconds / ( 1 + ability_Beryl_Q_Pillar.refillHaste * nAttribute.GetAttributeValue( who, nAttributeType.Haste ) / 100 )
 end
 Q.shouldPursue = true
 -- she keeps walking while she casts (like placing a ward). Read once when a match loads: not live
@@ -136,7 +137,7 @@ beryl_cast = beryl_cast or {}
 Q[ nAbilityFns.CanUse ] = function( p )
   local last = beryl_cast[ tostring( p.myObjectID ) ]
   if last ~= nil then
-    if nGameSimulator.GetGameTime() - last < ability_Beryl_Q_Pillar.Hasted( p.myObjectID, ability_Beryl_Q_Pillar.cooldown[ 1 ] ) - 0.03 then return false end
+    if nGameSimulator.GetGameTime() - last < ability_Beryl_Q_Pillar.cooldown[ 1 ] - 0.03 then return false end
   end
   p.heldID = nModifier.GetFirstModifierByGUID( p.myObjectID, ability_Beryl_Q_Pillar.heldMod )
   return p.heldID ~= nil and p.heldID ~= kObjIDNone and nModifier.GetStackCount( p.heldID ) > 0

@@ -111,31 +111,56 @@ local function keep( s, name, amount, t )
   return had.amount
 end
 
--- the aura around her, once W is learned: the one W shows now. Per Beryl: { caster, team, pos, aura, circle, own }
+-- the auras she carries, once W is learned: each kind of her own pillars' auras she stands in, and W.carried seconds longer.
+-- One of each kind, as strong as the pillar's. Per Beryl and kind: { caster, team, pos, aura, circle, strength, own }
 beryl_own = beryl_own or {}
-local function ownAura( p, t )
-  local w, q, me = ability_Beryl_W_Aura, ability_Beryl_Q_Pillar, p.myObjectID
-  local aura = nil
-  if ( nAbility.GetAbilityRank( me, w.me ) or 0 ) >= 1 and nGameObject.IsAlive( me ) then aura = w.order[ w.Stance( me ) ] end
-  beryl_own[ tostring( me ) ] = aura and { caster = me, team = p.myTeam, pos = nGameObject.GetPosition( me ), aura = aura, circle = w.ownRadius, own = true } or nil
-  -- its ring, played again before it ends, like a pillar's
-  local r = p.ownRing or {}
-  p.ownRing = r
-  local look = aura and "beryl_ring_" .. aura .. "_" .. w.ownRadius .. "m_" .. q.ringStrength or nil
+-- its ring at her feet, played again before it ends, like a pillar's. size = nil: none
+local function ownRing( p, aura, size, t )
+  local me, q = p.myObjectID, ability_Beryl_Q_Pillar
+  p.ownRings = p.ownRings or {}
+  local r = p.ownRings[ aura ] or {}
+  p.ownRings[ aura ] = r
+  local look = size and "beryl_ring_" .. aura .. "_" .. size .. "m_" .. q.ringStrength or nil
   local function wipe( e ) if e ~= nil then nEffect.DestroyEffect( me, false, e ) end end
+  local function play( name ) return nEffect.CreateEffect( true, nUtil.GetAsset( name .. ".ServerEventDef" ), me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 ) end
   if look ~= r.look then
     wipe( r.now ) wipe( r.old ) wipe( r.flames )
     r.look, r.now, r.old, r.flames, r.next = look, nil, nil, nil, t
     if look ~= nil then  -- the pillars' flames, very faint (mod.json effects, art/effects.js: drawn for 10 m)
-      r.flames = nEffect.CreateEffect( true, nUtil.GetAsset( "beryl_own_" .. aura .. ".ServerEventDef" ), me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
-      if r.flames ~= nil then nGameObject.SetScale( r.flames, w.ownRadius / 10 ) end
+      r.flames = play( "beryl_own_" .. aura )
+      if r.flames ~= nil then nGameObject.SetScale( r.flames, size / 10 ) end
     end
   end
   if r.old ~= nil and t >= r.drop then wipe( r.old ) r.old = nil end
   if look ~= nil and t >= r.next then
     wipe( r.old )
     r.old, r.drop, r.next = r.now, t + 0.5, t + 7.5
-    r.now = nEffect.CreateEffect( true, nUtil.GetAsset( look .. ".ServerEventDef" ), me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
+    r.now = play( look )
+  end
+end
+local function ownAura( p, t )
+  local w, q, me = ability_Beryl_W_Aura, ability_Beryl_Q_Pillar, p.myObjectID
+  local mine, at = tostring( me ), nGameObject.GetPosition( me )
+  if p.carry == nil or not nGameObject.IsAlive( me ) or ( nAbility.GetAbilityRank( me, w.me ) or 0 ) < 1 then
+    p.carry = {}
+  end
+  if nGameObject.IsAlive( me ) and ( nAbility.GetAbilityRank( me, w.me ) or 0 ) >= 1 then
+    for _, x in ipairs( beryl_pillars ) do
+      local dx, dy, circle = at.x - x.pos.x, at.y - x.pos.y, x.circle or q.auraRadius
+      if tostring( x.caster ) == mine and dx * dx + dy * dy <= circle * circle then
+        local had, strength = p.carry[ x.aura ], x.strength or 1
+        if had ~= nil and had.at == t then strength = math.max( strength, had.strength ) end  -- in two of a kind: once, the stronger one
+        p.carry[ x.aura ] = { at = t, till = t + w.carried, strength = strength }
+      end
+    end
+  end
+  local inside = 0  -- the outer ring is the true reach; other kinds draw a metre further in, so all can be seen
+  for _, aura in ipairs( w.order ) do
+    local c = p.carry[ aura ]
+    if c ~= nil and t >= c.till then p.carry[ aura ], c = nil, nil end
+    beryl_own[ mine .. "/" .. aura ] = c and { caster = me, team = p.myTeam, pos = at, aura = aura, circle = w.ownRadius, strength = c.strength, own = true } or nil
+    ownRing( p, aura, c and w.ownRadius - inside or nil, t )
+    if c ~= nil then inside = inside + 1 end
   end
 end
 
@@ -233,7 +258,7 @@ local function darken( p, t )
     local empty = heldNow( p ) == 0 and p.refillAt or nil
     if empty ~= p.qDark then
       p.qDark = empty
-      local ready = ( beryl_cast[ tostring( me ) ] or -99 ) + q.Hasted( me, q.cooldown[ 1 ] )  -- the wait after a cast still counts
+      local ready = ( beryl_cast[ tostring( me ) ] or -99 ) + q.cooldown[ 1 ]  -- the wait after a cast still counts
       nAbility.SetCooldownRemaining( me, math.max( 0, ( empty or 0 ) - t, ready - t ), m.q )
     end
   end
