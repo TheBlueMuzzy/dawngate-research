@@ -15,10 +15,10 @@ Q.spinRadius = 6                      -- the circling shield hits who is this cl
 Q.every = 0.5                         -- as Petrus's spin: a hit every half second [M]; the first after half a second, so a tap spends nothing
 Q.radius = { 5 }                      -- the slam: everyone this close to where it lands is hit
 -- one amount of damage for the whole ability [M], like R's charge: the spin spends it hit by hit (enemy near or not), the slam deals what is left
-Q.damage = { 75, 115, 155, 195, 235 } -- all of it: a tap's slam, or spin + slam together
-Q.damageCoefficient = 0.6             -- + this much of his Power
+Q.damage = { 55, 90, 120, 155, 185 }  -- all of it: a tap's slam, or spin + slam together. With Power and charge: an average area ability at 50 charge, less at 0, more at 100 [M]
+Q.damageCoefficient = 0.45            -- + this much of his Power
 Q.spinShare = 0.8                     -- the spin can spend this much of it, at the longest hold; so the slam always keeps the rest (20%) [M]
-Q.fullCharge = 0.2                    -- + this much at 100 charge (20%)
+Q.fullCharge = 0.45                   -- + this much at 100 charge (45%)
 Q.cooldown = { 14, 13, 12, 11, 10 }   -- as Kahgen's hook [M: longer]. Starts when the shield is back on his arm [M] (wipeShield)
 Q.leaveBack, Q.leaveUp = 4, 7.5       -- where it is when it leaves him: behind him and above, out of its circle
 Q.flight = 0.3                        -- ... and comes down in a bow: seconds to where it lands, near or far

@@ -118,9 +118,9 @@
       "baseHealthRegen": 7.5,
       "healthRegenPerLevel": 0.65,
       "basePhysicalDamageReduction": 19,
-      "physicalDamageReductionPerLevel": 3.4,
+      "physicalDamageReductionPerLevel": 2.6,
       "baseMagicalDamageReduction": 33,
-      "magicalDamageReductionPerLevel": 1,
+      "magicalDamageReductionPerLevel": 0.5,
       "basicAttackDamagePerLevel": 2.4,
       "attackSpeedPercentPerLevel": 0.031,
       "baseMovementSpeed": 11.48

@@ -503,3 +503,20 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - In the sim he has 37 to 55 charge on average when Q or E lands.
 - [C]'s PICK: Q 55/90/120/155/185 (+45% Power), +45% at 100 charge (at 50: 67/110/147/190/227, at 100: 80/131/174/225/268), cooldown same 14 to 10 (it pulls) · E 50/85/115/145/175 (+45%), +60% at 100 (at 50: 65/111/150/189/228, at 100: 80/136/184/232/280), cooldown 7/6.25/5.5/4.75/4 (was 11 to 7) · small cut Armor 19+2.6, MR 33+.5, Health same.
 - Result (charge50b.py, W pressed at once and 2 s later averaged; alive, damage a second, dealt; full against two): pick 54 s 157 8440 · now 61 s 161 9729 · same numbers without the small cut 62 s 159 9843 · with the middle cut 43 s 155 6728 (under Petrus 7759). % of halfway, pick, 1 item / 3 / 3 against two / full / full against two: 67 / 83 / 53 / 79 / 80; now 63 / 84 / 54 / 85 / 92. Beats two at full build 82 of 128 (now 93). NOT CHANGED in the mod yet.
+
+### ▶ RULES FOR EVERY NUMBER [M, all said 2026-12-30]: check a pick against ALL of these before showing it
+1. Q and E: 50 charge = an average area ability (67 to 225 by rank, +56% of Power), 0 = less, 100 = more. Test: hosttest/rule.lua.
+2. He lives longer than the other bruisers and tanks, not absurdly long ("237 is still reaallly long" = 63 s against two in the sim).
+3. Damage done before he dies: about the others', between Petrus and Desecrator.
+4. The ult's heal stays as it feels ("the heal felt good").
+5. Reward charge and swapping well. Compare with the others BEFORE calling anything too strong or too weak.
+6. Power stays what Q and E scale with, on purpose: "if we scaled off of hp. players would buy hp items. if we scaled off of resistances, players would be resistances to empower their abilities more. power is the right scaler here since we're TRYING to get them to buy power alongside his resistances themeing." A build without Power falls short of the average: judge numbers with the Power his builds really have (7 items: new-player 85, Unkillable 60, No Escape 125, Avalanche 95).
+7. Health comes by itself: "resistances are generally weaker without HP to back them up, so players will prio hp as well". Haste "is a lesser focus, which is why i included it in the passive".
+8. Healing (passive regen, big ult heal) is his pay for taking hits, "but it's a tradeoff": R burst when he needs no heal, R hold to heal OR because the team hits them through their lowered defenses. Both must stay worth pressing.
+9. "he's all about duality of choice, damage type, resistance type, mobility vs cc, etc."
+- [M] "now that we have the math right. it'll come down to balancing by feel. Also, balancing by what item builds feels right." = from here his matches lead, the sim only explains.
+
+### BUILT 2026-12-30 night [M: "yes ... push him to the client and to git. I'll test him tonight"]
+- The pick of THE 50 CHARGE RULE is in: Q 55/90/120/155/185 (+45%), +45% at 100 charge · E 50/85/115/145/175 (+45%), +60%, cooldown 7/6.25/5.5/4.75/4 · Armor +2.6 and Magic Resist +0.5 a level (make.js stats). Before: Q 75 to 235 (+60%), +20% · E 70 to 210 (+65%), 11 to 7 s · +3.4, +1.
+- Match engine (rule.lua, rank 5, no Power): Q and E both 227 at 50 charge; 184 / 174 at 0; 267 / 280 at 100.
+- WAITS FOR: his "feel balance" notes from tonight's matches. Look first at: E every 4 s (too often?), damage with little Power, R burst against R hold.
