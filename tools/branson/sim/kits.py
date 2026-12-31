@@ -49,7 +49,7 @@ class Branson(Kit):
         """raw_fn(part, armor/mr value): the share h meets the held shield, the rest meets the bare side."""
         h = s.pol["h"] if shaper else 1.0
         if not s.spin:
-            s.charge = min(100, s.charge + (1 if shaper else .4) * (3 if s.bul else 1) * h * raw / (.027 * st.max_hp))
+            s.charge = min(100, s.charge + (1 if shaper else .4) * (s.pol.get("cm", 3) if s.bul else 1) * h * raw / (.027 * st.max_hp))
         b = 1 - (rk([.5,.55,.6,.65,.7], s.ranks["W"]) + .1 * s.charge / 100) if s.bul else 1
         if s.spin: raw_fn(1.0, s.pool / 2)
         else:

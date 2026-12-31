@@ -482,3 +482,9 @@ Parked: Weaver as a next shaper → WEAVER.md.
   - Early he is already last: damage before dying with 1 item 63 (others 97 to 108), 3 items against two 67 (88 to 145). New pick 60 / 61.
   - The swing is the swapping, not the block: new pick at full build against two 25 / 57 / 128 / 173 at 40 / 50 / 60 / 70% of hits on the held shield. Beats two 10 to 12 of 16 (now 11 to 13); the five others 12 to 16.
   - Not counted: what his taunt is worth to allies. NOT CHANGED in the mod yet.
+- STILL TOO LONG [M: "237 is still reaallly long i feel like"] (237 = % of the others' middle, = 63 s; trade.py, full build against two, average of four item sets, seconds alive / total damage %):
+  - What keeps him alive: now 71 s; without the ult 19 s; without holding W 24 s (W is what fills the ult); without charge regen 63 s. So the ult's heal, fed by W, not the stat block.
+  - Middle cut Armor 19+1.5, MR 33+0, Health same: 51 s / 77 (level with Petrus and Salous 77), beats two 8 to 10 of 16 = [C]'s PICK now, no ability touched. Level 20: Armor 47.5, MR 33. 1 item: 56 (others 97 to 108).
+  - W's charge x2 instead of x3 [M's number], stats same: 53 s / 85; with the middle cut 37 s / 58 (last). x1.5: 39 s / 61. Next lever if the middle cut is not enough in a match.
+  - More basic attack damage as a trade (4 or 5.5 a level): no use, +2 to 5 on the total.
+  - By swapping (40/50/60/70%): now 19/47/99/118 s, middle cut 15/28/59/102, x2 15/25/55/117. NOT CHANGED in the mod yet.

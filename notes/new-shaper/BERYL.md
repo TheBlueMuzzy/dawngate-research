@@ -590,3 +590,7 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - [M] likes Demolition ("you get stunned a lot") and Conductor; asked for the item that gives allies 20 Power = Harmony. Slow Burn (his match 2 build) "the most standard".
 - **Demolition** Decay > Glory > Adamance > Subjugation > Judgement > Preservation (Hoplite) · **Conductor** Harmony > Furor > Subjugation > Influence > Hostility > Hope (Warden) · **Quake** (own Attack pillars speed up his own fists) Vengeance > Subjugation > Fate > Finesse > Betrayal > Rampancy (Ravager).
 
+
+### LATER [M] 2026-12-30: too much damage AND alive the longest?
+- [M] "she's meant to be a heavy support, but that's way too much dps I think. later. might need to look at that later." Not now.
+- What the sim says (place.py, trade.py; full build against two, four item sets): her damage a SECOND is low, 232 (Basko 310, Petrus 313, Salous 339, Desecrator 524; Branson 158). Her TOTAL before dying is the highest (141, middle = 100) because she lives 63 s (Basko 34, the rest 24 to 26). So look at how long she lives first, then her damage. Bruiser and tank items, not Conductor.
