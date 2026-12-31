@@ -10,7 +10,7 @@ Groups = what the items are for, not an order to buy in. Every build: start 2, c
 | Branson | Unkillable | Hope, Subjugation, Inevitability | Betrayal, Glory* | Faith, Order |
 | Branson | No Escape | Inevitability, Vengeance, Fluidity | Conquest, Decay* | Subjugation, Rampancy |
 | Branson | Avalanche | Adamance, Subjugation, Preservation | Glory, Oppression | Hope, Order* |
-| Beryl | Conductor (in the shop) | Devotion, Furor, Influence | Adamance, Pestilence* | Subjugation, Hope |
+| Beryl | Conductor (in the shop) | Devotion, Furor, Vengeance | Adamance, Pestilence* | Subjugation, Hope |
 | Beryl | Demolition | Decay, Glory, Adamance | Judgement, Preservation | Subjugation, Hope* |
 | Beryl | Quake | Vengeance, Fate, Finesse | Betrayal, Glory* | Subjugation, Rampancy |
 

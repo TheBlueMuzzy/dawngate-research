@@ -52,27 +52,32 @@ local function atk() return at1(T.m,"AttackSpeedIncrease") end
 local function regen() return at1(T.m,"HealthRegen")-T.r0 end
 local function slow() return at1(T.e,"MovementSpeedPercentDecrease") end
 local function armor() return at1(T.m,"PhysicalDamageReduction")-T.a0 end
-S[1]=function() local names={} for _,k in ipairs{"speed","heal","attack"} do for _,r in ipairs{7,8,9} do local n="ring_"..k.."_"..r.."m_100" names[tostring(nUtil.GetAsset("beryl_"..n..".ServerEventDef"))]=k..r end end
+S[1]=function() local names={} for _,k in ipairs{"speed","heal","attack"} do for _,r in ipairs{5,7,9} do local n="ring_"..k.."_"..r.."m_50" names[tostring(nUtil.GetAsset("beryl_"..n..".ServerEventDef"))]=k..r end end
   T.fx={} local c,d=nEffect.CreateEffect,nEffect.DestroyEffect
   nEffect.CreateEffect=function(stays,x,...) local e=c(stays,x,...) if stays and e and names[tostring(x)] then T.fx[tostring(e)]=names[tostring(x)] end return e end
   nEffect.DestroyEffect=function(o,x,e) T.fx[tostring(e)]=nil return d(o,x,e) end
   put(T.m,at(0,0)) put(T.e,at(3,0)) beryl_auras.next=0 T.r0,T.a0=at1(T.m,"HealthRegen"),at1(T.m,"PhysicalDamageReduction") return 1 end
 S[2]=function() ok(sp()==0 and slow()==0 and rings()=="","no pillar: nothing around her (speed %.2f, enemy slow %.2f, rings '%s')",sp(),slow(),rings()) put(T.e,at(0,20)) cast(at(4,-4)) return 1.7 end
-S[3]=function() ok(is(sp(),.30),"in a Speed pillar: %.2f (0.15 pillar + 0.15 carried)",sp()) ok(rings()=="speed9","ring: %s",rings()) put(T.m,at(0,18)) T.t1=now return 2 end
+S[3]=function() ok(is(sp(),.30),"in a Speed pillar: %.2f (0.15 pillar + 0.15 carried)",sp()) ok(rings()=="speed5","ring: %s",rings()) put(T.m,at(0,18)) T.t1=now return 2 end
 S[4]=function() put(T.e,at(3,18)) return .5 end
 S[5]=function() ok(is(sp(),.15),"%.1f s after leaving: %.2f (0.15 carried)",now-T.t1,sp()) ok(is(slow(),.20),"enemy 3 m from her slowed %.2f (0.20)",slow()) ok(math.abs(armor())<.1,"no Armor from the carried aura (%.1f)",armor()) return .9 end
 S[6]=function() ok(sp()==0 and slow()==0 and rings()=="","%.1f s after leaving: gone (%.2f, %.2f, rings '%s')",now-T.t1,sp(),slow(),rings()) put(T.e,at(-14,18)) put(T.m,at(0,0)) press() return .3 end
 S[7]=function() ok(regen()<1,"a press of W alone gives no aura (regen %.0f)",regen()) cast(at(-4,-4)) return 1.7 end
 S[8]=function() press() return .3 end
 S[9]=function() cast(at(0,3)) return 1.7 end
-S[10]=function() ok(is(sp(),.30) and is(atk(),.40) and math.abs(regen()-160)<3,"in all three: speed %.2f (0.30), attack %.2f (0.40), regen +%.0f (160)",sp(),atk(),regen()) ok(rings()=="attack7 heal8 speed9","rings: %s",rings())
-  ok(math.abs(armor())<.1,"she herself in three rings: no Armor (%.1f)",armor()) put(T.m,at(0,18)) T.t1=now return 2.4 end
-S[11]=function() ok(is(sp(),.15) and is(atk(),.20) and math.abs(regen()-80)<3,"%.1f s after leaving, all three carried: %.2f %.2f +%.0f (0.15 0.20 80)",now-T.t1,sp(),atk(),regen()) return 1 end
-S[12]=function() ok(sp()==0 and atk()==0 and regen()<1 and rings()=="","%.1f s after: all gone (rings '%s')",now-T.t1,rings()) return 6 end
-S[13]=function() cast(at(4,-4)) return 1.6 end
-S[14]=function() cast(at(-4,-4)) return 1.6 end
-S[15]=function() local n=0 for _,x in ipairs(beryl_pillars) do if x.aura=="attack" and dist(x.pos,at(0,0))<=10 then n=n+1 end end put(T.m,at(0,0)) T.k=n return .5 end
-S[16]=function() ok(T.k>=2 and is(atk(),.2*T.k+.2),"in %d Attack pillars: %.2f (%.2f: carried counts once)",T.k,atk(),.2*T.k+.2) p("ALLDONE") return 99 end
+S[10]=function() ok(is(sp(),.30) and is(atk(),.40) and math.abs(regen()-160)<3,"in all three: speed %.2f (0.30), attack %.2f (0.40), regen +%.0f (160)",sp(),atk(),regen()) ok(rings()=="attack9 heal7 speed5","rings, oldest in the middle: %s",rings())
+  ok(math.abs(armor())<.1,"she herself in three rings: no Armor (%.1f)",armor()) put(T.m,at(-4,10.5)) T.sub=0 return 1.5 end
+S[11]=function() T.sub=T.sub+1 if T.sub<4 then T.step=10 end
+  if T.sub==1 then ok(rings()=="attack9 heal7 speed5","1.5 s in the Attack pillar only: still %s",rings()) return 2 end
+  if T.sub==2 then ok(rings()=="attack5","Speed and Heal fell off, Attack moved in: %s",rings()) put(T.m,at(0,0)) return .5 end
+  if T.sub==3 then ok(rings()=="attack5 heal9 speed7","back in all three: %s",rings()) put(T.m,at(0,18)) T.t1=now return 2.4 end
+  return .05 end
+S[12]=function() ok(is(sp(),.15) and is(atk(),.20) and math.abs(regen()-80)<3,"%.1f s after leaving, all three carried: %.2f %.2f +%.0f (0.15 0.20 80)",now-T.t1,sp(),atk(),regen()) return 1 end
+S[13]=function() ok(sp()==0 and atk()==0 and regen()<1 and rings()=="","%.1f s after: all gone (rings '%s')",now-T.t1,rings()) return 6 end
+S[14]=function() cast(at(4,-4)) return 1.6 end
+S[15]=function() cast(at(-4,-4)) return 1.6 end
+S[16]=function() local n=0 for _,x in ipairs(beryl_pillars) do if x.aura=="attack" and dist(x.pos,at(0,0))<=10 then n=n+1 end end put(T.m,at(0,0)) T.k=n return .5 end
+S[17]=function() ok(T.k>=2 and is(atk(),.2*T.k+.2),"in %d Attack pillars: %.2f (%.2f: carried counts once)",T.k,atk(),.2*T.k+.2) p("ALLDONE") return 99 end
 if now>=T.at and S[T.step] then
   if T.step==0 and T.said then else T.said=T.step==0 end
   local ok,r=pcall(S[T.step]) if not ok then p('STEP %d ERROR %s',T.step,tostring(r)) r=1 end

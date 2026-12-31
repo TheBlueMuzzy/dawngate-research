@@ -41,7 +41,9 @@ P.Looks = function( aura, circle, blast )
       every = 7.5, under = 0.5 },
   }
   if ability_Beryl_Q_Pillar.flames then
-    looks[ #looks + 1 ] = { ring = true, effect = own( "beryl_flames_" .. aura ), every = 99, under = 1, scale = circle / 10 }
+    -- during R up to five big rings lie over each other: the faint flames, or the ground is all light (DECIDED: she must see)
+    local kind = circle > ability_Beryl_Q_Pillar.auraRadius and "beryl_own_" or "beryl_flames_"
+    looks[ #looks + 1 ] = { ring = true, effect = own( kind .. aura ), every = 99, under = 1, scale = circle / 10 }
   end
   if ability_Beryl_Q_Pillar.glow then
     looks[ #looks + 1 ] = { effect = own( modifier_Beryl_Q_Pillar.glows[ aura ] ), every = 2, under = 2, scale = 4.67 }

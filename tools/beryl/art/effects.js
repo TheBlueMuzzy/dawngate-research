@@ -9,12 +9,14 @@ const auras = { // the line, the flame's foot, middle and tip. They must stay ea
 const made = {}, form = 'desecrator_default_ult_zombie_AOE_effect' // any shipped effect with one event: only its form is used
 const edge = 2 / 0.92 // the ring's picture is this many times its radius wide
 for (const [name, c] of Object.entries(auras)) {
+  // fainter again (DECIDED 2026-12-31: "too bright on all of them"); over 10 m = her R, where five lie over each other
+  const dim = m => (m > 10 ? 0.35 : 0.6), a = (m, ...v) => v.map(x => +(x * dim(m)).toFixed(3))
   for (let m = 5; m <= 14; m++) made['beryl_rune_' + name + '_' + m + 'm'] = { from: form, layers: [
-    { picture: 'ring_edge', ground: true, life: [6, 6], size: [m * edge], turn: [0, 1], alpha: [0.32, 0.24, 0.32], color: [c.line] },
-    { picture: 'ring_runes', ground: true, life: [48, 48], size: [m * edge], turn: [0, -1], alpha: [0.22], color: [c.line] },
+    { picture: 'ring_edge', ground: true, life: [6, 6], size: [m * edge], turn: [0, 1], alpha: a(m, 0.32, 0.24, 0.32), color: [c.line] },
+    { picture: 'ring_runes', ground: true, life: [48, 48], size: [m * edge], turn: [0, -1], alpha: a(m, 0.22), color: [c.line] },
   ] }
   // [M] 2026-12-28: "much more faint", and hers "very faint". strong = how much of the first, bright look
-  for (const [kind, strong, few] of [['flames', 0.3, 1], ['own', 0.14, 0.7]]) made['beryl_' + kind + '_' + name] = { from: form, layers: [ // for a ring of 10 m; the script scales it
+  for (const [kind, strong, few] of [['flames', 0.15, 1], ['own', 0.08, 0.7]]) made['beryl_' + kind + '_' + name] = { from: form, layers: [ // for a ring of 10 m; the script scales it
     { picture: 'flame', light: true, tiles: [4, 4], fps: 16, anyFrame: true, life: [0.9, 1.6], rate: [Math.round(44 * few)], ring: 10, ringWidth: 0.02, at: [0, 0, 1.6],
       size: [1.8, 3.2, 2.9], sizeVary: 0.4, aspect: [1.2], alpha: [0, 0.7 * strong, 0.5 * strong, 0].map(v => +v.toFixed(3)), alphaVary: 0.3, color: c.flame, speed: [0.1, 0.6] },
     { picture: 'spark', light: true, life: [1.2, 2.4], rate: [Math.round(9 * few)], ring: 9.6, ringWidth: 0.12, at: [0, 0, 0.3],

@@ -13,7 +13,7 @@ def go(f):
     vim={m:sorted(((x[7],P[x[0]][0][:9],P[x[0]][1]) for x in S[min(T,key=lambda t:abs(t-m*60000))]),reverse=True) for m in(8,15,25,int(T[-1]/60000)) if m*60000<=T[-1]}
     for m,v in vim.items():
         me=[i for i,x in enumerate(v) if x[1][:5] in("beryl","muzil")][0];print("  vim at",m,"min: hers %.0f (place %d of 10), her team %s, enemies %s"%(v[me][0],me+1,[int(x[0]) for x in v if x[2]==1],[int(x[0]) for x in v if x[2]==2]))
-    k=sum(1 for a in K if a[3]=="0");d=sum(1 for a in K if a[4]=="0");s=sum(1 for a in K if "0" in a[5].split(","));print("  kills/deaths/assists",k,d,s,"of team kills",sum(1 for a in K if int(a[3])<5))
+    k=sum(1 for a in K if a[4]=="0");d=sum(1 for a in K if a[3]=="0");s=sum(1 for a in K if "0" in a[5].split(","));print("  kills/deaths/assists",k,d,s,"of team kills",sum(1 for a in K if 0<=int(a[4])<5))
     rank={3:1,4:0,5:0,6:0};pil=[];held=2.0;last=-9;lq=0;ev=iter(C);nx=next(ev,None);W=co.defaultdict(lambda:co.Counter());st=co.defaultdict(list);pops=[];lands=[];own=0
     for t in T:
         s=t/1000;q=rank[3];held=min(RK(HELD,q),held+(t/1000-lq)/RK(REF,q)*1.15);lq=s

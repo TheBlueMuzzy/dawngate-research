@@ -116,11 +116,11 @@ end
 beryl_own = beryl_own or {}
 -- its ring at her feet, played again before it ends, like a pillar's. size = nil: none
 local function ownRing( p, aura, size, t )
-  local me, q = p.myObjectID, ability_Beryl_Q_Pillar
+  local me = p.myObjectID
   p.ownRings = p.ownRings or {}
   local r = p.ownRings[ aura ] or {}
   p.ownRings[ aura ] = r
-  local look = size and "beryl_ring_" .. aura .. "_" .. size .. "m_" .. q.ringStrength or nil
+  local look = size and "beryl_ring_" .. aura .. "_" .. size .. "m_" .. ability_Beryl_W_Aura.ownStrength or nil
   local function wipe( e ) if e ~= nil then nEffect.DestroyEffect( me, false, e ) end end
   local function play( name ) return nEffect.CreateEffect( true, nUtil.GetAsset( name .. ".ServerEventDef" ), me, kZeroVector, kZeroVector, me, p.myTeam, 0, kObjIDNone, kZeroVector, 0 ) end
   if look ~= r.look then
@@ -142,7 +142,7 @@ local function ownAura( p, t )
   local w, q, me = ability_Beryl_W_Aura, ability_Beryl_Q_Pillar, p.myObjectID
   local mine, at = tostring( me ), nGameObject.GetPosition( me )
   if p.carry == nil or not nGameObject.IsAlive( me ) or ( nAbility.GetAbilityRank( me, w.me ) or 0 ) < 1 then
-    p.carry = {}
+    p.carry, p.gained = {}, {}
   end
   if nGameObject.IsAlive( me ) and ( nAbility.GetAbilityRank( me, w.me ) or 0 ) >= 1 then
     for _, x in ipairs( beryl_pillars ) do
@@ -150,17 +150,20 @@ local function ownAura( p, t )
       if tostring( x.caster ) == mine and dx * dx + dy * dy <= circle * circle then
         local had, strength = p.carry[ x.aura ], x.strength or 1
         if had ~= nil and had.at == t then strength = math.max( strength, had.strength ) end  -- in two of a kind: once, the stronger one
+        if had == nil then p.gained[ #p.gained + 1 ] = x.aura end  -- the order she got them in; standing in it again changes nothing
         p.carry[ x.aura ] = { at = t, till = t + w.carried, strength = strength }
       end
     end
   end
-  local inside = 0  -- the outer ring is the true reach; other kinds draw a metre further in, so all can be seen
+  local place = {}  -- which ring each one draws: the oldest in the middle (W.ownRings)
+  for i = #p.gained, 1, -1 do
+    if t >= p.carry[ p.gained[ i ] ].till then p.carry[ p.gained[ i ] ] = nil table.remove( p.gained, i ) end
+  end
+  for i, aura in ipairs( p.gained ) do place[ aura ] = w.ownRings[ i ] end
   for _, aura in ipairs( w.order ) do
     local c = p.carry[ aura ]
-    if c ~= nil and t >= c.till then p.carry[ aura ], c = nil, nil end
     beryl_own[ mine .. "/" .. aura ] = c and { caster = me, team = p.myTeam, pos = at, aura = aura, circle = w.ownRadius, strength = c.strength, own = true } or nil
-    ownRing( p, aura, c and w.ownRadius - inside or nil, t )
-    if c ~= nil then inside = inside + 1 end
+    ownRing( p, aura, place[ aura ], t )
   end
 end
 
