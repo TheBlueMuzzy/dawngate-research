@@ -200,7 +200,8 @@ local function auras( t )
             local good, bad = pillar.own and goodOwn or good, pillar.own and badOwn or bad
             if aura == "heal" then
               if ally then
-                good.heal = good.heal + of( w.heal ) + nAttribute.GetAttributeValue( pillar.caster, nAttributeType.Power ) * w.healCoefficient * much
+                local each = nAbility.GetRankedValue( w.heal, rank ) + nAttribute.GetAttributeValue( pillar.caster, nAttributeType.Power ) * w.healCoefficient
+                good.heal = good.heal + each * ( much > 1 and ability_Beryl_R_Slam.HealStronger( pillar.caster ) or much )  -- more than 1 = her R
               else
                 shred, most = shred + of( w.shred ), math.max( most, nAbility.GetRankedValue( w.shredMost, rank ) )
               end

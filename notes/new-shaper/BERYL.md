@@ -654,3 +654,10 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Measured (hosts/1, matchrec_1_20261231-075358, W's Heal 5/8/12/17/23 +7%): her Health rose about 16 a second with one pillar + the carried one at 5 to 10 min, 83 to 91 with two + carried at 20 to 30 min (2,600 to 2,900 Health: a full bar in 30 s), 121 to 135 with four + carried.
 - Now **8/9/10/11/12 (+3% Power)** per source [C]. Late: two + carried about 47 a second with her own regen (was 88), R with five + carried about 114 (R makes auras 1.3x; the old numbers would have been about 220). W at rank 1: 16 with one pillar + carried (was 10).
 - The carried aura counts as one more source: one pillar = double for her. Next knob if two still feel too much: leave the carried Heal out while she stands in a Heal pillar.
+
+### R makes Heal much bigger (2026-12-31 ~03:45)
+- [M] "i want 5 heal pillars late game to heal a surprising amount, but not an amount that can't be overcome with strong damage from a strong and coordinated team. idk what those values are."
+- Measured (sim/focus.py, two bot matches, after 20 min, 6 s windows, damage by enemy shapers on one shaper): two enemies middle 88 to 114 a second, three middle 109 to 228, top tenth 130 to 339, hardest window of all 392; the last 6 s before a death middle 153 to 224, top quarter 185 to 282. BOTS: five people together do more, not measured.
+- Built: R.healStronger = 1.5 / 1.75 / 2 by R's rank (all other auras stay 1.3). Late (12 + 3% of about 67 Power = 14 per source): five + carried = about 170 a second for 6 s, about 1,000 Health per shaper (a third of a bar of 2,900). Beats one or two enemies, slows three, loses to three at their hardest (340 to 390). Without R two + carried stay about 47.
+- Knobs: too much in R = healStronger; five standing without R = W.heal.
+- Test: hosttest healult 25.

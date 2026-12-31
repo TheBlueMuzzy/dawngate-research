@@ -16,6 +16,8 @@ R.circle = 14                  -- every pillar's big ring, the aura, for a while
 R.blast = 10                   -- and the small blue one: the slam hits everyone inside it, a Shatter too
 R.time = 6                     -- for this many seconds after the slam
 R.stronger = 1.3               -- every pillar's aura in that time, 1 = as always
+R.healStronger = { 1.5, 1.75, 2 } -- but this for healing, by R's rank: five Heal pillars surprise, a coordinated team still gets through (DECIDED 2026-12-31;
+                               -- late about 170 Health a second against 340 to 390 from three enemies at their hardest: sim/focus.py)
 R.slamSize = 100               -- the landing's dust, in %: 40, 60, 80 or 100
 -- ===============================
 
@@ -37,9 +39,15 @@ R.localizedGroup = nUtil.SPID( "beryl" )
 R.localizedName = nUtil.ToGUID( "0x4d5a000d" )
 R.localizedDescription = nUtil.ToGUID( "0x4d5a000e" )
 R.localizedShortDescription = nUtil.ToGUID( "0x4d5a000f" )
+R.me = nUtil.SPID( "ability_Beryl_R_Slam" )
 R.qAbility = nUtil.SPID( "ability_Beryl_Q_Pillar" )
 R.slamEffect = nUtil.GetAsset( "enforcer_default_e_aoe_ground_impact_effect.ServerEventDef" )  -- the big one, with its sound: once, in the middle
 nAbility.RegisterAbility( "ability_Beryl_R_Slam" )
+
+R.HealStronger = function( caster )
+  local r = ability_Beryl_R_Slam
+  return r.healStronger[ math.max( 1, math.min( #r.healStronger, nAbility.GetAbilityRank( caster, r.me ) or 1 ) ) ]
+end
 
 R[ nAbilityFns.TranslateToken ] = function( p )
   local r = ability_Beryl_R_Slam
@@ -52,6 +60,8 @@ R[ nAbilityFns.TranslateToken ] = function( p )
     p.translatedToken = r.time
   elseif p.token == "stronger" then
     p.translatedToken = ( r.stronger - 1 ) * 100
+  elseif p.token == "healStronger" then
+    p.translatedToken = ( nAbility.GetRankedValue( r.healStronger, p.rank ) - 1 ) * 100
   end
   return p.translatedToken
 end
