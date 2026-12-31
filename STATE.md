@@ -3,7 +3,7 @@
 **Making or changing a shaper? Read `notes/new-shaper/HOW-TO.md` first** (set-up, animation, effects, sound, balance, tests, each with its why). Add to it when something new is learned.
 
 ## ▶ NEWEST (laptop, 2026-12-31 ~00:30): Beryl rebuilt, both shapers wait for his play
-- Beryl: carried auras on W (3 s), stun 0.35, Heal 5/8/12/17/23 (+7% Power), fixed 1.5 s drop gap, carried auras reach 10 m with thin rings at 10 / 9.5 / 9 (run hosttest own + ult, then Restart Beryl, if the last section of BERYL.md does not say TESTED), fainter ground; shop core Devotion, Furor, Vengeance, offensive Adamance, Pestilence. OPEN: is the ground faint enough in the real game (five-pillar R)? Rules, back pocket and findings = last section of notes/new-shaper/BERYL.md. All her match tests ran; not seen in a real match yet.
+- Beryl: carried auras on W (3 s), stun 0.35, Heal 8/9/10/11/12 (+3% Power), fixed 1.5 s drop gap, carried auras reach 10 m with thin rings at 10 / 9.5 / 9 (run hosttest own + ult, then Restart Beryl, if the last section of BERYL.md does not say TESTED), fainter ground; shop core Devotion, Furor, Vengeance, offensive Adamance, Pestilence. OPEN: is the ground faint enough in the real game (five-pillar R)? Rules, back pocket and findings = last section of notes/new-shaper/BERYL.md. All her match tests ran; not seen in a real match yet.
 - Branson: new numbers of 2026-12-30 night are in too (BRANSON.md, "BUILT 2026-12-30 night").
 - NEXT: he plays both, sends notes; then read the newest matchrec files (Beryl: tools/beryl/sim).
 
