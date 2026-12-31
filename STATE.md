@@ -2,6 +2,9 @@
 
 **Making or changing a shaper? Read `notes/new-shaper/HOW-TO.md` first** (set-up, animation, effects, sound, balance, tests, each with its why). Add to it when something new is learned.
 
+## ▶ NEWEST (laptop, 2026-12-30 ~20:10): Branson's taunt + builds
+- Branson's taunt is broken (seen in his match); a fix is WRITTEN BUT NOT TESTED and not live. Next: his game closed -> match engine test -> live. Then his OK on 3 builds each and on R's heal x0.75. All of it: last section of notes/new-shaper/BRANSON.md and BERYL.md.
+
 ## ▶ RESUME HERE (laptop, 2026-12-30 ~14:36): PACKAGE FOR MUZZY'S FRIEND (runs OpenDawngate's mod system) is on GitHub, branch dev/branson: tools/beryl/launcher/FOR-OPENDAWNGATE.md (read first), README.md (reference), the patch (= launcher source c2f90a0 on upstream 4b13cf3), example/mods/whitesmith (smallest shaper). Patch, build and tests tried from a clean copy (C:/Games/Branson-Test/clean, may be deleted). After any launcher change: make the patch again (git diff --binary 4b13cf3 HEAD) and update both pages. If dev/branson is merged, the friend's link changes to main. BRANSON: R now lasts 4 s at most [M] (R.drain 25, R.shred 25% over 8 hits, the last at 3.5 s: hold = shred, let go = burst [M]); tests r, shred, charge, numbers, together, keys pass; Restart Beryl puts it in. NOT SEEN: the landing circle with a real mouse; the new R by a player. R REWORKED [M] (end of BRANSON.md): two shields fly straight back and hook 12 m wide, blast 8 m, 4.4 per charge +60% Power at rank 3, 15% slower; hosttest/release.lua. OPEN: does Q feel too rare, too weak at low charge. Facts: end of notes/new-shaper/BRANSON.md. Also open: fast W taps for players on another PC
 
 ## (earlier) (laptop, 2026-12-28 ~05:00): BRANSON, the second new shaper. Branch dev/branson

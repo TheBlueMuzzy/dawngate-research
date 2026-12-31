@@ -583,3 +583,10 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - [M] "is it possible to show me her abilities in video form taht can be saved so I can share them?" = four MP4s (Q with take-off, E, R, all together) in his Videos\Beryl and C:/Games/Beryl-Dev/art/show. Made with tools/beryl/art/clips.html (needs the private scratchpad files and serve2.js) + ffmpeg. The dust, flying stones and warning ring in them are stand-ins: the game draws its own. No sound. For the true look: record a real match.
 
 - 2026-12-28 ~13:35: her own portrait, card, minimap face and ability icons are BUILT (his "also do this for Beryl please!"). How: end of BRANSON.md, "Portraits and icons". His verdict OPEN.
+
+### 2026-12-30: jungle or lane, and three builds [C], waits for his OK
+- Sim: lane by far. First clear 322-378 s (Desecrator 240-283) and often near death: auras and passive do nothing on monsters.
+- Haste 0 -> 100 gives only 3.4 -> 4.3 standing pillars. Cooldown items (Zeal, Defiance, Harmony's part) don't touch the refill: it is a script timer.
+- [M] likes Demolition ("you get stunned a lot") and Conductor; asked for the item that gives allies 20 Power = Harmony. Slow Burn (his match 2 build) "the most standard".
+- **Demolition** Decay > Glory > Adamance > Subjugation > Judgement > Preservation (Hoplite) · **Conductor** Harmony > Furor > Subjugation > Influence > Hostility > Hope (Warden) · **Quake** (own Attack pillars speed up his own fists) Vengeance > Subjugation > Fate > Finesse > Betrayal > Rampancy (Ravager).
+

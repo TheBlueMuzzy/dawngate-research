@@ -32,6 +32,16 @@ T.Reach = function( ability )
   end
   return t.reach[ key ]
 end
+-- close enough to hit him: his feet are held, as by a root. Else he walks off as soon as he gets his hands free for the first swing (seen in the match of 2026-12-30: enemies 10 m away in the middle of a taunt)
+local function feet( p, held )
+  if held and p.root == nil then
+    nLocomotion.Stop( p.myObjectID )
+    p.root = nAttribute.AddAttributeModifier( p.myObjectID, nAttributeType.Immobilized, 1, nAttributeOp.kAdd )
+  elseif not held and p.root ~= nil then
+    nAttribute.RemoveAttributeModifier( p.myObjectID, p.root )
+    p.root = nil
+  end
+end
 T[ nAbilityFns.Activate ] = function( p )
   local less = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.CrowdControlDurationDecrease ) or 0
   nModifier.SetDuration( kObjIDNone, ( p.duration or 1 ) * ( 1 - less ) )
@@ -44,11 +54,11 @@ T[ nAbilityFns.Tick ] = function( p )
   while nObjectManager.IsValidObject( him ) and nGameObject.IsAlive( him ) do
     local a, b = nGameObject.GetPosition( me ), nGameObject.GetPosition( him )
     local far = math.sqrt( ( a.x - b.x ) ^ 2 + ( a.y - b.y ) ^ 2 )
+    feet( p, far <= reach )
     if far > reach then
       local part = math.max( 1, reach - 0.8 ) / far
       nLocomotion.MoveToPointExact( me, nVector.create( b.x + ( a.x - b.x ) * part, b.y + ( a.y - b.y ) * part, b.z ), false )
     elseif nAbility.GetCooldownRemaining( me, basic ) <= 0 then
-      nLocomotion.Stop( me )
       nAbility.ReleaseAgent()                      -- the swing needs its hands free
       nAbility.RequestAbility( basic, me, him, b, 1, 0, nAbilitySlot.Basic, kObjIDNone, true, false, nil )
       nThread.WaitForXSeconds( t.swing, kObjIDNone )
@@ -58,5 +68,6 @@ T[ nAbilityFns.Tick ] = function( p )
   end
 end
 T[ nAbilityFns.Deactivate ] = function( p )
+  feet( p, false )
   if nGameObject.IsAlive( p.myObjectID ) then nLocomotion.Stop( p.myObjectID ) end
 end
