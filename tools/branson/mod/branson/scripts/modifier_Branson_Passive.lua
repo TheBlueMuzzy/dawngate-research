@@ -8,8 +8,6 @@ require( "Abilities!ability_Branson_E_Pull.lua" )
 require( "Abilities!ability_Branson_W_Shields.lua" )
 require( "Abilities!ability_Branson_R_Spin.lua" )
 require( "Modifiers!modifier_Branson_Taunt.lua" )
-require( "Modifiers!modifier_Branson_Slow.lua" )
-require( "Modifiers!modifier_Branson_Silence.lua" )
 require( "Modifiers!modifier_Branson_Hook.lua" )
 require( "Modifiers!modifier_Branson_Screen.lua" )
 modifier_Branson_Passive = nAbility.create()
@@ -39,7 +37,6 @@ M.screen = nUtil.SPID( "modifier_Branson_Screen" )
 M.qBack = nUtil.SPID( "ability_Branson_Q_Back" )
 M.hookMod = nUtil.SPID( "modifier_Branson_Hook" )
 M.tauntMod = nUtil.SPID( "modifier_Branson_Taunt" )
-M.shotMods = { nUtil.SPID( "modifier_Branson_Slow" ), nUtil.SPID( "modifier_Branson_Silence" ) }   -- by held shield
 M.types = { nDescriptors.IsPhysicalDamage, nDescriptors.IsMagicalDamage }
 M.resists = { "PhysicalDamageReduction", "MagicalDamageReduction" }
 M.shreds = { "ArmorReductionPercentDecrease", "MagicResistReductionPercentDecrease" }
@@ -92,7 +89,7 @@ branson = branson or {}
 M.State = function( id )
   local s = branson[ tostring( id ) ]
   if s == nil then
-    s = { id = id, team = nGameObject.GetTeam( id ), held = 1, charge = 0, stats = {}, immune = {}, shots = {}, shredded = {}, w = {}, r = {}, q = {}, alive = true }
+    s = { id = id, team = nGameObject.GetTeam( id ), held = 1, charge = 0, stats = {}, shredded = {}, w = {}, r = {}, q = {}, alive = true }
     branson[ tostring( id ) ] = s
   end
   return s
@@ -429,9 +426,9 @@ local function endBulwark( s )
   local b, w, m = s.bulwark, ability_Branson_W_Shields, modifier_Branson_Passive
   if b == nil then return end
   if b.look ~= nil then nEffect.DestroyEffect( s.id, false, b.look ) end
-  s.bulwark = nil
-  for key, who in pairs( b.taunted ) do                   -- the taunt ends with the hold
-    s.immune[ key ] = now() + w.immune
+  s.bulwark, s.w.down = nil, false
+  nAbility.SetCooldownRemaining( s.id, nAbility.GetRankedValue( w.cooldown, b.rank ) / ( 1 + w.hasteCoefficient * nAttribute.GetAttributeValue( s.id, nAttributeType.Haste ) / 100 ), w.me )
+  for _, who in pairs( b.taunted ) do                     -- the taunt ends with the hold
     local one = nObjectManager.IsValidObject( who ) and nModifier.GetFirstModifierByGUIDAndCaster( who, m.tauntMod, s.id )
     if one and one ~= kObjIDNone then nModifier.SetRemainingDuration( one, 0.01 ) end
   end
@@ -443,8 +440,7 @@ local function tauntNear( s, t )
   if left < 0.1 then return end
   for _, who in ipairs( near( s, nGameObject.GetPosition( s.id ), w.radius[ 1 ] ) ) do
     local key = tostring( who )
-    if b.taunted[ key ] == nil and not nGameObject.IsStructure( who ) and m.CanMove( who ) and t >= ( s.immune[ key ] or 0 ) then
-      s.immune[ key ] = t + left + w.immune
+    if b.taunted[ key ] == nil and not nGameObject.IsStructure( who ) and m.CanMove( who ) then
       b.taunted[ key ] = who
       local params = nTable.CreateTable()
       nTable.SetTableValue( params, "duration", left )
@@ -452,40 +448,9 @@ local function tauntNear( s, t )
     end
   end
 end
--- ---- the loaded shield: whoever set it off gets his shot ----
-local function answer( s, t )
-  local w, m = ability_Branson_W_Shields, modifier_Branson_Passive
-  if s.setOff ~= nil then
-    local one, part = s.setOff, s.charge / m.most          -- the charge after that hit
-    s.setOff = nil
-    local function between( two ) return two[ 1 ] + ( two[ 2 ] - two[ 1 ] ) * part end
-    one.long = one.kind == 1 and w.slowLasts or between( w.silences )
-    one.much = one.kind == 1 and between( w.slows ) or nil
-    local at = nGameObject.GetPosition( s.id )
-    local shot = nProjectile.SpawnHomingProjectile( m, s.p, s.p.snapshot, m.carrier, s.id, nVector.create( at.x, at.y, at.z + 1.8 ), one.who, 0, 0, fx( "branson_shot_" .. m.colours[ one.kind ] ),
-      kNullAsset, kNullAsset, w.shotSpeed, w.shotGains, 0, 0, 0, 0, 0, 0, nil, 1, 1, kZeroVector, 0, 0, 0 )
-    one.object = shot and nProjectile.GetProjectileObject( shot )
-    one.lands = t + math.max( 0.1, flat( at, nGameObject.GetPosition( one.who ) ) / w.shotSpeed )
-    s.shots[ #s.shots + 1 ] = one
-  end
-  for i = #s.shots, 1, -1 do
-    local one = s.shots[ i ]
-    if t >= one.lands then
-      table.remove( s.shots, i )
-      if one.object ~= nil and one.object ~= kObjIDNone and nObjectManager.IsValidObject( one.object ) then nObjectManager.RemoveObjectById( one.object ) end
-      if alive( one.who ) then
-        local more = nTable.CreateTable()
-        nTable.SetTableValue( more, "duration", one.long )
-        if one.much ~= nil then nTable.SetTableValue( more, "much", one.much ) end
-        nModifier.RequestModifier( one.who, s.id, m.shotMods[ one.kind ], kObjIDNone, 1, kZeroVector, more )
-        show( s, "branson_hit_" .. m.colours[ one.kind ], nil, one.who )
-      end
-    end
-  end
-end
 local function startBulwark( s, t )
   local w, m = ability_Branson_W_Shields, modifier_Branson_Passive
-  s.bulwark = { blocked = 0, taunted = {}, ends = t + nAbility.GetRankedValue( w.taunt, s.w.rank or 1 ), rank = s.w.rank or 1, look = keepShowing( s, "branson_bulwark_" .. m.colours[ s.held ], s.id ) }
+  s.bulwark = { blocked = 0, taunted = {}, ends = t + nAbility.GetRankedValue( w.taunt, s.w.rank or 1 ) + w.tauntCharged * s.charge / m.most, rank = s.w.rank or 1, look = keepShowing( s, "branson_bulwark_" .. m.colours[ s.held ], s.id ) }
   tauntNear( s, t )
 end
 
@@ -688,9 +653,7 @@ local function runKeys( s, t )
     s.swap = nil
     s.held = 3 - s.held
     show( s, "branson_swap_" .. m.colours[ s.held ], nil, s.id )
-    s.loaded = { kind = s.held, at = t + w.loads }
   end
-  answer( s, t )
   if s.bulwark ~= nil then tauntNear( s, t ) end
   if s.bulwark ~= nil and ( t >= s.bulwark.ends or m.Stunned( s.id ) ) then endBulwark( s ) end
 end
@@ -796,6 +759,7 @@ M.Told = function( id, n, taps, hold, ups, qd, qu )
 end
 M.Key = function( s, name, abilityRank )
   local t, key, m = now(), s[ name ], modifier_Branson_Passive
+  if name == "w" and nAbility.GetCooldownRemaining( s.id, ability_Branson_W_Shields.me ) > 0 then key.down = false return end   -- after a hold: no swap either
   key.rank, key.heard, key.heardAt = abilityRank, ( key.heard or 0 ) + 1, t
   if direct( s, t ) then
     if name == "w" then return settle( s, t ) end
@@ -834,12 +798,6 @@ M[ nAbilityFns.ModifyDamageIncoming ] = function( p )
     end
     if s.bulwark ~= nil then counts = counts * ability_Branson_W_Shields.charges end
     s.charge = math.min( m.most, s.charge + counts * much / ( m.healthPerCharge * nGameObject.GetMaxHitPoints( s.id ) ) )
-  end
-  local load, who = s.loaded, p.modifyDamageAttacker
-  if load ~= nil and load.kind == s.held and now() >= load.at and alive( s.id ) and who ~= nil and who ~= kObjIDNone and nObjectManager.IsValidObject( who )
-    and nPlayer.IsPlayerControlledObject( who ) and nGameObject.GetTeam( who ) ~= s.team
-    and not nAbility.CheckDescriptors_AnyMatch( nBit.Or( nDescriptors.IsDoT, nDescriptors.IsItem ), p.modifyDamageDescriptors ) then   -- burns and items don't set it off
-    s.loaded, s.setOff = nil, { who = who, kind = load.kind }                                                                          -- answer() shoots
   end
   if s.bulwark ~= nil then
     local w = ability_Branson_W_Shields
@@ -930,7 +888,6 @@ M.Tidy = function( s )
   s.stands = nil                                          -- set again when he is back
   wipeShield( s ) endBulwark( s ) dropSpin( s ) endTwirl( s )
   s.w.down, s.r.down, s.throwing, s.pulling, s.toHeal, s.swap = false, false, nil, nil, nil, nil
-  s.loaded, s.setOff = nil, nil
 end
 
 -- while the shield is out there the Q slot holds "pull it back" (one press, no aiming)

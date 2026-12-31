@@ -28,6 +28,8 @@ local function hurt(who,by,much,kind) local shot=nAttribute.CreateAttributeSnaps
 local function stun(who,by,secs) local t=nTable.CreateTable() nTable.SetTableValue(t,'duration',secs) nModifier.RequestModifier(who,by,G'modifier_Raider_E_Stun',kObjIDNone,1,kZeroVector,t) end
 local function ok(good,f,...) p((good and 'ok   ' or 'WRONG ')..f,...) end
 local function near(a,b,off) return math.abs(a-b)<=(off or 0.01) end
+local function wleft() return nAbility.GetCooldownRemaining(T.b,W) end
+local function wready() nAbility.SetCooldownRemaining(T.b,0,W) end   -- a hold puts W on cooldown
 local S={}
 S[0]=function()
   local spot=nVector.create(-89,47,0)

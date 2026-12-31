@@ -20,6 +20,7 @@ foreach ($who in 'beryl', 'branson') {
     $to = "$game\mods\$who"
     New-Item -ItemType Directory -Force "$to\art", "$to\scripts" | Out-Null
     Copy-Item "$from\mod.json" "$to\mod.json" -Force
+    Remove-Item "$to\scripts\*.lua" -Force -Confirm:$false -ErrorAction SilentlyContinue   # one that was taken out must not stay
     Copy-Item "$from\scripts\*.lua" "$to\scripts\" -Force
     Copy-Item "$from\art\*.json", "$from\art\*.png", "$from\art\*.mesh" "$to\art\" -Force
     # the live file must be this same version, or it would put older numbers into the new match

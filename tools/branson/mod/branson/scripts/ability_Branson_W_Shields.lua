@@ -9,26 +9,19 @@ W.tap = 0.25                                 -- let go sooner than this = a tap;
 W.block = { 0.50, 0.55, 0.60, 0.65, 0.70 }   -- of the held shield's damage type
 W.blockCharged = 0.10                        -- + this much of it at 100 charge
 W.taunt = { 1.4, 1.6, 1.8, 2, 2.2 }        -- as Rammus [M]. Seconds the taunt lasts, and so how long he can hold it: letting go or a stun ends both [M]
+W.tauntCharged = 0.8                         -- + this many seconds at 100 charge, by the charge he has when it starts [M]. taunt + this + 0.3 must stay under 3.5 (M.holds.w)
 W.radius = { 8 }                             -- the taunt's reach
-W.immune = 6                                 -- seconds after a taunt ended until the same enemy can be taunted again
--- a swap loads one shot into the shield he now holds: the next enemy shaper who hits him with that shield's damage type gets it, from any
--- distance. Swapping again loses an unused one [M]
-W.slows = { 0.30, 0.50 }                     -- Sentinel: slows this much, at 0 and at 100 charge ...
-W.slowLasts = 1.5                            -- ... for this many seconds
-W.silences = { 0.5, 1 }                      -- Sanctum: silences this many seconds, at 0 and at 100 charge
-W.loads = 0                                  -- seconds from the swap until the shot is ready. His backup if tapping W all the time is too strong [M]: try 2 to 4
-W.shotSpeed, W.shotGains = 70, 20           -- metres per second, and what it gains each second
 W.slow = 0.15                                -- he walks this much slower
 -- ===============================
 
-W.cooldown = { 0 }
+W.cooldown = { 8, 7, 6, 5, 4 }        -- only after a hold, from its end on, and then for the swap too [M]. A tap has none (endBulwark)
 W.charges = 3                         -- while he holds, damage of the held type builds this many times the charge [M]
 W.interfaceType = nAbilityInterfaceType.SelfCast
 W.castType = nAbilityCastType.Self
 W.castOnTopFlags = nCastOnTopFlags.CastOnTop
 W.cooldownType = nCooldownType.Manual
 W.descriptors = nBit.Or( nDescriptors.DoesNotGenerateAbilityUsedCallback, nDescriptors.IgnoreSilence )   -- a key let go while silenced must be heard
-W.hasteCoefficient = 0
+W.hasteCoefficient = 0.5              -- as Q and E
 W.requiresAgent = false
 W.allowsMovement = true
 W.faceTargetOnCreate = false
@@ -46,13 +39,8 @@ W[ nAbilityFns.TranslateToken ] = function( p )
   p.translatedToken = 0
   if p.token == "block" then p.translatedToken = nAbility.GetRankedValue( w[ p.token ], p.rank ) * 100
   elseif p.token == "more" then p.translatedToken = w.blockCharged * 100
-  elseif p.token == "slowA" then p.translatedToken = w.slows[ 1 ] * 100
-  elseif p.token == "slowB" then p.translatedToken = w.slows[ 2 ] * 100
-  elseif p.token == "slowLasts" then p.translatedToken = w.slowLasts
-  elseif p.token == "silenceA" then p.translatedToken = w.silences[ 1 ]
-  elseif p.token == "silenceB" then p.translatedToken = w.silences[ 2 ]
   elseif p.token == "charges" then p.translatedToken = w.charges
-  elseif p.token == "immune" then p.translatedToken = w.immune
+  elseif p.token == "longer" then p.translatedToken = w.tauntCharged
   elseif p.token == "taunt" then p.translatedToken = nAbility.GetRankedValue( w.taunt, p.rank ) end
   return p.translatedToken
 end
