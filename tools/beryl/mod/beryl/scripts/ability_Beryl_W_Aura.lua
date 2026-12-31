@@ -10,9 +10,8 @@ W.allySpeed = { 0.07, 0.09, 0.11, 0.13, 0.15 }
 W.enemySlow = { 0.12, 0.14, 0.16, 0.18, 0.20 }
 W.allyAttack = { 0.08, 0.11, 0.14, 0.17, 0.20 }
 W.enemyAttack = { 0.07, 0.09, 0.11, 0.13, 0.15 }
-W.heal = { 8, 9, 10, 11, 12 }        -- Health per second, as health regen (a healing potion is 10). Strong early, then nearly flat:
-                                     -- late, the many pillars of R make it big, not the rank (DECIDED 2026-12-31)
-W.healCoefficient = 0.03             -- + this much of her Power
+W.heal = { 5, 8, 12, 17, 23 }        -- Health per second, as health regen (a healing potion is 10). DECIDED 2026-12-31 after a match with it
+W.healCoefficient = 0.07             -- + this much of her Power
 W.ownRadius = 10                     -- how far every aura she carries reaches: the same as a pillar (DECIDED 2026-12-31). Its rings show this
                                      -- reach: thin lines at 10, 9.5 and 9 m (art/effects.js, beryl_carry), the aura she has had longest outside.
                                      -- One falls off = the others move out. Another reach needs other rings: change both

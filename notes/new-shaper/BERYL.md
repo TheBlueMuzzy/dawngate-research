@@ -675,3 +675,7 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - The 47:19 R (four Heal pillars, old numbers): alone against Guardian, Merchant Princess, Otter (54, 41, 35% Health, bots, 22,400 vim against 12,800 to 18,400): all three dead in 13 s, she at 76%. Without the healing about 22% instead of 59% after R.
 - [M] "so then the healing is okay? i thought it was a lot when I wasn't with anyone. i could just free-heal back up basically. but now that you show me the fight data. i think it might be strong enough. granted, human players would have been harder and hit harder, so while it was actualy a lot here, it would be probably just about right with real players"
 - [M] "wait. what part is halved? i didn't say to make any changes, did i? i thought we were just talking?" = change nothing about the healing until he says so. Installed: Heal 8/9/10/11/12 (+3% Power), in R x2 / 2.5 / 3 (this last raise was mine, not asked for). The match he judged had 5/8/12/17/23 (+7%), in R x1.3. x1.5 / 2 / 2.5 in R would equal that match's R.
+
+### Healing DECIDED: as in the match of 02:53 (2026-12-31 ~04:15)
+- [M] "whatever I just played was correct leave that." = Heal 5/8/12/17/23 (+7% Power), in R x1.3 like the other auras. The 8 to 12 and the R bonus are gone. Don't touch the healing again unless he asks.
+- TESTED (healult, wicon, own) and installed 2026-12-31, with the arm crystals.

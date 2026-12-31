@@ -65,14 +65,14 @@ S[6]=function() ok(sp()==0 and slow()==0 and rings()=="","%.1f s after leaving: 
 S[7]=function() ok(regen()<1,"a press of W alone gives no aura (regen %.0f)",regen()) cast(at(-4,-4)) return 1.7 end
 S[8]=function() press() return .3 end
 S[9]=function() cast(at(0,3)) return 1.7 end
-S[10]=function() ok(is(sp(),.30) and is(atk(),.40) and math.abs(regen()-120)<3,"in all three: speed %.2f (0.30), attack %.2f (0.40), regen +%.0f (120)",sp(),atk(),regen()) ok(rings()=="attack3 heal2 speed1","rings, oldest outside: %s",rings())
+S[10]=function() ok(is(sp(),.30) and is(atk(),.40) and math.abs(regen()-230)<3,"in all three: speed %.2f (0.30), attack %.2f (0.40), regen +%.0f (230)",sp(),atk(),regen()) ok(rings()=="attack3 heal2 speed1","rings, oldest outside: %s",rings())
   ok(math.abs(armor())<.1,"she herself in three rings: no Armor (%.1f)",armor()) put(T.m,at(-4,10.5)) T.sub=0 return 1.5 end
 S[11]=function() T.sub=T.sub+1 if T.sub<4 then T.step=10 end
   if T.sub==1 then ok(rings()=="attack3 heal2 speed1","1.5 s in the Attack pillar only: still %s",rings()) return 2 end
   if T.sub==2 then ok(rings()=="attack1","Speed and Heal fell off, Attack moved out: %s",rings()) put(T.m,at(0,0)) return .5 end
   if T.sub==3 then ok(rings()=="attack1 heal3 speed2","back in all three: %s",rings()) put(T.m,at(0,18)) T.t1=now return 2.4 end
   return .05 end
-S[12]=function() ok(is(sp(),.15) and is(atk(),.20) and math.abs(regen()-60)<3,"%.1f s after leaving, all three carried: %.2f %.2f +%.0f (0.15 0.20 60)",now-T.t1,sp(),atk(),regen()) return 1 end
+S[12]=function() ok(is(sp(),.15) and is(atk(),.20) and math.abs(regen()-115)<3,"%.1f s after leaving, all three carried: %.2f %.2f +%.0f (0.15 0.20 115)",now-T.t1,sp(),atk(),regen()) return 1 end
 S[13]=function() ok(sp()==0 and atk()==0 and regen()<1 and rings()=="","%.1f s after: all gone (rings '%s')",now-T.t1,rings()) return 6 end
 S[14]=function() cast(at(4,-4)) return 1.6 end
 S[15]=function() cast(at(-4,-4)) return 1.6 end

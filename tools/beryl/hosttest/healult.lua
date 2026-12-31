@@ -54,12 +54,12 @@ local function slow() return at1(T.e,"MovementSpeedPercentDecrease") end
 local function armor() return at1(T.m,"PhysicalDamageReduction")-T.a0 end
 S[1]=function() T.fx={} put(T.m,at(0,0)) put(T.e,at(0,30)) beryl_auras.next=0 T.r0,T.a0=at1(T.m,"HealthRegen"),0 press() return .5 end
 S[2]=function() cast(at(4.5,-4.5)) return 1.7 end
-S[3]=function() ok(math.abs(regen()-120)<3,"one Heal pillar + carried: %.0f a second (24)",regen()/5) cast(at(-4.5,-4.5)) return 1.7 end
-S[4]=function() ok(math.abs(regen()-180)<3,"two + carried: %.0f a second (36)",regen()/5) cast(at(-4.5,4.5)) return 1.6 end
+S[3]=function() ok(math.abs(regen()-230)<3,"one Heal pillar + carried: %.0f a second (46)",regen()/5) cast(at(-4.5,-4.5)) return 1.7 end
+S[4]=function() ok(math.abs(regen()-345)<3,"two + carried: %.0f a second (69)",regen()/5) cast(at(-4.5,4.5)) return 1.6 end
 S[5]=function() cast(at(4.5,4.5)) return 1.6 end
 S[6]=function() cast(at(0,12.5)) return 1.2 end
-S[7]=function() ok(#beryl_pillars==5,"%d pillars stand (5), %.0f a second (60: four reach her, + carried)",#beryl_pillars,regen()/5) req(R,nAbilitySlot.R,at(0,0),3) return 1.6 end
-S[8]=function() p("%s",spots()) ok(math.abs(regen()-1080)<8,"R with five + carried: %.0f a second (216 = 6 x 12 x 3)",regen()/5) p("ALLDONE") return 99 end
+S[7]=function() ok(#beryl_pillars==5,"%d pillars stand (5), %.0f a second (115: four reach her, + carried)",#beryl_pillars,regen()/5) req(R,nAbilitySlot.R,at(0,0),3) return 1.6 end
+S[8]=function() p("%s",spots()) ok(math.abs(regen()-897)<8,"R with five + carried: %.0f a second (179 = 6 x 23 x 1.3)",regen()/5) p("ALLDONE") return 99 end
 if now>=T.at and S[T.step] then
   if T.step==0 and T.said then else T.said=T.step==0 end
   local ok,r=pcall(S[T.step]) if not ok then p('STEP %d ERROR %s',T.step,tostring(r)) r=1 end
