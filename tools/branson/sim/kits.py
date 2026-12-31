@@ -89,7 +89,7 @@ class Branson(Kit):
             if s.charge <= 0: s.spin = None; s.cast_lock = t + .25
             return True
         if s.bul:
-            if t >= s.bul: s.bul = None; s.taunt_at = t + (6 if s.pol.get("oldw") else s.cd(rk([8,7,6,5,4], r["W"]), st))   # W of 2026-12-30 evening
+            if t >= s.bul: s.bul = None; s.taunt_at = t + (6 if s.pol.get("oldw") else s.cd(rk([8,7,6,5,4], r["W"]), st)) + s.pol.get("wd", 0)   # wd = seconds he waits longer; W of 2026-12-30 evening
             else: return True
         if s.twirl:
             x = s.twirl
