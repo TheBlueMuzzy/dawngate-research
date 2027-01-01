@@ -2,6 +2,8 @@
 
 **Making or changing a shaper? Read `notes/new-shaper/HOW-TO.md` first** (set-up, animation, effects, sound, balance, tests, each with its why). Add to it when something new is learned.
 
+## ▶ NOW (PC, 2027-01-01): Branson buff, WAITING on Muzzy's pick (E slow + basics that grow with charge); last section of notes/new-shaper/BRANSON.md. Then simulate, build, test. PC copy: B:/Dawngate/Beryl-Dev (3 tools files there have uncommitted PC path fixes)
+
 ## ▶ NEWEST (laptop, 2026-12-31 ~04:00): BOTH SHAPERS ARE A WRAP [M: "i think these two shapers are a wrap"]
 - Beryl: carried auras on W (3 s), stun 0.35, Heal 5/8/12/17/23 (+7% Power), in R x1.3 like every aura (DECIDED, leave it), fixed 1.5 s drop gap, carried auras reach 10 m with thin rings at 10 / 9.5 / 9 (TESTED, in his client), fainter ground; shop core Devotion, Furor, Vengeance, offensive Adamance, Pestilence. OPEN: is the ground faint enough in the real game (five-pillar R)? Rules, back pocket and findings = last section of notes/new-shaper/BERYL.md. TESTED and installed 2026-12-31 ~04:00 (wicon, healult, own, ult): arm crystals in the colour of W, Heal. NOT SEEN in the real game yet: the crystals' glow (mod.json body, EmissiveLevel 1.3), the thin rings, how a 4 or 5 Heal pillar R feels (numbers: sim/ultheal.py after his match).
 - Branson: new numbers of 2026-12-30 night are in too (BRANSON.md, "BUILT 2026-12-30 night").

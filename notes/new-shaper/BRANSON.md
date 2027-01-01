@@ -520,3 +520,12 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - The pick of THE 50 CHARGE RULE is in: Q 55/90/120/155/185 (+45%), +45% at 100 charge · E 50/85/115/145/175 (+45%), +60%, cooldown 7/6.25/5.5/4.75/4 · Armor +2.6 and Magic Resist +0.5 a level (make.js stats). Before: Q 75 to 235 (+60%), +20% · E 70 to 210 (+65%), 11 to 7 s · +3.4, +1.
 - Match engine (rule.lua, rank 5, no Power): Q and E both 227 at 50 charge; 184 / 174 at 0; 267 / 280 at 100.
 - WAITS FOR: his "feel balance" notes from tonight's matches. Look first at: E every 4 s (too often?), damage with little Power, R burst against R hold.
+
+## His match on the PC, 2027-01-01 ~16:00 (bots, live log read; nothing changed in the mod yet)
+- [M] "I have pretty decent stats, yet can't kill or even stick to Nissa ... I couldnt' close out several kills, but it feels like he should have been able to. I think I need to buff him in some capacity. What bruiser stat block updates could I give him that would make him more of a threat?"
+- Log (botdefend lines; her Health, teammates' damage included): Nissa got away at 14% (15:52), 7% (34:54, he died), 2% (38:36, he died 10 s later). His build: Hope, Ambition, Inevitability, Subjugation, then Pride and Growth; about 90 Power; a level 20 basic is about 200 before Armor.
+- [C] finding: Power and the basics' 100% ratio match Petrus, Basko, Salous. The gap is STICKING: 390 speed against her 370 + her W (+60%, slows 35% weaker), no slow in his kit, E only dashes to a planted shield, no basics during W, Q spin, R.
+- Ideas shown: basics 2.4 -> 4 a level; speed 400; E slows; letting go of W powers the next basic. [C] suggested he try Impulse.
+- [M] then: "E slow is interesting, but how did you get to 30%? what about my autos deal more damage based on how much charge I have?" = interested, NOT a go.
+- [C] answer: 30% for 1.5 s was a guess; checked after: it about cancels her sprint averaged over its 3 s (estimate), others' slows are mostly 25 to 50% at max rank for 2 to 3 s on longer cooldowns. Refined: 20/22.5/25/27.5/30% by rank, 1.5 s. Charge basics INSTEAD of 2.4 -> 4 a level: up to +30% at 100 charge, nothing taken away at 0 (level 20: 200 / 230 / 259 at 0 / 50 / 100). Risk: charge never fades, so he may sit on 100 and not ult. NOT SIMULATED, waits for his pick.
+- Log warning to look into: Q_Slam.Tick, LineOfSight.cpp:533 "pObject->mOwnerID != kObjIDNone" (at least 3 times; effect in play unknown).
