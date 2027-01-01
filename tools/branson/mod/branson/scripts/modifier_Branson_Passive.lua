@@ -408,25 +408,58 @@ local function runShield( s, t )
     end
   end
 end
--- around spot (the planted shield he landed on), or around the point where his shield comes down, e.ahead in front of him
-M.Smash = function( s, eRank, spot )
-  local e, m = ability_Branson_E_Pull, modifier_Branson_Passive
+-- the way from him to aim (the cursor); the way he looks when it is on him
+M.Way = function( s, aim )
   local at, face = nGameObject.GetPosition( s.id ), nGameObject.GetFacing( s.id )
-  local flatly = math.max( 0.01, math.sqrt( face.x * face.x + face.y * face.y ) )
-  spot = spot or nVector.create( at.x + face.x / flatly * e.ahead, at.y + face.y / flatly * e.ahead, at.z )
-  local times = stronger( s, e.fullCharge )
+  local dx, dy = face.x, face.y
+  if aim ~= nil and ( aim.x - at.x ) ^ 2 + ( aim.y - at.y ) ^ 2 > 0.1 then dx, dy = aim.x - at.x, aim.y - at.y end
+  local long = math.max( 0.01, math.sqrt( dx * dx + dy * dy ) )
+  return at, dx / long, dy / long
+end
+M.TurnTo = function( s, aim )
+  local at, x, y = modifier_Branson_Passive.Way( s, aim )
+  nLocomotion.TurnToFacePosition( s.id, nVector.create( at.x + x * 5, at.y + y * 5, at.z ) )
+end
+-- E: everyone in the half circle from him towards aim, the middle of its flat side on him [M]
+M.Smash = function( s, eRank, aim )
+  local e, m = ability_Branson_E_Pull, modifier_Branson_Passive
+  local at, x, y = m.Way( s, aim )
+  local times, far = stronger( s, e.fullCharge ), e.radius[ 1 ]
   local slower = nAbility.GetRankedValue( e.slow, eRank ) + nAbility.GetRankedValue( e.slowCharged, eRank ) * s.charge / m.most
-  show( s, "branson_smash", spot )
-  for _, who in ipairs( near( s, spot, e.radius[ 1 ] ) ) do
-    show( s, "branson_hit_" .. m.colours[ 3 - s.held ], nil, who )
-    m.Hit( s, who, e.me, nAbility.GetRankedValue( e.damage, eRank ) * times, e.damageCoefficient * times, 3 - s.held )
-    if nGameObject.IsAlive( who ) and not nGameObject.IsStructure( who ) then
-      local params = nTable.CreateTable()
-      nTable.SetTableValue( params, "duration", e.slowLong )
-      nTable.SetTableValue( params, "slower", slower )
-      nModifier.RequestModifier( who, s.id, m.slowMod, s.p.snapshot, 1, kZeroVector, params )
+  local function spot( ahead, side ) return nVector.create( at.x + x * ahead - y * side, at.y + y * ahead + x * side, at.z ) end
+  show( s, "branson_smash", spot( far * 0.45, 0 ) )
+  for i = 0, 8 do local a = ( i / 8 - 0.5 ) * math.pi show( s, "branson_smash_edge", spot( math.cos( a ) * far, math.sin( a ) * far ) ) end   -- its rim, so he sees what it covers
+  for _, side in ipairs{ -0.5, 0.5 } do show( s, "branson_smash_edge", spot( 0, side * far ) ) end
+  for _, who in ipairs( near( s, at, far ) ) do
+    local to = nGameObject.GetPosition( who )
+    if ( to.x - at.x ) * x + ( to.y - at.y ) * y >= -0.75 then        -- half a body over the flat side still counts, as at the rim
+      show( s, "branson_hit_" .. m.colours[ 3 - s.held ], nil, who )
+      m.Hit( s, who, e.me, nAbility.GetRankedValue( e.damage, eRank ) * times, e.damageCoefficient * times, 3 - s.held )
+      if nGameObject.IsAlive( who ) and not nGameObject.IsStructure( who ) then
+        local params = nTable.CreateTable()
+        nTable.SetTableValue( params, "duration", e.slowLong )
+        nTable.SetTableValue( params, "slower", slower )
+        nModifier.RequestModifier( who, s.id, m.slowMod, s.p.snapshot, 1, kZeroVector, params )
+      end
     end
   end
+end
+-- Levelling an ability for the first time with its key makes the player's own game cast it too, about 0.1 s later (seen 2027-01-01: E, 94 ms). Not meant, so not heard.
+-- Looked at 20 times a second; a rank not seen yet is a new one too
+M.learnedFor = 0.4
+M.Ranks = function( s, t )
+  s.ranks = s.ranks or {}
+  for _, one in ipairs{ ability_Branson_Q_Slam.me, ability_Branson_E_Pull.me } do
+    local key, rank = tostring( one ), nAbility.GetAbilityRank( s.id, one ) or 0
+    local had = s.ranks[ key ]
+    if had == nil then s.ranks[ key ] = { rank = rank, at = -9 }
+    elseif had.rank ~= rank then s.ranks[ key ] = { rank = rank, at = had.rank == 0 and t or -9 } end
+  end
+end
+M.JustLearned = function( s, one )
+  local m, t = modifier_Branson_Passive, now()
+  m.Ranks( s, t )
+  return t - s.ranks[ tostring( one ) ].at < m.learnedFor
 end
 M.Silenced = function( id ) return ( nAttribute.GetAttributeValue( id, nAttributeType.Silence ) or 0 ) > 0 end
 
@@ -718,6 +751,7 @@ local function settleQ( s, t )
   end
 end
 M.KeyQ = function( s, abilityRank, spot )
+  if modifier_Branson_Passive.JustLearned( s, ability_Branson_Q_Slam.me ) then return end
   local key, t = s.q, now()
   key.rank = abilityRank
   local x = s.twirl
@@ -835,7 +869,7 @@ local function stats( s )
   setStat( s, "haste", "Haste", math.floor( part * m.HasteAt( s.id ) ) )
   local missing = alive( s.id ) and math.max( 0, 1 - nGameObject.GetHitPoints( s.id ) / most ) or 0
   setStat( s, "regen", "HealthRegen", math.floor( m.regen * most * missing * part + 0.5 ) )   -- the game counts it per 5 seconds
-  setStat( s, "slower", "MovementSpeedPercentDecrease", s.bulwark ~= nil and ability_Branson_W_Shields.slow or s.spin ~= nil and ability_Branson_R_Spin.slow or 0 )
+  setStat( s, "slower", "MovementSpeedPercentDecrease", s.spin ~= nil and ability_Branson_R_Spin.slow or 0 )
   setStat( s, "noAttack", "AutoAttackDisabled", ( s.bulwark ~= nil or s.spin ~= nil or s.twirl ~= nil ) and 1 or 0 )
   local off = m.most - nGameObject.GetMaxResourcePoints( s.id )
   if math.abs( off ) > 0.5 then
@@ -930,6 +964,7 @@ M.Step = function( s, t )
     modifier_Branson_Passive.Tidy( s )
   end
   s.alive = living
+  modifier_Branson_Passive.Ranks( s, t )
   if living then
     if direct( s, t ) then settle( s, t ) settleQ( s, t ) end
     runKeys( s, t )

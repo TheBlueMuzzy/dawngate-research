@@ -11,7 +11,6 @@ W.blockCharged = 0.10                        -- + this much of it at 100 charge
 W.taunt = { 1.4, 1.6, 1.8, 2, 2.2 }        -- as Rammus [M]. Seconds the taunt lasts, and so how long he can hold it: letting go or a stun ends both [M]
 W.tauntCharged = 0.8                         -- + this many seconds at 100 charge, by the charge he has when it starts [M]. taunt + this + 0.3 must stay under 3.5 (M.holds.w)
 W.radius = { 8 }                             -- the taunt's reach
-W.slow = 0.15                                -- he walks this much slower
 -- ===============================
 
 W.cooldown = { 8, 7, 6, 5, 4 }        -- only after a hold, from its end on, and then for the swap too [M]. A tap has none (endBulwark)

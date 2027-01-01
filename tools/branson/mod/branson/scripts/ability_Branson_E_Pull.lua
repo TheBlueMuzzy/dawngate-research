@@ -12,8 +12,7 @@ E.fullCharge = 0.6                    -- + this much at 100 charge: E gains the 
 E.slow = { 0.10, 0.125, 0.15, 0.175, 0.20 }  -- everyone hit walks this much slower at 0 charge ...
 E.slowCharged = { 0.10, 0.125, 0.15, 0.175, 0.20 }  -- ... + this much at 100: twice as strong. Rank 5 at 50 charge = 30% [M 2027-01-01: tied to charge, by rank]
 E.slowLong = 1.5                        -- seconds, whatever his charge
-E.radius = { 5.5 }                    -- the smash ...
-E.ahead = 4                           -- ... around a point this far in front of him, where his shield comes down [M]
+E.radius = { 9.5 }                      -- a half circle towards the cursor, the middle of its flat side on him [M 2027-01-01]. It reaches as far as the old circle did (5.5 m around a point 4 m ahead)
 E.cooldown = { 7, 6.25, 5.5, 4.75, 4 }
 E.speed = 65
 E.stopsShort = 2                      -- he lands this far behind the big shield, on the side he came from [M]; the smash is around the shield
@@ -23,7 +22,7 @@ E.windup = 0.25                       -- without a planted shield: from the key 
 
 E.faceTargetOnCreate = false             -- else the game turns him away as he casts: "in front" was behind him
 E.interfaceType = nAbilityInterfaceType.SelfCast
-E.castType = nAbilityCastType.Burst         -- the blue circle around him while he aims; while a shield is planted modifier_Branson_Screen draws one around that too
+E.castType = nAbilityCastType.Self          -- no blue circle around him: the smash is a half circle towards the cursor
 E.cooldownType = nCooldownType.Manual
 E.revealType = nAbilityRevealType.Always
 E.descriptors = nBit.Or( nDescriptors.IsAoE, nDescriptors.IsPhysicalDamage, nDescriptors.IsHighMobility )
@@ -70,7 +69,8 @@ end
 E[ nAbilityFns.Tick ] = function( p )
   local e, m, me = ability_Branson_E_Pull, modifier_Branson_Passive, p.myObjectID
   local s = m.State( me )
-  if s.bulwark ~= nil or s.spin ~= nil or s.throwing then return false end
+  if s.bulwark ~= nil or s.spin ~= nil or s.throwing or m.JustLearned( s, e.me ) then return false end
+  local aim = p.targetPosition                                                                              -- where the cursor was when he pressed
   local planted = s.shield ~= nil and ( s.shield.phase == "planted" or s.shield.phase == "out" )   -- from anywhere, wherever the cursor is [M]
   if planted and m.Rooted( me ) then return false end
   if s.shield ~= nil and not planted and s.shield.start + s.shield.long - nGameSimulator.GetGameTime() > e.waitsHome then return false end   -- too long to stand still for
@@ -79,11 +79,12 @@ E[ nAbilityFns.Tick ] = function( p )
     local waited = s.shield ~= nil
     while s.shield ~= nil do nThread.WaitForXSeconds( 0.03, p.snapshot ) end                             -- on its way home
     if not nGameObject.IsAlive( me ) or m.Stunned( me ) then return end
+    m.TurnTo( s, aim )
     nGameObject.SetAnimationState( me, m.SlamMove( me ) )
     if waited then nGameObject.SetOverlayAnimationState( me, m.SlamMove( me ) ) end                      -- instead of the arm that has just caught it
     nThread.WaitForXSeconds( e.windup, p.snapshot )
     if nGameObject.IsAlive( me ) and not m.Stunned( me ) and s.bulwark == nil and s.spin == nil then
-      m.Smash( s, p.rank )
+      m.Smash( s, p.rank, aim )
     end
     return
   end
@@ -110,8 +111,15 @@ E[ nAbilityFns.Tick ] = function( p )
   end
   s.pulling = nil
   if not nGameObject.IsAlive( me ) then return end
+  -- the cursor was near where he lands: at it. Else the way it pointed from where he started (on himself: the way he flew), or a cursor left behind would turn the smash around
   local at = nGameObject.GetPosition( me )
-  m.Smash( s, p.rank, ( at.x - to.x ) ^ 2 + ( at.y - to.y ) ^ 2 < ( e.stopsShort + 1 ) ^ 2 and to or nil )       -- at the shield; a wall stopped him: where he is
+  if aim == nil or ( aim.x - at.x ) ^ 2 + ( aim.y - at.y ) ^ 2 > e.radius[ 1 ] ^ 2 then
+    local x, y = aim ~= nil and aim.x - from.x or 0, aim ~= nil and aim.y - from.y or 0
+    if x * x + y * y < 1 then x, y = dx, dy end
+    aim = nVector.create( at.x + x, at.y + y, at.z )
+  end
+  m.TurnTo( s, aim )
+  m.Smash( s, p.rank, aim )                                                                                 -- from where he landed (or a wall stopped him) towards the cursor
 end
 E[ nAbilityFns.Deactivate ] = function( p )
   local s = branson and branson[ tostring( p.myObjectID ) ]

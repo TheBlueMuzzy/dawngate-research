@@ -48,8 +48,7 @@ A[ nAbilityFns.ClientEvent ] = function( p )
   branson_held = tonumber( string.sub( p.eventID, 3, 3 ) ) or 1
   branson_planted = string.sub( p.eventID, 4, 4 ) == "p"
   branson_ready = string.sub( p.eventID, 5, 5 ) == "r"
-  -- a blue circle around the planted shield: that is where E lands and smashes. castType Self should take the one around him away, but on hover it still shows (seen 2026-12-29)
-  ability_Branson_E_Pull.castType = branson_planted and nAbilityCastType.Self or nAbilityCastType.Burst
+  -- a small blue circle at the planted shield: that is where E takes him
   if branson_planted and branson_landing == nil then
     branson_landing = nEffect.CreateEffect( true, nUtil.GetAsset( "branson_landing.ServerEventDef" ), kObjIDNone, p.forcefieldLocation, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
   elseif not branson_planted and branson_landing ~= nil then
@@ -69,7 +68,7 @@ A[ nAbilityFns.ClientEvent ] = function( p )
 end
 -- every press of Q takes the cursor along: the one when the key comes up says where to throw (Beryl's Q does it so)
 A[ nAbilityFns.ClientOnAbilityRequest ] = function( p )
-  if p.abilityRequestAbilityGUID == ability_Branson_Q_Slam.me and p.myObjectID == nClient.GetMyPlayerObjectId() then
+  if ( p.abilityRequestAbilityGUID == ability_Branson_Q_Slam.me or p.abilityRequestAbilityGUID == ability_Branson_E_Pull.me ) and p.myObjectID == nClient.GetMyPlayerObjectId() then
     return kObjIDNone, nClient.GetMouseoverShootingPosition()
   end
   return p.abilityRequestTarget, p.abilityRequestTargetPosition
