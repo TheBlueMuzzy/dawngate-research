@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Branson charge scaling</title>
-<meta name="claude:search" content="An interactive scaling chart for Branson, a custom Dawngate shaper. Sliders for charge, level and Power redraw bars for every ability rank, showing what the rank gives and what charge adds on top. Also a per-charge summary table and an ult hold-time comparison. Steel bars with red charge extensions.">
+<title>Branson Grit scaling</title>
+<meta name="claude:search" content="An interactive scaling chart for Branson, a custom Dawngate shaper. Sliders for Grit, level and Power redraw bars for every ability rank, showing what the rank gives and what charge adds on top. Also a per-charge summary table and an ult hold-time comparison. Steel bars with red charge extensions.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17191b);--ink:light-dark(#16191c,#f1f2f2);--dim:light-dark(#565d63,#adb4b8);--base:light-dark(#59656e,#8d9aa3);--hot:light-dark(#dd3a22,#ff5f45);--rest:light-dark(#f6cfc8,#5a2b24);--line:light-dark(#d8dcde,#363b3f);--top:#dd3a22}
@@ -34,38 +34,38 @@ td b{color:var(--hot)}
 ul{padding-left:20px;max-width:72ch}
 @media(max-width:600px){.ctl{grid-template-columns:1fr 1fr}.ctl label:first-child{grid-column:1/-1}.pre{display:none}.r{grid-template-columns:70px 1fr 94px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--dim)}}
 </style></head><body>
-<header><h1>Your rank sets the floor. Charge builds on it.</h1>
-<p>Every number charge changes on Branson, 1 January 2027. Drag the charge bar and watch what you would hit for right now.</p></header>
+<header><h1>Your rank sets the floor. Grit builds on it.</h1>
+<p>Every number Grit changes on Branson, 1 January 2027. Drag the Grit bar and watch what you would hit for right now.</p></header>
 <div class="bar0"><div class="ctl">
-<label>Charge<output id="oc"></output><input id="charge" type="range" min="0" max="100" step="5"></label>
+<label>Grit<output id="oc"></output><input id="charge" type="range" min="0" max="100" step="5"></label>
 <label>Level<output id="ol"></output><input id="level" type="range" min="1" max="20"></label>
 <label>Power<output id="op"></output><input id="power" type="range" min="0" max="150" step="5"></label>
 <div class="pre" id="pre"></div></div></div>
 
 <section><h2>Damage and control</h2>
-<div class="key"><span style="--k:var(--base)">From rank or level</span><span style="--k:var(--hot)">Added by your charge now</span><span style="--k:var(--rest)">Still to gain at 100</span></div>
+<div class="key"><span style="--k:var(--base)">From rank or level</span><span style="--k:var(--hot)">Added by your Grit now</span><span style="--k:var(--rest)">Still to gain at 100</span></div>
 <div class="grid" id="g1"></div></section>
 
 <section><h2>Passive: Vanguard's Resolve</h2><div class="grid" id="g2"></div></section>
 
 <section><h2>R: spend it on healing or on the blast</h2>
-<p>R needs 100 charge and burns 25 a second. Each second you hold turns blast damage into healing. Totals before Armor and Magic Resistance, at your level and Power.</p>
+<p>R needs 100 Grit and burns 25 a second. Each second you hold turns blast damage into healing. Totals before Armor and Magic Resistance, at your level and Power.</p>
 <div class="grid" id="g3"></div></section>
 
-<section><h2>What 10 charge is worth</h2>
+<section><h2>What 10 Grit is worth</h2>
 <p>Lowest rank to highest rank, at the Power and level set above.</p>
 <table class="stack"><thead><tr><th>What</th><th>First rank</th><th>Last rank</th><th>Does it grow?</th></tr></thead><tbody id="tb"></tbody></table></section>
 
-<section><h2>How you build and lose charge</h2>
-<ul><li>1 charge = damage worth 2.7% of your maximum Health, of the type your held shield blocks, counted before resistances.</li>
-<li>Holding W: that damage builds 3 times the charge.</li><li>Minions and monsters count for 40%. Shapers and towers count in full.</li>
-<li>Charge never fades. Dying costs half. R spends it.</li></ul></section>
+<section><h2>How you build and lose Grit</h2>
+<ul><li>1 Grit = damage worth 2.7% of your maximum Health, only of the type your active shield blocks (physical with Sentinel, magical with Sanctum), counted before resistances.</li>
+<li>Holding W: that damage builds 3 times the Grit.</li><li>Minions and monsters count for 40%. Shapers and towers count in full.</li>
+<li>Grit never fades. Dying costs half. R spends it.</li></ul></section>
 <script>
 {
 const $=i=>document.getElementById(i),f=(x,d=0)=>(+x.toFixed(d)).toLocaleString('en-US'),R5=[1,2,3,4,5]
 const Q=[55,90,120,155,185],E=[50,85,115,145,175],SL=[10,12.5,15,17.5,20],BL=[50,55,60,65,70],TA=[1.4,1.6,1.8,2,2.2],HEAL=[.4,.5333,.6667],BLAST=[2.2,3.3,4.4],SPIN=[10,15,20]
 let S={charge:50,level:11,power:40}
-const PRE=[['Early',{level:6,power:10}],['Mid',{level:11,power:40}],['Late',{level:20,power:95}],['0 charge',{charge:0}],['50',{charge:50}],['100',{charge:100}]]
+const PRE=[['Early',{level:6,power:10}],['Mid',{level:11,power:40}],['Late',{level:20,power:95}],['0 Grit',{charge:0}],['50',{charge:50}],['100',{charge:100}]]
 $('pre').innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('')
 // rows: [name, at 0 charge, added at 100]
 const chart=(title,note,rows,u='',d=0)=>{const top=Math.max(...rows.map(r=>r[1]+r[2])),k=S.charge/100
@@ -76,17 +76,17 @@ function draw(){
  for(const k in S)$(k).value=S[k]
  $('oc').value=S.charge;$('ol').value=S.level;$('op').value=P
  const q=Q.map(x=>x+.45*P),e=E.map(x=>x+.45*P)
- $('g1').innerHTML=chart('Basic attack (new)','Up to +30% at 100 charge. Basics have no ranks, so level does that job. Shown at the Power set above.',[1,6,11,16,20].map(l=>['Level '+l,basic(l),basic(l)*.3]))
- +chart('E slow (new)','Lasts 1.5 seconds. Full charge doubles it, at every rank.',rk(SL,x=>x),'%',1)
- +chart('Q damage','Spin and slam together. +45% of Power, then up to +45% with charge.',rk(q,x=>x*.45))
- +chart('E damage','+45% of Power, then up to +60% with charge: E gains the most.',rk(e,x=>x*.6))
- +chart('W block','Less damage taken of the held type. Charge adds the same 10 points at every rank.',rk(BL,()=>10),'%')
- +chart('W taunt, and how long you can hold','Charge adds the same 0.8 seconds at every rank.',rk(TA,()=>.8),' s',1)
+ $('g1').innerHTML=chart('Basic attack (new)','Up to +30% at 100 Grit. Basics have no ranks, so level does that job. Shown at the Power set above.',[1,6,11,16,20].map(l=>['Level '+l,basic(l),basic(l)*.3]))
+ +chart('E slow (new)','Lasts 1.5 seconds. Full Grit doubles it, at every rank.',rk(SL,x=>x),'%',1)
+ +chart('Q damage','Spin and slam together. +45% of Power, then up to +45% with Grit.',rk(q,x=>x*.45))
+ +chart('E damage','+45% of Power, then up to +60% with Grit: E gains the most.',rk(e,x=>x*.6))
+ +chart('W block','Less damage taken of the type the active shield blocks. Grit adds the same 10 points at every rank.',rk(BL,()=>10),'%')
+ +chart('W taunt, and how long you can hold','Grit adds the same 0.8 seconds at every rank.',rk(TA,()=>.8),' s',1)
  const reg=m=>.06*hp()*m
- $('g2').innerHTML=chart('Haste','Nothing at 0 charge. The full amount grows with level.',[1,6,11,16,20].map(l=>['Level '+l,0,haste(l)]))
+ $('g2').innerHTML=chart('Haste','Nothing at 0 Grit. The full amount grows with level.',[1,6,11,16,20].map(l=>['Level '+l,0,haste(l)]))
  +chart('Health Regen, per 5 seconds','On top of his normal regen. Grows the more Health you are missing. Base Health at your level; items add more.',[[25,.25],[50,.5],[75,.75]].map(([n,m])=>[n+'% lost',0,reg(m)]))
  const bars=(t,note,fn,c,u)=>{const all=[0,1,2,3,4].map(fn),top=Math.max(...all);return `<div><h3>${t}</h3><p class="note">${note}</p>${all.map((v,i)=>`<div class="r"><span>${i} s</span><div class="t"><i class="${c}" style="width:${v/top*100}%"></i></div><span class="v">${f(v)}${u}</span></div>`).join('')}</div>`}
- $('g3').innerHTML=[0,1,2].map(r=>bars(`Rank ${r+1}: healing`,`${HEAL[r].toFixed(2)}% of maximum Health per charge burned.`,t=>25*t*HEAL[r]/100*hp(),'b','')+bars(`Rank ${r+1}: damage`,`Blast: ${BLAST[r]} per charge left. Spin: ${SPIN[r]} twice a second. Plus Power.`,t=>t*2*(SPIN[r]+.05*P)+(t<4?(100-25*t)*BLAST[r]+.6*P:0),'c','')).join('')
+ $('g3').innerHTML=[0,1,2].map(r=>bars(`Rank ${r+1}: healing`,`${HEAL[r].toFixed(2)}% of maximum Health per Grit burned.`,t=>25*t*HEAL[r]/100*hp(),'b','')+bars(`Rank ${r+1}: damage`,`Blast: ${BLAST[r]} per Grit left. Spin: ${SPIN[r]} twice a second. Plus Power.`,t=>t*2*(SPIN[r]+.05*P)+(t<4?(100-25*t)*BLAST[r]+.6*P:0),'c','')).join('')
  const row=(n,a,b,d,u,g)=>`<tr><td data-l="What">${n}</td><td data-l="First rank"><b>+${f(a,d)}${u}</b></td><td data-l="Last rank"><b>+${f(b,d)}${u}</b></td><td data-l="Does it grow?">${g}</td></tr>`
  $('tb').innerHTML=row('Basic attack',basic(1)*.03,basic(20)*.03,1,' damage','Yes, with level and Power')
  +row('Q damage',q[0]*.045,q[4]*.045,1,' damage','Yes, with rank and Power')

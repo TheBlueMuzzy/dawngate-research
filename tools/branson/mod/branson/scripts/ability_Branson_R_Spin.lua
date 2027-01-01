@@ -56,6 +56,8 @@ R[ nAbilityFns.TranslateToken ] = function( p )
   elseif p.token == "healsAll" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank ) * nGameObject.GetMaxHitPoints( p.myObjectID )
   elseif p.token == "shred" then p.translatedToken = r.shredMost * 100
   elseif p.token == "heals" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank )
+  elseif p.token == "healsFull" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank ) * r.needs
+  elseif p.token == "longest" then p.translatedToken = r.needs / r.drain
   elseif p.token == "needs" then p.translatedToken = r.needs end
   return p.translatedToken
 end
