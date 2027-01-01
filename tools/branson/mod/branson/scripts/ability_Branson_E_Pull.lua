@@ -9,6 +9,9 @@ local E = ability_Branson_E_Pull
 E.damage = { 50, 85, 115, 145, 175 }   -- the type of the shield he isn't holding [M]
 E.damageCoefficient = 0.45            -- + this much of his Power
 E.fullCharge = 0.6                    -- + this much at 100 charge: E gains the most from it [M]. With Q: an average area ability at 50 charge, less at 0, more at 100 [M] (tools/branson/sim/charge50.py)
+E.slow = { 0.10, 0.125, 0.15, 0.175, 0.20 }  -- everyone hit walks this much slower at 0 charge ...
+E.slowCharged = { 0.10, 0.125, 0.15, 0.175, 0.20 }  -- ... + this much at 100: twice as strong. Rank 5 at 50 charge = 30% [M 2027-01-01: tied to charge, by rank]
+E.slowLong = 1.5                        -- seconds, whatever his charge
 E.radius = { 5.5 }                    -- the smash ...
 E.ahead = 4                           -- ... around a point this far in front of him, where his shield comes down [M]
 E.cooldown = { 7, 6.25, 5.5, 4.75, 4 }
@@ -49,7 +52,10 @@ E[ nAbilityFns.TranslateToken ] = function( p )
   p.translatedToken = 0
   if p.token == "damage" then p.translatedToken = nAbility.GetRankedValue( e.damage, p.rank )
   elseif p.token == "addDamage" then p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * e.damageCoefficient
-  elseif p.token == "charge" then p.translatedToken = e.fullCharge * 100 end
+  elseif p.token == "charge" then p.translatedToken = e.fullCharge * 100
+  elseif p.token == "slow" then p.translatedToken = nAbility.GetRankedValue( e.slow, p.rank ) * 100
+  elseif p.token == "slowFull" then p.translatedToken = ( nAbility.GetRankedValue( e.slow, p.rank ) + nAbility.GetRankedValue( e.slowCharged, p.rank ) ) * 100
+  elseif p.token == "slowLong" then p.translatedToken = e.slowLong end
   return p.translatedToken
 end
 E[ nAbilityFns.GetIcon ] = function( p )

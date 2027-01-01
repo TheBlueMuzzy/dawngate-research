@@ -37,6 +37,7 @@ M.screen = nUtil.SPID( "modifier_Branson_Screen" )
 M.qBack = nUtil.SPID( "ability_Branson_Q_Back" )
 M.hookMod = nUtil.SPID( "modifier_Branson_Hook" )
 M.tauntMod = nUtil.SPID( "modifier_Branson_Taunt" )
+M.slowMod = nUtil.SPID( "modifier_Branson_Slow" )
 M.types = { nDescriptors.IsPhysicalDamage, nDescriptors.IsMagicalDamage }
 M.resists = { "PhysicalDamageReduction", "MagicalDamageReduction" }
 M.shreds = { "ArmorReductionPercentDecrease", "MagicResistReductionPercentDecrease" }
@@ -81,6 +82,7 @@ M[ nAbilityFns.TranslateToken ] = function( p )
   p.translatedToken = 0
   if p.token == "haste" then p.translatedToken = m.HasteAt( p.myObjectID )
   elseif p.token == "regen" then p.translatedToken = m.regen * 100
+  elseif p.token == "basic" then p.translatedToken = ability_Branson_Basic.fullCharge * 100
   elseif p.token == "charge" then p.translatedToken = s and s.charge or nGameObject.GetResourcePoints( p.myObjectID ) end
   return p.translatedToken
 end
@@ -413,10 +415,17 @@ M.Smash = function( s, eRank, spot )
   local flatly = math.max( 0.01, math.sqrt( face.x * face.x + face.y * face.y ) )
   spot = spot or nVector.create( at.x + face.x / flatly * e.ahead, at.y + face.y / flatly * e.ahead, at.z )
   local times = stronger( s, e.fullCharge )
+  local slower = nAbility.GetRankedValue( e.slow, eRank ) + nAbility.GetRankedValue( e.slowCharged, eRank ) * s.charge / m.most
   show( s, "branson_smash", spot )
   for _, who in ipairs( near( s, spot, e.radius[ 1 ] ) ) do
     show( s, "branson_hit_" .. m.colours[ 3 - s.held ], nil, who )
     m.Hit( s, who, e.me, nAbility.GetRankedValue( e.damage, eRank ) * times, e.damageCoefficient * times, 3 - s.held )
+    if nGameObject.IsAlive( who ) and not nGameObject.IsStructure( who ) then
+      local params = nTable.CreateTable()
+      nTable.SetTableValue( params, "duration", e.slowLong )
+      nTable.SetTableValue( params, "slower", slower )
+      nModifier.RequestModifier( who, s.id, m.slowMod, s.p.snapshot, 1, kZeroVector, params )
+    end
   end
 end
 M.Silenced = function( id ) return ( nAttribute.GetAttributeValue( id, nAttributeType.Silence ) or 0 ) > 0 end

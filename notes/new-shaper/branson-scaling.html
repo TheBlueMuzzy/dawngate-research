@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branson charge scaling</title>
+<meta name="claude:search" content="An interactive scaling chart for Branson, a custom Dawngate shaper. Sliders for charge, level and Power redraw bars for every ability rank, showing what the rank gives and what charge adds on top. Also a per-charge summary table and an ult hold-time comparison. Steel bars with red charge extensions.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191b);--ink:light-dark(#16191c,#f1f2f2);--dim:light-dark(#565d63,#adb4b8);--base:light-dark(#59656e,#8d9aa3);--hot:light-dark(#dd3a22,#ff5f45);--rest:light-dark(#f6cfc8,#5a2b24);--line:light-dark(#d8dcde,#363b3f);--top:#dd3a22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+header,section{padding:clamp(24px,4vw,48px) max(5vw,16px,(100vw - 1240px)/2)}
+header{background:var(--top);color:#fff}
+h1,h2,h3{font-family:"Saira Condensed",Saira,sans-serif;line-height:1.05;margin-block:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:32px;margin-bottom:8px}h3{font-size:22px}
+p{max-width:68ch;margin-block:8px}
+.bar0{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg);padding:10px max(5vw,16px)}
+.ctl{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px 24px;max-width:1240px;margin:auto}
+label{display:block;font-weight:600}output{float:right;font-size:20px;line-height:1.2}
+input{width:100%;height:32px;accent-color:#ff5f45;margin:0}
+.pre{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:0 14px;border:1px solid currentColor;background:none;color:inherit;font:600 15px Saira,sans-serif;border-radius:4px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #ff5f45;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:36px 48px;margin-top:20px}
+.grid h3{border-top:3px solid var(--ink);padding-top:10px}
+.note{color:var(--dim);font-size:15px;margin:4px 0 10px}
+.r span:first-child{white-space:nowrap}
+.r{display:grid;grid-template-columns:74px 1fr 112px;gap:10px;align-items:center;margin:6px 0}
+.t{display:flex;height:24px;background:none}
+.t i{display:block;height:100%}.b{background:var(--base)}.c{background:var(--hot)}.m{background:var(--rest)}
+.v{font-weight:600;font-variant-numeric:tabular-nums}.v small{display:block;font-weight:400;font-size:13px;color:var(--dim);line-height:1.2}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px}.key span::before{content:"";display:inline-block;width:22px;height:14px;margin-right:8px;vertical-align:-1px;background:var(--k)}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td b{color:var(--hot)}
+ul{padding-left:20px;max-width:72ch}
+@media(max-width:600px){.ctl{grid-template-columns:1fr 1fr}.ctl label:first-child{grid-column:1/-1}.pre{display:none}.r{grid-template-columns:70px 1fr 94px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--dim)}}
+</style></head><body>
+<header><h1>Your rank sets the floor. Charge builds on it.</h1>
+<p>Every number charge changes on Branson, 1 January 2027. Drag the charge bar and watch what you would hit for right now.</p></header>
+<div class="bar0"><div class="ctl">
+<label>Charge<output id="oc"></output><input id="charge" type="range" min="0" max="100" step="5"></label>
+<label>Level<output id="ol"></output><input id="level" type="range" min="1" max="20"></label>
+<label>Power<output id="op"></output><input id="power" type="range" min="0" max="150" step="5"></label>
+<div class="pre" id="pre"></div></div></div>
+
+<section><h2>Damage and control</h2>
+<div class="key"><span style="--k:var(--base)">From rank or level</span><span style="--k:var(--hot)">Added by your charge now</span><span style="--k:var(--rest)">Still to gain at 100</span></div>
+<div class="grid" id="g1"></div></section>
+
+<section><h2>Passive: Vanguard's Resolve</h2><div class="grid" id="g2"></div></section>
+
+<section><h2>R: spend it on healing or on the blast</h2>
+<p>R needs 100 charge and burns 25 a second. Each second you hold turns blast damage into healing. Totals before Armor and Magic Resistance, at your level and Power.</p>
+<div class="grid" id="g3"></div></section>
+
+<section><h2>What 10 charge is worth</h2>
+<p>Lowest rank to highest rank, at the Power and level set above.</p>
+<table class="stack"><thead><tr><th>What</th><th>First rank</th><th>Last rank</th><th>Does it grow?</th></tr></thead><tbody id="tb"></tbody></table></section>
+
+<section><h2>How you build and lose charge</h2>
+<ul><li>1 charge = damage worth 2.7% of your maximum Health, of the type your held shield blocks, counted before resistances.</li>
+<li>Holding W: that damage builds 3 times the charge.</li><li>Minions and monsters count for 40%. Shapers and towers count in full.</li>
+<li>Charge never fades. Dying costs half. R spends it.</li></ul></section>
+<script>
+{
+const $=i=>document.getElementById(i),f=(x,d=0)=>(+x.toFixed(d)).toLocaleString('en-US'),R5=[1,2,3,4,5]
+const Q=[55,90,120,155,185],E=[50,85,115,145,175],SL=[10,12.5,15,17.5,20],BL=[50,55,60,65,70],TA=[1.4,1.6,1.8,2,2.2],HEAL=[.4,.5333,.6667],BLAST=[2.2,3.3,4.4],SPIN=[10,15,20]
+let S={charge:50,level:11,power:40}
+const PRE=[['Early',{level:6,power:10}],['Mid',{level:11,power:40}],['Late',{level:20,power:95}],['0 charge',{charge:0}],['50',{charge:50}],['100',{charge:100}]]
+$('pre').innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('')
+// rows: [name, at 0 charge, added at 100]
+const chart=(title,note,rows,u='',d=0)=>{const top=Math.max(...rows.map(r=>r[1]+r[2])),k=S.charge/100
+ return `<div><h3>${title}</h3><p class="note">${note}</p>${rows.map(([n,a,b])=>`<div class="r"><span>${n}</span><div class="t"><i class="b" style="width:${a/top*100}%"></i><i class="c" style="width:${b*k/top*100}%"></i><i class="m" style="width:${b*(1-k)/top*100}%"></i></div><span class="v">${f(a+b*k,d)}${u}<small>${f(a,d)} to ${f(a+b,d)}${u}</small></span></div>`).join('')}</div>`}
+const basic=l=>59+2.4*(l-1)+S.power,haste=l=>10+20*(l-1)/19,hp=()=>515+77*(S.level-1)
+function draw(){
+ const P=S.power,rk=(a,g)=>R5.map((r,i)=>['Rank '+r,a[i],g(a[i],i)])
+ for(const k in S)$(k).value=S[k]
+ $('oc').value=S.charge;$('ol').value=S.level;$('op').value=P
+ const q=Q.map(x=>x+.45*P),e=E.map(x=>x+.45*P)
+ $('g1').innerHTML=chart('Basic attack (new)','Up to +30% at 100 charge. Basics have no ranks, so level does that job. Shown at the Power set above.',[1,6,11,16,20].map(l=>['Level '+l,basic(l),basic(l)*.3]))
+ +chart('E slow (new)','Lasts 1.5 seconds. Full charge doubles it, at every rank.',rk(SL,x=>x),'%',1)
+ +chart('Q damage','Spin and slam together. +45% of Power, then up to +45% with charge.',rk(q,x=>x*.45))
+ +chart('E damage','+45% of Power, then up to +60% with charge: E gains the most.',rk(e,x=>x*.6))
+ +chart('W block','Less damage taken of the held type. Charge adds the same 10 points at every rank.',rk(BL,()=>10),'%')
+ +chart('W taunt, and how long you can hold','Charge adds the same 0.8 seconds at every rank.',rk(TA,()=>.8),' s',1)
+ const reg=m=>.06*hp()*m
+ $('g2').innerHTML=chart('Haste','Nothing at 0 charge. The full amount grows with level.',[1,6,11,16,20].map(l=>['Level '+l,0,haste(l)]))
+ +chart('Health Regen, per 5 seconds','On top of his normal regen. Grows the more Health you are missing. Base Health at your level; items add more.',[[25,.25],[50,.5],[75,.75]].map(([n,m])=>[n+'% lost',0,reg(m)]))
+ const bars=(t,note,fn,c,u)=>{const all=[0,1,2,3,4].map(fn),top=Math.max(...all);return `<div><h3>${t}</h3><p class="note">${note}</p>${all.map((v,i)=>`<div class="r"><span>${i} s</span><div class="t"><i class="${c}" style="width:${v/top*100}%"></i></div><span class="v">${f(v)}${u}</span></div>`).join('')}</div>`}
+ $('g3').innerHTML=[0,1,2].map(r=>bars(`Rank ${r+1}: healing`,`${HEAL[r].toFixed(2)}% of maximum Health per charge burned.`,t=>25*t*HEAL[r]/100*hp(),'b','')+bars(`Rank ${r+1}: damage`,`Blast: ${BLAST[r]} per charge left. Spin: ${SPIN[r]} twice a second. Plus Power.`,t=>t*2*(SPIN[r]+.05*P)+(t<4?(100-25*t)*BLAST[r]+.6*P:0),'c','')).join('')
+ const row=(n,a,b,d,u,g)=>`<tr><td data-l="What">${n}</td><td data-l="First rank"><b>+${f(a,d)}${u}</b></td><td data-l="Last rank"><b>+${f(b,d)}${u}</b></td><td data-l="Does it grow?">${g}</td></tr>`
+ $('tb').innerHTML=row('Basic attack',basic(1)*.03,basic(20)*.03,1,' damage','Yes, with level and Power')
+ +row('Q damage',q[0]*.045,q[4]*.045,1,' damage','Yes, with rank and Power')
+ +row('E damage',e[0]*.06,e[4]*.06,1,' damage','Yes, with rank and Power')
+ +row('E slow',1,2,1,' points','Yes, with rank')
+ +row('W block',1,1,1,' point','No, the same at every rank')
+ +row('W taunt',.08,.08,2,' s','No, the same at every rank')
+ +row('R blast',BLAST[0]*10,BLAST[2]*10,0,' damage','Yes, with rank')
+ +row('R healing',HEAL[0]*10,HEAL[2]*10,1,'% of max Health','Yes, with rank')
+ +row('Haste',1,3,1,'','Yes, with level')
+ +row('Health Regen at half Health',.06*515*.5/10,.06*1978*.5/10,1,' per 5 s','Yes, with maximum Health')
+}
+for(const k in S)$(k).addEventListener('input',e=>{S[k]=+e.target.value;draw()})
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){Object.assign(S,PRE[b.dataset.i][1]);draw()}})
+const hot=window.claude?.hot,start=d=>{for(const k in S)if(Number.isFinite(d?.[k]))S[k]=d[k];draw()}
+hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data??{})
+}
+</script></body></html>
