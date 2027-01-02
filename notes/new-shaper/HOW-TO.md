@@ -82,3 +82,12 @@ Paths: repo = `dev/research/dawngate`; launcher source = `C:/Games/Beryl-Dev/sou
 - **Match tests read their file anew at every step**: a local is gone in the next step, keep things in T. And give every "nobody was taken" check a counter-check that must be taken (2026-12-30: two checks passed for nothing).
 - **Pinched elbows, wrists (candy wrapper)** [M]: a bone twisted against its neighbour thins the mesh there. No spare twist bones in the game's skeletons, so put `even: true` on every borrowed or posed move, and run `node tools/branson/art/twist.js` (over 60 degrees at a joint = look at it). Still thin with little twist? Then the model itself is thin there: compare with the source (BRANSON: fit.py FULL).
 - **After a launcher change rebuild all three**: start-client.exe, mapsetup.exe (match tests), modc. An old mapsetup leaves the mod out and every match test fails with "nil value" (2026-12-30; fill.sh now stops there).
+
+## Ability texts (looked up in the game's own 35 shapers, 2027-01-01)
+- Length: about 50 words an ability (Q 53, W 55, E 50, R 50), passive 33; long ones 60 to 95.
+- Starts with the shaper's name and a verb. Parts get a yellow label with a colon, never bold: First Cast: / Recast: / Passive: / Active: (Passive comes first). Blank line between parts.
+- Yellow (#FFFF99) = a number that grows with rank; green (#55FF55) = (+Power). Always say physical or magical.
+- No edge cases, no explaining of how it looks. Limits as Marah and Sakari say them: "can't have more than 2 active at a time", "may store up to 2".
+- Rank-up lines: ~rankUpText<label>.<token>~ with the game's own labels where one fits: 0x0f7cd85d Damage, 0x0f7e4e34 Secondary Damage, 0x0f7e9201 Healing, 0x0f7cd85e Shield, 0x0f7cd85f Movement Speed Bonus, 0x0f7e4f78 Movement Speed Reduction, 0x10078a85 Attack Speed Increase, 0x0f7e5279 Armor and Magic Resist Bonus, 0x0f7e8b41 Percent Damage Reduction.
+- Use one word for one thing in the whole kit, and check that the game does not already use it for something else.
+- Show Muzzy the texts first; they go in the mod after his OK.

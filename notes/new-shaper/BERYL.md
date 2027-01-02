@@ -679,3 +679,13 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 ### Healing DECIDED: as in the match of 02:53 (2026-12-31 ~04:15)
 - [M] "whatever I just played was correct leave that." = Heal 5/8/12/17/23 (+7% Power), in R x1.3 like the other auras. The 8 to 12 and the R bonus are gone. Don't touch the healing again unless he asks.
 - TESTED (healult, wicon, own) and installed 2026-12-31, with the arm crystals.
+
+### PROPOSED 2027-01-01: shorter ability texts in the shipped kits' layout (waits for his OK, NOT in the mod)
+- [M] "lets' go through Beryl with the same rewrite based on what you learned from looking at other shapers kit displays". Pattern: HOW-TO.md, "Ability texts". Numbers are rank 1, ** = yellow (grows with rank).
+- Checked in the scripts: auras reach Shapers only (players 0 to 9, no minions); carried auras do not count for Bedrock; the Heal aura's Armor loss builds up once a second to its limit.
+- Bedrock (passive): Beryl gains **3** Armor and Magic Resistance for each other Shaper, ally or enemy, in each of her pillars' auras. The bonus lasts 2 seconds after they leave.
+- Q Pillar: Beryl slams a pillar down at target location, dealing **30** (+Power) physical damage to nearby enemies. The pillar blocks movement, stands for **5** seconds and has the aura chosen with Attune (Speed by default). || Beryl gains a pillar every **10** seconds and may store up to **2**. She can't have more than **2** standing at a time: placing another destroys the oldest.
+- W Attune: Passive: Beryl carries the aura of any of her pillars she stands in, and keeps it for 3 seconds after leaving. || Active: Beryl switches the aura of her next pillars. Auras only affect Shapers, and auras of the same type stack. || Speed: Allies gain **7%** Movement Speed, enemies lose **12%**. | Heal: Allies regenerate **5** (+Power) Health per second, enemies gradually lose up to **8%** Armor and Magic Resistance. | Attack: Allies gain **8%** Attack Speed, enemies lose **7%**.
+- E Shatter: Beryl shatters the pillar nearest the cursor, dealing **40** (+Power) physical damage to nearby enemies and stunning them for 0.35 seconds. Minions take 2 times the damage but aren't stunned.
+- R Henge: Requires a standing pillar. || Beryl tears up all of her pillars and slams them down in a ring around target location, dealing **150** (+Power) physical damage once to each enemy hit. For 6 seconds, her pillars' auras are larger and 30% stronger.
+- Left out on purpose: the warning ring, the small blue ring, the shaking pillar, "no cooldown", "can still be shattered", the Armor loss per second. Rank-up label "Pillars Held" -> "Maximum Pillars" (the game says "Maximum Trees" for Marah).
