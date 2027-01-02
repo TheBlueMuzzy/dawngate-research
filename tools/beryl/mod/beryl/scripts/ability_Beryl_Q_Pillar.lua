@@ -87,10 +87,6 @@ Q[ nAbilityFns.TranslateToken ] = function( p )
     p.translatedToken = q.Hasted( p.myObjectID, nAbility.GetRankedValue( q.refill, p.rank ) )
   elseif p.token == "lifespan" then
     p.translatedToken = nAbility.GetRankedValue( q.lifespan, p.rank )
-  elseif p.token == "speed" then
-    p.translatedToken = nAbility.GetRankedValue( ability_Beryl_W_Aura.allySpeed, ability_Beryl_W_Aura.Rank( p.myObjectID ) ) * 100
-  elseif p.token == "slow" then
-    p.translatedToken = nAbility.GetRankedValue( ability_Beryl_W_Aura.enemySlow, ability_Beryl_W_Aura.Rank( p.myObjectID ) ) * 100
   end
   return p.translatedToken
 end

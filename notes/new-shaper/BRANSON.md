@@ -574,3 +574,7 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - Out: the stand-in shields from before his art (make.js + 7 files), old orbit, link and chain_wave art, three effects nothing showed (branson_hooked, branson_motes_arm_*), eight text numbers no text asks for. No number of the kit changed. All of it is in git before this commit.
 - mod.json before and after compared: only those effects and that picture are gone. Match tests texts, w, q, r, passive, half, charge, hold pass.
 - W by rank, corrected: the flat +10 points of block is worth MORE with rank (damage let through 50 > 40 at rank 1 = 20% less, 30 > 20 at rank 5 = 33% less); only the flat +0.8 s of taunt is worth less (+57% at rank 1, +36% at rank 5). DECIDED [M: "1.a"]: leave it, the Grit bonus of W is the same at every rank.
+
+### PULL TEXTS 2027-01-01 night: in Kahgen's words, Shapers only
+- [M] "check kahgen's wording on his hook, and use somethign similar". Kahgen: "When the hook reaches its final destination it returns to Kahgen, pulling all enemies struck along with it."
+- Pull Back said "enemies": wrong, the pulls take Shapers only [M] (M.Hook's callers, hosttest/minion). Q, Pull Back and R now: "returns to Branson, pulling all enemy Shapers struck along with it". Tests texts and minion pass. Needs Restart Beryl.

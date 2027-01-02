@@ -689,3 +689,9 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - E Shatter: Beryl shatters the pillar nearest the cursor, dealing **40** (+Power) physical damage to nearby enemies and stunning them for 0.35 seconds. Minions take 2 times the damage but aren't stunned.
 - R Henge: Requires a standing pillar. || Beryl tears up all of her pillars and slams them down in a ring around target location, dealing **150** (+Power) physical damage once to each enemy hit. For 6 seconds, her pillars' auras are larger and 30% stronger.
 - Left out on purpose: the warning ring, the small blue ring, the shaking pillar, "no cooldown", "can still be shattered", the Armor loss per second. Rank-up label "Pillars Held" -> "Maximum Pillars" (the game says "Maximum Trees" for Marah).
+
+### BUILT 2027-01-01 night (PC): Beryl's new texts are in, Shatter does double to monsters. Needs Restart Beryl
+- [M] on the draft: "1.a/b" = in, with the monsters added. "E - minions and neutral monsters, right? if not, it should be. I want her to POSSIBLY be able to jungle honestly."
+- E: was minions only. Now camps (small and big monsters) and Parasite too: E.IsMonster. [C] monsters KEEP the 0.35 s stun (it helps her jungle), minions still have none. Text: "Minions and creatures take 2 times the damage. Minions are not stunned." ("minions and creatures" = the game's words).
+- For jungling later: her auras and Bedrock only count Shapers, so monsters give her no Armor and the Heal aura takes none of theirs. She does heal herself in it. Her clear is NOT simulated.
+- Q answers two text numbers less (speed, slow: no text asks). Tests: new monsters (damage and stun by kind, every number in the texts), stun, explode pass. NOT SEEN in the real client.
