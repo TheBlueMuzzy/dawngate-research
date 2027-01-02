@@ -71,9 +71,6 @@ Q[ nAbilityFns.TranslateToken ] = function( p )
   p.translatedToken = 0
   if p.token == "damage" then p.translatedToken = nAbility.GetRankedValue( q.damage, p.rank )
   elseif p.token == "addDamage" then p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * q.damageCoefficient
-  elseif p.token == "spinShare" then p.translatedToken = q.spinShare * 100
-  elseif p.token == "slamShare" then p.translatedToken = ( 1 - q.spinShare ) * 100
-  elseif p.token == "planted" then p.translatedToken = q.planted
   elseif p.token == "charge" then p.translatedToken = q.fullCharge * 100 end
   return p.translatedToken
 end

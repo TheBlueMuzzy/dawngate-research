@@ -38,7 +38,6 @@ W[ nAbilityFns.TranslateToken ] = function( p )
   p.translatedToken = 0
   if p.token == "block" then p.translatedToken = nAbility.GetRankedValue( w[ p.token ], p.rank ) * 100
   elseif p.token == "more" then p.translatedToken = w.blockCharged * 100
-  elseif p.token == "charges" then p.translatedToken = w.charges
   elseif p.token == "longer" then p.translatedToken = w.tauntCharged
   elseif p.token == "taunt" then p.translatedToken = nAbility.GetRankedValue( w.taunt, p.rank ) end
   return p.translatedToken

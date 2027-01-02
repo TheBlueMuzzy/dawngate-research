@@ -81,7 +81,6 @@ M[ nAbilityFns.TranslateToken ] = function( p )
   local m, s = modifier_Branson_Passive, branson and branson[ tostring( p.myObjectID ) ]
   p.translatedToken = 0
   if p.token == "haste" then p.translatedToken = m.HasteAt( p.myObjectID )
-  elseif p.token == "regen" then p.translatedToken = m.regen * 100
   elseif p.token == "basic" then p.translatedToken = ability_Branson_Basic.fullCharge * 100
   elseif p.token == "charge" then p.translatedToken = s and s.charge or nGameObject.GetResourcePoints( p.myObjectID ) end
   return p.translatedToken
@@ -864,7 +863,6 @@ local function stats( s )
     local want = s.spin ~= nil and all / 2 or ( kind == s.held and all or 0 )
     setStat( s, "resist" .. kind, m.resists[ kind ], want - bonus[ kind ] )
   end
-  s.bonus = all
   local part, most = s.charge / m.most, math.max( 1, nGameObject.GetMaxHitPoints( s.id ) )
   setStat( s, "haste", "Haste", math.floor( part * m.HasteAt( s.id ) ) )
   local missing = alive( s.id ) and math.max( 0, 1 - nGameObject.GetHitPoints( s.id ) / most ) or 0

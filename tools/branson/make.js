@@ -1,53 +1,9 @@
-// Makes Branson's mod.json and his stand-in shields: node tools/branson/make.js
+// Makes Branson's mod.json: node tools/branson/make.js
 // Colours, texts, effects and base stats are here; the kit's numbers are at the top of each file in mod/branson/scripts.
-const fs = require('fs'), path = require('path'), zlib = require('zlib')
+const fs = require('fs'), path = require('path')
 const mod = path.join(__dirname, 'mod/branson'), art = path.join(mod, 'art'), beryl = path.join(__dirname, '../beryl/mod/beryl/art')
 const ORANGE = [1, 0.5, 0.1], PURPLE = [0.66, 0.28, 1], KINDS = { sentinel: ORANGE, sanctum: PURPLE }
 
-// ---- a PNG from a function of x, y ----
-const crcTable = [...Array(256)].map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0 })
-const crc = b => { let c = 0xffffffff; for (const x of b) c = crcTable[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0 }
-function png(file, size, at) {
-  const raw = Buffer.alloc(size * (size * 4 + 1))
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) at(x / size, y / size).forEach((v, i) => { raw[y * (size * 4 + 1) + 1 + x * 4 + i] = Math.max(0, Math.min(255, Math.round(v * 255))) })
-  const chunk = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), o = Buffer.alloc(8 + d.length + 4); o.writeUInt32BE(d.length, 0); b.copy(o, 4); o.writeUInt32BE(crc(b), 8 + d.length); return o }
-  const head = Buffer.alloc(13); head.writeUInt32BE(size, 0); head.writeUInt32BE(size, 4); head[8] = 8; head[9] = 6
-  fs.writeFileSync(path.join(art, file), Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]))
-}
-
-// ---- the stand-in shield: a closed drum standing on its edge, its face along x. The real ones are being modelled ----
-const turn = (v, t) => { const [a, b, c] = t.map(k => v[k]), u = [0, 1, 2].map(i => b[i] - a[i]), w = [0, 1, 2].map(i => c[i] - a[i]); return (u[1] * w[2] - u[2] * w[1]) * a[3] + (u[2] * w[0] - u[0] * w[2]) * a[4] + (u[0] * w[1] - u[1] * w[0]) * a[5] }
-function shield() {
-  const V = [], T = [], N = 32
-  // the outline, turned around the x axis: x, radius
-  const line = [[0.42, 0], [0.42, 0.35], [0.3, 0.45], [0.3, 1.05], [0.36, 1.12], [0.36, 1.35], [0.2, 1.45], [-0.2, 1.45], [-0.36, 1.35], [-0.36, 1.12], [-0.3, 1.05], [-0.3, 0]]
-  for (let s = 0; s + 1 < line.length; s++) {
-    const [xa, ra] = line[s], [xb, rb] = line[s + 1], dl = Math.hypot(xb - xa, rb - ra), nx = (rb - ra) / dl, nr = (xa - xb) / dl  // points outward
-    const base = V.length
-    for (let i = 0; i <= N; i++) for (const [x, r] of [[xa, ra], [xb, rb]]) {
-      const a = i / N * 2 * Math.PI, c = Math.cos(a), d = Math.sin(a), f = r / 1.45 * 0.49
-      V.push([x, r * c, r * d, nx, nr * c, nr * d, 0.5 + f * c, 0.5 + f * d, 0].map(v => +v.toFixed(5)))
-    }
-    for (let i = 0; i < N; i++) { const k = base + i * 2; T.push([k, k + 1, k + 2], [k + 1, k + 3, k + 2]) }
-  }
-  // the triangles turn the way the pillar's do
-  const p = JSON.parse(fs.readFileSync(path.join(beryl, 'pillar.json'))), want = Math.sign(p.triangles.slice(0, 300).reduce((s, t) => s + Math.sign(turn(p.vertices, t)), 0))
-  const tris = T.filter(t => Math.abs(turn(V, t)) > 1e-6).map(t => Math.sign(turn(V, t)) === want ? t : [t[0], t[2], t[1]])
-  fs.writeFileSync(path.join(art, 'shield.json'), JSON.stringify({ vertices: V, triangles: tris }))
-  return [V.length, tris.length, want]
-}
-fs.mkdirSync(art, { recursive: true })
-// his real art (art/fit.py, art/tomod.js), when it is here
-const REAL = fs.existsSync(path.join(art, 'branson_outfit.mesh'))
-console.log('shield: vertices, triangles, turn', shield().join(' '))
-for (const [name, c] of Object.entries(KINDS)) png(`shield_${name}_d.png`, 256, (x, y) => {
-  const r = Math.hypot(x - .5, y - .5) / .49, a = Math.atan2(y - .5, x - .5), band = r < .3 || (r > .72 && r < .82), spoke = r > .3 && r < .72 && Math.abs(Math.sin(a * 3)) < .2
-  const m = band || spoke || r > .93 ? 1 : 0, steel = .55 + .12 * Math.cos(r * 9)
-  return [...c.map(v => m ? v : steel * (0.6 + 0.4 * v)), m ? 1 : 0]
-})
-png('shield_n.png', 32, () => [.5, .5, 1, 1])
-png('shield_s.png', 32, () => [.45, .45, .5, .5])
-const LINK = REAL && fs.existsSync(path.join(art, 'branson_link.json')) ? JSON.parse(fs.readFileSync(path.join(art, 'branson_link.json'))) : undefined   // his chain (art/chain.py)
 const PICTURES = ['ring_edge', 'spark', 'smoke']
 for (const f of PICTURES) fs.copyFileSync(path.join(beryl, f + '.png'), path.join(art, f + '.png'))
 
@@ -73,7 +29,7 @@ const PACK = { r: 'earring_1_R_1', l: 'earring_1_L_1' }   // two spare bones (hi
 const effects = {
   // it comes out of the right or the left end of the drum on his back (riders PACK) [M]
   ...Object.fromEntries(Object.keys(PACK).flatMap(side => Array.from({ length: CHAINS }, (_, i) => [`branson_chain_${side}_${i + 1}`, { swap: true, bone: PACK[side], width: THICK, repeat: +(chainLength(i + 1) / (1.1 * THICK)).toFixed(3), from: 'raider_default_R_chainLink_return_effect',   // Kahgen's rope pulled tight (the one on the way out waves), drawn as his chain
-    ...(LINK ? { textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } } : {}) }]))),
+    textures: { 'heroes/Raider/shared/textures/vfx_rope.dds': 'chain_strip' } }]))),
   branson_plant: { ...drawn(ring(5, [.95, .75, .5], .4, [1, .8, .35, 0]), dust(26, 2.2, [4, 9]), sparks(30, [.95, .75, .5], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   // the ground the big shield breaks (art/broken.py), a picture 10 m wide, for 16 directions: there while it stands, and fading once it leaves
   ...Object.fromEntries(Array.from({ length: 16 }, (_, i) => i).flatMap(i => [
@@ -81,7 +37,6 @@ const effects = {
     ['branson_mend_' + (i + 1), drawn({ picture: 'broken_ground', ground: true, burst: true, life: [3, 3], size: [10], turn: [+(i / 32).toFixed(5)], alpha: [1, 1, .6, 0], sort: 1 })]])),
   branson_smash: { ...drawn(dust(24, 2.5, [4, 8]), sparks(34, [.95, .7, .45], [6, 13])), sound: 'Play_Sculptor_E_hit' },
   branson_smash_edge: drawn(ring(1.3, [.95, .75, .5], .5, [1, .9, .5, 0]), dust(3, .5, [1, 3]), sparks(5, [.95, .7, .45], [3, 7])),   // one of the spots on the rim of E's half circle (M.Smash)
-  branson_hooked: drawn(sparks(8, [.85, .85, .9], [2, 5], .3)),
   // borrowed from shapers who do the same thing [M]: Kahgen's hook, Petrus's spin
   branson_pull_hit: { from: 'raider_default_R_pull_hit_effect', sound: 'Play_Raider_Ult_hit' },
   branson_spin_heal: drawn({ picture: 'spark', light: true, burst: true, life: [.5, .9], rate: [14], ring: 1.4, ringWidth: .3, at: [0, 0, .5], speed: [4, 7], size: [.9, .7, 0], alpha: [0, 1, 0], color: [[.45, 1, .5]], dirMin: [-.1, -.1, 1], dirMax: [.1, .1, 1] }),
@@ -135,8 +90,8 @@ texts['0x4d5b0100'] = '~3~Taunt Duration'
 lines.forEach((t, i) => { texts['0x4d5b' + (i + 1).toString(16).padStart(4, '0')] = t })
 const SHINE = { DiffuseTint: [1, 1, 1], SpecularTint: [1, 1, 1], ReflectTint: [.12, .14, .18], EmissiveLevel: [1], GlowLevel: [.4] }
 const look = (p, dim = '') => ({ diffuse: `branson_${p}${dim}_d.png`, normal: `branson_${p}_n.png`, specular: `branson_${p}_s.png` })
-const model = kind => ({ from: 'snowQueen_crystala', mesh: REAL ? `branson_shield_${kind}.json` : 'shield.json', animations: 'shield_moves.json',
-  ...(REAL ? look('shield_' + kind) : { diffuse: `shield_${kind}_d.png`, normal: 'shield_n.png', specular: 'shield_s.png' }), material: SHINE })
+const model = kind => ({ from: 'snowQueen_crystala', mesh: `branson_shield_${kind}.json`, animations: 'shield_moves.json',
+  ...look('shield_' + kind), material: SHINE })
 // his body. A shield on his arm shows unless it is thrown; its aura shows while he holds it, and both show in R (modifier_Branson_Passive.lua, worn)
 const GLOW = { EmissiveLevel: [.8], GlowLevel: [.3] }
 const body = [{ mesh: 'branson_outfit.mesh', ...look('outfit'), material: GLOW }, { mesh: 'branson_head.mesh', ...look('head'), material: { EmissiveLevel: [0], GlowLevel: [0] } },
@@ -154,9 +109,7 @@ const unit = v => v.map(x => x / Math.hypot(...v)), away = (v, wide) => [v.map(x
 const MOTE = {
   sentinel: (at, out) => { const [dirMin, dirMax] = away(unit(out), .25); return { picture: 'mote_sentinel', light: true, life: [.35, .7], rate: [6], at, dirMin, dirMax, speed: [2, 4.5], drag: 1.5, size: [1.5, 1.1, 0], sizeVary: .4, alpha: [0, 1, .7, 0], color: [[1, .75, .4], ORANGE], stretch: 1.5 } },
   sanctum: (at, out) => { const [dirMin, dirMax] = away(unit(out), .8); return { picture: 'mote_sanctum', light: true, life: [1, 2], rate: [2], at, dirMin, dirMax, speed: [.2, .7], size: [.4, 1.7, 1.3, 0], sizeVary: .5, alpha: [0, 1, .8, 0], color: [[.9, .75, 1], PURPLE], turnVary: .1 } } }
-// on his arm they say that a shot is loaded (W's tap), so they must be seen at a glance
-const loaded = m => ({ ...m, rate: m.rate.map(v => v * 3), size: m.size.map(v => +(v * 1.6).toFixed(2)) })
-for (const k in MARKS) for (const part in MARKS[k]) { const m = MARKS[k][part]; effects[`branson_motes_${part}_${k}`] = { ...drawn(...m.rim.map((at, i) => part === 'arm' ? loaded(MOTE[k](at, m.out[i])) : MOTE[k](at, m.out[i]))), from: "warlock_knight_passive_glow_sparks_effect_sentinel", bone: m.bone } }
+for (const k in MARKS) { const m = MARKS[k].far; effects[`branson_motes_far_${k}`] = { ...drawn(...m.rim.map((at, i) => MOTE[k](at, m.out[i]))), from: "warlock_knight_passive_glow_sparks_effect_sentinel", bone: m.bone } }
 const riders = { earring_1_R_1: { on: 'spine_3_C_1', at: [1.55, -1.3, 6.6] }, earring_1_L_1: { on: 'spine_3_C_1', at: [-1.55, -1.3, 6.6] },   // PACK: where the chains come out; the drum's ends as measured in his mesh
   finger_1_R_1: { on: 'arm_2_R_1', fold: [...NO_SCRIPT, 'spin_round'] }, finger_1_L_1: { on: 'arm_2_L_1', fold: [...NO_SCRIPT, 'spin_round'] },
   lid_1_R_1: { on: 'arm_2_R_1', fold: ['twirl_sanctum'] }, lid_1_L_1: { on: 'arm_2_L_1', fold: ['twirl_sentinel'] },   // the shields on his arms
@@ -190,14 +143,14 @@ const tuck = k => ({ ...ready(k), length: .34, blendIn: .08, point: { ...low(k, 
 // R: both arms straight out, turning around himself. ROUND = M.round in modifier_Branson_Passive.lua
 const ROUND = .9, OUT = { arm_1_R_1: [1, 0, .06], arm_2_R_1: [1, 0, .02], arm_3_R_1: [1, 0, 0], arm_1_L_1: [-1, 0, .06], arm_2_L_1: [-1, 0, .02], arm_3_L_1: [-1, 0, 0] }
 const out = { format: 1, id: 'branson', title: 'Branson', description: 'Adds Branson, a new shaper. Changes nothing else.', newShaper: {
-  key: 'branson', name: 'Branson', about, from: 'sculptor', white: true, ...(REAL ? { body } : {}),
+  key: 'branson', name: 'Branson', about, from: 'sculptor', white: true, body,
   stats: { resourceChunks: 1, baseHealth: 515, healthPerLevel: 77, baseHealthRegen: 7.5, healthRegenPerLevel: .65, basePhysicalDamageReduction: 19, physicalDamageReductionPerLevel: 2.6, baseMagicalDamageReduction: 33, magicalDamageReductionPerLevel: .5, basicAttackDamagePerLevel: 2.4, attackSpeedPercentPerLevel: .031, baseMovementSpeed: 11.48 },   // Basko's [M], but Armor and Magic Resistance grow slower (3.4 and 1): his shield is his armor [M 2026-12-30],
   // the shop's recommended row, by what an item is for, not an order to buy in [M: his new-player build]
   recommendedItems: { start: ['Basic_Life', 'Consumable_Potion_HealingPotion'], core: ['Legendary_Hope', 'Legendary_Inevitability', 'Legendary_Ambition'], offensive: ['Legendary_Impulse', 'Legendary_Vengeance'], defensive: ['Legendary_Subjugation', 'Legendary_Rebirth'] },
   abilities: { passiveAbility: 'modifier_Branson_Passive', basicAbility: 'ability_Branson_Basic', specialAbility1: 'ability_Branson_Q_Slam', specialAbility2: 'ability_Branson_W_Shields', specialAbility3: 'ability_Branson_E_Pull', specialAbility4: 'ability_Branson_R_Spin', alternateAbility1: 'ability_Branson_Q_Back' },
   icons: Object.fromEntries(['q', 'q_back', 'w_sentinel', 'w_sanctum', 'e', 'e_dark', 'r', 'r_dark', 'p', 'taunt'].map(k => ['branson_' + k, `icon_${k}.png`])),   // drawn by ../shaper-icons
   faces: { portrait: 'icon_portrait.png', card: 'icon_card.png', minimap: 'icon_minimap.png' },
-  pictures: { aim_ring: 'aim_ring.png', line_far: 'line_far.png', line_near: 'line_near.png', broken_ground: 'broken_ground.png', ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), ...(LINK ? { chain_strip: 'branson_chain_strip.png', chain_wave: 'branson_chain_wave.png' } : {}), taunt_wave: 'taunt_wave.png', mote_sentinel: 'branson_mote_sentinel_d.png', mote_sanctum: 'branson_mote_sanctum_d.png' },
+  pictures: { aim_ring: 'aim_ring.png', line_far: 'line_far.png', line_near: 'line_near.png', broken_ground: 'broken_ground.png', ...Object.fromEntries(PICTURES.map(k => [k, k + '.png'])), chain_strip: 'branson_chain_strip.png', taunt_wave: 'taunt_wave.png', mote_sentinel: 'branson_mote_sentinel_d.png', mote_sanctum: 'branson_mote_sanctum_d.png' },
   quietMoves: ['sculptor_q_attack', 'sculptor_e_attack'],
   // Raina's stance behind her shield, her run in it and her overhead slam [M]. As she does it = Sanctum held (left arm forward, the right one slams); mirrored = Sentinel held.
   moves: Object.fromEntries(['sanctum', 'sentinel'].flatMap(k => [['stand', 'w_idle1', true], ['run', 'w_forward_run', true], ['stop', 'w_walkstop', false, .1], ['slam', 'basic_attack1', false, .1], ['twirl', 'idle1', true, .12]]

@@ -62,6 +62,6 @@ for (const name of ['outfit', 'head', 'arm_sentinel', 'arm_sanctum', 'aura_senti
 for (const k of ['sentinel', 'sanctum']) { const j = read('shield_' + k); fs.writeFileSync(`${to}/branson_shield_${k}.json`, JSON.stringify({ vertices: j.vertices, triangles: j.triangles, steel: read(`shield_${k}_steel`) })) }
 for (const p of ['outfit', 'head', 'shield_sentinel', 'shield_sanctum']) for (const s of 'DNS') fs.copyFileSync(`${from}/${p}_${s}.png`, `${to}/branson_${p}_${s.toLowerCase()}.png`)
 // his chain (chain.py)
-fs.copyFileSync(`${from}/link.json`, `${to}/branson_link.json`); for (const p of ['strip', 'wave']) fs.copyFileSync(`${from}/chain_${p}.png`, `${to}/branson_chain_${p}.png`)
+fs.copyFileSync(`${from}/chain_strip.png`, `${to}/branson_chain_strip.png`)
 for (const k of ['sentinel', 'sanctum']) for (const s of 'DNS') fs.copyFileSync(`${from}/orbit_${k}_${s}.png`, `${to}/branson_orbit_${k}_${s.toLowerCase()}.png`)
 for (const k of ['sentinel', 'sanctum']) for (const p of ['aura', 'mote']) fs.copyFileSync(`${from}/${p}_${k}_D.png`, `${to}/branson_${p}_${k}_d.png`)

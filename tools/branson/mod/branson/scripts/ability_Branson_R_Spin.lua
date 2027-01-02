@@ -17,7 +17,7 @@ R.heals = { 0.4, 0.5333, 0.6667 }     -- every charge burned heals this % of his
 R.radius = { 17, 17, 17 }             -- the spin and the hook [M: 19.9 was a little too big] (make.js: SPIN, the length of the chains)
 R.blastRadius = 8                     -- close to him only [M]: as far as Petrus's spin (make.js: BURST)
 R.hookWide = 6                        -- the shields coming home catch this far to each side: twice Q's [M]. The rest of the catch is Q's
-R.slow = 0.15                         -- he moves this much slower, as with W held [M: "15% slower is good"; was 25% faster]
+R.slow = 0.15                         -- he moves this much slower [M: "15% slower is good"; was 25% faster]
 R.shred = 0.25 / 8                    -- Armor and Magic Resistance lost per hit: all of it only with the 8th, at 3.5 s, with ~12 charge left [M: hold = more shred, let go = bigger burst]
 R.shredMost = 0.25
 R.shredStays = 3
@@ -49,13 +49,10 @@ R[ nAbilityFns.TranslateToken ] = function( p )
   local power = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power )
   if p.token == "spin" then p.translatedToken = nAbility.GetRankedValue( r.damage, p.rank ) * 2                   -- one hit, both types together
   elseif p.token == "addSpin" then p.translatedToken = power * r.damageCoefficient * 2
-  elseif p.token == "blast" then p.translatedToken = nAbility.GetRankedValue( r.blast, p.rank ) * 2                    -- per charge
   elseif p.token == "blastAll" then p.translatedToken = nAbility.GetRankedValue( r.blast, p.rank ) * 2 * r.needs
   elseif p.token == "slow" then p.translatedToken = r.slow * 100
   elseif p.token == "addBlast" then p.translatedToken = power * r.blastCoefficient * 2
-  elseif p.token == "healsAll" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank ) * nGameObject.GetMaxHitPoints( p.myObjectID )
   elseif p.token == "shred" then p.translatedToken = r.shredMost * 100
-  elseif p.token == "heals" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank )
   elseif p.token == "healsFull" then p.translatedToken = nAbility.GetRankedValue( r.heals, p.rank ) * r.needs
   elseif p.token == "longest" then p.translatedToken = r.needs / r.drain
   elseif p.token == "needs" then p.translatedToken = r.needs end

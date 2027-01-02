@@ -569,3 +569,8 @@ Parked: Weaver as a next shaper → WEAVER.md.
 - [M] "2a I'm okay with it covering more area than the previous one. this feels good" = E stays 9.5 m.
 - [C] took "one last thing" as his OK for the rest, Grit included. Hover lines and the scaling page say Grit too; the scripts keep the word charge. New rank-up lines: R Healing and Secondary Damage, E Movement Speed Reduction (the game's own label; ours 0x4d5b0101 is gone).
 - Tests: new texts (every number in the texts), r, chargehit, half pass. NOT SEEN in the real client.
+
+### CLEANUP 2027-01-01 [M: "clean up anything not being used any more"]
+- Out: the stand-in shields from before his art (make.js + 7 files), old orbit, link and chain_wave art, three effects nothing showed (branson_hooked, branson_motes_arm_*), eight text numbers no text asks for. No number of the kit changed. All of it is in git before this commit.
+- mod.json before and after compared: only those effects and that picture are gone. Match tests texts, w, q, r, passive, half, charge, hold pass.
+- W by rank, corrected: the flat +10 points of block is worth MORE with rank (damage let through 50 > 40 at rank 1 = 20% less, 30 > 20 at rank 5 = 33% less); only the flat +0.8 s of taunt is worth less (+57% at rank 1, +36% at rank 5). Waits for his pick.
