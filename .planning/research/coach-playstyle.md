@@ -1,7 +1,22 @@
 # The Coach reads your playstyle: the material so far (Ideate, 2027-01-02)
-Nothing here is decided. /define decides.
+Gathered in Ideate. /define decides the rest. What Muzzy already picked is under "Picked".
 
-Where it stands: an idea from Muzzy, plus a lot of ready data and code. No Coach screen was found on this PC or on GitHub, only its tables and lookups.
+## Picked (Muzzy, 2027-01-02)
+- **No poke arm** ("1.b"). In its place, his idea: "maybe we put farm in that place? or objectives can somehow fit? (structure damage, spirit well workers killed, wells capped, parasite damagage?) idk if these are any good or can just be visualized as numbers elsewhere. you decide what works".
+  - My decision: a sixth arm, **Map pressure** = damage to structures, the Guardian, wells and workers, per minute. Farm stays a grade.
+  - Why not farm: it mostly says which role you play (bots, creeps a minute: laners 2.1, Hunter 2.5, the two support-like roles 0.9 and 0.4), and the Coach grades it already.
+  - Why not the game's own `damageToObjectives`: its label is "To buff creatures and the parasite", so it is mostly jungle buffs (Hunter 665 a minute, others 21 to 103).
+  - Checked on 27 bot seats in 3 matches, so it's a small test. The mix moves partly with damage (0.47) and little with the other arms (0.19 or less).
+  - Named Map pressure because the Coach already has a grade called Objectives (the team's takes). This one is the player's own share.
+  - Parasites, wells capped and workers killed are shown as plain numbers beside the radar.
+- **Arms, in this order:** Damage, Burst, Map pressure, Control, Helping allies, Toughness. Middle ring = the usual player of the same role.
+- **Burst** = the average of the five best 3 second windows on one enemy shaper, as a share of their Health (Muzzy asked for 3 seconds). Needs every hit in the log: damage_log_limit=200000 (notes/live-coach/FEED.md on main).
+- **When:** after the match, "during the report card portion of the Coach".
+- **Where:** "in the Coach window".
+- **Who for:** "it's going to be a mod that people can load in to the client's mod system". Not possible as it stands: the official mod format holds no code or screens.
+- **Sliders:** five arms match one. Map pressure has no slider, so it is shown but doesn't change the build. The poke slider keeps the playstyle's own value.
+
+Where it stands: an idea from Muzzy, plus a lot of ready data and code. The Coach itself is built and on this repo's `main` (tools/live_coach, notes/live-coach/DESIGN.md), with a report card screen. This branch is 92 commits behind main, so build this on a new branch from main.
 
 ## Core loop
 - Already clear: "what if it analyzed your playstyle, and modified those sliders accordingly, and then modified your build (keeping in mind what you've already bought)"
@@ -32,10 +47,11 @@ Where it stands: an idea from Muzzy, plus a lot of ready data and code. No Coach
 
 ## Frame (platform, when, who)
 - Already clear: the Live Coach watches his match and suggests (ROADMAP north star).
-- Still open: where he looks at it while playing, and whether it is for him or for other players too.
+- Settled: see Picked.
 
 ## The community average
-- Still open: where it comes from. opendawngate.com's robots.txt closes /api/ to automated reading, so it needs their OK, or players who share their own matches.
+- Already there: tools/live_coach/humans.json on main, 79 real Hunters, for the five grades only. Its source, the public match pages, should have the totals for five arms (not checked field by field). Burst needs single hits, which those pages don't have.
+- Still open: robots.txt on opendawngate.com closes /api/ to automated reading, so ask its maker before collecting more. Burst needs players' own recordings.
 
 ## Feelings & hopes
 - "I love radar charts and it would be cool to see that in the coach"
@@ -47,6 +63,6 @@ Where it stands: an idea from Muzzy, plus a lot of ready data and code. No Coach
 - S02 The live build: does a changing suggestion help mid-match, or distract?
 
 ## The questions that matter most for /define
-1. Is the playstyle read live, after a match, or over many?
+1. One match, or the average of your last few? One match says more about that game than about you.
 2. Does the Coach follow how you play, or push you towards how that role should be played?
 3. Where does the community average come from?
