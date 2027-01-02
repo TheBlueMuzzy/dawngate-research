@@ -8,7 +8,7 @@ local E = ability_Beryl_E_Explode
 E.range = { 20.6 }             -- how far away the pillar may be: the same as Q.range (DECIDED)
 E.damage = { 40, 55, 75, 90, 110 }  -- every blast does all of it, also on the same enemy (DECIDED: no half rule)
 E.damageCoefficient = 0.2      -- + this much of her Power
-E.minionTimes = 2              -- minions and neutral monsters, camps and Parasite, take this many times the damage: wave clear (2026-12-28), and so that she may jungle [M 2027-01-01]
+E.minionTimes = 2              -- minions, Spirit Well workers and neutral monsters, camps and Parasite, take this many times the damage: wave clear (2026-12-28), and so that she may jungle [M 2027-01-01]
 E.stun = 0.35                  -- seconds (DECIDED 2026-12-31, after 0.75, 0.5 and 0.25: many short stuns, not few long ones). Everyone but minions. 0 = none
 E.reach = 5                    -- the cursor this close to a pillar's middle pops it, the nearest one (DECIDED "for now", was 3)
 E.rockBursts = 5               -- the stones that fly out
@@ -51,7 +51,7 @@ E[ nAbilityFns.TranslateToken ] = function( p )
   elseif p.token == "stun" then
     p.translatedToken = e.stun
   elseif p.token == "minions" then
-    p.translatedToken = e.minionTimes
+    p.translatedToken = e.minionTimes * 100  -- "take 200% damage"
   end
   return p.translatedToken
 end
@@ -62,15 +62,10 @@ E[ nAbilityFns.GetIcon ] = function( p )
   return beryl_mine == 0 and e.darkIcon or e.icon
 end
 
+-- Follower = a Spirit Well worker
 E.IsMinion = function( who )
   local kind = nGameObject.GetNPCType( who )
   return kind == nNPCType.MeleeMinion or kind == nNPCType.RangedMinion or kind == nNPCType.SuperMinion or kind == nNPCType.Follower
-end
-
--- neutral monsters: the small ones of a camp, its big one (ObjectiveMedium), Parasite (ObjectiveMajor)
-E.IsMonster = function( who )
-  local kind = nGameObject.GetNPCType( who )
-  return kind == nNPCType.Creep or kind == nNPCType.ObjectiveMinor or kind == nNPCType.ObjectiveMedium or kind == nNPCType.ObjectiveMajor
 end
 
 E.PillarAt = function( caster, spot )
@@ -106,7 +101,7 @@ E[ nAbilityFns.Tick ] = function( p )
   local blast = pillar.blast or q.blastRadius
   for _, who in ipairs( nObjectManager.GetObjectsInRadius( at, blast, nGetObjectsSortType.Distance, foes, p.myTeam,
       kObjIDNone, p.myObjectID, e.descriptors, 0 ) ) do if q.Inside( at, who, blast ) then
-    local times = ( e.IsMinion( who ) or e.IsMonster( who ) ) and e.minionTimes or 1
+    local times = ( e.IsMinion( who ) or q.IsMonster( who ) ) and e.minionTimes or 1
     nGameObject.TakeDamage( p.snapshot, who, nAbility.GetRankedValue( e.damage, p.rank ) * times, e.damageCoefficient * times, e.descriptors, kZeroVector )
     if e.stun > 0 and not e.IsMinion( who ) then
       local params = nTable.CreateTable()

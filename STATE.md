@@ -4,7 +4,7 @@
 
 ## ▶ NOW (PC, 2027-01-01 evening): Branson BUILT, WAITS for Restart Beryl and a match: basics + E slow grow with charge, E = half circle at the cursor, W doesn't slow him, no cast on first level-up. New ability TEXTS are in (charge is called Grit in them). W by rank: DECIDED, stays as it is [M 2027-01-01: "1.a"]. Unused art and texts cleaned out, match tests pass. All at the end of notes/new-shaper/BRANSON.md. PC copy: B:/Dawngate/Beryl-Dev (3 tools/beryl files there have uncommitted PC path fixes, not from this session)
 
-- ▶ 2027-01-01 late night (NEWEST): BERYL IN THE JUNGLE simulated (tools/beryl/sim/jungle.py). Now: 162-182 s of fights, the other junglers 101-163. [C] pick: Q does double to monsters too (then 140-163 s). Nothing built, WAITS for his pick. Report: end of notes/new-shaper/BERYL.md.
+- ▶ 2027-01-01 late night (NEWEST): BERYL CAN JUNGLE, BUILT: Q's landing does double to monsters (E already did), texts say "take 200% damage". Match tests pass. WAITS for Restart Beryl (also brings the texts below), then his first jungle clear. Sim: 140-151 s of fights, other junglers 101-163. Details: end of notes/new-shaper/BERYL.md.
 - ▶ 2027-01-01 night: BERYL's new texts are IN, her E does double damage to monsters too (he wants her to maybe jungle), Branson's pull texts fixed in Kahgen's words. Match tests pass. WAITS for one Restart Beryl (both shapers), then his look at the texts. Details: ends of BERYL.md and BRANSON.md. OPEN: may the 3 tools/beryl PC path fixes and the 44 sim files in dev/research/dawngate be pushed (asked, not answered).
 
 ## ▶ NEWEST (laptop, 2026-12-31 ~04:00): BOTH SHAPERS ARE A WRAP [M: "i think these two shapers are a wrap"]

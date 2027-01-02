@@ -15,6 +15,7 @@ Q.landSound = 4               -- on every landing (a hit adds Renzo's stone crac
 Q.rockBursts = 5              -- the same stone bursts around the pillar on every landing, hit or not: how many
 Q.rockBurstRadius = 3.2       -- and how far from its middle
 Q.damageCoefficient = 0.15    -- + this much of her Power
+Q.monsterTimes = 2            -- neutral monsters take this many times the landing, Power part too, so that she can jungle. Not minions or workers: her lane stays the same (DECIDED 2027-01-01)
 Q.refill = { 10, 9, 8, 7, 6 } -- seconds per pillar, one at a time, Haste shortens it
 Q.held = { 2, 2, 3, 4, 5 }    -- ready to drop: the bar under her health
 Q.standing = { 2, 2, 3, 4, 5 } -- the same as held (DECIDED). Most at once: over it, the oldest goes
@@ -57,6 +58,11 @@ Q.Inside = function( spot, who, radius )
   local dx, dy = at.x - spot.x, at.y - spot.y
   return dx * dx + dy * dy <= radius * radius
 end
+-- neutral monsters: the small ones of a camp, its big one (ObjectiveMedium), Parasite (ObjectiveMajor)
+Q.IsMonster = function( who )
+  local kind = nGameObject.GetNPCType( who )
+  return kind == nNPCType.Creep or kind == nNPCType.ObjectiveMinor or kind == nNPCType.ObjectiveMedium or kind == nNPCType.ObjectiveMajor
+end
 Q.Hasted = function( who, seconds )
   return seconds / ( 1 + ability_Beryl_Q_Pillar.refillHaste * nAttribute.GetAttributeValue( who, nAttributeType.Haste ) / 100 )
 end
@@ -83,6 +89,8 @@ Q[ nAbilityFns.TranslateToken ] = function( p )
     p.translatedToken = nAbility.GetRankedValue( q[ p.token ], p.rank )
   elseif p.token == "addDamage" then
     p.translatedToken = nAttribute.GetAttributeValue( p.myObjectID, nAttributeType.Power ) * q.damageCoefficient
+  elseif p.token == "monsters" then
+    p.translatedToken = q.monsterTimes * 100  -- "take 200% damage"
   elseif p.token == "refill" then
     p.translatedToken = q.Hasted( p.myObjectID, nAbility.GetRankedValue( q.refill, p.rank ) )
   elseif p.token == "lifespan" then

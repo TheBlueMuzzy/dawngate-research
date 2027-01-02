@@ -709,3 +709,10 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - Reading it: Heal is the jungle aura. Attack saves about a second on a clear. Shattering at once still heals, because the carried aura stays 3 s. Standing pillars cost 12-13 s a clear for a full Health bar.
 - [C] pick: Q's landing x2 against monsters only, not lane minions (her lane was already called strong by the sim). E stays x2 on minions, workers and monsters.
 - Limits: no ganks or invades, every blast hits the whole camp, pillars at least 7.4 m apart not checked against camp shapes, no match played. First clear only.
+
+### BUILT 2027-01-01 late night (PC): Q's landing does double to monsters, "take 200% damage". Needs Restart Beryl
+- [M] on the report: "1. a" = DECIDED: double to neutral monsters only, minions and workers as before. Q.monsterTimes = 2 (Power part too), Q.IsMonster (moved from E, both use it).
+- [M] texts: "yes, though isn't it Creatures take 200% damage? or sometehing likethat instead of 2 times for wording?" Right: the game writes "Enemies hit by multiple Blood Orbs within 3 seconds take 60% damage" and "a critical strike deals 200% damage"; "times the damage" is nowhere in our copies of its texts.
+- Q: "Creatures take 200% damage." E: "Minions, workers and creatures take 200% damage. Minions and workers are not stunned."
+- Test monsters.lua: landing and Shatter on a shaper, minion, well worker (Titan_Node_Follower), small and big monster: damage, Power part, stun, all text numbers pass. explode, stun, combo, ult, fall run through without errors. Parasite itself not tried. NOT SEEN in the real client.
+- Sim for these numbers: 140 s only Q and E, 151 s with W at 3 on Heal (others 101-163). His first real clear decides.

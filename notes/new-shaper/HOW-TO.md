@@ -84,6 +84,7 @@ Paths: repo = `dev/research/dawngate`; launcher source = `C:/Games/Beryl-Dev/sou
 - **After a launcher change rebuild all three**: start-client.exe, mapsetup.exe (match tests), modc. An old mapsetup leaves the mod out and every match test fails with "nil value" (2026-12-30; fill.sh now stops there).
 
 ## Ability texts (looked up in the game's own 35 shapers, 2027-01-01)
+- More or less damage to some targets: "Creatures take 200% damage." (the game: "... take 60% damage", "deals 200% damage"), never "2 times the damage" [M 2027-01-01]. Name the kinds the game's way: minions, workers (Spirit Well), creatures (camps); all of them = "non-Shapers".
 - Length: about 50 words an ability (Q 53, W 55, E 50, R 50), passive 33; long ones 60 to 95.
 - Starts with the shaper's name and a verb. Parts get a yellow label with a colon, never bold: First Cast: / Recast: / Passive: / Active: (Passive comes first). Blank line between parts.
 - Yellow (#FFFF99) = a number that grows with rank; green (#55FF55) = (+Power). Always say physical or magical.

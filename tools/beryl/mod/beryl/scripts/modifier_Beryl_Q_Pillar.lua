@@ -129,7 +129,8 @@ local function land( p )
       nEffect.CreateEffect( false, first and m.hitEffect or own( "beryl_rocks_100" ), who, kZeroVector, kZeroVector, p.myObjectID, p.myTeam, 0, kObjIDNone, kZeroVector, 0 )
     end
     first = false
-    nGameObject.TakeDamage( p.snapshot, who, nAbility.GetRankedValue( q.damage, p.rank ), q.damageCoefficient, q.descriptors, kZeroVector )
+    local times = q.IsMonster( who ) and q.monsterTimes or 1
+    nGameObject.TakeDamage( p.snapshot, who, nAbility.GetRankedValue( q.damage, p.rank ) * times, q.damageCoefficient * times, q.descriptors, kZeroVector )
   end end
 end
 
