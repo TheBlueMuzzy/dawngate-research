@@ -695,3 +695,17 @@ Ranks: R at 6 / 11 / 16, none at 10 and 20 (seen in all 7 of his logs), all maxe
 - E: was minions only. Now camps (small and big monsters) and Parasite too: E.IsMonster. [C] monsters KEEP the 0.35 s stun (it helps her jungle), minions still have none. Text: "Minions and creatures take 2 times the damage. Minions are not stunned." ("minions and creatures" = the game's words).
 - For jungling later: her auras and Bedrock only count Shapers, so monsters give her no Armor and the Heal aura takes none of theirs. She does heal herself in it. Her clear is NOT simulated.
 - Q answers two text numbers less (speed, slow: no text asks). Tests: new monsters (damage and stun by kind, every number in the texts), stun, explode pass. NOT SEEN in the real client.
+
+### REPORT 2027-01-01 night (PC): can Beryl jungle with Q and E? Simulated, nothing in the kit changed, WAITS for his pick
+- [M] "are spirit well workers considered minions? is double damage what all other shapers do ...? match whever approach they have. Her E should also do extra damage I think. simulate compared to other junglers so we can figure out how to make her capable of jungling with just Q and E, but also consider that if she doesn't explode right away, she could be getting healing and/or attack speed."
+- Workers: the game has its own kind for them, Follower (its behaviour script is FollowerMining, its hit effects minion_follower_*). Our E already counts a Follower as a minion: double damage, no stun. Not tried on a real well.
+- Shipped Shapers, no common rule (scripts in ServerData.package searched for kind checks + 35 tooltips): most abilities do the same to everybody. Exact double found once: Desecrator's passive, x2 to every non-Shaper (base and Power), written as two numbers. Others: Faris W own numbers for non-Shapers, %-Health hits capped against minions and creatures (Petrus, Faris, Vex, Desecrator R), heals and shields smaller there (Basko W 33%).
+- Sim: tools/beryl/sim/jungle.py (Beryl on tools/sim.py; 6 s). Ten camps, same start, route and rules; E pressed 0.4 s after the landing, Ravager page. Fights in s / lowest Health of ~870:
+  - Petrus 101 / 462, Freia 116 / 472, Desecrator 140 / 480, Basko 144 / 527, Salous 151 / 421, Viridian 163 / 628.
+  - Before today (E x1, Q x1): only Q and E 188 / dies. W at 3 on Heal 195 / 292.
+  - Now (E x2, Q x1): only Q and E 162 / 173. W on Heal, shatter at once 169 / 391 (ends at 622); let them stand 182 / 457 (ends full). W on Attack 168 / 141.
+  - E x2, Q x2: only Q and E 140 / 399. W on Heal, at once 151 / 466 (ends at 852); stand 163 / 466 (full). W on Attack 151 / 375.
+  - E x3, Q x1 is worse than Q x2: about 153 / 457 with Heal. E x3, Q x2 = 134, faster than Desecrator: too much.
+- Reading it: Heal is the jungle aura. Attack saves about a second on a clear. Shattering at once still heals, because the carried aura stays 3 s. Standing pillars cost 12-13 s a clear for a full Health bar.
+- [C] pick: Q's landing x2 against monsters only, not lane minions (her lane was already called strong by the sim). E stays x2 on minions, workers and monsters.
+- Limits: no ganks or invades, every blast hits the whole camp, pillars at least 7.4 m apart not checked against camp shapes, no match played. First clear only.
