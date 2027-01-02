@@ -1,7 +1,7 @@
 # One double-click restart for Beryl and Branson (Restart Beryl.cmd runs this): closes the Beryl copy's game and launcher,
 # puts in the newest launcher and mod, starts the launcher. The normal Dawngate folder is never touched.
 $ErrorActionPreference = 'Stop'
-$dev = 'C:\Games\Beryl-Dev'
+$dev = if (Test-Path 'B:\Dawngate\Beryl-Dev\game') { 'B:\Dawngate\Beryl-Dev' } else { 'C:\Games\Beryl-Dev' }   # the PC, the laptop
 $game = "$dev\game"
 
 Write-Host 'Closing the Beryl and Branson game and launcher...'

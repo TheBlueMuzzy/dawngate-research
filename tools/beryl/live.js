@@ -35,7 +35,8 @@ const [dir, to] = process.argv.slice(2)  // (the two arguments are for hosttest/
 const want = dir ? [make(dir, to)] : ['beryl', 'branson'].map(k => make(path.join(__dirname, '..', k, 'mod', k, 'scripts'), path.join(__dirname, '..', k, 'live.lua')))
 // did the running match take one of them? (it reads every 2 s and writes the answer in its log)
 if (!dir) (async () => {
-  const hosts = 'C:/Games/Beryl-Dev/game/Dawngate-Data/logs/hosts'
+  const dev = fs.existsSync('B:/Dawngate/Beryl-Dev/game') ? 'B:/Dawngate/Beryl-Dev' : 'C:/Games/Beryl-Dev'  // the PC, the laptop
+  const hosts = dev + '/game/Dawngate-Data/logs/hosts'
   const logs = fs.readdirSync(hosts).map(d => `${hosts}/${d}/dgsim.log`).filter(f => fs.existsSync(f))
   for (let i = 0; i < 12; i++) {
     for (const f of logs) {

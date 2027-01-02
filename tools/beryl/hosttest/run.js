@@ -1,6 +1,6 @@
 // plays a match in the test host without any player: node run.js <seconds> <probe.lua>
 const net=require('net'),fs=require('fs'),cp=require('child_process'),path=require('path');
-const secs=+process.argv[2],probe=process.argv[3],G='C:/Games/Beryl-Dev/testhost/Dawngate/game',out=path.join(__dirname,'hostrun');
+const secs=+process.argv[2],probe=process.argv[3],DEV=fs.existsSync('B:/Dawngate/Beryl-Dev/game')?'B:/Dawngate/Beryl-Dev':'C:/Games/Beryl-Dev',G=DEV+'/testhost/Dawngate/game',out=path.join(__dirname,'hostrun');
 fs.mkdirSync(out,{recursive:true});fs.writeFileSync(G+'/dgsim_start.lua','return "start"');fs.copyFileSync(probe,G+'/dgsim_probe.lua');
 let ini=fs.readFileSync(G+'/dgsim.ini','utf8').replace(/^probe_ms=.*$/m,'probe_ms='+(process.env.PROBE||250));fs.writeFileSync(G+'/dgsim.ini',ini);
 let child;const say=(...a)=>console.log(...a);
